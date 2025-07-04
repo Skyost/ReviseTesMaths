@@ -34,7 +34,7 @@ class GradePickerPage extends ConsumerWidget {
           const FProgress.circularIcon(),
         ],
         AsyncError(:final error) => [
-          Text(error.toString()),
+          Text(error.toString()), // TODO: Make an error widget
         ],
       },
     );

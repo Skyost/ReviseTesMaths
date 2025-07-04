@@ -19,9 +19,9 @@ class FlameScore extends Score<FlameScoreData> {
   FutureOr<FlameScoreData> build() async {
     Map<String, dynamic> data = await _readData();
     int? lastDateMillis = data[_kLastDateKey];
-    DateTime lastDate = DateTime.fromMillisecondsSinceEpoch(lastDateMillis ?? 0);
+    DateTime? lastDate = lastDateMillis == null ? null : DateTime.fromMillisecondsSinceEpoch(lastDateMillis);
     int value = 0;
-    if (DateTime.now().withoutTime().difference(lastDate).inDays <= 1) {
+    if (DateTime.now().withoutTime().difference(lastDate ?? DateTime.now()).inDays <= 1 && data.containsKey(_kValueKey)) {
       value = data[_kValueKey];
     }
     return FlameScoreData(
@@ -37,7 +37,7 @@ class FlameScore extends Score<FlameScoreData> {
       FlameScoreData newData = data + 1;
       await _writeData({
         _kValueKey: newData.value,
-        _kLastDateKey: newData.lastDate.millisecondsSinceEpoch,
+        if (newData.lastDate != null) _kLastDateKey: newData.lastDate!.millisecondsSinceEpoch,
       });
       state = AsyncData(newData);
     }
@@ -61,11 +61,11 @@ class FlameScore extends Score<FlameScoreData> {
 /// Allows to know the [lastDate] for flames.
 class FlameScoreData extends ScoreData {
   /// The last revision date of the score.
-  final DateTime lastDate;
+  final DateTime? lastDate;
 
   /// Creates a new clap score data instance.
   const FlameScoreData({
-    required this.lastDate,
+    this.lastDate,
     required super.value,
     super.emoji = FlameScore.kEmoji,
   });
