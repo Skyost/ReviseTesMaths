@@ -103,7 +103,7 @@ class Grade {
         id: json['id'],
         name: json['name'],
         short: json['short'],
-        chapters: json['chapters'],
+        chapters: json['chapters'].cast<String>(),
       );
 
   /// Converts the grade to a JSON map.

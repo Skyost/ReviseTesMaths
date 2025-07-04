@@ -64,7 +64,7 @@ class Chapter {
         id: json['id'],
         name: json['name'],
         iconCodePoint: json['icon'],
-        questions: json['questions'],
+        questions: json['questions'].cast<String>(),
       );
 
   /// Converts the grade to a JSON map.

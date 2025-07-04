@@ -128,7 +128,14 @@ class _HomePageState extends ConsumerState<HomePage> {
         child: Align(
           alignment: Alignment.centerRight,
           child: GestureDetector(
-            onTap: isLoading ? null : () => Navigator.pushNamed(context, kDebugMode ? IntroPage.routeName : GradePickerPage.routeName),
+            onTap: isLoading
+                ? null
+                : () async {
+                    Grade? grade = await Navigator.pushNamed(context, kDebugMode ? IntroPage.routeName : GradePickerPage.routeName) as Grade?;
+                    if (grade != null) {
+                      ref.read(currentGradeProvider.notifier).changeGrade(grade);
+                    }
+                  },
             child: Text(
               'Pas la bonne classe ?',
               style: context.theme.typography.xs.copyWith(
@@ -256,7 +263,10 @@ class _HomePageState extends ConsumerState<HomePage> {
     Grade? grade = await ref.read(currentGradeProvider.future);
     if (grade == null) {
       if (mounted) {
-        Navigator.pushNamed(context, GradePickerPage.routeName);
+        grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
+        if (grade != null) {
+          ref.read(currentGradeProvider.notifier).changeGrade(grade);
+        }
       }
       return;
     }
@@ -295,7 +305,10 @@ class _CurrentGrade extends ConsumerWidget {
     return switch (grade) {
       AsyncData(:final value) =>
         value == null
-            ? SizedBox.shrink()
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: kSeparatorSize),
+                child: FProgress(),
+              )
             : FCard(
                 image: GradeWidget(
                   grade: value,
