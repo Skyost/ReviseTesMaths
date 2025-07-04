@@ -1,0 +1,40 @@
+name: Deploy questions
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - bin/compile_questions.dart
+  pull_request:
+    branches:
+      - main
+    paths:
+      - bin/compile_questions.dart
+  repository_dispatch:
+    types: [ questions-repository-updated ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Flutter env 🐤
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - name: Checkout 🛎
+        uses: actions/checkout@v4
+      - name: Checkout questions ❓
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.QUESTIONS_REPOSITORY }}
+          path: questions
+          token: ${{ secrets.QUESTIONS_PERSONAL_ACCESS_TOKEN }}
+      - name: Compile questions ⚙️
+        run: dart run revise_tes_maths:compile_questions
+      - name: Deploy to Github Pages 🚀
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: questions/dist
+          branch: gh-pages
+          single-commit: true
