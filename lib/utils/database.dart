@@ -4,8 +4,6 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 
@@ -39,18 +37,4 @@ class SqliteUtils {
       databaseDirectory: getDatabasesDirectory,
     ),
   );
-}
-
-/// Allows to cache a given provider for an amount of time.
-extension CacheForExtension on Ref {
-  /// Keeps the provider alive for [duration].
-  void cacheFor(Duration duration) {
-    // Immediately prevent the state from getting destroyed.
-    KeepAliveLink link = keepAlive();
-    // After duration has elapsed, we re-enable automatic disposal.
-    Timer timer = Timer(duration, link.close);
-    // Optional: when the provider is recomputed (such as with ref.watch),
-    // we cancel the pending timer.
-    onDispose(timer.cancel);
-  }
 }

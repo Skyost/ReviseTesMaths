@@ -53,24 +53,26 @@ class AboutPage extends ConsumerWidget {
           spacing: kSeparatorSize,
           runSpacing: kSeparatorSize,
           children: [
-            FButton(
-              prefix: Icon(FIcons.bug),
-              onPress: () {}, // TODO
-              intrinsicWidth: true,
-              style: FButtonStyle.secondary,
-              child: Text(
-                'Bugs et suggestions',
-                style: context.theme.typography.sm,
+            IntrinsicWidth(
+              child: FButton(
+                prefix: Icon(FIcons.bug),
+                onPress: () {}, // TODO
+                style: FButtonStyle.secondary(),
+                child: Text(
+                  'Bugs et suggestions',
+                  style: context.theme.typography.sm,
+                ),
               ),
             ),
-            FButton(
-              prefix: Icon(FIcons.mail),
-              onPress: () {},
-              style: FButtonStyle.secondary,
-              intrinsicWidth: true,
-              child: Text(
-                'Contact',
-                style: context.theme.typography.sm.copyWith(color: context.theme.colors.foreground),
+            IntrinsicWidth(
+              child: FButton(
+                prefix: Icon(FIcons.mail),
+                onPress: () {},
+                style: FButtonStyle.secondary(),
+                child: Text(
+                  'Contact',
+                  style: context.theme.typography.sm.copyWith(color: context.theme.colors.foreground),
+                ),
               ),
             ),
           ],

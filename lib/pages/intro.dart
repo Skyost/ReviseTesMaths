@@ -24,79 +24,81 @@ class IntroPage extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => AppScaffold(
-    children: [
-      Center(child: _LightBulb()),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: Text.rich(
+  Widget build(BuildContext context, WidgetRef ref) => _GradeListEagerInitialization(
+    child: AppScaffold(
+      children: [
+        Center(child: _LightBulb()),
+        Padding(
+          padding: const EdgeInsets.only(bottom: kSeparatorSize),
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: 'Révise tes '),
+                WidgetSpan(
+                  baseline: TextBaseline.alphabetic,
+                  alignment: PlaceholderAlignment.baseline,
+                  child: AnimatedGradientText(
+                    text: 'maths',
+                    duration: Duration(seconds: 10),
+                    textStyle: context.theme.typography.xl4.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                    colors: [
+                      Colors.red,
+                      Colors.orange,
+                      Colors.yellow,
+                      Colors.green,
+                      Colors.blue,
+                      Colors.purple,
+                    ],
+                  ),
+                ),
+                TextSpan(text: ' !'),
+              ],
+            ),
+            style: context.theme.typography.xl4.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: 'Révise tes '),
-              WidgetSpan(
-                baseline: TextBaseline.alphabetic,
-                alignment: PlaceholderAlignment.baseline,
-                child: AnimatedGradientText(
-                  text: 'maths',
-                  duration: Duration(seconds: 10),
-                  textStyle: context.theme.typography.xl4.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                  colors: [
-                    Colors.red,
-                    Colors.orange,
-                    Colors.yellow,
-                    Colors.green,
-                    Colors.blue,
-                    Colors.purple,
-                  ],
-                ),
+              TextSpan(
+                text: 'Bienvenue ! ',
+                style: TextStyle(fontWeight: FontWeight.bold),
               ),
-              TextSpan(text: ' !'),
+              TextSpan(
+                text:
+                    'Cette petite application, conçue et développée intégralement par un professeur de mathématiques sur son temps libre, te permettra de réviser tes mathématiques, quelque soit ta classe ou ton niveau.\n',
+              ),
+              TextSpan(text: 'Les exercices sont regroupés par chapitre et sont en accord avec les programmes de l\'Éducation Nationale.\n'),
             ],
           ),
-          style: context.theme.typography.xl4.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+        ),
+        Text(
+          'Choisis ta classe pour commencer 👇',
+          style: context.theme.typography.lg.copyWith(fontWeight: FontWeight.bold, color: context.theme.colors.primary),
           textAlign: TextAlign.center,
         ),
-      ),
-      Text.rich(
-        TextSpan(
-          children: [
-            TextSpan(
-              text: 'Bienvenue ! ',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            TextSpan(
-              text:
-                  'Cette petite application, conçue et développée intégralement par un professeur de mathématiques sur son temps libre, te permettra de réviser tes mathématiques, quelque soit ta classe ou ton niveau.\n',
-            ),
-            TextSpan(text: 'Les exercices sont regroupés par chapitre et sont en accord avec les programmes de l\'Éducation Nationale.\n'),
-          ],
+        Padding(
+          padding: const EdgeInsets.only(top: kSeparatorSize),
+          child: FButton(
+            prefix: Icon(FIcons.cornerDownRight),
+            onPress: () async {
+              Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
+              if (grade != null && context.mounted) {
+                ref.read(showIntroSettingsEntryProvider.notifier).changeValue(false);
+                ref.read(currentGradeProvider.notifier).changeGrade(grade);
+                Navigator.pop(context);
+              }
+            },
+            child: Text('Choisis ta classe'),
+          ),
         ),
-      ),
-      Text(
-        'Choisis ta classe pour commencer 👇',
-        style: context.theme.typography.lg.copyWith(fontWeight: FontWeight.bold, color: context.theme.colors.primary),
-        textAlign: TextAlign.center,
-      ),
-      Padding(
-        padding: const EdgeInsets.only(top: kSeparatorSize),
-        child: FButton(
-          prefix: Icon(FIcons.cornerDownRight),
-          onPress: () async {
-            Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
-            if (grade != null && context.mounted) {
-              ref.read(showIntroSettingsEntryProvider.notifier).changeValue(false);
-              ref.read(currentGradeProvider.notifier).changeGrade(grade);
-              Navigator.pop(context);
-            }
-          },
-          child: Text('Choisis ta classe'),
-        ),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
@@ -225,4 +227,21 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
 
   @override
   bool get wantKeepAlive => emptyLightBulb != null || filledLightBulb != null;
+}
+
+/// Eager initialization of the grade list.
+class _GradeListEagerInitialization extends ConsumerWidget {
+  /// The child widget.
+  final Widget child;
+
+  /// Creates a new eager initialization widget instance.
+  const _GradeListEagerInitialization({
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(gradeListProvider);
+    return child;
+  }
 }

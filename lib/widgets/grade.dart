@@ -6,7 +6,6 @@ import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/animations/scale_in.dart';
 
 /// A widget that displays a grade.
-/// TODO: Keep alive on list scroll
 class GradeWidget extends StatefulWidget {
   /// The grade to display.
   final Grade grade;
@@ -31,7 +30,6 @@ class GradeWidget extends StatefulWidget {
 
 /// The grade widget state.
 class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClientMixin<GradeWidget> {
-
   @override
   Widget build(BuildContext context) {
     super.build(context);

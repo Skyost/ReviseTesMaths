@@ -16,7 +16,7 @@ class ScoreBadgeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FBadge(
-    style: FBadgeStyle.secondary,
+    style: FBadgeStyle.secondary(),
     child: AnimatedFlipCounter(
       value: score.value,
       suffix: ' ${score.emoji}',

@@ -17,7 +17,16 @@ final gradeListProvider = AsyncNotifierProvider.autoDispose<GradeListNotifier, L
 /// The grades notifier.
 class GradeListNotifier extends AsyncNotifier<List<Grade>> {
   @override
-  FutureOr<List<Grade>> build() async {
+  FutureOr<List<Grade>> build() => _getGrades();
+
+  /// Refreshes the grades.
+  Future<void> refreshGrades() async {
+    List<Grade> grades = await _getGrades();
+    state = AsyncData(grades);
+  }
+
+  /// Queries the grades.
+  Future<List<Grade>> _getGrades() async {
     http.Response response = await http.get(Uri.parse(kApiUrl));
     if (response.statusCode != 200) {
       return [];

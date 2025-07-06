@@ -60,10 +60,12 @@ class SettingsPage extends ConsumerWidget {
         child: Align(
           alignment: Alignment.centerRight,
           child: GestureDetector(
-            onTap: () => showAdaptiveDialog(
+            onTap: () => showFDialog(
               context: context,
               // TODO: Fix dialog overflow
-              builder: (context) => FDialog(
+              builder: (context, style, animation) => FDialog(
+                style: style.call,
+                animation: animation,
                 direction: Axis.horizontal,
                 title: const Text('Pastilles de mémorisation'),
                 body: Text.rich(
@@ -169,8 +171,8 @@ class _CheckboxSettingsTile<T extends SettingsEntry<bool>> extends ConsumerWidge
       title: title,
       subtitle: subtitle,
       onPress: () => changeValue(ref, value.value),
-      prefixIcon: Icon(icon),
-      suffixIcon: FSwitch(
+      prefix: Icon(icon),
+      suffix: FSwitch(
         value: value.value == true,
         onChange: (value) => changeValue(ref, value),
       ),
@@ -200,11 +202,11 @@ class _ChangeThemeTileState extends ConsumerState<_ChangeThemeTile> with SingleT
       menuAnchor: Alignment.topRight,
       childAnchor: Alignment.bottomRight,
       menu: [
-        FTileGroup(
+        FItemGroup(
           children: [
             for (ThemeMode themeMode in ThemeMode.values)
-              FTile(
-                prefixIcon: Icon(themeModeToIcon(themeMode)),
+              FItem(
+                prefix: Icon(themeModeToIcon(themeMode)),
                 title: Text(themeModeToString(themeMode)),
                 onPress: () => changeThemeMode(themeMode),
               ),
@@ -215,8 +217,8 @@ class _ChangeThemeTileState extends ConsumerState<_ChangeThemeTile> with SingleT
         enabled: theme is AsyncData<ThemeMode>,
         title: Text('Thème de l\'application'),
         subtitle: Text(themeModeToString(theme.value)),
-        prefixIcon: Icon(themeModeToIcon(theme.value)),
-        suffixIcon: Icon(FIcons.chevronDown),
+        prefix: Icon(themeModeToIcon(theme.value)),
+        suffix: Icon(FIcons.chevronDown),
         onPress: controller.toggle,
       ),
     );

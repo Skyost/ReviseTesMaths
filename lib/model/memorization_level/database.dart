@@ -58,7 +58,7 @@ class MemorizationLevelDatabase extends _$MemorizationLevelDatabase {
 }
 
 /// The memorization level database provider.
-final memorizationLevelDatabaseProvider = NotifierProvider.autoDispose<MemorizationLevelDatabaseNotifier, MemorizationLevelDatabase>(MemorizationLevelDatabaseNotifier.new);
+final memorizationLevelDatabaseProvider = NotifierProvider<MemorizationLevelDatabaseNotifier, MemorizationLevelDatabase>(MemorizationLevelDatabaseNotifier.new);
 
 /// The memorization level database notifier.
 class MemorizationLevelDatabaseNotifier extends Notifier<MemorizationLevelDatabase> {
@@ -66,7 +66,6 @@ class MemorizationLevelDatabaseNotifier extends Notifier<MemorizationLevelDataba
   MemorizationLevelDatabase build() {
     MemorizationLevelDatabase storage = MemorizationLevelDatabase();
     ref.onDispose(storage.close);
-    ref.cacheFor(const Duration(seconds: 1));
     return storage;
   }
 

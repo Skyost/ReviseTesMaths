@@ -1,6 +1,4 @@
-import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
@@ -68,54 +66,19 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) => AppScaffold(
     header: _Header(),
-    scrollableWidgetBuilder: (children) => CustomRefreshIndicator(
+    scrollableWidgetBuilder: scrollableWidgetWithRefreshIndicator(
       onRefresh: refresh,
-      builder: (context, child, controller) {
-        double iconSize = 30;
-        return Stack(
-          alignment: Alignment.center,
-          children: [
-            if (!controller.isIdle)
-              Positioned(
-                top: 35 * controller.value,
-                left: kListPadding.left,
-                right: kListPadding.right,
-                child: controller.isLoading
-                    ? FProgress.circularIcon(
-                        style: IconThemeData.fallback().copyWith(size: iconSize),
-                      )
-                    : Icon(
-                        FIcons.loaderCircle,
-                        size: iconSize,
-                      ),
-              ),
-            Transform.translate(
-              offset: Offset(0, 3 * iconSize * controller.value),
-              child: child,
-            ),
-          ],
-        );
-      },
-      child: ScrollConfiguration(
-        behavior: _ScrollBehavior(),
-        child: ListView(
-          padding: kListPadding,
-          children: children,
-        ),
-      ),
     ),
-    children: createBodyWidgets(ref),
+    children: buildAppScaffoldChildrenFromAsyncValue(
+      context: context,
+      value: ref.watch(chapterListProvider),
+      builder: (context, chapters) => createBodyWidgets(chapters),
+      onRetryPressed: refresh,
+    ),
   );
 
   /// Creates the body widgets.
-  List<Widget> createBodyWidgets(WidgetRef ref) {
-    AsyncValue<List<Chapter>> chapters = ref.watch(chapterListProvider);
-    if (chapters.hasError) {
-      return [Text(chapters.error.toString())];
-    }
-    if (chapters.isLoading) {
-      return const [FProgress.circularIcon()];
-    }
+  List<Widget> createBodyWidgets(List<Chapter> chapters) {
     bool enableMemorizationChips = ref.watch(enableMemorizationChipsSettingsEntryProvider).value == true;
     Map<String, MemorizationLevel>? memorizationLevels = enableMemorizationChips ? ref.watch(currentGradeMemorizationLevelProvider).value : null;
     return [
@@ -146,15 +109,15 @@ class _HomePageState extends ConsumerState<HomePage> {
           ),
         ),
       ),
-      if (chapters.value!.isNotEmpty)
+      if (chapters.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
           child: FTileGroup(
             label: Text('Entraînement spécifique'),
             children: [
-              for (Chapter chapter in chapters.value!)
+              for (Chapter chapter in chapters)
                 FTile(
-                  prefixIcon: Icon(
+                  prefix: Icon(
                     IconData(
                       chapter.iconCodePoint,
                       fontFamily: 'ForuiLucideIcons',
@@ -165,7 +128,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   details: MemorizationChipWidget.fromMemorizationLevel(
                     memorizationLevel: memorizationLevels?.of(chapter),
                   ),
-                  suffixIcon: Icon(FIcons.chevronRight),
+                  suffix: Icon(FIcons.chevronRight),
                   onPress: isLoading
                       ? null
                       : () => Navigator.pushNamed(
@@ -183,9 +146,9 @@ class _HomePageState extends ConsumerState<HomePage> {
           label: Text('Entraînement général'),
           children: [
             FTile(
-              prefixIcon: Icon(FIcons.plus),
+              prefix: Icon(FIcons.plus),
               title: const Text('Calcul mental'),
-              suffixIcon: Icon(FIcons.chevronRight),
+              suffix: Icon(FIcons.chevronRight),
               onPress: isLoading
                   ? null
                   : () async {
@@ -227,23 +190,23 @@ class _HomePageState extends ConsumerState<HomePage> {
           label: Text('Paramètres'),
           children: [
             FTile(
-              prefixIcon: Icon(FIcons.settings),
+              prefix: Icon(FIcons.settings),
               title: const Text('Paramètres de l\'application'),
-              suffixIcon: Icon(FIcons.chevronRight),
+              suffix: Icon(FIcons.chevronRight),
               onPress: isLoading ? null : () => Navigator.pushNamed(context, SettingsPage.routeName),
             ),
             FTile(
-              prefixIcon: Icon(FIcons.messageCircleQuestion),
+              prefix: Icon(FIcons.messageCircleQuestionMark),
               title: const Text('Questions personnalisées'),
-              suffixIcon: FBadge(
+              suffix: FBadge(
                 child: Text('Bientôt !'),
               ),
               onPress: isLoading ? null : null,
             ),
             FTile(
-              prefixIcon: Icon(FIcons.smartphone),
+              prefix: Icon(FIcons.smartphone),
               title: const Text('À propos'),
-              suffixIcon: Icon(FIcons.chevronRight),
+              suffix: Icon(FIcons.chevronRight),
               onPress: isLoading ? null : () => Navigator.pushNamed(context, AboutPage.routeName),
             ),
           ],
@@ -252,21 +215,21 @@ class _HomePageState extends ConsumerState<HomePage> {
       FAlert(
         title: const Text('Version bêta'),
         subtitle: const Text('Cette application est encore en version bêta, ce qui signifie que des bugs peuvent survenir. N\'hésitez pas à les signaler !'),
-        style: FAlertStyle.destructive,
+        style: FAlertStyle.destructive(),
       ),
     ];
   }
 
   /// Refreshes the current grade.
   Future<void> refresh() async {
-    // TODO: try-catch
     Grade? grade = await ref.read(currentGradeProvider.future);
+    if (!mounted) {
+      return;
+    }
     if (grade == null) {
-      if (mounted) {
-        grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
-        if (grade != null) {
-          ref.read(currentGradeProvider.notifier).changeGrade(grade);
-        }
+      grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
+      if (grade != null) {
+        ref.read(currentGradeProvider.notifier).changeGrade(grade);
       }
       return;
     }
@@ -402,15 +365,4 @@ class _LastRevisionDateText extends ConsumerWidget {
       },
     );
   }
-}
-
-/// Allows to display a refresh indicator on desktop platforms as well.
-class _ScrollBehavior extends MaterialScrollBehavior {
-  @override
-  Set<PointerDeviceKind> get dragDevices => kDebugMode
-      ? {
-          PointerDeviceKind.touch,
-          PointerDeviceKind.mouse,
-        }
-      : super.dragDevices;
 }

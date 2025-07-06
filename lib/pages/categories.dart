@@ -62,35 +62,35 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
         children: [
           FTile(
             enabled: !isLoading,
-            prefixIcon: Icon(FIcons.clock),
+            prefix: Icon(FIcons.clock),
             title: Text('Questions rapides'),
             subtitle: Text(
               'Faire une série de questions rapides, destinées à la mémorisation et à la compréhension des bases du chapitre.',
               maxLines: 3,
             ),
-            suffixIcon: Icon(FIcons.chevronRight),
+            suffix: Icon(FIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.quick),
           ),
           FTile(
             enabled: !isLoading,
-            prefixIcon: Icon(FIcons.messageCircleQuestion),
+            prefix: Icon(FIcons.messageCircleQuestionMark),
             title: Text('Questions normales'),
             subtitle: Text(
               'Faire des questions classiques mais plus longues, pour une compréhension approfondie des notions.',
               maxLines: 3,
             ),
-            suffixIcon: Icon(FIcons.chevronRight),
+            suffix: Icon(FIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.normal),
           ),
           FTile(
             enabled: !isLoading,
-            prefixIcon: Icon(FIcons.blend),
+            prefix: Icon(FIcons.blend),
             title: Text('Mixte'),
             subtitle: Text(
               'Le meilleur des deux mondes !',
               maxLines: 3,
             ),
-            suffixIcon: Icon(FIcons.chevronRight),
+            suffix: Icon(FIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.mixed),
           ),
         ],
