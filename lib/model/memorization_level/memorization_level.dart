@@ -12,12 +12,23 @@ final currentGradeMemorizationLevelProvider = AsyncNotifierProvider.autoDispose<
 class CurrentGradeMemorizationLevelNotifier extends AsyncNotifier<Map<String, MemorizationLevel>> {
   @override
   FutureOr<Map<String, MemorizationLevel>> build() async {
-    Grade? grade = await ref.watch(currentGradeProvider.future);
+    Grade? grade = ref.watch(currentGradeProvider).value;
     if (grade == null) {
       return {};
     }
     MemorizationLevelDatabase database = ref.watch(memorizationLevelDatabaseProvider);
-    StreamSubscription subscription = database.watchMemorizationLevels(grade.id).listen((value) => state = AsyncData(value.toMap()));
+    StreamSubscription subscription =
+        database
+            .watchMemorizationLevels(grade.id)
+            .listen(
+              (value) => state = AsyncData(value.toMap()),
+            )
+          ..onError(
+            (error, stackTrace) => state = AsyncError(
+              error,
+              stackTrace,
+            ),
+          );
     ref.onDispose(subscription.cancel);
     return (await database.listMemorizationLevels(grade.id)).toMap();
   }

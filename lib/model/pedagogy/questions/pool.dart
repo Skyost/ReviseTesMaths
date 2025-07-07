@@ -11,16 +11,18 @@ typedef QuestionCountParams = ({String? chapterId, QuestionCategory? category});
 
 /// The question count provider.
 final questionCountProvider = FutureProvider.autoDispose.family<int, QuestionCountParams>((ref, params) async {
-  List<ChapterQuestion> questions = await ref.watch(
-    questionPoolProvider(
-      (
-        chapterId: params.chapterId,
-        category: params.category,
-        count: null,
-      ),
-    ).future,
-  );
-  return questions.length;
+  List<ChapterQuestion>? questions = ref
+      .watch(
+        questionPoolProvider(
+          (
+            chapterId: params.chapterId,
+            category: params.category,
+            count: null,
+          ),
+        ),
+      )
+      .value;
+  return questions?.length ?? 0;
 });
 
 /// Allows to pass some parameters to the question pool provider.
@@ -35,13 +37,22 @@ class QuestionPool extends FamilyAsyncNotifier<List<ChapterQuestion>, QuestionPo
   FutureOr<List<ChapterQuestion>> build(QuestionPoolParams params) async {
     QuestionDatabase database = ref.watch(questionDatabaseProvider);
 
-    StreamSubscription subscription = database
-        .watchQuestions(
-          chapterId: params.chapterId,
-          category: params.category,
-          limit: params.count,
-        )
-        .listen((value) => state = AsyncData(value));
+    StreamSubscription subscription =
+        database
+            .watchQuestions(
+              chapterId: params.chapterId,
+              category: params.category,
+              limit: params.count,
+            )
+            .listen(
+              (value) => state = AsyncData(value),
+            )
+          ..onError(
+            (error, stackTrace) => state = AsyncError(
+              error,
+              stackTrace,
+            ),
+          );
     ref.onDispose(subscription.cancel);
     return await database.listQuestions(
       chapterId: params.chapterId,

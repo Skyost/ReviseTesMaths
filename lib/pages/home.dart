@@ -56,10 +56,8 @@ class _HomePageState extends ConsumerState<HomePage> {
       if (showIntro && mounted) {
         Navigator.pushNamed(context, IntroPage.routeName);
       }
-      bool refreshCurrentGrade = /* kDebugMode || */ (await ref.read(autoRefreshCurrentGradeSettingsEntryProvider.future));
-      if (refreshCurrentGrade && mounted) {
-        await refresh();
-      }
+      ref.listenManual(currentGradeProvider, onGradeChange);
+      await refreshGrade();
     });
   }
 
@@ -67,13 +65,13 @@ class _HomePageState extends ConsumerState<HomePage> {
   Widget build(BuildContext context) => AppScaffold(
     header: _Header(),
     scrollableWidgetBuilder: scrollableWidgetWithRefreshIndicator(
-      onRefresh: refresh,
+      onRefresh: refreshGrade,
     ),
     children: buildAppScaffoldChildrenFromAsyncValue(
       context: context,
       value: ref.watch(chapterListProvider),
       builder: (context, chapters) => createBodyWidgets(chapters),
-      onRetryPressed: refresh,
+      onRetryPressed: refreshGrade,
     ),
   );
 
@@ -220,20 +218,36 @@ class _HomePageState extends ConsumerState<HomePage> {
     ];
   }
 
+  /// Handles the grade change.
+  void onGradeChange(AsyncValue<Grade?>? previous, AsyncValue<Grade?> next) {
+    if (next is! AsyncData<Grade?> || next.value != null) {
+      return;
+    }
+    promptAndChangeGrade();
+  }
+
   /// Refreshes the current grade.
-  Future<void> refresh() async {
+  Future<void> refreshGrade() async {
     Grade? grade = await ref.read(currentGradeProvider.future);
+    if (grade == null) {
+      promptAndChangeGrade();
+      return;
+    }
+    bool refreshCurrentGrade = /* kDebugMode || */ (await ref.read(autoRefreshCurrentGradeSettingsEntryProvider.future));
+    if (refreshCurrentGrade) {
+      await ref.read(currentGradeProvider.notifier).refreshGrade();
+    }
+  }
+
+  /// Prompts the user to change the grade.
+  Future<void> promptAndChangeGrade() async {
     if (!mounted) {
       return;
     }
+    Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
     if (grade == null) {
-      grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
-      if (grade != null) {
-        ref.read(currentGradeProvider.notifier).changeGrade(grade);
-      }
-      return;
+      await ref.read(currentGradeProvider.notifier).changeGrade(grade!);
     }
-    await ref.read(currentGradeProvider.notifier).refreshGrade();
   }
 }
 
@@ -264,42 +278,34 @@ class _Header extends ConsumerWidget {
 class _CurrentGrade extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    AsyncValue<Grade?> grade = ref.watch(currentGradeProvider);
-    return switch (grade) {
-      AsyncData(:final value) =>
-        value == null
-            ? Padding(
-                padding: const EdgeInsets.only(bottom: kSeparatorSize),
-                child: FProgress(),
-              )
-            : FCard(
-                image: GradeWidget(
-                  grade: value,
-                ),
-                title: Text(value.name),
-                subtitle: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _LastSynchronizationDateText(),
-                    _LastRevisionDateText(),
-                  ],
-                ),
-                child: FutureBuilder(
-                  future: canLaunchUrl(value.mesCoursDeMathsLink),
-                  builder: (context, asyncSnapshot) => Padding(
-                    padding: const EdgeInsets.only(top: kSeparatorSize),
-                    child: FButton(
-                      prefix: Icon(FIcons.book),
-                      onPress: asyncSnapshot.data == true ? () => launchUrl(value.mesCoursDeMathsLink) : null,
-                      child: Text('Voir sur mes-cours-de-maths.fr'),
-                    ),
-                  ),
+    Grade? grade = ref.watch(currentGradeProvider).value;
+    return grade == null
+        ? SizedBox.shrink()
+        : FCard(
+            image: GradeWidget(
+              grade: grade,
+            ),
+            title: Text(grade.name),
+            subtitle: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _LastSynchronizationDateText(),
+                _LastRevisionDateText(),
+              ],
+            ),
+            child: FutureBuilder(
+              future: canLaunchUrl(grade.mesCoursDeMathsLink),
+              builder: (context, asyncSnapshot) => Padding(
+                padding: const EdgeInsets.only(top: kSeparatorSize),
+                child: FButton(
+                  prefix: Icon(FIcons.book),
+                  onPress: asyncSnapshot.data == true ? () => launchUrl(grade.mesCoursDeMathsLink) : null,
+                  child: Text('Voir sur mes-cours-de-maths.fr'),
                 ),
               ),
-      AsyncLoading() => const FProgress.circularIcon(),
-      AsyncError(:final error) => Text(error.toString()),
-    };
+            ),
+          );
   }
 }
 

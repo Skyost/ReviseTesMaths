@@ -11,13 +11,13 @@ import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 
 /// The chapters provider.
-final chapterListProvider = AsyncNotifierProvider.autoDispose<ChapterListNotifier, List<Chapter>>(ChapterListNotifier.new);
+final chapterListProvider = AsyncNotifierProvider<ChapterListNotifier, List<Chapter>>(ChapterListNotifier.new);
 
 /// The chapters notifier.
 class ChapterListNotifier extends AsyncNotifier<List<Chapter>> {
   @override
   FutureOr<List<Chapter>> build() async {
-    Grade? grade = await ref.watch(currentGradeProvider.future);
+    Grade? grade = ref.watch(currentGradeProvider).value;
     if (grade == null) {
       return [];
     }
