@@ -32,6 +32,8 @@ jobs:
           token: ${{ secrets.QUESTIONS_PERSONAL_ACCESS_TOKEN }}
       - name: Compile questions ⚙️
         run: dart run revise_tes_maths:compile_questions
+      - name: Remove .gitignore 🚮
+        run: rm -f .gitignore
       - name: Deploy to Github Pages 🚀
         uses: JamesIves/github-pages-deploy-action@v4
         with:
