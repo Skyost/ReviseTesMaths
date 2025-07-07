@@ -65,7 +65,7 @@ String _compileGrade(File gradeFile, Directory destinationDirectory, List<String
   yaml.YamlMap gradeData = yaml.loadYaml(gradeFile.readAsStringSync());
   File targetGradeFile = File(path.join(destinationDirectory.path, 'index.json'));
   targetGradeFile.writeAsStringSync(jsonEncode({
-    'id': path.basename(destinationDirectory.path),
+    'id': grade,
     'name': gradeData['name'],
     'short': gradeData['short'],
     'chapters': chaptersUrl,
@@ -79,11 +79,12 @@ String _compileGrade(File gradeFile, Directory destinationDirectory, List<String
 /// Compiles a chapter.
 String _compileChapter(File chapterFile, Directory destinationDirectory, List<String> questions) {
   stdout.writeln('Compiling chapter ${chapterFile.path} to ${destinationDirectory.path}...');
+  String chapter = path.basename(destinationDirectory.path);
 
   yaml.YamlMap chapterData = yaml.loadYaml(chapterFile.readAsStringSync());
   File targetChapterFile = File(path.join(destinationDirectory.path, 'index.json'));
   targetChapterFile.writeAsStringSync(jsonEncode({
-    'id': path.basename(destinationDirectory.path),
+    'id': chapter,
     'name': chapterData['name'],
     'icon': chapterData['icon'],
     'questions': questions,
@@ -91,7 +92,6 @@ String _compileChapter(File chapterFile, Directory destinationDirectory, List<St
 
   stdout.writeln('Done.');
 
-  String chapter = path.basename(destinationDirectory.path);
   String grade = path.basename(path.dirname(destinationDirectory.path));
   return '/$grade/$chapter';
 }
@@ -106,8 +106,8 @@ String _compileQuestion(File questionFile, Directory destinationDirectory) {
 
   stdout.writeln('Done.');
 
-  String question = path.basename(questionFile.path);
-  String chapter = path.basename(path.dirname(destinationDirectory.path));
-  String grade = path.basename(path.dirname(path.dirname(destinationDirectory.path)));
-  return '/$grade/$chapter/$question';
+  String question = path.basenameWithoutExtension(questionFile.path);
+  String chapter = path.basename(path.dirname(questionFile.path));
+  String grade = path.basename(path.dirname(path.dirname(questionFile.path)));
+  return '/$grade/$chapter/$question.json';
 }
