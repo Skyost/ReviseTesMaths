@@ -139,7 +139,7 @@ class AssociationQuestion extends ChapterQuestion {
         ),
         text: json['text'],
         verifyScript: json['verifyScript'],
-        associations: json['associations'],
+        associations: json['associations'].cast<String, String>(),
       );
 
   @override
@@ -185,7 +185,7 @@ class InputQuestion extends ChapterQuestion {
         ),
         text: json['text'],
         verifyScript: json['verifyScript'],
-        answer: json['answer'],
+        answer: json['answer'].toString(),
       );
 
   @override

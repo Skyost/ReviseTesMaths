@@ -71,82 +71,112 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
     controller: widget.scrollController,
     padding: kListPadding,
     shrinkWrap: true,
-    children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: Text(
-          'Paramètres de la série',
-          style: context.theme.typography.xl2.copyWith(
-            fontWeight: FontWeight.bold,
-            color: context.theme.colors.foreground,
-            height: 1.5,
-          ),
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: _QuestionCountTile(
-          slider: settings is MentalCalculationQuestionListSettings,
-          initial: settings.count,
-          max: widget.maxQuestionCount,
-          onChange: changeNumberOfQuestions,
-        ),
-      ),
-      if (settings is MentalCalculationQuestionListSettings) ...[
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: _OperationsTile(
-            value: (settings as MentalCalculationQuestionListSettings).operations,
-            onChange: changeOperations,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: _NumberSizesTile(
-            value: (settings as MentalCalculationQuestionListSettings).numberSizes,
-            onChange: changeNumberSizes,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: FTile(
-            title: const Text('Nombres négatifs'),
-            prefix: Icon(FIcons.minus),
-            subtitle: Text('Inclure des nombres et des résultats négatifs'),
-            suffix: FSwitch(
-              value: (settings as MentalCalculationQuestionListSettings).allowNegatives,
-              onChange: toggleNegatives,
-            ),
-            onPress: toggleNegatives,
-          ),
-        ),
-      ],
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: settings is MentalCalculationQuestionListSettings
-            ? FTile(
-                title: const Text('Chronomètre'),
-                prefix: Icon(FIcons.clock),
-                subtitle: Text('Chronométrer la série de questions'),
-                suffix: FSwitch(
-                  value: settings.chronometer,
-                  onChange: toggleChronometer,
+    children: widget.maxQuestionCount == 0
+        ? [
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize),
+              child: Text(
+                'Pas de questions disponibles',
+                style: context.theme.typography.xl2.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: context.theme.colors.foreground,
+                  height: 1.5,
                 ),
-                onPress: toggleChronometer,
-              )
-            : FSwitch(
-                label: Text('Chronomètre'),
-                description: Text('Chronométrer la série de questions'),
-                value: settings.chronometer,
-                onChange: toggleChronometer,
               ),
-      ),
-      FButton(
-        prefix: Icon(FIcons.check),
-        onPress: () => Navigator.pop(context, settings),
-        child: Text('C\'est parti !'),
-      ),
-    ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
+              child: Text(
+                'Malheureusement, il n\'y a pas de questions de ce type disponibles pour ce chapitre 🥺\nN\'hésitez pas à faire part de vos suggestions via le bouton ci-dessous !',
+                style: context.theme.typography.base.copyWith(
+                  color: context.theme.colors.mutedForeground,
+                ),
+              ),
+            ),
+            FButton(
+              onPress: () {
+                // TODO
+              },
+              prefix: Icon(FIcons.github),
+              child: const Text('Proposer une question'),
+            ),
+          ]
+        : [
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize),
+              child: Text(
+                'Paramètres de la série',
+                style: context.theme.typography.xl2.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: context.theme.colors.foreground,
+                  height: 1.5,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize),
+              child: _QuestionCountTile(
+                slider: settings is MentalCalculationQuestionListSettings,
+                initial: settings.count,
+                max: widget.maxQuestionCount,
+                onChange: changeNumberOfQuestions,
+              ),
+            ),
+            if (settings is MentalCalculationQuestionListSettings) ...[
+              Padding(
+                padding: const EdgeInsets.only(bottom: kSeparatorSize),
+                child: _OperationsTile(
+                  value: (settings as MentalCalculationQuestionListSettings).operations,
+                  onChange: changeOperations,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: kSeparatorSize),
+                child: _NumberSizesTile(
+                  value: (settings as MentalCalculationQuestionListSettings).numberSizes,
+                  onChange: changeNumberSizes,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: kSeparatorSize),
+                child: FTile(
+                  title: const Text('Nombres négatifs'),
+                  prefix: Icon(FIcons.minus),
+                  subtitle: Text('Inclure des nombres et des résultats négatifs'),
+                  suffix: FSwitch(
+                    value: (settings as MentalCalculationQuestionListSettings).allowNegatives,
+                    onChange: toggleNegatives,
+                  ),
+                  onPress: toggleNegatives,
+                ),
+              ),
+            ],
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
+              child: settings is MentalCalculationQuestionListSettings
+                  ? FTile(
+                      title: const Text('Chronomètre'),
+                      prefix: Icon(FIcons.clock),
+                      subtitle: Text('Chronométrer la série de questions'),
+                      suffix: FSwitch(
+                        value: settings.chronometer,
+                        onChange: toggleChronometer,
+                      ),
+                      onPress: toggleChronometer,
+                    )
+                  : FSwitch(
+                      label: Text('Chronomètre'),
+                      description: Text('Chronométrer la série de questions'),
+                      value: settings.chronometer,
+                      onChange: toggleChronometer,
+                    ),
+            ),
+            FButton(
+              prefix: Icon(FIcons.check),
+              onPress: () => Navigator.pop(context, settings),
+              child: Text('C\'est parti !'),
+            ),
+          ],
   );
 
   /// Changes the number of questions to generate.

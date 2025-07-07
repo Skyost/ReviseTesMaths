@@ -11,17 +11,15 @@ typedef QuestionCountParams = ({String? chapterId, QuestionCategory? category});
 
 /// The question count provider.
 final questionCountProvider = FutureProvider.autoDispose.family<int, QuestionCountParams>((ref, params) async {
-  List<ChapterQuestion>? questions = ref
-      .watch(
-        questionPoolProvider(
-          (
-            chapterId: params.chapterId,
-            category: params.category,
-            count: null,
-          ),
-        ),
-      )
-      .value;
+  List<ChapterQuestion>? questions = await ref.watch(
+    questionPoolProvider(
+      (
+        chapterId: params.chapterId,
+        category: params.category,
+        count: null,
+      ),
+    ).future,
+  );
   return questions?.length ?? 0;
 });
 
