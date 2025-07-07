@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
@@ -25,21 +26,7 @@ abstract class QuestionContext<T> {
   });
 
   /// Verifies if the answer is correct.
-  /// Uses either the [verifyScript] if not null or the [_verify] method.
-  Future<bool> verify(T? answer) async {
-    if (answer == null) {
-      return false;
-    }
-    if (question.verifyScript != null) {
-      jsRuntime.evaluate('let answer = $answer;');
-      return jsRuntime.evaluate(question.verifyScript!).stringResult == 'true';
-    } else {
-      return verifyWithoutScript(answer);
-    }
-  }
-
-  /// Verifies if the answer is correct.
-  bool verifyWithoutScript(T answer) => false;
+  FutureOr<bool> verify(T answer);
 }
 
 /// Represents a chapter question context.
@@ -54,12 +41,12 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
   /// Creates a new chapter question context instance from a given [question].
   factory ChapterQuestionContext(ChapterQuestion question) {
     JavascriptRuntime jsRuntime = getJavascriptRuntime();
-    jsRuntime.evaluate("""
+    jsRuntime.evaluate('''
       let mustaches = [];
-      function randint(min, max) {
+      function randint(min, max, mustaches?) {
         return Math.floor(Math.random() * (max - min + 1)) + min;
       }
-    """);
+    ''');
     ParseResult parsedText = ParseResult.parse(jsRuntime, question.text);
     for (int i = 0; i < parsedText.mustaches.length; i++) {
       jsRuntime.evaluate('mustaches[$i] = ${parsedText.mustaches[i]};');
@@ -74,6 +61,12 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
 
   @override
   ChapterQuestion get question => super.question as ChapterQuestion;
+
+  /// Verifies the answer with the [verifyScript].
+  Future<bool> _verifyWithScript(T answer) async {
+    jsRuntime.evaluate('let answer = $answer;');
+    return jsRuntime.evaluate(question.verifyScript ?? 'false').stringResult == 'true';
+  }
 }
 
 /// Represents a choice question context.
@@ -120,7 +113,12 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
   ChoiceQuestion get question => super.question as ChoiceQuestion;
 
   @override
-  bool verifyWithoutScript(Set<int> answer) => setEquals(targetChoices, SplayTreeSet.of(answer));
+  FutureOr<bool> verify(Set<int> answer) async {
+    if (question.shouldVerifyWithScript) {
+      return await _verifyWithScript(answer);
+    }
+    return setEquals(targetChoices, SplayTreeSet.of(answer));
+  }
 }
 
 /// Represents an association question context.
@@ -177,7 +175,12 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
   AssociationQuestion get question => super.question as AssociationQuestion;
 
   @override
-  bool verifyWithoutScript(Map<int, int> answer) => mapEquals(targetAssociations, SplayTreeMap.of(answer));
+  FutureOr<bool> verify(Map<int, int> answer) async {
+    if (question.shouldVerifyWithScript) {
+      return await _verifyWithScript(answer);
+    }
+    return mapEquals(targetAssociations, SplayTreeMap.of(answer));
+  }
 }
 
 /// Represents an input question context.
@@ -212,7 +215,12 @@ class InputQuestionContext extends ChapterQuestionContext<String> {
   InputQuestion get question => super.question as InputQuestion;
 
   @override
-  bool verifyWithoutScript(String answer) => parsedAnswer.unwrappedString == jsRuntime.evaluate(answer).stringResult;
+  FutureOr<bool> verify(String answer) async {
+    if (question.shouldVerifyWithScript) {
+      return await _verifyWithScript(answer);
+    }
+    return parsedAnswer.unwrappedString == jsRuntime.evaluate(answer).stringResult;
+  }
 }
 
 /// Represents a parsed result.

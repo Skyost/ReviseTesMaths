@@ -1,10 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as path;
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/utils/database.dart';
@@ -44,30 +42,55 @@ class QuestionDatabase extends _$QuestionDatabase {
   @override
   int get schemaVersion => 1;
 
-  /// Lists all questions.
-  Future<List<ChapterQuestion>> listQuestions({int? limit}) async {
-    List<_DriftQuestion> list = await _listDriftQuestions(limit: limit);
-    List<ChapterQuestion> questions = [];
-    for (_DriftQuestion driftQuestion in list) {
-      ChapterQuestion? question = driftQuestion.asQuestion;
-      if (question != null) {
-        questions.add(question);
-      }
-    }
-    return questions;
-  }
+  /// Watches all questions.
+  Stream<List<ChapterQuestion>> watchQuestions({
+    String? chapterId,
+    QuestionCategory? category,
+    int? limit,
+  }) => _queryQuestions(
+    chapterId: chapterId,
+    category: category,
+    limit: limit,
+  ).watch();
 
-  /// List the Drift questions.
-  Future<List<_DriftQuestion>> _listDriftQuestions({int? limit}) async {
-    SimpleSelectStatement<$QuestionTableTable, _DriftQuestion> query = select(questionTable) /*..orderBy([(table) => OrderingTerm(expression: table.questionText)])*/;
+  /// Lists all questions.
+  Future<List<ChapterQuestion>> listQuestions({
+    String? chapterId,
+    QuestionCategory? category,
+    int? limit,
+  }) => _queryQuestions(
+    chapterId: chapterId,
+    category: category,
+    limit: limit,
+  ).get();
+
+  /// Queries all questions.
+  Selectable<ChapterQuestion> _queryQuestions({
+    String? chapterId,
+    QuestionCategory? category,
+    int? limit,
+  }) {
+    SimpleSelectStatement<$QuestionTableTable, _DriftQuestion> query = select(questionTable);
+    query = query
+      ..where(
+        (question) => question.type.isIn(
+          [ChoiceQuestion.type, AssociationQuestion.type, InputQuestion.type],
+        ),
+      );
+    if (chapterId != null) {
+      query = query..where((question) => question.chapterId.equals(chapterId));
+    }
+    if (category != null) {
+      query = query..where((question) => question.category.equals(category.name));
+    }
     if (limit != null) {
       query = query..limit(limit);
     }
-    return await query.get();
+    return query.map((question) => question.asQuestion);
   }
 
   /// Updates the questions.
-  Future<void> _updateQuestions(List<ChapterQuestion> questions) async {
+  Future<void> updateQuestions(List<ChapterQuestion> questions) async {
     await delete(questionTable).go();
     await batch((batch) {
       batch.insertAll(
@@ -78,38 +101,14 @@ class QuestionDatabase extends _$QuestionDatabase {
       );
     });
   }
-
-  /// Returns the last modification date of the database.
-  Future<DateTime?> getLastModificationDate() async {
-    Directory directory = await SqliteUtils.getDatabasesDirectory();
-    String filename = SqliteUtils.getDatabaseFilename(_kDbFileName);
-    File file = File(path.join(directory.path, '$filename.sqlite'));
-    if (await file.exists()) {
-      DateTime lastModified = await file.lastModified();
-      return lastModified;
-    }
-    return null;
-  }
 }
 
 /// The question database provider.
-final questionDatabaseProvider = NotifierProvider<QuestionDatabaseNotifier, QuestionDatabase>(QuestionDatabaseNotifier.new);
-
-/// The question database notifier.
-class QuestionDatabaseNotifier extends Notifier<QuestionDatabase> {
-  @override
-  QuestionDatabase build() {
-    QuestionDatabase storage = QuestionDatabase();
-    ref.onDispose(storage.close);
-    return storage;
-  }
-
-  /// Updates the questions.
-  Future<void> updateStoredQuestions(List<ChapterQuestion> questions) async {
-    await state._updateQuestions(questions);
-    ref.invalidateSelf();
-  }
-}
+final questionDatabaseProvider = Provider<QuestionDatabase>((ref) {
+  QuestionDatabase storage = QuestionDatabase();
+  ref.onDispose(storage.close);
+  return storage;
+});
 
 /// Allows to use JSON maps with Drift.
 class _JsonMapTypeConverter extends TypeConverter<Map<String, dynamic>, String> {
@@ -123,7 +122,7 @@ class _JsonMapTypeConverter extends TypeConverter<Map<String, dynamic>, String> 
 /// Contains some useful methods from the generated [_DriftQuestion] class.
 extension _ReviseTesMaths on _DriftQuestion {
   /// Converts this instance to a [Question].
-  ChapterQuestion? get asQuestion => switch (type) {
+  ChapterQuestion get asQuestion => switch (type) {
     ChoiceQuestion.type => ChoiceQuestion(
       chapterId: chapterId,
       category: category,
@@ -146,7 +145,7 @@ extension _ReviseTesMaths on _DriftQuestion {
       verifyScript: verifyScript,
       answer: data['answer'],
     ),
-    _ => null,
+    _ => throw Exception('Unknown question type: $type.'),
   };
 }
 

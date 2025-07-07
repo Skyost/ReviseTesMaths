@@ -32,49 +32,31 @@ class MemorizationLevelDatabase extends _$MemorizationLevelDatabase {
   @override
   int get schemaVersion => 1;
 
-  /// Lists all memorization levels.
-  Future<List<MemorizationLevel>> listMemorizationLevels(String gradeId, {int? limit}) async {
-    List<_DriftMemorizationLevel> list = await _listMemorizationLevels(gradeId, limit: limit);
-    return [
-      for (_DriftMemorizationLevel driftMemorizationLevel in list) driftMemorizationLevel.asMemorizationLevel,
-    ];
-  }
+  /// Watches all memorization levels.
+  Stream<List<MemorizationLevel>> watchMemorizationLevels(String gradeId) => _queryMemorizationLevels(gradeId).watch();
 
-  /// List the Drift memorization levels.
-  Future<List<_DriftMemorizationLevel>> _listMemorizationLevels(String gradeId, {int? limit}) async {
-    SimpleSelectStatement<$MemorizationLevelTableTable, _DriftMemorizationLevel> query = select(memorizationLevelTable);
-    query = query..where((memorizationLevel) => memorizationLevel.gradeId.equals(gradeId));
-    if (limit != null) {
-      query = query..limit(limit);
-    }
-    return await query.get();
+  /// Lists all memorization levels.
+  Future<List<MemorizationLevel>> listMemorizationLevels(String gradeId) => _queryMemorizationLevels(gradeId).get();
+
+  /// Queries all memorization levels.
+  Selectable<MemorizationLevel> _queryMemorizationLevels(String gradeId) {
+    SimpleSelectStatement<$MemorizationLevelTableTable, _DriftMemorizationLevel> query = select(memorizationLevelTable)..where((memorizationLevel) => memorizationLevel.gradeId.equals(gradeId));
+    return query.map((memorizationLevel) => memorizationLevel.asMemorizationLevel);
   }
 
   /// Updates the memorization level.
-  Future<void> _updateMemorizationLevel(MemorizationLevel level) async => await into(memorizationLevelTable).insert(
+  Future<void> updateMemorizationLevel(MemorizationLevel level) async => await into(memorizationLevelTable).insert(
     level.asDriftMemorizationLevel,
     mode: InsertMode.insertOrReplace,
   );
 }
 
 /// The memorization level database provider.
-final memorizationLevelDatabaseProvider = NotifierProvider<MemorizationLevelDatabaseNotifier, MemorizationLevelDatabase>(MemorizationLevelDatabaseNotifier.new);
-
-/// The memorization level database notifier.
-class MemorizationLevelDatabaseNotifier extends Notifier<MemorizationLevelDatabase> {
-  @override
-  MemorizationLevelDatabase build() {
-    MemorizationLevelDatabase storage = MemorizationLevelDatabase();
-    ref.onDispose(storage.close);
-    return storage;
-  }
-
-  /// Updates the memorization levels.
-  Future<void> updateStoredMemorizationLevel(MemorizationLevel memorizationLevel) async {
-    await state._updateMemorizationLevel(memorizationLevel);
-    ref.invalidateSelf();
-  }
-}
+final memorizationLevelDatabaseProvider = Provider<MemorizationLevelDatabase>((ref) {
+  MemorizationLevelDatabase storage = MemorizationLevelDatabase();
+  ref.onDispose(storage.close);
+  return storage;
+});
 
 /// Contains some useful methods from the generated [_DriftMemorizationLevel] class.
 extension _ReviseTesMaths on _DriftMemorizationLevel {

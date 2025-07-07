@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_js/flutter_js.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
@@ -31,5 +33,5 @@ class MentalCalculationQuestionContext extends QuestionContext<String> {
   MentalCalculationQuestion get question => super.question as MentalCalculationQuestion;
 
   @override
-  bool verifyWithoutScript(String answer) => jsRuntime.evaluate(question.expression.js).stringResult == evaluatedAnswer; // TODO: check if a number has been entered
+  FutureOr<bool> verify(String answer) => jsRuntime.evaluate(question.expression.js).stringResult == evaluatedAnswer; // TODO: check if a number has been entered
 }

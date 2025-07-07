@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
@@ -75,6 +76,17 @@ class Chapter {
     'icon': iconCodePoint,
     'questions': _questions,
   };
+
+  @override
+  int get hashCode => Object.hash(gradeId, id, name, iconCodePoint, _questions);
+
+  @override
+  bool operator ==(Object other) {
+    if (other is! Chapter) {
+      return super == other;
+    }
+    return identical(this, other) || (gradeId == other.gradeId && id == other.id && name == other.name && iconCodePoint == other.iconCodePoint && listEquals(_questions, other._questions));
+  }
 
   /// Queries the questions of the chapter.
   Future<List<ChapterQuestion>> queryQuestions() async {

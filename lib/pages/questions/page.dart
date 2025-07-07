@@ -5,6 +5,7 @@ import 'package:revise_tes_maths/model/memorization_level/memorization_level.dar
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
+import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/questions/answers_controller.dart';
 import 'package:revise_tes_maths/pages/questions/end.dart';
@@ -156,6 +157,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
         int correctAnswers = answers.correctAnswers;
         ref.read(flameScoreProvider.notifier).onQuestionsFinished(correctAnswers);
         ref.read(clapScoreProvider.notifier).onQuestionsFinished(correctAnswers);
+        ref.read(statsProvider.notifier).onQuestionsFinished();
         if (chapter != null) {
           ref.read(currentGradeMemorizationLevelProvider.notifier).onQuestionsFinished(chapter, answers.length, correctAnswers);
         }

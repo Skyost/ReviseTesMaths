@@ -6,64 +6,50 @@ abstract class Question {
   /// The question text.
   final String text;
 
-  /// The custom script to verify the answer.
-  final String? verifyScript;
-
   /// Creates a new question instance.
   const Question({
     required this.text,
-    this.verifyScript,
   });
 }
 
+/// Represents a question with a custom script to verify the answer.
+mixin HasVerifyScript on Question {
+  /// The custom script to verify the answer.
+  String? get verifyScript => null;
+
+  /// Whether the answer should be verified with [verifyWithScript].
+  bool get shouldVerifyWithScript => verifyScript != null;
+}
+
 /// A question attached to a chapter.
-sealed class ChapterQuestion extends Question {
+sealed class ChapterQuestion extends Question with HasVerifyScript {
   /// The chapter id.
   final String chapterId;
 
   /// The question category.
   final QuestionCategory category;
 
+  @override
+  final String? verifyScript;
+
   /// Creates a new chapter question instance.
-  const ChapterQuestion._({
+  const ChapterQuestion({
     required this.chapterId,
     this.category = QuestionCategory.normal,
     required super.text,
-    super.verifyScript,
+    this.verifyScript,
   }) : super();
 
   /// Creates a new chapter question instance from a given JSON map.
-  static ChapterQuestion? fromJson(Chapter chapter, Map<String, dynamic> json) {
-    QuestionCategory category = QuestionCategory.values.firstWhere((element) => element.name == json['category'], orElse: () => QuestionCategory.normal);
-    switch (json['type']) {
-      case ChoiceQuestion.type:
-        return ChoiceQuestion(
-          chapterId: chapter.id,
-          category: category,
-          text: json['text'],
-          verifyScript: json['verifyScript'],
-          choices: json['choices'].cast<String>(),
-          answers: Set.from(json['answers'].cast<int>()),
-        );
-      case AssociationQuestion.type:
-        return AssociationQuestion(
-          chapterId: chapter.id,
-          category: category,
-          text: json['text'],
-          verifyScript: json['verifyScript'],
-          associations: json['associations'],
-        );
-      case InputQuestion.type:
-        return InputQuestion(
-          chapterId: chapter.id,
-          category: category,
-          text: json['text'],
-          verifyScript: json['verifyScript'],
-          answer: json['answer'],
-        );
-    }
-    return null;
-  }
+  static ChapterQuestion? fromJson(
+    Chapter chapter,
+    Map<String, dynamic> json,
+  ) => switch (json['type']) {
+    ChoiceQuestion.type => ChoiceQuestion.fromJson(chapter, json),
+    AssociationQuestion.type => AssociationQuestion.fromJson(chapter, json),
+    InputQuestion.type => InputQuestion.fromJson(chapter, json),
+    _ => null,
+  };
 
   /// Returns the question type.
   String get questionType;
@@ -91,7 +77,23 @@ class ChoiceQuestion extends ChapterQuestion {
     super.verifyScript,
     required this.choices,
     required this.answers,
-  }) : super._();
+  });
+
+  /// Creates a new choice question instance from a given JSON map.
+  ChoiceQuestion.fromJson(
+    Chapter chapter,
+    Map<String, dynamic> json,
+  ) : this(
+        chapterId: chapter.id,
+        category: QuestionCategory.values.firstWhere(
+          (element) => element.name == json['category'],
+          orElse: () => QuestionCategory.normal,
+        ),
+        text: json['text'],
+        verifyScript: json['verifyScript'],
+        choices: json['choices'].cast<String>(),
+        answers: Set.from(json['answers'].cast<int>()),
+      );
 
   @override
   String get questionType => type;
@@ -123,7 +125,22 @@ class AssociationQuestion extends ChapterQuestion {
     required super.text,
     super.verifyScript,
     required this.associations,
-  }) : super._();
+  });
+
+  /// Creates a new association question instance from a given JSON map.
+  AssociationQuestion.fromJson(
+    Chapter chapter,
+    Map<String, dynamic> json,
+  ) : this(
+        chapterId: chapter.id,
+        category: QuestionCategory.values.firstWhere(
+          (element) => element.name == json['category'],
+          orElse: () => QuestionCategory.normal,
+        ),
+        text: json['text'],
+        verifyScript: json['verifyScript'],
+        associations: json['associations'],
+      );
 
   @override
   String get questionType => type;
@@ -154,7 +171,22 @@ class InputQuestion extends ChapterQuestion {
     required super.text,
     super.verifyScript,
     required this.answer,
-  }) : super._();
+  });
+
+  /// Creates a new input question instance from a given JSON map.
+  InputQuestion.fromJson(
+    Chapter chapter,
+    Map<String, dynamic> json,
+  ) : this(
+        chapterId: chapter.id,
+        category: QuestionCategory.values.firstWhere(
+          (element) => element.name == json['category'],
+          orElse: () => QuestionCategory.normal,
+        ),
+        text: json['text'],
+        verifyScript: json['verifyScript'],
+        answer: json['answer'],
+      );
 
   @override
   String get questionType => type;

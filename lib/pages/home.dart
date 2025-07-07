@@ -281,7 +281,7 @@ class _CurrentGrade extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _LastModificationDateText(),
+                    _LastSynchronizationDateText(),
                     _LastRevisionDateText(),
                   ],
                 ),
@@ -304,33 +304,29 @@ class _CurrentGrade extends ConsumerWidget {
 }
 
 /// Allows to display the last synchronization date.
-class _LastModificationDateText extends ConsumerWidget {
+class _LastSynchronizationDateText extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    Future<DateTime?> date = ref.watch(lastSynchronizationDateProvider.future);
-    return FutureBuilder(
-      future: date,
-      builder: (context, dateSnapshot) {
-        return Text.rich(
-          TextSpan(
-            children: [
-              if (dateSnapshot.hasData) ...[
-                TextSpan(
-                  text: 'Questions synchronisées pour la dernière fois le ',
-                ),
-                TextSpan(
-                  text: dateSnapshot.data!.dmy(),
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                TextSpan(
-                  text: '.',
-                ),
-              ] else
-                const TextSpan(text: 'Questions pas encore synchronisées.'),
-            ],
-          ),
-        );
-      },
+    DateTime? date = ref.watch(statsProvider.select((stats) => stats.value?.lastSynchronizationDate));
+    return Text.rich(
+      TextSpan(
+        children: [
+          if (date == null)
+            const TextSpan(text: 'Questions pas encore synchronisées.')
+          else ...[
+            TextSpan(
+              text: 'Questions synchronisées pour la dernière fois le ',
+            ),
+            TextSpan(
+              text: date.dmy(),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            TextSpan(
+              text: '.',
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -339,30 +335,26 @@ class _LastModificationDateText extends ConsumerWidget {
 class _LastRevisionDateText extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    Future<DateTime?> date = ref.watch(lastRevisionDateProvider.future);
-    return FutureBuilder(
-      future: date,
-      builder: (context, dateSnapshot) {
-        return Text.rich(
-          TextSpan(
-            children: [
-              if (dateSnapshot.hasData) ...[
-                TextSpan(
-                  text: 'Dernières révisions le ',
-                ),
-                TextSpan(
-                  text: dateSnapshot.data!.dmy(),
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                TextSpan(
-                  text: '.',
-                ),
-              ] else
-                const TextSpan(text: 'Pas encore de révisions. Sélectionne un chapitre pour commencer.'),
-            ],
-          ),
-        );
-      },
+    DateTime? date = ref.watch(statsProvider.select((stats) => stats.value?.lastRevisionDate));
+    return Text.rich(
+      TextSpan(
+        children: [
+          if (date == null)
+            const TextSpan(text: 'Pas encore de révisions. Sélectionne un chapitre pour commencer.')
+          else ...[
+            TextSpan(
+              text: 'Dernières révisions le ',
+            ),
+            TextSpan(
+              text: date.dmy(),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            TextSpan(
+              text: '.',
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
