@@ -1,8 +1,76 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart' hide ErrorWidget;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/utils/platform.dart';
+import 'package:revise_tes_maths/widgets/error.dart';
 import 'package:window_manager/window_manager.dart';
+
+/// Builds a list of widgets from an async value.
+List<Widget> buildAppScaffoldChildrenFromAsyncValue<T>({
+  required BuildContext context,
+  required AsyncValue<T> value,
+  required List<Widget> Function(BuildContext, T) builder,
+  VoidCallback? onRetryPressed,
+}) => switch (value) {
+  AsyncData() => builder(context, value.value),
+  AsyncLoading() => [
+    const FProgress.circularIcon(),
+  ],
+  AsyncError(:final error, :final stackTrace) => [
+    ErrorWidget(
+      error: error,
+      stackTrace: stackTrace,
+      onRetryPressed: onRetryPressed,
+    ),
+  ],
+};
+
+/// Allows to build a scaffold with a refresh indicator.
+Widget Function(List<Widget> children) scrollableWidgetWithRefreshIndicator({
+  required AsyncCallback onRefresh,
+}) =>
+    (children) => CustomRefreshIndicator(
+      onRefresh: onRefresh,
+      builder: (context, child, controller) {
+        double iconSize = 30;
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            if (!controller.isIdle)
+              Positioned(
+                top: 35 * controller.value,
+                left: kListPadding.left,
+                right: kListPadding.right,
+                child: controller.isLoading
+                    ? FProgress.circularIcon(
+                        style: (style) => style.copyWith(size: iconSize),
+                      )
+                    : Icon(
+                        FIcons.loaderCircle,
+                        size: iconSize,
+                      ),
+              ),
+            Transform.translate(
+              offset: Offset(0, 3 * iconSize * controller.value),
+              child: child,
+            ),
+          ],
+        );
+      },
+      child: ScrollConfiguration(
+        behavior: _ScrollBehavior(),
+        child: ListView(
+          padding: kListPadding,
+          children: children,
+        ),
+      ),
+    );
 
 /// Scaffold for the app.
 class AppScaffold extends StatelessWidget {
@@ -94,7 +162,7 @@ class _DragAreaState extends State<_DragArea> with WindowListener {
         runSpacing: kSeparatorSize / 2,
         children: [
           FButton.icon(
-            style: FButtonStyle.secondary,
+            style: FButtonStyle.secondary(),
             onPress: windowManager.minimize,
             child: Transform.translate(
               offset: const Offset(0, 5),
@@ -106,7 +174,7 @@ class _DragAreaState extends State<_DragArea> with WindowListener {
           ),
           if (isMaximized == true)
             FButton.icon(
-              style: FButtonStyle.secondary,
+              style: FButtonStyle.secondary(),
               onPress: () => doFuture(windowManager.unmaximize),
               child: Transform.flip(
                 flipX: true,
@@ -118,7 +186,7 @@ class _DragAreaState extends State<_DragArea> with WindowListener {
             )
           else
             FButton.icon(
-              style: FButtonStyle.secondary,
+              style: FButtonStyle.secondary(),
               onPress: isMaximized == null ? null : () => doFuture(windowManager.maximize),
               child: Icon(
                 FIcons.square,
@@ -126,7 +194,7 @@ class _DragAreaState extends State<_DragArea> with WindowListener {
               ),
             ),
           FButton.icon(
-            style: FButtonStyle.destructive,
+            style: FButtonStyle.destructive(),
             onPress: () => doFuture(windowManager.close),
             child: Icon(
               FIcons.x,
@@ -168,4 +236,15 @@ class _DragAreaState extends State<_DragArea> with WindowListener {
     windowManager.removeListener(this);
     super.dispose();
   }
+}
+
+/// Allows to display a refresh indicator on desktop platforms as well.
+class _ScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => kDebugMode
+      ? {
+          PointerDeviceKind.touch,
+          PointerDeviceKind.mouse,
+        }
+      : super.dragDevices;
 }

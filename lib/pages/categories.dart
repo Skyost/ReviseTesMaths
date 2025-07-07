@@ -7,7 +7,6 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
@@ -62,35 +61,35 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
         children: [
           FTile(
             enabled: !isLoading,
-            prefixIcon: Icon(FIcons.clock),
+            prefix: Icon(FIcons.clock),
             title: Text('Questions rapides'),
             subtitle: Text(
               'Faire une série de questions rapides, destinées à la mémorisation et à la compréhension des bases du chapitre.',
               maxLines: 3,
             ),
-            suffixIcon: Icon(FIcons.chevronRight),
+            suffix: Icon(FIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.quick),
           ),
           FTile(
             enabled: !isLoading,
-            prefixIcon: Icon(FIcons.messageCircleQuestion),
+            prefix: Icon(FIcons.messageCircleQuestionMark),
             title: Text('Questions normales'),
             subtitle: Text(
               'Faire des questions classiques mais plus longues, pour une compréhension approfondie des notions.',
               maxLines: 3,
             ),
-            suffixIcon: Icon(FIcons.chevronRight),
+            suffix: Icon(FIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.normal),
           ),
           FTile(
             enabled: !isLoading,
-            prefixIcon: Icon(FIcons.blend),
+            prefix: Icon(FIcons.blend),
             title: Text('Mixte'),
             subtitle: Text(
               'Le meilleur des deux mondes !',
               maxLines: 3,
             ),
-            suffixIcon: Icon(FIcons.chevronRight),
+            suffix: Icon(FIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.mixed),
           ),
         ],
@@ -101,17 +100,21 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
   /// Triggered when a question category is picked.
   Future<void> onPicked(_QuestionCategoryPickerResult category) async {
     setState(() => isLoading = true);
-    List<ChapterQuestion> chapterQuestions = await ref.read(questionPoolProvider(widget.chapterId).future);
-    if (category.category != null) {
-      chapterQuestions = chapterQuestions.ofCategory(category.category!);
-    }
+    int chapterQuestionsCount = await ref.read(
+      questionCountProvider(
+        (
+          chapterId: widget.chapterId,
+          category: category.category,
+        ),
+      ).future,
+    );
     if (!mounted) {
       return;
     }
     QuestionListSettings? settings = await QuestionListSettingsSheet.configure<QuestionListSettings>(
       context,
-      maxQuestionCount: chapterQuestions.length,
-      settings: QuestionListSettings(count: math.min(chapterQuestions.length, QuestionListSettings.kDefaultCount)),
+      maxQuestionCount: chapterQuestionsCount,
+      settings: QuestionListSettings(count: math.min(chapterQuestionsCount, QuestionListSettings.kDefaultCount)),
     );
     if (!mounted) {
       return;
@@ -119,7 +122,18 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
     if (settings == null) {
       setState(() => isLoading = false);
     } else {
-      List<QuestionContext> questions = chapterQuestions.prepare(settings: settings);
+      List<QuestionContext> questions = (await ref.read(
+        questionPoolProvider(
+          (
+            chapterId: widget.chapterId,
+            category: category.category,
+            count: settings.count,
+          ),
+        ).future,
+      )).prepare();
+      if (!mounted) {
+        return;
+      }
       setState(() => isLoading = false);
       Navigator.pushNamed(
         context,

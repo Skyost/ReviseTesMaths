@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
@@ -10,13 +11,13 @@ import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 
 /// The chapters provider.
-final chapterListProvider = AsyncNotifierProvider.autoDispose<ChapterListNotifier, List<Chapter>>(ChapterListNotifier.new);
+final chapterListProvider = AsyncNotifierProvider<ChapterListNotifier, List<Chapter>>(ChapterListNotifier.new);
 
 /// The chapters notifier.
 class ChapterListNotifier extends AsyncNotifier<List<Chapter>> {
   @override
   FutureOr<List<Chapter>> build() async {
-    Grade? grade = await ref.watch(currentGradeProvider.future);
+    Grade? grade = ref.watch(currentGradeProvider).value;
     if (grade == null) {
       return [];
     }
@@ -64,7 +65,7 @@ class Chapter {
         id: json['id'],
         name: json['name'],
         iconCodePoint: json['icon'],
-        questions: json['questions'],
+        questions: json['questions'].cast<String>(),
       );
 
   /// Converts the grade to a JSON map.
@@ -75,6 +76,17 @@ class Chapter {
     'icon': iconCodePoint,
     'questions': _questions,
   };
+
+  @override
+  int get hashCode => Object.hash(gradeId, id, name, iconCodePoint, _questions);
+
+  @override
+  bool operator ==(Object other) {
+    if (other is! Chapter) {
+      return super == other;
+    }
+    return identical(this, other) || (gradeId == other.gradeId && id == other.id && name == other.name && iconCodePoint == other.iconCodePoint && listEquals(_questions, other._questions));
+  }
 
   /// Queries the questions of the chapter.
   Future<List<ChapterQuestion>> queryQuestions() async {

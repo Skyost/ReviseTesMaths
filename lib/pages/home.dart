@@ -1,6 +1,4 @@
-import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
@@ -58,64 +56,27 @@ class _HomePageState extends ConsumerState<HomePage> {
       if (showIntro && mounted) {
         Navigator.pushNamed(context, IntroPage.routeName);
       }
-      bool refreshCurrentGrade = /* kDebugMode || */ (await ref.read(autoRefreshCurrentGradeSettingsEntryProvider.future));
-      if (refreshCurrentGrade && mounted) {
-        await refresh();
-      }
+      ref.listenManual(currentGradeProvider, onGradeChange);
+      await refreshGrade();
     });
   }
 
   @override
   Widget build(BuildContext context) => AppScaffold(
     header: _Header(),
-    scrollableWidgetBuilder: (children) => CustomRefreshIndicator(
-      onRefresh: refresh,
-      builder: (context, child, controller) {
-        double iconSize = 30;
-        return Stack(
-          alignment: Alignment.center,
-          children: [
-            if (!controller.isIdle)
-              Positioned(
-                top: 35 * controller.value,
-                left: kListPadding.left,
-                right: kListPadding.right,
-                child: controller.isLoading
-                    ? FProgress.circularIcon(
-                        style: IconThemeData.fallback().copyWith(size: iconSize),
-                      )
-                    : Icon(
-                        FIcons.loaderCircle,
-                        size: iconSize,
-                      ),
-              ),
-            Transform.translate(
-              offset: Offset(0, 3 * iconSize * controller.value),
-              child: child,
-            ),
-          ],
-        );
-      },
-      child: ScrollConfiguration(
-        behavior: _ScrollBehavior(),
-        child: ListView(
-          padding: kListPadding,
-          children: children,
-        ),
-      ),
+    scrollableWidgetBuilder: scrollableWidgetWithRefreshIndicator(
+      onRefresh: refreshGrade,
     ),
-    children: createBodyWidgets(ref),
+    children: buildAppScaffoldChildrenFromAsyncValue(
+      context: context,
+      value: ref.watch(chapterListProvider),
+      builder: (context, chapters) => createBodyWidgets(chapters),
+      onRetryPressed: refreshGrade,
+    ),
   );
 
   /// Creates the body widgets.
-  List<Widget> createBodyWidgets(WidgetRef ref) {
-    AsyncValue<List<Chapter>> chapters = ref.watch(chapterListProvider);
-    if (chapters.hasError) {
-      return [Text(chapters.error.toString())];
-    }
-    if (chapters.isLoading) {
-      return const [FProgress.circularIcon()];
-    }
+  List<Widget> createBodyWidgets(List<Chapter> chapters) {
     bool enableMemorizationChips = ref.watch(enableMemorizationChipsSettingsEntryProvider).value == true;
     Map<String, MemorizationLevel>? memorizationLevels = enableMemorizationChips ? ref.watch(currentGradeMemorizationLevelProvider).value : null;
     return [
@@ -128,7 +89,14 @@ class _HomePageState extends ConsumerState<HomePage> {
         child: Align(
           alignment: Alignment.centerRight,
           child: GestureDetector(
-            onTap: isLoading ? null : () => Navigator.pushNamed(context, kDebugMode ? IntroPage.routeName : GradePickerPage.routeName),
+            onTap: isLoading
+                ? null
+                : () async {
+                    Grade? grade = await Navigator.pushNamed(context, kDebugMode ? IntroPage.routeName : GradePickerPage.routeName) as Grade?;
+                    if (grade != null) {
+                      ref.read(currentGradeProvider.notifier).changeGrade(grade);
+                    }
+                  },
             child: Text(
               'Pas la bonne classe ?',
               style: context.theme.typography.xs.copyWith(
@@ -139,15 +107,15 @@ class _HomePageState extends ConsumerState<HomePage> {
           ),
         ),
       ),
-      if (chapters.value!.isNotEmpty)
+      if (chapters.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
           child: FTileGroup(
             label: Text('Entraînement spécifique'),
             children: [
-              for (Chapter chapter in chapters.value!)
+              for (Chapter chapter in chapters)
                 FTile(
-                  prefixIcon: Icon(
+                  prefix: Icon(
                     IconData(
                       chapter.iconCodePoint,
                       fontFamily: 'ForuiLucideIcons',
@@ -158,7 +126,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   details: MemorizationChipWidget.fromMemorizationLevel(
                     memorizationLevel: memorizationLevels?.of(chapter),
                   ),
-                  suffixIcon: Icon(FIcons.chevronRight),
+                  suffix: Icon(FIcons.chevronRight),
                   onPress: isLoading
                       ? null
                       : () => Navigator.pushNamed(
@@ -176,9 +144,9 @@ class _HomePageState extends ConsumerState<HomePage> {
           label: Text('Entraînement général'),
           children: [
             FTile(
-              prefixIcon: Icon(FIcons.plus),
+              prefix: Icon(FIcons.plus),
               title: const Text('Calcul mental'),
-              suffixIcon: Icon(FIcons.chevronRight),
+              suffix: Icon(FIcons.chevronRight),
               onPress: isLoading
                   ? null
                   : () async {
@@ -220,23 +188,23 @@ class _HomePageState extends ConsumerState<HomePage> {
           label: Text('Paramètres'),
           children: [
             FTile(
-              prefixIcon: Icon(FIcons.settings),
+              prefix: Icon(FIcons.settings),
               title: const Text('Paramètres de l\'application'),
-              suffixIcon: Icon(FIcons.chevronRight),
+              suffix: Icon(FIcons.chevronRight),
               onPress: isLoading ? null : () => Navigator.pushNamed(context, SettingsPage.routeName),
             ),
             FTile(
-              prefixIcon: Icon(FIcons.messageCircleQuestion),
+              prefix: Icon(FIcons.messageCircleQuestionMark),
               title: const Text('Questions personnalisées'),
-              suffixIcon: FBadge(
+              suffix: FBadge(
                 child: Text('Bientôt !'),
               ),
               onPress: isLoading ? null : null,
             ),
             FTile(
-              prefixIcon: Icon(FIcons.smartphone),
+              prefix: Icon(FIcons.smartphone),
               title: const Text('À propos'),
-              suffixIcon: Icon(FIcons.chevronRight),
+              suffix: Icon(FIcons.chevronRight),
               onPress: isLoading ? null : () => Navigator.pushNamed(context, AboutPage.routeName),
             ),
           ],
@@ -245,22 +213,41 @@ class _HomePageState extends ConsumerState<HomePage> {
       FAlert(
         title: const Text('Version bêta'),
         subtitle: const Text('Cette application est encore en version bêta, ce qui signifie que des bugs peuvent survenir. N\'hésitez pas à les signaler !'),
-        style: FAlertStyle.destructive,
+        style: FAlertStyle.destructive(),
       ),
     ];
   }
 
-  /// Refreshes the current grade.
-  Future<void> refresh() async {
-    // TODO: try-catch
-    Grade? grade = await ref.read(currentGradeProvider.future);
-    if (grade == null) {
-      if (mounted) {
-        Navigator.pushNamed(context, GradePickerPage.routeName);
-      }
+  /// Handles the grade change.
+  void onGradeChange(AsyncValue<Grade?>? previous, AsyncValue<Grade?> next) {
+    if (next is! AsyncData<Grade?> || next.value != null) {
       return;
     }
-    await ref.read(currentGradeProvider.notifier).refreshGrade();
+    promptAndChangeGrade();
+  }
+
+  /// Refreshes the current grade.
+  Future<void> refreshGrade() async {
+    Grade? grade = await ref.read(currentGradeProvider.future);
+    if (grade == null) {
+      promptAndChangeGrade();
+      return;
+    }
+    bool refreshCurrentGrade = /* kDebugMode || */ (await ref.read(autoRefreshCurrentGradeSettingsEntryProvider.future));
+    if (refreshCurrentGrade) {
+      await ref.read(currentGradeProvider.notifier).refreshGrade();
+    }
+  }
+
+  /// Prompts the user to change the grade.
+  Future<void> promptAndChangeGrade() async {
+    if (!mounted) {
+      return;
+    }
+    Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
+    if (grade == null) {
+      await ref.read(currentGradeProvider.notifier).changeGrade(grade!);
+    }
   }
 }
 
@@ -291,70 +278,61 @@ class _Header extends ConsumerWidget {
 class _CurrentGrade extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    AsyncValue<Grade?> grade = ref.watch(currentGradeProvider);
-    return switch (grade) {
-      AsyncData(:final value) =>
-        value == null
-            ? SizedBox.shrink()
-            : FCard(
-                image: GradeWidget(
-                  grade: value,
-                ),
-                title: Text(value.name),
-                subtitle: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _LastModificationDateText(),
-                    _LastRevisionDateText(),
-                  ],
-                ),
-                child: FutureBuilder(
-                  future: canLaunchUrl(value.mesCoursDeMathsLink),
-                  builder: (context, asyncSnapshot) => Padding(
-                    padding: const EdgeInsets.only(top: kSeparatorSize),
-                    child: FButton(
-                      prefix: Icon(FIcons.book),
-                      onPress: asyncSnapshot.data == true ? () => launchUrl(value.mesCoursDeMathsLink) : null,
-                      child: Text('Voir sur mes-cours-de-maths.fr'),
-                    ),
-                  ),
+    Grade? grade = ref.watch(currentGradeProvider).value;
+    return grade == null
+        ? SizedBox.shrink()
+        : FCard(
+            image: GradeWidget(
+              grade: grade,
+            ),
+            title: Text(grade.name),
+            subtitle: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _LastSynchronizationDateText(),
+                _LastRevisionDateText(),
+              ],
+            ),
+            child: FutureBuilder(
+              future: canLaunchUrl(grade.mesCoursDeMathsLink),
+              builder: (context, asyncSnapshot) => Padding(
+                padding: const EdgeInsets.only(top: kSeparatorSize),
+                child: FButton(
+                  prefix: Icon(FIcons.book),
+                  onPress: asyncSnapshot.data == true ? () => launchUrl(grade.mesCoursDeMathsLink) : null,
+                  child: Text('Voir sur mes-cours-de-maths.fr'),
                 ),
               ),
-      AsyncLoading() => const FProgress.circularIcon(),
-      AsyncError(:final error) => Text(error.toString()),
-    };
+            ),
+          );
   }
 }
 
 /// Allows to display the last synchronization date.
-class _LastModificationDateText extends ConsumerWidget {
+class _LastSynchronizationDateText extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    Future<DateTime?> date = ref.watch(lastSynchronizationDateProvider.future);
-    return FutureBuilder(
-      future: date,
-      builder: (context, dateSnapshot) {
-        return Text.rich(
-          TextSpan(
-            children: [
-              if (dateSnapshot.hasData) ...[
-                TextSpan(
-                  text: 'Questions synchronisées pour la dernière fois le ',
-                ),
-                TextSpan(
-                  text: dateSnapshot.data!.dmy(),
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                TextSpan(
-                  text: '.',
-                ),
-              ] else
-                const TextSpan(text: 'Questions pas encore synchronisées.'),
-            ],
-          ),
-        );
-      },
+    DateTime? date = ref.watch(statsProvider.select((stats) => stats.value?.lastSynchronizationDate));
+    return Text.rich(
+      TextSpan(
+        children: [
+          if (date == null)
+            const TextSpan(text: 'Questions pas encore synchronisées.')
+          else ...[
+            TextSpan(
+              text: 'Questions synchronisées pour la dernière fois le ',
+            ),
+            TextSpan(
+              text: date.dmy(),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            TextSpan(
+              text: '.',
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -363,41 +341,26 @@ class _LastModificationDateText extends ConsumerWidget {
 class _LastRevisionDateText extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    Future<DateTime?> date = ref.watch(lastRevisionDateProvider.future);
-    return FutureBuilder(
-      future: date,
-      builder: (context, dateSnapshot) {
-        return Text.rich(
-          TextSpan(
-            children: [
-              if (dateSnapshot.hasData) ...[
-                TextSpan(
-                  text: 'Dernières révisions le ',
-                ),
-                TextSpan(
-                  text: dateSnapshot.data!.dmy(),
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                TextSpan(
-                  text: '.',
-                ),
-              ] else
-                const TextSpan(text: 'Pas encore de révisions. Sélectionne un chapitre pour commencer.'),
-            ],
-          ),
-        );
-      },
+    DateTime? date = ref.watch(statsProvider.select((stats) => stats.value?.lastRevisionDate));
+    return Text.rich(
+      TextSpan(
+        children: [
+          if (date == null)
+            const TextSpan(text: 'Pas encore de révisions. Sélectionne un chapitre pour commencer.')
+          else ...[
+            TextSpan(
+              text: 'Dernières révisions le ',
+            ),
+            TextSpan(
+              text: date.dmy(),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            TextSpan(
+              text: '.',
+            ),
+          ],
+        ],
+      ),
     );
   }
-}
-
-/// Allows to display a refresh indicator on desktop platforms as well.
-class _ScrollBehavior extends MaterialScrollBehavior {
-  @override
-  Set<PointerDeviceKind> get dragDevices => kDebugMode
-      ? {
-          PointerDeviceKind.touch,
-          PointerDeviceKind.mouse,
-        }
-      : super.dragDevices;
 }

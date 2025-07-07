@@ -10,7 +10,7 @@ void main() {
     stderr.writeln('Questions directory not found at ${questionsDirectory.path}.');
     return;
   }
-  Directory distDirectory = Directory(path.join(questionsDirectory.path, 'dist/api/v1'));
+  Directory distDirectory = Directory('docs/api/v1');
   List<String> grades = [];
   for (FileSystemEntity gradeEntity in questionsDirectory.listSync()) {
     if (gradeEntity is! Directory) {

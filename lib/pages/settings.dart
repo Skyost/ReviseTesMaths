@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
@@ -60,56 +62,63 @@ class SettingsPage extends ConsumerWidget {
         child: Align(
           alignment: Alignment.centerRight,
           child: GestureDetector(
-            onTap: () => showAdaptiveDialog(
+            onTap: () => showFDialog(
               context: context,
-              // TODO: Fix dialog overflow
-              builder: (context) => FDialog(
+              builder: (context, style, animation) => FDialog(
+                style: style.call,
+                animation: animation,
                 direction: Axis.horizontal,
                 title: const Text('Pastilles de mémorisation'),
-                body: Text.rich(
-                  TextSpan(
-                    children: [
+                body: ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: math.max(0, MediaQuery.sizeOf(context).height - 186)),
+                  child: SingleChildScrollView(
+                    child: Text.rich(
                       TextSpan(
-                        text: 'Les pastilles de mémorisation reposent sur le principe de ',
+                        children: [
+                          TextSpan(
+                            text: 'Les pastilles de mémorisation reposent sur le principe de ',
+                          ),
+                          TextSpan(
+                            text: 'memorisation active',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          TextSpan(
+                            text: ' :\n',
+                          ),
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: MemorizationChipWidget(
+                              needsRevision: false,
+                            ),
+                          ),
+                          TextSpan(
+                            text: ' Mémorisation satisfaisante.\n',
+                          ),
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: MemorizationChipWidget(
+                              needsRevision: true,
+                            ),
+                          ),
+                          TextSpan(
+                            text: ' Mémorisation non satisfaisante.\n',
+                          ),
+                          TextSpan(
+                            text: 'Les pastilles de mémorisation s\'actualisent à l\'issue des séries de questions et des bonnes réponses apportées au cours de celles-ci.\n',
+                          ),
+                          TextSpan(
+                            text:
+                                'Un mauvais niveau de mémorisation ne signifie qu\'il faut obligatoirement réviser le chapitre ; cela veut simplement dire que les dernières révisions commencent à dater et qu\'il est conseillé de refaire une série de questions dessus pour parfaire la mémorisation.\n',
+                          ),
+                          TextSpan(
+                            text: 'À l\'inverse, un bon niveau de mémorisation ne signifie qu\'il ne reste plus aucun travail à effectuer sur le chapitre.',
+                          ),
+                        ],
                       ),
-                      TextSpan(
-                        text: 'memorisation active',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      TextSpan(
-                        text: ' :\n',
-                      ),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: MemorizationChipWidget(
-                          needsRevision: false,
-                        ),
-                      ),
-                      TextSpan(
-                        text: ' Mémorisation satisfaisante.\n',
-                      ),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: MemorizationChipWidget(
-                          needsRevision: true,
-                        ),
-                      ),
-                      TextSpan(
-                        text: ' Mémorisation non satisfaisante.\n',
-                      ),
-                      TextSpan(
-                        text: 'Les pastilles de mémorisation s\'actualisent à l\'issue des séries de questions et des bonnes réponses apportées au cours de celles-ci.\n',
-                      ),
-                      TextSpan(
-                        text:
-                            'Un mauvais niveau de mémorisation ne signifie qu\'il faut obligatoirement réviser le chapitre ; cela veut simplement dire que les dernières révisions commencent à dater et qu\'il est conseillé de refaire une série de questions dessus pour parfaire la mémorisation.\n',
-                      ),
-                      TextSpan(
-                        text: 'À l\'inverse, un bon niveau de mémorisation ne signifie qu\'il ne reste plus aucun travail à effectuer sur le chapitre.',
-                      ),
-                    ],
+                    ),
                   ),
                 ),
+
                 actions: [
                   FButton(
                     onPress: () => Navigator.pop(context),
@@ -169,8 +178,8 @@ class _CheckboxSettingsTile<T extends SettingsEntry<bool>> extends ConsumerWidge
       title: title,
       subtitle: subtitle,
       onPress: () => changeValue(ref, value.value),
-      prefixIcon: Icon(icon),
-      suffixIcon: FSwitch(
+      prefix: Icon(icon),
+      suffix: FSwitch(
         value: value.value == true,
         onChange: (value) => changeValue(ref, value),
       ),
@@ -200,11 +209,11 @@ class _ChangeThemeTileState extends ConsumerState<_ChangeThemeTile> with SingleT
       menuAnchor: Alignment.topRight,
       childAnchor: Alignment.bottomRight,
       menu: [
-        FTileGroup(
+        FItemGroup(
           children: [
             for (ThemeMode themeMode in ThemeMode.values)
-              FTile(
-                prefixIcon: Icon(themeModeToIcon(themeMode)),
+              FItem(
+                prefix: Icon(themeModeToIcon(themeMode)),
                 title: Text(themeModeToString(themeMode)),
                 onPress: () => changeThemeMode(themeMode),
               ),
@@ -215,8 +224,8 @@ class _ChangeThemeTileState extends ConsumerState<_ChangeThemeTile> with SingleT
         enabled: theme is AsyncData<ThemeMode>,
         title: Text('Thème de l\'application'),
         subtitle: Text(themeModeToString(theme.value)),
-        prefixIcon: Icon(themeModeToIcon(theme.value)),
-        suffixIcon: Icon(FIcons.chevronDown),
+        prefix: Icon(themeModeToIcon(theme.value)),
+        suffix: Icon(FIcons.chevronDown),
         onPress: controller.toggle,
       ),
     );

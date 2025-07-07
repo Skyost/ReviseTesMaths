@@ -28,15 +28,14 @@ class GradePickerPage extends ConsumerWidget {
         ],
         title: const Text('Choisis ta classe'),
       ),
-      children: switch (grades) {
-        AsyncData() => createBodyWidgets(context, grades.value),
-        AsyncLoading() => [
-          const FProgress.circularIcon(),
-        ],
-        AsyncError(:final error) => [
-          Text(error.toString()),
-        ],
-      },
+      scrollableWidgetBuilder: scrollableWidgetWithRefreshIndicator(
+        onRefresh: ref.read(gradeListProvider.notifier).refreshGrades,
+      ),
+      children: buildAppScaffoldChildrenFromAsyncValue(
+        context: context,
+        value: grades,
+        builder: createBodyWidgets,
+      ),
     );
   }
 

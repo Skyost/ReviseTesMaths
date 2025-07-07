@@ -13,7 +13,7 @@ class ClapScore extends Score<ClapScoreData> {
 
   @override
   FutureOr<ClapScoreData> build() async {
-    Grade? grade = await ref.watch(currentGradeProvider.future);
+    Grade? grade = ref.watch(currentGradeProvider).value;
     if (grade == null) {
       return ClapScoreData(
         value: -1,

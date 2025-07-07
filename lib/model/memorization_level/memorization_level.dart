@@ -12,15 +12,25 @@ final currentGradeMemorizationLevelProvider = AsyncNotifierProvider.autoDispose<
 class CurrentGradeMemorizationLevelNotifier extends AsyncNotifier<Map<String, MemorizationLevel>> {
   @override
   FutureOr<Map<String, MemorizationLevel>> build() async {
-    Grade? grade = await ref.watch(currentGradeProvider.future);
+    Grade? grade = ref.watch(currentGradeProvider).value;
     if (grade == null) {
       return {};
     }
     MemorizationLevelDatabase database = ref.watch(memorizationLevelDatabaseProvider);
-    List<MemorizationLevel> memorizationLevels = await database.listMemorizationLevels(grade.id);
-    return {
-      for (MemorizationLevel memorizationLevel in memorizationLevels) memorizationLevel.chapterId: memorizationLevel,
-    };
+    StreamSubscription subscription =
+        database
+            .watchMemorizationLevels(grade.id)
+            .listen(
+              (value) => state = AsyncData(value.toMap()),
+            )
+          ..onError(
+            (error, stackTrace) => state = AsyncError(
+              error,
+              stackTrace,
+            ),
+          );
+    ref.onDispose(subscription.cancel);
+    return (await database.listMemorizationLevels(grade.id)).toMap();
   }
 
   /// Updates the memorization level of a chapter.
@@ -44,8 +54,7 @@ class CurrentGradeMemorizationLevelNotifier extends AsyncNotifier<Map<String, Me
       daysBeforeNextRevision = 31;
     }
     DateTime newRevisionDueDate = DateTime.now().add(Duration(days: daysBeforeNextRevision));
-    await ref.read(memorizationLevelDatabaseProvider.notifier).updateStoredMemorizationLevel(memorizationLevel.copyWith(newRevisionDueDate: newRevisionDueDate));
-    ref.invalidateSelf();
+    await ref.read(memorizationLevelDatabaseProvider).updateMemorizationLevel(memorizationLevel.copyWith(newRevisionDueDate: newRevisionDueDate));
   }
 }
 
@@ -86,4 +95,12 @@ class MemorizationLevel {
     chapterId: chapterId ?? this.chapterId,
     newRevisionDueDate: newRevisionDueDate ?? this.newRevisionDueDate,
   );
+}
+
+/// Allows to convert a list of memorization levels to a map.
+extension _ToMap on List<MemorizationLevel> {
+  /// Converts this instance to a map.
+  Map<String, MemorizationLevel> toMap() => {
+    for (MemorizationLevel level in this) level.chapterId: level,
+  };
 }

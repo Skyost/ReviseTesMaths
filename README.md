@@ -6,7 +6,7 @@
   <p align="center">
     Et plus vite que ça !
     <br />
-    <a href="#telechargement"><strong>Télécharger »</strong></a>
+    <a href="#téléchargement"><strong>Télécharger »</strong></a>
     <br />
     <br />
     <a href="https://revise.mes-cours-de-maths.fr">Site web</a>

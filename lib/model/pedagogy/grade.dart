@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
@@ -10,6 +11,7 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths/model/stats.dart';
 
 /// The grades provider.
 final gradeListProvider = AsyncNotifierProvider.autoDispose<GradeListNotifier, List<Grade>>(GradeListNotifier.new);
@@ -17,7 +19,16 @@ final gradeListProvider = AsyncNotifierProvider.autoDispose<GradeListNotifier, L
 /// The grades notifier.
 class GradeListNotifier extends AsyncNotifier<List<Grade>> {
   @override
-  FutureOr<List<Grade>> build() async {
+  FutureOr<List<Grade>> build() => _getGrades();
+
+  /// Refreshes the grades.
+  Future<void> refreshGrades() async {
+    List<Grade> grades = await _getGrades();
+    state = AsyncData(grades);
+  }
+
+  /// Queries the grades.
+  Future<List<Grade>> _getGrades() async {
     http.Response response = await http.get(Uri.parse(kApiUrl));
     if (response.statusCode != 200) {
       return [];
@@ -70,7 +81,8 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
     for (Chapter chapter in chapters) {
       questions.addAll(await chapter.queryQuestions());
     }
-    await ref.read(questionDatabaseProvider.notifier).updateStoredQuestions(questions);
+    await ref.read(questionDatabaseProvider).updateQuestions(questions);
+    await ref.read(statsProvider.notifier).onQuestionsSynchronized();
     state = AsyncData(grade);
   }
 }
@@ -103,7 +115,7 @@ class Grade {
         id: json['id'],
         name: json['name'],
         short: json['short'],
-        chapters: json['chapters'],
+        chapters: json['chapters'].cast<String>(),
       );
 
   /// Converts the grade to a JSON map.
@@ -113,6 +125,17 @@ class Grade {
     'short': short,
     'chapters': _chapters,
   };
+
+  @override
+  int get hashCode => Object.hash(id, name, short, _chapters);
+
+  @override
+  bool operator ==(Object other) {
+    if (other is! Grade) {
+      return super == other;
+    }
+    return identical(this, other) || (id == other.id && name == other.name && short == other.short && listEquals(_chapters, other._chapters));
+  }
 
   /// Returns the number of chapters.
   int get chapterCount => _chapters.length;
