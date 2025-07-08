@@ -3,6 +3,7 @@ import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
 /// A widget to display a choice question.
@@ -40,17 +41,18 @@ class ChoiceQuestionWidget extends StatelessWidget {
         ),
       ),
       FTileGroup(
+        description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
         children: [
           for (int i = 0; i < questionContext.parsedChoices.length; i++)
-            if (displayFeedback)
+            if (displayFeedback && questionContext.targetChoices != null)
               FTile(
                 suffix: FCheckbox(
-                  value: answer.object.contains(i) || questionContext.targetChoices.contains(i),
-                  style: answer.object.contains(i) || questionContext.targetChoices.contains(i)
+                  value: answer.object.contains(i) || questionContext.targetChoices!.contains(i),
+                  style: answer.object.contains(i) || questionContext.targetChoices!.contains(i)
                       ? (style) => style.copyWith(
                           decoration: FWidgetStateMap.all(
                             BoxDecoration(
-                              color: questionContext.targetChoices.contains(i) ? Colors.teal : context.theme.colors.error,
+                              color: questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error,
                             ),
                           ),
                         )
@@ -59,7 +61,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
                 enabled: false,
                 title: QuestionTextWidget(
                   text: questionContext.parsedChoices[i],
-                  textColor: answer.object.contains(i) || questionContext.targetChoices.contains(i) ? (questionContext.targetChoices.contains(i) ? Colors.teal : context.theme.colors.error) : null,
+                  textColor: answer.object.contains(i) || questionContext.targetChoices!.contains(i) ? (questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error) : null,
                 ),
               )
             else

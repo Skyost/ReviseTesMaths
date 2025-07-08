@@ -30,27 +30,9 @@
 * **Calcul mental** via des séries spécifiques.
 * **Questions personnalisées** (fonctionnalité à venir).
 
-## Installation
-
 ## Téléchargement
 
 L'application n’est pas encore disponible au téléchargement sur les stores. Suivez ce dépôt pour être informé des futures versions !
-
-### Développement
-
-Ce projet utilise [Flutter](https://flutter.dev/).
-
-```bash
-# Clone du projet
-git clone https://github.com/Skyost/ReviseTesMaths.git
-cd ReviseTesMaths
-
-# Installation des dépendances
-flutter pub get
-
-# Lancer l'application
-flutter run
-```
 
 ## Captures d’écran
 

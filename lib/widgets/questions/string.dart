@@ -4,6 +4,7 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
 /// A widget to display a string question.
@@ -52,15 +53,7 @@ class TextFieldQuestionWidget extends StatelessWidget {
                 ),
               )
             : null,
-        description: displayFeedback && answer.isCorrect
-            ? Text(
-                'Bonne réponse !',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: Colors.teal,
-                ),
-              )
-            : null,
+        description: displayFeedback && answer.isCorrect ? AnswerDescriptionWidget(answer: answer) : null,
         error: displayFeedback && !answer.isCorrect
             ? Text.rich(
                 TextSpan(
@@ -117,7 +110,7 @@ class InputQuestionWidget extends StatelessWidget {
     questionContext: questionContext,
     onAnswerUpdated: onAnswerUpdated,
     answer: answer,
-    feedback: displayFeedback ? questionContext.parsedAnswer.unwrappedString : null,
+    feedback: displayFeedback ? questionContext.parsedAnswer?.unwrappedString : null,
   );
 }
 

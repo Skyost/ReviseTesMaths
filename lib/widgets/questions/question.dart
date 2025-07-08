@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
@@ -6,6 +7,7 @@ import 'package:revise_tes_maths/widgets/questions/association.dart';
 import 'package:revise_tes_maths/widgets/questions/choice.dart';
 import 'package:revise_tes_maths/widgets/questions/string.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:revise_tes_maths/widgets/questions/yes_no.dart';
 
 /// The question widget.
 class QuestionWidget<T> extends StatelessWidget {
@@ -50,6 +52,12 @@ class QuestionWidget<T> extends StatelessWidget {
       answer: answer as Answer<String>,
       displayFeedback: displayFeedback,
     ),
+    YesNoQuestionContext() => YesNoQuestionWidget(
+      questionContext: questionContext as YesNoQuestionContext,
+      onAnswerUpdated: onAnswerUpdated as Function(bool)?,
+      answer: answer as Answer<bool>,
+      displayFeedback: displayFeedback,
+    ),
     MentalCalculationQuestionContext() => MentalCalculationQuestionWidget(
       questionContext: questionContext as MentalCalculationQuestionContext,
       onAnswerUpdated: onAnswerUpdated as Function(String)?,
@@ -61,4 +69,25 @@ class QuestionWidget<T> extends StatelessWidget {
       textAlign: TextAlign.center,
     ),
   };
+}
+
+/// The answer description widget.
+class AnswerDescriptionWidget extends StatelessWidget {
+  /// The user answer.
+  final Answer answer;
+
+  /// Creates a new answer description widget.
+  const AnswerDescriptionWidget({
+    super.key,
+    required this.answer,
+  });
+
+  @override
+  Widget build(BuildContext context) => Text(
+    answer.isCorrect ? 'Bonne réponse !' : 'Mauvaise réponse.',
+    style: context.theme.typography.sm.copyWith(
+      fontWeight: FontWeight.bold,
+      color: answer.isCorrect ? Colors.teal : context.theme.colors.error,
+    ),
+  );
 }

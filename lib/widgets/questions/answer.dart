@@ -19,6 +19,7 @@ class Answer<T> {
   static Answer empty(QuestionContext context) => switch (context) {
     ChoiceQuestionContext() => Answer<Set<int>>(object: {}),
     AssociationQuestionContext() => Answer<Map<int, int>>(object: {}),
+    YesNoQuestionContext() => Answer<bool>(object: false),
     InputQuestionContext() || MentalCalculationQuestionContext() || _ => Answer<String>(object: ''),
   };
 

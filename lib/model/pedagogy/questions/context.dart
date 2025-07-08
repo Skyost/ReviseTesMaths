@@ -26,7 +26,7 @@ abstract class QuestionContext<T> {
   });
 
   /// Verifies if the answer is correct.
-  FutureOr<bool> verify(T answer);
+  FutureOr<bool> verify(T userAnswer);
 }
 
 /// Represents a chapter question context.
@@ -42,29 +42,42 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
   factory ChapterQuestionContext(ChapterQuestion question) {
     JavascriptRuntime jsRuntime = getJavascriptRuntime();
     jsRuntime.evaluate('''
-      let mustaches = [];
-      function randint(min, max, mustaches?) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
-      }
+let mustaches = [];
+function randint(a, b, list = []) {
+  const possibles = [];
+  for (let i = a; i <= b; i++) {
+    if (!list.includes(i)) {
+      possibles.push(i);
+    }
+  }
+
+  if (possibles.length > 0) {
+    const index = Math.floor(Math.random() * possibles.length);
+    return possibles[index];
+  } else {
+    return a + Math.floor(Math.random() * (b - a + 1));
+  }
+}
     ''');
     ParseResult parsedText = ParseResult.parse(jsRuntime, question.text);
     for (int i = 0; i < parsedText.mustaches.length; i++) {
       jsRuntime.evaluate('mustaches[$i] = ${parsedText.mustaches[i]};');
     }
     return switch (question) {
-      ChoiceQuestion() => ChoiceQuestionContext._fromQuestion(question, jsRuntime, parsedText),
-      AssociationQuestion() => AssociationQuestionContext._fromQuestion(question, jsRuntime, parsedText),
-      InputQuestion() => InputQuestionContext._fromQuestion(question, jsRuntime, parsedText),
-    }
-    as ChapterQuestionContext<T>;
+          ChoiceQuestion() => ChoiceQuestionContext._fromQuestion(question, jsRuntime, parsedText),
+          AssociationQuestion() => AssociationQuestionContext._fromQuestion(question, jsRuntime, parsedText),
+          InputQuestion() => InputQuestionContext._fromQuestion(question, jsRuntime, parsedText),
+          YesNoQuestion() => YesNoQuestionContext._fromQuestion(question, jsRuntime, parsedText),
+        }
+        as ChapterQuestionContext<T>;
   }
 
   @override
   ChapterQuestion get question => super.question as ChapterQuestion;
 
   /// Verifies the answer with the [verifyScript].
-  Future<bool> _verifyWithScript(T answer) async {
-    jsRuntime.evaluate('let answer = $answer;');
+  Future<bool> _verifyWithScript(T userAnswer) async {
+    jsRuntime.evaluate('let userAnswer = $userAnswer;');
     return jsRuntime.evaluate(question.verifyScript ?? 'false').stringResult == 'true';
   }
 }
@@ -75,7 +88,7 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
   final List<ParseResult> parsedChoices;
 
   /// The target choices.
-  final SplayTreeSet<int> targetChoices;
+  final SplayTreeSet<int>? targetChoices;
 
   /// Creates a new choice question context instance.
   ChoiceQuestionContext._({
@@ -83,8 +96,8 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
     required super.jsRuntime,
     required super.parsedText,
     required this.parsedChoices,
-    required Set<int> targetChoices,
-  }) : targetChoices = SplayTreeSet.of(targetChoices),
+    Set<int>? targetChoices,
+  }) : targetChoices = targetChoices == null ? null : SplayTreeSet.of(targetChoices),
        super._();
 
   /// Creates a new choice question context instance from a given [question].
@@ -103,9 +116,11 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
       jsRuntime: jsRuntime,
       parsedText: parsedText,
       parsedChoices: parsedChoices,
-      targetChoices: {
-        for (int answer in question.answers) permutation[answer - 1]!,
-      },
+      targetChoices: question.answers == null
+          ? null
+          : {
+              for (int answer in question.answers!) permutation[answer - 1]!,
+            },
     );
   }
 
@@ -113,11 +128,12 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
   ChoiceQuestion get question => super.question as ChoiceQuestion;
 
   @override
-  FutureOr<bool> verify(Set<int> answer) async {
+  FutureOr<bool> verify(Set<int> userAnswer) async {
     if (question.shouldVerifyWithScript) {
-      return await _verifyWithScript(answer);
+      jsRuntime.evaluate('let targetChoices = ${targetChoices!.toList()};');
+      return await _verifyWithScript(userAnswer);
     }
-    return setEquals(targetChoices, SplayTreeSet.of(answer));
+    return setEquals(targetChoices, SplayTreeSet.of(userAnswer));
   }
 }
 
@@ -175,25 +191,26 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
   AssociationQuestion get question => super.question as AssociationQuestion;
 
   @override
-  FutureOr<bool> verify(Map<int, int> answer) async {
+  FutureOr<bool> verify(Map<int, int> userAnswer) async {
     if (question.shouldVerifyWithScript) {
-      return await _verifyWithScript(answer);
+      jsRuntime.evaluate('let targetAssociations = $targetAssociations;');
+      return await _verifyWithScript(userAnswer);
     }
-    return mapEquals(targetAssociations, SplayTreeMap.of(answer));
+    return mapEquals(targetAssociations, SplayTreeMap.of(userAnswer));
   }
 }
 
 /// Represents an input question context.
 class InputQuestionContext extends ChapterQuestionContext<String> {
   /// The parsed answer.
-  final ParseResult parsedAnswer;
+  final ParseResult? parsedAnswer;
 
   /// Creates a new input question context instance.
   const InputQuestionContext._({
     required InputQuestion super.question,
     required super.jsRuntime,
     required super.parsedText,
-    required this.parsedAnswer,
+    this.parsedAnswer,
   }) : super._();
 
   /// Creates a new input question context instance from a given [question].
@@ -202,7 +219,7 @@ class InputQuestionContext extends ChapterQuestionContext<String> {
     JavascriptRuntime jsRuntime,
     ParseResult parsedText,
   ) {
-    ParseResult parsedAnswer = ParseResult.parse(jsRuntime, question.answer);
+    ParseResult? parsedAnswer = question.answer == null ? null : ParseResult.parse(jsRuntime, question.answer!);
     return InputQuestionContext._(
       question: question,
       jsRuntime: jsRuntime,
@@ -215,11 +232,54 @@ class InputQuestionContext extends ChapterQuestionContext<String> {
   InputQuestion get question => super.question as InputQuestion;
 
   @override
-  FutureOr<bool> verify(String answer) async {
+  FutureOr<bool> verify(String userAnswer) async {
     if (question.shouldVerifyWithScript) {
-      return await _verifyWithScript(answer);
+      jsRuntime.evaluate('let parsedAnswer = ${parsedAnswer?.unwrappedString};');
+      return await _verifyWithScript(userAnswer);
     }
-    return parsedAnswer.unwrappedString == jsRuntime.evaluate(answer).stringResult;
+    return parsedAnswer?.unwrappedString == jsRuntime.evaluate(userAnswer).stringResult;
+  }
+}
+
+/// Represents a yes no question context.
+class YesNoQuestionContext extends ChapterQuestionContext<bool> {
+  /// The parsed answer.
+  final bool? parsedAnswer;
+
+  /// Creates a new yes no question context instance.
+  const YesNoQuestionContext._({
+    required YesNoQuestion super.question,
+    required super.jsRuntime,
+    required super.parsedText,
+    this.parsedAnswer,
+  }) : super._();
+
+  /// Creates a new yes no question context instance from a given [question].
+  factory YesNoQuestionContext._fromQuestion(
+    YesNoQuestion question,
+    JavascriptRuntime jsRuntime,
+    ParseResult parsedText,
+  ) {
+    ParseResult? parsedAnswer = question.answer == null ? null : ParseResult.parse(jsRuntime, question.answer!);
+    return YesNoQuestionContext._(
+      question: question,
+      jsRuntime: jsRuntime,
+      parsedText: parsedText,
+      parsedAnswer: parsedAnswer?.unwrappedString == 'true',
+    );
+  }
+
+  @override
+  YesNoQuestion get question => super.question as YesNoQuestion;
+
+  @override
+  FutureOr<bool> verify(bool userAnswer) async {
+    if (question.shouldVerifyWithScript) {
+      jsRuntime.evaluate('let parsedAnswer = $parsedAnswer;');
+      return await _verifyWithScript(userAnswer);
+    }
+    bool parsedAnswerResult = parsedAnswer == true;
+    return parsedAnswerResult == userAnswer;
   }
 }
 

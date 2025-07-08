@@ -54,24 +54,30 @@ class AboutPage extends ConsumerWidget {
           runSpacing: kSeparatorSize,
           children: [
             IntrinsicWidth(
-              child: FButton(
-                prefix: Icon(FIcons.bug),
-                onPress: () {}, // TODO
-                style: FButtonStyle.secondary(),
-                child: Text(
-                  'Bugs et suggestions',
-                  style: context.theme.typography.sm,
+              child: FutureBuilder(
+                future: canLaunchUrl(_issuesUrl),
+                builder: (context, asyncSnapshot) => FButton(
+                  prefix: Icon(FIcons.bug),
+                  onPress: asyncSnapshot.data == true ? () => launchUrl(_issuesUrl) : null,
+                  style: FButtonStyle.secondary(),
+                  child: Text(
+                    'Bugs et suggestions',
+                    style: context.theme.typography.sm,
+                  ),
                 ),
               ),
             ),
             IntrinsicWidth(
-              child: FButton(
-                prefix: Icon(FIcons.mail),
-                onPress: () {},
-                style: FButtonStyle.secondary(),
-                child: Text(
-                  'Contact',
-                  style: context.theme.typography.sm.copyWith(color: context.theme.colors.foreground),
+              child: FutureBuilder(
+                future: canLaunchUrl(_contactUrl),
+                builder: (context, asyncSnapshot) => FButton(
+                  prefix: Icon(FIcons.mail),
+                  onPress: asyncSnapshot.data == true ? () => launchUrl(_contactUrl) : null,
+                  style: FButtonStyle.secondary(),
+                  child: Text(
+                    'Contact',
+                    style: context.theme.typography.sm.copyWith(color: context.theme.colors.foreground),
+                  ),
                 ),
               ),
             ),
@@ -137,4 +143,10 @@ class AboutPage extends ConsumerWidget {
       ),
     ],
   );
+
+  /// The issues URL.
+  Uri get _issuesUrl => Uri.parse('$kGithubUrl/issues');
+
+  /// The contact URL.
+  Uri get _contactUrl => Uri.parse(kContactUrl);
 }

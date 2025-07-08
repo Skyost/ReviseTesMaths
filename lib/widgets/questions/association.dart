@@ -5,6 +5,7 @@ import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
 /// A widget to display an association question.
@@ -44,6 +45,7 @@ class AssociationQuestionWidget extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.only(bottom: kSeparatorSize),
         child: FTileGroup(
+          description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
           children: [
             for (int i = 0; i < questionContext.parsedQuestions.length; i++)
               if (displayFeedback)

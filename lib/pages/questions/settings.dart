@@ -6,6 +6,7 @@ import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// The mental calculation settings sheet.
 class QuestionListSettingsSheet extends StatefulWidget {
@@ -93,12 +94,13 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                 ),
               ),
             ),
-            FButton(
-              onPress: () {
-                // TODO
-              },
-              prefix: Icon(FIcons.github),
-              child: const Text('Proposer une question'),
+            FutureBuilder(
+              future: canLaunchUrl(newQuestionUrl),
+              builder: (context, asyncSnapshot) => FButton(
+                onPress: asyncSnapshot.data == true ? () => launchUrl(newQuestionUrl) : null,
+                prefix: Icon(FIcons.github),
+                child: const Text('Proposer une question'),
+              ),
             ),
           ]
         : [
@@ -178,6 +180,9 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
             ),
           ],
   );
+
+  /// The URL to report a new question.
+  Uri get newQuestionUrl => Uri.parse('$kGithubUrl/issues/new?labels=enhancement&title=${Uri.encodeComponent('Nouvelle question')}');
 
   /// Changes the number of questions to generate.
   void changeNumberOfQuestions(int count) => setState(

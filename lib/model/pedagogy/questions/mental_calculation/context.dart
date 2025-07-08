@@ -33,5 +33,5 @@ class MentalCalculationQuestionContext extends QuestionContext<String> {
   MentalCalculationQuestion get question => super.question as MentalCalculationQuestion;
 
   @override
-  FutureOr<bool> verify(String answer) => jsRuntime.evaluate(question.expression.js).stringResult == evaluatedAnswer; // TODO: check if a number has been entered
+  FutureOr<bool> verify(String userAnswer) => jsRuntime.evaluate(question.expression.js).stringResult == evaluatedAnswer; // TODO: check if a number has been entered
 }
