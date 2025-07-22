@@ -9,7 +9,7 @@ class MaxFunction extends EvaluableFunction {
         );
 
   @override
-  num evaluate(List<Object?> arguments) {
+  num? evaluate(List<Object?> arguments) {
     num? value;
     for (Object? argument in arguments) {
       if (argument is! num) {
@@ -21,6 +21,6 @@ class MaxFunction extends EvaluableFunction {
       }
     }
 
-    return value ?? 0;
+    return value;
   }
 }

@@ -13,6 +13,9 @@ class RangeFunction extends EvaluableFunction {
     if (arguments.isEmpty || arguments.first is! num) {
       throw ArgumentError('This function takes at least one argument of type number.');
     }
+    if (arguments.length >= 4) {
+      throw ArgumentError('This function takes at most three arguments.');
+    }
 
     num start = arguments.first as num;
     num stop;

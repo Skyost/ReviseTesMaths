@@ -12,7 +12,7 @@ class RootFunction extends EvaluableFunction {
 
   @override
   num evaluate(List<Object?> arguments) {
-    if (arguments.length < 2 || arguments.first is! num || arguments[1] is! num) {
+    if (arguments.length != 2 || arguments.first is! num || arguments[1] is! num) {
       throw ArgumentError('This function takes two arguments of type number.');
     }
 

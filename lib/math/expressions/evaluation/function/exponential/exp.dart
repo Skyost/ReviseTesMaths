@@ -12,7 +12,7 @@ class ExpFunction extends EvaluableFunction {
 
   @override
   num evaluate(List<Object?> arguments) {
-    if (arguments.isEmpty || arguments.first is! num) {
+    if (arguments.length != 1 || arguments.first is! num) {
       throw ArgumentError('This function takes one argument of type number.');
     }
 

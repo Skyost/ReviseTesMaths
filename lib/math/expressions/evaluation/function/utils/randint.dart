@@ -12,9 +12,16 @@ class RandIntFunction extends EvaluableFunction {
 
   @override
   Object? evaluate(List<Object?> arguments) {
+    if (arguments.length >= 4) {
+      throw ArgumentError('This function takes at most three arguments.');
+    }
     math.Random random = math.Random();
     if (arguments.isEmpty) {
       return random.nextBool() ? 1 : 0;
+    }
+
+    if (arguments.first is! num) {
+      throw ArgumentError('The first argument must be of type number.');
     }
 
     num min = arguments.first as num;

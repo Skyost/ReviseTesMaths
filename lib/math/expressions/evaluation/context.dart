@@ -17,6 +17,7 @@ import 'package:revise_tes_maths/math/expressions/evaluation/function/trigonomet
 import 'package:revise_tes_maths/math/expressions/evaluation/function/trigonometric/cos.dart';
 import 'package:revise_tes_maths/math/expressions/evaluation/function/trigonometric/sin.dart';
 import 'package:revise_tes_maths/math/expressions/evaluation/function/trigonometric/tan.dart';
+import 'package:revise_tes_maths/math/expressions/evaluation/function/utils/length.dart';
 import 'package:revise_tes_maths/math/expressions/evaluation/function/utils/print.dart';
 import 'package:revise_tes_maths/math/expressions/evaluation/function/utils/randint.dart';
 import 'package:revise_tes_maths/math/expressions/evaluation/function/utils/range.dart';
@@ -49,6 +50,7 @@ class EvaluationContext {
     ASinFunction(),
     ATanFunction(),
     PrintFunction(),
+    LengthFunction(),
     RangeFunction(),
     RandIntFunction(),
   ];

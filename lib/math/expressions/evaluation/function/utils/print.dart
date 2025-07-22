@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:revise_tes_maths/math/expressions/evaluation/function/function.dart';
 
 /// Represents the print function.
@@ -11,7 +13,7 @@ class PrintFunction extends EvaluableFunction {
   @override
   Object? evaluate(List<Object?> arguments) {
     for (Object? argument in arguments) {
-      print(argument);
+      stdout.writeln(argument);
     }
     return null;
   }
