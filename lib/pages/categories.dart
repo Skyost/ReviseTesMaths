@@ -18,7 +18,7 @@ class QuestionCategoryPickerPage extends ConsumerStatefulWidget {
   static const String routeName = '/categories';
 
   /// The chapter id argument.
-  static const String kChapterIdArgument = 'chapterId';
+  static const String chapterIdArgument = 'chapterId';
 
   /// The selected chapter.
   final String chapterId;
@@ -139,8 +139,8 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
         context,
         QuestionsPage.routeName,
         arguments: {
-          QuestionsPage.kQuestionsArgument: questions,
-          QuestionsPage.kEnableCounterArgument: settings.chronometer,
+          QuestionsPage.questionsArgument: questions,
+          QuestionsPage.enableCounterArgument: settings.chronometer,
         },
       );
     }

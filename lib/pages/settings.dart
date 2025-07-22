@@ -45,7 +45,7 @@ class SettingsPage extends ConsumerWidget {
           provider: enableScoresSettingsEntryProvider,
           icon: FIcons.flame,
           title: Text('Scores'),
-          subtitle: Text('Activer les ${FlameScore.kEmoji} et les ${ClapScore.kEmoji}'),
+          subtitle: Text('Activer les ${FlameScore.emoji} et les ${ClapScore.emoji}'),
         ),
       ),
       Padding(

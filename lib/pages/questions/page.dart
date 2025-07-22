@@ -20,10 +20,10 @@ class QuestionsPage extends ConsumerStatefulWidget {
   static const String routeName = '/questions';
 
   /// The questions argument.
-  static const String kQuestionsArgument = 'questions';
+  static const String questionsArgument = 'questions';
 
   /// The enable counter argument.
-  static const String kEnableCounterArgument = 'enableCounter';
+  static const String enableCounterArgument = 'enableCounter';
 
   /// The questions to display.
   final List<QuestionContext> questions;

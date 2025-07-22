@@ -1,6 +1,16 @@
+import 'dart:io';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+/// Prints an exception to the console.
+void printException(Object? exception, [StackTrace? stackTrace]) {
+  if (kDebugMode) {
+    stderr.writeln(exception);
+    stderr.writeln(stackTrace ?? StackTrace.current);
+  }
+}
 
 /// Contains some useful random methods.
 extension RanomUtils on Random {

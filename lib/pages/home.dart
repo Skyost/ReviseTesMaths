@@ -132,7 +132,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       : () => Navigator.pushNamed(
                           context,
                           QuestionCategoryPickerPage.routeName,
-                          arguments: {QuestionCategoryPickerPage.kChapterIdArgument: chapter.id},
+                          arguments: {QuestionCategoryPickerPage.chapterIdArgument: chapter.id},
                         ),
                 ),
             ],
@@ -172,8 +172,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                           context,
                           QuestionsPage.routeName,
                           arguments: {
-                            QuestionsPage.kQuestionsArgument: questionContexts,
-                            QuestionsPage.kEnableCounterArgument: settings.chronometer,
+                            QuestionsPage.questionsArgument: questionContexts,
+                            QuestionsPage.enableCounterArgument: settings.chronometer,
                           },
                         );
                       }

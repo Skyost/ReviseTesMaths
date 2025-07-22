@@ -142,6 +142,6 @@ class MentalCalculationQuestionWidget extends StatelessWidget {
     questionContext: questionContext,
     onAnswerUpdated: onAnswerUpdated,
     answer: answer,
-    feedback: displayFeedback ? questionContext.evaluatedAnswer : null,
+    feedback: displayFeedback ? questionContext.evaluatedAnswer?.toString() : null,
   );
 }

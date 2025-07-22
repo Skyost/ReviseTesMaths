@@ -1,6 +1,13 @@
 import 'dart:math';
 
-import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/expression.dart';
+import 'package:revise_tes_maths/math/expressions/binaries/binary.dart';
+import 'package:revise_tes_maths/math/expressions/binaries/operations/addition.dart';
+import 'package:revise_tes_maths/math/expressions/binaries/operations/division.dart';
+import 'package:revise_tes_maths/math/expressions/binaries/operations/multiplication.dart';
+import 'package:revise_tes_maths/math/expressions/binaries/operations/subtraction.dart';
+import 'package:revise_tes_maths/math/expressions/evaluation/context.dart';
+import 'package:revise_tes_maths/math/expressions/expression.dart';
+import 'package:revise_tes_maths/math/expressions/literals/number.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
@@ -8,8 +15,30 @@ import 'package:revise_tes_maths/utils/utils.dart';
 /// Generates mental calculation questions.
 List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalculationQuestionListSettings settings) {
   Random random = Random();
+  EvaluationContext evaluationContext = EvaluationContext();
   List<MentalCalculationQuestion> questions = [];
-  LeftRightExpression generateRandomLeftRightExpression({
+  NumberLiteral randomInteger({
+    Random? random,
+    NumberSize numberSize = NumberSize.small,
+    bool allowNegatives = false,
+  }) {
+    random ??= Random();
+    bool isNegative = allowNegatives ? (random.nextDouble() <= 0.25) : allowNegatives;
+    return NumberLiteral(
+      value: (isNegative ? -1 : 1) * numberSize.generateRandomNumber(random),
+    );
+  }
+  BinaryExpression binaryExpressionFromOperation({
+    required Operation operation,
+    required Expression left,
+    required Expression right,
+  }) => switch (operation) {
+    Operation.plus => AdditionExpression(left: left, right: right),
+    Operation.minus => SubtractionExpression(left: left, right: right),
+    Operation.multiply => MultiplicationExpression(left: left, right: right),
+    Operation.divide => DivisionExpression(left: left, right: right),
+  };
+  BinaryExpression generateRandomBinaryExpression({
     Expression? left,
     Expression? right,
   }) {
@@ -41,7 +70,7 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalcula
     }
     if (operation == Operation.multiply || operation == Operation.divide) {
       if (left != null && right != null) {
-        return LeftRightExpression(
+        return binaryExpressionFromOperation(
           left: left,
           operation: operation,
           right: right,
@@ -49,34 +78,34 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalcula
       }
       if (left == null && right == null) {
         if (operation == Operation.divide) {
-          NumberExpression divisor = NumberExpression.randomInt(
+          NumberLiteral divisor = randomInteger(
             random: random,
             numberSize: randomAcceptedSize(),
             allowNegatives: settings.allowNegatives,
           );
-          NumberExpression factor = NumberExpression.randomInt(
+          NumberLiteral factor = randomInteger(
             random: random,
-            numberSize: randomAcceptedSize(NumberSize.of(divisor.evaluate())),
+            numberSize: randomAcceptedSize(NumberSize.of(divisor.evaluate(evaluationContext))),
             allowNegatives: settings.allowNegatives,
           );
-          NumberExpression dividend = NumberExpression(
-            number: divisor.number * factor.number,
+          NumberLiteral dividend = NumberLiteral(
+            value: divisor.value * factor.value,
           );
-          return LeftRightExpression(
+          return binaryExpressionFromOperation(
             left: dividend,
             operation: operation,
             right: divisor,
           );
         }
         NumberSize leftNumberSize = randomAcceptedSize();
-        return LeftRightExpression(
-          left: NumberExpression.randomInt(
+        return binaryExpressionFromOperation(
+          left: randomInteger(
             random: random,
             numberSize: leftNumberSize,
             allowNegatives: settings.allowNegatives,
           ),
           operation: operation,
-          right: NumberExpression.randomInt(
+          right: randomInteger(
             random: random,
             numberSize: randomAcceptedSize(leftNumberSize),
             allowNegatives: settings.allowNegatives,
@@ -86,21 +115,21 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalcula
       bool wantMediumOrBigNumbers = settings.numberSizes.contains(NumberSize.medium) || settings.numberSizes.contains(NumberSize.big);
       if (left == null) {
         if (operation == Operation.divide) {
-          num value = right!.evaluate();
+          num value = right?.evaluate(evaluationContext) as num;
           NumberSize rightNumberSize = NumberSize.of(value) ?? NumberSize.big;
-          left = NumberExpression(
-            number: value * (wantMediumOrBigNumbers && rightNumberSize == NumberSize.small ? NumberSize.medium : NumberSize.small).generateRandomNumber(random),
+          left = NumberLiteral(
+            value: value * (wantMediumOrBigNumbers && rightNumberSize == NumberSize.small ? NumberSize.medium : NumberSize.small).generateRandomNumber(random),
           );
         } else {
-          left = NumberExpression.randomInt(
+          left = randomInteger(
             random: random,
-            numberSize: randomAcceptedSize(NumberSize.of(right!.evaluate())),
+            numberSize: randomAcceptedSize(NumberSize.of(right!.evaluate(evaluationContext) as num?)),
             allowNegatives: settings.allowNegatives,
           );
         }
       } else {
         if (operation == Operation.divide) {
-          num value = left.evaluate();
+          num value = left.evaluate(evaluationContext) as num;
           num divisor;
           if (value is int) {
             List<int> divisors = [];
@@ -116,53 +145,53 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalcula
           } else {
             divisor = value;
           }
-          right = NumberExpression(
-            number: divisor,
+          right = NumberLiteral(
+            value: divisor,
           );
         } else {
-          right = NumberExpression.randomInt(
+          right = randomInteger(
             random: random,
-            numberSize: randomAcceptedSize(NumberSize.of(left.evaluate())),
+            numberSize: randomAcceptedSize(NumberSize.of(left.evaluate(evaluationContext) as num)),
             allowNegatives: settings.allowNegatives,
           );
         }
       }
-      return LeftRightExpression(
+      return binaryExpressionFromOperation(
         left: left,
         operation: operation,
-        right: right,
+        right: right!,
       );
     }
-    left ??= NumberExpression.randomInt(
+    left ??= randomInteger(
       random: random,
-      numberSize: randomAcceptedSize(NumberSize.of(right?.evaluate())),
+      numberSize: randomAcceptedSize(NumberSize.of(right?.evaluate(evaluationContext) as num?)),
       allowNegatives: settings.allowNegatives,
     );
-    right ??= NumberExpression.randomInt(
+    right ??= randomInteger(
       random: random,
-      numberSize: randomAcceptedSize(NumberSize.of(left.evaluate())),
+      numberSize: randomAcceptedSize(NumberSize.of(left.evaluate(evaluationContext) as num?)),
       allowNegatives: settings.allowNegatives,
     );
     if (operation == Operation.minus && !settings.allowNegatives) {
-      if (left.evaluate() < right.evaluate()) {
+      if ((left.evaluate(evaluationContext) as num) < (right.evaluate(evaluationContext) as num)) {
         Expression temp = left;
         left = right;
         right = temp;
       }
     }
-    return LeftRightExpression(
+    return binaryExpressionFromOperation(
       left: left,
       operation: operation,
       right: right,
     );
   }
   for (int i = 0; i < settings.count; i++) {
-    LeftRightExpression expression = generateRandomLeftRightExpression();
+    BinaryExpression expression = generateRandomBinaryExpression();
     double randomValue = random.nextDouble();
     if (randomValue < 0.1) {
-      expression = generateRandomLeftRightExpression(left: expression);
+      expression = generateRandomBinaryExpression(left: expression);
     } else if (randomValue > 0.9) {
-      expression = generateRandomLeftRightExpression(right: expression);
+      expression = generateRandomBinaryExpression(right: expression);
     }
     questions.add(MentalCalculationQuestion(expression: expression));
   }
@@ -221,7 +250,7 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalcula
   //       );
   //       // If negatives are not allowed, make sure that subtraction does not yield a negative result.
   //       if (operation == Operation.minus && !settings.allowNegatives) {
-  //         if (left.evaluate() < right.evaluate()) {
+  //         if (left.evaluate(evaluationContext) < right.evaluate(evaluationContext)) {
   //           // Swap to guarantee a non-negative result.
   //           Expression temp = left;
   //           left = right;
@@ -419,8 +448,8 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalcula
   //           allowNegatives: settings.allowNegatives,
   //         );
   //         // Avoid trivial divisions like 1 ÷ 1 or 2 ÷ 2.
-  //         if (right.evaluate() != 0 && (left.evaluate() / right.evaluate()).abs() == 1) {
-  //           while (right.evaluate() != 0 && (left.evaluate() / right.evaluate()).abs() == 1) {
+  //         if (right.evaluate(evaluationContext) != 0 && (left.evaluate(evaluationContext) / right.evaluate(evaluationContext)).abs() == 1) {
+  //           while (right.evaluate(evaluationContext) != 0 && (left.evaluate(evaluationContext) / right.evaluate(evaluationContext)).abs() == 1) {
   //             right = RationalNumber.randomInt(
   //               random: random,
   //               numberSize: rightSize,
@@ -451,7 +480,50 @@ class MentalCalculationQuestion extends Question {
   }) : super(
          text: expression.latex,
        );
+}
 
-  @override
-  String? get verifyScript => 'answer === (${expression.js})';
+/// Allows to get the LaTeX representation of an expression.
+extension _Latex on Expression {
+  /// Returns the LaTeX representation of the expression.
+  String get latex {
+    if (this is BinaryExpression) {
+      /// Returns true if the [other] expression should be surrounded by parenthesis.
+      bool shouldAddParenthesis(Expression other) {
+        if (other is! BinaryExpression) {
+          return false;
+        }
+        String operator = (this as BinaryExpression).operator;
+        if (operator == AdditionExpression.plus || operator == SubtractionExpression.minus) {
+          return false;
+        }
+        if (operator != other.operator) {
+          return true;
+        }
+        return false;
+      }
+      Expression left = (this as BinaryExpression).left;
+      Expression right = (this as BinaryExpression).right;
+      String result = shouldAddParenthesis(left) ? '(${left.latex})' : left.latex;
+      result += ' ${(this as BinaryExpression).latexOperator} ';
+      result += shouldAddParenthesis(right) ? '(${right.latex})' : right.latex;
+      return result;
+    }
+    if (this is NumberLiteral) {
+      num number = (this as NumberLiteral).value;
+      return number < 0 ? '($number)' : number.toString();
+    }
+    return toString();
+  }
+}
+
+/// Allows to get the LaTeX representation of an operator of a binary expression.
+extension _LatexOperator on BinaryExpression {
+  /// The LaTeX operator.
+  String? get latexOperator => switch (this) {
+    AdditionExpression() => '+',
+    SubtractionExpression() => '-',
+    MultiplicationExpression() => '\\times',
+    DivisionExpression() => '\\div',
+    _ => null,
+  };
 }

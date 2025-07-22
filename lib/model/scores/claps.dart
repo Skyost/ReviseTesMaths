@@ -6,10 +6,10 @@ final clapScoreProvider = AsyncNotifierProvider<ClapScore, ClapScoreData>(ClapSc
 /// A score incremented every time the user answers a question correctly.
 class ClapScore extends Score<ClapScoreData> {
   /// The emoji.
-  static const String kEmoji = '👏';
+  static const String emoji = '👏';
 
   /// The value JSON key.
-  static const String _kValueKey = 'value';
+  static const String _valueKey = 'value';
 
   @override
   FutureOr<ClapScoreData> build() async {
@@ -20,7 +20,7 @@ class ClapScore extends Score<ClapScoreData> {
       );
     }
     Map<String, dynamic> data = await _readData();
-    int? value = data[_kValueKey];
+    int? value = data[_valueKey];
     return ClapScoreData(
       value: value ?? 0,
       gradeId: grade.id,
@@ -34,7 +34,7 @@ class ClapScore extends Score<ClapScoreData> {
       return;
     }
     ClapScoreData newData = data + goodAnswersCount;
-    await _writeData({_kValueKey: newData.value});
+    await _writeData({_valueKey: newData.value});
     state = AsyncData(newData);
   }
 
@@ -51,7 +51,7 @@ class ClapScoreData extends ScoreData {
   const ClapScoreData({
     this.gradeId,
     required super.value,
-    super.emoji = ClapScore.kEmoji,
+    super.emoji = ClapScore.emoji,
   });
 
   @override
