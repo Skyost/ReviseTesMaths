@@ -2,11 +2,9 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
-import 'package:revise_tes_maths/math/expressions/evaluation/context.dart';
-import 'package:revise_tes_maths/math/expressions/evaluation/variable.dart';
-import 'package:revise_tes_maths/math/parser.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
+import 'package:scriny/scriny.dart';
 
 /// Represents a question context.
 /// Allows to parse various texts to know how to render them.
@@ -17,8 +15,8 @@ abstract class QuestionContext<T> {
   /// The evaluation context.
   final EvaluationContext evaluationContext;
 
-  /// The parsed question text.
-  final ParseResult parsedText;
+  /// The question parsed text.
+  final String parsedText;
 
   /// Creates a new question context instance.
   const QuestionContext({
@@ -43,7 +41,7 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
   /// Creates a new chapter question context instance from a given [question].
   factory ChapterQuestionContext(ChapterQuestion question) {
     EvaluationContext evaluationContext = EvaluationContext();
-    ParseResult parsedText = ParseResult.parse(evaluationContext, question.text, mustachesVariableIdentifier: 'mustaches');
+    String parsedText = _parseString(evaluationContext, question.text, mustachesVariableIdentifier: 'mustaches');
     return switch (question) {
           ChoiceQuestion() => ChoiceQuestionContext._fromQuestion(question, evaluationContext, parsedText),
           AssociationQuestion() => AssociationQuestionContext._fromQuestion(question, evaluationContext, parsedText),
@@ -56,13 +54,37 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
   @override
   ChapterQuestion get question => super.question as ChapterQuestion;
 
+  /// Parses a [string], evaluates the mustaches and returns the unwrapped string.
+  static String _parseString(EvaluationContext evaluationContext, String string, {String? mustachesVariableIdentifier}) {
+    List mustaches = [];
+    if (mustachesVariableIdentifier != null) {
+      evaluationContext.setVariableValue(mustachesVariableIdentifier, mustaches);
+    }
+
+    String processMustaches(String input) {
+      RegExp regex = RegExp(r'{{(.*?)}}');
+      return input.replaceAllMapped(regex, (match) {
+        String? expression = match.group(1)!;
+        Object? result = ScrinyParser.tryParseProgram(expression, evaluationContext: evaluationContext)?.run();
+        mustaches.add(result);
+        if (mustachesVariableIdentifier != null) {
+          evaluationContext.setVariableValue(mustachesVariableIdentifier, mustaches);
+        }
+        return result.toString();
+      });
+    }
+
+    String unwrappedString = processMustaches(string);
+    return unwrappedString;
+  }
+
   /// Verifies the answer with the [verifyScript].
   Future<bool> _verifyWithScript(T userAnswer) async {
     try {
       if (question.verifyScript == null) {
         return false;
       }
-      Object? result = MathParser.tryParseAndEvaluate(question.verifyScript!, evaluationContext: evaluationContext);
+      Object? result = ScrinyParser.tryParseProgram(question.verifyScript!, evaluationContext: evaluationContext)?.run();
       return result == true;
     } catch (ex, stacktrace) {
       printException(ex, stacktrace);
@@ -74,7 +96,7 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
 /// Represents a choice question context.
 class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
   /// The parsed choices.
-  final List<ParseResult> parsedChoices;
+  final List<String> parsedChoices;
 
   /// The target choices.
   final SplayTreeSet<int>? targetChoices;
@@ -92,10 +114,10 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
   factory ChoiceQuestionContext._fromQuestion(
     ChoiceQuestion question,
     EvaluationContext evaluationContext,
-    ParseResult parsedText,
+    String parsedText,
   ) {
-    List<ParseResult> parsedChoices = [
-      for (String choice in question.choices) ParseResult.parse(evaluationContext, choice),
+    List<String> parsedChoices = [
+      for (String choice in question.choices) ChapterQuestionContext._parseString(evaluationContext, choice),
     ];
     Map<int, int> permutation = parsedChoices.shuffleWithPermutation();
     SplayTreeSet<int>? targetChoices = question.answers == null
@@ -104,12 +126,7 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
             for (int answer in question.answers!) permutation[answer - 1]!,
           });
 
-    evaluationContext.addVariable(
-      Variable(
-        identifier: 'targetChoices',
-        value: targetChoices?.toList(),
-      ),
-    );
+    evaluationContext.setVariableValue('targetChoices', targetChoices?.toList());
 
     return ChoiceQuestionContext._(
       question: question,
@@ -135,10 +152,10 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
 /// Represents an association question context.
 class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
   /// The parsed questions.
-  final List<ParseResult> parsedQuestions;
+  final List<String> parsedQuestions;
 
   /// The parsed answers.
-  final List<ParseResult> parsedAnswers;
+  final List<String> parsedAnswers;
 
   /// The target associations.
   final SplayTreeMap<int, int> targetAssociations;
@@ -157,15 +174,15 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
   factory AssociationQuestionContext._fromQuestion(
     AssociationQuestion question,
     EvaluationContext evaluationContext,
-    ParseResult parsedText,
+    String parsedText,
   ) {
-    List<ParseResult> parsedQuestions = [
-      for (String question in question.associations.keys) ParseResult.parse(evaluationContext, question),
+    List<String> parsedQuestions = [
+      for (String question in question.associations.keys) ChapterQuestionContext._parseString(evaluationContext, question),
     ];
     Map<int, int> questionsPermutation = parsedQuestions.shuffleWithPermutation();
 
-    List<ParseResult> parsedAnswers = [
-      for (String answer in question.associations.values) ParseResult.parse(evaluationContext, answer),
+    List<String> parsedAnswers = [
+      for (String answer in question.associations.values) ChapterQuestionContext._parseString(evaluationContext, answer),
     ];
     Map<int, int> answersPermutation = parsedAnswers.shuffleWithPermutation();
 
@@ -173,12 +190,7 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
       for (int i = 0; i < parsedQuestions.length; i++) questionsPermutation[i]!: answersPermutation[i]!,
     });
 
-    evaluationContext.addVariable(
-      Variable(
-        identifier: 'targetAssociations',
-        value: targetAssociations,
-      ),
-    );
+    evaluationContext.setVariableValue('targetAssociations', targetAssociations);
 
     return AssociationQuestionContext._(
       question: question,
@@ -205,7 +217,7 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
 /// Represents an input question context.
 class InputQuestionContext extends ChapterQuestionContext<String> {
   /// The parsed answer.
-  final ParseResult? parsedAnswer;
+  final String? parsedAnswer;
 
   /// Creates a new input question context instance.
   const InputQuestionContext._({
@@ -219,15 +231,10 @@ class InputQuestionContext extends ChapterQuestionContext<String> {
   factory InputQuestionContext._fromQuestion(
     InputQuestion question,
     EvaluationContext evaluationContext,
-    ParseResult parsedText,
+    String parsedText,
   ) {
-    ParseResult? parsedAnswer = question.answer == null ? null : ParseResult.parse(evaluationContext, question.answer!);
-    evaluationContext.addVariable(
-      Variable(
-        identifier: 'parsedAnswer',
-        value: parsedAnswer?.unwrappedString,
-      ),
-    );
+    String? parsedAnswer = question.answer == null ? null : ChapterQuestionContext._parseString(evaluationContext, question.answer!);
+    evaluationContext.setVariableValue('parsedAnswer', parsedAnswer);
 
     return InputQuestionContext._(
       question: question,
@@ -245,11 +252,8 @@ class InputQuestionContext extends ChapterQuestionContext<String> {
     if (question.shouldVerifyWithScript) {
       return await _verifyWithScript(userAnswer);
     }
-    return parsedAnswer?.unwrappedString ==
-        MathParser.tryParseAndEvaluate(
-          userAnswer,
-          evaluationContext: evaluationContext,
-        )?.toString();
+    String parsedUserAnswer = ScrinyParser.tryParseProgram(userAnswer, evaluationContext: evaluationContext)?.run()?.toString() ?? userAnswer;
+    return parsedAnswer == parsedUserAnswer;
   }
 }
 
@@ -270,16 +274,11 @@ class YesNoQuestionContext extends ChapterQuestionContext<bool> {
   factory YesNoQuestionContext._fromQuestion(
     YesNoQuestion question,
     EvaluationContext evaluationContext,
-    ParseResult parsedText,
+    String parsedText,
   ) {
-    ParseResult? parsedAnswer = question.answer == null ? null : ParseResult.parse(evaluationContext, question.answer!);
-    bool targetAnswer = parsedAnswer?.unwrappedString == 'true';
-    evaluationContext.addVariable(
-      Variable(
-        identifier: 'targetAnswer',
-        value: targetAnswer,
-      ),
-    );
+    String? parsedAnswer = question.answer == null ? null : ChapterQuestionContext._parseString(evaluationContext, question.answer!);
+    bool targetAnswer = parsedAnswer == 'true';
+    evaluationContext.setVariableValue('targetAnswer', targetAnswer);
 
     return YesNoQuestionContext._(
       question: question,
@@ -300,52 +299,4 @@ class YesNoQuestionContext extends ChapterQuestionContext<bool> {
     bool targetAnswerResult = targetAnswer == true;
     return targetAnswerResult == userAnswer;
   }
-}
-
-/// Represents a parsed result.
-/// Holds the parsed nodes and the mustaches content.
-class ParseResult {
-  /// The unwrapped string.
-  final String unwrappedString;
-
-  /// The mustaches content.
-  final List mustaches;
-
-  /// Creates a new parse result instance.
-  const ParseResult._({
-    required this.unwrappedString,
-    required this.mustaches,
-  });
-
-  /// Creates a new parse result instance from a given [string].
-  factory ParseResult.parse(EvaluationContext evaluationContext, String string, { String? mustachesVariableIdentifier }) {
-    List mustaches = [];
-    if (mustachesVariableIdentifier != null) {
-      evaluationContext.addVariable(
-        Variable(
-          identifier: mustachesVariableIdentifier,
-          value: mustaches,
-        ),
-      );
-    }
-
-    String processMustaches(String input) {
-      RegExp regex = RegExp(r'{{(.*?)}}');
-      return input.replaceAllMapped(regex, (match) {
-        String? expression = match.group(1)!;
-        Object? result = MathParser.tryParseAndEvaluate(expression, evaluationContext: evaluationContext);
-        mustaches.add(result);
-        return result.toString();
-      });
-    }
-
-    String unwrappedString = processMustaches(string);
-    return ParseResult._(
-      unwrappedString: unwrappedString,
-      mustaches: mustaches,
-    );
-  }
-
-  @override
-  String toString() => unwrappedString;
 }

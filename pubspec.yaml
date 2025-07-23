@@ -36,7 +36,6 @@ dependencies:
   path_provider: ^2.1.5
   path: ^1.9.1
   shared_preferences: ^2.5.3
-  petitparser: ^6.1.0
   drift: ^2.28.0
   drift_flutter: ^0.2.5
   url_launcher: ^6.3.2
@@ -46,6 +45,7 @@ dependencies:
   jovial_svg: ^1.1.27
   window_manager: ^0.5.1
   custom_refresh_indicator: ^4.0.1
+  scriny: ^0.1.1
 
 dev_dependencies:
   flutter_lints: ^6.0.0

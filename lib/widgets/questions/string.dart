@@ -110,7 +110,7 @@ class InputQuestionWidget extends StatelessWidget {
     questionContext: questionContext,
     onAnswerUpdated: onAnswerUpdated,
     answer: answer,
-    feedback: displayFeedback ? questionContext.parsedAnswer?.unwrappedString : null,
+    feedback: displayFeedback ? questionContext.parsedAnswer : null,
   );
 }
 

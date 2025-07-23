@@ -1,9 +1,8 @@
 import 'dart:async';
 
-import 'package:revise_tes_maths/math/expressions/evaluation/context.dart';
-import 'package:revise_tes_maths/math/parser.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
+import 'package:scriny/scriny.dart';
 
 /// Represents a mental calculation question context.
 class MentalCalculationQuestionContext extends QuestionContext<String> {
@@ -25,7 +24,7 @@ class MentalCalculationQuestionContext extends QuestionContext<String> {
     return MentalCalculationQuestionContext._(
       question: question,
       evaluationContext: evaluationContext,
-      parsedText: ParseResult.parse(evaluationContext, '\$${question.text}\$'),
+      parsedText: '\$${question.text}\$',
       evaluatedAnswer: evaluatedAnswer,
     );
   }
@@ -34,5 +33,5 @@ class MentalCalculationQuestionContext extends QuestionContext<String> {
   MentalCalculationQuestion get question => super.question as MentalCalculationQuestion;
 
   @override
-  FutureOr<bool> verify(String userAnswer) => MathParser.tryParseAndEvaluate(userAnswer) == evaluatedAnswer; // TODO: check if a number has been entered
+  FutureOr<bool> verify(String userAnswer) => ScrinyParser.tryParseProgram(userAnswer)?.run() == evaluatedAnswer; // TODO: check if a number has been entered
 }

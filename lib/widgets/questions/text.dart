@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:forui/forui.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 
 /// A widget that displays the question text.
 class QuestionTextWidget extends StatelessWidget {
   /// The parsed question text.
-  final ParseResult text;
+  final String text;
 
   /// The text align.
   final TextAlign? textAlign;
@@ -25,7 +24,7 @@ class QuestionTextWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GptMarkdown(
-    text.unwrappedString,
+    text,
     textAlign: textAlign,
     useDollarSignsForLatex: true,
     style: textColor == null ? null : context.theme.typography.base.copyWith(color: textColor),
