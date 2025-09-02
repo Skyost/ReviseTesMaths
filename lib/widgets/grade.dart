@@ -50,10 +50,10 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
           children: [
             WidgetSpan(
               child: Transform.translate(
-                offset: Offset(6, -60),
+                offset: const Offset(6, -60),
                 child: Text(
                   gradeParts.$2,
-                  textScaler: TextScaler.linear(0.4),
+                  textScaler: const TextScaler.linear(0.4),
                   style: textStyle.copyWith(
                     shadows: shadows == null
                         ? null
@@ -71,7 +71,7 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
             if (gradeParts.$3 != null)
               TextSpan(
                 text: ' ${gradeParts.$3}',
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 80,
                 ),
               ),
@@ -102,7 +102,7 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
         Positioned.fill(
           child: Center(
             child: ScaleInWidget(
-              duration: Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
               child: createText(
                 foreground: Paint()
                   ..style = PaintingStyle.stroke
@@ -115,15 +115,15 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
         Positioned.fill(
           child: Center(
             child: ScaleInWidget(
-              duration: Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
               child: createText(
                 color: textColor,
                 shadows: [
                   Shadow(
-                    offset: Offset(-1, -1),
+                    offset: const Offset(-1, -1),
                     color: textColor.lighten(0.4),
                   ),
-                  Shadow(
+                  const Shadow(
                     offset: Offset(6, 10),
                     color: Colors.black,
                   ),
@@ -144,18 +144,18 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
     (String, String, String?) gradeParts = this.gradeParts;
     if (gradeParts.$3 != null) {
       return switch (gradeParts.$1) {
-        '1' => Color(0xffff62c0),
-        'T' || _ => Color(0xfff9b408),
+        '1' => const Color(0xffff62c0),
+        'T' || _ => const Color(0xfff9b408),
       };
     }
     return switch (gradeParts.$1) {
-      '6' => Color(0xffdd3b21),
-      '5' => Color(0xff26afd1),
-      '4' => Color(0xff30c5c0),
-      '3' => Color(0xfff9e508),
-      '1' => Color(0xff36ba91),
-      'T' => Color(0xffff5df1),
-      '2' || _ => Color(0xff1279c4),
+      '6' => const Color(0xffdd3b21),
+      '5' => const Color(0xff26afd1),
+      '4' => const Color(0xff30c5c0),
+      '3' => const Color(0xfff9e508),
+      '1' => const Color(0xff36ba91),
+      'T' => const Color(0xffff5df1),
+      '2' || _ => const Color(0xff1279c4),
     };
   }
 
@@ -164,18 +164,18 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
     (String, String, String?) gradeParts = this.gradeParts;
     if (gradeParts.$3 != null) {
       return switch (gradeParts.$1) {
-        '1' => Color(0xffff465e),
-        'T' || _ => Color(0xffe97c06),
+        '1' => const Color(0xffff465e),
+        'T' || _ => const Color(0xffe97c06),
       };
     }
     return switch (gradeParts.$1) {
-      '6' => Color(0xffb41812),
-      '5' => Color(0xff0a83c2),
-      '4' => Color(0xff0d8f9c),
-      '3' => Color(0xffe9a106),
-      '1' => Color(0xff249b71),
-      'T' => Color(0xffd102c4),
-      '2' || _ => Color(0xff0d61a9),
+      '6' => const Color(0xffb41812),
+      '5' => const Color(0xff0a83c2),
+      '4' => const Color(0xff0d8f9c),
+      '3' => const Color(0xffe9a106),
+      '1' => const Color(0xff249b71),
+      'T' => const Color(0xffd102c4),
+      '2' || _ => const Color(0xff0d61a9),
     };
   }
 
@@ -184,18 +184,18 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
     (String, String, String?) gradeParts = this.gradeParts;
     if (gradeParts.$3 != null) {
       return switch (gradeParts.$1) {
-        '1' => Color(0xffffe062),
-        'T' || _ => Color(0xff1c926c),
+        '1' => const Color(0xffffe062),
+        'T' || _ => const Color(0xff1c926c),
       };
     }
     return switch (gradeParts.$1) {
-      '6' => Color(0xff0069cd),
-      '5' => Color(0xfffdcf0a),
-      '4' => Color(0xffe31f0d),
-      '3' => Color(0xffb626a6),
-      '1' => Color(0xffff4bc6),
-      'T' => Color(0xfffb8600),
-      '2' || _ => Color(0xfff99214),
+      '6' => const Color(0xff0069cd),
+      '5' => const Color(0xfffdcf0a),
+      '4' => const Color(0xffe31f0d),
+      '3' => const Color(0xffb626a6),
+      '1' => const Color(0xffff4bc6),
+      'T' => const Color(0xfffb8600),
+      '2' || _ => const Color(0xfff99214),
     };
   }
 

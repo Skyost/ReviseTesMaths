@@ -43,11 +43,11 @@ class YesNoQuestionWidget extends StatelessWidget {
             )
           : null,
       children: [
-        FTabEntry(
+        const FTabEntry(
           label: Text('Vrai'),
           child: SizedBox.shrink(),
         ),
-        FTabEntry(
+        const FTabEntry(
           label: Text('Faux'),
           child: SizedBox.shrink(),
         ),

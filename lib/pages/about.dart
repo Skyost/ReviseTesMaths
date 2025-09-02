@@ -36,11 +36,11 @@ class AboutPage extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
         child: ImageWithHalftoneBackground(
           readImage: () => ScalableImage.fromSIAsset(rootBundle, 'assets/images/about.si'),
-          backgroundColor: Color(0xff518e93),
+          backgroundColor: const Color(0xff518e93),
         ),
       ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
+      const Padding(
+        padding: EdgeInsets.only(bottom: kSeparatorSize),
         child: Text(
           'Cette application a été imaginée, conçue et développée avec 💙 par Hugo Delaunay, professeur agrégé de mathématiques.',
           textAlign: TextAlign.center,
@@ -57,7 +57,7 @@ class AboutPage extends ConsumerWidget {
               child: FutureBuilder(
                 future: canLaunchUrl(_issuesUrl),
                 builder: (context, asyncSnapshot) => FButton(
-                  prefix: Icon(FIcons.bug),
+                  prefix: const Icon(FIcons.bug),
                   onPress: asyncSnapshot.data == true ? () => launchUrl(_issuesUrl) : null,
                   style: FButtonStyle.secondary(),
                   child: Text(
@@ -71,7 +71,7 @@ class AboutPage extends ConsumerWidget {
               child: FutureBuilder(
                 future: canLaunchUrl(_contactUrl),
                 builder: (context, asyncSnapshot) => FButton(
-                  prefix: Icon(FIcons.mail),
+                  prefix: const Icon(FIcons.mail),
                   onPress: asyncSnapshot.data == true ? () => launchUrl(_contactUrl) : null,
                   style: FButtonStyle.secondary(),
                   child: Text(
@@ -128,7 +128,7 @@ class AboutPage extends ConsumerWidget {
               children: [
                 TextSpan(
                   text: 'dernier théorème',
-                  style: TextStyle(decoration: TextDecoration.underline),
+                  style: const TextStyle(decoration: TextDecoration.underline),
                   recognizer: TapGestureRecognizer()
                     ..onTap = () => launchUrl(
                       Uri.https('fr.wikipedia.org', '/wiki/Dernier_théorème_de_Fermat'),

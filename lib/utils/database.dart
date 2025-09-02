@@ -33,7 +33,7 @@ class SqliteUtils {
       dbFileName,
       addDebugModeSuffix: addDebugModeSuffix,
     ),
-    native: DriftNativeOptions(
+    native: const DriftNativeOptions(
       databaseDirectory: getDatabasesDirectory,
     ),
   );

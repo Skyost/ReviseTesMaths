@@ -54,7 +54,7 @@ class QuestionListSettingsSheet extends StatefulWidget {
           child: QuestionListSettingsSheet(
             scrollController: scrollController,
             maxQuestionCount: maxQuestionCount,
-            settings: settings ?? (T == MentalCalculationQuestionListSettings ? MentalCalculationQuestionListSettings() : QuestionListSettings()),
+            settings: settings ?? (T == MentalCalculationQuestionListSettings ? const MentalCalculationQuestionListSettings() : const QuestionListSettings()),
           ),
         ),
       ),
@@ -98,7 +98,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
               future: canLaunchUrl(newQuestionUrl),
               builder: (context, asyncSnapshot) => FButton(
                 onPress: asyncSnapshot.data == true ? () => launchUrl(newQuestionUrl) : null,
-                prefix: Icon(FIcons.github),
+                prefix: const Icon(FIcons.github),
                 child: const Text('Proposer une question'),
               ),
             ),
@@ -143,8 +143,8 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                 padding: const EdgeInsets.only(bottom: kSeparatorSize),
                 child: FTile(
                   title: const Text('Nombres négatifs'),
-                  prefix: Icon(FIcons.minus),
-                  subtitle: Text('Inclure des nombres et des résultats négatifs'),
+                  prefix: const Icon(FIcons.minus),
+                  subtitle: const Text('Inclure des nombres et des résultats négatifs'),
                   suffix: FSwitch(
                     value: (settings as MentalCalculationQuestionListSettings).allowNegatives,
                     onChange: toggleNegatives,
@@ -158,8 +158,8 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
               child: settings is MentalCalculationQuestionListSettings
                   ? FTile(
                       title: const Text('Chronomètre'),
-                      prefix: Icon(FIcons.clock),
-                      subtitle: Text('Chronométrer la série de questions'),
+                      prefix: const Icon(FIcons.clock),
+                      subtitle: const Text('Chronométrer la série de questions'),
                       suffix: FSwitch(
                         value: settings.chronometer,
                         onChange: toggleChronometer,
@@ -167,16 +167,16 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                       onPress: toggleChronometer,
                     )
                   : FSwitch(
-                      label: Text('Chronomètre'),
-                      description: Text('Chronométrer la série de questions'),
+                      label: const Text('Chronomètre'),
+                      description: const Text('Chronométrer la série de questions'),
                       value: settings.chronometer,
                       onChange: toggleChronometer,
                     ),
             ),
             FButton(
-              prefix: Icon(FIcons.check),
+              prefix: const Icon(FIcons.check),
               onPress: () => Navigator.pop(context, settings),
-              child: Text('C\'est parti !'),
+              child: const Text('C\'est parti !'),
             ),
           ],
   );
@@ -271,22 +271,22 @@ class _QuestionCountTileState extends ConsumerState<_QuestionCountTile> {
   Widget build(BuildContext context) => widget.slider
       ? FTile(
           title: const Text('Nombre de questions'),
-          prefix: Icon(FIcons.messageCircleQuestionMark),
+          prefix: const Icon(FIcons.messageCircleQuestionMark),
           subtitle: sliderController == null
               ? null
               : FSlider(
                   tooltipBuilder: (style, value) => Text(countFromOffset(value).toString()),
                   controller: sliderController,
                   marks: [
-                    FSliderMark(
+                    const FSliderMark(
                       value: 0 / 19,
                       label: Text('1'),
                     ),
-                    FSliderMark(
+                    const FSliderMark(
                       value: 9 / 19,
                       label: Text('10'),
                     ),
-                    FSliderMark(
+                    const FSliderMark(
                       value: 19 / 19,
                       label: Text('20'),
                     ),
@@ -301,7 +301,7 @@ class _QuestionCountTileState extends ConsumerState<_QuestionCountTile> {
                 ),
         )
       : FTextField(
-          label: Text('Nombre de questions'),
+          label: const Text('Nombre de questions'),
           description: Align(
             alignment: Alignment.centerRight,
             child: Text(
@@ -377,8 +377,8 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
       ),
     ],
     child: FTile(
-      title: Text('Opérations'),
-      prefix: Icon(FIcons.calculator),
+      title: const Text('Opérations'),
+      prefix: const Icon(FIcons.calculator),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: kSeparatorSize),
         child: Wrap(
@@ -394,7 +394,7 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
           ],
         ),
       ),
-      suffix: Icon(FIcons.chevronDown),
+      suffix: const Icon(FIcons.chevronDown),
       onPress: controller.toggle,
     ),
   );
@@ -476,15 +476,15 @@ class _NumberSizesTileState extends ConsumerState<_NumberSizesTile> with SingleT
       ),
     ],
     child: FTile(
-      title: Text('Taille des nombres'),
-      prefix: Icon(FIcons.arrowUp10),
+      title: const Text('Taille des nombres'),
+      prefix: const Icon(FIcons.arrowUp10),
       subtitle: Text(
         [
           for (NumberSize numberSize in NumberSize.values)
             if (widget.value.contains(numberSize)) numberSizeToString(numberSize),
         ].join(', '),
       ),
-      suffix: Icon(FIcons.chevronDown),
+      suffix: const Icon(FIcons.chevronDown),
       onPress: controller.toggle,
     ),
   );

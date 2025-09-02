@@ -85,7 +85,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
     List<Answer> answers = answersController.answers;
     if (isFinished) {
       return EndOfQuestions(
-        key: ValueKey('question-end'),
+        key: const ValueKey('question-end'),
         questions: widget.questions,
         answers: answers,
         onDone: () => Navigator.popUntil(context, ModalRoute.withName(HomePage.routeName)),
@@ -148,7 +148,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
     }
     if (isFinished) {
       countupController?.pause();
-      await Future.delayed(Duration(milliseconds: 200));
+      await Future.delayed(const Duration(milliseconds: 200));
       String? chapterId = this.chapterId;
       List<Chapter> chapters = chapterId == null ? [] : await ref.read(chapterListProvider.future);
       Chapter? chapter = chapters.firstWhereOrNull((chapter) => chapter.id == chapterId);

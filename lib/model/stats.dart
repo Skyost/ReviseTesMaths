@@ -62,7 +62,7 @@ class StatsNotifier extends AsyncNotifier<Stats> {
   @override
   FutureOr<Stats> build() async {
     File file = await _getStatsFile();
-    return file.existsSync() ? Stats.fromJson(jsonDecode(file.readAsStringSync())) : Stats();
+    return file.existsSync() ? Stats.fromJson(jsonDecode(file.readAsStringSync())) : const Stats();
   }
 
   /// Returns the stats data folder.

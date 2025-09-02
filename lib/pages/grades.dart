@@ -49,11 +49,11 @@ class GradePickerPage extends ConsumerWidget {
         title: Text(grade.name),
         subtitle: Text('${grade.chapterCount} chapitres'),
         child: Padding(
-          padding: EdgeInsets.only(top: kSeparatorSize),
+          padding: const EdgeInsets.only(top: kSeparatorSize),
           child: FButton(
-            prefix: Icon(FIcons.check),
+            prefix: const Icon(FIcons.check),
             onPress: () => Navigator.pop(context, grade),
-            child: Text('Choisir'),
+            child: const Text('Choisir'),
           ),
         ),
       ),

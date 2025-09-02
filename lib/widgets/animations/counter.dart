@@ -220,7 +220,7 @@ class AnimatedFlipCounter extends StatelessWidget {
               // Animate the negative sign (-) appearing and disappearing
               duration: negativeSignDuration,
               tween: Tween(end: value < 0 ? 1.0 : 0.0),
-              builder: (_, double v, __) => Center(
+              builder: (_, double v, _) => Center(
                 widthFactor: v,
                 child: Opacity(opacity: v, child: const Text('-')),
               ),
@@ -259,7 +259,7 @@ class _SingleDigitFlipCounter extends StatelessWidget {
   final bool visible; // user can choose to hide leading zeroes
 
   const _SingleDigitFlipCounter({
-    Key? key,
+    super.key,
     required this.value,
     required this.duration,
     required this.curve,
@@ -267,7 +267,7 @@ class _SingleDigitFlipCounter extends StatelessWidget {
     required this.color,
     required this.padding,
     this.visible = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -275,7 +275,7 @@ class _SingleDigitFlipCounter extends StatelessWidget {
       tween: Tween(end: value),
       duration: duration,
       curve: curve,
-      builder: (_, double value, __) {
+      builder: (_, double value, _) {
         final whole = value ~/ 1;
         final decimal = value - whole;
         final w = size.width + padding.horizontal;
@@ -310,13 +310,13 @@ class _SingleDigitFlipCounter extends StatelessWidget {
   }) {
     // Try to avoid using the `Opacity` widget when possible, for performance.
     final Widget child;
-    if (color.opacity == 1) {
+    if (color.a == 1) {
       // If the text style does not involve transparency, we can modify
       // the text color directly.
       child = Text(
         '$digit',
         textAlign: TextAlign.center,
-        style: TextStyle(color: color.withOpacity(opacity.clamp(0, 1))),
+        style: TextStyle(color: color.withValues(alpha: opacity.clamp(0, 1))),
       );
     } else {
       // Otherwise, we have to use the `Opacity` widget (less performant).

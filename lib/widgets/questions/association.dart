@@ -51,7 +51,7 @@ class AssociationQuestionWidget extends StatelessWidget {
               if (displayFeedback)
                 FTile(
                   title: QuestionTextWidget(text: questionContext.parsedQuestions[i]),
-                  details: Text('👉'),
+                  details: const Text('👉'),
                   suffix: QuestionTextWidget(
                     text: questionContext.parsedAnswers[questionContext.targetAssociations[i]!],
                     textColor: questionContext.targetAssociations[i] == answer.object[i] ? Colors.teal : context.theme.colors.error,
@@ -60,7 +60,7 @@ class AssociationQuestionWidget extends StatelessWidget {
               else
                 FTile(
                   title: QuestionTextWidget(text: questionContext.parsedQuestions[i]),
-                  details: answer.object.containsKey(i) ? Text('👉') : null,
+                  details: answer.object.containsKey(i) ? const Text('👉') : null,
                   suffix: answer.object.containsKey(i)
                       ? QuestionTextWidget(
                           text: questionContext.parsedAnswers[answer.object[i]!],
@@ -129,7 +129,7 @@ class AssociationQuestionWidget extends StatelessWidget {
             newAnswers.removeWhere((key, value) => value == i);
             onAnswerUpdated?.call(newAnswers);
           },
-          suffix: Icon(FIcons.undo2),
+          suffix: const Icon(FIcons.undo2),
         ),
       );
     }

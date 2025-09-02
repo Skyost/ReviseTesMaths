@@ -15,7 +15,7 @@ class ClapScore extends Score<ClapScoreData> {
   FutureOr<ClapScoreData> build() async {
     Grade? grade = ref.watch(currentGradeProvider).value;
     if (grade == null) {
-      return ClapScoreData(
+      return const ClapScoreData(
         value: -1,
       );
     }

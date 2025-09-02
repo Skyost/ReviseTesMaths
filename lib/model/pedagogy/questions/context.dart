@@ -58,7 +58,7 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
   static String _parseString(EvaluationContext evaluationContext, String string, {String? mustachesVariableIdentifier}) {
     List mustaches = [];
     if (mustachesVariableIdentifier != null) {
-      evaluationContext.setVariableValue(mustachesVariableIdentifier, mustaches);
+      evaluationContext.setIdentifierValue(mustachesVariableIdentifier, mustaches);
     }
 
     String processMustaches(String input) {
@@ -68,7 +68,7 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
         Object? result = ScrinyParser.tryParseProgram(expression, evaluationContext: evaluationContext)?.run();
         mustaches.add(result);
         if (mustachesVariableIdentifier != null) {
-          evaluationContext.setVariableValue(mustachesVariableIdentifier, mustaches);
+          evaluationContext.setIdentifierValue(mustachesVariableIdentifier, mustaches);
         }
         return result.toString();
       });
@@ -126,7 +126,7 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
             for (int answer in question.answers!) permutation[answer - 1]!,
           });
 
-    evaluationContext.setVariableValue('targetChoices', targetChoices?.toList());
+    evaluationContext.setIdentifierValue('targetChoices', targetChoices?.toList());
 
     return ChoiceQuestionContext._(
       question: question,
@@ -190,7 +190,7 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
       for (int i = 0; i < parsedQuestions.length; i++) questionsPermutation[i]!: answersPermutation[i]!,
     });
 
-    evaluationContext.setVariableValue('targetAssociations', targetAssociations);
+    evaluationContext.setIdentifierValue('targetAssociations', targetAssociations);
 
     return AssociationQuestionContext._(
       question: question,
@@ -234,7 +234,7 @@ class InputQuestionContext extends ChapterQuestionContext<String> {
     String parsedText,
   ) {
     String? parsedAnswer = question.answer == null ? null : ChapterQuestionContext._parseString(evaluationContext, question.answer!);
-    evaluationContext.setVariableValue('parsedAnswer', parsedAnswer);
+    evaluationContext.setIdentifierValue('parsedAnswer', parsedAnswer);
 
     return InputQuestionContext._(
       question: question,
@@ -278,7 +278,7 @@ class YesNoQuestionContext extends ChapterQuestionContext<bool> {
   ) {
     String? parsedAnswer = question.answer == null ? null : ChapterQuestionContext._parseString(evaluationContext, question.answer!);
     bool targetAnswer = parsedAnswer == 'true';
-    evaluationContext.setVariableValue('targetAnswer', targetAnswer);
+    evaluationContext.setIdentifierValue('targetAnswer', targetAnswer);
 
     return YesNoQuestionContext._(
       question: question,

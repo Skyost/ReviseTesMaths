@@ -53,8 +53,10 @@ class AnswersReview extends StatelessWidget {
                 ),
               ),
               style: context.theme.accordionStyle.copyWith(
-                iconStyle: FWidgetStateMap.all(
-                  IconThemeData.fallback().copyWith(color: answers[i].isCorrect ? Colors.teal : context.theme.colors.error),
+                iconStyle: context.theme.accordionStyle.iconStyle.map(
+                  (iconStyle) => iconStyle.copyWith(
+                    color: answers[i].isCorrect ? Colors.teal : context.theme.colors.error,
+                  ),
                 ),
               ),
               // initiallyExpanded: !answers[i].isCorrect,

@@ -33,13 +33,13 @@ class IntroPage extends ConsumerWidget {
           child: Text.rich(
             TextSpan(
               children: [
-                TextSpan(text: 'Révise tes '),
+                const TextSpan(text: 'Révise tes '),
                 WidgetSpan(
                   baseline: TextBaseline.alphabetic,
                   alignment: PlaceholderAlignment.baseline,
                   child: AnimatedGradientText(
                     text: 'maths',
-                    duration: Duration(seconds: 10),
+                    duration: const Duration(seconds: 10),
                     textStyle: context.theme.typography.xl4.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -53,7 +53,7 @@ class IntroPage extends ConsumerWidget {
                     ],
                   ),
                 ),
-                TextSpan(text: ' !'),
+                const TextSpan(text: ' !'),
               ],
             ),
             style: context.theme.typography.xl4.copyWith(
@@ -62,7 +62,7 @@ class IntroPage extends ConsumerWidget {
             textAlign: TextAlign.center,
           ),
         ),
-        Text.rich(
+        const Text.rich(
           TextSpan(
             children: [
               TextSpan(
@@ -85,7 +85,7 @@ class IntroPage extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.only(top: kSeparatorSize),
           child: FButton(
-            prefix: Icon(FIcons.cornerDownRight),
+            prefix: const Icon(FIcons.cornerDownRight),
             onPress: () async {
               Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
               if (grade != null && context.mounted) {
@@ -94,7 +94,7 @@ class IntroPage extends ConsumerWidget {
                 Navigator.pop(context);
               }
             },
-            child: Text('Choisis ta classe'),
+            child: const Text('Choisis ta classe'),
           ),
         ),
       ],
@@ -146,18 +146,18 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
 
   /// Starts the wink animation.
   Future<void> startWinkAnimation() async {
-    await Future.delayed(Duration(milliseconds: 500));
-    await winkAnimationController.animateTo(0.5, duration: Duration(milliseconds: 500), curve: Curves.easeInOut);
-    await winkAnimationController.animateTo(0, duration: Duration(milliseconds: 200), curve: Curves.easeInOut);
-    await Future.delayed(Duration(milliseconds: 500));
-    await winkAnimationController.animateTo(1, duration: Duration(milliseconds: 800), curve: Curves.easeInOut);
+    await Future.delayed(const Duration(milliseconds: 500));
+    await winkAnimationController.animateTo(0.5, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
+    await winkAnimationController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
+    await Future.delayed(const Duration(milliseconds: 500));
+    await winkAnimationController.animateTo(1, duration: const Duration(milliseconds: 800), curve: Curves.easeInOut);
   }
 
   /// Starts the wink animation.
   Future<void> startLightAnimation() async {
-    await Future.delayed(Duration(milliseconds: 2500));
-    await lightAnimationController.animateTo(1, duration: Duration(milliseconds: 2000));
-    lightAnimationController.repeat(min: 0.25, max: 1, period: Duration(milliseconds: 1500), reverse: true);
+    await Future.delayed(const Duration(milliseconds: 2500));
+    await lightAnimationController.animateTo(1, duration: const Duration(milliseconds: 2000));
+    lightAnimationController.repeat(min: 0.25, max: 1, period: const Duration(milliseconds: 1500), reverse: true);
   }
 
   @override
@@ -181,7 +181,7 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
             child: FadeTransition(
               opacity: lightAnimationController,
               child: ColorFiltered(
-                colorFilter: ColorFilter.mode(Color(0xfffed94f), BlendMode.srcATop),
+                colorFilter: const ColorFilter.mode(Color(0xfffed94f), BlendMode.srcATop),
                 child: ScalableImageWidget(
                   si: lightBulbBackground!,
                 ),
@@ -195,7 +195,7 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
             width: size,
             child: ScaleInWidget(
               curve: Curves.ease,
-              duration: Duration(milliseconds: 300),
+              duration: const Duration(milliseconds: 300),
               child: ScalableImageWidget(
                 si: emptyLightBulb!,
               ),

@@ -17,10 +17,10 @@ class Answer<T> {
 
   /// Creates an empty answer instance.
   static Answer empty(QuestionContext context) => switch (context) {
-    ChoiceQuestionContext() => Answer<Set<int>>(object: {}),
-    AssociationQuestionContext() => Answer<Map<int, int>>(object: {}),
-    YesNoQuestionContext() => Answer<bool>(object: false),
-    InputQuestionContext() || MentalCalculationQuestionContext() || _ => Answer<String>(object: ''),
+    ChoiceQuestionContext() => const Answer<Set<int>>(object: {}),
+    AssociationQuestionContext() => const Answer<Map<int, int>>(object: {}),
+    YesNoQuestionContext() => const Answer<bool>(object: false),
+    InputQuestionContext() || MentalCalculationQuestionContext() || _ => const Answer<String>(object: ''),
   };
 
   /// Copies this instance with the given parameters.

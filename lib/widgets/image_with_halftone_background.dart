@@ -75,8 +75,8 @@ class _ImageWithHalftoneBackgroundState extends State<ImageWithHalftoneBackgroun
             height: backgroundSize,
             width: backgroundSize,
             child: FadeInWidget(
-              delay: Duration(milliseconds: 500),
-              duration: Duration(milliseconds: 2000),
+              delay: const Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 2000),
               child: ColorFiltered(
                 colorFilter: ColorFilter.mode(widget.backgroundColor, BlendMode.srcATop),
                 child: ScalableImageWidget(

@@ -58,14 +58,14 @@ class TextFieldQuestionWidget extends StatelessWidget {
             ? Text.rich(
                 TextSpan(
                   children: [
-                    TextSpan(
+                    const TextSpan(
                       text: 'Réponse : ',
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     TextSpan(
                       text: feedback,
                     ),
-                    TextSpan(
+                    const TextSpan(
                       text: '.',
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),

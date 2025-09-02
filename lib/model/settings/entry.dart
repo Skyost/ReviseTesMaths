@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// The shared preferences provider.
 final sharedPreferencesProvider = FutureProvider.autoDispose<SharedPreferencesWithCache>(
   (ref) async => await SharedPreferencesWithCache.create(
-    cacheOptions: SharedPreferencesWithCacheOptions(),
+    cacheOptions: const SharedPreferencesWithCacheOptions(),
   ),
 );
 

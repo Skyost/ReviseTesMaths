@@ -43,7 +43,7 @@ class EndOfQuestions extends ConsumerWidget {
     ScoreData? flames = ref.watch(flameScoreProvider).value;
     ScoreData? claps = ref.watch(clapScoreProvider).value;
     return AppScaffold(
-      header: FHeader.nested(
+      header: const FHeader.nested(
         title: Text('Fin des questions'),
       ),
       children: [
@@ -57,39 +57,39 @@ class EndOfQuestions extends ConsumerWidget {
         Text.rich(
           TextSpan(
             children: [
-              TextSpan(
+              const TextSpan(
                 text: 'Tu as obtenu ',
               ),
               TextSpan(
                 text: '$_correctAnswers',
-                style: TextStyle(
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              TextSpan(
+              const TextSpan(
                 text: ' sur ',
               ),
               TextSpan(
                 text: '${answers.length}',
-                style: TextStyle(
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               if (duration == null)
-                TextSpan(
+                const TextSpan(
                   text: '.',
                 )
               else ...[
-                TextSpan(
+                const TextSpan(
                   text: ' en ',
                 ),
                 TextSpan(
                   text: duration!.hms,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                TextSpan(
+                const TextSpan(
                   text: '.',
                 ),
               ],
@@ -129,7 +129,7 @@ class EndOfQuestions extends ConsumerWidget {
             children: [
               IntrinsicWidth(
                 child: FButton(
-                  prefix: Icon(FIcons.messageCircleWarning),
+                  prefix: const Icon(FIcons.messageCircleWarning),
                   style: FButtonStyle.outline(),
                   onPress: () => AnswersReview.show(context, questions, answers),
                   child: const Text('Voir la correction'),
@@ -137,7 +137,7 @@ class EndOfQuestions extends ConsumerWidget {
               ),
               IntrinsicWidth(
                 child: FButton(
-                  prefix: Icon(FIcons.checkCheck),
+                  prefix: const Icon(FIcons.checkCheck),
                   onPress: onDone,
                   child: const Text('Terminer'),
                 ),

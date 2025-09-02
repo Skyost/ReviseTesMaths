@@ -94,16 +94,16 @@ class _ErrorWidgetState extends State<ErrorWidget> with SingleTickerProviderStat
           builder: (context, asyncSnapshot) => FButton(
             onPress: asyncSnapshot.data == true ? () => launchUrl(reportIssueUrl) : null,
             style: FButtonStyle.outline(),
-            prefix: Icon(FIcons.bug),
-            child: Text('Signaler'),
+            prefix: const Icon(FIcons.bug),
+            child: const Text('Signaler'),
           ),
         ),
       ),
       if (widget.onRetryPressed != null)
         FButton(
           onPress: widget.onRetryPressed,
-          prefix: Icon(FIcons.refreshCcw),
-          child: Text('Réessayer'),
+          prefix: const Icon(FIcons.refreshCcw),
+          child: const Text('Réessayer'),
         ),
     ],
   );

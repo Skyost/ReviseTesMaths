@@ -30,7 +30,7 @@ class MemorizationChipWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => needsRevision == null
-      ? SizedBox.shrink()
+      ? const SizedBox.shrink()
       : Container(
           height: radius,
           width: radius,
@@ -38,6 +38,6 @@ class MemorizationChipWidget extends StatelessWidget {
             color: needsRevision! ? context.theme.colors.error : Colors.teal,
             borderRadius: BorderRadius.circular(radius),
           ),
-          child: SizedBox.expand(),
+          child: const SizedBox.expand(),
         );
 }
