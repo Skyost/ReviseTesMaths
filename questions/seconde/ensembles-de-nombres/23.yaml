@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le plus grand entier solution de $2x<9$.
 answer: '4'
+explanation: En divisant par $2$, on obtient $x<4{,}5$. Les entiers $4$ et $5$ encadrent $4{,}5$. Seul $4$ convient parmi ces deux entiers.

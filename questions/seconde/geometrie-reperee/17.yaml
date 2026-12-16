@@ -7,3 +7,4 @@ choices:
   - $(6\,;-15)$
 answers:
   - 1
+explanation: On multiplie chaque coordonnée par $-3$. On obtient $-3\times 2 = -6$ et $-3\times (-5) = 15$.

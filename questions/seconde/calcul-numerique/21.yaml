@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer $\sqrt{(-{{randint(2, 12)}})^2}$.
 answer: '{{mustaches[0]}}'
+explanation: Pour tout réel $x$, on a $\sqrt{x^2} = \vert x\vert$. Ici, $\vert-{{mustaches[0]}}\vert = {{mustaches[0]}}$.

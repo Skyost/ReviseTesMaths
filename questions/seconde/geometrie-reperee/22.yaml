@@ -7,3 +7,4 @@ choices:
   - $5$
 answers:
   - 1
+explanation: Le vecteur $\overrightarrow{AB}$ a pour coordonnées $(2-(-1)\,;4-2)$, soit $(3\,;2)$. Donc $AB = \sqrt{3^2+2^2} = \sqrt{13}$.

@@ -7,3 +7,4 @@ choices:
   - $[1\,;4]$
 answers:
   - 1
+explanation: On impose simultanément $1\le x\le 6$ et $4\le x\le 8$. Il reste $4\le x\le 6$.

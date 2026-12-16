@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Les nombres $\sqrt{3}$ et $\pi$ sont irrationnels. En revanche, $\sqrt{9} = 3$ est entier et $\frac{22}{7}$ est le quotient de deux entiers. Ce dernier est une valeur approchée de $\pi$.

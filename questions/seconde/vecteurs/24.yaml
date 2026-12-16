@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Le vecteur nul est colinéaire à tout vecteur.
 answer: true
+explanation: Quel que soit le vecteur $\overrightarrow{u}$, on peut écrire $\overrightarrow{0} = 0\times \overrightarrow{u}$.

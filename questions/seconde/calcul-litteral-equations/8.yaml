@@ -7,3 +7,4 @@ choices:
   - $24x^2$
 answers:
   - 1
+explanation: L'identité $(a+b)^2 = a^2+2ab+b^2$ fait intervenir le double produit $2ab$. Ici, il vaut $2\times 3x\times 4 = 24x$.

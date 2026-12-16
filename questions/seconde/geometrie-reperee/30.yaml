@@ -7,3 +7,4 @@ choices:
   - $AB = AC$.
 answers:
   - 1
+explanation: Le déterminant est nul, donc $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires. Ces deux vecteurs ont la même origine $A$. Les points $A$, $B$ et $C$ sont donc alignés.

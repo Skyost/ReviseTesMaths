@@ -7,3 +7,4 @@ choices:
   - $(x-7)(x+7)$
 answers:
   - 1
+explanation: On remarque que $49 = 7^2$ et $14x = 2\times x\times 7$. On reconnaît donc le carré de la différence $x-7$.

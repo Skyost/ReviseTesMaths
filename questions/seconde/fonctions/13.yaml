@@ -8,3 +8,4 @@ choices:
   - $a = b$
 answers:
   - 1
+explanation: Sur la courbe représentative de $f$, l'ordonnée de chaque point est l'image de son abscisse par $f$.

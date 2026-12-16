@@ -7,3 +7,4 @@ choices:
   - Nul
 answers:
   - 1
+explanation: On a $(-5)^{-7} = \frac{1}{(-5)^7}$. La puissance au dénominateur est strictement négative car $7$ est impair.

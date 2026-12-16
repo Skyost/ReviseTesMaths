@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Comme $11>0$, l'équation admet deux solutions opposées. Ce sont $\sqrt{11}$ et $-\sqrt{11}$.

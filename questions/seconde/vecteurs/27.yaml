@@ -7,3 +7,4 @@ choices:
   - Elles sont sécantes en un unique point.
 answers:
   - 1
+explanation: Les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{CD}$ sont non nuls et colinéaires. Les droites qu'ils dirigent sont donc parallèles.

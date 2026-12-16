@@ -10,3 +10,4 @@ answers:
   - 1
   - 2
   - 4
+explanation: On compare les carrés des normes à $5^2 = 25$. On a $3^2+4^2 = (-5)^2+0^2 = (-4)^2+(-3)^2 = 25$. En revanche, $1^2+4^2 = 17$.

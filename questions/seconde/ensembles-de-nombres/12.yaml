@@ -7,3 +7,4 @@ choices:
   - $]-1\,;5[$
 answers:
   - 1
+explanation: L'inégalité est stricte du côté de $-1$ et large du côté de $5$. On exclut donc $-1$ et on inclut $5$.

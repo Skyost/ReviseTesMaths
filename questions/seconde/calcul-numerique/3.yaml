@@ -7,3 +7,4 @@ choices:
   - $\frac{1}{6}$
 answers:
   - 1
+explanation: On réduit au même dénominateur. On obtient $\frac{5}{6}-\frac{3}{4} = \frac{10}{12}-\frac{9}{12} = \frac{1}{12}$.

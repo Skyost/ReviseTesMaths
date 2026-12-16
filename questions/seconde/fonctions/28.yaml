@@ -7,3 +7,4 @@ choices:
   - Le point $(0\,;1)$ dans tous les cas
 answers:
   - 1
+explanation: La courbe contient simultanément les points de coordonnées $(x\,;f(x))$ et $(-x\,;-f(x))$. Ils sont symétriques par rapport à l'origine.

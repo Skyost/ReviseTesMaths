@@ -3,3 +3,4 @@ category: quick
 type: input
 text: On considère $g:x\mapsto \frac{1}{x- {{randint(2, 9)}} }$. Quel réel doit-on exclure de son ensemble de définition ?
 answer: '{{mustaches[0]}}'
+explanation: Il faut que le dénominateur soit non nul. On a $x-{{mustaches[0]}} = 0$ si et seulement si $x = {{mustaches[0]}}$.

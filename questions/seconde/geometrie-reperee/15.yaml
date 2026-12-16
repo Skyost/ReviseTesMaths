@@ -7,3 +7,4 @@ choices:
   - $(-2\,;-5)$
 answers:
   - 1
+explanation: On additionne les abscisses d'une part, les ordonnées d'autre part. On a $3+(-5) = -2$ et $-1+4 = 3$.

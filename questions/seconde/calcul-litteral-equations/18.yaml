@@ -8,3 +8,4 @@ choices:
   - strictement positif uniquement
 answers:
   - 1
+explanation: Un quotient n'est défini que si son dénominateur est non nul. Sous cette condition, il s'annule exactement lorsque son numérateur s'annule.

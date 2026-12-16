@@ -7,3 +7,4 @@ choices:
   - Un point toujours extérieur à $[AC]$
 answers:
   - 1
+explanation: La relation de Chasles donne $\overrightarrow{AC} = \overrightarrow{AB}+\overrightarrow{BC} = 2\overrightarrow{AB}$. C'est la caractérisation vectorielle du milieu.

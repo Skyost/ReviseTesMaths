@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Les nombres $-3$ et $0$ appartiennent à $[-3\,;2[$. La borne $2$ est exclue et $-4$ est strictement inférieur à $-3$.

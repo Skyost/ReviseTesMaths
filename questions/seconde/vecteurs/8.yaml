@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: On peut choisir plusieurs représentants d'un même vecteur.
 answer: true
+explanation: On peut choisir n'importe quel point $A$ du plan pour origine. Il existe alors un unique point $B$ tel que $\overrightarrow{AB} = \overrightarrow{u}$ pour le vecteur $\overrightarrow{u}$ donné.

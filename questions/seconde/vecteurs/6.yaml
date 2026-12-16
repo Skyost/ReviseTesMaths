@@ -7,3 +7,4 @@ choices:
   - $\overrightarrow{BA}\text{ avec } A\ne B$
 answers:
   - 1
+explanation: L'origine et l'extrémité de la flèche sont confondues. On a $\overrightarrow{AA} = \overrightarrow{0}$.

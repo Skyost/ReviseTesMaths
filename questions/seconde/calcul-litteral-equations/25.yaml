@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de solutions réelles possède l'équation $(x-2)^2 = -3$ ?
 answer: '0'
+explanation: Pour tout réel $x$, on a $(x-2)^2\ge 0$. Cette expression ne peut donc pas valoir $-3$.

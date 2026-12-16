@@ -7,3 +7,4 @@ choices:
   - La symétrie de centre $A$
 answers:
   - 1
+explanation: Le déplacement est celui qui envoie le point $A$ sur le point $B$. On parle de la translation de vecteur $\overrightarrow{AB}$.

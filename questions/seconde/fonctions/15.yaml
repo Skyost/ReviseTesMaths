@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Soit $f:x\mapsto 2x-5$. Quelle est l'ordonnée du point d'abscisse $7$ de sa courbe ?
 answer: '9'
+explanation: L'ordonnée cherchée est l'image de $7$. On a $f(7) = 2\times 7-5 = 9$.

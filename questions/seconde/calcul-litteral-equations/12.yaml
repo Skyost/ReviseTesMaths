@@ -7,3 +7,4 @@ choices:
   - $2x^2+6x-3$
 answers:
   - 1
+explanation: Par double distributivité, on obtient $2x^2+6x-x-3 = 2x^2+5x-3$.

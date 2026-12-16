@@ -7,3 +7,4 @@ choices:
   - Les deux solutions de $x^2 = a$ dans tous les cas
 answers:
   - 1
+explanation: On note ce nombre $\sqrt{a}$. Il vérifie à la fois $(\sqrt{a})^2 = a$ et $\sqrt{a}\ge 0$.

@@ -8,3 +8,4 @@ choices:
   - $\mathbb{Z}$
 answers:
   - 1
+explanation: Tout nombre décimal est le quotient d'un entier par une puissance de $10$. C'est donc un rationnel. On a $\mathbb{D}\subset\mathbb{Q}\subset\mathbb{R}$.

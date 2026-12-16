@@ -7,3 +7,4 @@ choices:
   - $]-\infty \,;3]$
 answers:
   - 1
+explanation: Une racine carrée est définie lorsque le nombre sous le radical est positif ou nul. Il faut donc $x-3\ge 0$, c'est-à-dire $x\ge 3$.

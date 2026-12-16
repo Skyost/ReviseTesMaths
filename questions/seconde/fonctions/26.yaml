@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Si $f$ est impaire et définie en $0$, que vaut $f(0)$ ?
 answer: '0'
+explanation: On a $f(0) = f(-0) = -f(0)$. Or, le seul réel égal à son opposé est $0$.

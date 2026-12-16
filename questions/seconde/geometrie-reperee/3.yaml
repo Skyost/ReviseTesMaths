@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Tout repère orthonormé est orthogonal.
 answer: true
+explanation: Un repère orthonormé est un repère orthogonal dont les deux vecteurs de base ont pour norme $1$.

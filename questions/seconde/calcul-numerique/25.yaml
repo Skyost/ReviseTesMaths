@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $\sqrt{\frac{49}{16}}$.
 answer: 1,75
+explanation: On a $\sqrt{\frac{49}{16}} = \frac{\sqrt{49}}{\sqrt{16}} = \frac{7}{4} = 1{,}75$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle est la solution non nulle de $x(2x+5) = 0$ ?
 answer: -2,5
+explanation: Le produit est nul si $x = 0$ ou si $2x+5 = 0$. Dans le second cas, on obtient $x = -\frac{5}{2} = -2{,}5$.

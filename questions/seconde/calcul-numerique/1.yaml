@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le plus petit dénominateur commun à $\frac{5}{12}$ et $\frac{7}{18}$.
 answer: '36'
+explanation: On cherche le plus petit multiple strictement positif commun à $12$ et à $18$. On a $12\times 3 = 18\times 2 = 36$.

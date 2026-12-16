@@ -8,3 +8,4 @@ choices:
   - $(-\overrightarrow{u})$
 answers:
   - 1
+explanation: Soustraire un vecteur revient à ajouter son opposé. Par exemple, soustraire $\overrightarrow{AB}$ revient à ajouter $\overrightarrow{BA}$.

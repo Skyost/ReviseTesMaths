@@ -3,3 +3,4 @@ category: quick
 type: input
 text: On a $f(x) = x^2-x$. Calculer $f(-{{randint(1, 6)}})$.
 answer: '{{mustaches[0]*mustaches[0]+mustaches[0]}}'
+explanation: En remplaçant $x$ par $-{{mustaches[0]}}$, on obtient $f(-{{mustaches[0]}}) = (-{{mustaches[0]}})^2-(-{{mustaches[0]}}) = {{mustaches[0]*mustaches[0]}}+{{mustaches[0]}} = {{mustaches[0]*mustaches[0]+mustaches[0]}}$.

@@ -8,3 +8,4 @@ choices:
   - $I\subset J$
 answers:
   - 1
+explanation: L'intersection correspond au mot « et ». La réunion $I\cup J$ correspond au mot « ou ».

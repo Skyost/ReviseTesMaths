@@ -7,3 +7,4 @@ choices:
   - $y = x$
 answers:
   - 1
+explanation: Les points dont l'ordonnée est $4$ appartiennent à la droite horizontale d'équation $y = 4$. Les abscisses des points d'intersection sont les solutions.

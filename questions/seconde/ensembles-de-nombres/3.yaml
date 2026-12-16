@@ -8,3 +8,4 @@ choices:
   - $\mathbb{R}$
 answers:
   - 1
+explanation: Le nombre $-7$ est un entier relatif strictement négatif. Il appartient donc à $\mathbb{Z}$ et n'appartient pas à $\mathbb{N}$.

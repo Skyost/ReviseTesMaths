@@ -8,3 +8,4 @@ choices:
   - $-x$
 answers:
   - 1
+explanation: Une fonction paire donne la même image à deux nombres opposés. Par exemple, $(-3)^2 = 3^2$.

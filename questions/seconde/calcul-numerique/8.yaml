@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Pour $a\ne 0$, on a $a^0 = 1$.
 answer: true
+explanation: On peut écrire $\frac{a^1}{a^1} = a^{1-1} = a^0$. Or, pour $a\ne 0$, ce quotient vaut $1$.

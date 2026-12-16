@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $\Vert -3\overrightarrow{u}\Vert$ sachant que $\Vert \overrightarrow{u}\Vert = 4$.
 answer: '12'
+explanation: On a $\Vert -3\overrightarrow{u}\Vert = \vert-3\vert\times \Vert \overrightarrow{u}\Vert = 3\times 4 = 12$.

@@ -7,3 +7,4 @@ choices:
   - $(1\,;0)$
 answers:
   - 1
+explanation: Le vecteur nul s'écrit $0\overrightarrow{i}+0\overrightarrow{j}$ dans toute base $(\overrightarrow{i}\,;\overrightarrow{j})$ du plan.

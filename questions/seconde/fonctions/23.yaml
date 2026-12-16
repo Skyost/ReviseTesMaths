@@ -7,3 +7,4 @@ choices:
   - $f(x) = -x\text{ uniquement}$
 answers:
   - 1
+explanation: Pour une fonction impaire, les images de deux nombres opposés sont opposées. Par exemple, $(-3)^3 = -3^3$.

@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Multiplier un vecteur non nul par un réel strictement positif conserve son sens. Les coefficients $-3$ et $-1$ changent ce sens.

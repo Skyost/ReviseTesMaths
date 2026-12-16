@@ -7,3 +7,4 @@ choices:
   - $-2x^2-2x$
 answers:
   - 1
+explanation: On regroupe les termes de même nature. On a $(5-7)x^2+(-3+1)x+2 = -2x^2-2x+2$.

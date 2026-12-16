@@ -7,3 +7,4 @@ choices:
   - La droite d'équation $y = x$ dans tous les cas
 answers:
   - 1
+explanation: Si le point de coordonnées $(x\,;f(x))$ appartient à la courbe, alors le point de coordonnées $(-x\,;f(x))$ lui appartient aussi. Ces deux points sont symétriques par rapport à l'axe des ordonnées.

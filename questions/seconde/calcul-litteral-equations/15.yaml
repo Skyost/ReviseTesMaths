@@ -7,3 +7,4 @@ choices:
   - $3x$
 answers:
   - 1
+explanation: Pour $x\ne 0$, on peut simplifier le quotient $\frac{3x\times 2x}{3x}$ par le facteur non nul $3x$. Il reste $2x$.

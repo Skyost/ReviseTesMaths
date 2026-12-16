@@ -7,3 +7,4 @@ choices:
   - $\mathbb{R}$
 answers:
   - 1
+explanation: En retranchant $2x$ aux deux membres, on obtient $5 = -1$, ce qui est impossible. L'équation n'a donc aucune solution.

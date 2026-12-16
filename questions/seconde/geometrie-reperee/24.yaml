@@ -7,3 +7,4 @@ choices:
   - $xy'+x'y$
 answers:
   - 1
+explanation: On multiplie l'abscisse du premier vecteur par l'ordonnée du second et on retranche le produit de l'abscisse du second par l'ordonnée du premier.

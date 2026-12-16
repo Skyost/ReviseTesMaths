@@ -7,3 +7,4 @@ choices:
   - $x^2-5x+25$
 answers:
   - 1
+explanation: On applique l'identité remarquable $(a-b)^2 = a^2-2ab+b^2$ avec $a = x$ et $b = 5$. On obtient $x^2-2\times x\times 5+5^2 = x^2-10x+25$.

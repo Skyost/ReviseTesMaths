@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Pour tous vecteurs $\overrightarrow{u}$ et $\overrightarrow{v}$, on a $\overrightarrow{u}+\overrightarrow{v} = \overrightarrow{v}+\overrightarrow{u}$.
 answer: true
+explanation: La somme des deux vecteurs se construit à l'aide d'un parallélogramme. Que l'on commence par l'un ou l'autre des deux déplacements, on parvient au même sommet.

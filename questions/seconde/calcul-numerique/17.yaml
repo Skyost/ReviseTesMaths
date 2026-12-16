@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On a $3^{-2} = \frac{1}{3^2} = \frac{1}{9} = 9^{-1}$. En revanche, $-3^2 = -9$ et $(-3)^2 = 9$.

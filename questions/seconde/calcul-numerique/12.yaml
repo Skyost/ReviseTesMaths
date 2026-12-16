@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner l'exposant de $5$ dans $(5^{-2})^3$.
 answer: '-6'
+explanation: Pour une puissance de puissance, on multiplie les exposants. Ici, $(-2)\times 3 = -6$.

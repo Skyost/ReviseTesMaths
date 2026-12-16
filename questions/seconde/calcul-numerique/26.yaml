@@ -7,3 +7,4 @@ choices:
   - $3\sqrt{4}$
 answers:
   - 1
+explanation: On fait apparaître le plus grand carré parfait divisant $48$. On obtient $\sqrt{48} = \sqrt{16\times 3} = 4\sqrt{3}$.

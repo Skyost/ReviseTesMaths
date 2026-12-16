@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Résoudre $\frac{x-4}{x+2} = 0$.
 answer: '4'
+explanation: La valeur $-2$ est interdite. Le numérateur s'annule pour $x = 4$ et le dénominateur vaut alors $6$. L'unique solution est donc $4$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer le déterminant de $\overrightarrow{u}(2\,;3)$ et $\overrightarrow{v}(1\,;5)$ dans cet ordre.
 answer: '7'
+explanation: En respectant l'ordre des vecteurs, on a $\det(\overrightarrow{u}\,;\overrightarrow{v}) = 2\times 5-1\times 3 = 7$.

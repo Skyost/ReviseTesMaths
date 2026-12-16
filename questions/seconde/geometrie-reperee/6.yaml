@@ -7,3 +7,4 @@ choices:
   - $(3\,;2)$
 answers:
   - 1
+explanation: Les coordonnées sont les coefficients de $\overrightarrow{i}$ et $\overrightarrow{j}$ dans cet ordre. Le second coefficient est $-2$.

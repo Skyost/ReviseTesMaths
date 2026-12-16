@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la valeur interdite de $\frac{x+2}{3x-6}$.
 answer: '2'
+explanation: On résout $3x-6 = 0$. On a $3x = 6$, soit $x = 2$. Pour cette valeur, le quotient n'est pas défini.

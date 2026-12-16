@@ -10,3 +10,4 @@ choices:
 answers:
   - 2
   - 3
+explanation: Un produit est nul si et seulement si l'un au moins de ses facteurs est nul. On a donc $x-{{mustaches[0]}} = 0$ ou $x+{{mustaches[1]}} = 0$. Les solutions sont ${{mustaches[0]}}$ et $-{{mustaches[1]}}$.

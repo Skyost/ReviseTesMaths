@@ -3,3 +3,4 @@ category: quick
 type: input
 text: $A$ a pour abscisse $-{{randint(2, 8)}}$ et $B$ a pour abscisse ${{randint(1, 7)}}$. Calculer la première coordonnée de $\overrightarrow{AB}$.
 answer: '{{mustaches[0]+mustaches[1]}}'
+explanation: La première coordonnée vaut $x_B-x_A = {{mustaches[1]}}-(-{{mustaches[0]}}) = {{mustaches[1]}}+{{mustaches[0]}} = {{mustaches[0]+mustaches[1]}}$.

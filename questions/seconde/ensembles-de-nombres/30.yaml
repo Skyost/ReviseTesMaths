@@ -7,3 +7,4 @@ choices:
   - $[0\,;2]$
 answers:
   - 1
+explanation: La distance de $x$ à $0$ est inférieure ou égale à $2$. Cette condition se traduit par $-2\le x\le 2$.

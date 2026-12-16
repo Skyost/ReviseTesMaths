@@ -7,3 +7,4 @@ choices:
   - $\overrightarrow{SS}$
 answers:
   - 1
+explanation: En inversant l'origine et l'extrémité, on conserve la direction et la norme et on change le sens si le vecteur est non nul.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien d'entiers relatifs appartiennent à $]-3\,;4]$ ?
 answer: '7'
+explanation: La borne $-3$ est exclue et la borne $4$ est incluse. On compte $-2$, $-1$, $0$, $1$, $2$, $3$ et $4$.

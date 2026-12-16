@@ -8,3 +8,4 @@ choices:
   - toute droite perpendiculaire à $(AB)$
 answers:
   - 1
+explanation: La direction est donnée par la droite qui porte un représentant du vecteur. Il faut distinguer la direction du sens, ici de $A$ vers $B$.

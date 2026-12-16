@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer $\vert-{{randint(2, 18)}}\vert$.
 answer: '{{mustaches[0]}}'
+explanation: Le nombre $-{{mustaches[0]}}$ est strictement négatif. Sa valeur absolue est donc son opposé, à savoir ${{mustaches[0]}}$.

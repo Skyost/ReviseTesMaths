@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si deux vecteurs ont les mêmes coordonnées dans une même base, alors ils sont égaux.
 answer: true
+explanation: Les deux vecteurs s'écrivent alors comme la même combinaison linéaire des deux vecteurs de base.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $\sqrt{12}\times \sqrt{3}$.
 answer: '6'
+explanation: On a $\sqrt{12}\times \sqrt{3} = \sqrt{12\times 3} = \sqrt{36} = 6$.

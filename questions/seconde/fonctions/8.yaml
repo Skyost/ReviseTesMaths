@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Soit $f:x\mapsto \frac{2x+1}{x-3}$. Calculer $f(4)$.
 answer: '9'
+explanation: On a $f(4) = \frac{2\times 4+1}{4-3} = \frac{9}{1} = 9$.

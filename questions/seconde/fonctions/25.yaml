@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On sait que $g$ est impaire et que $g(-5) = 8$. Que vaut $g(5)$ ?
 answer: '-8'
+explanation: Comme $g$ est impaire, on a $g(5) = -g(-5) = -8$.
