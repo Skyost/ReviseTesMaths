@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si la courbe de $f$ est au-dessus de l'axe des abscisses ou sur celui-ci, quelle condition vérifie $f(x)$ ?
+choices:
+  - $f(x)\ge 0$
+  - $f(x)\le 0$
+  - $x\ge 0$
+answers:
+  - 1

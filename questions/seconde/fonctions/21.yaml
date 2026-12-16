@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour qu'une fonction soit paire ou impaire, que doit vérifier son ensemble de définition ?
+choices:
+  - Il doit être symétrique par rapport à $0$.
+  - Il doit être égal à $\mathbb{R}$.
+  - Il doit contenir uniquement des nombres positifs.
+answers:
+  - 1

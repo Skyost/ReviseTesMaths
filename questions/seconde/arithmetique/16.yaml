@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner le seul entier naturel pair qui soit premier.
+answer: '2'

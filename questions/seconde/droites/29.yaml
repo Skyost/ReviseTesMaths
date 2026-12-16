@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: En additionnant membre à membre $2x+y = 8$ et $x-y = 1$, quelle équation obtient-on ?
+choices:
+  - $3x = 9$
+  - $3x = 7$
+  - $x+2y = 9$
+answers:
+  - 1

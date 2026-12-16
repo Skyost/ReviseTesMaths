@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles droites sont parallèles à la droite d'équation $y = -2x+1$ ?
+choices:
+  - $y = -2x-4$
+  - $2x+y = 3$
+  - $y = 2x+1$
+  - $x-2y = 0$
+answers:
+  - 1
+  - 2

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: La droite $(d)$ passe par $A(-1\,;4)$ et est parallèle à la droite d'équation $3x+y-2 = 0$. Donner l'équation réduite de $(d)$.
+choices:
+  - $y = -3x+1$
+  - $y = 3x+7$
+  - $y = -3x+2$
+answers:
+  - 1
+explanation: La droite donnée a pour pente $-3$. L'équation de $(d)$ s'écrit $y = -3x+p$. On a $4 = -3\times (-1)+p$, donc $p = 1$.

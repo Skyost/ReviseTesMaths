@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est l'équation de la droite horizontale passant par $M(-2\,;3)$ ?
+choices:
+  - $y = 3$
+  - $x = -2$
+  - $y = -2$
+answers:
+  - 1

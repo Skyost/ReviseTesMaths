@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On a $f(-4) = 2$. Quelles phrases traduisent cette égalité ?
+choices:
+  - $2$ est l'image de $-4$ par $f$.
+  - $-4$ est un antécédent de $2$ par $f$.
+  - $2$ est un antécédent de $-4$ par $f$.
+answers:
+  - 1
+  - 2

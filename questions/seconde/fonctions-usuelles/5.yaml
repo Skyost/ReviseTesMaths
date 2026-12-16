@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on la courbe représentative de la fonction carré ?
+choices:
+  - Une parabole
+  - Une hyperbole
+  - Une droite
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un magasin propose deux remises successives de $20$ % puis de $10$ % sur un article à $150$ €. Un second magasin propose le même article à $150$ € avec une remise de $30$ %. Quelle est la différence de prix en euros entre les deux offres après remises ?
+answer: '3'
+explanation: Le premier prix est $150\times 0{,}8\times 0{,}9 = 108$ €. Le second prix est $150\times 0{,}7 = 105$ €. L'écart entre les deux offres est donc de $3$ €.

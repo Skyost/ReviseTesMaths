@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Parmi ces méthodes, lesquelles permettent de résoudre un système linéaire de deux équations à deux inconnues ?
+choices:
+  - La substitution
+  - La combinaison
+  - La décomposition en produit de facteurs premiers
+answers:
+  - 1
+  - 2

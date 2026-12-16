@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel axe de symétrie possède la courbe représentative d'une fonction paire dans un repère orthogonal ?
+choices:
+  - L'axe des ordonnées
+  - L'axe des abscisses
+  - La droite d'équation $y = x$ dans tous les cas
+answers:
+  - 1

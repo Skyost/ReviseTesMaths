@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Soit $g$ définie sur $[-2\,;5]$ par $g(x) = x^2$. Quels sont les antécédents de $9$ par $g$ ?
+choices:
+  - $3$
+  - $-3$
+  - $9$
+answers:
+  - 1
+explanation: On a $(-3)^2 = 9$ mais $-3$ n'appartient pas à l'ensemble de définition de $g$.

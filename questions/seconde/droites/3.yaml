@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Le vecteur nul est un vecteur directeur de toute droite.
+answer: false
+explanation: Un vecteur directeur d'une droite est nécessairement non nul.

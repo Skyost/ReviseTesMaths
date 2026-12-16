@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: La somme de deux multiples de $6$ est un multiple de $6$.
+answer: true

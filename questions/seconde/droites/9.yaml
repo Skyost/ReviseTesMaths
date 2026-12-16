@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles équations définissent la même droite que $x+2y-3 = 0$ ?
+choices:
+  - $2x+4y-6 = 0$
+  - $-x-2y+3 = 0$
+  - $x+2y+3 = 0$
+  - $2x+y-3 = 0$
+answers:
+  - 1
+  - 2

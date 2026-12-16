@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un prix passe de $50$ € à $40$ €. Donner son taux d'évolution en %, avec son signe.
+answer: '-20'

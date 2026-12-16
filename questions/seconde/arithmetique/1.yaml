@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment note-t-on l'ensemble des entiers relatifs ?
+choices:
+  - $\mathbb{Z}$
+  - $\mathbb{N}$
+  - $\mathbb{Q}$
+answers:
+  - 1

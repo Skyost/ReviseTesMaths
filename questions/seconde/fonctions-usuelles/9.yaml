@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si $a<b$, alors $a^2<b^2$ pour tous réels $a$ et $b$.
+answer: false
+explanation: On a $-3<-2$ et pourtant $(-3)^2>(-2)^2$.

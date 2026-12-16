@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Déterminer les abscisses des points communs à la parabole d'équation $y = x^2$ et à la droite d'équation $y = 3x+4$.
+choices:
+  - $-1$
+  - $4$
+  - $1$
+  - $-4$
+answers:
+  - 1
+  - 2
+explanation: On résout $x^2-3x-4 = 0$. On reconnaît $(x+1)(x-4) = 0$. Les solutions sont donc $-1$ et $4$.

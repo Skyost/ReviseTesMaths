@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Combien le nombre $0$ a-t-il d'antécédents par la fonction carré ?
+answer: '1'

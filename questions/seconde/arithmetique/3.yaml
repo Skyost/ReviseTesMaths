@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Soit $n$ un entier naturel. Dire que $5$ divise $n$ signifie qu'il existe un entier naturel $k$ tel que …
+fillBlank: true
+choices:
+  - $n = 5k$
+  - $5 = nk$
+  - $n = k+5$
+answers:
+  - 1

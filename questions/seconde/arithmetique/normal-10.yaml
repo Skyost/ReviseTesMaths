@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Pour tout entier naturel $n$, on considère la fraction $\frac{n+1}{2n+3}$. Est-elle toujours irréductible ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1
+explanation: Un diviseur commun de $n+1$ et de $2n+3$ divise aussi leur combinaison $(2n+3)-2(n+1) = 1$. Leur seul diviseur positif commun est donc $1$.

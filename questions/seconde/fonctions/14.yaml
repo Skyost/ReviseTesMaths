@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le point $A(-2\,;5)$ appartient-il à la courbe de $x\mapsto 1-x^2$ ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: L'image de $-2$ est $1-4 = -3$.

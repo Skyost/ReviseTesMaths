@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Après une augmentation de $40$ %, quel taux d'évolution réciproque, en %, permet de revenir à la valeur initiale ? Arrondir au dixième et préciser le signe.
+answer: -28,6
+explanation: Le coefficient multiplicateur réciproque vaut $\frac{1}{1{,}4}$. Le taux d'évolution réciproque est $\frac{1}{1{,}4}-1\approx -0{,}286$, soit environ $-28{,}6$ %.

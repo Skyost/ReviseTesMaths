@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Augmenter une quantité de $100$ % revient à la …
+fillBlank: true
+choices:
+  - doubler
+  - tripler
+  - laisser inchangée
+answers:
+  - 1

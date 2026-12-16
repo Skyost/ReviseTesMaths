@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour résoudre graphiquement $f(x) = 4$, on lit les abscisses des points communs à la courbe de $f$ et à quelle droite ?
+choices:
+  - $y = 4$
+  - $x = 4$
+  - $y = x$
+answers:
+  - 1

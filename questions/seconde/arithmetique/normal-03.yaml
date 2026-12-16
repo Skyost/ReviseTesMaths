@@ -1,0 +1,13 @@
+category: normal
+type: choice
+text: Soit $n$ un entier naturel. Parmi les entiers proposés, lesquels divisent $n(n+1)(n+2)$ quelle que soit la valeur de $n$ ?
+choices:
+  - $2$
+  - $3$
+  - $6$
+  - $4$
+answers:
+  - 1
+  - 2
+  - 3
+explanation: Parmi trois entiers consécutifs, il y a au moins un entier pair et un multiple de $3$. Le produit est donc divisible par $6$. Pour $n = 1$, le produit vaut $6$ et n'est pas divisible par $4$.

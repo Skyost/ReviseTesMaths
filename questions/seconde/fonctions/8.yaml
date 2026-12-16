@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $f:x\mapsto \frac{2x+1}{x-3}$. Calculer $f(4)$.
+answer: '9'

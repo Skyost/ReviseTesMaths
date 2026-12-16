@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si $A\subset B\subset E$, avec $B$ et $E$ non vides et finis, on obtient la proportion de $A$ dans $E$ en … les proportions de $A$ dans $B$ et de $B$ dans $E$.
+fillBlank: true
+choices:
+  - multipliant
+  - additionnant
+  - soustrayant
+answers:
+  - 1

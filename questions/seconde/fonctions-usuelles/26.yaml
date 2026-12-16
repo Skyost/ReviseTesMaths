@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles fonctions sont impaires sur leur ensemble de définition ?
+choices:
+  - La fonction cube
+  - La fonction inverse
+  - La fonction carré
+  - La fonction racine carrée
+answers:
+  - 1
+  - 2

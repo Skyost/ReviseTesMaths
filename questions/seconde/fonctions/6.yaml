@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner l'ensemble de définition de $h:x\mapsto \sqrt{x-3}$.
+choices:
+  - $[3\,;+\infty [$
+  - $]3\,;+\infty [$
+  - $]-\infty \,;3]$
+answers:
+  - 1

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une fonction paire $f$ vérifie $f(6) = -2$. Donner $f(-6)$.
+answer: '-2'

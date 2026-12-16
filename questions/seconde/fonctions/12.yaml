@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Combien d'antécédents de $1$ figurent dans ce tableau ?
+
+  | $x$ | $-3$ | $-1$ | $0$ | $4$ |
+  | --- | --- | --- | --- | --- |
+  | $f(x)$ | $1$ | $0$ | $1$ | $1$ |
+answer: '3'

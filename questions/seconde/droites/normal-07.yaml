@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: On considère les points $A(1\,;2)$, $B(4\,;8)$ et $C(-2\,;-4)$. Le point $C$ appartient-il à la droite $(AB)$ ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1
+explanation: La droite $(AB)$ a pour pente $(8-2)\div (4-1) = 2$. Comme $A(1\,;2)$ appartient à la droite, son équation est $y = 2x$. Or $-4 = 2\times (-2)$.

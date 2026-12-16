@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est un centre de symétrie de la courbe représentative d'une fonction impaire ?
+choices:
+  - L'origine du repère
+  - Le point $(1\,;0)$ dans tous les cas
+  - Le point $(0\,;1)$ dans tous les cas
+answers:
+  - 1

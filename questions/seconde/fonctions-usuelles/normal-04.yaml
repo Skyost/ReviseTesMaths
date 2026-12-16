@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $x$ un réel tel que $-5\le x\le -2$. Déterminer l'ensemble des valeurs prises par $x^2$.
+choices:
+  - $[4\,;25]$
+  - $[-25\,;-4]$
+  - $[0\,;25]$
+answers:
+  - 1
+explanation: Sur l'intervalle $[-5\,;-2]$, les carrés sont rangés dans l'ordre inverse. On a $(-2)^2\le x^2\le (-5)^2$, soit $4\le x^2\le 25$.

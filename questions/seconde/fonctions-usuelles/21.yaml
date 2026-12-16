@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le seul réel qui n'a pas d'image par la fonction inverse est …
+fillBlank: true
+choices:
+  - $0$
+  - $1$
+  - $-1$
+answers:
+  - 1

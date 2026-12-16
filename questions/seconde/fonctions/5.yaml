@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: On considère $g:x\mapsto \frac{1}{x- {{randint(2, 9)}} }$. Quel réel doit-on exclure de son ensemble de définition ?
+answer: '{{mustaches[0]}}'

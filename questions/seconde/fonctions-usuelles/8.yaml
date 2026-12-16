@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels sont les antécédents de $0{,}25$ par la fonction carré ?
+choices:
+  - $-0{,}5$
+  - $0{,}5$
+  - $0{,}125$
+  - $-0{,}125$
+answers:
+  - 1
+  - 2

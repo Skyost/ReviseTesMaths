@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Résoudre $x^2\le 4$ dans $\mathbb{R}$.
+choices:
+  - $[-2\,;2]$
+  - $]-\infty \,;2]$
+  - $[0\,;2]$
+answers:
+  - 1

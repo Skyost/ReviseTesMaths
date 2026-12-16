@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Une fonction $f$ définie sur $\mathbb{R}$ est paire lorsque, pour tout réel $x$, $f(-x) = \dots$
+fillBlank: true
+choices:
+  - $f(x)$
+  - $-f(x)$
+  - $-x$
+answers:
+  - 1

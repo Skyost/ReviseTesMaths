@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Diminuer $300$ de ${{randint(5, 40)}}$ %.
+answer: '{{300-3*mustaches[0]}}'

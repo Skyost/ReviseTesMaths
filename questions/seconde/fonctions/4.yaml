@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Soit $f$ définie sur $[-3\,;2[$. Parmi ces images, lesquelles existent ?
+choices:
+  - $f(-3)$
+  - $f(0)$
+  - $f(2)$
+  - $f(-4)$
+answers:
+  - 1
+  - 2

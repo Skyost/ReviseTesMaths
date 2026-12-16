@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Rendre la fraction $\frac{108}{144}$ irréductible.
+choices:
+  - $\frac{3}{4}$
+  - $\frac{9}{12}$
+  - $\frac{4}{3}$
+answers:
+  - 1

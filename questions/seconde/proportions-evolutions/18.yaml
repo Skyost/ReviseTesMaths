@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour $V_0\ne 0$, quelle formule donne le taux d'évolution d'une quantité passant de $V_0$ à $V_1$ ?
+choices:
+  - $\frac{V_1-V_0}{V_0}$
+  - $\frac{V_1-V_0}{V_1}$
+  - $V_1-V_0$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $\sqrt[3]{-64} = \dots$
+fillBlank: true
+choices:
+  - $-4$
+  - $4$
+  - $-8$
+answers:
+  - 1

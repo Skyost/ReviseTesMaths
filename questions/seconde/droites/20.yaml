@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque équation à un vecteur directeur de la droite correspondante.
+associations:
+  $y = 2x$: $(1\,;2)$
+  $x = 2$: $(0\,;1)$
+  $y = 2$: $(1\,;0)$

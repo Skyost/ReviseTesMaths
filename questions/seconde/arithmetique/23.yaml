@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Combien de facteurs premiers distincts apparaissent dans la décomposition de $360$ ?
+answer: '3'

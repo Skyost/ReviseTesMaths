@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque équation à la droite à utiliser avec la courbe de $f$ pour la résoudre graphiquement.
+associations:
+  $f(x) = 0$: $y = 0$
+  $f(x) = x$: $y = x$
+  $f(x) = -2$: $y = -2$

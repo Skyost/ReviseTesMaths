@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Étudier la parité de la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = 3x^3-2x$.
+choices:
+  - Impaire
+  - Paire
+  - Ni paire ni impaire
+answers:
+  - 1
+explanation: L'ensemble de définition est symétrique par rapport à $0$. Pour tout réel $x$, $f(-x) = -3x^3+2x = -f(x)$. La fonction est donc impaire.

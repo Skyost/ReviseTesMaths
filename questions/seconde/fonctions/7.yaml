@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: La fonction $x\mapsto 2x^2-7x+1$ est définie sur $\mathbb{R}$.
+answer: true

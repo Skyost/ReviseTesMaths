@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soit $A$ une partie d'un ensemble fini non vide $E$. Quelle est la proportion d'éléments de $A$ dans $E$ ?
+choices:
+  - $\frac{n_A}{n_E}$
+  - $\frac{n_E}{n_A}$
+  - $n_E-n_A$
+answers:
+  - 1

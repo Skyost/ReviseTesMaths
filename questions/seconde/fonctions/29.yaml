@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles fonctions définies sur $\mathbb{R}$ sont paires ?
+choices:
+  - $x\mapsto x^2+1$
+  - $x\mapsto 7$
+  - $x\mapsto x^3$
+  - $x\mapsto x+1$
+answers:
+  - 1
+  - 2

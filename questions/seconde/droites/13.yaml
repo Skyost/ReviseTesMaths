@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La droite d'équation $x = 5$ est parallèle à …
+fillBlank: true
+choices:
+  - l'axe des ordonnées
+  - l'axe des abscisses
+  - la droite d'équation $y = x$
+answers:
+  - 1

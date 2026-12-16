@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on la courbe représentative de la fonction inverse ?
+choices:
+  - Une hyperbole
+  - Une parabole
+  - Une droite
+answers:
+  - 1

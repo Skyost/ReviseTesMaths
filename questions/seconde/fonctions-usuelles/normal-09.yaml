@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Classer dans l'ordre croissant les images de $0{,}25$ par les fonctions carré, cube et racine carrée.
+choices:
+  - $0{,}25^3<0{,}25^2<\sqrt{0{,}25}$
+  - $0{,}25^2<0{,}25^3<\sqrt{0{,}25}$
+  - $\sqrt{0{,}25}<0{,}25^2<0{,}25^3$
+answers:
+  - 1
+explanation: On a $0{,}25^3 = 0{,}015625$, $0{,}25^2 = 0{,}0625$ et $\sqrt{0{,}25} = 0{,}5$. On compare ces trois nombres.

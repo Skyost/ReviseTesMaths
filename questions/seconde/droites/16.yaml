@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner un vecteur directeur de la droite d'équation $y = 5x+2$.
+choices:
+  - $(1\,;5)$
+  - $(5\,;1)$
+  - $(1\,;2)$
+answers:
+  - 1

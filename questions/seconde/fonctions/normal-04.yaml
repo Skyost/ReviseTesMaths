@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Soit $f$ définie sur $[-1\,;5]$ par $f(x) = (x-2)^2$. Déterminer les antécédents de $4$ par $f$.
+choices:
+  - $0$
+  - $4$
+  - $-2$
+  - $2$
+answers:
+  - 1
+  - 2
+explanation: On résout $(x-2)^2 = 4$. On a $x-2 = -2$ ou $x-2 = 2$. Les deux solutions $0$ et $4$ appartiennent à $[-1\,;5]$.

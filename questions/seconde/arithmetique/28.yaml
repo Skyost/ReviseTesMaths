@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: À quelle condition une fraction d'entiers strictement positifs est-elle irréductible ?
+choices:
+  - Son numérateur et son dénominateur sont premiers entre eux.
+  - Son numérateur est inférieur à son dénominateur.
+  - Son dénominateur est impair.
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un cube a pour volume $125$ cm³. On augmente la longueur de son arête de $2$ cm. Calculer le volume du nouveau cube en cm³.
+answer: '343'
+explanation: L'arête initiale mesure $\sqrt[3]{125} = 5$ cm. La nouvelle arête mesure $7$ cm. Le volume du nouveau cube est donc $7^3 = 343$ cm³.

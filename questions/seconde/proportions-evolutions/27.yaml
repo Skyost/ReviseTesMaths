@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le coefficient multiplicateur réciproque d'un coefficient multiplicateur non nul est son …
+fillBlank: true
+choices:
+  - inverse
+  - opposé
+  - carré
+answers:
+  - 1

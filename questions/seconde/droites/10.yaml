@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner l'équation réduite de la droite d'équation $2x-y+4 = 0$.
+choices:
+  - $y = 2x+4$
+  - $y = -2x+4$
+  - $y = 2x-4$
+answers:
+  - 1

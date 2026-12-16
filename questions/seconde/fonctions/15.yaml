@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $f:x\mapsto 2x-5$. Quelle est l'ordonnée du point d'abscisse $7$ de sa courbe ?
+answer: '9'

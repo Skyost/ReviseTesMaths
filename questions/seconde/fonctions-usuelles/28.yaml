@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels points appartiennent à la courbe d'équation $y = \frac{1}{x}$ ?
+choices:
+  - $(-2\,;-0{,}5)$
+  - $(1\,;1)$
+  - $(0\,;0)$
+  - $(2\,;-0{,}5)$
+answers:
+  - 1
+  - 2

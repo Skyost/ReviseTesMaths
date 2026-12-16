@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $h:x\mapsto \frac{1}{\sqrt{x+4}}$. Déterminer son ensemble de définition.
+choices:
+  - $]-4\,;+\infty [$
+  - $[-4\,;+\infty [$
+  - $\mathbb{R}\setminus\{-4\}$
+answers:
+  - 1
+explanation: Il faut $x+4\ge 0$ pour que la racine carrée existe et $x+4\ne 0$ pour que le dénominateur ne soit pas nul. Finalement, $x>-4$.

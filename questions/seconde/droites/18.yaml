@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soient $A(2\,;1)$ et $B(5\,;10)$. Calculer le coefficient directeur de $(AB)$.
+answer: '3'

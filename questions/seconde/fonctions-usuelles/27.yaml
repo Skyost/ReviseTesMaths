@@ -1,0 +1,8 @@
+category: quick
+type: association
+text: Associer chaque fonction à l'image de $4$ par celle-ci.
+associations:
+  Carré: $16$
+  Cube: $64$
+  Racine carrée: $2$
+  Inverse: $0{,}25$

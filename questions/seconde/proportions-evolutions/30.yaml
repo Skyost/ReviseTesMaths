@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces évolutions, lesquelles correspondent à un taux strictement négatif pour une quantité initialement positive ?
+choices:
+  - Multiplier par $0{,}99$
+  - Diviser par $2$
+  - Multiplier par $1{,}01$
+  - Doubler
+answers:
+  - 1
+  - 2

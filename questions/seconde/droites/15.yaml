@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une droite parallèle à l'axe des ordonnées passe par $A(3\,;-4)$. Quelle est son équation ?
+choices:
+  - $x = 3$
+  - $y = -4$
+  - $x = -4$
+answers:
+  - 1

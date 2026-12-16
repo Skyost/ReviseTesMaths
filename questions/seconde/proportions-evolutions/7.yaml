@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque proportion à son écriture en pourcentage.
+associations:
+  $\frac{1}{20}$: $5$ %
+  $\frac{3}{8}$: $37{,}5$ %
+  $0{,}625$: $62{,}5$ %

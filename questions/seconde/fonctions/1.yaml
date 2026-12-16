@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'ensemble des réels pour lesquels la fonction $f$ est définie est son …
+fillBlank: true
+choices:
+  - ensemble de définition
+  - ensemble de solutions
+  - ensemble d'images
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle égalité traduit l'imparité d'une fonction $f$ définie sur $\mathbb{R}$ ?
+choices:
+  - $f(-x) = -f(x)$
+  - $f(-x) = f(x)$
+  - $f(x) = -x\text{ uniquement}$
+answers:
+  - 1

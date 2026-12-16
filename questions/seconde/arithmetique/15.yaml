@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'entier qui précède un entier pair $2k$ est …
+fillBlank: true
+choices:
+  - $2k-1$
+  - $2(k-1)$
+  - $2k+1$
+answers:
+  - 1

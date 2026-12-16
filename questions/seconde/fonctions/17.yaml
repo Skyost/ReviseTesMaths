@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Résoudre graphiquement $f(x) = g(x)$ revient à déterminer …
+choices:
+  - les abscisses des points communs aux deux courbes
+  - les ordonnées des points communs aux deux courbes
+  - les abscisses des points où $f$ s'annule
+answers:
+  - 1

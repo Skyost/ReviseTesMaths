@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si les vecteurs directeurs de deux droites du plan ne sont pas colinéaires, ces droites sont …
+fillBlank: true
+choices:
+  - sécantes
+  - parallèles
+  - confondues
+answers:
+  - 1

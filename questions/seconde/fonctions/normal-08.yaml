@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère $g$ définie sur $[-2\,;3]$ par $g(x) = x^2$. Quelle est la parité de $g$ ?
+choices:
+  - Ni paire ni impaire
+  - Paire
+  - Impaire
+answers:
+  - 1
+explanation: Le réel $3$ appartient à l'ensemble de définition de $g$, contrairement à $-3$. L'ensemble de définition n'est donc pas symétrique par rapport à $0$.

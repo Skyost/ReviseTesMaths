@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une fonction affine $f$ vérifie $f(x) = ax+b$. Que représente $a$ ?
+choices:
+  - Le coefficient directeur de la droite représentant $f$
+  - L'ordonnée à l'origine
+  - L'image de $0$ par $f$
+answers:
+  - 1

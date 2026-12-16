@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Soient $a$ et $b$ deux entiers naturels. Si $a = 7b$, quelles affirmations sont vraies ?
+choices:
+  - $a$ est un multiple de $7$.
+  - $7$ divise $a$.
+  - $a$ est toujours un diviseur de $7$.
+answers:
+  - 1
+  - 2

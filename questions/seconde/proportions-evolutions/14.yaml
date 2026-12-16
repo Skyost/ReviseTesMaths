@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une quantité est multipliée par $0{,}72$. Donner le taux d'évolution en %, avec son signe.
+answer: '-28'

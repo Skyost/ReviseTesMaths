@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner un vecteur directeur de la droite d'équation $3x-2y+5 = 0$.
+choices:
+  - $(2\,;3)$
+  - $(3\,;-2)$
+  - $(-2\,;3)$
+answers:
+  - 1

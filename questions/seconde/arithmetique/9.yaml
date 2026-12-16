@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces expressions, lesquelles donnent un entier pair pour tout entier $n$ ?
+choices:
+  - $4n+2$
+  - $n(n+1)$
+  - $2n+3$
+  - $n^2$
+answers:
+  - 1
+  - 2

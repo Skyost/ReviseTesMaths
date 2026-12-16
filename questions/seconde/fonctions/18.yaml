@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Là où la courbe de $f$ est strictement en dessous de la courbe de $g$, quelle inégalité est vérifiée ?
+choices:
+  - $f(x)<g(x)$
+  - $f(x)>g(x)$
+  - $f(x) = g(x)$
+answers:
+  - 1

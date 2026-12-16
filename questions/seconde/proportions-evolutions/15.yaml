@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Augmenter $200$ de ${{randint(2, 45)}}$ %.
+answer: '{{200+2*mustaches[0]}}'

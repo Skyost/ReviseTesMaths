@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère la fonction $g:x\mapsto \sqrt{x}$. Résoudre $g(x)<3$ sur son ensemble de définition.
+choices:
+  - $[0\,;9[$
+  - $]-\infty \,;9[$
+  - $[0\,;3[$
+answers:
+  - 1
+explanation: On doit avoir $x\ge 0$. Comme la fonction racine carrée est strictement croissante et que $\sqrt{9} = 3$, on obtient $0\le x<9$.

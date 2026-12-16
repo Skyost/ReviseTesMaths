@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comparer $\sqrt{7}$ et $\sqrt{11}$.
+choices:
+  - $\sqrt{7}<\sqrt{11}$
+  - $\sqrt{7}>\sqrt{11}$
+  - $\sqrt{7} = \sqrt{11}$
+answers:
+  - 1

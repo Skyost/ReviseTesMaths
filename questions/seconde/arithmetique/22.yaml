@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Décomposer $90$ en produit de facteurs premiers.
+choices:
+  - $2\times 3^2\times 5$
+  - $2^2\times 3\times 5$
+  - $9\times 10$
+answers:
+  - 1

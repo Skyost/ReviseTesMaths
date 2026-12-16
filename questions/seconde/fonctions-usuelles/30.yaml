@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Pour tout réel positif $x$, on a $(\sqrt{x})^2 = x$.
+answer: true

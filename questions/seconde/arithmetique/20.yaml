@@ -1,0 +1,14 @@
+category: quick
+type: choice
+text: Pour montrer que $97$ est premier, par quels nombres premiers inférieurs ou égaux à $\sqrt{97}$ doit-on tester sa divisibilité ?
+choices:
+  - $2$
+  - $3$
+  - $5$
+  - $7$
+  - $11$
+answers:
+  - 1
+  - 2
+  - 3
+  - 4

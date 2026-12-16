@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels entiers sont premiers avec $30$ ?
+choices:
+  - $7$
+  - $49$
+  - $15$
+  - $21$
+answers:
+  - 1
+  - 2

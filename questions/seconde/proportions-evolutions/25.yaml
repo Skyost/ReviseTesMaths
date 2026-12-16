@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles évolutions ont pour coefficient multiplicateur global $0{,}9$ ?
+choices:
+  - Une baisse de $10$ %
+  - Une hausse de $20$ % suivie d'une baisse de $25$ %
+  - Deux baisses de $5$ %
+answers:
+  - 1
+  - 2

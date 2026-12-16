@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $n = 2k+1$ avec $k\in\mathbb{Z}$, quelle est la parité de $n$ ?
+choices:
+  - Impair
+  - Pair
+  - Elle dépend de $k$.
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Une équation cartésienne de droite est de la forme $ax+by+c = 0$, avec …
+fillBlank: true
+choices:
+  - $a$ et $b$ non tous les deux nuls
+  - $a = b = 0$
+  - $c\ne 0$ obligatoirement
+answers:
+  - 1

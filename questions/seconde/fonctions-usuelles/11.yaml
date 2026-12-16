@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Calculer l'image de $-{{randint(2, 5)}}$ par la fonction cube.
+answer: '{{0-mustaches[0]*mustaches[0]*mustaches[0]}}'

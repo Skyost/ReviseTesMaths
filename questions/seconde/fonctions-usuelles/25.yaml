@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si $0<a<b$, alors $\frac{1}{a}<\frac{1}{b}$.
+answer: false
+explanation: Par exemple, $2<4$ alors que $\frac{1}{2}>\frac{1}{4}$.

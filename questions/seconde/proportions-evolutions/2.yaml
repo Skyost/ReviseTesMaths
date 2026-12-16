@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Une proportion est toujours comprise entre $0$ et $1$.
+answer: true

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels nombres sont premiers ?
+choices:
+  - $59$
+  - $57$
+  - $61$
+  - $63$
+answers:
+  - 1
+  - 3

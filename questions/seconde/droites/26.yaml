@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour déterminer le point d'intersection de $y = 2x+1$ et $y = -x+7$, quelle équation peut-on résoudre ?
+choices:
+  - $2x+1 = -x+7$
+  - $2x+1 = x+7$
+  - $2x-1 = -x+7$
+answers:
+  - 1

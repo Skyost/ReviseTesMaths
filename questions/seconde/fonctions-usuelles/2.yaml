@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La fonction $x\mapsto ax+b$ est linéaire lorsque …
+fillBlank: true
+choices:
+  - $b = 0$
+  - $a = 0$
+  - $a = b$
+answers:
+  - 1

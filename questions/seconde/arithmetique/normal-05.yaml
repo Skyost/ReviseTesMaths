@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Décomposer $2\,310$ en produit de facteurs premiers.
+choices:
+  - $2\times 3\times 5\times 7\times 11$
+  - $2\times 3^2\times 5\times 7$
+  - $2\times 5\times 7\times 13$
+answers:
+  - 1
+explanation: On écrit $2\,310 = 231\times 10$. Or $231 = 3\times 77 = 3\times 7\times 11$ et $10 = 2\times 5$. On obtient donc $2\,310 = 2\times 3\times 5\times 7\times 11$.

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Résoudre l'inéquation $x^3>8$ dans $\mathbb{R}$.
+choices:
+  - $]2\,;+\infty [$
+  - $]-\infty \,;2[$
+  - $]8\,;+\infty [$
+answers:
+  - 1

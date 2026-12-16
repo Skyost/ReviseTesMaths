@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une ville comptait $12\,500$ habitants. Sa population a diminué de $4$ % puis a augmenté de $3$ %. Combien d'habitants compte-t-elle à présent ?
+answer: '12360'
+explanation: Les coefficients multiplicateurs successifs sont $0{,}96$ et $1{,}03$. La population finale vaut donc $12\,500\times 0{,}96\times 1{,}03 = 12\,360$ habitants.

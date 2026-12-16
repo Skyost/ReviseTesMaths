@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le nombre $-17$ est-il pair ou impair ?
+choices:
+  - Impair
+  - Pair
+  - Ni pair ni impair
+answers:
+  - 1
