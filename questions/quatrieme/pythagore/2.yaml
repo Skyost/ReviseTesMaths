@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Dans un triangle $ABC$ rectangle en $A$, quelle est l'hypoténuse ?
+text: Quelle est l'hypoténuse du triangle représenté ci-dessus ?
+figure:
+  file: hypotenuse.svg
+  description: Le triangle ABC est dessiné avec le sommet A en haut. L'angle en A est codé droit.
 choices:
   - $[BC]$
   - $[AB]$
   - $[AC]$
 answers:
   - 1
+explanation: Le triangle $ABC$ est rectangle en $A$. L'hypoténuse est donc le côté opposé à l'angle droit, c'est-à-dire $[BC]$.

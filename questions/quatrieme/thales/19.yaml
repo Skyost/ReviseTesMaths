@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Deux segments $[AE]$ et $[BD]$ se coupent en $C$ et $(AB)\parallel(DE)$. Quel rapport est égal à $\frac{CA}{CE}$ d'après le théorème de Thalès ?
+text: Les droites $(AB)$ et $(DE)$ sont parallèles. D'après le théorème de Thalès, quel rapport est nécessairement égal à $\frac{CA}{CE}$ ?
+figure:
+  file: papillon.svg
+  description: A, C et E sont alignés dans cet ordre. B, C et D sont alignés dans cet ordre. Les droites AB et DE sont parallèles.
 choices:
   - $\frac{CB}{CD}$
   - $\frac{CD}{CB}$
   - $\frac{AB}{CD}$
 answers:
   - 1
+explanation: Les points $A$, $C$, $E$ d'une part, $B$, $C$, $D$ d'autre part, sont alignés et $(AB)\parallel(DE)$. On a donc $\frac{CA}{CE} = \frac{CB}{CD} = \frac{AB}{DE}$.

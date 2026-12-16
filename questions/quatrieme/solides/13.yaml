@@ -1,6 +1,9 @@
 category: quick
 type: choice
-text: Un cône de révolution est posé sur sa base. Quelle est la forme de son contour vu de dessus ?
+text: Le cône de révolution ci-dessus est posé sur sa base. Quelle est la forme de son contour vu de dessus ?
+figure:
+  file: cone.svg
+  description: La figure représente un cône de révolution posé sur sa base, son sommet au-dessus du centre de la base.
 choices:
   - Un cercle
   - Un triangle

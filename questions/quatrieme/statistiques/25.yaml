@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: Dans un diagramme en bâtons, $2$ cm représentent $6$ élèves. Quelle hauteur représente $15$ élèves, en cm ?
-answer: '5'
+text: Combien d'élèves ont obtenu une note supérieure ou égale à $12$ ?
+figure:
+  file: notes.svg
+  description: Les notes 8, 10, 12, 14 et 16 ont pour effectifs respectifs 4, 6, 12, 8 et 2.
+answer: '22'
+explanation: On additionne les effectifs correspondant aux notes $12$, $14$ et $16$. On compte donc $12+8+2 = 22$ élèves.

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="204" viewBox="0 0 304 204">
+  <text x="30" y="171" text-anchor="end" font-family="sans-serif" font-size="13" fill="#1e293b">0</text>
+  <path d="M38 145 L277 145" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="149" text-anchor="end" font-family="sans-serif" font-size="13" fill="#1e293b">2</text>
+  <path d="M38 123 L277 123" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="127" text-anchor="end" font-family="sans-serif" font-size="13" fill="#1e293b">4</text>
+  <path d="M38 101 L277 101" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="105" text-anchor="end" font-family="sans-serif" font-size="13" fill="#1e293b">6</text>
+  <path d="M38 79 L277 79" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="83" text-anchor="end" font-family="sans-serif" font-size="13" fill="#1e293b">8</text>
+  <path d="M38 57 L277 57" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="61" text-anchor="end" font-family="sans-serif" font-size="13" fill="#1e293b">10</text>
+  <path d="M38 35 L277 35" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="39" text-anchor="end" font-family="sans-serif" font-size="13" fill="#1e293b">12</text>
+  <text x="38" y="18" text-anchor="start" font-family="sans-serif" font-size="14" fill="#1e293b">Effectif</text>
+  <path d="M38 167 L38 25" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40.77 30.32 L38 25 L35.23 30.32 Z" fill="#1e293b" stroke="#1e293b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 167 L282 167" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276.68 169.77 L282 167 L276.68 164.23 Z" fill="#1e293b" stroke="#1e293b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="54" y="123" width="8" height="44" fill="#007c79" stroke="none" stroke-width="1"/>
+  <text x="58" y="187" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e293b">8</text>
+  <rect x="94" y="101" width="8" height="66" fill="#007c79" stroke="none" stroke-width="1"/>
+  <text x="98" y="187" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e293b">10</text>
+  <rect x="134" y="35" width="8" height="132" fill="#007c79" stroke="none" stroke-width="1"/>
+  <text x="138" y="187" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e293b">12</text>
+  <rect x="174" y="79" width="8" height="88" fill="#007c79" stroke="none" stroke-width="1"/>
+  <text x="178" y="187" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e293b">14</text>
+  <rect x="214" y="145" width="8" height="22" fill="#007c79" stroke="none" stroke-width="1"/>
+  <text x="218" y="187" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e293b">16</text>
+  <text x="266" y="187" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b">Note</text>
+</svg>

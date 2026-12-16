@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Soit $ABC$ un triangle rectangle en $A$ tel que $AB = 7{,}2$ cm et $AC = 5{,}4$ cm. Calculer $BC$ en cm.
+text: À l'aide des indications de la figure, calculer $BC$ en cm.
+figure:
+  file: longueur.svg
+  description: Le triangle ABC est rectangle en A. Le côté AB mesure 7,2 cm et le côté AC mesure 5,4 cm.
 answer: '9'
-explanation: D'après le théorème de Pythagore, $BC^2 = AB^2+AC^2 = 51{,}84+29{,}16 = 81$. Donc $BC = \sqrt{81} = 9$ cm.
+explanation: Le triangle $ABC$ est rectangle en $A$. D'après le théorème de Pythagore, $BC^2 = AB^2+AC^2 = 7{,}2^2+5{,}4^2 = 51{,}84+29{,}16 = 81$. Donc $BC = \sqrt{81} = 9$ cm.

@@ -1,5 +1,8 @@
 category: normal
 type: input
 text: On considère un triangle $ABC$. Soient $M\in[AB]$ et $N\in[AC]$ tels que $(MN)\parallel(BC)$. On a $AM = 4{,}5$ cm, $AB = 6$ cm et $AC = 10$ cm. Calculer $AN$ en cm.
+figure:
+  file: triangles.svg
+  description: Dans le triangle ABC, M appartient au segment AB et N au segment AC. Les droites MN et BC sont parallèles.
 answer: 7,5
 explanation: D'après le théorème de Thalès, $\frac{AM}{AB} = \frac{AN}{AC}$. Ainsi, $AN = \frac{4{,}5\times 10}{6} = 7{,}5$ cm.

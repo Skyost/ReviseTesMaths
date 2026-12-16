@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Écrire l'égalité de Pythagore dans le triangle $ABC$ rectangle en $B$.
+text: À l'aide de la figure, écrire l'égalité de Pythagore dans le triangle $ABC$.
+figure:
+  file: egalite.svg
+  description: Dans le triangle ABC, les côtés AB et BC sont perpendiculaires.
 choices:
   - $AC^2 = AB^2+BC^2$
   - $AB^2 = AC^2+BC^2$
   - $AC = AB+BC$
 answers:
   - 1
+explanation: Le triangle $ABC$ est rectangle en $B$. Le carré de la longueur de l'hypoténuse $[AC]$ est donc égal à la somme des carrés des longueurs des deux autres côtés.

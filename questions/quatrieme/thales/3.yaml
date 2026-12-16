@@ -1,6 +1,9 @@
 category: quick
 type: choice
-text: Dans le triangle $ABC$, on a $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$. Quel côté du triangle $ABC$ correspond au côté $[AN]$ du triangle $AMN$ ?
+text: Les droites $(MN)$ et $(BC)$ sont parallèles. Quel côté du triangle $ABC$ correspond au côté $[AN]$ du triangle $AMN$ ?
+figure:
+  file: triangles.svg
+  description: Dans un triangle ABC, le point M est sur le segment AB et le point N sur le segment AC. Les droites MN et BC sont parallèles.
 choices:
   - $[AC]$
   - $[AB]$
