@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un dé truqué numéroté de $1$ à $6$ a la propriété suivante. Les cinq premières faces sont équiprobables et le six a deux fois plus de chances de sortir que chacune d'elles. Quelle est la probabilité d'obtenir un nombre pair ?
+choices:
+  - $\frac{4}{7}$
+  - $\frac{3}{7}$
+  - $\frac{1}{2}$
+answers:
+  - 1
+explanation: En notant $p$ la probabilité de chacune des cinq premières faces, on a $5p+2p = 1$, soit $p = \frac{1}{7}$. Les faces $2$, $4$ et $6$ donnent une probabilité de $p+p+2p = \frac{4}{7}$.

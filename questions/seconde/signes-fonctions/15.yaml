@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles valeurs faut-il placer dans la première ligne du tableau de signes de $(x+2)(x-5)$, en plus de $-\infty$ et $+\infty$ ?
+choices:
+  - $-2$
+  - $5$
+  - $2$
+  - $-5$
+answers:
+  - 1
+  - 2

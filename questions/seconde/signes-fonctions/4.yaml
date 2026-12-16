@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une fonction strictement décroissante sur un intervalle y est nécessairement négative.
+answer: false
+explanation: La fonction $x\mapsto 3-x$ est strictement décroissante et strictement positive sur $[0\,;1]$.

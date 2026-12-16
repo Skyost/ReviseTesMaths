@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Pour tous événements $A$ et $B$, on a $P(A\cup B) = P(A)+P(B)$.
+answer: false
+explanation: Il faut retrancher $P(A\cap B)$ pour ne pas compter deux fois les issues communes.

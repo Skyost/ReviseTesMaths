@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: L'écart interquartile vaut $8$ et $Q_1 = 14$. Déterminer $Q_3$.
+answer: '22'

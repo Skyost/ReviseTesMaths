@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: L'aire du triangle $ABC$ vaut $39$ cm² et $BC = 12$ cm. Calculer la distance de $A$ à la droite $(BC)$ en cm.
+answer: 6,5
+explanation: Soit $H$ le projeté orthogonal de $A$ sur $(BC)$. On a $\frac{BC\times AH}{2} = 39$, d'où $AH = 78\div 12 = 6{,}5$ cm.

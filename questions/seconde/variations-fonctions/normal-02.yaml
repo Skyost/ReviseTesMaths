@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Sur $[-4\,;3]$, quels sont, dans cet ordre, le minimum et le maximum de la fonction carré ?
+choices:
+  - $0$ et $16$
+  - $9$ et $16$
+  - $0$ et $9$
+answers:
+  - 1
+explanation: La fonction carré décroît jusqu'à $0$ puis croît. Son minimum est donc $0$. Aux bornes, on a $(-4)^2 = 16$ et $3^2 = 9$. Le maximum vaut $16$.

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Où se situe la courbe de $f$ lorsque $f(x)<0$ ?
+choices:
+  - Strictement en dessous de l'axe des abscisses
+  - À gauche de l'axe des ordonnées
+  - Strictement au-dessus de l'axe des abscisses
+answers:
+  - 1

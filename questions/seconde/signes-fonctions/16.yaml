@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le signe de $(x-1)(x-4)$ pour $1<x<4$ ?
+choices:
+  - Strictement négatif
+  - Strictement positif
+  - Nul
+answers:
+  - 1

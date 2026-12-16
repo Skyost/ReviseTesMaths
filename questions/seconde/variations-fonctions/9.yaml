@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Dans le tableau de variations suivant, en quelle valeur de $x$ le maximum est-il atteint ?
+
+  | $x$ | $-2$ |   | $1$ |   | $5$ |
+  | --- | --- | --- | --- | --- | --- |
+  | $f(x)$ | $3$ | $\nearrow$ | $8$ | $\searrow$ | $2$ |
+answer: '1'

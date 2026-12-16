@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que signifie « répéter une expérience de manière indépendante » ?
+choices:
+  - Les résultats précédents ne modifient pas les probabilités des issues de l'expérience suivante.
+  - On obtient toujours le même résultat.
+  - On ne peut pas obtenir deux fois de suite le même résultat.
+answers:
+  - 1

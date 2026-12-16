@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un écart type peut être négatif lorsque certaines valeurs le sont.
+answer: false
+explanation: Un écart type est une racine carrée. Il est donc positif ou nul.

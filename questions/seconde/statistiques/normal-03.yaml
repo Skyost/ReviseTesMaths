@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Les valeurs d'une série ont pour moyenne $m = 16$. On remplace chaque valeur $x$ par $y = 0{,}8x+3$. Déterminer la moyenne de la nouvelle série.
+answer: 15,8
+explanation: Par linéarité de la moyenne, la nouvelle moyenne est $0{,}8m+3$. On obtient $0{,}8\times 16+3 = 15{,}8$.

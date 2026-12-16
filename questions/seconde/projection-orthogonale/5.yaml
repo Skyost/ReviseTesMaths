@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On note $H$ le projeté orthogonal de $M$ sur $(d)$. Quelle est la distance de $M$ à $(d)$ ?
+choices:
+  - $MH$
+  - $MH^2$
+  - $2MH$
+answers:
+  - 1

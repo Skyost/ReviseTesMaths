@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un repère orthonormé, donner les coordonnées du projeté orthogonal de $A(2\,;-7)$ sur l'axe des abscisses.
+choices:
+  - $(2\,;0)$
+  - $(0\,;-7)$
+  - $(0\,;2)$
+answers:
+  - 1

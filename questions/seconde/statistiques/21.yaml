@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque indicateur au seuil de fréquence cumulée correspondant.
+associations:
+  $Q_1$: $25$ %
+  $Q_2$: $50$ %
+  $Q_3$: $75$ %

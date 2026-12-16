@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Voici les notes obtenues par un groupe.
+
+  | Note | 8 | 11 | 14 | 17 |
+  | --- | --- | --- | --- | --- |
+  | Effectif | 2 | 4 | 3 | 1 |
+
+  Calculer la moyenne pondérée de cette série.
+answer: 11,9
+explanation: La somme pondérée vaut $8\times 2+11\times 4+14\times 3+17\times 1 = 119$. Il y a dix notes. La moyenne est donc $119\div 10 = 11{,}9$.

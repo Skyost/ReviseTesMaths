@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $H$ est le projeté orthogonal de $M$ extérieur à $(d)$ sur $(d)$ et $A$ un point de $(d)$ distinct de $H$, quelle est la nature du triangle $MHA$ ?
+choices:
+  - Rectangle en $H$
+  - Rectangle en $M$
+  - Rectangle en $A$
+answers:
+  - 1

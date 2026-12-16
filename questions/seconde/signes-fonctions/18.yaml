@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Quelle valeur est interdite pour la fonction $x\mapsto \frac{x+1}{2x-8}$ ?
+answer: '4'

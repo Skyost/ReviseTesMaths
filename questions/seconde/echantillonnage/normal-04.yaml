@@ -1,0 +1,13 @@
+category: normal
+type: input
+text: |-
+  On réalise deux échantillons dans les mêmes conditions.
+
+  | Échantillon | A | B |
+  | --- | --- | --- |
+  | Taille | 200 | 800 |
+  | Fréquence | 0,4 | 0,5 |
+
+  Calculer la fréquence observée sur l'ensemble des essais.
+answer: 0,48
+explanation: Les nombres de succès sont $200\times 0{,}4 = 80$ et $800\times 0{,}5 = 400$. On obtient $480$ succès sur $1\,000$ essais, soit une fréquence de $0{,}48$.

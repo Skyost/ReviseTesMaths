@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comparer $(-5{,}1)^2$ et $(-5)^2$ sans calculatrice.
+choices:
+  - $(-5{,}1)^2>(-5)^2$
+  - $(-5{,}1)^2<(-5)^2$
+  - $(-5{,}1)^2 = (-5)^2$
+answers:
+  - 1

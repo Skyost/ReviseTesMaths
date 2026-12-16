@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On a $P(A) = 0{,}4$, $P(B) = 0{,}3$ et $P(A\cap B) = 0{,}1$. Calculer $P(A\cup B)$.
+answer: 0,6

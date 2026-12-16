@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $\alpha$ est un angle aigu, quelle expression donne $\sin(\alpha)$ ?
+choices:
+  - $\sqrt{1-\cos(\alpha)^2}$
+  - $1-\cos(\alpha)$
+  - $-\sqrt{1-\cos(\alpha)^2}$
+answers:
+  - 1

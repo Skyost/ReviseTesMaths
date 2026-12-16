@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels sont les indicateurs de dispersion parmi les suivants ?
+choices:
+  - L'écart type
+  - L'écart interquartile
+  - La moyenne
+  - La médiane
+answers:
+  - 1
+  - 2

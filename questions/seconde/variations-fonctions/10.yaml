@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Lire le minimum de $g$ sur $[-1\,;4]$.
+
+  | $x$ | $-1$ |   | $2$ |   | $4$ |
+  | --- | --- | --- | --- | --- | --- |
+  | $g(x)$ | $5$ | $\searrow$ | $-3$ | $\nearrow$ | $1$ |
+answer: '-3'

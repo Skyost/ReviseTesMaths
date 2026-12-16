@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On simule $30$ échantillons de taille $100$. Combien d'expériences élémentaires simule-t-on en tout ?
+answer: '3000'

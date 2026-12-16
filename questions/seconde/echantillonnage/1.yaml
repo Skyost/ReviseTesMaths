@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On répète $n$ fois de manière indépendante une même expérience aléatoire à deux issues. L'ensemble des résultats obtenus constitue un … de taille $n$.
+fillBlank: true
+choices:
+  - échantillon
+  - événement contraire
+  - coefficient
+answers:
+  - 1

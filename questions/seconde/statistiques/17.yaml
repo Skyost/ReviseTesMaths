@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le carré de l'écart type de la série $0\,;2\,;4$ ?
+choices:
+  - $\frac{8}{3}$
+  - $\frac{4}{3}$
+  - $8$
+answers:
+  - 1

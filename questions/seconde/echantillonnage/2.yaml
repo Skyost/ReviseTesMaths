@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On lance $50$ fois une même pièce et on note le résultat de chaque lancer. Quelle est la taille de l'échantillon obtenu ?
+answer: '50'

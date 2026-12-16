@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Déterminer la valeur pour laquelle $x- {{randint(2, 9)}}$ s'annule.
+answer: '{{mustaches[0]}}'

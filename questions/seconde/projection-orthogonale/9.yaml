@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un repère orthonormé, quel est le projeté orthogonal de $B(-4\,;3)$ sur l'axe des ordonnées ?
+choices:
+  - $(0\,;3)$
+  - $(-4\,;0)$
+  - $(0\,;-4)$
+answers:
+  - 1

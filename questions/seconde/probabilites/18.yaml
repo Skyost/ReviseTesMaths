@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On donne $P(A) = 0{,}8$ et $P(B) = 0{,}6$. Les événements $A$ et $B$ peuvent-ils être incompatibles ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: La probabilité de leur réunion vaudrait alors $1{,}4$, ce qui est impossible.

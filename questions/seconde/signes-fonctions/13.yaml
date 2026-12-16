@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le signe du produit de deux facteurs strictement négatifs ?
+choices:
+  - Strictement positif
+  - Strictement négatif
+  - Nul
+answers:
+  - 1

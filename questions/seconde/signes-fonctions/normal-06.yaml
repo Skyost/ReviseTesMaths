@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Pour quelles valeurs de $x$ la courbe d'équation $y = x^2$ est-elle en dessous de la droite d'équation $y = x$ ou sur celle-ci ?
+choices:
+  - $[0\,;1]$
+  - $]0\,;1[$
+  - $]-\infty \,;0]\cup[1\,;+\infty [$
+answers:
+  - 1
+explanation: On résout $x^2\le x$, c'est-à-dire $x(x-1)\le 0$. Le tableau de signes donne $\mathcal{S} = [0\,;1]$.

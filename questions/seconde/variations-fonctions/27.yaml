@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comparer les inverses de $-8$ et de $-3$.
+choices:
+  - $-\frac{1}{8}>-\frac{1}{3}$
+  - $-\frac{1}{8}<-\frac{1}{3}$
+  - $-\frac{1}{8} = -\frac{1}{3}$
+answers:
+  - 1

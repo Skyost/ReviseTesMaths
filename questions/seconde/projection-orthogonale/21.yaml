@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le triangle $MHA$ étant rectangle en $H$, on a $\cos(\widehat{MAH}) = \frac{\dots}{AM}$.
+fillBlank: true
+choices:
+  - $AH$
+  - $MH$
+  - $AM$
+answers:
+  - 1

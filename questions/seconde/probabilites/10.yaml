@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que signifie « $A$ ou $B$ » en probabilités ?
+choices:
+  - Au moins un des deux événements est réalisé.
+  - Un seul des deux événements est réalisé.
+  - Aucun des deux événements n'est réalisé.
+answers:
+  - 1

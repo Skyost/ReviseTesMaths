@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Dans un tableau de signes, on écrit $0$ pour signaler une valeur interdite.
+answer: false
+explanation: Une valeur interdite est signalée par une double barre. Elle n'annule pas le quotient.

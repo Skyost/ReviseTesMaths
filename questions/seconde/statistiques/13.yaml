@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'écart type d'une série mesure la dispersion des valeurs autour de …
+fillBlank: true
+choices:
+  - la moyenne
+  - la plus grande valeur
+  - l'effectif total
+answers:
+  - 1

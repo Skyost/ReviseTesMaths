@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles conditions une loi de probabilité sur un univers fini doit-elle vérifier ?
+choices:
+  - Chaque probabilité est comprise entre $0$ et $1$.
+  - La somme des probabilités des issues vaut $1$.
+  - Toutes les issues sont équiprobables.
+answers:
+  - 1
+  - 2

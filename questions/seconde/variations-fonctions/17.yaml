@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque fonction affine à ses variations sur $\mathbb{R}$.
+associations:
+  $x\mapsto 4x-1$: Strictement croissante
+  $x\mapsto 2-x$: Strictement décroissante
+  $x\mapsto -3$: Constante

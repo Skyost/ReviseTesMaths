@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'ensemble des issues d'une expérience aléatoire est appelé …
+fillBlank: true
+choices:
+  - univers
+  - événement contraire
+  - effectif
+answers:
+  - 1

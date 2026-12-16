@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si $a\ne 0$, la fonction $x\mapsto ax+b$ s'annule en …
+fillBlank: true
+choices:
+  - $-\frac{b}{a}$
+  - $\frac{b}{a}$
+  - $-\frac{a}{b}$
+answers:
+  - 1

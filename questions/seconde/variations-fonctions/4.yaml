@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une fonction croissante prend uniquement des valeurs positives.
+answer: false
+explanation: La fonction $x\mapsto x-5$ est croissante sur $\mathbb{R}$ alors que l'image de $0$ vaut $-5$.

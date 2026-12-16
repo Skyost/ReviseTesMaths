@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment évolue généralement la fluctuation des fréquences observées lorsque la taille des échantillons augmente ?
+choices:
+  - Elle diminue.
+  - Elle augmente.
+  - Elle disparaît dès $100$ essais.
+answers:
+  - 1

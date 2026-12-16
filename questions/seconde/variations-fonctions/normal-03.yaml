@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  On considère ce tableau de variations.
+
+  | $x$ | $-3$ |   | $-1$ |   | $2$ |   | $5$ |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | $f(x)$ | $1$ | $\nearrow$ | $6$ | $\searrow$ | $-2$ | $\nearrow$ | $4$ |
+
+  Calculer la différence entre le maximum et le minimum de $f$ sur $[-3\,;5]$.
+answer: '8'
+explanation: Le maximum de $f$ est $6$, atteint en $-1$. Son minimum est $-2$, atteint en $2$. Leur différence vaut $6-(-2) = 8$.

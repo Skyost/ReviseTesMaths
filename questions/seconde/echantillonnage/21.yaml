@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel nom donne-t-on à la loi selon laquelle les fréquences tendent à se stabiliser autour de la probabilité lorsqu'on multiplie les essais indépendants ?
+choices:
+  - La loi des grands nombres
+  - La relation de Chasles
+  - La formule de distributivité
+answers:
+  - 1

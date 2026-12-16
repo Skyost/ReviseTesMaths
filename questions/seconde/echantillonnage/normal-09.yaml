@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On compare deux séries d'échantillons de lancers d'une même pièce équilibrée. Pour la première série, les fréquences vont de $0{,}32$ à $0{,}68$. Pour la deuxième, elles vont de $0{,}46$ à $0{,}54$. Dans quelle série observe-t-on la plus petite étendue des fréquences ?
+choices:
+  - La deuxième
+  - La première
+  - Les deux étendues sont égales.
+answers:
+  - 1
+explanation: La première étendue est $0{,}68-0{,}32 = 0{,}36$ et la deuxième $0{,}54-0{,}46 = 0{,}08$. La deuxième série présente la plus faible dispersion au sens de l'étendue.

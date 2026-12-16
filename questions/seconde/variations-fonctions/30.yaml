@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Une fonction $f$ est strictement décroissante sur $[-3\,;0]$ puis strictement croissante sur $[0\,;3]$. Peut-on comparer $f(-2)$ et $f(2)$ à l'aide de ces seules informations ?
+choices:
+  - Non
+  - Oui, on a toujours $f(-2) = f(2)$.
+  - Oui, on a toujours $f(-2)<f(2)$.
+answers:
+  - 1
+explanation: Les deux nombres n'appartiennent pas au même intervalle de monotonie. On ne sait pas si $f$ est paire.

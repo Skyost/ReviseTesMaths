@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque nombre de succès à sa fréquence sur $200$ essais.
+associations:
+  $30$: $0{,}15$
+  $80$: $0{,}4$
+  $150$: $0{,}75$

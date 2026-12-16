@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le projeté orthogonal de $M$ sur $(d)$ est l'intersection de $(d)$ et de la … à $(d)$ passant par $M$.
+fillBlank: true
+choices:
+  - perpendiculaire
+  - parallèle
+  - médiatrice
+answers:
+  - 1

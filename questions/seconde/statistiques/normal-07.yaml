@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Une enquête porte sur le nombre d'utilisateurs par compte.
+
+  | Utilisateurs | 1 | 2 | 3 | 4 | 5 |
+  | --- | --- | --- | --- | --- | --- |
+  | Comptes | 6 | 14 | 12 | 5 | 3 |
+
+  Calculer l'écart interquartile de cette série.
+answer: '1'
+explanation: On obtient les effectifs cumulés croissants $6$, $20$, $32$, $37$ et $40$. Les quartiles $Q_1$ et $Q_3$ sont les dixième et trentième valeurs, soit $2$ et $3$. L'écart interquartile est $3-2 = 1$.

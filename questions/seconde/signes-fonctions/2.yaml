@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que représente graphiquement une solution de $f(x) = 0$ ?
+choices:
+  - L'abscisse d'un point commun à la courbe de $f$ et à l'axe des abscisses
+  - Une ordonnée à l'origine
+  - L'ordonnée d'un maximum
+answers:
+  - 1

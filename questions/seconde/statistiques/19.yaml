@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une série de températures est exprimée en °C. Dans quelle unité s'exprime son écart type ?
+choices:
+  - En °C
+  - En degrés Celsius au carré
+  - Sans unité
+answers:
+  - 1

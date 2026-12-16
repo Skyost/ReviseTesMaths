@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On donne $A = \{1\,;2\,;3\}$ et $B = \{3\,;4\,;5\}$. Combien d'éléments possède $A\cup B$ ?
+answer: '5'

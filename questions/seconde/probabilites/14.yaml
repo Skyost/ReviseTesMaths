@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $A$ et $B$ ne peuvent se réaliser simultanément, comment les qualifie-t-on ?
+choices:
+  - Incompatibles
+  - Équiprobables
+  - Nécessairement contraires
+answers:
+  - 1

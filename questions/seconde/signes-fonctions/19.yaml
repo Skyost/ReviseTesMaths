@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: En quelle valeur de $x$ le quotient $\frac{3x-9}{x+5}$ s'annule-t-il ?
+answer: '3'

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On a lancé un dé $600$ fois. On a obtenu $92$ fois le six. Calculer la fréquence du six en %. Arrondir au dixième.
+answer: 15,3
+explanation: On divise le nombre de six par le nombre de lancers. On a $\frac{92}{600}\times 100\approx 15{,}3$. La fréquence est donc d'environ $15{,}3$ %.

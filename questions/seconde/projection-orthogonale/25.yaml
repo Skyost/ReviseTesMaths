@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour un angle aigu $\alpha$, on a $\cos(\alpha) = 0{,}6$ et $\sin(\alpha) = 0{,}8$. Donner la valeur exacte de $\tan(\alpha)$.
+choices:
+  - $\frac{4}{3}$
+  - $\frac{3}{4}$
+  - $\frac{7}{5}$
+answers:
+  - 1

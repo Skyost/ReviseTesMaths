@@ -1,0 +1,15 @@
+category: normal
+type: choice
+text: Déterminer les entiers relatifs solutions de $(x+2)(x-1)\le 0$.
+choices:
+  - $-2$
+  - $-1$
+  - $0$
+  - $1$
+  - $2$
+answers:
+  - 1
+  - 2
+  - 3
+  - 4
+explanation: Le produit est négatif ou nul sur $[-2\,;1]$. Les seuls entiers de cet intervalle sont $-2$, $-1$, $0$ et $1$.

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Le point $H$ est le projeté orthogonal de $M$ sur $(d)$ et $A\in(d)$. On a $AM = 13$ cm et $\widehat{MAH} = 32^\circ$. Calculer la distance de $M$ à $(d)$ en cm. Arrondir au dixième.
+answer: 6,9
+explanation: Le triangle $MHA$ est rectangle en $H$. On a $\sin(32^\circ ) = \frac{MH}{13}$. Donc $MH = 13\times \sin(32^\circ )\approx 6{,}9$ cm.

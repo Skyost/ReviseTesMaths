@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Le premier quartile est la plus petite valeur de la série telle qu'au moins quel pourcentage des valeurs lui sont inférieures ou égales ?
+answer: '25'

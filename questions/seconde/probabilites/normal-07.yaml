@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On lance deux dés équilibrés et indépendants numérotés de $1$ à $6$. Quelle est la probabilité que leur produit soit impair ?
+choices:
+  - $\frac{1}{4}$
+  - $\frac{1}{2}$
+  - $\frac{3}{4}$
+answers:
+  - 1
+explanation: Un produit est impair si et seulement si ses deux facteurs sont impairs. Chaque dé a trois faces impaires. La probabilité cherchée vaut $\frac{3}{6}\times \frac{3}{6} = \frac{1}{4}$.

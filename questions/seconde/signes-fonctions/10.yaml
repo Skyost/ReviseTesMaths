@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si $a>0$, alors $ax+b$ est strictement négatif à gauche de $-\frac{b}{a}$.
+answer: true

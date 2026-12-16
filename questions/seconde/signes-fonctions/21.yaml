@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un tableau de signes, que signifie une double barre sur la ligne de $f(x)$ ?
+choices:
+  - La fonction n'est pas définie pour cette valeur de $x$.
+  - La fonction change nécessairement de signe.
+  - La fonction s'annule.
+answers:
+  - 1

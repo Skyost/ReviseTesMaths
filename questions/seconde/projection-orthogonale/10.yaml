@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Dans un repère orthonormé, calculer la distance de $M(-{{randint(2, 9)}}\,;5)$ à l'axe des ordonnées.
+answer: '{{mustaches[0]}}'

@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si on multiplie tous les coefficients d'une moyenne pondérée par $5$, la moyenne ne change pas.
+answer: true

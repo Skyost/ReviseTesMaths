@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Plus on répète une expérience, plus la fréquence observée est forcément proche de la probabilité à chaque nouvel essai.
+answer: false
+explanation: La fréquence peut s'en éloigner ponctuellement. C'est sur un grand nombre d'essais que l'on observe une stabilisation.

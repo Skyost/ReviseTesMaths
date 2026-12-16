@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner le maximum de la fonction cube sur $[-3\,;2]$.
+answer: '8'

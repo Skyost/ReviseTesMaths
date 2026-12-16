@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Lorsque la probabilité d'une issue est inconnue, on peut l'estimer à l'aide de sa … sur un grand échantillon.
+fillBlank: true
+choices:
+  - fréquence observée
+  - taille
+  - somme
+answers:
+  - 1

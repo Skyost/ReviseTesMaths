@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On lance un dé équilibré numéroté de $1$ à $12$. On note $A$ l'événement « obtenir un multiple de $2$ » et $B$ l'événement « obtenir un multiple de $3$ ». Calculer $P(A\cup B)$.
+choices:
+  - $\frac{2}{3}$
+  - $\frac{5}{6}$
+  - $\frac{1}{6}$
+answers:
+  - 1
+explanation: On compte six multiples de $2$, quatre multiples de $3$ et deux multiples de $6$. On a donc $P(A\cup B) = \frac{6+4-2}{12} = \frac{8}{12} = \frac{2}{3}$.

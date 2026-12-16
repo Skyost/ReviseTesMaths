@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Étudier le signe d'une fonction $f$, c'est déterminer le signe de … suivant les valeurs de $x$.
+fillBlank: true
+choices:
+  - $f(x)$
+  - $x$
+  - $f(0)$
+answers:
+  - 1

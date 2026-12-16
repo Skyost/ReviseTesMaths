@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Dans un échantillon de taille $100$, on compte ${{randint(10, 90)}}$ succès. Donner le nombre d'échecs.
+answer: '{{100-mustaches[0]}}'

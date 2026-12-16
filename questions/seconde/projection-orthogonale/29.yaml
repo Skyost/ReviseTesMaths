@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $\sin(40^\circ ) = \frac{MH}{12}$, quelle expression donne $MH$ ?
+choices:
+  - $12\times \sin(40^\circ )$
+  - $\frac{12}{\sin(40^\circ )}$
+  - $12\times \cos(40^\circ )$
+answers:
+  - 1

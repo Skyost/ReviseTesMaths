@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une fonction Python renvoie de manière équiprobable un entier de $1$ à $100$ inclus. On compte un succès si cet entier est strictement inférieur à $31$ ou strictement supérieur à $90$. Quelle probabilité de succès simule-t-on ?
+answer: 0,4
+explanation: Les entiers de $1$ à $30$ et ceux de $91$ à $100$ donnent un succès. Il y a donc $30+10 = 40$ issues favorables sur $100$. On simule une probabilité de $0{,}4$.

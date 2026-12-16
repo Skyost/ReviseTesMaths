@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Ajouter un même nombre à toutes les valeurs d'une série ne modifie pas son écart type.
+answer: true

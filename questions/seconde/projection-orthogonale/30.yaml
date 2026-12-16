@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Dans un triangle de base $BC$ et de hauteur $AH$, quelles expressions donnent l'aire du triangle ?
+choices:
+  - $\frac{BC\times AH}{2}$
+  - $0{,}5\times AH\times BC$
+  - $BC\times AH$
+  - $\frac{BC+AH}{2}$
+answers:
+  - 1
+  - 2

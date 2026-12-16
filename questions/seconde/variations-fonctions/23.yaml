@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: La fonction racine carrée est-elle croissante ou décroissante sur $[0\,;+\infty [$ ?
+choices:
+  - Strictement croissante
+  - Strictement décroissante
+  - Constante
+answers:
+  - 1

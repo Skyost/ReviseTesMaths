@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si $A\subset B$, alors $A\cap B = A$.
+answer: true

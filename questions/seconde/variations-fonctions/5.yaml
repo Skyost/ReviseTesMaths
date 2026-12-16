@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment qualifie-t-on une fonction qui est croissante ou décroissante sur tout un intervalle ?
+choices:
+  - Monotone sur cet intervalle
+  - Paire
+  - Nécessairement constante
+answers:
+  - 1

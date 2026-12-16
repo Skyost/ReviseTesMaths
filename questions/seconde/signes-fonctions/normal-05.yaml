@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Résoudre dans $\mathbb{R}$ l'inéquation $x^2-16<0$.
+choices:
+  - $]-4\,;4[$
+  - $]-\infty \,;4[$
+  - $]-\infty \,;-4[\cup]4\,;+\infty [$
+answers:
+  - 1
+explanation: On factorise $x^2-16 = (x-4)(x+4)$. Les deux facteurs sont de signes contraires pour $-4<x<4$. On exclut les deux racines.

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Pour simuler un événement de probabilité $\frac{1}{6}$ à l'aide d'un dé équilibré à six faces, combien de faces doit-on retenir comme succès ?
+answer: '1'

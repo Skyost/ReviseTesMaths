@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On tire une boule dans une urne, on note sa couleur et on la remet avant de mélanger. Pourquoi remet-on la boule ?
+choices:
+  - Pour conserver les mêmes proportions de couleurs à chaque tirage
+  - Pour obtenir une autre couleur à coup sûr
+  - Pour que toutes les couleurs deviennent équiprobables
+answers:
+  - 1

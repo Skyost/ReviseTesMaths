@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Dans un repère orthonormé, associer chaque point à sa distance à l'axe des abscisses.
+associations:
+  $A(2\,;-5)$: $5$
+  $B(-4\,;1)$: $1$
+  $C(7\,;0)$: $0$

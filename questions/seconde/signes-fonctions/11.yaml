@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  D'après ce tableau de signes, pour quelle valeur de $x$ la fonction $f$ s'annule-t-elle ?
+
+  | $x$ | $-\infty$ |   | $-2$ |   | $+\infty$ |
+  | --- | --- | --- | --- | --- | --- |
+  | $f(x)$ |   | $+$ | $0$ | $-$ |   |
+answer: '-2'

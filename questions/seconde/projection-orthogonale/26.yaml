@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On connaît le rapport de la longueur du côté opposé à un angle aigu à celle de l'hypoténuse. Quelle fonction utilise-t-on pour retrouver la mesure de cet angle ?
+choices:
+  - $\arcsin$
+  - $\arccos$
+  - $\arctan$
+answers:
+  - 1

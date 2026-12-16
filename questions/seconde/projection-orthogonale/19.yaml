@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: $ABC$ est rectangle en $A$. Quel rapport donne $\sin(\widehat{ACB})$ ?
+choices:
+  - $\frac{AB}{BC}$
+  - $\frac{AC}{BC}$
+  - $\frac{AB}{AC}$
+answers:
+  - 1

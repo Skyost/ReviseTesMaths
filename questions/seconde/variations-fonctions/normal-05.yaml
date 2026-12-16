@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $x$ un réel tel que $2\le x\le 5$. Donner l'encadrement le plus précis possible de $\frac{1}{x}$.
+choices:
+  - $\frac{1}{5}\le \frac{1}{x}\le \frac{1}{2}$
+  - $\frac{1}{2}\le \frac{1}{x}\le \frac{1}{5}$
+  - $-5\le \frac{1}{x}\le -2$
+answers:
+  - 1
+explanation: La fonction inverse est strictement décroissante sur $]0\,;+\infty [$. Les images des deux bornes sont donc rangées dans l'ordre inverse.

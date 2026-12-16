@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels coefficients directeurs correspondent à des fonctions affines strictement décroissantes ?
+choices:
+  - $-2$
+  - $-0{,}1$
+  - $0$
+  - $4$
+answers:
+  - 1
+  - 2

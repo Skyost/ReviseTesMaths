@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Dans un repère orthonormé, on donne $M(-3\,;5)$ et la droite $(d)$ d'équation $x = 4$. Donner les coordonnées du projeté orthogonal de $M$ sur $(d)$.
+choices:
+  - $(4\,;5)$
+  - $(-3\,;4)$
+  - $(4\,;0)$
+answers:
+  - 1
+explanation: La droite $(d)$ est verticale. La perpendiculaire à $(d)$ passant par $M$ est donc horizontale et a pour équation $y = 5$. Elles se coupent en $(4\,;5)$.

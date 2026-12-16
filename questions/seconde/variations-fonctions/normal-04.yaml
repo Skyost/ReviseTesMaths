@@ -1,0 +1,19 @@
+category: normal
+type: choice
+text: |-
+  Voici le tableau de variations de $f$.
+
+  | $x$ | $-2$ |   | $1$ |   | $4$ |
+  | --- | --- | --- | --- | --- | --- |
+  | $f(x)$ | $-5$ | $\nearrow$ | $3$ | $\searrow$ | $1$ |
+
+  Quelles comparaisons peut-on en déduire ?
+choices:
+  - $f(-1)\le f(0)$
+  - $f(2)\ge f(3)$
+  - $f(4)<f(-2)$
+  - $f(1)\le f(-2)$
+answers:
+  - 1
+  - 2
+explanation: La fonction est croissante sur $[-2\,;1]$ et décroissante sur $[1\,;4]$. On applique la définition sur chacun de ces deux intervalles.

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une série a pour moyenne $12$. Quelle est la moyenne des valeurs obtenues en les multipliant toutes par $-2$ ?
+answer: '-24'

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Pour tout événement $A$, que vaut $P(A\cup\overline{A})$ ?
+answer: '1'

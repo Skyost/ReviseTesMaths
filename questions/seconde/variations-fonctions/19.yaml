@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Sur quels intervalles la fonction carré est-elle strictement décroissante ?
+choices:
+  - $]-\infty \,;0]$
+  - $[-5\,;-2]$
+  - $[0\,;3]$
+  - $[-2\,;2]$
+answers:
+  - 1
+  - 2

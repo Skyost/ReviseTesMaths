@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: $ABC$ est rectangle en $A$. Exprimer $\tan(\widehat{ACB})$.
+choices:
+  - $\frac{AB}{AC}$
+  - $\frac{AC}{AB}$
+  - $\frac{AC}{BC}$
+answers:
+  - 1

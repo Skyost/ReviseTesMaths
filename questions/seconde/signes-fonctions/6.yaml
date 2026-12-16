@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le signe de $2x-6$ pour $x>3$ ?
+choices:
+  - Strictement positif
+  - Strictement négatif
+  - Nul
+answers:
+  - 1

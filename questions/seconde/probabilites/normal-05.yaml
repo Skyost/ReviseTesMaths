@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On tire successivement deux cartes au hasard et sans remise dans un jeu de $32$ cartes contenant quatre as. Quelle est la probabilité de tirer deux as ?
+choices:
+  - $\frac{3}{248}$
+  - $\frac{1}{64}$
+  - $\frac{1}{8}$
+answers:
+  - 1
+explanation: La première carte est un as avec une probabilité de $\frac{4}{32}$. Il reste alors trois as parmi $31$ cartes. La probabilité cherchée vaut $\frac{4}{32}\times \frac{3}{31} = \frac{3}{248}$.

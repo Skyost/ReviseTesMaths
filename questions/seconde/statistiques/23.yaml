@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une série comporte $21$ valeurs rangées dans l'ordre croissant. Donner le rang du premier quartile.
+answer: '6'

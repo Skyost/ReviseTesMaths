@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Donner l'effectif cumulé croissant correspondant à $7$.
+
+  | Valeur | 3 | 5 | 7 | 9 |
+  | --- | --- | --- | --- | --- |
+  | Effectif | 4 | 8 | 3 | 5 |
+answer: '15'

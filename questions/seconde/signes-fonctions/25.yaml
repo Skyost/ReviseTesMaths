@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les abscisses des points communs aux courbes d'équations $y = x$, $y = x^2$ et $y = x^3$ ?
+choices:
+  - $0$
+  - $1$
+  - $-1$
+  - $2$
+answers:
+  - 1
+  - 2

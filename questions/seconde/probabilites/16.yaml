@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $P(A\cup B) = P(A)+P(B)-\dots$
+fillBlank: true
+choices:
+  - $P(A\cap B)$
+  - $P(A\cup B)$
+  - $P(\overline{A})$
+answers:
+  - 1

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces fréquences, lesquelles sont à une distance inférieure ou égale à $0{,}02$ de $0{,}5$ ?
+choices:
+  - $0{,}48$
+  - $0{,}51$
+  - $0{,}53$
+  - $0{,}47$
+answers:
+  - 1
+  - 2

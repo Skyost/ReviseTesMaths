@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: À quoi correspond la somme des valeurs d'un échantillon de $0$ et de $1$ ?
+choices:
+  - Au nombre de $1$
+  - À la taille de l'échantillon dans tous les cas
+  - À la fréquence des $0$
+answers:
+  - 1

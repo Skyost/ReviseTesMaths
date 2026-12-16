@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Dans la série $1\,;4\,;6\,;8$, quelle est la plus petite valeur telle qu'au moins $50$ % des valeurs lui soient inférieures ou égales ?
+answer: '4'

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans une simulation en Python, la fonction qui simule un lancer de pièce renvoie soit $0$, soit $1$. Que peut renvoyer une fonction qui simule cinq lancers et en donne les résultats dans l'ordre ?
+choices:
+  - '`[1, 0, 0, 1, 0]`'
+  - '`[1, 2, 1, 0, 0]`'
+  - '`[0, 1, 1]`'
+answers:
+  - 1

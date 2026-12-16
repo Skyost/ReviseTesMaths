@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque événement à sa traduction.
+associations:
+  $A\cap B$: Les deux
+  $A\cup B$: Au moins un des deux
+  $\overline{A\cup B}$: Aucun des deux

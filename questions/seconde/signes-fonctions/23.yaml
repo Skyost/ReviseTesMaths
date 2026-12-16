@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour $x>1$, classer $x$, $x^2$ et $x^3$ dans l'ordre croissant.
+choices:
+  - $x<x^2<x^3$
+  - $x^3<x^2<x$
+  - $x^2<x<x^3$
+answers:
+  - 1

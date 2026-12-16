@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soit $H$ le projeté orthogonal de $M$ sur $(d)$ et $P$ un point de $(d)$ distinct de $H$. Comparer $MP$ et $MH$.
+choices:
+  - $MP>MH$
+  - $MP = MH$
+  - $MP<MH$
+answers:
+  - 1

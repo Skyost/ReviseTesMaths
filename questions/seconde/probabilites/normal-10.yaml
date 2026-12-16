@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On observe la répartition des couleurs d'une roue sur $2\,000$ essais. Le rouge apparaît $960$ fois, le vert $630$ fois et le bleu le reste du temps. En prenant les fréquences observées comme modèle, quelle probabilité attribue-t-on au bleu ?
+answer: 0,205
+explanation: On a obtenu du bleu $2\,000-960-630 = 410$ fois. La fréquence correspondante est $410\div 2\,000 = 0{,}205$. Il s'agit d'une estimation.

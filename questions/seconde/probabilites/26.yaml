@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Deux chemins distincts et complets d'un arbre de probabilités réalisent un événement. Leurs probabilités sont $0{,}18$ et $0{,}32$. Si ce sont les seuls, quelle est la probabilité de l'événement ?
+answer: 0,5

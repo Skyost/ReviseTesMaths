@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Sans calculatrice, classer les nombres $\sqrt{2}$, $\sqrt{3}$ et $\sqrt{2{,}5}$ dans l'ordre décroissant.
+choices:
+  - $\sqrt{3}>\sqrt{2{,}5}>\sqrt{2}$
+  - $\sqrt{2}>\sqrt{2{,}5}>\sqrt{3}$
+  - $\sqrt{2{,}5}>\sqrt{3}>\sqrt{2}$
+answers:
+  - 1
+explanation: On a $3>2{,}5>2$. Comme la fonction racine carrée est strictement croissante sur son ensemble de définition, les racines carrées sont rangées dans le même ordre.

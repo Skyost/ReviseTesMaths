@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Sur $1\,000$ essais, un événement se produit $612$ fois. Donner une estimation de sa probabilité.
+answer: 0,612

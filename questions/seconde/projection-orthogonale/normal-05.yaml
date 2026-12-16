@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un triangle $ABC$ est rectangle en $A$ avec $AB = 9$ cm et $AC = 12$ cm. Calculer la distance de $A$ à $(BC)$ en cm.
+answer: 7,2
+explanation: On a $BC = \sqrt{9^2+12^2} = 15$ cm. L'aire du triangle vaut $9\times 12\div 2 = 54$ cm². Si $H$ est le projeté orthogonal de $A$ sur $(BC)$, on a $15\times AH\div 2 = 54$. Donc $AH = 7{,}2$ cm.

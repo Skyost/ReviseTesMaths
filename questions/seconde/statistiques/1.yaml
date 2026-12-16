@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On note $n_i$ l'effectif de la valeur $x_i$ et $N$ l'effectif total. Quelle est la fréquence $f_i$ de cette valeur ?
+choices:
+  - $\frac{n_i}{N}$
+  - $\frac{x_i}{N}$
+  - $\frac{N}{n_i}$
+answers:
+  - 1

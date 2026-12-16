@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $m$ un réel. Pour quelles valeurs de $m$ la fonction $f:x\mapsto (3-2m)x+4$ est-elle strictement croissante ?
+choices:
+  - $m<1{,}5$
+  - $m>1{,}5$
+  - $m\le 1{,}5$
+answers:
+  - 1
+explanation: Le coefficient directeur doit être strictement positif. On résout $3-2m>0$, soit $-2m>-3$. On obtient $m<1{,}5$.

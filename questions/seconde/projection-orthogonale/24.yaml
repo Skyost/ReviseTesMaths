@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si $\alpha$ et $\beta$ sont deux angles aigus complémentaires, alors $\cos(\alpha) = \sin(\beta)$.
+answer: true

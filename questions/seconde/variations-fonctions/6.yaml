@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $f$ strictement croissante sur $[-3\,;2]$. En quelle valeur de $x$ son minimum est-il atteint sur cet intervalle ?
+answer: '-3'

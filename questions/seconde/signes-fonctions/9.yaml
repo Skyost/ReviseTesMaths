@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soit $a<0$. Quel est le signe de $ax+b$ pour $x>-\frac{b}{a}$ ?
+choices:
+  - Strictement négatif
+  - Strictement positif
+  - Nul
+answers:
+  - 1

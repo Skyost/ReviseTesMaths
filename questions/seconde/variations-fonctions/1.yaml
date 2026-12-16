@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Soit $f$ une fonction définie sur un intervalle $I$. Si pour tous $x$ et $y$ de $I$ tels que $x\le y$, on a $f(x)\le f(y)$, alors $f$ est … sur $I$.
+fillBlank: true
+choices:
+  - croissante
+  - strictement décroissante
+  - nécessairement constante
+answers:
+  - 1

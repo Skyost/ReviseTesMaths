@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si on connaît les fréquences $f_i$ de toutes les valeurs $x_i$, comment calcule-t-on la moyenne ?
+choices:
+  - On additionne les produits $f_i x_i$.
+  - On additionne les fréquences.
+  - On divise la somme des produits $f_i x_i$ par l'effectif total.
+answers:
+  - 1

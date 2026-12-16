@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: La distance d'un point à une droite peut être strictement négative.
+answer: false
+explanation: Cette distance est une longueur. Elle est positive ou nulle.

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle expression peut-on étudier pour comparer $f(x)$ et $g(x)$ ?
+choices:
+  - $f(x)-g(x)$
+  - $f(x)+g(x)$
+  - $f(x)\times g(x)$
+answers:
+  - 1

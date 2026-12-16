@@ -1,0 +1,11 @@
+category: normal
+type: choice
+text: Deux coureurs réalisent chacun dix courses. Le premier a une moyenne de $55$ s et un écart type de $1{,}8$ s. Le second a une moyenne de $54$ s et un écart type de $2{,}3$ s. Quelles affirmations sont vraies ?
+choices:
+  - Le second est plus rapide en moyenne.
+  - Les temps du premier sont plus réguliers au sens de l'écart type.
+  - Le premier a nécessairement réalisé le meilleur temps.
+answers:
+  - 1
+  - 2
+explanation: La moyenne du second est plus petite. En revanche, les temps du premier sont moins dispersés autour de leur moyenne car $1{,}8<2{,}3$. On ne connaît pas les minima.

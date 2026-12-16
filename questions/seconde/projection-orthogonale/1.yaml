@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Soit $M$ un point extérieur à une droite $(d)$. Quelles conditions caractérisent le projeté orthogonal $H$ de $M$ sur $(d)$ ?
+choices:
+  - $H\in(d)$
+  - $(MH)\perp(d)$
+  - $(MH)\parallel(d)$
+  - $M\in(d)$
+answers:
+  - 1
+  - 2

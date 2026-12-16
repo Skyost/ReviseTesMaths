@@ -1,0 +1,13 @@
+category: normal
+type: input
+text: |-
+  Voici les résultats d'une enquête.
+
+  | Activité | Club A | Club B |
+  | --- | --- | --- |
+  | Filles | 18 | 12 |
+  | Garçons | 7 | 13 |
+
+  On choisit au hasard l'une des $50$ personnes interrogées. Chaque personne ne fréquente qu'un club. Quelle est la probabilité de choisir une fille ou une personne du club B ?
+answer: 0,86
+explanation: Il y a $30$ filles et $25$ personnes dans le club B, dont $12$ filles. La probabilité cherchée est $\frac{30+25-12}{50} = \frac{43}{50} = 0{,}86$.

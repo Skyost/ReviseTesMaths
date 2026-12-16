@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque expression à son signe pour $x = -1$.
+associations:
+  $x+3$: Positif strict
+  $x+1$: Nul
+  $x-2$: Négatif strict

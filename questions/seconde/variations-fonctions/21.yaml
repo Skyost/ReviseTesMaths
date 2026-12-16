@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: La fonction cube est strictement croissante sur $\mathbb{R}$.
+answer: true

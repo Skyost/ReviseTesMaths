@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Une série a pour moyenne ${{randint(8, 14)}}$. On ajoute $3$ à toutes les valeurs. Donner la nouvelle moyenne.
+answer: '{{mustaches[0]+3}}'

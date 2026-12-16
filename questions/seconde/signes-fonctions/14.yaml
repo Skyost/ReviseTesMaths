@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels produits sont strictement négatifs pour $x = 0$ ?
+choices:
+  - $(x-1)(x+2)$
+  - $(2x+3)(x-4)$
+  - $(x-1)(x-3)$
+  - $x(x+4)$
+answers:
+  - 1
+  - 2

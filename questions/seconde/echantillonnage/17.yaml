@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une fonction renvoie au hasard et de manière équiprobable un entier compris entre $1$ et $10$ inclus. Quels résultats peut-on retenir comme succès pour simuler une probabilité de $0{,}3$ ?
+choices:
+  - $1$, $2$ et $3$
+  - $1$ et $2$
+  - $1$, $2$, $3$ et $4$
+answers:
+  - 1

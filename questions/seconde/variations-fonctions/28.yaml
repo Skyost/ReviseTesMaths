@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Soit $f:x\mapsto 2x+3$. Calculer son maximum sur $[0\,; {{randint(2, 9)}} ]$.
+answer: '{{2*mustaches[0]+3}}'

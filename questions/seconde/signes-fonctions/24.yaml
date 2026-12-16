@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour $0<x<1$, comparer $x$ et $x^2$.
+choices:
+  - $x^2<x$
+  - $x^2>x$
+  - $x^2 = x$
+answers:
+  - 1

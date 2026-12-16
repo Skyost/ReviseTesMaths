@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux séries ont la même moyenne. Celle dont l'écart type est le plus faible présente …
+choices:
+  - une dispersion plus faible autour de la moyenne
+  - nécessairement la plus petite étendue
+  - nécessairement la médiane la plus faible
+answers:
+  - 1

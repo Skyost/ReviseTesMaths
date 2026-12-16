@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Deux branches consécutives d'un chemin ont pour probabilités $0{,}7$ et $0{,}2$. Donner la probabilité de ce chemin.
+answer: 0,14

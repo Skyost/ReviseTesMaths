@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner le premier quartile de la série $2\,;3\,;6\,;7\,;9\,;10\,;12\,;14$.
+answer: '3'

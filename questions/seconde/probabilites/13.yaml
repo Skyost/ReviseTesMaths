@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: On lance un dé numéroté de $1$ à $6$. Soient $A$ l'événement « obtenir un nombre pair » et $B$ l'événement « obtenir au moins $3$ ». Quelles issues réalisent $A\cap B$ ?
+choices:
+  - $4$
+  - $6$
+  - $2$
+  - $3$
+  - $5$
+answers:
+  - 1
+  - 2

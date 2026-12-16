@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le contraire de l'événement « tous les élèves sont présents » ?
+choices:
+  - Au moins un élève est absent.
+  - Tous les élèves sont absents.
+  - Un seul élève est absent.
+answers:
+  - 1

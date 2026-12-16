@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le nombre de valeurs inférieures ou égales à une donnée est son …
+fillBlank: true
+choices:
+  - effectif cumulé croissant
+  - effectif total dans tous les cas
+  - écart interquartile
+answers:
+  - 1

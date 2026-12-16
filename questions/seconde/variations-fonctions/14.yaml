@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La fonction affine $x\mapsto ax+b$ est strictement croissante sur $\mathbb{R}$ si …
+fillBlank: true
+choices:
+  - $a>0$
+  - $b>0\text{ uniquement}$
+  - $a<0$
+answers:
+  - 1

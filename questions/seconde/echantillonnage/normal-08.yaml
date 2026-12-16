@@ -1,0 +1,11 @@
+category: normal
+type: choice
+text: On simule $4$ échantillons de $500$ lancers d'une pièce équilibrée. On obtient respectivement $235$, $247$, $262$ et $271$ fois pile. Quelle fréquence est la plus proche de la probabilité théorique de pile ?
+choices:
+  - $0{,}494$
+  - $0{,}47$
+  - $0{,}524$
+  - $0{,}542$
+answers:
+  - 1
+explanation: Pour une pièce équilibrée, la probabilité de pile est $0{,}5$. Le nombre $247$ est le plus proche de $250$. La fréquence correspondante est $247\div 500 = 0{,}494$.

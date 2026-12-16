@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $M$ appartient à $(d)$, quel est son projeté orthogonal sur $(d)$ ?
+choices:
+  - Le point $M$
+  - Il n'existe pas.
+  - N'importe quel point de $(d)$
+answers:
+  - 1

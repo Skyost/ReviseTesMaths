@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le point $H$ est le projeté orthogonal de $A$ sur $(BC)$ dans le triangle $ABC$. Comment appelle-t-on la droite $(AH)$ ?
+choices:
+  - La hauteur issue de $A$
+  - La médiane issue de $A$ dans tous les cas
+  - La médiatrice de $[BC]$ dans tous les cas
+answers:
+  - 1

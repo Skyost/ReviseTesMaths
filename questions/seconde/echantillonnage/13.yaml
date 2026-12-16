@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La variation des fréquences observées entre plusieurs échantillons de même taille est appelée …
+fillBlank: true
+choices:
+  - fluctuation d'échantillonnage
+  - variation absolue d'un prix
+  - écart interquartile
+answers:
+  - 1

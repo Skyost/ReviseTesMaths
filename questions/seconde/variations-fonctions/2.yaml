@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soit $f$ une fonction décroissante sur $[1\,;7]$. Quelle comparaison peut-on faire ?
+choices:
+  - $f(2)\ge f(5)$
+  - $f(2)<f(5)$
+  - $f(2) = f(5)\text{ nécessairement}$
+answers:
+  - 1

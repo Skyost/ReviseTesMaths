@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un point est situé à une distance nulle de $(d)$. Que peut-on en déduire ?
+choices:
+  - Il appartient à $(d)$.
+  - Il n'a pas de projeté sur $(d)$.
+  - Il est nécessairement l'origine du repère.
+answers:
+  - 1

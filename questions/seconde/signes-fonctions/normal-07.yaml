@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère un réel $x\ge 0$. Pour quelles valeurs de $x$ la courbe d'équation $y = x^3$ est-elle strictement au-dessus de celle d'équation $y = x^2$ ?
+choices:
+  - $]1\,;+\infty [$
+  - $]0\,;1[$
+  - $[1\,;+\infty [$
+answers:
+  - 1
+explanation: On étudie $x^3-x^2 = x^2(x-1)$. Le produit est strictement positif lorsque $x>1$. Il est nul en $0$ et en $1$.

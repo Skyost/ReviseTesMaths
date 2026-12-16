@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Voici les temps de parcours, en minutes, de $18$ élèves.
+
+  | Temps | 8 | 9 | 10 | 11 | 12 |
+  | --- | --- | --- | --- | --- | --- |
+  | Effectif | 2 | 4 | 3 | 5 | 4 |
+
+  Déterminer le troisième quartile en minutes.
+answer: '11'
+explanation: On calcule $0{,}75\times 18 = 13{,}5$. Le troisième quartile est donc la quatorzième valeur. Les effectifs cumulés croissants sont $2$, $6$, $9$, $14$ et $18$. Donc $Q_3 = 11$ min.

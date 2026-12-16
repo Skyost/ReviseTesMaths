@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un échantillon de taille $n$ comporte $k$ succès. Quelle est la fréquence des succès ?
+choices:
+  - $\frac{k}{n}$
+  - $\frac{n}{k}$
+  - $n-k$
+answers:
+  - 1
