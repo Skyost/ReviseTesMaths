@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $f$ une fonction linéaire telle que $f(1) = -8$. Donner son coefficient directeur.
+answer: '-8'

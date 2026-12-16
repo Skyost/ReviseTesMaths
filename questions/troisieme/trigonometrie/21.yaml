@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle touche de la calculatrice permet de retrouver la mesure d'un angle aigu dont on connaît le sinus ?
+choices:
+  - $\arcsin$
+  - $\sin$
+  - $\arccos$
+answers:
+  - 1

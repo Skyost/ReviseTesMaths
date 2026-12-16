@@ -1,0 +1,13 @@
+category: normal
+type: choice
+text: Une fonction affine $f$ vérifie $f(2) = 7$ et $f(6) = 15$. Quels points appartiennent à sa courbe représentative ?
+choices:
+  - $(0\,;3)$
+  - $(-1\,;1)$
+  - $(1\,;4)$
+  - $(4\,;11)$
+answers:
+  - 1
+  - 2
+  - 4
+explanation: Son coefficient directeur est $(15-7)\div (6-2) = 2$. Comme $f(2) = 7$, son ordonnée à l'origine est $7-2\times 2 = 3$. On a donc $f(x) = 2x+3$.

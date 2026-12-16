@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Pour calculer la probabilité d'un chemin dans un arbre, on … les probabilités portées par ses branches.
+fillBlank: true
+choices:
+  - multiplie
+  - additionne
+  - soustrait
+answers:
+  - 1

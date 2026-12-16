@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Déterminer $f(1)$ à l'aide du tableau.
+
+  | $x$ | $-2$ | $0$ | $1$ | $3$ |
+  | --- | --- | --- | --- | --- |
+  | $f(x)$ | $4$ | $2$ | $-3$ | $0$ |
+answer: '-3'

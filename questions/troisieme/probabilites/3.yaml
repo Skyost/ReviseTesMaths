@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: On lance un dé à six faces numérotées de $1$ à $6$. Quelles issues réalisent l'événement « obtenir un nombre premier » ?
+choices:
+  - $2$
+  - $3$
+  - $5$
+  - $1$
+answers:
+  - 1
+  - 2
+  - 3

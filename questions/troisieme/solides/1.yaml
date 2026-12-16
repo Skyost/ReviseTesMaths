@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: En perspective cavalière, comment représente-t-on habituellement les arêtes cachées d'un polyèdre ?
+choices:
+  - En pointillés
+  - En traits pleins plus épais
+  - Par des arcs de cercle
+answers:
+  - 1

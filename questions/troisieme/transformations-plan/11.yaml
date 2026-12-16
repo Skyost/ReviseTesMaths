@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: $ABCD$ est un parallélogramme. Quelle est l'image de $D$ par la translation qui transforme $A$ en $B$ ?
+choices:
+  - $C$
+  - $A$
+  - $B$
+answers:
+  - 1

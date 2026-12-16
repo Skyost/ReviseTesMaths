@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans le triangle $ABC$ rectangle en $A$, donner $\cos(\widehat{ABC})$.
+choices:
+  - $\frac{AB}{BC}$
+  - $\frac{AC}{BC}$
+  - $\frac{AB}{AC}$
+answers:
+  - 1

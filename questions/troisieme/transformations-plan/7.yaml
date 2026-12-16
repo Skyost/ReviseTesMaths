@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le glissement d'une figure suivant une direction, un sens et une longueur donnés est une …
+fillBlank: true
+choices:
+  - translation
+  - rotation
+  - symétrie axiale
+answers:
+  - 1

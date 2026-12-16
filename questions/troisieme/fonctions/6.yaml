@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un même nombre peut avoir deux images différentes par une même fonction.
+answer: false
+explanation: Par définition, si une fonction est définie pour une valeur, elle lui associe un unique nombre.

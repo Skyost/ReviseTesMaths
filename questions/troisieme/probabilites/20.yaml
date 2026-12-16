@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un chemin comporte deux branches de probabilités $0{,}3$ et $0{,}4$. Calculer sa probabilité.
+answer: 0,12

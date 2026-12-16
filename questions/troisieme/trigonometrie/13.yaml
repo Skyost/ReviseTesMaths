@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles valeurs peuvent être le sinus d'un angle aigu ?
+choices:
+  - $0{,}8$
+  - $\frac{1}{3}$
+  - $-0{,}1$
+  - $1{,}05$
+answers:
+  - 1
+  - 2

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La fréquence d'un événement tend à se stabiliser autour de sa probabilité lorsqu'on répète une même expérience de façon indépendante un très grand nombre de fois. C'est la loi des …
+fillBlank: true
+choices:
+  - grands nombres
+  - nombres premiers
+  - produits en croix
+answers:
+  - 1

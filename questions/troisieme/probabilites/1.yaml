@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On tire une carte au hasard dans un jeu de $32$ cartes. Quel est le nombre d'issues si on relève le nom complet de la carte ?
+answer: '32'

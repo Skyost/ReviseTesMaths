@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on la flèche qui schématise une translation ?
+choices:
+  - Un vecteur
+  - Un axe
+  - Un rayon
+answers:
+  - 1

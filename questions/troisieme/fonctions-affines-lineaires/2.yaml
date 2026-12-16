@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Parmi ces fonctions, lesquelles sont affines ?
+choices:
+  - $x\mapsto 2x-5$
+  - $x\mapsto 7$
+  - $x\mapsto x^2+1$
+  - $x\mapsto -3x$
+answers:
+  - 1
+  - 2
+  - 4

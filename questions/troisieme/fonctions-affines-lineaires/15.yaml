@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque fonction affine à son coefficient directeur.
+associations:
+  $x\mapsto 4-2x$: $-2$
+  $x\mapsto 2x+4$: $2$
+  $x\mapsto x-2$: $1$

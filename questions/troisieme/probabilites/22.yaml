@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On lance deux fois une pièce équilibrée de manière indépendante. Quelle est la probabilité d'obtenir pile puis face ?
+choices:
+  - $\frac{1}{4}$
+  - $\frac{1}{2}$
+  - $\frac{3}{4}$
+answers:
+  - 1

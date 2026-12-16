@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles indications peuvent être des latitudes ?
+choices:
+  - $45^\circ$ N
+  - $80^\circ$ S
+  - $120^\circ$ N
+  - $15^\circ$ E
+answers:
+  - 1
+  - 2

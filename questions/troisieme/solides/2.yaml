@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles propriétés sont conservées en perspective cavalière pour des arêtes dont les images sont des segments non réduits à un point ?
+choices:
+  - Le parallélisme
+  - L'alignement
+  - Toutes les longueurs
+  - Tous les angles droits
+answers:
+  - 1
+  - 2

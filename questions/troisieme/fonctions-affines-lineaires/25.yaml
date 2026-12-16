@@ -1,0 +1,14 @@
+category: quick
+type: choice
+text: |-
+  Ce tableau peut-il être un tableau de valeurs d'une fonction linéaire ?
+
+  | $x$ | 1 | 2 | 3 |
+  | --- | --- | --- | --- |
+  | $f(x)$ | 4 | 7 | 10 |
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: Les quotients $4\div 1$ et $7\div 2$ sont différents.

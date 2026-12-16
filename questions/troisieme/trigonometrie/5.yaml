@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle ligne trigonométrique utilise les longueurs des deux côtés de l'angle droit ?
+choices:
+  - La tangente
+  - Le sinus
+  - Le cosinus
+answers:
+  - 1

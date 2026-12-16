@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: $ABC$ est rectangle en $A$. On donne $AB = 5$ cm et $AC = 7$ cm. Quelle expression donne la mesure de $\widehat{ABC}$ ?
+choices:
+  - $\arctan(\frac{7}{5})$
+  - $\arctan(\frac{5}{7})$
+  - $\arcsin(\frac{7}{5})$
+answers:
+  - 1

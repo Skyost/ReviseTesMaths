@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une sphère et une boule de même rayon désignent le même ensemble de points.
+answer: false
+explanation: La sphère est la surface de la boule. Le centre d'une boule de rayon strictement positif n'appartient pas à la sphère.

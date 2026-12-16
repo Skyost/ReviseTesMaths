@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Soit $g:x\mapsto x^2-1$. Calculer $g(-{{randint(2, 8)}})$.
+answer: '{{mustaches[0]*mustaches[0]-1}}'

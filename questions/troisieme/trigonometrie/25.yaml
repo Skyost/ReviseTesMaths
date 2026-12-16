@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On a $\sin(25^\circ ) = \frac{5}{x}$. Exprimer $x$ en fonction de $\sin(25^\circ )$.
+choices:
+  - $\frac{5}{\sin(25^\circ )}$
+  - $5\times \sin(25^\circ )$
+  - $\frac{\sin(25^\circ )}{5}$
+answers:
+  - 1

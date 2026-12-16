@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Lorsque $f(a) = b$, on dit que $a$ est … de $b$ par $f$.
+fillBlank: true
+choices:
+  - un antécédent
+  - l'image
+  - l'opposé
+answers:
+  - 1

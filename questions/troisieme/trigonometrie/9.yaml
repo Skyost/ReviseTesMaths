@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Dans le triangle $ABC$ rectangle en $A$, on a $AB = 3$ cm, $AC = 4$ cm et $BC = 5$ cm. Associer chaque expression à sa valeur.
+associations:
+  $\cos(\widehat{ABC})$: $\frac{3}{5}$
+  $\sin(\widehat{ABC})$: $\frac{4}{5}$
+  $\tan(\widehat{ABC})$: $\frac{4}{3}$

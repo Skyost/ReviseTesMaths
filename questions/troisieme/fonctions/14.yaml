@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On choisit un nombre, on lui retranche $5$ puis on élève le résultat au carré. Quelle fonction traduit ce programme ?
+choices:
+  - $x\mapsto (x-5)^2$
+  - $x\mapsto x^2-5$
+  - $x\mapsto 5-x^2$
+answers:
+  - 1

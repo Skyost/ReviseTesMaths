@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le triangle $MNP$ est rectangle en $P$. Quel rapport est égal à $\tan(\widehat{PMN})$ ?
+choices:
+  - $\frac{PN}{PM}$
+  - $\frac{PM}{PN}$
+  - $\frac{PN}{MN}$
+answers:
+  - 1

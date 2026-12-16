@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On a $f(3) = 7$. Comment appelle-t-on $7$ ?
+choices:
+  - L'image de $3$ par $f$
+  - Un antécédent de $3$ par $f$
+  - La variable de $f$
+answers:
+  - 1

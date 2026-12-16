@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une expérience possède quatre issues de probabilités $0{,}1$, $0{,}2$, $0{,}25$ et $p$. Déterminer $p$.
+answer: 0,45

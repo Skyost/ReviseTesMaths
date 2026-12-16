@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: À quelle ligne de référence correspond la latitude $0^\circ$ ?
+choices:
+  - À l'équateur
+  - Au méridien de Greenwich
+  - Au tropique du Cancer
+answers:
+  - 1

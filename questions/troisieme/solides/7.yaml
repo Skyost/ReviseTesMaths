@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels solides ont pour volume $\frac{\mathcal{B}h}{3}$, où $\mathcal{B}$ désigne l'aire de la base et $h$ la hauteur ?
+choices:
+  - Une pyramide
+  - Un cône
+  - Un prisme droit
+  - Un cylindre
+answers:
+  - 1
+  - 2

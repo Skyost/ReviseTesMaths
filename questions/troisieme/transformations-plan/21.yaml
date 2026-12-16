@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Lors d'une homothétie de centre $O$ et de rapport strictement négatif, un point $M$ distinct de $O$ et son image sont …
+fillBlank: true
+choices:
+  - de part et d'autre de $O$
+  - du même côté de $O$
+  - toujours confondus
+answers:
+  - 1

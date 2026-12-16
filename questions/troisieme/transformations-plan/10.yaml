@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: La translation qui transforme $A$ en $B$ transforme $C$ en $D$. Si $AB = 7$ cm, donner $CD$ en cm.
+answer: '7'

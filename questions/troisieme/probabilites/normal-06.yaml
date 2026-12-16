@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On tire au hasard un nombre entier de $1$ à $30$ inclus. Quelle est la probabilité d'obtenir un multiple de $4$ ou de $6$ ?
+choices:
+  - $\frac{1}{3}$
+  - $\frac{2}{5}$
+  - $\frac{7}{30}$
+answers:
+  - 1
+explanation: Il y a sept multiples de $4$ et cinq multiples de $6$. Les nombres $12$ et $24$ ont été comptés deux fois. Il y a donc $7+5-2 = 10$ issues favorables sur $30$.

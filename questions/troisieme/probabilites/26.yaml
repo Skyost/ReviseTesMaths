@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Les sommes obtenues en lançant deux dés équilibrés et indépendants numérotés de $1$ à $6$ sont équiprobables.
+answer: false
+explanation: Il n'y a qu'une manière d'obtenir $2$ alors qu'il y en a six d'obtenir $7$.

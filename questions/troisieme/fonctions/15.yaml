@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque fonction à l'image de $-2$ par celle-ci.
+associations:
+  $x\mapsto x^2$: $4$
+  $x\mapsto 2x$: $-4$
+  $x\mapsto x+2$: $0$

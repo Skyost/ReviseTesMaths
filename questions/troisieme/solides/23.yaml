@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Par rapport à quel méridien mesure-t-on les longitudes ?
+choices:
+  - Au méridien de Greenwich
+  - Au méridien de Paris
+  - À l'équateur
+answers:
+  - 1

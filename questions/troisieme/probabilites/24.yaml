@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On lance un dé rouge et un dé bleu numérotés de $1$ à $6$. Combien de couples de résultats sont possibles ?
+answer: '36'

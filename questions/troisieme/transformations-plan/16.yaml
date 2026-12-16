@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une rotation de centre $O$ et d'angle $90^\circ$ dans le sens des aiguilles d'une montre transforme le point situé à midi sur une horloge en quel point, si $O$ est le centre de l'horloge ?
+choices:
+  - Le point situé à $3$ h
+  - Le point situé à $9$ h
+  - Le point situé à $6$ h
+answers:
+  - 1

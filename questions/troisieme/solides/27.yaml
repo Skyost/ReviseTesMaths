@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle coordonnée est commune à deux points situés sur un même parallèle ?
+choices:
+  - La latitude
+  - La longitude
+  - La distance au méridien de Greenwich
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $\cos(35^\circ ) = \frac{x}{8}$, quelle expression donne $x$ ?
+choices:
+  - $8\times \cos(35^\circ )$
+  - $\frac{8}{\cos(35^\circ )}$
+  - $\frac{\cos(35^\circ )}{8}$
+answers:
+  - 1

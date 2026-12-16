@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $f(2) = -6$, quel point appartient à la courbe représentative de $f$ ?
+choices:
+  - $(2\,;-6)$
+  - $(-6\,;2)$
+  - $(-2\,;6)$
+answers:
+  - 1

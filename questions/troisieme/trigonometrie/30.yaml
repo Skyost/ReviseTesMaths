@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour calculer $\sin(42^\circ )$, dans quel mode faut-il régler la calculatrice ?
+choices:
+  - Degrés
+  - Radians
+  - Grades
+answers:
+  - 1

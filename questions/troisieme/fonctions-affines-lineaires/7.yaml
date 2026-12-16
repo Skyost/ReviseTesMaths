@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $h:x\mapsto 5-x$. Donner le coefficient directeur de $h$.
+answer: '-1'

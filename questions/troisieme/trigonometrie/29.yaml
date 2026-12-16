@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Dans un triangle $ABC$ rectangle en $A$, $\sin(\widehat{ABC}) = \cos(\widehat{ACB})$.
+answer: true

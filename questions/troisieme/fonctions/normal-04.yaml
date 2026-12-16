@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  On considère la fonction $f$ dont voici un tableau de valeurs.
+
+  | $x$ | $-1$ | $0$ | $2$ | $4$ |
+  | --- | --- | --- | --- | --- |
+  | $f(x)$ | $2$ | $4$ | $-3$ | $1$ |
+
+  Calculer $f(-1)+f(2)\times f(4)$.
+answer: '-1'
+explanation: On lit $f(-1) = 2$, $f(2) = -3$ et $f(4) = 1$. On obtient donc $2+(-3)\times 1 = -1$.

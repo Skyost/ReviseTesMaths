@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Le point $A(2\,;9)$ appartient à la courbe représentative de la fonction $x\mapsto x^2+5$.
+answer: true

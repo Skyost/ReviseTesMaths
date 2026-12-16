@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une urne contient deux boules rouges et trois boules bleues. On tire une boule rouge puis on la remet. Quelle est la probabilité de tirer une boule rouge au deuxième tirage au hasard ?
+choices:
+  - $\frac{2}{5}$
+  - $\frac{1}{4}$
+  - $\frac{1}{5}$
+answers:
+  - 1

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: La courbe représentative de $f$ coupe l'axe des abscisses en trois points et n'a pas d'autre point commun avec cet axe. Combien d'antécédents de $0$ y a-t-il par $f$ ?
+answer: '3'

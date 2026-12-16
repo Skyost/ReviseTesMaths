@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels résultats réalisent l'événement « obtenir une seule fois pile » lors de deux lancers d'une pièce ?
+choices:
+  - Pile puis face
+  - Face puis pile
+  - Pile puis pile
+  - Face puis face
+answers:
+  - 1
+  - 2

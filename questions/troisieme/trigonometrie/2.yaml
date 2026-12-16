@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un triangle $ABC$ rectangle en $A$, quel est le côté adjacent à l'angle $\widehat{ACB}$ autre que l'hypoténuse ?
+choices:
+  - $[AC]$
+  - $[BC]$
+  - $[AB]$
+answers:
+  - 1

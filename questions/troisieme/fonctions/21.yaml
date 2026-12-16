@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'axe horizontal d'un repère orthogonal est l'axe des …
+fillBlank: true
+choices:
+  - abscisses
+  - ordonnées
+  - antécédents de $0$
+answers:
+  - 1

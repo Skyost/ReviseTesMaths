@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une sphère de centre $O$ et de rayon $4$ cm est coupée par un plan situé à $2{,}5$ cm de $O$. Calculer le rayon de la section en cm. Arrondir au dixième.
+answer: 3,1
+explanation: On note $A$ le centre de la section et $B$ un point du cercle obtenu. Dans le triangle $OAB$ rectangle en $A$, $AB^2 = 4^2-2{,}5^2 = 9{,}75$. Donc $AB\approx 3{,}1$ cm.

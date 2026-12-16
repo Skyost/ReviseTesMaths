@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une roue donne du rouge avec une probabilité de $0{,}6$ et du bleu sinon. On la fait tourner deux fois de manière indépendante. Donner la probabilité d'obtenir deux couleurs différentes.
+answer: 0,48
+explanation: Les deux chemins possibles sont rouge puis bleu et bleu puis rouge. Leurs probabilités s'ajoutent. On obtient $0{,}6\times 0{,}4+0{,}4\times 0{,}6 = 0{,}48$.

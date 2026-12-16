@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une droite passe par $A(1\,;4)$ et $B(3\,;10)$. Calculer son coefficient directeur.
+answer: '3'

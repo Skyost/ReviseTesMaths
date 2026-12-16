@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est la section d'un cylindre plein par un plan parallèle à une base et passant entre ses deux bases ?
+choices:
+  - Un disque de même rayon que la base
+  - Un cercle sans son intérieur
+  - Un rectangle
+answers:
+  - 1

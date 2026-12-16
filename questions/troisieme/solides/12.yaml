@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le résultat de l'intersection d'un solide avec un plan est appelé une … de ce solide par ce plan.
+fillBlank: true
+choices:
+  - section
+  - réduction
+  - base
+answers:
+  - 1

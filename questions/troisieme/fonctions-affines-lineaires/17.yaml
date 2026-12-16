@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si l'abscisse augmente de $1$ sur une droite de coefficient directeur $-3$, comment varie l'ordonnée ?
+choices:
+  - Elle diminue de $3$.
+  - Elle augmente de $3$.
+  - Elle ne change pas.
+answers:
+  - 1

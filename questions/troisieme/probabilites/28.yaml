@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On tire une boule rouge dans une urne contenant deux rouges et trois bleues. On ne la remet pas. Quelle est la probabilité de tirer une boule rouge au hasard au second tirage ?
+choices:
+  - $\frac{1}{4}$
+  - $\frac{2}{5}$
+  - $\frac{1}{5}$
+answers:
+  - 1

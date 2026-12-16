@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un triangle rectangle, on connaît la mesure d'un angle aigu et la longueur du côté adjacent à cet angle. Quelle ligne trigonométrique utilise-t-on directement pour calculer l'hypoténuse ?
+choices:
+  - Le cosinus
+  - Le sinus
+  - La tangente
+answers:
+  - 1

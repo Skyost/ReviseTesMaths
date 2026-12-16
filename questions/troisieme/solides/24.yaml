@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque indication à sa signification.
+associations:
+  $30^\circ$ N: Latitude nord
+  $20^\circ$ O: Longitude ouest
+  $10^\circ$ S: Latitude sud

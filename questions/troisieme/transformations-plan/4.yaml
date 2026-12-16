@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Les points $M$ et $M'$ sont symétriques par rapport à $O$. Que représente $O$ pour $[MM']$ ?
+choices:
+  - Son milieu
+  - Une extrémité si $M\ne M'$
+  - Un point toujours extérieur au segment
+answers:
+  - 1

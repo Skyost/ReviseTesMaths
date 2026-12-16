@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est l'événement contraire de « tirer au moins une boule rouge » lors de deux tirages ?
+choices:
+  - Ne tirer aucune boule rouge
+  - Tirer une seule boule rouge
+  - Tirer deux boules rouges
+answers:
+  - 1

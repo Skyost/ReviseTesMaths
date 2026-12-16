@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle transformation du plan modélise un effet miroir par rapport à une droite ?
+choices:
+  - Une symétrie axiale
+  - Une translation
+  - Une symétrie centrale
+answers:
+  - 1

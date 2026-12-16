@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quand le plan de section passe par le centre d'une sphère, on obtient un … de la sphère.
+fillBlank: true
+choices:
+  - grand cercle
+  - demi-cercle
+  - petit disque
+answers:
+  - 1

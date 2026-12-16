@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: On considère $f:x\mapsto 3x+2$. Calculer $f({{randint(2, 9)}})$.
+answer: '{{3*mustaches[0]+2}}'

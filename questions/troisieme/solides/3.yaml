@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'ensemble des points situés à une distance inférieure ou égale à $r$ d'un point $O$ dans l'espace est la … de centre $O$ et de rayon $r$.
+fillBlank: true
+choices:
+  - boule
+  - sphère
+  - surface
+answers:
+  - 1

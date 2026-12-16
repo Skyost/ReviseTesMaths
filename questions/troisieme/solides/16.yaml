@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On coupe un cylindre droit par un plan contenant son axe. Donner la nature de la section.
+choices:
+  - Un rectangle
+  - Un disque
+  - Un triangle
+answers:
+  - 1

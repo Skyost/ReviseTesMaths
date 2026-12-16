@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quels éléments caractérisent une translation non nulle ?
+choices:
+  - Une direction
+  - Un sens
+  - Une longueur
+  - Un centre
+answers:
+  - 1
+  - 2
+  - 3

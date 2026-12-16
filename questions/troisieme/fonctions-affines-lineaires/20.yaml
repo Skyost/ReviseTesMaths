@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle fonction affine a pour coefficient directeur $-2$ et pour ordonnée à l'origine $5$ ?
+choices:
+  - $x\mapsto -2x+5$
+  - $x\mapsto 5x-2$
+  - $x\mapsto -2x-5$
+answers:
+  - 1

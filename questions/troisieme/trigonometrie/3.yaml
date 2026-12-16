@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans un triangle rectangle, le rapport de la longueur du côté adjacent à un angle aigu à celle de l'hypoténuse est le … de cet angle.
+fillBlank: true
+choices:
+  - cosinus
+  - sinus
+  - carré
+answers:
+  - 1

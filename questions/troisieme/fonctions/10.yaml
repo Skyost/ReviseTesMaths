@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On donne $h(x) = 4-2x$. Donner l'image de $0$ par $h$.
+answer: '4'

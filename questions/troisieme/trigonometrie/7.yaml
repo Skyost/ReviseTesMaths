@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: $RST$ est un triangle rectangle en $S$. Donner $\sin(\widehat{SRT})$.
+choices:
+  - $\frac{ST}{RT}$
+  - $\frac{RS}{RT}$
+  - $\frac{ST}{RS}$
+answers:
+  - 1

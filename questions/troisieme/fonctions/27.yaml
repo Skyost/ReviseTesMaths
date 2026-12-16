@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour lire l'image de $3$ par une fonction $f$, on repère sur sa courbe le point d'abscisse $3$. Que lit-on ensuite ?
+choices:
+  - Son ordonnée
+  - Son abscisse
+  - Sa distance à l'origine
+answers:
+  - 1

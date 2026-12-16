@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si $A$ et $A'$ sont deux points distincts symétriques par rapport à $(d)$, alors $(d)$ est la … de $[AA']$.
+fillBlank: true
+choices:
+  - médiatrice
+  - bissectrice
+  - parallèle
+answers:
+  - 1

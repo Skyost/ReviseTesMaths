@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un point a pour coordonnées géographiques $(20^\circ \text{ S}\,;50^\circ \text{ E})$. Dans quel hémisphère se trouve-t-il par rapport à l'équateur ?
+choices:
+  - Sud
+  - Nord
+  - Sur l'équateur
+answers:
+  - 1

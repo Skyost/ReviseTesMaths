@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On sait que $P(\overline{B}) = \frac{7}{10}$. Donner $P(B)$ en %.
+answer: '30'

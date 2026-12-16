@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: On considère la fonction $h$ définie par $h(x) = x^2-4$. Déterminer tous les antécédents de $5$ par $h$.
+choices:
+  - $-3$
+  - $3$
+  - $-1$
+  - $1$
+answers:
+  - 1
+  - 2
+explanation: On résout $x^2-4 = 5$, soit $x^2 = 9$. Les antécédents de $5$ par $h$ sont donc $-3$ et $3$.

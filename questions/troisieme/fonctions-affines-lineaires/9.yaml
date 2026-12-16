@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La courbe représentative d'une fonction affine est une …
+fillBlank: true
+choices:
+  - droite
+  - parabole
+  - demi-droite verticale
+answers:
+  - 1

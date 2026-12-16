@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Par combien le volume d'un cube est-il multiplié si on multiplie son arête par ${{randint(2, 5)}}$ ?
+answer: '{{mustaches[0]*mustaches[0]*mustaches[0]}}'

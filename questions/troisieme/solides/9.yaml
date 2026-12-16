@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le volume d'une boule de rayon $3$ cm, en cm³ ?
+choices:
+  - $36\pi$
+  - $12\pi$
+  - $27\pi$
+answers:
+  - 1

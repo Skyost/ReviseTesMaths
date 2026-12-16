@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Une fonction est un procédé qui, à un nombre pour lequel elle est définie, fait correspondre …
+fillBlank: true
+choices:
+  - un nombre unique
+  - toujours deux nombres
+  - une infinité de nombres
+answers:
+  - 1

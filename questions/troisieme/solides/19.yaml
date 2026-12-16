@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: La section d'une sphère par un plan qui la coupe en plus d'un point est …
+choices:
+  - un cercle
+  - un disque
+  - une boule
+answers:
+  - 1

@@ -1,0 +1,16 @@
+category: quick
+type: choice
+text: |-
+  Quels antécédents de $4$ peut-on lire dans ce tableau ?
+
+  | $x$ | $-2$ | $1$ | $2$ | $5$ |
+  | --- | --- | --- | --- | --- |
+  | $h(x)$ | $4$ | $1$ | $4$ | $7$ |
+choices:
+  - $-2$
+  - $2$
+  - $1$
+  - $5$
+answers:
+  - 1
+  - 2

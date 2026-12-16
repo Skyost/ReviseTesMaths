@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Une fonction qui peut s'écrire sous la forme $x\mapsto ax+b$, où $a$ et $b$ sont deux nombres fixés, est une fonction …
+fillBlank: true
+choices:
+  - affine
+  - carré
+  - inverse
+answers:
+  - 1

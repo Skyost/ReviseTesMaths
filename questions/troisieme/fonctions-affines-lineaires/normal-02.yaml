@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère la fonction affine $g$ telle que $g(0) = 3$ et $g(4) = 11$. Donner l'expression de $g(x)$.
+choices:
+  - $2x+3$
+  - $3x+2$
+  - $4x+3$
+answers:
+  - 1
+explanation: On a $g(x) = ax+b$ avec $b = g(0) = 3$. On résout $4a+3 = 11$. On obtient $a = 2$, d'où $g(x) = 2x+3$.

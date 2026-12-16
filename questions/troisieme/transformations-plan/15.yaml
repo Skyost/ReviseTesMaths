@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Une rotation de centre $O$ transforme tout point $M$ en un point $M'$ tel que $OM' = OM$.
+answer: true

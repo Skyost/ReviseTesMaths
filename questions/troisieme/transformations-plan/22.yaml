@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels rapports correspondent à une réduction ?
+choices:
+  - $0{,}4$
+  - $-0{,}8$
+  - $-2$
+  - $1{,}5$
+answers:
+  - 1
+  - 2

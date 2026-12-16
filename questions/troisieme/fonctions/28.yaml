@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour déterminer graphiquement les antécédents de $2$, quelle droite peut-on tracer ?
+choices:
+  - La droite horizontale d'ordonnée $2$
+  - La droite verticale d'abscisse $2$
+  - L'axe des ordonnées
+answers:
+  - 1

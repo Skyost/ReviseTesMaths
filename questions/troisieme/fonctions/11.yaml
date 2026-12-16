@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Soit $f:x\mapsto x^2$. Quels sont les antécédents de $16$ par $f$ ?
+choices:
+  - $4$
+  - $-4$
+  - $8$
+  - $-8$
+answers:
+  - 1
+  - 2

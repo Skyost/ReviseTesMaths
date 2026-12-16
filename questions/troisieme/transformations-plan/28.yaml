@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles transformations conservent les longueurs ?
+choices:
+  - Une rotation
+  - Une translation
+  - Une symétrie axiale
+  - Une homothétie de rapport $2$
+answers:
+  - 1
+  - 2
+  - 3

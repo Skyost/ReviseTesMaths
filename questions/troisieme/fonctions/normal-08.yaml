@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Soient $f:x\mapsto x^2$ et $g:x\mapsto 4x$. Pour quelles abscisses leurs courbes représentatives se coupent-elles ?
+choices:
+  - $0$
+  - $4$
+  - $-4$
+  - $2$
+answers:
+  - 1
+  - 2
+explanation: On cherche $x$ tel que $x^2 = 4x$, c'est-à-dire $x(x-4) = 0$. On trouve $x = 0$ ou $x = 4$.

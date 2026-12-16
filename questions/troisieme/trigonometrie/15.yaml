@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Exprimer $\tan(\alpha)$ à l'aide du sinus et du cosinus de l'angle aigu $\alpha$.
+choices:
+  - $\frac{\sin(\alpha)}{\cos(\alpha)}$
+  - $\frac{\cos(\alpha)}{\sin(\alpha)}$
+  - $\sin(\alpha)\times \cos(\alpha)$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un kilogramme de fruits coûte $2{,}80$ €. Quelle fonction associe à la masse $x$ en kg le prix à payer en euros, au même tarif ?
+choices:
+  - $x\mapsto 2{,}8x$
+  - $x\mapsto x+2{,}8$
+  - $x\mapsto \frac{x}{2{,}8}$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Lors de $600$ lancers d'un dé équilibré, le six apparaît nécessairement $100$ fois.
+answer: false
+explanation: La probabilité d'obtenir six est $\frac{1}{6}$. Le nombre de six observé peut être différent de $100$.

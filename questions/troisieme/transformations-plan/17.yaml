@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque transformation à sa description.
+associations:
+  Symétrie axiale: Effet miroir
+  Symétrie centrale: Demi-tour
+  Translation: Glissement

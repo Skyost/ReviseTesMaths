@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: $ABCD$ est un carré de centre $O$. Ses sommets sont nommés dans le sens des aiguilles d'une montre. Quelle est l'image du segment $[AB]$ par la rotation de centre $O$ et d'angle $90^\circ$ dans le sens contraire des aiguilles d'une montre ?
+choices:
+  - $[DA]$
+  - $[BC]$
+  - $[CD]$
+answers:
+  - 1
+explanation: On effectue un quart de tour dans le sens contraire à celui du nommage des sommets. Le point $A$ a pour image $D$ et $B$ a pour image $A$.

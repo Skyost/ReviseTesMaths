@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle notation signifie que l'image de $-4$ par $h$ est $3$ ?
+choices:
+  - $h(-4) = 3$
+  - $h(3) = -4$
+  - $h(-3) = 4$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Tous les cercles tracés sur une sphère ont le même rayon.
+answer: false
+explanation: Un plan passant par le centre donne un cercle de rayon maximal.

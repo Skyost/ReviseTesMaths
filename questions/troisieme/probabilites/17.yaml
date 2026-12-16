@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle représentation permet de décrire les issues successives d'une expérience aléatoire à plusieurs épreuves ?
+choices:
+  - Un arbre de probabilités
+  - Un histogramme des fréquences seul
+  - Une droite graduée
+answers:
+  - 1

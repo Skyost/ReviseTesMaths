@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le centre d'une rotation qui transforme $A$ en $B$ et qui est décrite comme un quart de tour autour du point $I$ ?
+choices:
+  - $I$
+  - $A$
+  - $B$
+answers:
+  - 1

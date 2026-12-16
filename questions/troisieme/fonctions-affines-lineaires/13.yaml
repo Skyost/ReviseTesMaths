@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Déterminer l'antécédent de $11$ par la fonction $x\mapsto 3x+2$.
+answer: '3'

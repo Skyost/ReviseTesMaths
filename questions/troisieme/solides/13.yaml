@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On coupe un cube par un plan parallèle à l'une de ses faces. Quelle est la nature de la section obtenue ?
+choices:
+  - Un carré
+  - Un triangle
+  - Un disque
+answers:
+  - 1

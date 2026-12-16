@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel rapport donne le sinus d'un angle aigu dans un triangle rectangle ?
+choices:
+  - Côté opposé sur hypoténuse
+  - Côté adjacent sur hypoténuse
+  - Côté opposé sur côté adjacent
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle fonction linéaire modélise une augmentation de $10$ % ?
+choices:
+  - $x\mapsto 1{,}1x$
+  - $x\mapsto 0{,}1x$
+  - $x\mapsto x+10$
+answers:
+  - 1

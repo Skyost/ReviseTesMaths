@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On dit que plusieurs issues sont … si elles ont toutes la même probabilité.
+fillBlank: true
+choices:
+  - équiprobables
+  - contraires
+  - certaines
+answers:
+  - 1
