@@ -92,6 +92,25 @@ void main() {
     expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, '3');
   }, skip: !file.existsSync());
 
+  testWidgets('Punctuation stays with the formula at the end of a line', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        const Center(
+          child: SizedBox(
+            width: 360,
+            child: QuestionTextWidget(text: r'Deux droites sécantes forment un angle de $38^\circ$. L’angle adjacent mesure-t-il $90^\circ$, $142^\circ$ ou $180^\circ$ ?'),
+          ),
+        ),
+      ),
+    );
+    // A separate text span can wrap to the next line, even with a word joiner.
+    // Check that the marks are actually rendered with the adjacent numbers.
+    for (final mark in ['.', ',', '?']) {
+      final punctuation = find.descendant(of: find.byType(Math), matching: find.text(mark, findRichText: true));
+      expect(punctuation, findsOneWidget);
+    }
+  });
+
   testWidgets('A standalone comparison sign renders as math', (tester) async {
     await tester.pumpWidget(_app(const QuestionTextWidget(text: r'$<$')));
     expect(find.byType(Math), findsWidgets);

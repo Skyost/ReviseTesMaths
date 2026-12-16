@@ -30,10 +30,18 @@ class QuestionTextWidget extends StatelessWidget {
     if (formula != null) {
       return _buildFormula(context, formula[1]!, DefaultTextStyle.of(context).style);
     }
-    // Keep an isolated operator inside a sentence from being read as punctuation.
-    String markdown = text.replaceAllMapped(RegExp(r'\$([^$]*)\$'), (match) {
+    String markdown = text.replaceAllMapped(RegExp(r'\$([^$]*)\$([.,]| \?)?'), (match) {
+      // Keep isolated operators from being read as Markdown punctuation.
       String tex = match[1]!;
-      return const {'=', '+', '<', '>', '-'}.contains(tex) ? r'$\mathord{' + tex + r'}$' : match[0]!;
+      if (const {'=', '+', '<', '>', '-'}.contains(tex)) {
+        tex = '\\mathord{$tex}';
+      }
+      // Flutter can wrap immediately after an inline widget, even before a
+      // full stop. Keep the punctuation on the same line as the last term.
+      if (match[2] case final punctuation?) {
+        tex += '\\text{$punctuation}';
+      }
+      return '\$$tex\$';
     });
     // Tiles default to single-line titles. Keep the text legible even when
     // a choice spans multiple lines or contains inline formulas.
