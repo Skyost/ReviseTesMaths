@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment qualifie-t-on deux triangles superposables, éventuellement après retournement ?
+choices:
+  - Égaux
+  - Nécessairement équilatéraux
+  - Nécessairement rectangles
+answers:
+  - 1

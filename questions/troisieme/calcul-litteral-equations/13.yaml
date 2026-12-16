@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les formes factorisées parmi les expressions suivantes ?
+choices:
+  - $(x+2)(x-1)$
+  - $x^2+x-2$
+  - $5x(x+3)$
+  - $3x+4$
+answers:
+  - 1
+  - 3

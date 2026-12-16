@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un histogramme, les classes ont la même amplitude. Que signifie un rectangle deux fois plus haut qu'un autre ?
+choices:
+  - L'effectif correspondant est deux fois plus grand.
+  - L'amplitude est deux fois plus grande.
+  - La moyenne est deux fois plus grande.
+answers:
+  - 1

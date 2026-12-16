@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le triangle $IJK$ est rectangle en $K$. Écrire l'égalité de Pythagore correspondante.
+choices:
+  - $IJ^2 = IK^2+JK^2$
+  - $IK^2 = IJ^2+JK^2$
+  - $IJ = IK+JK$
+answers:
+  - 1

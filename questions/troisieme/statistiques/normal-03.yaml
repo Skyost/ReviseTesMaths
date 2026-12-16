@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Dans une entreprise, le salaire mensuel moyen des $9$ employés est de $1\,850$ €. Le directeur gagne $4\,350$ € par mois. Calculer le salaire mensuel moyen des dix personnes, en euros.
+answer: '2100'
+explanation: La somme des dix salaires vaut $9\times 1\,850+4\,350 = 21\,000$ €. La moyenne est donc de $2\,100$ €.

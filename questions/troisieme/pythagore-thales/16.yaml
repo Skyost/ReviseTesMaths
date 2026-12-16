@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Les segments $[AC]$ et $[BD]$ se coupent en $O$ avec $(AB)\parallel(CD)$. Quelle égalité résulte du théorème de Thalès ?
+choices:
+  - $\frac{OA}{OC} = \frac{OB}{OD}$
+  - $\frac{OA}{OC} = \frac{OD}{OB}$
+  - $\frac{OA}{OB} = \frac{OD}{OC}$
+answers:
+  - 1

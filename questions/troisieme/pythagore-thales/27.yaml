@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Les points $O$, $A$, $M$ et $O$, $B$, $N$ sont alignés dans le même ordre sur deux droites sécantes. On a $\frac{OA}{OM} = \frac{4}{5}$ et $\frac{OB}{ON} = \frac{8}{10}$. Que peut-on en déduire ?
+choices:
+  - $(AB)\parallel(MN)$
+  - $(AB)\perp(MN)$
+  - Les droites $(AB)$ et $(MN)$ sont sécantes.
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Deux triangles dont les angles sont deux à deux de même mesure sont dits …
+fillBlank: true
+choices:
+  - semblables
+  - rectangles
+  - aplatis
+answers:
+  - 1

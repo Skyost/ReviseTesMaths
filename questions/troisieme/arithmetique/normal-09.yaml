@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: On sait que $N = 2^3\times 3^2\times 5$. Parmi les nombres suivants, lesquels divisent $N$ ?
+choices:
+  - $40$
+  - $45$
+  - $16$
+  - $27$
+answers:
+  - 1
+  - 2
+explanation: On a $40 = 2^3\times 5$ et $45 = 3^2\times 5$. Les facteurs nécessaires figurent dans la décomposition de $N$. En revanche, il faudrait quatre facteurs $2$ pour $16$ et trois facteurs $3$ pour $27$.

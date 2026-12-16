@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Voici les distances parcourues par $35$ sportifs.
+
+  | Distance (km) | 3 | 5 | 7 | 10 |
+  | --- | --- | --- | --- | --- |
+  | Effectif | 4 | 13 | 12 | 6 |
+
+  Donner la distance médiane en km.
+answer: '7'
+explanation: La médiane est la dix-huitième distance de la série ordonnée. Il y a $4+13 = 17$ distances inférieures ou égales à $5$ km. La dix-huitième est donc $7$ km.

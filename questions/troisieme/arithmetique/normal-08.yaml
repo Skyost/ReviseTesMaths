@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Deux bus partent ensemble à $8$ h. Le premier passe ensuite toutes les $18$ min et le second toutes les $24$ min. À quelle heure passeront-ils de nouveau ensemble pour la première fois ?
+choices:
+  - $9$ h $12$
+  - $8$ h $42$
+  - $9$ h $24$
+answers:
+  - 1
+explanation: On cherche le premier multiple strictement positif commun à $18$ et $24$. C'est $72 = 18\times 4 = 24\times 3$. Les deux bus repasseront ensemble $1$ h $12$ min plus tard, à $9$ h $12$.

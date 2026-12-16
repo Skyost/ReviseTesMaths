@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un triangle rectangle, les côtés de l'angle droit ont la même longueur $a$. Donner le carré de la longueur de l'hypoténuse.
+choices:
+  - $2a^2$
+  - $4a^2$
+  - $2a$
+answers:
+  - 1

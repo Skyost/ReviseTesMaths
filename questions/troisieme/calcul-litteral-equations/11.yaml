@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Pour tout nombre $x$, $(x+7)(x-7) = x^2-49$.
+answer: true

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque triangle au triangle semblable. Les longueurs des côtés sont données en cm.
+associations:
+  $3\,;4\,;5$: $6\,;8\,;10$
+  $2\,;3\,;4$: $6\,;9\,;12$
+  $4\,;4\,;5$: $8\,;8\,;10$

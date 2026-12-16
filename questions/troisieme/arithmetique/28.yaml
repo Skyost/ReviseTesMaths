@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier la fraction $\frac{45}{75}$ pour la rendre irréductible.
+choices:
+  - $\frac{3}{5}$
+  - $\frac{9}{15}$
+  - $\frac{5}{3}$
+answers:
+  - 1

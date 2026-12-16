@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Les durées de $40$ trajets ont été regroupées en classes.
+
+  | Durée (min) | 0 à moins de 10 | 10 à moins de 20 | 20 à moins de 30 |
+  | --- | --- | --- | --- |
+  | Effectif | 8 | 22 | 10 |
+
+  Quel pourcentage des trajets durent au moins $10$ min ?
+answer: '80'
+explanation: Il y a $22+10 = 32$ trajets qui durent au moins $10$ min. La fréquence cherchée est $\frac{32}{40} = 0{,}8$, soit $80$ %.

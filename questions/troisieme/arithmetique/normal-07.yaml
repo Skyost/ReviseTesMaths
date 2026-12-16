@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On veut recouvrir sans découpe un sol rectangulaire de $420$ cm sur $300$ cm avec des carreaux carrés identiques, les plus grands possibles. Combien de carreaux faut-il ?
+answer: '35'
+explanation: Le plus grand diviseur commun à $420$ et $300$ est $60$. On place $420\div 60 = 7$ carreaux dans un sens et $300\div 60 = 5$ dans l'autre, soit $35$ carreaux.

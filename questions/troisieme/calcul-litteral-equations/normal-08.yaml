@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: On considère $E = (x+5)(x-2)-(x+5)(2x-1)$. Quelles sont les valeurs de $x$ pour lesquelles $E = 0$ ?
+choices:
+  - $-5$
+  - $-1$
+  - $5$
+  - $1$
+answers:
+  - 1
+  - 2
+explanation: On factorise par $x+5$. On a $E = (x+5)(x-2-2x+1) = (x+5)(-x-1)$. Le produit est nul pour $x = -5$ ou $x = -1$.

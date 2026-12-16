@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Combien de solutions distinctes l'équation $(x+2)(x+2) = 0$ admet-elle ?
+answer: '1'

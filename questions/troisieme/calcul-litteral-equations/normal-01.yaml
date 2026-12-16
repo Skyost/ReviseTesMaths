@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Développer et réduire $A = (3x-2)(2x+5)$.
+choices:
+  - $6x^2+11x-10$
+  - $6x^2+19x-10$
+  - $6x^2-10$
+answers:
+  - 1
+explanation: On applique la double distributivité. On a $A = 6x^2+15x-4x-10 = 6x^2+11x-10$.

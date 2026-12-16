@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le point $I$ appartient à $[KL]$. On a $KI = 5$ cm et $IL = 3$ cm. Donner le rapport $\frac{KI}{KL}$.
+choices:
+  - $\frac{5}{8}$
+  - $\frac{5}{3}$
+  - $\frac{3}{8}$
+answers:
+  - 1

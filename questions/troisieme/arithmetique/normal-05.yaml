@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Rendre irréductible la fraction $\frac{462}{630}$.
+choices:
+  - $\frac{11}{15}$
+  - $\frac{22}{30}$
+  - $\frac{7}{10}$
+answers:
+  - 1
+explanation: On a $462 = 2\times 3\times 7\times 11$ et $630 = 2\times 3^2\times 5\times 7$. On simplifie le numérateur et le dénominateur par $2\times 3\times 7 = 42$. Il reste $\frac{11}{15}$.

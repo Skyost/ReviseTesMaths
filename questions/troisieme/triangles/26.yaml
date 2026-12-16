@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Les triangles de côtés $4$ cm, $5$ cm, $6$ cm et $8$ cm, $10$ cm, $13$ cm sont semblables.
+answer: false
+explanation: On a $8\div 4 = 10\div 5 = 2$ et $13\div 6\ne 2$.

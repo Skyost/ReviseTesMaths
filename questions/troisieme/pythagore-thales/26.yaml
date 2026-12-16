@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si $\frac{OA}{OM} = \frac{OB}{ON}$, alors on peut conclure que $(AB)$ et $(MN)$ sont parallèles sans vérifier la position des points.
+answer: false
+explanation: Il faut s'assurer que les points sont alignés dans le même ordre.

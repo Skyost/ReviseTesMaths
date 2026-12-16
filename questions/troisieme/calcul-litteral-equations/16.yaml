@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter l'identité remarquable $a^2-b^2 = (a-b)(\dots)$.
+fillBlank: true
+choices:
+  - $a+b$
+  - $a-b$
+  - $a^2+b^2$
+answers:
+  - 1

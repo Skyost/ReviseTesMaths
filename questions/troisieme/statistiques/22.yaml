@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles caractéristiques restent inchangées si l'on ajoute $2$ à toutes les valeurs d'une série ?
+choices:
+  - L'étendue
+  - L'effectif total
+  - La moyenne
+  - La médiane
+answers:
+  - 1
+  - 2

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Deux angles d'un triangle mesurent ${{randint(25, 55)}}^\circ$ et $65^\circ$. Calculer la mesure du troisième angle en degrés.
+answer: '{{115-mustaches[0]}}'

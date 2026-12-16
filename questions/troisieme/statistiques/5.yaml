@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une valeur qui a le plus grand effectif a nécessairement une fréquence supérieure à $50$ %.
+answer: false
+explanation: Avec les effectifs $4$, $3$ et $3$, la fréquence la plus élevée est de $40$ %.

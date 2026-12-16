@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Le nombre $1$ est premier.
+answer: false
+explanation: Le nombre $1$ n'a qu'un seul diviseur positif.

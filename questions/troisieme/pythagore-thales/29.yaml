@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Des rapports de longueurs qui devraient être égaux si deux droites étaient parallèles sont différents. Quel résultat utilise-t-on pour conclure ?
+choices:
+  - La contraposée du théorème de Thalès
+  - La réciproque du théorème de Thalès
+  - La réciproque du théorème de Pythagore
+answers:
+  - 1

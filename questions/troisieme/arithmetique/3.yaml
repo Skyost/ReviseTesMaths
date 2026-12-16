@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Tout nombre entier non nul est un diviseur de $0$.
+answer: true

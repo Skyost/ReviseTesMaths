@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: La hauteur issue de $A$ dans un triangle $ABC$ est la droite qui passe par $A$ et qui est … à $(BC)$.
+fillBlank: true
+choices:
+  - perpendiculaire
+  - parallèle
+answers:
+  - 1

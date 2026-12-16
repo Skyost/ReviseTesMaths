@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un nombre premier admet exactement … diviseurs positifs distincts.
+fillBlank: true
+choices:
+  - deux
+  - trois
+  - quatre
+answers:
+  - 1

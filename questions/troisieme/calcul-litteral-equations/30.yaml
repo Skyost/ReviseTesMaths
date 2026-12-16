@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles équations admettent $-3$ pour solution ?
+choices:
+  - $x^2 = 9$
+  - $(x+3)(x-1) = 0$
+  - $x^2 = -9$
+  - $3x = 9$
+answers:
+  - 1
+  - 2

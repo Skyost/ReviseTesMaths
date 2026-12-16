@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si une somme de deux nombres est nulle, alors l'un de ces nombres est nul.
+answer: false
+explanation: Par exemple, $2+(-2) = 0$.

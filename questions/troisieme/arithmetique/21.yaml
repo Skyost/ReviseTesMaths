@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Décomposer $36$ en produit de facteurs premiers.
+choices:
+  - $2^2\times 3^2$
+  - $4\times 9$
+  - $2\times 3^3$
+answers:
+  - 1

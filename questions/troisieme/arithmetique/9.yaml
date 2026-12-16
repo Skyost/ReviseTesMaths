@@ -1,0 +1,5 @@
+category: quick
+type: input
+text: Combien de diviseurs positifs le nombre $18$ possède-t-il ?
+answer: '6'
+explanation: Ce sont $1$, $2$, $3$, $6$, $9$ et $18$.

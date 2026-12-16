@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un triangle $ABC$ est rectangle en $A$. On a $\widehat{ABC} = 37^\circ$. Donner la mesure de $\widehat{ACB}$ en degrés.
+answer: '53'

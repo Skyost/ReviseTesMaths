@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux angles d'un triangle ont pour mesures $48^\circ$ et $84^\circ$. Quelle est la nature de ce triangle ?
+choices:
+  - Isocèle
+  - Rectangle
+  - Équilatéral
+answers:
+  - 1

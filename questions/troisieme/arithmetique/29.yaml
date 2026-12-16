@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner le plus grand diviseur commun à $24$ et à $36$.
+answer: '12'

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Développer et réduire $2x(3x+1)-x$.
+choices:
+  - $6x^2+x$
+  - $6x^2+1$
+  - $6x+x$
+answers:
+  - 1

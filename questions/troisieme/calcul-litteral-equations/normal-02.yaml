@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Développer et réduire $B = (x-4)(x+4)-3x(x-2)$.
+choices:
+  - $-2x^2+6x-16$
+  - $-2x^2-6x-16$
+  - $4x^2-6x-16$
+answers:
+  - 1
+explanation: On reconnaît une identité remarquable. On obtient $B = x^2-16-3x^2+6x = -2x^2+6x-16$.

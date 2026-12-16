@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans le triangle $RST$, $A\in[RS]$, $B\in[RT]$ et $(AB)\parallel(ST)$. Compléter $\frac{RA}{RS} = \frac{RB}{RT} = \frac{\dots}{ST}$.
+fillBlank: true
+choices:
+  - $AB$
+  - $AS$
+  - $BT$
+answers:
+  - 1

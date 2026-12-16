@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque objectif au résultat que l'on peut utiliser dans une configuration adaptée.
+associations:
+  Calculer une hypoténuse: Pythagore
+  Montrer un parallélisme: Réciproque de Thalès
+  Montrer qu'un angle est droit: Réciproque de Pythagore

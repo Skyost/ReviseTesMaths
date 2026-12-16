@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Parmi ces nombres, lesquels sont des multiples de $12$ ?
+choices:
+  - $36$
+  - $84$
+  - $62$
+  - $0$
+answers:
+  - 1
+  - 2
+  - 4

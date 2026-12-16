@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux triangles sont semblables. Au plus petit côté du premier triangle correspond quel côté du second ?
+choices:
+  - Le plus petit
+  - Le plus grand
+  - Le côté opposé au plus grand angle
+answers:
+  - 1

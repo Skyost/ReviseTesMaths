@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Dans une série ordonnée de $16$ valeurs, la huitième vaut $11$ et la neuvième vaut $14$. Calculer la médiane en prenant la moyenne de ces deux valeurs.
+answer: 12,5

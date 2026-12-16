@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le côté opposé au sommet $A$ du triangle $ABC$ est …
+fillBlank: true
+choices:
+  - $[BC]$
+  - $[AB]$
+  - $[AC]$
+answers:
+  - 1

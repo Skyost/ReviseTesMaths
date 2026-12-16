@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Dans le triangle $ABC$, on a $\widehat{ABC} = 52^\circ$ et $\widehat{ACB} = 64^\circ$. Déterminer la nature de ce triangle.
+choices:
+  - Isocèle en $B$
+  - Isocèle en $A$
+  - Rectangle en $C$
+answers:
+  - 1
+explanation: On a $\widehat{BAC} = 180^\circ -52^\circ -64^\circ  = 64^\circ$. Les angles en $A$ et en $C$ sont de même mesure. Le triangle est donc isocèle en $B$.

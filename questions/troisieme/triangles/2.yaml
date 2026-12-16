@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans un triangle $ABC$ isocèle en $B$, quels côtés ont la même longueur ?
+choices:
+  - $[AB]$
+  - $[BC]$
+  - $[AC]$
+answers:
+  - 1
+  - 2

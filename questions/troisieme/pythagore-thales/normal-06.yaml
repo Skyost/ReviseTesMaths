@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Les diagonales $[AC]$ et $[BD]$ d'un trapèze $ABCD$ de bases $[AB]$ et $[CD]$ se coupent en $O$. On a $AB = 6$ cm, $CD = 10$ cm et $OA = 4{,}2$ cm. Calculer $AC$ en cm.
+answer: 11,2
+explanation: Les bases sont parallèles. D'après le théorème de Thalès, $\frac{OA}{OC} = \frac{AB}{CD} = \frac{6}{10}$. Donc $OC = 4{,}2\times 10\div 6 = 7$ cm, puis $AC = 4{,}2+7 = 11{,}2$ cm.

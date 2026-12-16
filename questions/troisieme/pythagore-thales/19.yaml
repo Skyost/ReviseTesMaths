@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On donne $\frac{AB}{CD} = \frac{OA}{OC}$. Si $AB = 5$ cm, $OA = 2$ cm et $OC = 6$ cm, calculer $CD$ en cm.
+answer: '15'

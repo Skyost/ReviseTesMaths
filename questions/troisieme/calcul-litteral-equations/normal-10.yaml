@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: On choisit un nombre. On calcule d'une part son carré et d'autre part son triple. Quels nombres donnent le même résultat dans les deux cas ?
+choices:
+  - $0$
+  - $3$
+  - $-3$
+  - $9$
+answers:
+  - 1
+  - 2
+explanation: On note $x$ le nombre choisi. On cherche à résoudre $x^2 = 3x$, soit $x^2-3x = 0$. On a $x(x-3) = 0$. Les solutions sont donc $0$ et $3$.

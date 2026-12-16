@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque nombre à sa décomposition en produit de facteurs premiers.
+associations:
+  $30$: $2\times 3\times 5$
+  $45$: $3^2\times 5$
+  $50$: $2\times 5^2$

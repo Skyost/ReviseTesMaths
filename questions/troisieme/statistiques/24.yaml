@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans quelle classe se trouve une durée de $15$ min ?
+choices:
+  - $[15\,;20[$
+  - $[10\,;15[$
+  - $[20\,;25[$
+answers:
+  - 1

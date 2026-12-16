@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un triangle $ABC$ est rectangle en $A$ et $BC = 20$ cm. Les points $M$ et $N$ appartiennent respectivement à $[AB]$ et $[AC]$, avec $(MN)\parallel(BC)$. On a $AM = 6$ cm et $AN = 8$ cm. Calculer $AB$ en cm.
+answer: '12'
+explanation: Dans $AMN$ rectangle en $A$, $MN = \sqrt{6^2+8^2} = 10$ cm. D'après le théorème de Thalès, $\frac{AM}{AB} = \frac{MN}{BC} = \frac{1}{2}$. On en déduit $AB = 12$ cm.

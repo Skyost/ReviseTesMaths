@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels triangles sont toujours semblables entre eux ?
+choices:
+  - Deux triangles équilatéraux
+  - Deux triangles rectangles isocèles
+  - Deux triangles rectangles quelconques
+  - Deux triangles isocèles quelconques
+answers:
+  - 1
+  - 2

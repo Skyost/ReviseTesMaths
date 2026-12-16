@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AB = 2$ cm et $AC = 7$ cm. Donner $BC$ en cm.
+answer: '5'

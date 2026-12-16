@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner la solution positive de $x^2 = 7$.
+choices:
+  - $\sqrt{7}$
+  - $\frac{7}{2}$
+  - $49$
+answers:
+  - 1

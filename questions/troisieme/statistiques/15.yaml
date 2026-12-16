@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: On range $60$ distances dans l'ordre croissant. Quels sont les rangs des deux distances centrales ?
+choices:
+  - $30$
+  - $31$
+  - $29$
+  - $32$
+answers:
+  - 1
+  - 2

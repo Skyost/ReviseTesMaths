@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Effectuer la division euclidienne de $1\,357$ par $23$. Quelle égalité obtient-on ?
+choices:
+  - $1\,357 = 23\times 59+0$
+  - $1\,357 = 23\times 58+23$
+  - $1\,357 = 23\times 60-23$
+answers:
+  - 1
+explanation: On a $23\times 59 = 1\,357$. Le quotient est donc $59$ et le reste est nul. Dans une division euclidienne par $23$, le reste est compris entre $0$ et $22$.

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un triangle rectangle a une hypoténuse de $17$ cm et un côté de l'angle droit de $8$ cm. Calculer le troisième côté en cm.
+answer: '15'

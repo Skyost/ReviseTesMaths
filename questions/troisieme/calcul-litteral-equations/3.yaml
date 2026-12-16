@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier le produit $(-4x)\times (3x)$.
+choices:
+  - $-12x^2$
+  - $-12x$
+  - $-x^2$
+answers:
+  - 1

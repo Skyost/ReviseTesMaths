@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  On a relevé les notes obtenues à un contrôle.
+
+  | Note | 6 | 10 | 14 | 18 |
+  | --- | --- | --- | --- | --- |
+  | Effectif | 2 | 5 | 6 | 3 |
+
+  Calculer la moyenne de la classe.
+answer: 12,5
+explanation: L'effectif total est $16$. La somme des notes vaut $6\times 2+10\times 5+14\times 6+18\times 3 = 200$. La moyenne est $200\div 16 = 12{,}5$.

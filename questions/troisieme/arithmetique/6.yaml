@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels nombres sont divisibles à la fois par $2$ et par $5$ ?
+choices:
+  - $150$
+  - $125$
+  - $1\,230$
+  - $542$
+answers:
+  - 1
+  - 3

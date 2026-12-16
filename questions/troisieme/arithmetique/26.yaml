@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels couples de nombres sont premiers entre eux ?
+choices:
+  - $8$ et $15$
+  - $14$ et $25$
+  - $10$ et $35$
+  - $12$ et $21$
+answers:
+  - 1
+  - 2

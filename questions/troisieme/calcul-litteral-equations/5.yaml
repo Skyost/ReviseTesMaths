@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Développer une expression littérale, c'est transformer un … en une somme ou une différence.
+fillBlank: true
+choices:
+  - produit
+  - quotient
+  - terme
+answers:
+  - 1

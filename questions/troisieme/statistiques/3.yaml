@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: On a interrogé $200$ personnes. ${{randint(15, 85)}}$ % d'entre elles pratiquent un sport. Combien pratiquent un sport ?
+answer: '{{2*mustaches[0]}}'

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel indicateur permet de mesurer l'écart entre les deux valeurs extrêmes ?
+choices:
+  - L'étendue
+  - La moyenne
+  - La médiane
+answers:
+  - 1

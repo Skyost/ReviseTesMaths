@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux triangles ont un côté de même longueur compris entre deux angles de mêmes mesures. Que peut-on en déduire ?
+choices:
+  - Ils sont égaux.
+  - Ils sont tous deux isocèles.
+  - Ils sont tous deux équilatéraux.
+answers:
+  - 1

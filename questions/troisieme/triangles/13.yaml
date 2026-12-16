@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles longueurs, en cm, permettent de construire un triangle non aplati ?
+choices:
+  - $3$, $4$ et $6$
+  - $5$, $5$ et $8$
+  - $2$, $4$ et $6$
+  - $3$, $7$ et $11$
+answers:
+  - 1
+  - 2

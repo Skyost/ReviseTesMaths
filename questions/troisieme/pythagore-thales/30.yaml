@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Dans un triangle $ABC$, $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$. On a $AM = MB$ et $AC = 13$ cm. Donner $AN$ en cm.
+answer: 6,5

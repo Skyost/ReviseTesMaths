@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque série à son étendue.
+associations:
+  $2\,;5\,;8$: $6$
+  $-4\,;0\,;5$: $9$
+  $3\,;3\,;3$: $0$

@@ -1,0 +1,11 @@
+category: normal
+type: choice
+text: Deux joueurs ont obtenu les scores suivants. Léa a obtenu $8\,;9\,;10\,;11\,;12$ et Noé $2\,;6\,;10\,;14\,;18$. Quels indicateurs sont identiques pour les deux joueurs ?
+choices:
+  - La moyenne
+  - La médiane
+  - L'étendue
+answers:
+  - 1
+  - 2
+explanation: Les deux séries ont pour somme $50$ et pour effectif $5$. Leur moyenne est donc $10$. La valeur centrale est $10$ dans les deux séries. Les étendues valent $4$ pour Léa et $16$ pour Noé.

@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Déterminer les solutions de l'équation $4x^2 = 18$.
+choices:
+  - $-\sqrt{4{,}5}$
+  - $\sqrt{4{,}5}$
+  - $4{,}5$
+  - $-4{,}5$
+answers:
+  - 1
+  - 2
+explanation: On divise les deux membres par $4$. On obtient $x^2 = 4{,}5$. Comme $4{,}5$ est strictement positif, il y a deux solutions opposées.

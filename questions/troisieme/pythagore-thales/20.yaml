@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On a $\frac{AM}{AB} = \frac{AN}{AC}$. Quelles égalités peut-on en déduire si toutes les longueurs sont strictement positives ?
+choices:
+  - $AM\times AC = AN\times AB$
+  - $\frac{AB}{AM} = \frac{AC}{AN}$
+  - $AM\times AN = AB\times AC$
+answers:
+  - 1
+  - 2

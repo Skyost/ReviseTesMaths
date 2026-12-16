@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Factoriser $x^2-81$.
+choices:
+  - $(x-9)(x+9)$
+  - $(x-9)^2$
+  - $(x-81)(x+81)$
+answers:
+  - 1

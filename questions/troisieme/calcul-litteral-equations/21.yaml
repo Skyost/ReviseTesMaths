@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si un produit de deux facteurs est nul, alors au moins un de ses facteurs est nul.
+answer: true

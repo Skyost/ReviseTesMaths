@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: La durée médiane des trajets est de $12$ min. Que peut-on affirmer ?
+choices:
+  - Au moins la moitié des trajets durent $12$ min ou plus.
+  - Tous les trajets durent $12$ min.
+  - Exactement la moitié des trajets durent moins de $12$ min.
+answers:
+  - 1

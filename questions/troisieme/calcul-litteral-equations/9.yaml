@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Développer et réduire $(x+2)(x+5)$.
+choices:
+  - $x^2+7x+10$
+  - $x^2+10$
+  - $x^2+7x+7$
+answers:
+  - 1

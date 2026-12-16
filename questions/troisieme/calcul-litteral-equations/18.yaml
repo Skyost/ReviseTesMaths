@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque expression à sa forme développée et réduite.
+associations:
+  $(2x-1)(2x+1)$: $4x^2-1$
+  $x(4x+1)$: $4x^2+x$
+  $(x-2)(x+2)$: $x^2-4$

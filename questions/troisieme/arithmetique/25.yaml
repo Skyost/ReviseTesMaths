@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que signifie « deux nombres sont premiers entre eux » ?
+choices:
+  - Leur seul diviseur positif commun est $1$.
+  - Ils sont tous les deux premiers.
+  - Ils sont tous les deux impairs.
+answers:
+  - 1

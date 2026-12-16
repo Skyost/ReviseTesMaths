@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On regroupe des tailles en classes de même amplitude. On peut les représenter à l'aide d'un …
+fillBlank: true
+choices:
+  - histogramme
+  - tableau de proportionnalité
+  - repère sans graduation
+answers:
+  - 1

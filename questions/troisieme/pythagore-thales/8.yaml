@@ -1,0 +1,10 @@
+version: 2
+category: quick
+type: choice
+text: Un carré a pour aire ${{randint(17, 35)}}$ cm². Quelle est la longueur exacte de son côté en cm ?
+choices:
+  - $\sqrt{ {{mustaches[0]}} }$
+  - ${{mustaches[0]}}^2$
+  - ${{mustaches[0]}}\div 4$
+answers:
+  - 1

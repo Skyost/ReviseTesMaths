@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quel nombre premier divise $91$ ?
+choices:
+  - $7$
+  - $3$
+  - $5$
+  - $11$
+answers:
+  - 1

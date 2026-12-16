@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un triangle dont le plus grand côté mesure $13$ cm et un autre côté $5$ cm est nécessairement rectangle.
+answer: false
+explanation: Il faudrait aussi que le dernier côté mesure $12$ cm. Il peut, par exemple, mesurer $11$ cm.

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les solutions de l'équation $x^2 = 25$ ?
+choices:
+  - $-5$
+  - $5$
+  - $25$
+  - $-25$
+answers:
+  - 1
+  - 2

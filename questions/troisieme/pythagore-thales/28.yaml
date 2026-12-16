@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On compare $\frac{6}{9}$ et $\frac{10}{16}$. Quelle est la bonne conclusion ?
+choices:
+  - $\frac{6}{9}>\frac{10}{16}$
+  - $\frac{6}{9}<\frac{10}{16}$
+  - $\frac{6}{9} = \frac{10}{16}$
+answers:
+  - 1

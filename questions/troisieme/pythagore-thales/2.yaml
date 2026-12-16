@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans le triangle $ABC$ rectangle en $C$, on a $AC^2 = AB^2-\dots$
+fillBlank: true
+choices:
+  - $BC^2$
+  - $BC$
+  - $AC^2$
+answers:
+  - 1

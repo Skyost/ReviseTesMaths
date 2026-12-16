@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter la phrase sachant que $84 = 7\times 12$. Le nombre $7$ est un … de $84$.
+fillBlank: true
+choices:
+  - diviseur
+  - multiple
+  - reste
+answers:
+  - 1

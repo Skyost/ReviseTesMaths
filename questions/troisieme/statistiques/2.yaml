@@ -1,0 +1,11 @@
+category: quick
+type: input
+text: |-
+  Voici les résultats d'une enquête.
+
+  | Durée (min) | 5 | 10 | 15 | 20 |
+  | --- | --- | --- | --- | --- |
+  | Effectif | 4 | 8 | 11 | 7 |
+
+  Quel est l'effectif des durées strictement supérieures à $10$ min ?
+answer: '18'

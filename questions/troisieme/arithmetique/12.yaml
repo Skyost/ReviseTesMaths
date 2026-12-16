@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Dans une division euclidienne, le diviseur vaut $8$. Quelles sont les valeurs possibles du reste parmi les nombres suivants ?
+choices:
+  - $0$
+  - $7$
+  - $8$
+  - $-1$
+answers:
+  - 1
+  - 2

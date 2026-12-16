@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Les longueurs des côtés de deux triangles semblables sont deux à deux …
+choices:
+  - proportionnelles
+  - nécessairement égales
+  - égales à $1$ cm
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Réduire une expression littérale consiste notamment à regrouper les termes …
+fillBlank: true
+choices:
+  - de même nature
+  - de même signe uniquement
+  - de signes contraires uniquement
+answers:
+  - 1

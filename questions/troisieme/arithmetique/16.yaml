@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Le nombre $2$ est le seul nombre premier pair.
+answer: true

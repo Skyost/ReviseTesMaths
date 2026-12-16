@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si $AB = 7$ cm, $BC = 8$ cm et $AC = 10$ cm, alors $ABC$ est rectangle en $B$.
+answer: false
+explanation: On a $7^2+8^2 = 113\ne 100 = 10^2$.

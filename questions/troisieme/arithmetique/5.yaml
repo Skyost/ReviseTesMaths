@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment reconnaît-on un entier divisible par $9$ ?
+choices:
+  - La somme de ses chiffres est divisible par $9$.
+  - Son chiffre des unités est $9$.
+  - Il se termine par $0$ ou $9$.
+answers:
+  - 1

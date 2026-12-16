@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans un tableau d'effectifs, la somme des produits de chaque valeur par son effectif, divisée par l'effectif total, donne la …
+fillBlank: true
+choices:
+  - moyenne pondérée
+  - médiane
+  - fréquence
+answers:
+  - 1

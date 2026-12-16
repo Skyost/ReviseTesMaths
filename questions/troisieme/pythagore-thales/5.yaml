@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un triangle rectangle a pour côtés de l'angle droit $5$ cm et $7$ cm. Donner la longueur exacte de l'hypoténuse en cm.
+choices:
+  - $\sqrt{74}$
+  - $\sqrt{12}$
+  - $74$
+answers:
+  - 1

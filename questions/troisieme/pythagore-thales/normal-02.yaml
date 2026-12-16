@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Un maçon place un repère à $1{,}2$ m de l'angle d'un mur et un autre à $1{,}6$ m de ce même angle sur le mur voisin. La distance entre les deux repères est de $2{,}01$ m. Les deux murs sont-ils perpendiculaires ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: On a $1{,}2^2+1{,}6^2 = 4$ et $2{,}01^2 = 4{,}0401$. L'égalité de Pythagore n'est pas vérifiée. L'angle formé par les deux murs n'est donc pas droit.

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une série statistique regroupe les temps de trajet de collégiens. Que désigne l'effectif total ?
+choices:
+  - Le nombre de collégiens interrogés
+  - Le temps de trajet le plus fréquent
+  - La somme des temps de trajet
+answers:
+  - 1

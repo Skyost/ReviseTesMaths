@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Pour savoir si $(AB)$ et $(AC)$ sont perpendiculaires, quelles expressions compare-t-on dans le triangle $ABC$ ?
+choices:
+  - $AB^2+AC^2$
+  - $BC^2$
+  - $AB^2$
+  - $AC^2+BC^2$
+answers:
+  - 1
+  - 2
