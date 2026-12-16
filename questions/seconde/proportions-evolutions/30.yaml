@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Diviser par $2$ revient à multiplier par $0{,}5$. Les coefficients $0{,}99$ et $0{,}5$ sont strictement inférieurs à $1$, donc les taux correspondants sont strictement négatifs.

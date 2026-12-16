@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Diminuer $300$ de ${{randint(5, 40)}}$ %.
 answer: '{{300-3*mustaches[0]}}'
+explanation: La baisse est de $\frac{ {{mustaches[0]}} }{100}\times 300 = {{3*mustaches[0]}}$. La nouvelle valeur vaut donc $300-{{3*mustaches[0]}} = {{300-3*mustaches[0]}}$.

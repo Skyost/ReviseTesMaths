@@ -7,3 +7,4 @@ choices:
   - $C$
 answers:
   - 1
+explanation: On a $A\in(AC)$ et $(BA)\perp(AC)$ car le triangle $ABC$ est rectangle en $A$. Le point $A$ vérifie donc les deux conditions.

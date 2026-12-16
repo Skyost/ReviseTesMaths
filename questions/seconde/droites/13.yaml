@@ -8,3 +8,4 @@ choices:
   - la droite d'équation $y = x$
 answers:
   - 1
+explanation: Tous les points de cette droite ont la même abscisse $5$. La droite est donc verticale dans le repère usuel.

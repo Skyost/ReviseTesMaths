@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Donner l'exposant de $2$ dans la décomposition en produit de facteurs premiers de $2^{ {{randint(2, 8)}} }\times 12$.
 answer: '{{mustaches[0]+2}}'
+explanation: On a $12 = 2^2\times 3$. Dans le produit, les exposants de $2$ s'additionnent. On obtient ${{mustaches[0]}}+2 = {{mustaches[0]+2}}$.

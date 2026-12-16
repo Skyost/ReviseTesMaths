@@ -8,3 +8,4 @@ choices:
   - $AM$
 answers:
   - 1
+explanation: Le cosinus est le quotient de la longueur du côté adjacent par celle de l'hypoténuse. Ici, ces côtés sont $[AH]$ et $[AM]$.

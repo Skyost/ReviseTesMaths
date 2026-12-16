@@ -7,3 +7,4 @@ choices:
   - $8$
 answers:
   - 1
+explanation: La moyenne vaut $2$. On calcule la moyenne des carrés des écarts à $2$, soit $\frac{(-2)^2+0^2+2^2}{3} = \frac{8}{3}$.

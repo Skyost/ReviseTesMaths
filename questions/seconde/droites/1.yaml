@@ -7,3 +7,4 @@ choices:
   - $\overrightarrow{BB}$
 answers:
   - 1
+explanation: Comme $A$ et $B$ sont deux points distincts de la droite $(AB)$, le vecteur $\overrightarrow{AB}$ est non nul et a pour direction celle de la droite.

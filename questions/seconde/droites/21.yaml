@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Deux droites de même coefficient directeur sont parallèles, éventuellement confondues.
 answer: true
+explanation: Si le coefficient directeur commun est $m$, le vecteur de coordonnées $(1\,;m)$ dirige les deux droites. Elles sont confondues si elles ont aussi la même ordonnée à l'origine.

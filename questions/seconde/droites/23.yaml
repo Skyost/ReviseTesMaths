@@ -7,3 +7,4 @@ choices:
   - $(3\,;3)$
 answers:
   - 1
+explanation: Le point commun vérifie les deux équations. Son abscisse vaut donc $3$ et son ordonnée vaut $5$.

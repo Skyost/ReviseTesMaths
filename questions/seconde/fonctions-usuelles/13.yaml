@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Tout nombre réel admet un unique antécédent par la fonction cube.
 answer: true
+explanation: Pour tout réel $a$, l'équation $x^3 = a$ admet une unique solution réelle, appelée racine cubique de $a$ et notée $\sqrt[3]{a}$.

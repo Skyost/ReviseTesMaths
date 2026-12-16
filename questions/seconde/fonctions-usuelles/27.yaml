@@ -6,3 +6,4 @@ associations:
   Cube: $64$
   Racine carrée: $2$
   Inverse: $0{,}25$
+explanation: On calcule $4^2 = 16$, $4^3 = 64$, $\sqrt{4} = 2$ et $\frac{1}{4} = 0{,}25$.

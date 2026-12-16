@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: L'écart type mesure la dispersion autour de la moyenne et l'écart interquartile mesure l'écart entre les quartiles $Q_1$ et $Q_3$. La moyenne et la médiane sont des indicateurs de position.

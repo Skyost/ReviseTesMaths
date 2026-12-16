@@ -2,3 +2,4 @@ category: quick
 type: input
 text: L'écart interquartile vaut $8$ et $Q_1 = 14$. Déterminer $Q_3$.
 answer: '22'
+explanation: On sait que $Q_3-Q_1 = 8$. On en déduit $Q_3 = 14+8 = 22$.

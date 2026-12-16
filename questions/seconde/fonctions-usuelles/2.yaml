@@ -8,3 +8,4 @@ choices:
   - $a = b$
 answers:
   - 1
+explanation: Une fonction linéaire s'écrit $x\mapsto ax$. Son ordonnée à l'origine est nulle.

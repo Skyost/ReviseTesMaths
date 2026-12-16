@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une population passe de $450$ à $420$ individus. Donner sa variation absolue.
 answer: '-30'
+explanation: On retranche la valeur initiale à la valeur finale. La variation absolue vaut donc $420-450 = -30$ individus.

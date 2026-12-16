@@ -7,3 +7,4 @@ choices:
   - Sans unité
 answers:
   - 1
+explanation: Les carrés des écarts font intervenir des degrés Celsius au carré. La racine carrée permet de retrouver l'unité de départ.

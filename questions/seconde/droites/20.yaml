@@ -5,3 +5,4 @@ associations:
   $y = 2x$: $(1\,;2)$
   $x = 2$: $(0\,;1)$
   $y = 2$: $(1\,;0)$
+explanation: La première droite a pour pente $2$. La deuxième est parallèle à l'axe des ordonnées et la troisième à l'axe des abscisses.

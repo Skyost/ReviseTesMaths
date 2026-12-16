@@ -7,3 +7,4 @@ choices:
   - $n_E-n_A$
 answers:
   - 1
+explanation: On divise l'effectif de la sous-population $A$ par celui de la population de référence $E$. Il faut donc que $n_E\ne 0$.

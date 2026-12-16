@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans une série ordonnée d'effectif $40$, à quel rang se trouve le troisième quartile ?
 answer: '30'
+explanation: On calcule $0{,}75\times 40 = 30$. Le troisième quartile est donc la trentième valeur de la série ordonnée.

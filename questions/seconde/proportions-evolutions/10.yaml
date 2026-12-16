@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Parmi des fruits, $40$ % sont des pommes. La moitié des pommes sont rouges. Quel pourcentage des fruits sont des pommes rouges ?
 answer: '20'
+explanation: Il s'agit d'une proportion de proportion. La proportion de pommes rouges parmi tous les fruits vaut $0{,}5\times 0{,}4 = 0{,}2$, soit $20$ %.

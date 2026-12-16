@@ -8,3 +8,4 @@ choices:
   - carré
 answers:
   - 1
+explanation: En notant $C$ le coefficient initial et $C'$ le coefficient réciproque, on a $C\times C' = 1$. Donc $C' = \frac{1}{C}$.

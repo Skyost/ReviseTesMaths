@@ -7,3 +7,4 @@ choices:
   - nécessairement la médiane la plus faible
 answers:
   - 1
+explanation: Plus l'écart type est petit, plus les valeurs de la série sont concentrées autour de la moyenne. On dit que la série est plus homogène.

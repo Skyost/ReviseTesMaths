@@ -7,3 +7,4 @@ choices:
   - $\frac{7}{5}$
 answers:
   - 1
+explanation: On a $\tan(\alpha) = \frac{\sin(\alpha)}{\cos(\alpha)} = \frac{0{,}8}{0{,}6} = \frac{8}{6} = \frac{4}{3}$.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Tout point du plan admet un unique projeté orthogonal sur une droite donnée.
 answer: true
+explanation: Par le point donné passe une unique droite perpendiculaire à la droite donnée. Ces deux droites se coupent en un unique point.

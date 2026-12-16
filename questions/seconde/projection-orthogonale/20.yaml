@@ -7,3 +7,4 @@ choices:
   - $\frac{AC}{BC}$
 answers:
   - 1
+explanation: Dans le triangle rectangle, le côté opposé à l'angle en $C$ est $[AB]$ et le côté adjacent est $[AC]$. On a donc $\tan(\widehat{ACB}) = \frac{AB}{AC}$.

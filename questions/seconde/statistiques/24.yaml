@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est le rang du troisième quartile d'une série ordonnée de $15$ valeurs ?
 answer: '12'
+explanation: On a $0{,}75\times 15 = 11{,}25$. Il faut retenir le premier rang entier supérieur ou égal à $11{,}25$, soit le douzième.

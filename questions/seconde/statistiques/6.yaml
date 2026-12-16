@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer la moyenne de $8$ et $14$ affectés respectivement des coefficients $2$ et $4$.
 answer: '12'
+explanation: On calcule $\frac{2\times 8+4\times 14}{2+4} = \frac{72}{6} = 12$.

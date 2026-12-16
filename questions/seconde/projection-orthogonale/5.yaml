@@ -7,3 +7,4 @@ choices:
   - $2MH$
 answers:
   - 1
+explanation: Le point $H$ est le point de $(d)$ le plus proche de $M$. La distance cherchée est donc la longueur du segment $[MH]$.

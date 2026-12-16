@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une proportion est toujours comprise entre $0$ et $1$.
 answer: true
+explanation: Comme $0\le n_A\le n_E$ et $n_E>0$, on obtient $0\le \frac{n_A}{n_E}\le 1$.

@@ -12,3 +12,4 @@ answers:
   - 2
   - 3
   - 4
+explanation: Comme $9^2<97<10^2$, on a $9<\sqrt{97}<10$. Les nombres premiers à tester sont donc $2$, $3$, $5$ et $7$.

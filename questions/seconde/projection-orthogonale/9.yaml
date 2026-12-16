@@ -7,3 +7,4 @@ choices:
   - $(0\,;-4)$
 answers:
   - 1
+explanation: Sur l'axe des ordonnées, l'abscisse vaut $0$. En projetant orthogonalement $B$ sur cet axe, on conserve son ordonnée $3$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a $-13 = 2k+1$. Déterminer $k$.
 answer: '-7'
+explanation: On a $2k = -13-1 = -14$. On divise par $2$ et on obtient $k = -7$.

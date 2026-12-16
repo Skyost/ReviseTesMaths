@@ -7,3 +7,4 @@ choices:
   - $\mathbb{Q}$
 answers:
   - 1
+explanation: Les entiers relatifs sont les entiers naturels et leurs opposés. On a $\mathbb{Z} = \{\dots\,;-2\,;-1\,;0\,;1\,;2\,;\dots\}$.

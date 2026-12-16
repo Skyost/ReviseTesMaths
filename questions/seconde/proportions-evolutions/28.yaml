@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Après une baisse de $50$ %, quel pourcentage de hausse permet de revenir à la valeur initiale strictement positive ?
 answer: '100'
+explanation: Après la baisse, il reste la moitié de la valeur initiale. Il faut donc doubler cette nouvelle valeur, ce qui correspond à une hausse de $100$ %.

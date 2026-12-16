@@ -7,3 +7,4 @@ choices:
   - L'image de $0$ par $f$
 answers:
   - 1
+explanation: Lorsque l'abscisse augmente de $1$, on a $f(x+1)-f(x) = a$. Le nombre $a$ donne donc la variation correspondante de l'ordonnée.

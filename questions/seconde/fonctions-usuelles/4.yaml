@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Soit $f:x\mapsto 2-5x$. Donner l'antécédent de $-8$ par $f$.
 answer: '2'
+explanation: On résout $2-5x = -8$. On obtient $-5x = -10$, puis $x = 2$.

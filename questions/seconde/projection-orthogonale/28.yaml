@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans un triangle $MHA$ rectangle en $H$, on a $\widehat{MAH} = 45^\circ$ et $AH = 7$ cm. Calculer $MH$ en cm.
 answer: '7'
+explanation: On a $\frac{MH}{AH} = \tan(45^\circ ) = 1$. On en déduit que $MH = AH = 7$ cm.

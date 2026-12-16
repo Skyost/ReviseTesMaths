@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Les $72$ élèves d'une option représentent $12$ % des élèves du lycée. Quel est l'effectif du lycée ?
 answer: '600'
+explanation: En notant $n$ l'effectif du lycée, on a $0{,}12n = 72$. On en déduit $n = 72\div 0{,}12 = 600$.

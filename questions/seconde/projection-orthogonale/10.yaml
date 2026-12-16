@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Dans un repère orthonormé, calculer la distance de $M(-{{randint(2, 9)}}\,;5)$ à l'axe des ordonnées.
 answer: '{{mustaches[0]}}'
+explanation: Le projeté de $M$ a pour coordonnées $(0\,;5)$. La distance cherchée est la valeur absolue de l'abscisse de $M$, soit $\vert-{{mustaches[0]}}\vert = {{mustaches[0]}}$.

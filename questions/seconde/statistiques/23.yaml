@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une série comporte $21$ valeurs rangées dans l'ordre croissant. Donner le rang du premier quartile.
 answer: '6'
+explanation: On a $21\div 4 = 5{,}25$. Le plus petit entier supérieur ou égal à $5{,}25$ est $6$. On retient donc la sixième valeur.

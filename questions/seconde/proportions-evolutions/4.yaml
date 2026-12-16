@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une association compte $250$ adhérents dont $36$ % de mineurs. Combien d'adhérents sont mineurs ?
 answer: '90'
+explanation: On cherche $36$ % de l'effectif total. On obtient $0{,}36\times 250 = 90$ adhérents mineurs.

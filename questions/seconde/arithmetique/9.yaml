@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On a $4n+2 = 2(2n+1)$. De plus, l'un des deux entiers consécutifs $n$ et $n+1$ est pair. Pour $n = 1$, les deux autres expressions donnent $5$ et $1$.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si $\alpha$ et $\beta$ sont deux angles aigus complémentaires, alors $\cos(\alpha) = \sin(\beta)$.
 answer: true
+explanation: Dans un triangle rectangle ayant pour angles aigus $\alpha$ et $\beta$, le côté adjacent à $\alpha$ est le côté opposé à $\beta$. L'hypoténuse est commune aux deux rapports.

@@ -8,3 +8,4 @@ choices:
   - $2k+1$
 answers:
   - 1
+explanation: Il suffit de retrancher une unité à $2k$. On obtient un entier impair car $2k-1 = 2(k-1)+1$.

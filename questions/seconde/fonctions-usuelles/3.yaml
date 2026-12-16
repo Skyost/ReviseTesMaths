@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle est l'ordonnée à l'origine de la droite d'équation $y = 7-3x$ ?
 answer: '7'
+explanation: À l'intersection avec l'axe des ordonnées, on a $x = 0$. On obtient $y = 7-3\times 0 = 7$.

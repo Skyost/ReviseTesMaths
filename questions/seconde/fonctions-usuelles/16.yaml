@@ -7,3 +7,4 @@ choices:
   - $\mathbb{R}$
 answers:
   - 1
+explanation: Dans $\mathbb{R}$, le nombre dont on prend la racine carrée doit être positif ou nul. La valeur $0$ est admise.

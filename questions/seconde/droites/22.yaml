@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Il faut retrouver le coefficient directeur $-2$. On a notamment $2x+y = 3$ si et seulement si $y = -2x+3$. Les deux autres droites ont pour pentes $2$ et $\frac{1}{2}$.

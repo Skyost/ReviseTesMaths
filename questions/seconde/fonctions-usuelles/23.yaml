@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est l'antécédent de $4$ par la fonction inverse ?
 answer: 0,25
+explanation: On cherche le réel $x$ tel que $\frac{1}{x} = 4$. On a $4x = 1$, donc $x = \frac{1}{4} = 0{,}25$.

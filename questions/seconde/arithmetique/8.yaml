@@ -7,3 +7,4 @@ choices:
   - Elle dépend de $k$.
 answers:
   - 1
+explanation: On obtient $n$ en ajoutant $1$ à l'entier pair $2k$. C'est la forme générale d'un entier impair.

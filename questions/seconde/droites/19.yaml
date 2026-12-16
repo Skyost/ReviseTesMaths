@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Donner la pente de la droite d'équation $y= {{randint(2, 9)}} x-1$.
 answer: '{{mustaches[0]}}'
+explanation: L'équation est déjà sous forme réduite. La pente est le coefficient de $x$, soit ${{mustaches[0]}}$.

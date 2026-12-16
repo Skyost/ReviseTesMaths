@@ -7,3 +7,4 @@ choices:
   - N'importe quel point de $(d)$
 answers:
   - 1
+explanation: La perpendiculaire à $(d)$ passant par $M$ coupe alors $(d)$ au point $M$ lui-même.

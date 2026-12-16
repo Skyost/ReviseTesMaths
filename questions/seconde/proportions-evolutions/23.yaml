@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est le coefficient multiplicateur global associé à deux hausses successives de $10$ % ?
 answer: 1,21
+explanation: On multiplie les coefficients multiplicateurs successifs. On a $1{,}1\times 1{,}1 = 1{,}21$, ce qui correspond à une hausse de $21$ %.

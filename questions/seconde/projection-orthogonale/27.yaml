@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On sait que $\sin(\alpha) = 0{,}5$ et que $\alpha$ est aigu. Donner sa mesure en degrés.
 answer: '30'
+explanation: En mode degrés, on calcule $\arcsin(0{,}5) = 30^\circ$. L'angle aigu cherché mesure donc $30^\circ$.

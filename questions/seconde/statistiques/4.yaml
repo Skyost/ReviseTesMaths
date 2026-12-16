@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 4 | 8 | 3 | 5 |
 answer: '15'
+explanation: On additionne les effectifs des valeurs $3$, $5$ et $7$. On obtient $4+8+3 = 15$.

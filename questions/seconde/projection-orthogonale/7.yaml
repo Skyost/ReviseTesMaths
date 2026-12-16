@@ -7,3 +7,4 @@ choices:
   - Il est nécessairement l'origine du repère.
 answers:
   - 1
+explanation: La distance au projeté orthogonal étant nulle, le point est confondu avec son projeté. Il appartient donc à la droite.

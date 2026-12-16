@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le coefficient multiplicateur correspondant à une baisse de $7{,}5$ %.
 answer: 0,925
+explanation: Le taux d'évolution est $-0{,}075$. Le coefficient multiplicateur vaut donc $1-0{,}075 = 0{,}925$.

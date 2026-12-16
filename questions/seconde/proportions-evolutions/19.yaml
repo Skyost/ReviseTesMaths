@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un prix passe de $40$ € à $50$ €. Donner son taux d'évolution en %.
 answer: '25'
+explanation: La hausse est de $10$ € pour un prix initial de $40$ €. Le taux est donc $10\div 40 = 0{,}25$, soit $25$ %.

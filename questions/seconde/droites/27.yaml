@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner l'abscisse du point d'intersection des droites d'équations $y = x+4$ et $y = 3x$.
 answer: '2'
+explanation: On résout $x+4 = 3x$. On obtient $2x = 4$, puis $x = 2$. L'ordonnée du point d'intersection est $6$.

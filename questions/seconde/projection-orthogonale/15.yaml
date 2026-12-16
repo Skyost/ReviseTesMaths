@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Le projeté orthogonal de $A$ sur la droite $(BC)$ peut ne pas appartenir au segment $[BC]$.
 answer: true
+explanation: Par exemple, si l'angle $\widehat{ABC}$ est obtus, alors $H$ est situé sur le prolongement de $[BC]$ au-delà de $B$.

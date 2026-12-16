@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de solutions réelles l'équation $\sqrt{x} = -2$ admet-elle ?
 answer: '0'
+explanation: Pour tout $x\ge 0$, on a $\sqrt{x}\ge 0$. La valeur $-2$ n'a donc pas d'antécédent par la fonction racine carrée.

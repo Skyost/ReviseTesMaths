@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Le produit de la base par la hauteur correspondante est égal au double de l'aire. Diviser ce produit par $2$ revient à le multiplier par $0{,}5$.

@@ -8,3 +8,4 @@ choices:
   - l'effectif total
 answers:
   - 1
+explanation: Pour le calculer, on commence par déterminer les écarts entre les valeurs de la série et sa moyenne.

@@ -8,3 +8,4 @@ choices:
   - soustrayant
 answers:
   - 1
+explanation: En multipliant les deux proportions, on simplifie par $n_B$. On a $\frac{n_A}{n_B}\times \frac{n_B}{n_E} = \frac{n_A}{n_E}$.

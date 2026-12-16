@@ -8,3 +8,4 @@ choices:
   - $c\ne 0$ obligatoirement
 answers:
   - 1
+explanation: Si $a = b = 0$, l'équation se réduit à $c = 0$. Elle est alors vérifiée par tous les points du plan ou par aucun, suivant la valeur de $c$.

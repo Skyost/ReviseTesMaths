@@ -8,3 +8,4 @@ choices:
   - $-1$
 answers:
   - 1
+explanation: L'image de $x$ serait $\frac{1}{x}$. Ce quotient est défini si et seulement si $x\ne 0$.

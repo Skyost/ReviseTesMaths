@@ -7,3 +7,4 @@ choices:
   - Son dénominateur est impair.
 answers:
   - 1
+explanation: Un diviseur commun strictement supérieur à $1$ permettrait de simplifier la fraction. Il faut donc que le seul diviseur positif commun soit $1$.

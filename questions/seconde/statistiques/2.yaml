@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une série comporte $250$ valeurs. La fréquence de la valeur $8$ est $0{,}12$. Donner son effectif.
 answer: '30'
+explanation: On a $n_i = f_i\times N$. L'effectif de la valeur $8$ vaut donc $0{,}12\times 250 = 30$.

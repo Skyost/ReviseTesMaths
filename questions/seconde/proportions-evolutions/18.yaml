@@ -7,3 +7,4 @@ choices:
   - $V_1-V_0$
 answers:
   - 1
+explanation: Le taux d'évolution est la variation relative. On rapporte la variation absolue $V_1-V_0$ à la valeur de départ $V_0$.

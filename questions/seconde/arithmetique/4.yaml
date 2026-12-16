@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: La somme de deux multiples de $6$ est un multiple de $6$.
 answer: true
+explanation: Soient $k$ et $l$ deux entiers. On a $6k+6l = 6(k+l)$. Comme $k+l$ est un entier, cette somme est un multiple de $6$.

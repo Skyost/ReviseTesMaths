@@ -7,3 +7,4 @@ choices:
   - $y = -2$
 answers:
   - 1
+explanation: Tous les points d'une droite horizontale ont la même ordonnée. Celle du point $M$ est $3$.

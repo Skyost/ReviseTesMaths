@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner l'image de $2{,}25$ par la fonction racine carrée.
 answer: 1,5
+explanation: Comme $1{,}5$ est positif et que $1{,}5^2 = 2{,}25$, on a $\sqrt{2{,}25} = 1{,}5$.

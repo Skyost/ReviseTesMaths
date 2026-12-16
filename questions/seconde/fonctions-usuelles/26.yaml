@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On a $(-x)^3 = -x^3$ et, pour $x\ne 0$, $\frac{1}{-x} = -\frac{1}{x}$. La fonction carré est paire. L'ensemble de définition de la fonction racine carrée n'est pas symétrique par rapport à $0$.

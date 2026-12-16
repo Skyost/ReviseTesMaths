@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans un triangle $MHA$ rectangle en $H$, on donne $MA = 10$ cm et $HA = 6$ cm. Calculer $MH$ en cm.
 answer: '8'
+explanation: D'après le théorème de Pythagore, $MH^2 = MA^2-HA^2 = 100-36 = 64$. On a donc $MH = 8$ cm.

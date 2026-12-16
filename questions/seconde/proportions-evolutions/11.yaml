@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est le coefficient multiplicateur associé à une hausse de $18$ % ?
 answer: 1,18
+explanation: On ajoute le taux d'évolution à $1$. Le coefficient multiplicateur vaut $1+0{,}18 = 1{,}18$.
