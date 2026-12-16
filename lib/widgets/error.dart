@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// A widget displaying an error.
 class ErrorWidget extends StatefulWidget {
@@ -88,18 +89,21 @@ class _ErrorWidgetState extends State<ErrorWidget> with SingleTickerProviderStat
       ),
       Padding(
         padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: FButton(
-          onPress: null, // TODO
-          style: FButtonStyle.outline(),
-          prefix: Icon(FIcons.bug),
-          child: Text('Signaler'),
+        child: FutureBuilder(
+          future: canLaunchUrl(reportIssueUrl),
+          builder: (context, asyncSnapshot) => FButton(
+            onPress: asyncSnapshot.data == true ? () => launchUrl(reportIssueUrl) : null,
+            style: FButtonStyle.outline(),
+            prefix: const Icon(FIcons.bug),
+            child: const Text('Signaler'),
+          ),
         ),
       ),
       if (widget.onRetryPressed != null)
         FButton(
           onPress: widget.onRetryPressed,
-          prefix: Icon(FIcons.refreshCcw),
-          child: Text('Réessayer'),
+          prefix: const Icon(FIcons.refreshCcw),
+          child: const Text('Réessayer'),
         ),
     ],
   );
@@ -109,6 +113,9 @@ class _ErrorWidgetState extends State<ErrorWidget> with SingleTickerProviderStat
     controller.dispose();
     super.dispose();
   }
+
+  /// The issues URL.
+  Uri get reportIssueUrl => Uri.parse('$kGithubUrl/issues?labels=bug&title=${Uri.encodeComponent('`${widget.error}`')}&body=${Uri.encodeComponent(widget.stackTrace.toString())}');
 
   /// Toggles the stacktrace.
   void toggleStackTrace([bool? value]) {

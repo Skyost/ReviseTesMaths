@@ -6,6 +6,7 @@ import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// The mental calculation settings sheet.
 class QuestionListSettingsSheet extends StatefulWidget {
@@ -53,7 +54,7 @@ class QuestionListSettingsSheet extends StatefulWidget {
           child: QuestionListSettingsSheet(
             scrollController: scrollController,
             maxQuestionCount: maxQuestionCount,
-            settings: settings ?? (T == MentalCalculationQuestionListSettings ? MentalCalculationQuestionListSettings() : QuestionListSettings()),
+            settings: settings ?? (T == MentalCalculationQuestionListSettings ? const MentalCalculationQuestionListSettings() : const QuestionListSettings()),
           ),
         ),
       ),
@@ -71,83 +72,117 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
     controller: widget.scrollController,
     padding: kListPadding,
     shrinkWrap: true,
-    children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: Text(
-          'Paramètres de la série',
-          style: context.theme.typography.xl2.copyWith(
-            fontWeight: FontWeight.bold,
-            color: context.theme.colors.foreground,
-            height: 1.5,
-          ),
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: _QuestionCountTile(
-          slider: settings is MentalCalculationQuestionListSettings,
-          initial: settings.count,
-          max: widget.maxQuestionCount,
-          onChange: changeNumberOfQuestions,
-        ),
-      ),
-      if (settings is MentalCalculationQuestionListSettings) ...[
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: _OperationsTile(
-            value: (settings as MentalCalculationQuestionListSettings).operations,
-            onChange: changeOperations,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: _NumberSizesTile(
-            value: (settings as MentalCalculationQuestionListSettings).numberSizes,
-            onChange: changeNumberSizes,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: FTile(
-            title: const Text('Nombres négatifs'),
-            prefix: Icon(FIcons.minus),
-            subtitle: Text('Inclure des nombres et des résultats négatifs'),
-            suffix: FSwitch(
-              value: (settings as MentalCalculationQuestionListSettings).allowNegatives,
-              onChange: toggleNegatives,
-            ),
-            onPress: toggleNegatives,
-          ),
-        ),
-      ],
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: settings is MentalCalculationQuestionListSettings
-            ? FTile(
-                title: const Text('Chronomètre'),
-                prefix: Icon(FIcons.clock),
-                subtitle: Text('Chronométrer la série de questions'),
-                suffix: FSwitch(
-                  value: settings.chronometer,
-                  onChange: toggleChronometer,
+    children: widget.maxQuestionCount == 0
+        ? [
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize),
+              child: Text(
+                'Pas de questions disponibles',
+                style: context.theme.typography.xl2.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: context.theme.colors.foreground,
+                  height: 1.5,
                 ),
-                onPress: toggleChronometer,
-              )
-            : FSwitch(
-                label: Text('Chronomètre'),
-                description: Text('Chronométrer la série de questions'),
-                value: settings.chronometer,
-                onChange: toggleChronometer,
               ),
-      ),
-      FButton(
-        prefix: Icon(FIcons.check),
-        onPress: () => Navigator.pop(context, settings),
-        child: Text('C\'est parti !'),
-      ),
-    ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
+              child: Text(
+                'Malheureusement, il n\'y a pas de questions de ce type disponibles pour ce chapitre 🥺\nN\'hésitez pas à faire part de vos suggestions via le bouton ci-dessous !',
+                style: context.theme.typography.base.copyWith(
+                  color: context.theme.colors.mutedForeground,
+                ),
+              ),
+            ),
+            FutureBuilder(
+              future: canLaunchUrl(newQuestionUrl),
+              builder: (context, asyncSnapshot) => FButton(
+                onPress: asyncSnapshot.data == true ? () => launchUrl(newQuestionUrl) : null,
+                prefix: const Icon(FIcons.github),
+                child: const Text('Proposer une question'),
+              ),
+            ),
+          ]
+        : [
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize),
+              child: Text(
+                'Paramètres de la série',
+                style: context.theme.typography.xl2.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: context.theme.colors.foreground,
+                  height: 1.5,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize),
+              child: _QuestionCountTile(
+                slider: settings is MentalCalculationQuestionListSettings,
+                initial: settings.count,
+                max: widget.maxQuestionCount,
+                onChange: changeNumberOfQuestions,
+              ),
+            ),
+            if (settings is MentalCalculationQuestionListSettings) ...[
+              Padding(
+                padding: const EdgeInsets.only(bottom: kSeparatorSize),
+                child: _OperationsTile(
+                  value: (settings as MentalCalculationQuestionListSettings).operations,
+                  onChange: changeOperations,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: kSeparatorSize),
+                child: _NumberSizesTile(
+                  value: (settings as MentalCalculationQuestionListSettings).numberSizes,
+                  onChange: changeNumberSizes,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: kSeparatorSize),
+                child: FTile(
+                  title: const Text('Nombres négatifs'),
+                  prefix: const Icon(FIcons.minus),
+                  subtitle: const Text('Inclure des nombres et des résultats négatifs'),
+                  suffix: FSwitch(
+                    value: (settings as MentalCalculationQuestionListSettings).allowNegatives,
+                    onChange: toggleNegatives,
+                  ),
+                  onPress: toggleNegatives,
+                ),
+              ),
+            ],
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
+              child: settings is MentalCalculationQuestionListSettings
+                  ? FTile(
+                      title: const Text('Chronomètre'),
+                      prefix: const Icon(FIcons.clock),
+                      subtitle: const Text('Chronométrer la série de questions'),
+                      suffix: FSwitch(
+                        value: settings.chronometer,
+                        onChange: toggleChronometer,
+                      ),
+                      onPress: toggleChronometer,
+                    )
+                  : FSwitch(
+                      label: const Text('Chronomètre'),
+                      description: const Text('Chronométrer la série de questions'),
+                      value: settings.chronometer,
+                      onChange: toggleChronometer,
+                    ),
+            ),
+            FButton(
+              prefix: const Icon(FIcons.check),
+              onPress: () => Navigator.pop(context, settings),
+              child: const Text('C\'est parti !'),
+            ),
+          ],
   );
+
+  /// The URL to report a new question.
+  Uri get newQuestionUrl => Uri.parse('$kGithubUrl/issues/new?labels=enhancement&title=${Uri.encodeComponent('Nouvelle question')}');
 
   /// Changes the number of questions to generate.
   void changeNumberOfQuestions(int count) => setState(
@@ -236,22 +271,22 @@ class _QuestionCountTileState extends ConsumerState<_QuestionCountTile> {
   Widget build(BuildContext context) => widget.slider
       ? FTile(
           title: const Text('Nombre de questions'),
-          prefix: Icon(FIcons.messageCircleQuestionMark),
+          prefix: const Icon(FIcons.messageCircleQuestionMark),
           subtitle: sliderController == null
               ? null
               : FSlider(
                   tooltipBuilder: (style, value) => Text(countFromOffset(value).toString()),
                   controller: sliderController,
                   marks: [
-                    FSliderMark(
+                    const FSliderMark(
                       value: 0 / 19,
                       label: Text('1'),
                     ),
-                    FSliderMark(
+                    const FSliderMark(
                       value: 9 / 19,
                       label: Text('10'),
                     ),
-                    FSliderMark(
+                    const FSliderMark(
                       value: 19 / 19,
                       label: Text('20'),
                     ),
@@ -266,7 +301,7 @@ class _QuestionCountTileState extends ConsumerState<_QuestionCountTile> {
                 ),
         )
       : FTextField(
-          label: Text('Nombre de questions'),
+          label: const Text('Nombre de questions'),
           description: Align(
             alignment: Alignment.centerRight,
             child: Text(
@@ -342,8 +377,8 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
       ),
     ],
     child: FTile(
-      title: Text('Opérations'),
-      prefix: Icon(FIcons.calculator),
+      title: const Text('Opérations'),
+      prefix: const Icon(FIcons.calculator),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: kSeparatorSize),
         child: Wrap(
@@ -359,7 +394,7 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
           ],
         ),
       ),
-      suffix: Icon(FIcons.chevronDown),
+      suffix: const Icon(FIcons.chevronDown),
       onPress: controller.toggle,
     ),
   );
@@ -441,15 +476,15 @@ class _NumberSizesTileState extends ConsumerState<_NumberSizesTile> with SingleT
       ),
     ],
     child: FTile(
-      title: Text('Taille des nombres'),
-      prefix: Icon(FIcons.arrowUp10),
+      title: const Text('Taille des nombres'),
+      prefix: const Icon(FIcons.arrowUp10),
       subtitle: Text(
         [
           for (NumberSize numberSize in NumberSize.values)
             if (widget.value.contains(numberSize)) numberSizeToString(numberSize),
         ].join(', '),
       ),
-      suffix: Icon(FIcons.chevronDown),
+      suffix: const Icon(FIcons.chevronDown),
       onPress: controller.toggle,
     ),
   );

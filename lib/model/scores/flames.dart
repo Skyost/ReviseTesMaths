@@ -7,22 +7,22 @@ final flameScoreProvider = AsyncNotifierProvider<FlameScore, FlameScoreData>(Fla
 /// Reset if not answered in 24 hours.
 class FlameScore extends Score<FlameScoreData> {
   /// The emoji.
-  static const String kEmoji = '🔥';
+  static const String emoji = '🔥';
 
   /// The value JSON key.
-  static const String _kValueKey = 'value';
+  static const String _valueKey = 'value';
 
   /// The last date JSON key.
-  static const String _kLastDateKey = 'lastDate';
+  static const String _lastDateKey = 'lastDate';
 
   @override
   FutureOr<FlameScoreData> build() async {
     Map<String, dynamic> data = await _readData();
-    int? lastDateMillis = data[_kLastDateKey];
+    int? lastDateMillis = data[_lastDateKey];
     DateTime? lastDate = lastDateMillis == null ? null : DateTime.fromMillisecondsSinceEpoch(lastDateMillis);
     int value = 0;
-    if (DateTime.now().withoutTime().difference(lastDate ?? DateTime.now()).inDays <= 1 && data.containsKey(_kValueKey)) {
-      value = data[_kValueKey];
+    if (DateTime.now().withoutTime().difference(lastDate ?? DateTime.now()).inDays <= 1 && data.containsKey(_valueKey)) {
+      value = data[_valueKey];
     }
     return FlameScoreData(
       lastDate: lastDate,
@@ -36,8 +36,8 @@ class FlameScore extends Score<FlameScoreData> {
     Future<void> incrementCount() async {
       FlameScoreData newData = data + 1;
       await _writeData({
-        _kValueKey: newData.value,
-        if (newData.lastDate != null) _kLastDateKey: newData.lastDate!.millisecondsSinceEpoch,
+        _valueKey: newData.value,
+        if (newData.lastDate != null) _lastDateKey: newData.lastDate!.millisecondsSinceEpoch,
       });
       state = AsyncData(newData);
     }
@@ -46,7 +46,7 @@ class FlameScore extends Score<FlameScoreData> {
       await incrementCount();
     } else {
       Map<String, dynamic> data = await _readData();
-      int? lastDateMillis = data[_kLastDateKey];
+      int? lastDateMillis = data[_lastDateKey];
       DateTime lastDate = DateTime.fromMillisecondsSinceEpoch(lastDateMillis ?? 0);
       if (lastDate == DateTime.now().yesterday().withoutTime()) {
         await incrementCount();
@@ -67,7 +67,7 @@ class FlameScoreData extends ScoreData {
   const FlameScoreData({
     this.lastDate,
     required super.value,
-    super.emoji = FlameScore.kEmoji,
+    super.emoji = FlameScore.emoji,
   });
 
   @override

@@ -23,6 +23,9 @@ mixin HasVerifyScript on Question {
 
 /// A question attached to a chapter.
 sealed class ChapterQuestion extends Question with HasVerifyScript {
+  /// The maximum question version.
+  static const int _kMaximumQuestionVersion = 1;
+
   /// The chapter id.
   final String chapterId;
 
@@ -44,12 +47,18 @@ sealed class ChapterQuestion extends Question with HasVerifyScript {
   static ChapterQuestion? fromJson(
     Chapter chapter,
     Map<String, dynamic> json,
-  ) => switch (json['type']) {
-    ChoiceQuestion.type => ChoiceQuestion.fromJson(chapter, json),
-    AssociationQuestion.type => AssociationQuestion.fromJson(chapter, json),
-    InputQuestion.type => InputQuestion.fromJson(chapter, json),
-    _ => null,
-  };
+  ) {
+    if ((json['version'] ?? 1) > _kMaximumQuestionVersion) {
+      return null;
+    }
+    return switch (json['type']) {
+      ChoiceQuestion.type => ChoiceQuestion.fromJson(chapter, json),
+      AssociationQuestion.type => AssociationQuestion.fromJson(chapter, json),
+      InputQuestion.type => InputQuestion.fromJson(chapter, json),
+      YesNoQuestion.type => YesNoQuestion.fromJson(chapter, json),
+      _ => null,
+    };
+  }
 
   /// Returns the question type.
   String get questionType;
@@ -67,7 +76,7 @@ class ChoiceQuestion extends ChapterQuestion {
   final List<String> choices;
 
   /// The correct answers.
-  final Set<int> answers;
+  final Set<int>? answers;
 
   /// Creates a new choice question instance.
   const ChoiceQuestion({
@@ -76,7 +85,7 @@ class ChoiceQuestion extends ChapterQuestion {
     required super.text,
     super.verifyScript,
     required this.choices,
-    required this.answers,
+    this.answers,
   });
 
   /// Creates a new choice question instance from a given JSON map.
@@ -92,7 +101,7 @@ class ChoiceQuestion extends ChapterQuestion {
         text: json['text'],
         verifyScript: json['verifyScript'],
         choices: json['choices'].cast<String>(),
-        answers: Set.from(json['answers'].cast<int>()),
+        answers: json['answers'] is List ? Set.from(json['answers'].cast<int>()) : null,
       );
 
   @override
@@ -106,7 +115,7 @@ class ChoiceQuestion extends ChapterQuestion {
     'text': text,
     'verifyScript': verifyScript,
     'choices': choices,
-    'answers': answers.toList(),
+    'answers': answers?.toList(),
   };
 }
 
@@ -139,7 +148,7 @@ class AssociationQuestion extends ChapterQuestion {
         ),
         text: json['text'],
         verifyScript: json['verifyScript'],
-        associations: json['associations'],
+        associations: json['associations'].cast<String, String>(),
       );
 
   @override
@@ -162,7 +171,7 @@ class InputQuestion extends ChapterQuestion {
   static const String type = 'input';
 
   /// The answer.
-  final String answer;
+  final String? answer;
 
   /// Creates a new input question instance.
   const InputQuestion({
@@ -170,7 +179,7 @@ class InputQuestion extends ChapterQuestion {
     super.category,
     required super.text,
     super.verifyScript,
-    required this.answer,
+    this.answer,
   });
 
   /// Creates a new input question instance from a given JSON map.
@@ -185,7 +194,53 @@ class InputQuestion extends ChapterQuestion {
         ),
         text: json['text'],
         verifyScript: json['verifyScript'],
-        answer: json['answer'],
+        answer: json['answer']?.toString(),
+      );
+
+  @override
+  String get questionType => type;
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'type': questionType,
+    'chapterId': chapterId,
+    'category': category.name,
+    'text': text,
+    'verifyScript': verifyScript,
+    'answer': answer,
+  };
+}
+
+/// Represents a question that allows to answer with a yes or no.
+class YesNoQuestion extends ChapterQuestion {
+  /// The yes no question type.
+  static const String type = 'yesNo';
+
+  /// The answer.
+  final String? answer;
+
+  /// Creates a new yes no question instance.
+  const YesNoQuestion({
+    required super.chapterId,
+    super.category,
+    required super.text,
+    super.verifyScript,
+    this.answer,
+  });
+
+  /// Creates a new yes no question instance from a given JSON map.
+  YesNoQuestion.fromJson(
+    Chapter chapter,
+    Map<String, dynamic> json,
+  ) : this(
+        chapterId: chapter.id,
+        category: QuestionCategory.values.firstWhere(
+          (element) => element.name == json['category'],
+          orElse: () => QuestionCategory.normal,
+        ),
+        text: json['text'],
+        verifyScript: json['verifyScript'],
+        answer: json['answer']?.toString(),
       );
 
   @override

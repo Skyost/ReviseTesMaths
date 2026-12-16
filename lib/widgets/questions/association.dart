@@ -5,6 +5,7 @@ import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
 /// A widget to display an association question.
@@ -44,12 +45,13 @@ class AssociationQuestionWidget extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.only(bottom: kSeparatorSize),
         child: FTileGroup(
+          description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
           children: [
             for (int i = 0; i < questionContext.parsedQuestions.length; i++)
               if (displayFeedback)
                 FTile(
                   title: QuestionTextWidget(text: questionContext.parsedQuestions[i]),
-                  details: Text('👉'),
+                  details: const Text('👉'),
                   suffix: QuestionTextWidget(
                     text: questionContext.parsedAnswers[questionContext.targetAssociations[i]!],
                     textColor: questionContext.targetAssociations[i] == answer.object[i] ? Colors.teal : context.theme.colors.error,
@@ -58,7 +60,7 @@ class AssociationQuestionWidget extends StatelessWidget {
               else
                 FTile(
                   title: QuestionTextWidget(text: questionContext.parsedQuestions[i]),
-                  details: answer.object.containsKey(i) ? Text('👉') : null,
+                  details: answer.object.containsKey(i) ? const Text('👉') : null,
                   suffix: answer.object.containsKey(i)
                       ? QuestionTextWidget(
                           text: questionContext.parsedAnswers[answer.object[i]!],
@@ -127,7 +129,7 @@ class AssociationQuestionWidget extends StatelessWidget {
             newAnswers.removeWhere((key, value) => value == i);
             onAnswerUpdated?.call(newAnswers);
           },
-          suffix: Icon(FIcons.undo2),
+          suffix: const Icon(FIcons.undo2),
         ),
       );
     }

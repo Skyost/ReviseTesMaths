@@ -44,8 +44,8 @@ class SettingsPage extends ConsumerWidget {
         child: _CheckboxSettingsTile(
           provider: enableScoresSettingsEntryProvider,
           icon: FIcons.flame,
-          title: Text('Scores'),
-          subtitle: Text('Activer les ${FlameScore.kEmoji} et les ${ClapScore.kEmoji}'),
+          title: const Text('Scores'),
+          subtitle: const Text('Activer les ${FlameScore.emoji} et les ${ClapScore.emoji}'),
         ),
       ),
       Padding(
@@ -53,8 +53,8 @@ class SettingsPage extends ConsumerWidget {
         child: _CheckboxSettingsTile(
           provider: enableMemorizationChipsSettingsEntryProvider,
           icon: FIcons.lightbulb,
-          title: Text('Pastilles de mémorisation'),
-          subtitle: Text('Activer les pastilles de mémorisation'),
+          title: const Text('Pastilles de mémorisation'),
+          subtitle: const Text('Activer les pastilles de mémorisation'),
         ),
       ),
       Padding(
@@ -71,7 +71,7 @@ class SettingsPage extends ConsumerWidget {
                 title: const Text('Pastilles de mémorisation'),
                 body: ConstrainedBox(
                   constraints: BoxConstraints(maxHeight: math.max(0, MediaQuery.sizeOf(context).height - 186)),
-                  child: SingleChildScrollView(
+                  child: const SingleChildScrollView(
                     child: Text.rich(
                       TextSpan(
                         children: [
@@ -140,8 +140,8 @@ class SettingsPage extends ConsumerWidget {
       _CheckboxSettingsTile(
         provider: autoRefreshCurrentGradeSettingsEntryProvider,
         icon: FIcons.refreshCcw,
-        title: Text('Rafraîchissement automatique'),
-        subtitle: Text('Rafraîchir les questions et les chapitres automatiquement'),
+        title: const Text('Rafraîchissement automatique'),
+        subtitle: const Text('Rafraîchir les questions et les chapitres automatiquement'),
       ),
     ],
   );
@@ -190,7 +190,7 @@ class _CheckboxSettingsTile<T extends SettingsEntry<bool>> extends ConsumerWidge
   void changeValue(WidgetRef ref, bool? value) => ref.read(provider.notifier).changeValue(value == true ? true : false);
 }
 
-///  The tile that allows to change the theme.
+/// The tile that allows to change the theme.
 class _ChangeThemeTile extends ConsumerStatefulWidget {
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _ChangeThemeTileState();
@@ -222,10 +222,10 @@ class _ChangeThemeTileState extends ConsumerState<_ChangeThemeTile> with SingleT
       ],
       child: FTile(
         enabled: theme is AsyncData<ThemeMode>,
-        title: Text('Thème de l\'application'),
+        title: const Text('Thème de l\'application'),
         subtitle: Text(themeModeToString(theme.value)),
         prefix: Icon(themeModeToIcon(theme.value)),
-        suffix: Icon(FIcons.chevronDown),
+        suffix: const Icon(FIcons.chevronDown),
         onPress: controller.toggle,
       ),
     );

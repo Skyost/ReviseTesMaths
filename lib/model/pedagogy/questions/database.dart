@@ -74,7 +74,12 @@ class QuestionDatabase extends _$QuestionDatabase {
     query = query
       ..where(
         (question) => question.type.isIn(
-          [ChoiceQuestion.type, AssociationQuestion.type, InputQuestion.type],
+          [
+            ChoiceQuestion.type,
+            AssociationQuestion.type,
+            InputQuestion.type,
+            YesNoQuestion.type,
+          ],
         ),
       );
     if (chapterId != null) {
@@ -129,7 +134,7 @@ extension _ReviseTesMaths on _DriftQuestion {
       text: questionText,
       verifyScript: verifyScript,
       choices: data['choices'].cast<String>(),
-      answers: Set.from(data['answers'].cast<int>()),
+      answers: data['answers'] is List ? Set.from(data['answers'].cast<int>()) : null,
     ),
     AssociationQuestion.type => AssociationQuestion(
       chapterId: chapterId,
@@ -143,7 +148,14 @@ extension _ReviseTesMaths on _DriftQuestion {
       category: category,
       text: questionText,
       verifyScript: verifyScript,
-      answer: data['answer'],
+      answer: data['answer']?.toString(),
+    ),
+    YesNoQuestion.type => YesNoQuestion(
+      chapterId: chapterId,
+      category: category,
+      text: questionText,
+      verifyScript: verifyScript,
+      answer: data['answer']?.toString(),
     ),
     _ => throw Exception('Unknown question type: $type.'),
   };
@@ -161,13 +173,16 @@ extension _Drift on ChapterQuestion {
     data: switch (this) {
       ChoiceQuestion() => {
         'choices': (this as ChoiceQuestion).choices,
-        'answers': (this as ChoiceQuestion).answers.toList(),
+        'answers': (this as ChoiceQuestion).answers?.toList(),
       },
       AssociationQuestion() => {
         'associations': (this as AssociationQuestion).associations,
       },
       InputQuestion() => {
         'answer': (this as InputQuestion).answer,
+      },
+      YesNoQuestion() => {
+        'answer': (this as YesNoQuestion).answer,
       },
     },
   );

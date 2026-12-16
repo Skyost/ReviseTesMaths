@@ -5,13 +5,16 @@ on:
       - main
     paths:
       - bin/compile_questions.dart
+      - docs
   pull_request:
     branches:
       - main
     paths:
       - bin/compile_questions.dart
+      - docs
   repository_dispatch:
     types: [ questions-repository-updated ]
+  workflow_dispatch:
 
 jobs:
   deploy:

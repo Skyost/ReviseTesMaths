@@ -18,7 +18,7 @@ class QuestionCategoryPickerPage extends ConsumerStatefulWidget {
   static const String routeName = '/categories';
 
   /// The chapter id argument.
-  static const String kChapterIdArgument = 'chapterId';
+  static const String chapterIdArgument = 'chapterId';
 
   /// The selected chapter.
   final String chapterId;
@@ -46,11 +46,11 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
           onPress: () => Navigator.pop(context),
         ),
       ],
-      title: Text('Questions'),
+      title: const Text('Questions'),
     ),
     children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
+      const Padding(
+        padding: EdgeInsets.only(bottom: kSeparatorSize * 2),
         child: Text(
           'Quel type de questions souhaites-tu faire ?',
           textAlign: TextAlign.center,
@@ -61,35 +61,35 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
         children: [
           FTile(
             enabled: !isLoading,
-            prefix: Icon(FIcons.clock),
-            title: Text('Questions rapides'),
-            subtitle: Text(
+            prefix: const Icon(FIcons.clock),
+            title: const Text('Questions rapides'),
+            subtitle: const Text(
               'Faire une série de questions rapides, destinées à la mémorisation et à la compréhension des bases du chapitre.',
               maxLines: 3,
             ),
-            suffix: Icon(FIcons.chevronRight),
+            suffix: const Icon(FIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.quick),
           ),
           FTile(
             enabled: !isLoading,
-            prefix: Icon(FIcons.messageCircleQuestionMark),
-            title: Text('Questions normales'),
-            subtitle: Text(
+            prefix: const Icon(FIcons.messageCircleQuestionMark),
+            title: const Text('Questions normales'),
+            subtitle: const Text(
               'Faire des questions classiques mais plus longues, pour une compréhension approfondie des notions.',
               maxLines: 3,
             ),
-            suffix: Icon(FIcons.chevronRight),
+            suffix: const Icon(FIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.normal),
           ),
           FTile(
             enabled: !isLoading,
-            prefix: Icon(FIcons.blend),
-            title: Text('Mixte'),
-            subtitle: Text(
+            prefix: const Icon(FIcons.blend),
+            title: const Text('Mixte'),
+            subtitle: const Text(
               'Le meilleur des deux mondes !',
               maxLines: 3,
             ),
-            suffix: Icon(FIcons.chevronRight),
+            suffix: const Icon(FIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.mixed),
           ),
         ],
@@ -139,8 +139,8 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
         context,
         QuestionsPage.routeName,
         arguments: {
-          QuestionsPage.kQuestionsArgument: questions,
-          QuestionsPage.kEnableCounterArgument: settings.chronometer,
+          QuestionsPage.questionsArgument: questions,
+          QuestionsPage.enableCounterArgument: settings.chronometer,
         },
       );
     }

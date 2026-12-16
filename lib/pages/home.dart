@@ -81,11 +81,11 @@ class _HomePageState extends ConsumerState<HomePage> {
     Map<String, MemorizationLevel>? memorizationLevels = enableMemorizationChips ? ref.watch(currentGradeMemorizationLevelProvider).value : null;
     return [
       Padding(
-        padding: EdgeInsets.only(bottom: kSeparatorSize),
+        padding: const EdgeInsets.only(bottom: kSeparatorSize),
         child: _CurrentGrade(),
       ),
       Padding(
-        padding: EdgeInsets.only(bottom: kSeparatorSize * 2),
+        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
         child: Align(
           alignment: Alignment.centerRight,
           child: GestureDetector(
@@ -111,7 +111,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
           child: FTileGroup(
-            label: Text('Entraînement spécifique'),
+            label: const Text('Entraînement spécifique'),
             children: [
               for (Chapter chapter in chapters)
                 FTile(
@@ -126,13 +126,13 @@ class _HomePageState extends ConsumerState<HomePage> {
                   details: MemorizationChipWidget.fromMemorizationLevel(
                     memorizationLevel: memorizationLevels?.of(chapter),
                   ),
-                  suffix: Icon(FIcons.chevronRight),
+                  suffix: const Icon(FIcons.chevronRight),
                   onPress: isLoading
                       ? null
                       : () => Navigator.pushNamed(
                           context,
                           QuestionCategoryPickerPage.routeName,
-                          arguments: {QuestionCategoryPickerPage.kChapterIdArgument: chapter.id},
+                          arguments: {QuestionCategoryPickerPage.chapterIdArgument: chapter.id},
                         ),
                 ),
             ],
@@ -141,12 +141,12 @@ class _HomePageState extends ConsumerState<HomePage> {
       Padding(
         padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
         child: FTileGroup(
-          label: Text('Entraînement général'),
+          label: const Text('Entraînement général'),
           children: [
             FTile(
-              prefix: Icon(FIcons.plus),
+              prefix: const Icon(FIcons.plus),
               title: const Text('Calcul mental'),
-              suffix: Icon(FIcons.chevronRight),
+              suffix: const Icon(FIcons.chevronRight),
               onPress: isLoading
                   ? null
                   : () async {
@@ -172,8 +172,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                           context,
                           QuestionsPage.routeName,
                           arguments: {
-                            QuestionsPage.kQuestionsArgument: questionContexts,
-                            QuestionsPage.kEnableCounterArgument: settings.chronometer,
+                            QuestionsPage.questionsArgument: questionContexts,
+                            QuestionsPage.enableCounterArgument: settings.chronometer,
                           },
                         );
                       }
@@ -185,26 +185,26 @@ class _HomePageState extends ConsumerState<HomePage> {
       Padding(
         padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
         child: FTileGroup(
-          label: Text('Paramètres'),
+          label: const Text('Paramètres'),
           children: [
             FTile(
-              prefix: Icon(FIcons.settings),
+              prefix: const Icon(FIcons.settings),
               title: const Text('Paramètres de l\'application'),
-              suffix: Icon(FIcons.chevronRight),
+              suffix: const Icon(FIcons.chevronRight),
               onPress: isLoading ? null : () => Navigator.pushNamed(context, SettingsPage.routeName),
             ),
             FTile(
-              prefix: Icon(FIcons.messageCircleQuestionMark),
+              prefix: const Icon(FIcons.messageCircleQuestionMark),
               title: const Text('Questions personnalisées'),
               suffix: FBadge(
-                child: Text('Bientôt !'),
+                child: const Text('Bientôt !'),
               ),
               onPress: isLoading ? null : null,
             ),
             FTile(
-              prefix: Icon(FIcons.smartphone),
+              prefix: const Icon(FIcons.smartphone),
               title: const Text('À propos'),
-              suffix: Icon(FIcons.chevronRight),
+              suffix: const Icon(FIcons.chevronRight),
               onPress: isLoading ? null : () => Navigator.pushNamed(context, AboutPage.routeName),
             ),
           ],
@@ -280,7 +280,7 @@ class _CurrentGrade extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     Grade? grade = ref.watch(currentGradeProvider).value;
     return grade == null
-        ? SizedBox.shrink()
+        ? const SizedBox.shrink()
         : FCard(
             image: GradeWidget(
               grade: grade,
@@ -299,9 +299,9 @@ class _CurrentGrade extends ConsumerWidget {
               builder: (context, asyncSnapshot) => Padding(
                 padding: const EdgeInsets.only(top: kSeparatorSize),
                 child: FButton(
-                  prefix: Icon(FIcons.book),
+                  prefix: const Icon(FIcons.book),
                   onPress: asyncSnapshot.data == true ? () => launchUrl(grade.mesCoursDeMathsLink) : null,
-                  child: Text('Voir sur mes-cours-de-maths.fr'),
+                  child: const Text('Voir sur mes-cours-de-maths.fr'),
                 ),
               ),
             ),
@@ -320,14 +320,14 @@ class _LastSynchronizationDateText extends ConsumerWidget {
           if (date == null)
             const TextSpan(text: 'Questions pas encore synchronisées.')
           else ...[
-            TextSpan(
+            const TextSpan(
               text: 'Questions synchronisées pour la dernière fois le ',
             ),
             TextSpan(
               text: date.dmy(),
-              style: TextStyle(fontWeight: FontWeight.bold),
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            TextSpan(
+            const TextSpan(
               text: '.',
             ),
           ],
@@ -348,14 +348,14 @@ class _LastRevisionDateText extends ConsumerWidget {
           if (date == null)
             const TextSpan(text: 'Pas encore de révisions. Sélectionne un chapitre pour commencer.')
           else ...[
-            TextSpan(
+            const TextSpan(
               text: 'Dernières révisions le ',
             ),
             TextSpan(
               text: date.dmy(),
-              style: TextStyle(fontWeight: FontWeight.bold),
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            TextSpan(
+            const TextSpan(
               text: '.',
             ),
           ],

@@ -64,14 +64,14 @@ class _ReviseTesMathsAppState extends ConsumerState<_ReviseTesMathsApp> with Bri
       QuestionCategoryPickerPage.routeName: (context) {
         Map<String, dynamic> arguments = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
         return QuestionCategoryPickerPage(
-          chapterId: arguments[QuestionCategoryPickerPage.kChapterIdArgument],
+          chapterId: arguments[QuestionCategoryPickerPage.chapterIdArgument],
         );
       },
       QuestionsPage.routeName: (context) {
         Map<String, dynamic> arguments = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
         return QuestionsPage(
-          questions: arguments[QuestionsPage.kQuestionsArgument],
-          enableCounter: arguments[QuestionsPage.kEnableCounterArgument],
+          questions: arguments[QuestionsPage.questionsArgument],
+          enableCounter: arguments[QuestionsPage.enableCounterArgument],
         );
       },
       SettingsPage.routeName: (context) => const SettingsPage(),

@@ -36,11 +36,11 @@ class AboutPage extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
         child: ImageWithHalftoneBackground(
           readImage: () => ScalableImage.fromSIAsset(rootBundle, 'assets/images/about.si'),
-          backgroundColor: Color(0xff518e93),
+          backgroundColor: const Color(0xff518e93),
         ),
       ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
+      const Padding(
+        padding: EdgeInsets.only(bottom: kSeparatorSize),
         child: Text(
           'Cette application a été imaginée, conçue et développée avec 💙 par Hugo Delaunay, professeur agrégé de mathématiques.',
           textAlign: TextAlign.center,
@@ -54,24 +54,30 @@ class AboutPage extends ConsumerWidget {
           runSpacing: kSeparatorSize,
           children: [
             IntrinsicWidth(
-              child: FButton(
-                prefix: Icon(FIcons.bug),
-                onPress: () {}, // TODO
-                style: FButtonStyle.secondary(),
-                child: Text(
-                  'Bugs et suggestions',
-                  style: context.theme.typography.sm,
+              child: FutureBuilder(
+                future: canLaunchUrl(_issuesUrl),
+                builder: (context, asyncSnapshot) => FButton(
+                  prefix: const Icon(FIcons.bug),
+                  onPress: asyncSnapshot.data == true ? () => launchUrl(_issuesUrl) : null,
+                  style: FButtonStyle.secondary(),
+                  child: Text(
+                    'Bugs et suggestions',
+                    style: context.theme.typography.sm,
+                  ),
                 ),
               ),
             ),
             IntrinsicWidth(
-              child: FButton(
-                prefix: Icon(FIcons.mail),
-                onPress: () {},
-                style: FButtonStyle.secondary(),
-                child: Text(
-                  'Contact',
-                  style: context.theme.typography.sm.copyWith(color: context.theme.colors.foreground),
+              child: FutureBuilder(
+                future: canLaunchUrl(_contactUrl),
+                builder: (context, asyncSnapshot) => FButton(
+                  prefix: const Icon(FIcons.mail),
+                  onPress: asyncSnapshot.data == true ? () => launchUrl(_contactUrl) : null,
+                  style: FButtonStyle.secondary(),
+                  child: Text(
+                    'Contact',
+                    style: context.theme.typography.sm.copyWith(color: context.theme.colors.foreground),
+                  ),
                 ),
               ),
             ),
@@ -122,7 +128,7 @@ class AboutPage extends ConsumerWidget {
               children: [
                 TextSpan(
                   text: 'dernier théorème',
-                  style: TextStyle(decoration: TextDecoration.underline),
+                  style: const TextStyle(decoration: TextDecoration.underline),
                   recognizer: TapGestureRecognizer()
                     ..onTap = () => launchUrl(
                       Uri.https('fr.wikipedia.org', '/wiki/Dernier_théorème_de_Fermat'),
@@ -137,4 +143,10 @@ class AboutPage extends ConsumerWidget {
       ),
     ],
   );
+
+  /// The issues URL.
+  Uri get _issuesUrl => Uri.parse('$kGithubUrl/issues');
+
+  /// The contact URL.
+  Uri get _contactUrl => Uri.parse(kContactUrl);
 }
