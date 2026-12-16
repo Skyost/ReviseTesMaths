@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
@@ -96,7 +94,7 @@ class AssociationQuestionWidget extends StatelessWidget {
           alignment: Alignment.centerRight,
           child: Text.rich(
             TextSpan(
-              text: 'Faire glisser les réponses sur les emplacements ',
+              text: 'Toucher une réponse ou la faire glisser sur ',
               children: [
                 WidgetSpan(
                   child: Icon(
@@ -114,62 +112,44 @@ class AssociationQuestionWidget extends StatelessWidget {
     ],
   );
 
-  /// Creates an answer widget.
+  /// Sizes each answer to its content, including the undo icon once selected.
   Widget createAnswerWidget(BuildContext context, int i) {
-    double width = math.min(100, MediaQuery.sizeOf(context).width);
-    Widget title = QuestionTextWidget(text: questionContext.parsedAnswers[i]);
-    if (answer.object.containsValue(i)) {
-      return SizedBox(
-        width: width,
-        child: FTile(
-          title: title,
-          selected: true,
-          onPress: () {
-            Map<int, int> newAnswers = Map.of(answer.object);
-            newAnswers.removeWhere((key, value) => value == i);
-            onAnswerUpdated?.call(newAnswers);
-          },
-          suffix: const Icon(FLucideIcons.undo2),
-        ),
-      );
+    bool selected = answer.object.containsValue(i);
+    Widget button = FButton(
+      variant: .outline,
+      selected: selected,
+      mainAxisSize: .min,
+      suffix: selected ? const Icon(FLucideIcons.undo2) : null,
+      onPress: () => _toggleAnswer(i),
+      child: QuestionTextWidget(text: questionContext.parsedAnswers[i]),
+    );
+    if (selected) {
+      return button;
     }
     return Draggable<int>(
       data: i,
-      childWhenDragging: SizedBox(
-        width: width,
-        child: FTile(
-          title: title,
-        ),
+      childWhenDragging: Opacity(opacity: 0.3, child: button),
+      feedback: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width),
+        child: Opacity(opacity: 0.75, child: button),
       ),
-      feedback: Opacity(
-        opacity: 0.75,
-        child: SizedBox(
-          width: width,
-          child: FTile(
-            title: title,
-          ),
-        ),
-      ),
-      child: SizedBox(
-        width: width,
-        child: FTile(
-          title: title,
-          onPress: () {
-            int firstEmpty = -1;
-            for (int j = 0; j < questionContext.parsedAnswers.length; j++) {
-              if (!answer.object.containsKey(j)) {
-                firstEmpty = j;
-                break;
-              }
-            }
-            if (firstEmpty != -1) {
-              Map<int, int> newAnswers = Map.of(answer.object);
-              newAnswers[firstEmpty] = i;
-              onAnswerUpdated?.call(newAnswers);
-            }
-          },
-        ),
-      ),
+      child: button,
     );
+  }
+
+  /// Fills the first vacant slot, or clears the slot holding this answer.
+  void _toggleAnswer(int index) {
+    Map<int, int> newAnswers = Map.of(answer.object);
+    if (newAnswers.containsValue(index)) {
+      newAnswers.removeWhere((key, value) => value == index);
+    } else {
+      for (int i = 0; i < questionContext.parsedQuestions.length; i++) {
+        if (!newAnswers.containsKey(i)) {
+          newAnswers[i] = index;
+          break;
+        }
+      }
+    }
+    onAnswerUpdated?.call(newAnswers);
   }
 }

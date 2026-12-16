@@ -16,6 +16,7 @@ import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/text.dart';
 import 'package:scriny/scriny.dart';
 
 Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => ProviderScope(
@@ -30,6 +31,34 @@ Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => Pro
 );
 
 void main() {
+  testWidgets('A standalone comparison sign renders as math', (tester) async {
+    await tester.pumpWidget(_app(const QuestionTextWidget(text: r'$<$')));
+    expect(find.byType(Math), findsWidgets);
+  });
+
+  testWidgets('An association can be filled, undone and completed by tapping the answer buttons', (tester) async {
+    final question = ChapterQuestionContext(
+      const AssociationQuestion(
+        chapterId: 'triangles',
+        text: 'Associer.',
+        associations: {'Trois côtés égaux': 'Équilatéral', 'Un angle droit': 'Rectangle'},
+      ),
+    ) as AssociationQuestionContext;
+    Answer? submitted;
+    await tester.pumpWidget(
+      _app(QuestionDisplay(questions: [question], answers: const [], onAnswerSubmitted: (answer) => submitted = answer)),
+    );
+    await tester.pumpAndSettle();
+    for (final index in [0, 0, 0, 1]) {
+      final label = question.parsedAnswers[question.targetAssociations[index]!];
+      await tester.tap(find.descendant(of: find.byType(FButton), matching: find.text(label, findRichText: true)).first);
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text('Terminer'));
+    await tester.pumpAndSettle();
+    expect(await question.verify(submitted!.object), isTrue);
+  });
+
   testWidgets('A single choice replaces the previous selection and a gap is filled in the prompt', (tester) async {
     for (final fillBlank in [false, true]) {
       final question = ChapterQuestionContext(

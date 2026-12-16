@@ -23,15 +23,24 @@ class QuestionTextWidget extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => GptMarkdown(
-    text,
-    textAlign: textAlign,
-    useDollarSignsForLatex: true,
-    style: textColor == null ? null : context.theme.typography.body.md.copyWith(color: textColor),
-    inlineLatexBuilder: (formula) => formula.asWidgetSpan(_buildFormula(formula.context, formula.tex, formula.style)),
-    blockLatexBuilder: (formula) => _buildFormula(formula.context, formula.tex, formula.style),
-  );
+  Widget build(BuildContext context) {
+    // Markdown may interpret isolated operators such as $<$ as punctuation.
+    // Send standalone math answers directly to the formula renderer.
+    RegExpMatch? formula = RegExp(r'^\$([^$]+)\$$').firstMatch(text);
+    if (formula != null) {
+      return _buildFormula(context, formula[1]!, DefaultTextStyle.of(context).style);
+    }
+    return GptMarkdown(
+      text,
+      textAlign: textAlign,
+      useDollarSignsForLatex: true,
+      style: textColor == null ? null : context.theme.typography.body.md.copyWith(color: textColor),
+      inlineLatexBuilder: (formula) => formula.asWidgetSpan(_buildFormula(formula.context, formula.tex, formula.style)),
+      blockLatexBuilder: (formula) => _buildFormula(formula.context, formula.tex, formula.style),
+    );
+  }
 
+  /// Renders TeX in the current theme and allows long expressions to wrap at operators.
   Widget _buildFormula(BuildContext context, String tex, TextStyle textStyle) {
     Math math = Math.tex(
       tex,
