@@ -5,3 +5,4 @@ associations:
   $x+3$: Positif strict
   $x+1$: Nul
   $x-2$: Négatif strict
+explanation: Pour $x = -1$, on a $x+3 = 2$, $x+1 = 0$ et $x-2 = -3$.

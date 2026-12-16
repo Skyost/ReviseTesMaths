@@ -7,3 +7,4 @@ choices:
   - La fonction s'annule.
 answers:
   - 1
+explanation: La double barre permet de repérer une valeur interdite. C'est le cas, par exemple, d'une valeur qui annule le dénominateur d'un quotient.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Pour résoudre $f(x)\le 0$, il faut aussi retenir les valeurs de $x$ qui annulent $f$.
 answer: true
+explanation: Le symbole $\le$ signifie « inférieur ou égal à ». Les solutions de l'équation $f(x) = 0$ sont donc aussi solutions de l'inéquation $f(x)\le 0$.

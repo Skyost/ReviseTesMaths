@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Sur $80$ essais, on a observé $28$ succès. Calculer la fréquence des succès.
 answer: 0,35
+explanation: La fréquence des succès est égale à $\frac{28}{80} = 0{,}35$.

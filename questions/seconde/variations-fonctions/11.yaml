@@ -12,3 +12,4 @@ choices:
   - $[0\,;7]$
 answers:
   - 1
+explanation: La flèche descendante va de la colonne d'abscisse $3$ à celle d'abscisse $7$. La fonction passe alors de $4$ à $2$.

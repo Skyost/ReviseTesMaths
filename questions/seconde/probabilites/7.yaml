@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Que vaut $P(\emptyset)$ ?
 answer: '0'
+explanation: L'ensemble vide ne contient aucune issue. Il correspond à l'événement impossible, donc $P(\emptyset) = 0$.

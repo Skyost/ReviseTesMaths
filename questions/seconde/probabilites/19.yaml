@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si $A\subset B$, alors $A\cap B = A$.
 answer: true
+explanation: Tout élément de $A$ appartient déjà à $B$. Les éléments communs à $A$ et à $B$ sont donc exactement les éléments de $A$.

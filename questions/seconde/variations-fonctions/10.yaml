@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: | :---: |
   | $g(x)$ | $5$ | $\searrow$ | $-3$ | $\nearrow$ | $1$ |
 answer: '-3'
+explanation: La fonction décroît jusqu'à $-3$, puis croît jusqu'à $1$. Son minimum est donc $-3$. Il est atteint en $2$.

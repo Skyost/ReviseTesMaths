@@ -2,3 +2,4 @@ category: quick
 type: input
 text: La fréquence de pile dans un échantillon de taille $250$ est de $0{,}48$. Combien de fois a-t-on obtenu pile ?
 answer: '120'
+explanation: On multiplie la fréquence de pile par la taille de l'échantillon. On obtient $0{,}48\times 250 = 120$.

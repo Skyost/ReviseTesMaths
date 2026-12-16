@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Soit $f$ strictement croissante sur $[-3\,;2]$. En quelle valeur de $x$ son minimum est-il atteint sur cet intervalle ?
 answer: '-3'
+explanation: Pour tout $x$ de $[-3\,;2]$, on a $-3\le x$, donc $f(-3)\le f(x)$. Le minimum est atteint en $-3$.

@@ -7,3 +7,4 @@ choices:
   - Un seul élève est absent.
 answers:
   - 1
+explanation: Il suffit qu'un seul élève soit absent pour que l'affirmation « tous les élèves sont présents » soit fausse.

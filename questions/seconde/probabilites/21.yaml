@@ -5,3 +5,4 @@ associations:
   $A\cap B$: Les deux
   $A\cup B$: Au moins un des deux
   $\overline{A\cup B}$: Aucun des deux
+explanation: L'intersection impose la réalisation des deux événements. La réunion en impose au moins un. Son contraire signifie donc qu'aucun des deux ne se réalise.

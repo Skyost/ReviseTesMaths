@@ -8,3 +8,4 @@ choices:
   - somme
 answers:
   - 1
+explanation: Sur un grand nombre d'essais indépendants, la fréquence observée est généralement proche de la probabilité de l'issue étudiée.

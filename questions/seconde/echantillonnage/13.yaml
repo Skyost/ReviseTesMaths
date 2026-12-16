@@ -8,3 +8,4 @@ choices:
   - écart interquartile
 answers:
   - 1
+explanation: D'un échantillon à l'autre, la fréquence d'une même issue peut varier. C'est ce que l'on appelle la fluctuation d'échantillonnage.

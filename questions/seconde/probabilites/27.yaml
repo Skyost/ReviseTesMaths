@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On choisit au hasard une tenue composée d'un tee-shirt et d'un pantalon. On dispose de quatre tee-shirts et de trois pantalons différents. Combien de tenues sont possibles ?
 answer: '12'
+explanation: Pour chacun des quatre tee-shirts, il existe trois choix de pantalon. On compte $4\times 3 = 12$ tenues différentes.

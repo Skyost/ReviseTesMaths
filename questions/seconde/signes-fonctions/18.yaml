@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle valeur est interdite pour la fonction $x\mapsto \frac{x+1}{2x-8}$ ?
 answer: '4'
+explanation: Un quotient n'est défini que si son dénominateur est non nul. Or $2x-8 = 0$ si, et seulement si, $x = 4$.

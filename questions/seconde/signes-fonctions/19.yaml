@@ -2,3 +2,4 @@ category: quick
 type: input
 text: En quelle valeur de $x$ le quotient $\frac{3x-9}{x+5}$ s'annule-t-il ?
 answer: '3'
+explanation: Pour $x = 3$, le numérateur vaut $3\times 3-9 = 0$ et le dénominateur vaut $3+5 = 8$. Le quotient est donc nul.

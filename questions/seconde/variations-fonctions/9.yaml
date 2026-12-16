@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ | $3$ | $\nearrow$ | $8$ | $\searrow$ | $2$ |
 answer: '1'
+explanation: Le maximum est $8$. On lit dans la même colonne, sur la première ligne, la valeur de $x$ en laquelle il est atteint, soit $1$.

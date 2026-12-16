@@ -5,3 +5,4 @@ associations:
   $x\mapsto 4x-1$: Strictement croissante
   $x\mapsto 2-x$: Strictement décroissante
   $x\mapsto -3$: Constante
+explanation: Le coefficient de $x$ vaut $4$ dans $4x-1$, $-1$ dans $2-x$ et $0$ pour la fonction constante égale à $-3$. On utilise le signe de ce coefficient.

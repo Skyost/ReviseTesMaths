@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Deux échantillons de même taille obtenus dans les mêmes conditions peuvent donner des fréquences différentes.
 answer: true
+explanation: Par exemple, en lançant deux fois une pièce, on peut obtenir deux fois pile ou deux fois face. Pour une même taille d'échantillon, la fréquence de pile peut donc être égale à $1$ ou à $0$.

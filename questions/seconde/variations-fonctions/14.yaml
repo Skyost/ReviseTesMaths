@@ -8,3 +8,4 @@ choices:
   - $a<0$
 answers:
   - 1
+explanation: Pour $x<y$, on a $f(y)-f(x) = a(y-x)$. Comme $y-x>0$, cette différence est strictement positive lorsque $a>0$.

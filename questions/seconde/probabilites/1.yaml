@@ -8,3 +8,4 @@ choices:
   - effectif
 answers:
   - 1
+explanation: On note généralement cet ensemble $\Omega$. Par exemple, pour le lancer d'une pièce, on peut prendre $\Omega = \{P\,;F\}$.

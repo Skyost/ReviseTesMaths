@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Dans un échantillon de taille $100$, on compte ${{randint(10, 90)}}$ succès. Donner le nombre d'échecs.
 answer: '{{100-mustaches[0]}}'
+explanation: Chaque essai se termine par un succès ou par un échec. Il y a donc $100-{{mustaches[0]}} = {{100-mustaches[0]}}$ échecs.

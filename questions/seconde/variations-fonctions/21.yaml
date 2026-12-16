@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: La fonction cube est strictement croissante sur $\mathbb{R}$.
 answer: true
+explanation: Pour tous réels $x$ et $y$ tels que $x<y$, on a $x^3<y^3$. La fonction cube conserve l'ordre, y compris pour des nombres négatifs.

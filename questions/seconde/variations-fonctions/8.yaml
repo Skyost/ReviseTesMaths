@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a $f(4) = 7$ et, pour tout réel $x$, $f(x)\le 7$. Quelle est la valeur du maximum de $f$ sur $\mathbb{R}$ ?
 answer: '7'
+explanation: La valeur $7$ est un majorant de $f$ et elle est atteinte pour $x = 4$. C'est donc bien le maximum de $f$.

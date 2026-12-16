@@ -7,3 +7,4 @@ choices:
   - Strictement au-dessus de l'axe des abscisses
 answers:
   - 1
+explanation: L'ordonnée du point d'abscisse $x$ de la courbe de $f$ est $f(x)$. Les points d'ordonnée strictement négative se trouvent en dessous de l'axe des abscisses.

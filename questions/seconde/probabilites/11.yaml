@@ -7,3 +7,4 @@ choices:
   - $\{1\,;2\,;3\,;4\}$
 answers:
   - 1
+explanation: Pour déterminer l'intersection, on garde les éléments présents dans les deux ensembles. Seuls $2$ et $4$ conviennent.

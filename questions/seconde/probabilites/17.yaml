@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a $P(A) = 0{,}4$, $P(B) = 0{,}3$ et $P(A\cap B) = 0{,}1$. Calculer $P(A\cup B)$.
 answer: 0,6
+explanation: On a $P(A\cup B) = P(A)+P(B)-P(A\cap B)$. D'où $P(A\cup B) = 0{,}4+0{,}3-0{,}1 = 0{,}6$.

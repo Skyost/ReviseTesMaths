@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Un événement est une partie de l'univers.
 answer: true
+explanation: Un événement regroupe les issues qui le réalisent. Par exemple, pour un dé classique, obtenir un nombre pair correspond à la partie $\{2\,;4\,;6\}$ de l'univers.

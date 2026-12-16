@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une estimation de la probabilité d'un événement peut être différente de sa probabilité réelle.
 answer: true
+explanation: Par exemple, sur $100$ lancers d'une pièce équilibrée, on peut obtenir $52$ fois pile. On estime alors la probabilité de pile à $0{,}52$ alors qu'elle vaut $0{,}5$.

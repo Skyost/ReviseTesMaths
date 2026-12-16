@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Le produit $(x-3)^2$ est positif ou nul pour tout réel $x$.
 answer: true
+explanation: Le carré d'un nombre réel est toujours positif ou nul. Ici, il est nul uniquement pour $x = 3$.

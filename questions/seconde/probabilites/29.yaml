@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans une urne contenant trois boules rouges et sept boules blanches, on effectue deux tirages au hasard avec remise. Donner la probabilité de tirer deux boules rouges.
 answer: 0,09
+explanation: Avec remise, la probabilité de tirer une boule rouge reste égale à $\frac{3}{10}$ au second tirage. Le chemin « rouge, rouge » a donc pour probabilité $0{,}3\times 0{,}3 = 0{,}09$.

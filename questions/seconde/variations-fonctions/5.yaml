@@ -7,3 +7,4 @@ choices:
   - Nécessairement constante
 answers:
   - 1
+explanation: Une fonction monotone garde le même sens de variation sur tout l'intervalle considéré.

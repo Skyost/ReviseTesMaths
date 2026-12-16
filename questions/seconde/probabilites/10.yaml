@@ -7,3 +7,4 @@ choices:
   - Aucun des deux événements n'est réalisé.
 answers:
   - 1
+explanation: Le « ou » est inclusif. On peut réaliser seulement $A$, seulement $B$ ou les deux à la fois.

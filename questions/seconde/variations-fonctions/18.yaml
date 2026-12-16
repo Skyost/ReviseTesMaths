@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est le minimum de la fonction carré sur $\mathbb{R}$ ?
 answer: '0'
+explanation: Pour tout réel $x$, on a $x^2\ge 0$. De plus, $0^2 = 0$. Le minimum de la fonction carré vaut donc $0$.

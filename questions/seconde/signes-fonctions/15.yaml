@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On cherche les valeurs qui annulent chacun des facteurs. On a $x+2 = 0$ pour $x = -2$ et $x-5 = 0$ pour $x = 5$.
