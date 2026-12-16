@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $\sqrt[3]{64}$.
 answer: '4'
+explanation: On a $4^3 = 4\times 4\times 4 = 64$. Par définition de la racine cubique, $\sqrt[3]{64} = 4$.

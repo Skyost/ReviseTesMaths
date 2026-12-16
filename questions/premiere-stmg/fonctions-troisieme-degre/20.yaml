@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de racines distinctes admet $f:x\mapsto (x-5)^2(x+2)$ ?
 answer: '2'
+explanation: On peut écrire $f(x) = (x-5)(x-5)(x+2)$. Le facteur $x-5$ apparaît deux fois mais donne une seule racine. Les deux racines distinctes sont donc $5$ et $-2$.

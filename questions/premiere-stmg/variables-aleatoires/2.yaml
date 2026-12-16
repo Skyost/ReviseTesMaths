@@ -7,3 +7,4 @@ choices:
   - Seulement si sa probabilité est négative.
 answers:
   - 1
+explanation: Par exemple, si un joueur perd $3$ €, la variable aléatoire qui donne son gain algébrique en euros prend la valeur $-3$.

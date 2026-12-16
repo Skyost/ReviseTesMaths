@@ -7,3 +7,4 @@ choices:
   - $p^2$
 answers:
   - 1
+explanation: La probabilité du succès est $p$ et celle de l'échec est $1-p$. Comme les deux épreuves sont indépendantes, la probabilité du chemin $SE$ est $p\times (1-p)$.

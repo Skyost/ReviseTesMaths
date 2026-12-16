@@ -7,3 +7,4 @@ choices:
   - Nul
 answers:
   - 1
+explanation: Si $x>3$, alors $x-1>0$, $x-2>0$ et $x-3>0$. Le produit de ces trois facteurs est donc strictement positif.

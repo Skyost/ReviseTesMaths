@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a obtenu la liste $[1, 0, 0, 1, 0]$ lors d'une simulation. Calculer la fréquence des $1$.
 answer: 0,4
+explanation: La liste contient deux $1$ sur cinq valeurs. La fréquence des $1$ est donc $\frac{2}{5} = 0{,}4$.

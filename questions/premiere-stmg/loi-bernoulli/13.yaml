@@ -7,3 +7,4 @@ choices:
   - $p(1-p)$
 answers:
   - 1
+explanation: On a $P(X = 0) = 1-p$ et $P(X = 1) = p$. Ainsi, $E(X) = 0\times (1-p)+1\times p = p$.

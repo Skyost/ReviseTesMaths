@@ -7,3 +7,4 @@ choices:
   - $X(E)$
 answers:
   - 1
+explanation: L'espérance de $X$, notée $E(X)$, est la moyenne des valeurs prises par $X$, pondérées par leurs probabilités.

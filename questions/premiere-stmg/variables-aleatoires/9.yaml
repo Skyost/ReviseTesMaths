@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On lance trois fois une pièce. Combien de valeurs différentes peut prendre le nombre de faces obtenues ?
 answer: '4'
+explanation: On peut obtenir face $0$, $1$, $2$ ou $3$ fois. Il y a donc quatre valeurs possibles.

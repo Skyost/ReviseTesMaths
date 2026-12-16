@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un jeu rapporte $10$ € avec une probabilité de $0{,}3$ et $0$ € sinon. Calculer l'espérance du gain en euros.
 answer: '3'
+explanation: La probabilité de ne rien gagner vaut $1-0{,}3 = 0{,}7$. L'espérance du gain est donc $10\times 0{,}3+0\times 0{,}7 = 3$ €.

@@ -8,3 +8,4 @@ choices:
   - impossible
 answers:
   - 1
+explanation: Sur un grand nombre de parties, le gain moyen par partie tend à se stabiliser autour de $0$ €. Le jeu est alors dit équitable.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un joueur perd sa mise de $4$ € et ne reçoit rien. Donner son gain algébrique en euros.
 answer: '-4'
+explanation: Le joueur reçoit $0$ € alors qu'il a misé $4$ €. Son gain algébrique est donc $0-4 = -4$ €.

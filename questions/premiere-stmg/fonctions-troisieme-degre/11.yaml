@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On a $x(x^2+5) = x^3+5x$. Cette expression et $2x^3-1$ sont de degré $3$. En revanche, $3x^2$ est de degré $2$ et $x^3-x^3+3x = 3x$ est de degré $1$.

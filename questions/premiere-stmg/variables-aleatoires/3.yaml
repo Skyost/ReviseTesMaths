@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Obtenir pile rapporte $3$ €. Dans l'autre cas, on perd $2$ €, ce qui correspond à un gain algébrique de $-2$ €. Les valeurs prises par $X$ sont donc $3$ et $-2$.

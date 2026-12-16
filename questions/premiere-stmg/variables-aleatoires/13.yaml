@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | $\mathord{P(X = x_i)}$ | 0,25 | ? | 0,4 |
 answer: 0,35
+explanation: La somme des probabilités est égale à $1$. D'où $P(X = 1) = 1-0{,}25-0{,}4 = 0{,}35$.

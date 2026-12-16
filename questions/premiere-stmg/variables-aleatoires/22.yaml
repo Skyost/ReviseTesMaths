@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Une variable aléatoire $X$ vaut toujours ${{randint(2, 20)}}$. Calculer $E(X)$.
 answer: '{{mustaches[0]}}'
+explanation: La seule valeur prise par $X$ est ${{mustaches[0]}}$. Elle est donc prise avec une probabilité égale à $1$. On obtient $E(X) = {{mustaches[0]}}\times 1 = {{mustaches[0]}}$.

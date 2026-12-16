@@ -7,3 +7,4 @@ choices:
   - Par une translation de quatre unités vers le bas
 answers:
   - 1
+explanation: Pour une même abscisse $x$, on ajoute $4$ à l'ordonnée $x^3$ du point de la courbe de la fonction cube. On déplace donc ce point de quatre unités vers le haut.

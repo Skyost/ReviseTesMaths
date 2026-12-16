@@ -7,3 +7,4 @@ choices:
   - $]0\,;1[$
 answers:
   - 1
+explanation: Le paramètre $p$ est la probabilité du succès. Comme toute probabilité, il vérifie $0\le p\le 1$.

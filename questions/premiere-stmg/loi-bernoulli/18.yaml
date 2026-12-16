@@ -7,3 +7,4 @@ choices:
   - Retirer toutes les boules de la couleur obtenue.
 answers:
   - 1
+explanation: En remettant la boule, on retrouve la composition initiale de l'urne. Après avoir mélangé, la probabilité d'obtenir une boule rouge reste égale à $\frac{2}{5}$, quelle que soit la couleur obtenue au premier tirage.

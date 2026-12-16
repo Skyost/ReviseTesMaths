@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de chemins comporte l'arbre de probabilités représentant trois épreuves de Bernoulli identiques et indépendantes ?
 answer: '8'
+explanation: Pour chacune des trois épreuves, deux issues sont possibles. L'arbre comporte donc $2\times 2\times 2 = 8$ chemins.

@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Donner l'image de $-{{randint(2, 5)}}$ par la fonction cube.
 answer: '{{-mustaches[0]*mustaches[0]*mustaches[0]}}'
+explanation: La fonction cube associe à tout réel $x$ le nombre $x^3$. On a $(-{{mustaches[0]}})^3 = (-{{mustaches[0]}})\times (-{{mustaches[0]}})\times (-{{mustaches[0]}}) = {{-mustaches[0]*mustaches[0]*mustaches[0]}}$.

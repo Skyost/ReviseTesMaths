@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Pour quelle valeur de $x$ le facteur $2x-5$ s'annule-t-il ?
 answer: 2,5
+explanation: On résout $2x-5 = 0$. On a $2x = 5$, soit $x = \frac{5}{2} = 2{,}5$.

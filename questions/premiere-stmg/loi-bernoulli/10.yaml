@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Soit $X$ une variable aléatoire qui suit une loi de Bernoulli de paramètre $0{,}45$. Calculer $P(X = 0)$.
 answer: 0,55
+explanation: On a $P(X = 1) = 0{,}45$. D'où $P(X = 0) = 1-P(X = 1) = 1-0{,}45 = 0{,}55$.

@@ -7,3 +7,4 @@ choices:
   - $\{X\le 10\}$
 answers:
   - 1
+explanation: « Au moins dix » signifie « dix ou plus ». L'événement contient donc aussi les issues pour lesquelles $X = 10$.

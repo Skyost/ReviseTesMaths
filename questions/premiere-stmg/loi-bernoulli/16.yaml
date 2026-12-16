@@ -7,3 +7,4 @@ choices:
   - $\frac{1}{2}$
 answers:
   - 1
+explanation: Les multiples de $3$ compris entre $1$ et $6$ sont $3$ et $6$. Il y a donc deux cas favorables sur six cas équiprobables. D'où $p = \frac{2}{6} = \frac{1}{3}$.

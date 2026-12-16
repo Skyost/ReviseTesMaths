@@ -11,3 +11,4 @@ answers:
   - 1
   - 2
   - 3
+explanation: On cherche les entiers strictement supérieurs à $1$ et inférieurs ou égaux à $4$. On exclut donc $1$ et on conserve $4$.

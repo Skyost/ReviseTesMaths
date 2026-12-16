@@ -2,3 +2,4 @@ category: quick
 type: input
 text: La courbe de $f:x\mapsto 4x^3-7$ coupe l'axe des ordonnées en un point $A$. Donner l'ordonnée de $A$.
 answer: '-7'
+explanation: Le point $A$ appartient à l'axe des ordonnées. Son abscisse est donc nulle. Son ordonnée vaut $f(0) = 4\times 0^3-7 = -7$.

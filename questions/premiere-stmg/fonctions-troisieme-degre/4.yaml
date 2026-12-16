@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est l'antécédent de $-125$ par la fonction cube ?
 answer: '-5'
+explanation: On cherche le réel dont le cube vaut $-125$. Or $(-5)^3 = -125$. L'antécédent cherché est donc $-5$.

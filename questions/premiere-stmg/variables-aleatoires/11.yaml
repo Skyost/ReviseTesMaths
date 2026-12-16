@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Que vaut la somme des probabilités d'une loi de probabilité ?
 answer: '1'
+explanation: Les événements $\{X = x_i\}$ sont deux à deux incompatibles et leur réunion est l'univers. La somme de leurs probabilités est donc égale à $1$.

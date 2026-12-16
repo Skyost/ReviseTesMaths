@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Compléter l'égalité $\sqrt[3]{\dots} = 3$.
 answer: '27'
+explanation: Si $\sqrt[3]{x} = 3$, alors $x = 3^3 = 27$.

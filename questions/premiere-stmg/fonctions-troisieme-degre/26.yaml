@@ -8,3 +8,4 @@ choices:
   - la droite d'équation $y = 1$
 answers:
   - 1
+explanation: Si $r$ est une racine de $f$, alors $f(r) = 0$. Le point de coordonnées $(r\,;0)$ appartient donc à la fois à $\mathcal{C}_f$ et à l'axe des abscisses.

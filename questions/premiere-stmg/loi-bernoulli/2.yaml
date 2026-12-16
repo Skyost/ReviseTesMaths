@@ -7,3 +7,4 @@ choices:
   - $P(E) = P(S)\text{ dans tous les cas}$
 answers:
   - 1
+explanation: L'échec est réalisé si, et seulement si, le succès ne l'est pas. L'événement $E$ est donc le contraire de $S$.

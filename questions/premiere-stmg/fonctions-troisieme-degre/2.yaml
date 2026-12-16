@@ -8,3 +8,4 @@ choices:
   - constante
 answers:
   - 1
+explanation: Pour tout réel $x$, on a $(-x)^3 = -x^3$. Deux nombres opposés ont donc des images opposées par la fonction cube.

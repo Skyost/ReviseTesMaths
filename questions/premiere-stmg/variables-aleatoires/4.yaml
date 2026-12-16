@@ -7,3 +7,4 @@ choices:
   - L'espérance de $X$
 answers:
   - 1
+explanation: L'événement $\{X = 5\}$ est constitué de toutes les issues auxquelles la variable aléatoire $X$ associe le nombre $5$.

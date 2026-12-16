@@ -7,3 +7,4 @@ choices:
   - Il y a exactement trois pannes.
 answers:
   - 1
+explanation: Un nombre de pannes est un entier naturel. Les seules valeurs strictement inférieures à $3$ sont donc $0$, $1$ et $2$.
