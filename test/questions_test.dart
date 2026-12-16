@@ -1,0 +1,163 @@
+import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths/pages/categories.dart';
+import 'package:revise_tes_maths/pages/questions/answers_review.dart';
+import 'package:revise_tes_maths/pages/questions/page.dart';
+import 'package:revise_tes_maths/pages/questions/question_display.dart';
+import 'package:revise_tes_maths/pages/questions/settings.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:scriny/scriny.dart';
+
+Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => ProviderScope(
+  child: MaterialApp(
+    localizationsDelegates: FLocalizations.localizationsDelegates,
+    supportedLocales: FLocalizations.supportedLocales,
+    theme: appThemes.light.toApproximateMaterialTheme(),
+    builder: (context, child) => FTheme(data: appThemes.light, child: child!),
+    home: child,
+    routes: routes,
+  ),
+);
+
+void main() {
+  testWidgets('A chapter can start a series even when its questions arrive after several frames', (tester) async {
+    const question = InputQuestion(chapterId: 'sums', text: '1 + 1', answer: '2');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          questionPoolProvider.overrideWith((ref, params) async* {
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+            yield [question];
+          }),
+        ],
+        child: _app(
+          const QuestionCategoryPickerPage(chapterId: 'sums'),
+          routes: {
+            QuestionsPage.routeName: (context) {
+              final args = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
+              return QuestionsPage(questions: args[QuestionsPage.questionsArgument]);
+            },
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Questions normales'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, '1');
+    await tester.ensureVisible(find.text("C'est parti !"));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("C'est parti !"));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1/1'), findsOneWidget);
+    await tester.tap(find.byIcon(FLucideIcons.x));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Oui'));
+    await tester.pumpAndSettle();
+    expect(find.text('Questions normales'), findsOneWidget);
+  });
+
+  testWidgets('A mental calculation renders as math and submits the entered answer', (tester) async {
+    final question = MentalCalculationQuestionContext(
+      MentalCalculationQuestion(
+        expression: const MultiplicationExpression(
+          left: AdditionExpression(left: NumberLiteral(value: 2), right: NumberLiteral(value: 3)),
+          right: NumberLiteral(value: 4),
+        ),
+      ),
+    );
+    expect(question.parsedText, r'$(2 + 3) \times 4$');
+    Answer? submitted;
+    await tester.pumpWidget(
+      _app(
+        QuestionDisplay(
+          questions: [question],
+          answers: const [],
+          onAnswerSubmitted: (answer) => submitted = answer,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(Math), findsWidgets);
+    await tester.enterText(find.byType(EditableText), '20');
+    await tester.pump();
+    await tester.tap(find.text('Terminer'));
+    await tester.pumpAndSettle();
+    expect(submitted?.object, '20');
+    expect(await question.verify(submitted!.object), isTrue);
+    expect(await question.verify('14'), isFalse);
+  });
+
+  testWidgets('True/false selection and correction keep the same answer', (tester) async {
+    final question = ChapterQuestionContext<bool>(
+      const YesNoQuestion(chapterId: 'sums', text: r'$1 + 1 = 2$', answer: 'true'),
+    );
+    Answer? submitted;
+    await tester.pumpWidget(
+      _app(
+        QuestionDisplay(
+          questions: [question],
+          answers: const [],
+          onAnswerSubmitted: (answer) => submitted = answer,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Vrai'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Terminer'));
+    await tester.pumpAndSettle();
+    expect(submitted?.object, isTrue);
+    final answer = submitted!.copyWith(isCorrect: await question.verify(submitted!.object));
+    await tester.pumpWidget(_app(AnswersReview(questions: [question], answers: [answer])));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Question 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bonne réponse !'), findsOneWidget);
+  });
+
+  testWidgets('The settings sheet returns the selected number of questions and timer', (tester) async {
+    MentalCalculationQuestionListSettings? settings;
+    await tester.pumpWidget(
+      _app(
+        Builder(
+          builder: (context) => FButton(
+            onPress: () async {
+              settings = await QuestionListSettingsSheet.configure<MentalCalculationQuestionListSettings>(context, maxQuestionCount: 20);
+            },
+            child: const Text('Configurer'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Configurer'));
+    await tester.pumpAndSettle();
+    final slider = find.byType(FSlider);
+    await tester.tapAt(tester.getTopRight(slider) + const Offset(-12, 10));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -600));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Chronomètre'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text("C'est parti !"));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("C'est parti !"));
+    await tester.pumpAndSettle();
+    expect(settings?.count, 20);
+    expect(settings?.chronometer, isTrue);
+  });
+}

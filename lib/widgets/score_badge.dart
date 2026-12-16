@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/widgets/animations/counter.dart';
@@ -16,7 +16,7 @@ class ScoreBadgeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FBadge(
-    style: FBadgeStyle.secondary(),
+    variant: .secondary,
     child: AnimatedFlipCounter(
       value: score.value,
       suffix: ' ${score.emoji}',

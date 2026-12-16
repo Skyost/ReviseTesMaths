@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// A classic list padding.
 const EdgeInsets kListPadding = EdgeInsets.symmetric(vertical: 10, horizontal: 16);

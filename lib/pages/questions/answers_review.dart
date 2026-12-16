@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
@@ -34,7 +34,7 @@ class AnswersReview extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: kSeparatorSize),
         child: Text(
           'Correction',
-          style: context.theme.typography.xl2.copyWith(
+          style: context.theme.typography.display.xl2.copyWith(
             fontWeight: FontWeight.bold,
             color: context.theme.colors.foreground,
             height: 1.5,
@@ -42,24 +42,20 @@ class AnswersReview extends StatelessWidget {
         ),
       ),
       FAccordion(
-        controller: FAccordionController(),
         children: [
           for (int i = 0; i < questions.length; i++)
             FAccordionItem(
               title: Text(
                 'Question ${i + 1}',
-                style: context.theme.typography.base.copyWith(
+                style: context.theme.typography.body.md.copyWith(
                   color: answers[i].isCorrect ? Colors.teal : context.theme.colors.error,
                 ),
               ),
-              style: context.theme.accordionStyle.copyWith(
-                iconStyle: context.theme.accordionStyle.iconStyle.map(
-                  (iconStyle) => iconStyle.copyWith(
-                    color: answers[i].isCorrect ? Colors.teal : context.theme.colors.error,
-                  ),
-                ),
+              style: .delta(
+                iconStyle: .delta([
+                  .all(.delta(color: answers[i].isCorrect ? Colors.teal : context.theme.colors.error)),
+                ]),
               ),
-              // initiallyExpanded: !answers[i].isCorrect,
               child: QuestionWidget(
                 questionContext: questions[i],
                 answer: answers[i],

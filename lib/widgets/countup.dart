@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 
 /// A little utility class that allows to create countups.
@@ -45,7 +45,7 @@ class CountupController {
     }
     _timer = Timer.periodic(
       Duration(seconds: secondsToAdd),
-          (timer) {
+      (timer) {
         if (_currentSecondsToAdd == 0) {
           return;
         }

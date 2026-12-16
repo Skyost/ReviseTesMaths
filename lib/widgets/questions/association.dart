@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
@@ -67,8 +67,8 @@ class AssociationQuestionWidget extends StatelessWidget {
                         )
                       : DragTarget<int>(
                           builder: (context, candidateData, rejectedData) => Icon(
-                            FIcons.squareDashed,
-                            size: context.theme.typography.xl2.fontSize,
+                            FLucideIcons.squareDashed,
+                            size: context.theme.typography.display.xl2.fontSize,
                           ),
                           onAcceptWithDetails: (details) {
                             Map<int, int> newAnswers = Map.of(answer.object);
@@ -100,14 +100,14 @@ class AssociationQuestionWidget extends StatelessWidget {
               children: [
                 WidgetSpan(
                   child: Icon(
-                    FIcons.squareDashed,
-                    size: context.theme.typography.xs.fontSize,
+                    FLucideIcons.squareDashed,
+                    size: context.theme.typography.body.xs.fontSize,
                   ),
                   alignment: PlaceholderAlignment.middle,
                 ),
               ],
             ),
-            style: context.theme.typography.xs,
+            style: context.theme.typography.body.xs,
             textAlign: TextAlign.right,
           ),
         ),
@@ -129,7 +129,7 @@ class AssociationQuestionWidget extends StatelessWidget {
             newAnswers.removeWhere((key, value) => value == i);
             onAnswerUpdated?.call(newAnswers);
           },
-          suffix: const Icon(FIcons.undo2),
+          suffix: const Icon(FLucideIcons.undo2),
         ),
       );
     }

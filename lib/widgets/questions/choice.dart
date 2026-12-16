@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
@@ -49,14 +49,12 @@ class ChoiceQuestionWidget extends StatelessWidget {
                 suffix: FCheckbox(
                   value: answer.object.contains(i) || questionContext.targetChoices!.contains(i),
                   style: answer.object.contains(i) || questionContext.targetChoices!.contains(i)
-                      ? (style) => style.copyWith(
-                          decoration: FWidgetStateMap.all(
-                            BoxDecoration(
-                              color: questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error,
-                            ),
-                          ),
+                      ? .delta(
+                          decoration: .delta([
+                            .all(.shapeDelta(color: questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error)),
+                          ]),
                         )
-                      : null,
+                      : const .context(),
                 ),
                 enabled: false,
                 title: QuestionTextWidget(

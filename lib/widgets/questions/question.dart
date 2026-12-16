@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
@@ -85,7 +85,7 @@ class AnswerDescriptionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     answer.isCorrect ? 'Bonne réponse !' : 'Mauvaise réponse.',
-    style: context.theme.typography.sm.copyWith(
+    style: context.theme.typography.body.sm.copyWith(
       fontWeight: FontWeight.bold,
       color: answer.isCorrect ? Colors.teal : context.theme.colors.error,
     ),

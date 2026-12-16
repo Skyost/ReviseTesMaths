@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
@@ -22,7 +22,9 @@ import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
+import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
+import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/grade.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
@@ -52,12 +54,15 @@ class _HomePageState extends ConsumerState<HomePage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      bool showIntro = /* kDebugMode || */ (await ref.read(showIntroSettingsEntryProvider.future));
-      if (showIntro && mounted) {
-        Navigator.pushNamed(context, IntroPage.routeName);
+      bool showIntro = await ref.readOnce(showIntroSettingsEntryProvider.future);
+      if (!mounted) {
+        return;
       }
-      ref.listenManual(currentGradeProvider, onGradeChange);
-      await refreshGrade();
+      if (showIntro) {
+        Navigator.pushNamed(context, IntroPage.routeName);
+      } else {
+        await refreshGrade();
+      }
     });
   }
 
@@ -99,7 +104,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   },
             child: Text(
               'Pas la bonne classe ?',
-              style: context.theme.typography.xs.copyWith(
+              style: context.theme.typography.body.xs.copyWith(
                 color: context.theme.colors.mutedForeground,
               ),
               textAlign: TextAlign.right,
@@ -115,18 +120,12 @@ class _HomePageState extends ConsumerState<HomePage> {
             children: [
               for (Chapter chapter in chapters)
                 FTile(
-                  prefix: Icon(
-                    IconData(
-                      chapter.iconCodePoint,
-                      fontFamily: 'ForuiLucideIcons',
-                      fontPackage: 'forui_assets',
-                    ),
-                  ),
+                  prefix: _ChapterIcon(chapter.iconCodePoint),
                   title: Text(chapter.name),
                   details: MemorizationChipWidget.fromMemorizationLevel(
                     memorizationLevel: memorizationLevels?.of(chapter),
                   ),
-                  suffix: const Icon(FIcons.chevronRight),
+                  suffix: const Icon(FLucideIcons.chevronRight),
                   onPress: isLoading
                       ? null
                       : () => Navigator.pushNamed(
@@ -144,9 +143,9 @@ class _HomePageState extends ConsumerState<HomePage> {
           label: const Text('Entraînement général'),
           children: [
             FTile(
-              prefix: const Icon(FIcons.plus),
+              prefix: const Icon(FLucideIcons.plus),
               title: const Text('Calcul mental'),
-              suffix: const Icon(FIcons.chevronRight),
+              suffix: const Icon(FLucideIcons.chevronRight),
               onPress: isLoading
                   ? null
                   : () async {
@@ -188,13 +187,13 @@ class _HomePageState extends ConsumerState<HomePage> {
           label: const Text('Paramètres'),
           children: [
             FTile(
-              prefix: const Icon(FIcons.settings),
+              prefix: const Icon(FLucideIcons.settings),
               title: const Text('Paramètres de l\'application'),
-              suffix: const Icon(FIcons.chevronRight),
+              suffix: const Icon(FLucideIcons.chevronRight),
               onPress: isLoading ? null : () => Navigator.pushNamed(context, SettingsPage.routeName),
             ),
             FTile(
-              prefix: const Icon(FIcons.messageCircleQuestionMark),
+              prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
               title: const Text('Questions personnalisées'),
               suffix: FBadge(
                 child: const Text('Bientôt !'),
@@ -202,39 +201,34 @@ class _HomePageState extends ConsumerState<HomePage> {
               onPress: isLoading ? null : null,
             ),
             FTile(
-              prefix: const Icon(FIcons.smartphone),
+              prefix: const Icon(FLucideIcons.smartphone),
               title: const Text('À propos'),
-              suffix: const Icon(FIcons.chevronRight),
+              suffix: const Icon(FLucideIcons.chevronRight),
               onPress: isLoading ? null : () => Navigator.pushNamed(context, AboutPage.routeName),
             ),
           ],
         ),
       ),
-      FAlert(
-        title: const Text('Version bêta'),
-        subtitle: const Text('Cette application est encore en version bêta, ce qui signifie que des bugs peuvent survenir. N\'hésitez pas à les signaler !'),
-        style: FAlertStyle.destructive(),
+      const FAlert(
+        title: Text('Version bêta'),
+        subtitle: Text('Cette application est encore en version bêta, ce qui signifie que des bugs peuvent survenir. N\'hésitez pas à les signaler !'),
+        variant: .destructive,
       ),
     ];
-  }
-
-  /// Handles the grade change.
-  void onGradeChange(AsyncValue<Grade?>? previous, AsyncValue<Grade?> next) {
-    if (next is! AsyncData<Grade?> || next.value != null) {
-      return;
-    }
-    promptAndChangeGrade();
   }
 
   /// Refreshes the current grade.
   Future<void> refreshGrade() async {
     Grade? grade = await ref.read(currentGradeProvider.future);
-    if (grade == null) {
-      promptAndChangeGrade();
+    if (!mounted) {
       return;
     }
-    bool refreshCurrentGrade = /* kDebugMode || */ (await ref.read(autoRefreshCurrentGradeSettingsEntryProvider.future));
-    if (refreshCurrentGrade) {
+    if (grade == null) {
+      await promptAndChangeGrade();
+      return;
+    }
+    bool refreshCurrentGrade = await ref.readOnce(autoRefreshCurrentGradeSettingsEntryProvider.future);
+    if (mounted && refreshCurrentGrade) {
       await ref.read(currentGradeProvider.notifier).refreshGrade();
     }
   }
@@ -245,9 +239,35 @@ class _HomePageState extends ConsumerState<HomePage> {
       return;
     }
     Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
-    if (grade == null) {
-      await ref.read(currentGradeProvider.notifier).changeGrade(grade!);
+    if (mounted && grade != null) {
+      await ref.read(currentGradeProvider.notifier).changeGrade(grade);
     }
+  }
+}
+
+/// The API supplies Lucide code points at runtime. Use a separate text font
+/// so Flutter can still tree-shake the static icons bundled with Forui.
+class _ChapterIcon extends StatelessWidget {
+  final int codePoint;
+
+  const _ChapterIcon(this.codePoint);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = IconTheme.of(context);
+    return Text(
+      String.fromCharCode(codePoint),
+      textScaler: TextScaler.noScaling,
+      semanticsLabel: '',
+      style: TextStyle(
+        inherit: false,
+        package: 'lucide_flutter',
+        fontFamily: 'LucideIcons',
+        fontSize: theme.size,
+        color: theme.color,
+        height: 1,
+      ),
+    );
   }
 }
 
@@ -281,7 +301,7 @@ class _CurrentGrade extends ConsumerWidget {
     Grade? grade = ref.watch(currentGradeProvider).value;
     return grade == null
         ? const SizedBox.shrink()
-        : FCard(
+        : AppCard(
             image: GradeWidget(
               grade: grade,
             ),
@@ -299,7 +319,7 @@ class _CurrentGrade extends ConsumerWidget {
               builder: (context, asyncSnapshot) => Padding(
                 padding: const EdgeInsets.only(top: kSeparatorSize),
                 child: FButton(
-                  prefix: const Icon(FIcons.book),
+                  prefix: const Icon(FLucideIcons.book),
                   onPress: asyncSnapshot.data == true ? () => launchUrl(grade.mesCoursDeMathsLink) : null,
                   child: const Text('Voir sur mes-cours-de-maths.fr'),
                 ),

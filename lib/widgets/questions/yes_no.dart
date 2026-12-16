@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
@@ -32,16 +32,18 @@ class YesNoQuestionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget tabs = FTabs(
-      initialIndex: answer.object ? 0 : 1,
-      onChange: displayFeedback ? null : (index) => onAnswerUpdated?.call(index == 0),
+      control: .managed(
+        initial: answer.object ? 0 : 1,
+        onChange: displayFeedback ? null : (index) => onAnswerUpdated?.call(index == 0),
+      ),
       style: displayFeedback
-          ? (style) => style.copyWith(
+          ? .delta(
               spacing: 0,
-              selectedLabelTextStyle: style.selectedLabelTextStyle.copyWith(
-                color: answer.isCorrect ? Colors.teal : context.theme.colors.error,
-              ),
+              labelTextStyle: .delta([
+                .exact({.selected}, .delta(color: answer.isCorrect ? Colors.teal : context.theme.colors.error)),
+              ]),
             )
-          : null,
+          : const .context(),
       children: [
         const FTabEntry(
           label: Text('Vrai'),
@@ -68,15 +70,15 @@ class YesNoQuestionWidget extends StatelessWidget {
         ),
         displayFeedback
             ? Padding(
-              padding: const EdgeInsets.only(bottom: kSeparatorSize),
-              child: IgnorePointer(
+                padding: const EdgeInsets.only(bottom: kSeparatorSize),
+                child: IgnorePointer(
                   child: tabs,
                 ),
-            )
+              )
             : tabs,
         if (displayFeedback)
           FLabel(
-            axis: Axis.vertical,
+            layout: .vertical,
             child: AnswerDescriptionWidget(answer: answer),
           ),
       ],

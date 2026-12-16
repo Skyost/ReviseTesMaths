@@ -55,8 +55,8 @@ class Chapter {
     required this.id,
     required this.name,
     required this.iconCodePoint,
-    required List<String> questions,
-  }) : _questions = questions;
+    required this._questions,
+  });
 
   /// Creates a new grade instance.
   Chapter.fromJson(Grade grade, Map<String, dynamic> json)

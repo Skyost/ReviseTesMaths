@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// An animated flip counter widget.
 class AnimatedFlipCounter extends StatelessWidget {
@@ -107,17 +107,14 @@ class AnimatedFlipCounter extends StatelessWidget {
     this.decimalSeparator = '.',
     this.mainAxisAlignment = MainAxisAlignment.center,
     this.padding = EdgeInsets.zero,
-  })  : assert(fractionDigits >= 0, 'fractionDigits must be non-negative'),
-        assert(wholeDigits >= 0, 'wholeDigits must be non-negative');
+  }) : assert(fractionDigits >= 0, 'fractionDigits must be non-negative'),
+       assert(wholeDigits >= 0, 'wholeDigits must be non-negative');
 
   @override
   Widget build(BuildContext context) {
     // Merge the text style with the default style, and request tabular figures
     // for consistent width of digits (if supported by the font).
-    final style = DefaultTextStyle.of(context)
-        .style
-        .merge(textStyle)
-        .merge(const TextStyle(fontFeatures: [FontFeature.tabularFigures()]));
+    final style = DefaultTextStyle.of(context).style.merge(textStyle).merge(const TextStyle(fontFeatures: [FontFeature.tabularFigures()]));
 
     // Layout number "0" (probably the widest digit) to see its size
     final prototypeDigit = TextPainter(
@@ -168,9 +165,7 @@ class AnimatedFlipCounter extends StatelessWidget {
         // split into [0, 5, 50, 500]. Since 50 and 500 are not 0, they are
         // always visible. But we should not show 0.48 as .48 so the last
         // zero before decimal point is always visible.
-        visible: hideLeadingZeroes
-            ? digits[i] != 0 || i == digits.length - fractionDigits - 1
-            : true,
+        visible: hideLeadingZeroes ? digits[i] != 0 || i == digits.length - fractionDigits - 1 : true,
       );
       integerWidgets.add(digit);
     }

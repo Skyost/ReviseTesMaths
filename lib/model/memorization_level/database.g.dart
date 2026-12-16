@@ -4,7 +4,7 @@ part of 'database.dart';
 
 // ignore_for_file: type=lint
 class $MemorizationLevelTableTable extends MemorizationLevelTable
-    with TableInfo<$MemorizationLevelTableTable, _DriftMemorizationLevel> {
+    with TableInfo<$MemorizationLevelTableTable, DriftMemorizationLevel> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -55,7 +55,7 @@ class $MemorizationLevelTableTable extends MemorizationLevelTable
   static const String $name = 'memorization_level_table';
   @override
   VerificationContext validateIntegrity(
-    Insertable<_DriftMemorizationLevel> instance, {
+    Insertable<DriftMemorizationLevel> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -93,12 +93,9 @@ class $MemorizationLevelTableTable extends MemorizationLevelTable
   @override
   Set<GeneratedColumn> get $primaryKey => {gradeId, chapterId};
   @override
-  _DriftMemorizationLevel map(
-    Map<String, dynamic> data, {
-    String? tablePrefix,
-  }) {
+  DriftMemorizationLevel map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return _DriftMemorizationLevel(
+    return DriftMemorizationLevel(
       gradeId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}grade_id'],
@@ -120,8 +117,8 @@ class $MemorizationLevelTableTable extends MemorizationLevelTable
   }
 }
 
-class _DriftMemorizationLevel extends DataClass
-    implements Insertable<_DriftMemorizationLevel> {
+class DriftMemorizationLevel extends DataClass
+    implements Insertable<DriftMemorizationLevel> {
   /// Maps to [MemorizationLevel.gradeId].
   final String gradeId;
 
@@ -130,7 +127,7 @@ class _DriftMemorizationLevel extends DataClass
 
   /// Maps to [MemorizationLevel.newRevisionDueDate].
   final DateTime newRevisionDueDate;
-  const _DriftMemorizationLevel({
+  const DriftMemorizationLevel({
     required this.gradeId,
     required this.chapterId,
     required this.newRevisionDueDate,
@@ -152,12 +149,12 @@ class _DriftMemorizationLevel extends DataClass
     );
   }
 
-  factory _DriftMemorizationLevel.fromJson(
+  factory DriftMemorizationLevel.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return _DriftMemorizationLevel(
+    return DriftMemorizationLevel(
       gradeId: serializer.fromJson<String>(json['gradeId']),
       chapterId: serializer.fromJson<String>(json['chapterId']),
       newRevisionDueDate: serializer.fromJson<DateTime>(
@@ -175,19 +172,19 @@ class _DriftMemorizationLevel extends DataClass
     };
   }
 
-  _DriftMemorizationLevel copyWith({
+  DriftMemorizationLevel copyWith({
     String? gradeId,
     String? chapterId,
     DateTime? newRevisionDueDate,
-  }) => _DriftMemorizationLevel(
+  }) => DriftMemorizationLevel(
     gradeId: gradeId ?? this.gradeId,
     chapterId: chapterId ?? this.chapterId,
     newRevisionDueDate: newRevisionDueDate ?? this.newRevisionDueDate,
   );
-  _DriftMemorizationLevel copyWithCompanion(
+  DriftMemorizationLevel copyWithCompanion(
     MemorizationLevelTableCompanion data,
   ) {
-    return _DriftMemorizationLevel(
+    return DriftMemorizationLevel(
       gradeId: data.gradeId.present ? data.gradeId.value : this.gradeId,
       chapterId: data.chapterId.present ? data.chapterId.value : this.chapterId,
       newRevisionDueDate: data.newRevisionDueDate.present
@@ -198,7 +195,7 @@ class _DriftMemorizationLevel extends DataClass
 
   @override
   String toString() {
-    return (StringBuffer('_DriftMemorizationLevel(')
+    return (StringBuffer('DriftMemorizationLevel(')
           ..write('gradeId: $gradeId, ')
           ..write('chapterId: $chapterId, ')
           ..write('newRevisionDueDate: $newRevisionDueDate')
@@ -211,14 +208,14 @@ class _DriftMemorizationLevel extends DataClass
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is _DriftMemorizationLevel &&
+      (other is DriftMemorizationLevel &&
           other.gradeId == this.gradeId &&
           other.chapterId == this.chapterId &&
           other.newRevisionDueDate == this.newRevisionDueDate);
 }
 
 class MemorizationLevelTableCompanion
-    extends UpdateCompanion<_DriftMemorizationLevel> {
+    extends UpdateCompanion<DriftMemorizationLevel> {
   final Value<String> gradeId;
   final Value<String> chapterId;
   final Value<DateTime> newRevisionDueDate;
@@ -237,7 +234,7 @@ class MemorizationLevelTableCompanion
   }) : gradeId = Value(gradeId),
        chapterId = Value(chapterId),
        newRevisionDueDate = Value(newRevisionDueDate);
-  static Insertable<_DriftMemorizationLevel> custom({
+  static Insertable<DriftMemorizationLevel> custom({
     Expression<String>? gradeId,
     Expression<String>? chapterId,
     Expression<DateTime>? newRevisionDueDate,
@@ -405,21 +402,21 @@ class $$MemorizationLevelTableTableTableManager
         RootTableManager<
           _$MemorizationLevelDatabase,
           $MemorizationLevelTableTable,
-          _DriftMemorizationLevel,
+          DriftMemorizationLevel,
           $$MemorizationLevelTableTableFilterComposer,
           $$MemorizationLevelTableTableOrderingComposer,
           $$MemorizationLevelTableTableAnnotationComposer,
           $$MemorizationLevelTableTableCreateCompanionBuilder,
           $$MemorizationLevelTableTableUpdateCompanionBuilder,
           (
-            _DriftMemorizationLevel,
+            DriftMemorizationLevel,
             BaseReferences<
               _$MemorizationLevelDatabase,
               $MemorizationLevelTableTable,
-              _DriftMemorizationLevel
+              DriftMemorizationLevel
             >,
           ),
-          _DriftMemorizationLevel,
+          DriftMemorizationLevel,
           PrefetchHooks Function()
         > {
   $$MemorizationLevelTableTableTableManager(
@@ -469,7 +466,19 @@ class $$MemorizationLevelTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    $MemorizationLevelTableTable,
+                    DriftMemorizationLevel
+                  >(table),
+                  BaseReferences<
+                    _$MemorizationLevelDatabase,
+                    $MemorizationLevelTableTable,
+                    DriftMemorizationLevel
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -480,21 +489,21 @@ typedef $$MemorizationLevelTableTableProcessedTableManager =
     ProcessedTableManager<
       _$MemorizationLevelDatabase,
       $MemorizationLevelTableTable,
-      _DriftMemorizationLevel,
+      DriftMemorizationLevel,
       $$MemorizationLevelTableTableFilterComposer,
       $$MemorizationLevelTableTableOrderingComposer,
       $$MemorizationLevelTableTableAnnotationComposer,
       $$MemorizationLevelTableTableCreateCompanionBuilder,
       $$MemorizationLevelTableTableUpdateCompanionBuilder,
       (
-        _DriftMemorizationLevel,
+        DriftMemorizationLevel,
         BaseReferences<
           _$MemorizationLevelDatabase,
           $MemorizationLevelTableTable,
-          _DriftMemorizationLevel
+          DriftMemorizationLevel
         >,
       ),
-      _DriftMemorizationLevel,
+      DriftMemorizationLevel,
       PrefetchHooks Function()
     >;
 

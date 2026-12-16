@@ -55,7 +55,7 @@ class Stats {
 }
 
 /// The stats provider.
-final statsProvider = AsyncNotifierProvider.autoDispose<StatsNotifier, Stats>(StatsNotifier.new);
+final statsProvider = AsyncNotifierProvider<StatsNotifier, Stats>(StatsNotifier.new);
 
 /// The stats notifier.
 class StatsNotifier extends AsyncNotifier<Stats> {

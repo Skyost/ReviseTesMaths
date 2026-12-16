@@ -1,12 +1,11 @@
-import 'dart:async';
-
 import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' hide ErrorWidget;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart' hide ErrorWidget;
 import 'package:revise_tes_maths/constants.dart';
+import 'package:revise_tes_maths/utils/desktop_window.dart';
 import 'package:revise_tes_maths/utils/platform.dart';
 import 'package:revise_tes_maths/widgets/error.dart';
 import 'package:window_manager/window_manager.dart';
@@ -20,7 +19,7 @@ List<Widget> buildAppScaffoldChildrenFromAsyncValue<T>({
 }) => switch (value) {
   AsyncData() => builder(context, value.value),
   AsyncLoading() => [
-    const FProgress.circularIcon(),
+    const FCircularProgress(),
   ],
   AsyncError(:final error, :final stackTrace) => [
     ErrorWidget(
@@ -48,11 +47,11 @@ Widget Function(List<Widget> children) scrollableWidgetWithRefreshIndicator({
                 left: kListPadding.left,
                 right: kListPadding.right,
                 child: controller.isLoading
-                    ? FProgress.circularIcon(
-                        style: (style) => style.copyWith(size: iconSize),
+                    ? FCircularProgress(
+                        style: .delta(iconStyle: .delta(size: iconSize)),
                       )
                     : Icon(
-                        FIcons.loaderCircle,
+                        FLucideIcons.loaderCircle,
                         size: iconSize,
                       ),
               ),
@@ -73,7 +72,7 @@ Widget Function(List<Widget> children) scrollableWidgetWithRefreshIndicator({
     );
 
 /// Scaffold for the app.
-class AppScaffold extends StatelessWidget {
+class AppScaffold extends ConsumerWidget {
   /// The header of the scaffold.
   final Widget? header;
 
@@ -96,7 +95,8 @@ class AppScaffold extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final window = currentPlatform.isDesktop ? ref.watch(desktopWindowProvider).value : null;
     Widget child =
         scrollableWidgetBuilder?.call(children) ??
         ListView(
@@ -109,12 +109,12 @@ class AppScaffold extends StatelessWidget {
       header: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (currentPlatform.isDesktop)
+          if (window != null)
             Padding(
               padding: const EdgeInsets.all(kSeparatorSize),
-              child: _DragArea(),
+              child: _DragArea(window),
             ),
-          if (header != null) header!,
+          ?header,
         ],
       ),
       child: center
@@ -128,32 +128,33 @@ class AppScaffold extends StatelessWidget {
 
 /// Drag area for the app.
 class _DragArea extends StatefulWidget {
+  final Window window;
+
+  const _DragArea(this.window);
+
   @override
   State<StatefulWidget> createState() => _DragAreaState();
 }
 
 /// The drag area widget state.
-class _DragAreaState extends State<_DragArea> with WindowListener {
-  /// Whether the drag area is loading.
-  bool isLoading = false;
-
-  /// Whether the window is maximized.
-  bool? isMaximized;
+class _DragAreaState extends State<_DragArea> {
+  late final ListenerId listener;
+  late bool isMaximized;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      bool isMaximized = await windowManager.isMaximized();
-      if (mounted) {
-        setState(() => this.isMaximized = isMaximized);
+    isMaximized = widget.window.isMaximized;
+    listener = widget.window.addListener((event) {
+      if (mounted && (event is WindowMaximizedEvent || event is WindowRestoredEvent)) {
+        setState(() => isMaximized = widget.window.isMaximized);
       }
     });
-    windowManager.addListener(this);
   }
 
   @override
   Widget build(BuildContext context) => DragToMoveArea(
+    window: widget.window,
     child: SizedBox(
       width: MediaQuery.sizeOf(context).width,
       child: Wrap(
@@ -162,43 +163,43 @@ class _DragAreaState extends State<_DragArea> with WindowListener {
         runSpacing: kSeparatorSize / 2,
         children: [
           FButton.icon(
-            style: FButtonStyle.secondary(),
-            onPress: windowManager.minimize,
+            variant: .secondary,
+            onPress: widget.window.minimize,
             child: Transform.translate(
               offset: const Offset(0, 5),
               child: Icon(
-                FIcons.minus,
-                size: context.theme.typography.sm.fontSize,
+                FLucideIcons.minus,
+                size: context.theme.typography.body.sm.fontSize,
               ),
             ),
           ),
-          if (isMaximized == true)
+          if (isMaximized)
             FButton.icon(
-              style: FButtonStyle.secondary(),
-              onPress: () => doFuture(windowManager.unmaximize),
+              variant: .secondary,
+              onPress: widget.window.unmaximize,
               child: Transform.flip(
                 flipX: true,
                 child: Icon(
-                  FIcons.copy,
-                  size: context.theme.typography.sm.fontSize,
+                  FLucideIcons.copy,
+                  size: context.theme.typography.body.sm.fontSize,
                 ),
               ),
             )
           else
             FButton.icon(
-              style: FButtonStyle.secondary(),
-              onPress: isMaximized == null ? null : () => doFuture(windowManager.maximize),
+              variant: .secondary,
+              onPress: widget.window.maximize,
               child: Icon(
-                FIcons.square,
-                size: context.theme.typography.sm.fontSize,
+                FLucideIcons.square,
+                size: context.theme.typography.body.sm.fontSize,
               ),
             ),
           FButton.icon(
-            style: FButtonStyle.destructive(),
-            onPress: () => doFuture(windowManager.close),
+            variant: .destructive,
+            onPress: widget.window.close,
             child: Icon(
-              FIcons.x,
-              size: context.theme.typography.sm.fontSize,
+              FLucideIcons.x,
+              size: context.theme.typography.body.sm.fontSize,
             ),
           ),
         ],
@@ -206,34 +207,9 @@ class _DragAreaState extends State<_DragArea> with WindowListener {
     ),
   );
 
-  /// Executes the given future and sets the loading state accordingly.
-  void doFuture<T>(Future<T> Function() future) async {
-    setState(() => isLoading = true);
-    await future();
-    if (mounted) {
-      setState(() => isLoading = true);
-    }
-  }
-
-  @override
-  void onWindowMaximize() {
-    super.onWindowMaximize();
-    if (mounted) {
-      setState(() => isMaximized = true);
-    }
-  }
-
-  @override
-  void onWindowUnmaximize() {
-    super.onWindowUnmaximize();
-    if (mounted) {
-      setState(() => isMaximized = false);
-    }
-  }
-
   @override
   void dispose() {
-    windowManager.removeListener(this);
+    widget.window.removeListener(listener);
     super.dispose();
   }
 }

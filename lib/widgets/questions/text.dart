@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:forui/forui.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
@@ -27,37 +27,37 @@ class QuestionTextWidget extends StatelessWidget {
     text,
     textAlign: textAlign,
     useDollarSignsForLatex: true,
-    style: textColor == null ? null : context.theme.typography.base.copyWith(color: textColor),
-    latexBuilder: (context, tex, textStyle, inline) {
-      Math math = Math.tex(
-        tex,
-        textStyle: textStyle,
-        mathStyle: MathStyle.script,
-        textScaleFactor: 1,
-        options: MathOptions(
-          sizeUnderTextStyle: MathSize.large,
-          color: textColor ?? context.theme.colors.foreground,
-          fontSize: context.theme.typography.base.fontSize,
-        ),
-      );
-      List<Math> parts = math.texBreak().parts;
-      List<InlineSpan> children = [];
-      for (Math part in parts) {
-        children.add(
-          WidgetSpan(
-            baseline: TextBaseline.alphabetic,
-            alignment: PlaceholderAlignment.baseline,
-            child: part,
-          ),
-        );
-        children.add(const TextSpan(text: ' '));
-      }
-      children.removeLast();
-      return Text.rich(
-        TextSpan(
-          children: children,
-        ),
-      );
-    },
+    style: textColor == null ? null : context.theme.typography.body.md.copyWith(color: textColor),
+    inlineLatexBuilder: (formula) => formula.asWidgetSpan(_buildFormula(formula.context, formula.tex, formula.style)),
+    blockLatexBuilder: (formula) => _buildFormula(formula.context, formula.tex, formula.style),
   );
+
+  Widget _buildFormula(BuildContext context, String tex, TextStyle textStyle) {
+    Math math = Math.tex(
+      tex,
+      textStyle: textStyle,
+      mathStyle: MathStyle.script,
+      textScaleFactor: 1,
+      options: MathOptions(
+        sizeUnderTextStyle: MathSize.large,
+        color: textColor ?? context.theme.colors.foreground,
+        fontSize: context.theme.typography.body.md.fontSize,
+      ),
+    );
+    List<Math> parts = math.texBreak().parts;
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (int i = 0; i < parts.length; i++) ...[
+            if (i > 0) const TextSpan(text: ' '),
+            WidgetSpan(
+              baseline: TextBaseline.alphabetic,
+              alignment: PlaceholderAlignment.baseline,
+              child: parts[i],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }

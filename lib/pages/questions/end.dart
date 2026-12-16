@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:jovial_svg/jovial_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
@@ -129,15 +129,15 @@ class EndOfQuestions extends ConsumerWidget {
             children: [
               IntrinsicWidth(
                 child: FButton(
-                  prefix: const Icon(FIcons.messageCircleWarning),
-                  style: FButtonStyle.outline(),
+                  prefix: const Icon(FLucideIcons.messageCircleWarning),
+                  variant: .outline,
                   onPress: () => AnswersReview.show(context, questions, answers),
                   child: const Text('Voir la correction'),
                 ),
               ),
               IntrinsicWidth(
                 child: FButton(
-                  prefix: const Icon(FIcons.checkCheck),
+                  prefix: const Icon(FLucideIcons.checkCheck),
                   onPress: onDone,
                   child: const Text('Terminer'),
                 ),

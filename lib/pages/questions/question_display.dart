@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
@@ -73,7 +73,7 @@ class _QuestionDisplayState extends State<QuestionDisplay> {
       ),
       FButton(
         onPress: widget.onAnswerSubmitted == null ? null : () => widget.onAnswerSubmitted!(answer),
-        suffix: Icon(currentQuestionIndex + 1 == widget.questions.length ? FIcons.check : FIcons.chevronRight),
+        suffix: Icon(currentQuestionIndex + 1 == widget.questions.length ? FLucideIcons.check : FLucideIcons.chevronRight),
         child: Text(currentQuestionIndex + 1 == widget.questions.length ? 'Terminer' : 'Suivant'),
       ),
     ],

@@ -21,6 +21,7 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalcula
       value: (isNegative ? -1 : 1) * numberSize.generateRandomNumber(random),
     );
   }
+
   BinaryExpression binaryExpressionFromOperation({
     required Operation operation,
     required Expression left,
@@ -61,6 +62,7 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalcula
       }
       return random.randomElement(allowed.isEmpty ? settings.numberSizes.toList() : allowed);
     }
+
     if (operation == Operation.multiply || operation == Operation.divide) {
       if (left != null && right != null) {
         return binaryExpressionFromOperation(
@@ -178,6 +180,7 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalcula
       right: right,
     );
   }
+
   for (int i = 0; i < settings.count; i++) {
     BinaryExpression expression = generateRandomBinaryExpression();
     double randomValue = random.nextDouble();
@@ -214,15 +217,16 @@ extension _Latex on Expression {
         if (other is! BinaryExpression) {
           return false;
         }
-        String operator = (this as BinaryExpression).operator;
+        String operator = (this as BinaryExpression).symbol;
         if (operator == AdditionExpression.plus || operator == SubtractionExpression.minus) {
           return false;
         }
-        if (operator != other.operator) {
+        if (operator != other.symbol) {
           return true;
         }
         return false;
       }
+
       Expression left = (this as BinaryExpression).left;
       Expression right = (this as BinaryExpression).right;
       String result = shouldAddParenthesis(left) ? '(${left.latex})' : left.latex;

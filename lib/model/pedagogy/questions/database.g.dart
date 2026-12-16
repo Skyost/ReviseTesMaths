@@ -4,7 +4,7 @@ part of 'database.dart';
 
 // ignore_for_file: type=lint
 class $QuestionTableTable extends QuestionTable
-    with TableInfo<$QuestionTableTable, _DriftQuestion> {
+    with TableInfo<$QuestionTableTable, DriftQuestion> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -85,7 +85,7 @@ class $QuestionTableTable extends QuestionTable
   static const String $name = 'question_table';
   @override
   VerificationContext validateIntegrity(
-    Insertable<_DriftQuestion> instance, {
+    Insertable<DriftQuestion> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -132,9 +132,9 @@ class $QuestionTableTable extends QuestionTable
   @override
   Set<GeneratedColumn> get $primaryKey => const {};
   @override
-  _DriftQuestion map(Map<String, dynamic> data, {String? tablePrefix}) {
+  DriftQuestion map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return _DriftQuestion(
+    return DriftQuestion(
       chapterId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}chapter_id'],
@@ -179,7 +179,7 @@ class $QuestionTableTable extends QuestionTable
       _JsonMapTypeConverter();
 }
 
-class _DriftQuestion extends DataClass implements Insertable<_DriftQuestion> {
+class DriftQuestion extends DataClass implements Insertable<DriftQuestion> {
   /// Maps to [Question.chapterId].
   final String chapterId;
 
@@ -197,7 +197,7 @@ class _DriftQuestion extends DataClass implements Insertable<_DriftQuestion> {
 
   /// Contains additional data.
   final Map<String, dynamic> data;
-  const _DriftQuestion({
+  const DriftQuestion({
     required this.chapterId,
     required this.type,
     required this.category,
@@ -240,12 +240,12 @@ class _DriftQuestion extends DataClass implements Insertable<_DriftQuestion> {
     );
   }
 
-  factory _DriftQuestion.fromJson(
+  factory DriftQuestion.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return _DriftQuestion(
+    return DriftQuestion(
       chapterId: serializer.fromJson<String>(json['chapterId']),
       type: serializer.fromJson<String>(json['type']),
       category: $QuestionTableTable.$convertercategory.fromJson(
@@ -271,14 +271,14 @@ class _DriftQuestion extends DataClass implements Insertable<_DriftQuestion> {
     };
   }
 
-  _DriftQuestion copyWith({
+  DriftQuestion copyWith({
     String? chapterId,
     String? type,
     QuestionCategory? category,
     String? questionText,
     Value<String?> verifyScript = const Value.absent(),
     Map<String, dynamic>? data,
-  }) => _DriftQuestion(
+  }) => DriftQuestion(
     chapterId: chapterId ?? this.chapterId,
     type: type ?? this.type,
     category: category ?? this.category,
@@ -286,8 +286,8 @@ class _DriftQuestion extends DataClass implements Insertable<_DriftQuestion> {
     verifyScript: verifyScript.present ? verifyScript.value : this.verifyScript,
     data: data ?? this.data,
   );
-  _DriftQuestion copyWithCompanion(QuestionTableCompanion data) {
-    return _DriftQuestion(
+  DriftQuestion copyWithCompanion(QuestionTableCompanion data) {
+    return DriftQuestion(
       chapterId: data.chapterId.present ? data.chapterId.value : this.chapterId,
       type: data.type.present ? data.type.value : this.type,
       category: data.category.present ? data.category.value : this.category,
@@ -303,7 +303,7 @@ class _DriftQuestion extends DataClass implements Insertable<_DriftQuestion> {
 
   @override
   String toString() {
-    return (StringBuffer('_DriftQuestion(')
+    return (StringBuffer('DriftQuestion(')
           ..write('chapterId: $chapterId, ')
           ..write('type: $type, ')
           ..write('category: $category, ')
@@ -320,7 +320,7 @@ class _DriftQuestion extends DataClass implements Insertable<_DriftQuestion> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is _DriftQuestion &&
+      (other is DriftQuestion &&
           other.chapterId == this.chapterId &&
           other.type == this.type &&
           other.category == this.category &&
@@ -329,7 +329,7 @@ class _DriftQuestion extends DataClass implements Insertable<_DriftQuestion> {
           other.data == this.data);
 }
 
-class QuestionTableCompanion extends UpdateCompanion<_DriftQuestion> {
+class QuestionTableCompanion extends UpdateCompanion<DriftQuestion> {
   final Value<String> chapterId;
   final Value<String> type;
   final Value<QuestionCategory> category;
@@ -359,7 +359,7 @@ class QuestionTableCompanion extends UpdateCompanion<_DriftQuestion> {
        category = Value(category),
        questionText = Value(questionText),
        data = Value(data);
-  static Insertable<_DriftQuestion> custom({
+  static Insertable<DriftQuestion> custom({
     Expression<String>? chapterId,
     Expression<String>? type,
     Expression<String>? category,
@@ -600,21 +600,21 @@ class $$QuestionTableTableTableManager
         RootTableManager<
           _$QuestionDatabase,
           $QuestionTableTable,
-          _DriftQuestion,
+          DriftQuestion,
           $$QuestionTableTableFilterComposer,
           $$QuestionTableTableOrderingComposer,
           $$QuestionTableTableAnnotationComposer,
           $$QuestionTableTableCreateCompanionBuilder,
           $$QuestionTableTableUpdateCompanionBuilder,
           (
-            _DriftQuestion,
+            DriftQuestion,
             BaseReferences<
               _$QuestionDatabase,
               $QuestionTableTable,
-              _DriftQuestion
+              DriftQuestion
             >,
           ),
-          _DriftQuestion,
+          DriftQuestion,
           PrefetchHooks Function()
         > {
   $$QuestionTableTableTableManager(
@@ -667,7 +667,16 @@ class $$QuestionTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$QuestionTableTable, DriftQuestion>(table),
+                  BaseReferences<
+                    _$QuestionDatabase,
+                    $QuestionTableTable,
+                    DriftQuestion
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -678,17 +687,17 @@ typedef $$QuestionTableTableProcessedTableManager =
     ProcessedTableManager<
       _$QuestionDatabase,
       $QuestionTableTable,
-      _DriftQuestion,
+      DriftQuestion,
       $$QuestionTableTableFilterComposer,
       $$QuestionTableTableOrderingComposer,
       $$QuestionTableTableAnnotationComposer,
       $$QuestionTableTableCreateCompanionBuilder,
       $$QuestionTableTableUpdateCompanionBuilder,
       (
-        _DriftQuestion,
-        BaseReferences<_$QuestionDatabase, $QuestionTableTable, _DriftQuestion>,
+        DriftQuestion,
+        BaseReferences<_$QuestionDatabase, $QuestionTableTable, DriftQuestion>,
       ),
-      _DriftQuestion,
+      DriftQuestion,
       PrefetchHooks Function()
     >;
 

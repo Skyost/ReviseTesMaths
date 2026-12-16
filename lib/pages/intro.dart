@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:jovial_svg/jovial_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/settings/show_intro.dart';
@@ -40,7 +40,7 @@ class IntroPage extends ConsumerWidget {
                   child: AnimatedGradientText(
                     text: 'maths',
                     duration: const Duration(seconds: 10),
-                    textStyle: context.theme.typography.xl4.copyWith(
+                    textStyle: context.theme.typography.display.xl4.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                     colors: [
@@ -56,7 +56,7 @@ class IntroPage extends ConsumerWidget {
                 const TextSpan(text: ' !'),
               ],
             ),
-            style: context.theme.typography.xl4.copyWith(
+            style: context.theme.typography.display.xl4.copyWith(
               fontWeight: FontWeight.bold,
             ),
             textAlign: TextAlign.center,
@@ -70,8 +70,7 @@ class IntroPage extends ConsumerWidget {
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               TextSpan(
-                text:
-                    'Cette petite application, conçue et développée intégralement par un professeur de mathématiques sur son temps libre, te permettra de réviser tes mathématiques, quelque soit ta classe ou ton niveau.\n',
+                text: 'Cette petite application, conçue et développée intégralement par un professeur de mathématiques sur son temps libre, te permettra de réviser tes mathématiques, quelque soit ta classe ou ton niveau.\n',
               ),
               TextSpan(text: 'Les exercices sont regroupés par chapitre et sont en accord avec les programmes de l\'Éducation Nationale.\n'),
             ],
@@ -79,13 +78,13 @@ class IntroPage extends ConsumerWidget {
         ),
         Text(
           'Choisis ta classe pour commencer 👇',
-          style: context.theme.typography.lg.copyWith(fontWeight: FontWeight.bold, color: context.theme.colors.primary),
+          style: context.theme.typography.display.lg.copyWith(fontWeight: FontWeight.bold, color: context.theme.colors.primary),
           textAlign: TextAlign.center,
         ),
         Padding(
           padding: const EdgeInsets.only(top: kSeparatorSize),
           child: FButton(
-            prefix: const Icon(FIcons.cornerDownRight),
+            prefix: const Icon(FLucideIcons.cornerDownRight),
             onPress: () async {
               Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
               if (grade != null && context.mounted) {

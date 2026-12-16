@@ -10,7 +10,7 @@ import 'package:revise_tes_maths/utils/database.dart';
 part 'database.g.dart';
 
 /// Allows to save a [Question].
-@DataClassName('_DriftQuestion')
+@DataClassName('DriftQuestion')
 class QuestionTable extends Table {
   /// Maps to [Question.chapterId].
   TextColumn get chapterId => text()();
@@ -37,7 +37,7 @@ class QuestionDatabase extends _$QuestionDatabase {
   static const String _kDbFileName = 'questions';
 
   /// Creates a new Drift storage instance.
-  QuestionDatabase() : super(SqliteUtils.openConnection(_kDbFileName));
+  QuestionDatabase({QueryExecutor? executor}) : super(executor ?? SqliteUtils.openConnection(_kDbFileName));
 
   @override
   int get schemaVersion => 1;
@@ -70,7 +70,7 @@ class QuestionDatabase extends _$QuestionDatabase {
     QuestionCategory? category,
     int? limit,
   }) {
-    SimpleSelectStatement<$QuestionTableTable, _DriftQuestion> query = select(questionTable);
+    SimpleSelectStatement<$QuestionTableTable, DriftQuestion> query = select(questionTable);
     query = query
       ..where(
         (question) => question.type.isIn(
@@ -124,8 +124,8 @@ class _JsonMapTypeConverter extends TypeConverter<Map<String, dynamic>, String> 
   String toSql(Map<String, dynamic> value) => jsonEncode(value);
 }
 
-/// Contains some useful methods from the generated [_DriftQuestion] class.
-extension _ReviseTesMaths on _DriftQuestion {
+/// Contains some useful methods from the generated [DriftQuestion] class.
+extension _ReviseTesMaths on DriftQuestion {
   /// Converts this instance to a [Question].
   ChapterQuestion get asQuestion => switch (type) {
     ChoiceQuestion.type => ChoiceQuestion(
@@ -164,7 +164,7 @@ extension _ReviseTesMaths on _DriftQuestion {
 /// Contains some useful methods to use [Question] with Drift.
 extension _Drift on ChapterQuestion {
   /// Converts this instance to a Drift generated [Secret].
-  _DriftQuestion get asDriftQuestion => _DriftQuestion(
+  DriftQuestion get asDriftQuestion => DriftQuestion(
     chapterId: chapterId,
     type: questionType,
     category: category,

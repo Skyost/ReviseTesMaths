@@ -6,7 +6,7 @@ import 'package:revise_tes_maths/utils/database.dart';
 part 'database.g.dart';
 
 /// Allows to save a [MemorizationLevel].
-@DataClassName('_DriftMemorizationLevel')
+@DataClassName('DriftMemorizationLevel')
 class MemorizationLevelTable extends Table {
   /// Maps to [MemorizationLevel.gradeId].
   TextColumn get gradeId => text()();
@@ -27,7 +27,7 @@ class MemorizationLevelDatabase extends _$MemorizationLevelDatabase {
   static const String _kDbFileName = 'memorization';
 
   /// Creates a new Drift storage instance.
-  MemorizationLevelDatabase() : super(SqliteUtils.openConnection(_kDbFileName));
+  MemorizationLevelDatabase({QueryExecutor? executor}) : super(executor ?? SqliteUtils.openConnection(_kDbFileName));
 
   @override
   int get schemaVersion => 1;
@@ -40,7 +40,7 @@ class MemorizationLevelDatabase extends _$MemorizationLevelDatabase {
 
   /// Queries all memorization levels.
   Selectable<MemorizationLevel> _queryMemorizationLevels(String gradeId) {
-    SimpleSelectStatement<$MemorizationLevelTableTable, _DriftMemorizationLevel> query = select(memorizationLevelTable)..where((memorizationLevel) => memorizationLevel.gradeId.equals(gradeId));
+    SimpleSelectStatement<$MemorizationLevelTableTable, DriftMemorizationLevel> query = select(memorizationLevelTable)..where((memorizationLevel) => memorizationLevel.gradeId.equals(gradeId));
     return query.map((memorizationLevel) => memorizationLevel.asMemorizationLevel);
   }
 
@@ -58,8 +58,8 @@ final memorizationLevelDatabaseProvider = Provider<MemorizationLevelDatabase>((r
   return storage;
 });
 
-/// Contains some useful methods from the generated [_DriftMemorizationLevel] class.
-extension _ReviseTesMaths on _DriftMemorizationLevel {
+/// Contains some useful methods from the generated [DriftMemorizationLevel] class.
+extension _ReviseTesMaths on DriftMemorizationLevel {
   /// Converts this instance to a [MemorizationLevel].
   MemorizationLevel get asMemorizationLevel => MemorizationLevel(
     gradeId: gradeId,
@@ -70,8 +70,8 @@ extension _ReviseTesMaths on _DriftMemorizationLevel {
 
 /// Contains some useful methods to use [Question] with Drift.
 extension _Drift on MemorizationLevel {
-  /// Converts this instance to a Drift generated [_DriftMemorizationLevel].
-  _DriftMemorizationLevel get asDriftMemorizationLevel => _DriftMemorizationLevel(
+  /// Converts this instance to a Drift generated [DriftMemorizationLevel].
+  DriftMemorizationLevel get asDriftMemorizationLevel => DriftMemorizationLevel(
     gradeId: gradeId,
     chapterId: chapterId,
     newRevisionDueDate: newRevisionDueDate,

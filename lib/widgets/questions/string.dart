@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
@@ -42,17 +42,19 @@ class TextFieldQuestionWidget extends StatelessWidget {
         ),
       ),
       FTextField(
-        initialText: answer.object,
+        control: .managed(
+          initial: TextEditingValue(text: answer.object),
+          onChange: (value) => onAnswerUpdated?.call(value.text),
+        ),
         hint: 'Réponse',
-        onChange: onAnswerUpdated,
         enabled: !displayFeedback,
         style: displayFeedback
-            ? (style) => style.copyWith(
-                contentTextStyle: FWidgetStateMap.all(
-                  TextStyle(color: answer.isCorrect ? Colors.teal : context.theme.colors.error),
-                ),
+            ? .delta(
+                contentTextStyle: .delta([
+                  .all(.delta(color: answer.isCorrect ? Colors.teal : context.theme.colors.error)),
+                ]),
               )
-            : null,
+            : const .context(),
         description: displayFeedback && answer.isCorrect ? AnswerDescriptionWidget(answer: answer) : null,
         error: displayFeedback && !answer.isCorrect
             ? Text.rich(

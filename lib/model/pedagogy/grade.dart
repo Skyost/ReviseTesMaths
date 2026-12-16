@@ -106,8 +106,8 @@ class Grade {
     required this.id,
     required this.name,
     required this.short,
-    required List<String> chapters,
-  }) : _chapters = chapters;
+    required this._chapters,
+  });
 
   /// Creates a new grade instance.
   Grade.fromJson(Map<String, dynamic> json)

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The gradient animation text widget.
 class AnimatedGradientText extends StatefulWidget {
@@ -43,8 +43,7 @@ class _AnimatedGradientTextState extends State<AnimatedGradientText> with Single
   );
 
   /// Animation for the gradient.
-  late Animation animation = Tween(begin: 0.0, end: 1.0).animate(animationController)
-    ..addListener(updateStops);
+  late Animation animation = Tween(begin: 0.0, end: 1.0).animate(animationController)..addListener(updateStops);
 
   /// List of colors for the gradient.
   late List<Color> colors = [

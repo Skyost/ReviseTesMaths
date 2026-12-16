@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
@@ -78,7 +78,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
               padding: const EdgeInsets.only(bottom: kSeparatorSize),
               child: Text(
                 'Pas de questions disponibles',
-                style: context.theme.typography.xl2.copyWith(
+                style: context.theme.typography.display.xl2.copyWith(
                   fontWeight: FontWeight.bold,
                   color: context.theme.colors.foreground,
                   height: 1.5,
@@ -89,7 +89,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
               padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
               child: Text(
                 'Malheureusement, il n\'y a pas de questions de ce type disponibles pour ce chapitre 🥺\nN\'hésitez pas à faire part de vos suggestions via le bouton ci-dessous !',
-                style: context.theme.typography.base.copyWith(
+                style: context.theme.typography.body.md.copyWith(
                   color: context.theme.colors.mutedForeground,
                 ),
               ),
@@ -98,7 +98,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
               future: canLaunchUrl(newQuestionUrl),
               builder: (context, asyncSnapshot) => FButton(
                 onPress: asyncSnapshot.data == true ? () => launchUrl(newQuestionUrl) : null,
-                prefix: const Icon(FIcons.github),
+                prefix: const Icon(FLucideIcons.gitPullRequest),
                 child: const Text('Proposer une question'),
               ),
             ),
@@ -108,7 +108,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
               padding: const EdgeInsets.only(bottom: kSeparatorSize),
               child: Text(
                 'Paramètres de la série',
-                style: context.theme.typography.xl2.copyWith(
+                style: context.theme.typography.display.xl2.copyWith(
                   fontWeight: FontWeight.bold,
                   color: context.theme.colors.foreground,
                   height: 1.5,
@@ -143,7 +143,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                 padding: const EdgeInsets.only(bottom: kSeparatorSize),
                 child: FTile(
                   title: const Text('Nombres négatifs'),
-                  prefix: const Icon(FIcons.minus),
+                  prefix: const Icon(FLucideIcons.minus),
                   subtitle: const Text('Inclure des nombres et des résultats négatifs'),
                   suffix: FSwitch(
                     value: (settings as MentalCalculationQuestionListSettings).allowNegatives,
@@ -158,7 +158,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
               child: settings is MentalCalculationQuestionListSettings
                   ? FTile(
                       title: const Text('Chronomètre'),
-                      prefix: const Icon(FIcons.clock),
+                      prefix: const Icon(FLucideIcons.clock),
                       subtitle: const Text('Chronométrer la série de questions'),
                       suffix: FSwitch(
                         value: settings.chronometer,
@@ -174,7 +174,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                     ),
             ),
             FButton(
-              prefix: const Icon(FIcons.check),
+              prefix: const Icon(FLucideIcons.check),
               onPress: () => Navigator.pop(context, settings),
               child: const Text('C\'est parti !'),
             ),
@@ -221,7 +221,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
 }
 
 /// The question count tile.
-class _QuestionCountTile extends ConsumerStatefulWidget {
+class _QuestionCountTile extends StatelessWidget {
   /// Whether to use a slider.
   final bool slider;
 
@@ -243,95 +243,55 @@ class _QuestionCountTile extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _QuestionCountTileState();
-}
-
-/// The question count tile state.
-class _QuestionCountTileState extends ConsumerState<_QuestionCountTile> {
-  /// The operations popover controller.
-  FDiscreteSliderController? sliderController;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (widget.slider) {
-        setState(
-          () => sliderController = FDiscreteSliderController(
-            selection: FSliderSelection(
-              max: (widget.initial - 1) / 19,
-            ),
-          ),
-        );
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => widget.slider
+  Widget build(BuildContext context) => slider && max > 1
       ? FTile(
           title: const Text('Nombre de questions'),
-          prefix: const Icon(FIcons.messageCircleQuestionMark),
-          subtitle: sliderController == null
-              ? null
-              : FSlider(
-                  tooltipBuilder: (style, value) => Text(countFromOffset(value).toString()),
-                  controller: sliderController,
-                  marks: [
-                    const FSliderMark(
-                      value: 0 / 19,
-                      label: Text('1'),
-                    ),
-                    const FSliderMark(
-                      value: 9 / 19,
-                      label: Text('10'),
-                    ),
-                    const FSliderMark(
-                      value: 19 / 19,
-                      label: Text('20'),
-                    ),
-                    for (int i = 1; i <= 19; i++)
-                      if (![20, 9, 0].contains(i))
-                        FSliderMark(
-                          value: i / 19,
-                          tick: false,
-                        ),
-                  ],
-                  onChange: (value) => widget.onChange?.call(countFromOffset(value.offset.max)),
+          prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
+          subtitle: FSlider(
+            control: .managedDiscrete(
+              initial: FSliderValue(max: (initial.clamp(1, max) - 1) / (max - 1)),
+              onChange: (value) => onChange?.call(countFromOffset(value.max)),
+            ),
+            tooltipBuilder: (_, value) => Text(countFromOffset(value).toString()),
+            marks: [
+              for (int count = 1; count <= max; count++)
+                FSliderMark(
+                  value: (count - 1) / (max - 1),
+                  tick: _showMark(count),
+                  label: _showMark(count) ? Text(count.toString()) : null,
                 ),
+            ],
+          ),
         )
       : FTextField(
           label: const Text('Nombre de questions'),
           description: Align(
             alignment: Alignment.centerRight,
             child: Text(
-              'min. 1 & max. ${widget.max}',
+              'min. 1 & max. $max',
               textAlign: TextAlign.right,
-              style: context.theme.typography.xs.copyWith(
+              style: context.theme.typography.body.xs.copyWith(
                 color: context.theme.colors.mutedForeground,
               ),
             ),
           ),
-          initialText: widget.initial.toString(),
-          hint: widget.initial.toString(),
-          onChange: (value) {
-            int? count = int.tryParse(value);
-            widget.onChange?.call(count ?? widget.initial);
-          },
+          control: .managed(
+            initial: TextEditingValue(text: initial.toString()),
+            onChange: (value) {
+              final count = int.tryParse(value.text) ?? initial;
+              onChange?.call(count.clamp(1, max));
+            },
+          ),
+          hint: initial.toString(),
           keyboardType: TextInputType.number,
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
           ],
         );
 
-  @override
-  void dispose() {
-    sliderController?.dispose();
-    super.dispose();
-  }
+  bool _showMark(int count) => count == 1 || count == max ~/ 2 || count == max;
 
-  /// Gets the count from the offset.
-  int countFromOffset(double offset) => (19 * offset + 1).floor();
+  int countFromOffset(double offset) => ((max - 1) * offset).round() + 1;
 }
 
 /// The operations tile.
@@ -359,7 +319,7 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
 
   @override
   Widget build(BuildContext context) => FPopoverMenu(
-    popoverController: controller,
+    control: .managed(controller: controller),
     menuAnchor: Alignment.topRight,
     childAnchor: Alignment.bottomRight,
     menu: [
@@ -369,7 +329,7 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
             if (operation != Operation.plus)
               FItem(
                 prefix: Icon(iconFromOperation(operation)),
-                suffix: widget.value.contains(operation) ? const Icon(FIcons.check) : null,
+                suffix: widget.value.contains(operation) ? const Icon(FLucideIcons.check) : null,
                 title: Text(operationToString(operation)),
                 onPress: () => toggleOperation(operation),
               ),
@@ -378,7 +338,7 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
     ],
     child: FTile(
       title: const Text('Opérations'),
-      prefix: const Icon(FIcons.calculator),
+      prefix: const Icon(FLucideIcons.calculator),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: kSeparatorSize),
         child: Wrap(
@@ -389,12 +349,12 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
               if (widget.value.contains(operation))
                 Icon(
                   iconFromOperation(operation),
-                  size: context.theme.typography.sm.fontSize,
+                  size: context.theme.typography.body.sm.fontSize,
                 ),
           ],
         ),
       ),
-      suffix: const Icon(FIcons.chevronDown),
+      suffix: const Icon(FLucideIcons.chevronDown),
       onPress: controller.toggle,
     ),
   );
@@ -428,10 +388,10 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
 
   /// Gets the operation icon.
   IconData iconFromOperation(Operation operation) => switch (operation) {
-    Operation.plus => FIcons.plus,
-    Operation.minus => FIcons.minus,
-    Operation.multiply => FIcons.x,
-    Operation.divide => FIcons.divide,
+    Operation.plus => FLucideIcons.plus,
+    Operation.minus => FLucideIcons.minus,
+    Operation.multiply => FLucideIcons.x,
+    Operation.divide => FLucideIcons.divide,
   };
 }
 
@@ -460,7 +420,7 @@ class _NumberSizesTileState extends ConsumerState<_NumberSizesTile> with SingleT
 
   @override
   Widget build(BuildContext context) => FPopoverMenu(
-    popoverController: controller,
+    control: .managed(controller: controller),
     menuAnchor: Alignment.topRight,
     childAnchor: Alignment.bottomRight,
     menu: [
@@ -468,7 +428,7 @@ class _NumberSizesTileState extends ConsumerState<_NumberSizesTile> with SingleT
         children: [
           for (NumberSize numberSize in NumberSize.values)
             FItem(
-              suffix: widget.value.contains(numberSize) ? const Icon(FIcons.check) : null,
+              suffix: widget.value.contains(numberSize) ? const Icon(FLucideIcons.check) : null,
               title: Text(numberSizeToString(numberSize)),
               onPress: widget.value.length <= 1 && numberSize == widget.value.firstOrNull ? null : () => toggleNumberSize(numberSize),
             ),
@@ -477,14 +437,14 @@ class _NumberSizesTileState extends ConsumerState<_NumberSizesTile> with SingleT
     ],
     child: FTile(
       title: const Text('Taille des nombres'),
-      prefix: const Icon(FIcons.arrowUp10),
+      prefix: const Icon(FLucideIcons.arrowUp10),
       subtitle: Text(
         [
           for (NumberSize numberSize in NumberSize.values)
             if (widget.value.contains(numberSize)) numberSizeToString(numberSize),
         ].join(', '),
       ),
-      suffix: const Icon(FIcons.chevronDown),
+      suffix: const Icon(FLucideIcons.chevronDown),
       onPress: controller.toggle,
     ),
   );

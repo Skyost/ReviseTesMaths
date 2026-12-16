@@ -1,11 +1,12 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:jovial_svg/jovial_svg.dart';
 import 'package:revise_tes_maths/constants.dart';
+import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/animations/fade_in.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/image_with_halftone_background.dart';
@@ -57,12 +58,12 @@ class AboutPage extends ConsumerWidget {
               child: FutureBuilder(
                 future: canLaunchUrl(_issuesUrl),
                 builder: (context, asyncSnapshot) => FButton(
-                  prefix: const Icon(FIcons.bug),
+                  prefix: const Icon(FLucideIcons.bug),
                   onPress: asyncSnapshot.data == true ? () => launchUrl(_issuesUrl) : null,
-                  style: FButtonStyle.secondary(),
+                  variant: .secondary,
                   child: Text(
                     'Bugs et suggestions',
-                    style: context.theme.typography.sm,
+                    style: context.theme.typography.body.sm,
                   ),
                 ),
               ),
@@ -71,12 +72,12 @@ class AboutPage extends ConsumerWidget {
               child: FutureBuilder(
                 future: canLaunchUrl(_contactUrl),
                 builder: (context, asyncSnapshot) => FButton(
-                  prefix: const Icon(FIcons.mail),
+                  prefix: const Icon(FLucideIcons.mail),
                   onPress: asyncSnapshot.data == true ? () => launchUrl(_contactUrl) : null,
-                  style: FButtonStyle.secondary(),
+                  variant: .secondary,
                   child: Text(
                     'Contact',
-                    style: context.theme.typography.sm.copyWith(color: context.theme.colors.foreground),
+                    style: context.theme.typography.body.sm.copyWith(color: context.theme.colors.foreground),
                   ),
                 ),
               ),
@@ -84,18 +85,18 @@ class AboutPage extends ConsumerWidget {
           ],
         ),
       ),
-      FCard(
+      AppCard(
         title: Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize),
           child: Icon(
-            FIcons.quote,
-            color: context.theme.typography.base.color,
+            FLucideIcons.quote,
+            color: context.theme.typography.body.md.color,
           ),
         ),
         subtitle: LayoutBuilder(
           builder: (context, constraints) {
             String text = 'J\'en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.';
-            TextStyle textStyle = context.theme.typography.sm;
+            TextStyle textStyle = context.theme.typography.body.sm;
             TextPainter textPainter = TextPainter(
               text: TextSpan(
                 text: text,
@@ -137,7 +138,7 @@ class AboutPage extends ConsumerWidget {
               ],
             ),
             textAlign: TextAlign.right,
-            style: context.theme.typography.xs,
+            style: context.theme.typography.body.xs,
           ),
         ),
       ),

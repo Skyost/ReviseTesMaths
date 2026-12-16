@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
+import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/grade.dart';
 
@@ -42,7 +43,7 @@ class GradePickerPage extends ConsumerWidget {
   /// Creates the body widgets.
   List<Widget> createBodyWidgets(BuildContext context, List<Grade> grades) => [
     for (Grade grade in grades)
-      FCard(
+      AppCard(
         image: GradeWidget(
           grade: grade,
         ),
@@ -51,7 +52,7 @@ class GradePickerPage extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.only(top: kSeparatorSize),
           child: FButton(
-            prefix: const Icon(FIcons.check),
+            prefix: const Icon(FLucideIcons.check),
             onPress: () => Navigator.pop(context, grade),
             child: const Text('Choisir'),
           ),

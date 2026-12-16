@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
@@ -10,6 +10,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
+import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 
 /// The question category picker widget.
@@ -61,35 +62,35 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
         children: [
           FTile(
             enabled: !isLoading,
-            prefix: const Icon(FIcons.clock),
+            prefix: const Icon(FLucideIcons.clock),
             title: const Text('Questions rapides'),
             subtitle: const Text(
               'Faire une série de questions rapides, destinées à la mémorisation et à la compréhension des bases du chapitre.',
               maxLines: 3,
             ),
-            suffix: const Icon(FIcons.chevronRight),
+            suffix: const Icon(FLucideIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.quick),
           ),
           FTile(
             enabled: !isLoading,
-            prefix: const Icon(FIcons.messageCircleQuestionMark),
+            prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
             title: const Text('Questions normales'),
             subtitle: const Text(
               'Faire des questions classiques mais plus longues, pour une compréhension approfondie des notions.',
               maxLines: 3,
             ),
-            suffix: const Icon(FIcons.chevronRight),
+            suffix: const Icon(FLucideIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.normal),
           ),
           FTile(
             enabled: !isLoading,
-            prefix: const Icon(FIcons.blend),
+            prefix: const Icon(FLucideIcons.blend),
             title: const Text('Mixte'),
             subtitle: const Text(
               'Le meilleur des deux mondes !',
               maxLines: 3,
             ),
-            suffix: const Icon(FIcons.chevronRight),
+            suffix: const Icon(FLucideIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.mixed),
           ),
         ],
@@ -100,7 +101,7 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
   /// Triggered when a question category is picked.
   Future<void> onPicked(_QuestionCategoryPickerResult category) async {
     setState(() => isLoading = true);
-    int chapterQuestionsCount = await ref.read(
+    int chapterQuestionsCount = await ref.readOnce(
       questionCountProvider(
         (
           chapterId: widget.chapterId,
@@ -122,7 +123,7 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
     if (settings == null) {
       setState(() => isLoading = false);
     } else {
-      List<QuestionContext> questions = (await ref.read(
+      List<QuestionContext> questions = (await ref.readOnce(
         questionPoolProvider(
           (
             chapterId: widget.chapterId,

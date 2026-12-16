@@ -19,10 +19,19 @@ linter:
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
 
-analyzer:
-  plugins:
-    - custom_lint
+plugins:
+  riverpod_lint: ^3.2.0
 
 formatter:
   trailing_commas: preserve
   page_width: 250
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**

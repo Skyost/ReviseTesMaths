@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
@@ -11,7 +9,7 @@ typedef QuestionCountParams = ({String? chapterId, QuestionCategory? category});
 
 /// The question count provider.
 final questionCountProvider = FutureProvider.autoDispose.family<int, QuestionCountParams>((ref, params) async {
-  List<ChapterQuestion>? questions = await ref.watch(
+  List<ChapterQuestion> questions = await ref.watch(
     questionPoolProvider(
       (
         chapterId: params.chapterId,
@@ -20,45 +18,22 @@ final questionCountProvider = FutureProvider.autoDispose.family<int, QuestionCou
       ),
     ).future,
   );
-  return questions?.length ?? 0;
+  return questions.length;
 });
 
 /// Allows to pass some parameters to the question pool provider.
 typedef QuestionPoolParams = ({String? chapterId, QuestionCategory? category, int? count});
 
-/// The question database provider.
-final questionPoolProvider = AsyncNotifierProvider.autoDispose.family<QuestionPool, List<ChapterQuestion>, QuestionPoolParams>(QuestionPool.new);
-
-/// Allows to query for the questions of a given chapter.
-class QuestionPool extends FamilyAsyncNotifier<List<ChapterQuestion>, QuestionPoolParams> {
-  @override
-  FutureOr<List<ChapterQuestion>> build(QuestionPoolParams params) async {
-    QuestionDatabase database = ref.watch(questionDatabaseProvider);
-
-    StreamSubscription subscription =
-        database
-            .watchQuestions(
-              chapterId: params.chapterId,
-              category: params.category,
-              limit: params.count,
-            )
-            .listen(
-              (value) => state = AsyncData(value),
-            )
-          ..onError(
-            (error, stackTrace) => state = AsyncError(
-              error,
-              stackTrace,
-            ),
-          );
-    ref.onDispose(subscription.cancel);
-    return await database.listQuestions(
-      chapterId: params.chapterId,
-      category: params.category,
-      limit: params.count,
-    );
-  }
-}
+/// Watches the questions matching a chapter, category and limit.
+final questionPoolProvider = StreamProvider.autoDispose.family<List<ChapterQuestion>, QuestionPoolParams>((ref, params) {
+  return ref
+      .watch(questionDatabaseProvider)
+      .watchQuestions(
+        chapterId: params.chapterId,
+        category: params.category,
+        limit: params.count,
+      );
+});
 
 /// Allows to query for the questions of a given category.
 extension QuestionsOfCategory on List<ChapterQuestion> {

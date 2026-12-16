@@ -1,8 +1,6 @@
-import 'dart:math' as math;
-
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
@@ -10,6 +8,7 @@ import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
 import 'package:revise_tes_maths/model/settings/entry.dart';
 import 'package:revise_tes_maths/model/settings/theme.dart';
+import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
 
@@ -43,7 +42,7 @@ class SettingsPage extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: kSeparatorSize),
         child: _CheckboxSettingsTile(
           provider: enableScoresSettingsEntryProvider,
-          icon: FIcons.flame,
+          icon: FLucideIcons.flame,
           title: const Text('Scores'),
           subtitle: const Text('Activer les ${FlameScore.emoji} et les ${ClapScore.emoji}'),
         ),
@@ -52,7 +51,7 @@ class SettingsPage extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: kSeparatorSize),
         child: _CheckboxSettingsTile(
           provider: enableMemorizationChipsSettingsEntryProvider,
-          icon: FIcons.lightbulb,
+          icon: FLucideIcons.lightbulb,
           title: const Text('Pastilles de mémorisation'),
           subtitle: const Text('Activer les pastilles de mémorisation'),
         ),
@@ -62,74 +61,62 @@ class SettingsPage extends ConsumerWidget {
         child: Align(
           alignment: Alignment.centerRight,
           child: GestureDetector(
-            onTap: () => showFDialog(
+            onTap: () => showAppDialog<void>(
               context: context,
-              builder: (context, style, animation) => FDialog(
-                style: style.call,
-                animation: animation,
-                direction: Axis.horizontal,
-                title: const Text('Pastilles de mémorisation'),
-                body: ConstrainedBox(
-                  constraints: BoxConstraints(maxHeight: math.max(0, MediaQuery.sizeOf(context).height - 186)),
-                  child: const SingleChildScrollView(
-                    child: Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: 'Les pastilles de mémorisation reposent sur le principe de ',
-                          ),
-                          TextSpan(
-                            text: 'memorisation active',
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          TextSpan(
-                            text: ' :\n',
-                          ),
-                          WidgetSpan(
-                            alignment: PlaceholderAlignment.middle,
-                            child: MemorizationChipWidget(
-                              needsRevision: false,
-                            ),
-                          ),
-                          TextSpan(
-                            text: ' Mémorisation satisfaisante.\n',
-                          ),
-                          WidgetSpan(
-                            alignment: PlaceholderAlignment.middle,
-                            child: MemorizationChipWidget(
-                              needsRevision: true,
-                            ),
-                          ),
-                          TextSpan(
-                            text: ' Mémorisation non satisfaisante.\n',
-                          ),
-                          TextSpan(
-                            text: 'Les pastilles de mémorisation s\'actualisent à l\'issue des séries de questions et des bonnes réponses apportées au cours de celles-ci.\n',
-                          ),
-                          TextSpan(
-                            text:
-                                'Un mauvais niveau de mémorisation ne signifie qu\'il faut obligatoirement réviser le chapitre ; cela veut simplement dire que les dernières révisions commencent à dater et qu\'il est conseillé de refaire une série de questions dessus pour parfaire la mémorisation.\n',
-                          ),
-                          TextSpan(
-                            text: 'À l\'inverse, un bon niveau de mémorisation ne signifie qu\'il ne reste plus aucun travail à effectuer sur le chapitre.',
-                          ),
-                        ],
+              title: const Text('Pastilles de mémorisation'),
+              body: const Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: 'Les pastilles de mémorisation reposent sur le principe de ',
+                    ),
+                    TextSpan(
+                      text: 'memorisation active',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    TextSpan(
+                      text: ' :\n',
+                    ),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: MemorizationChipWidget(
+                        needsRevision: false,
                       ),
                     ),
-                  ),
+                    TextSpan(
+                      text: ' Mémorisation satisfaisante.\n',
+                    ),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: MemorizationChipWidget(
+                        needsRevision: true,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' Mémorisation non satisfaisante.\n',
+                    ),
+                    TextSpan(
+                      text: 'Les pastilles de mémorisation s\'actualisent à l\'issue des séries de questions et des bonnes réponses apportées au cours de celles-ci.\n',
+                    ),
+                    TextSpan(
+                      text: 'Un mauvais niveau de mémorisation ne signifie qu\'il faut obligatoirement réviser le chapitre ; cela veut simplement dire que les dernières révisions commencent à dater et qu\'il est conseillé de refaire une série de questions dessus pour parfaire la mémorisation.\n',
+                    ),
+                    TextSpan(
+                      text: 'À l\'inverse, un bon niveau de mémorisation ne signifie qu\'il ne reste plus aucun travail à effectuer sur le chapitre.',
+                    ),
+                  ],
                 ),
-
-                actions: [
-                  FButton(
-                    onPress: () => Navigator.pop(context),
-                    child: const Text('Fermer'),
-                  ),
-                ],
               ),
+              actions: [
+                FButton(
+                  onPress: () => Navigator.pop(context),
+                  child: const Text('Fermer'),
+                ),
+              ],
             ),
             child: Text(
               'À quoi ça sert ?',
-              style: context.theme.typography.xs.copyWith(
+              style: context.theme.typography.body.xs.copyWith(
                 color: context.theme.colors.mutedForeground,
               ),
               textAlign: TextAlign.right,
@@ -139,7 +126,7 @@ class SettingsPage extends ConsumerWidget {
       ),
       _CheckboxSettingsTile(
         provider: autoRefreshCurrentGradeSettingsEntryProvider,
-        icon: FIcons.refreshCcw,
+        icon: FLucideIcons.refreshCcw,
         title: const Text('Rafraîchissement automatique'),
         subtitle: const Text('Rafraîchir les questions et les chapitres automatiquement'),
       ),
@@ -205,7 +192,7 @@ class _ChangeThemeTileState extends ConsumerState<_ChangeThemeTile> with SingleT
   Widget build(BuildContext context) {
     AsyncValue<ThemeMode> theme = ref.watch(themeSettingsEntryProvider);
     return FPopoverMenu(
-      popoverController: controller,
+      control: .managed(controller: controller),
       menuAnchor: Alignment.topRight,
       childAnchor: Alignment.bottomRight,
       menu: [
@@ -225,7 +212,7 @@ class _ChangeThemeTileState extends ConsumerState<_ChangeThemeTile> with SingleT
         title: const Text('Thème de l\'application'),
         subtitle: Text(themeModeToString(theme.value)),
         prefix: Icon(themeModeToIcon(theme.value)),
-        suffix: const Icon(FIcons.chevronDown),
+        suffix: const Icon(FLucideIcons.chevronDown),
         onPress: controller.toggle,
       ),
     );
@@ -246,9 +233,9 @@ class _ChangeThemeTileState extends ConsumerState<_ChangeThemeTile> with SingleT
 
   /// Returns the icon data corresponding to the theme mode.
   IconData themeModeToIcon(ThemeMode? themeMode) => switch (themeMode) {
-    ThemeMode.light => FIcons.sun,
-    ThemeMode.dark => FIcons.moon,
-    ThemeMode.system || _ => FIcons.eclipse,
+    ThemeMode.light => FLucideIcons.sun,
+    ThemeMode.dark => FLucideIcons.moon,
+    ThemeMode.system || _ => FLucideIcons.eclipse,
   };
 
   /// Changes the theme mode.

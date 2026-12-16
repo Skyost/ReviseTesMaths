@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
@@ -11,6 +11,7 @@ import 'package:revise_tes_maths/pages/questions/answers_controller.dart';
 import 'package:revise_tes_maths/pages/questions/end.dart';
 import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
+import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/countup.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 
@@ -116,24 +117,21 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
 
   /// Shows the back dialog.
   Future<bool> onCancel() async =>
-      (await showAdaptiveDialog<bool>(
+      (await showAppDialog<bool>(
         context: context,
-        builder: (context) => FDialog(
-          direction: Axis.horizontal,
-          title: const Text('Série en cours'),
-          body: const Text('Voulez-vous arrêter maintenant ?'),
-          actions: [
-            FButton(
-              style: FButtonStyle.outline(),
-              onPress: () => Navigator.pop(context, false),
-              child: const Text('Non'),
-            ),
-            FButton(
-              onPress: () => Navigator.pop(context, true),
-              child: const Text('Oui'),
-            ),
-          ],
-        ),
+        title: const Text('Série en cours'),
+        body: const Text('Voulez-vous arrêter maintenant ?'),
+        actions: [
+          FButton(
+            variant: .outline,
+            onPress: () => Navigator.pop(context, false),
+            child: const Text('Non'),
+          ),
+          FButton(
+            onPress: () => Navigator.pop(context, true),
+            child: const Text('Oui'),
+          ),
+        ],
       )) ==
       true;
 

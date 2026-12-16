@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -59,16 +59,17 @@ class _ErrorWidgetState extends State<ErrorWidget> with SingleTickerProviderStat
                 child: Text('Une erreur est survenue : "${widget.error}".'),
               ),
               FSwitch(
-                label: Text(expanded ? 'Masquer la trace' : 'Afficher la trace'),
+                label: Text(
+                  expanded ? 'Masquer la trace' : 'Afficher la trace',
+                  style: TextStyle(color: context.theme.colors.error),
+                ),
                 value: expanded,
                 onChange: toggleStackTrace,
-                style: (style) => style.copyWith(
-                  childPadding: EdgeInsets.only(right: style.childPadding.horizontal / 2),
-                  trackColor: FWidgetStateMap<Color>({
-                    WidgetState.selected: context.theme.colors.error,
-                    WidgetState.any: context.theme.colors.error.withValues(alpha: 0.25),
-                  }),
-                  labelTextStyle: FWidgetStateMap<TextStyle>.all(style.errorTextStyle),
+                style: .delta(
+                  trackColor: .delta([
+                    .base(context.theme.colors.error.withValues(alpha: 0.25)),
+                    .exact({.selected}, context.theme.colors.error),
+                  ]),
                 ),
               ),
               AnimatedBuilder(
@@ -79,12 +80,12 @@ class _ErrorWidgetState extends State<ErrorWidget> with SingleTickerProviderStat
                 ),
                 child: Text(
                   widget.stackTrace.toString(),
-                  style: TextStyle(fontSize: context.theme.typography.xs.fontSize),
+                  style: TextStyle(fontSize: context.theme.typography.body.xs.fontSize),
                 ),
               ),
             ],
           ),
-          style: FAlertStyle.destructive(),
+          variant: .destructive,
         ),
       ),
       Padding(
@@ -93,8 +94,8 @@ class _ErrorWidgetState extends State<ErrorWidget> with SingleTickerProviderStat
           future: canLaunchUrl(reportIssueUrl),
           builder: (context, asyncSnapshot) => FButton(
             onPress: asyncSnapshot.data == true ? () => launchUrl(reportIssueUrl) : null,
-            style: FButtonStyle.outline(),
-            prefix: const Icon(FIcons.bug),
+            variant: .outline,
+            prefix: const Icon(FLucideIcons.bug),
             child: const Text('Signaler'),
           ),
         ),
@@ -102,7 +103,7 @@ class _ErrorWidgetState extends State<ErrorWidget> with SingleTickerProviderStat
       if (widget.onRetryPressed != null)
         FButton(
           onPress: widget.onRetryPressed,
-          prefix: const Icon(FIcons.refreshCcw),
+          prefix: const Icon(FLucideIcons.refreshCcw),
           child: const Text('Réessayer'),
         ),
     ],
