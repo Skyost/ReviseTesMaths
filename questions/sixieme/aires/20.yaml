@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: Sur un quadrillage, $1$ carreau représente $2$ cm². Quelle est, en cm², l'aire d'une figure de $9$ carreaux ?
-answer: '18'
+text: Chaque carreau a une aire de $2$ cm². Calculer l'aire de la figure coloriée en cm².
+figure:
+  file: carreaux.svg
+  description: La partie coloriée forme un L. Les deux premières rangées coloriées ont chacune cinq carreaux et la dernière en a deux.
+answer: '24'
+explanation: La figure recouvre $5+5+2 = 12$ carreaux. Son aire est donc $12\times 2 = 24$ cm².

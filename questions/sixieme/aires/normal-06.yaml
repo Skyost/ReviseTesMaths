@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une figure recouvre $16$ carreaux entiers et $8$ demi-carreaux. Chaque carreau est un carré de côté $2$ cm. Calculer l'aire de la figure en cm².
+text: Chaque carreau est un carré de côté $2$ cm. Calculer l'aire de la figure coloriée en cm².
+figure:
+  file: trapeze.svg
+  description: Les deux côtés horizontaux du trapèze mesurent sept carreaux et trois carreaux. Ils sont distants de quatre carreaux. La petite base est centrée sous la grande.
 answer: '80'
-explanation: La figure recouvre l'équivalent de $16+8\div 2 = 20$ carreaux. Un carreau a pour aire $4$ cm². On obtient donc $80$ cm².
+explanation: Au centre, le rectangle recouvre $3\times 4 = 12$ carreaux. En réunissant les deux triangles des côtés, on obtient un rectangle de $2\times 4 = 8$ carreaux. On a donc $20$ carreaux de $2\times 2 = 4$ cm² chacun, soit $80$ cm².

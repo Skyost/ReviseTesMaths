@@ -1,9 +1,15 @@
 category: quick
 type: choice
-text: Comment peut-on également noter l'angle $\widehat{BAC}$ ?
+text: Quelles sont les deux notations possibles pour l'angle marqué sur la figure ?
+figure:
+  file: nommer-angle.svg
+  description: L'angle marqué a pour sommet B. Un de ses côtés passe par A, l'autre par C.
 choices:
-  - $\widehat{CAB}$
   - $\widehat{ABC}$
+  - $\widehat{CBA}$
+  - $\widehat{BAC}$
   - $\widehat{ACB}$
 answers:
   - 1
+  - 2
+explanation: La lettre désignant le sommet de l'angle doit être au milieu. Ici, c'est la lettre $B$.

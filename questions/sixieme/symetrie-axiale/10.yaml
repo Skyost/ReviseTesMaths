@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Sur un quadrillage, un point est situé à $4$ carreaux à gauche d'un axe vertical. Où placer son symétrique sur la même ligne ?
+text: Quel est le symétrique du point $M$ par rapport à la droite $(d)$ ?
+figure:
+  file: axe-vertical.svg
+  description: L'axe est vertical. Sur une même ligne, M est deux carreaux à gauche de l'axe, A est deux carreaux à droite et C est quatre carreaux à droite. B est deux carreaux en dessous de A.
 choices:
-  - À $4$ carreaux à droite de l'axe
-  - À $8$ carreaux à droite de l'axe
-  - Sur l'axe
+  - $A$
+  - $B$
+  - $C$
 answers:
   - 1
+explanation: On se déplace perpendiculairement à l'axe et on reporte les deux carreaux de l'autre côté. On arrive au point $A$.

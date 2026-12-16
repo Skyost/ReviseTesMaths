@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Si $EF = EG$, quelle est la base du triangle $EFG$ isocèle en $E$ ?
+text: D'après le codage, en quel sommet le triangle $EFG$ est-il isocèle ?
+figure:
+  file: triangle-isocele.svg
+  description: Les segments EF et EG portent chacun deux traits. Le côté FG n'est pas codé.
 choices:
-  - $[FG]$
-  - $[EF]$
-  - $[EG]$
+  - $E$
+  - $F$
+  - $G$
 answers:
   - 1
+explanation: Le même codage sur $[EF]$ et $[EG]$ indique que $EF = EG$. Le sommet principal est donc $E$.

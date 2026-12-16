@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="182" viewBox="0 0 304 182">
+  <path d="M121.79 117.9 A42 42 0 0 0 111 146 L153 146 Z" fill="#fde1eb"/>
+  <path d="M121.79 117.9 A42 42 0 0 0 111 146" fill="none" stroke="#be245d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 146 A35 35 0 0 0 165.54 113.32" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M192 146 A39 39 0 0 0 166.98 109.59" fill="none" stroke="#007c79" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M165.54 113.32 A35 35 0 0 0 126.99 122.58" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166.98 109.59 A39 39 0 0 0 124.02 119.9" fill="none" stroke="#007c79" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 146 L286 146" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M153 146 L61.59 63.7" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M153 146 L197.8 29.3" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21" cy="146" r="3.8" fill="#1e293b" stroke="#ffffff" stroke-width="1"/>
+  <text x="21" y="167" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">A</text>
+  <circle cx="286" cy="146" r="3.8" fill="#1e293b" stroke="#ffffff" stroke-width="1"/>
+  <text x="286" y="167" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">B</text>
+  <circle cx="153" cy="146" r="3.8" fill="#1e293b" stroke="#ffffff" stroke-width="1"/>
+  <text x="153" y="167" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">O</text>
+  <circle cx="61.59" cy="63.7" r="3.8" fill="#1e293b" stroke="#ffffff" stroke-width="1"/>
+  <text x="51.59" y="54.7" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">C</text>
+  <circle cx="197.8" cy="29.3" r="3.8" fill="#1e293b" stroke="#ffffff" stroke-width="1"/>
+  <text x="212.8" y="31.3" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">D</text>
+  <text x="87" y="127" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#be245d">42°</text>
+</svg>

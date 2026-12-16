@@ -1,9 +1,15 @@
 category: quick
 type: choice
-text: Comment appelle-t-on un segment joignant deux points d'un cercle ?
+text: Parmi les segments suivants, lesquels sont des cordes de ce cercle de centre $O$ ?
+figure:
+  file: cordes.svg
+  description: Sur le cercle de centre O, les points A et B sont diamétralement opposés. Les points C et D sont deux autres points du cercle.
 choices:
-  - Une corde
-  - Un arc de cercle
-  - Un rayon
+  - $[CD]$
+  - $[AB]$
+  - $[AO]$
+  - $[OB]$
 answers:
   - 1
+  - 2
+explanation: Une corde est un segment dont les deux extrémités appartiennent au cercle. Le diamètre $[AB]$ est donc aussi une corde.

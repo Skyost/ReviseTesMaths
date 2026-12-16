@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Dans un diagramme circulaire, la moitié du disque représente les externes et un quart les internes. Les autres élèves sont demi-pensionnaires. Il y a $240$ élèves. Combien sont demi-pensionnaires ?
+text: On a représenté la répartition des $240$ élèves de sixième d'un collège. Combien y a-t-il de demi-pensionnaires ?
+figure:
+  file: regime.svg
+  description: Le demi-disque de gauche représente les externes. Le secteur en haut à droite, marqué d'un angle droit, représente les internes. Le dernier secteur représente les demi-pensionnaires.
 answer: '60'
-explanation: Il reste un quart du disque. Il y a donc $240\div 4 = 60$ demi-pensionnaires.
+explanation: Les externes occupent la moitié du disque. L'angle droit indique que les internes en occupent un quart. Il reste donc un quart du disque pour les demi-pensionnaires, soit $240\div 4 = 60$ élèves.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="188" viewBox="0 0 294 188">
+  <rect x="42" y="68" width="52" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="68" y="100" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1e293b">1</text>
+  <rect x="94" y="68" width="52" height="52" fill="#d5f3ed" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="120" y="100" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1e293b">2</text>
+  <rect x="146" y="68" width="52" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="172" y="100" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1e293b">3</text>
+  <rect x="198" y="68" width="52" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="224" y="100" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1e293b">4</text>
+  <rect x="94" y="16" width="52" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="120" y="48" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1e293b">5</text>
+  <rect x="94" y="120" width="52" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="120" y="152" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1e293b">6</text>
+</svg>

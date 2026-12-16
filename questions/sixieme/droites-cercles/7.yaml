@@ -1,9 +1,15 @@
 category: quick
 type: choice
-text: Que signifie $M\in(d)$ ?
+text: À l'aide de la figure, indiquer les écritures correctes.
+figure:
+  file: appartenance.svg
+  description: Les points A, B et C sont alignés dans cet ordre. Le point D n'est pas sur la droite passant par A et B.
 choices:
-  - Le point $M$ appartient à la droite $(d)$.
-  - Le point $M$ est le milieu de $(d)$.
-  - La droite $(d)$ est parallèle à $(AM)$.
+  - $B\in[AC]$
+  - $C\in[AB)$
+  - $A\in[BC]$
+  - $D\in(AB)$
 answers:
   - 1
+  - 2
+explanation: Le point $B$ est situé entre $A$ et $C$. La demi-droite $[AB)$ se prolonge au-delà de $B$ et passe donc par $C$.

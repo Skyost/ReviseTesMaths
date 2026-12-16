@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="178" viewBox="0 0 304 178">
+  <path d="M20 24v132 M42 24v132 M64 24v132 M86 24v132 M108 24v132 M130 24v132 M152 24v132 M174 24v132 M196 24v132 M218 24v132 M240 24v132 M262 24v132 M284 24v132 M20 24h264 M20 46h264 M20 68h264 M20 90h264 M20 112h264 M20 134h264 M20 156h264" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 12 L152 166" fill="none" stroke="#be245d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="171" y="16" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#be245d">(d)</text>
+  <path d="M104 64l8 8 M112 64l-8 8" fill="none" stroke="#007c79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="108" y="58" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#007c79" font-style="italic">M</text>
+  <path d="M192 64l8 8 M200 64l-8 8" fill="none" stroke="#007c79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="196" y="58" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#007c79" font-style="italic">A</text>
+  <path d="M192 108l8 8 M200 108l-8 8" fill="none" stroke="#007c79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="196" y="102" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#007c79" font-style="italic">B</text>
+  <path d="M236 64l8 8 M244 64l-8 8" fill="none" stroke="#007c79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="58" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#007c79" font-style="italic">C</text>
+</svg>

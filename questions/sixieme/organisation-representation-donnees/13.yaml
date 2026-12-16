@@ -1,4 +1,7 @@
 category: quick
 type: input
-text: Un bâton de $2$ cm représente $10$ élèves. Combien d'élèves représente un bâton de $4$ cm ?
-answer: '20'
+text: Ce diagramme en bâtons donne le nombre de livres empruntés au CDI chaque jour. Combien de livres a-t-on empruntés jeudi ?
+figure:
+  file: emprunts.svg
+  description: Du lundi au vendredi, les élèves ont emprunté respectivement 6, 10, 4, 8 et 2 livres.
+answer: '8'

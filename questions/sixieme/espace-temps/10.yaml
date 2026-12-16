@@ -1,5 +1,8 @@
 category: quick
-type: yesNo
-text: Tout assemblage de six carrés identiques est un patron de cube.
-answer: false
-explanation: Si on aligne les six carrés, on ne peut pas obtenir un cube en pliant.
+type: input
+text: On plie ce patron pour former un cube. Quelle face sera opposée à la face numérotée $2$ ?
+figure:
+  file: patron-cube.svg
+  description: Le patron se compose de quatre carrés alignés de gauche à droite, numérotés 1, 2, 3 et 4. Le carré 5 est au-dessus du 2 et le 6 en dessous.
+answer: '4'
+explanation: Les faces $1$, $3$, $5$ et $6$ ont toutes une arête commune avec la face $2$. Il ne reste que la face $4$.

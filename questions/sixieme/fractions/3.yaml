@@ -1,9 +1,15 @@
 category: quick
 type: choice
-text: Comment lit-on la fraction $\frac{3}{4}$ ?
+text: Quelles fractions du rectangle ont été coloriées ?
+figure:
+  file: dixiemes.svg
+  description: Le rectangle est partagé en deux rangées de cinq carrés identiques. Quatre carrés de la première rangée et un de la seconde sont coloriés.
 choices:
-  - Trois quarts
-  - Quatre tiers
-  - Trois demis
+  - $\frac{5}{10}$
+  - $\frac{1}{2}$
+  - $\frac{5}{2}$
+  - $\frac{1}{5}$
 answers:
   - 1
+  - 2
+explanation: On a colorié $5$ carrés sur $10$. C'est la moitié du rectangle, donc $\frac{5}{10} = \frac{1}{2}$.
