@@ -1,5 +1,12 @@
 category: quick
-type: yesNo
-text: Il suffit que les points d'un graphique soient alignés pour qu'il y ait proportionnalité.
-answer: false
-explanation: La droite doit également passer par l'origine du repère.
+type: choice
+text: Ce graphique représente-t-il une situation de proportionnalité ?
+figure:
+  file: alignement.svg
+  description: Le repère contient quatre points de coordonnées (1 ; 2), (3 ; 4), (4 ; 5) et (5 ; 6).
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: Les points sont alignés. Cependant, la droite qui passe par ces quatre points ne passe pas par l'origine du repère.

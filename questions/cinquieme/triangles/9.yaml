@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: $M$ est le milieu de $[BC]$. Quelle est la médiane issue de $A$ dans le triangle $ABC$ ?
+text: D'après le codage, quelle est la médiane issue de $A$ du triangle $ABC$ ?
+figure:
+  file: mediane.svg
+  description: Les points H, B, M et C sont alignés dans cet ordre. La droite AH est perpendiculaire à BC. Les segments BM et MC portent le même codage.
 choices:
   - $(AM)$
-  - $(BM)$
-  - $(AC)$
+  - $(AH)$
+  - $(BC)$
 answers:
   - 1
+explanation: Comme $BM = MC$ et $M\in[BC]$, le point $M$ est le milieu de $[BC]$. La droite $(AM)$ est donc la médiane issue de $A$. La droite $(AH)$ est la hauteur issue de $A$.

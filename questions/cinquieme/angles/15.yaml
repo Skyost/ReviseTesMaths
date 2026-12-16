@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Deux angles correspondants ont-ils le même sommet ?
+text: Comment appelle-t-on les deux angles marqués sur la figure ?
+figure:
+  file: alternes-internes.svg
+  description: Deux droites horizontales sont coupées par une même sécante. Les deux angles marqués sont entre ces droites. L'un est à gauche de la sécante et l'autre à droite.
 choices:
-  - Non
-  - Oui
+  - Des angles alternes-internes
+  - Des angles correspondants
+  - Des angles opposés par le sommet
 answers:
   - 1
-explanation: Ils se trouvent aux deux points d'intersection avec la sécante.
+explanation: Les deux angles sont à l'intérieur des deux droites et de part et d'autre de la sécante.

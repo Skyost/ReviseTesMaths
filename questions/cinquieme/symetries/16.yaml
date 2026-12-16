@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Le point $A$ se trouve trois carreaux à droite de $O$. Où se trouve son symétrique par rapport à $O$ ?
+text: À l'aide du quadrillage, donner le symétrique du point $A$ par rapport au point $O$.
+figure:
+  file: demi-tour.svg
+  description: Par rapport à O, A est trois carreaux à gauche et deux en haut. B est trois à droite et deux en haut. C est deux à droite et deux en bas. D est trois à droite et deux en bas.
 choices:
-  - Trois carreaux à gauche de $O$
-  - Trois carreaux au-dessus de $O$
-  - Six carreaux à gauche de $O$
+  - $D$
+  - $B$
+  - $C$
 answers:
   - 1
+explanation: Pour aller de $A$ à $O$, on se déplace de trois carreaux vers la droite et de deux vers le bas. En reproduisant ce déplacement à partir de $O$, on arrive en $D$.

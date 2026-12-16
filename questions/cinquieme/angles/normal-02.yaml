@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Deux droites parallèles sont coupées par une sécante. L'un des angles formés mesure $118^\circ$. Calculer la mesure d'un des angles aigus en degrés.
+text: Les droites $(d)$ et $(d')$ sont parallèles. Déterminer la mesure en degrés de l'angle indiqué par un point d'interrogation.
+figure:
+  file: correspondants.svg
+  description: Les deux droites parallèles sont horizontales. La sécante monte vers la droite. L'angle en haut à gauche de l'intersection supérieure mesure 118 degrés. On cherche la mesure de l'angle en haut à droite de l'intersection inférieure.
 answer: '62'
-explanation: Deux angles adjacents formant un angle plat sont supplémentaires. On a $180^\circ -118^\circ  = 62^\circ$. Tous les angles aigus ainsi formés ont la même mesure.
+explanation: L'angle adjacent et supplémentaire à celui de $118^\circ$, situé au-dessus de $(d)$, mesure $180^\circ -118^\circ  = 62^\circ$. L'angle demandé et cet angle sont correspondants. Ils ont la même mesure car $(d)$ et $(d')$ sont parallèles.

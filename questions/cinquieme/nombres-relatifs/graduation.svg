@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="106" viewBox="0 0 300 106">
+  <path d="M12 50 L283 50" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M277.68 52.77 L283 50 L277.68 47.23 Z" fill="#1e293b" stroke="#1e293b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 45 L23 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47 45 L47 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 45 L71 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="71" y="78" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#1e293b">−2</text>
+  <path d="M95 45 L95 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M119 45 L119 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M143 45 L143 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M167 45 L167 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="167" y="78" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#1e293b">0</text>
+  <path d="M191 45 L191 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M215 45 L215 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="215" y="78" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#1e293b">1</text>
+  <path d="M239 45 L239 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M263 45 L263 55" fill="none" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="95" cy="50" r="3.8" fill="#be245d" stroke="#ffffff" stroke-width="1"/>
+  <text x="95" y="36" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#be245d" font-style="italic">A</text>
+</svg>

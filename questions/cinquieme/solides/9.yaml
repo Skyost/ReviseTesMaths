@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: Combien d'arêtes possède un prisme droit à base triangulaire ?
+text: Combien d'arêtes possède le prisme droit ci-dessus ?
+figure:
+  file: prisme.svg
+  description: Un prisme droit à bases triangulaires est représenté en perspective cavalière. Les arêtes cachées sont en pointillés.
 answer: '9'
+explanation: Les deux bases triangulaires ont chacune trois arêtes. Il faut ajouter les trois arêtes latérales. On compte donc $2\times 3+3 = 9$ arêtes.

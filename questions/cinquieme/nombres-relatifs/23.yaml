@@ -1,4 +1,14 @@
 category: quick
-type: input
-text: Dans un repère, donner l'abscisse du point $A(-3\,;5)$.
-answer: '-3'
+type: choice
+text: Quelles sont les coordonnées du point $A$ dans le repère ci-dessus ?
+figure:
+  file: abscisse.svg
+  description: Depuis l'origine du repère, le point A se situe trois unités à gauche et deux unités plus haut. Le point B se situe deux unités à droite et trois unités plus bas.
+choices:
+  - $(-3\,;2)$
+  - $(2\,;-3)$
+  - $(3\,;-2)$
+  - $(-3\,;-2)$
+answers:
+  - 1
+explanation: On lit d'abord l'abscisse $-3$, puis l'ordonnée $2$. Le point $B$, lui, a pour coordonnées $(2\,;-3)$.

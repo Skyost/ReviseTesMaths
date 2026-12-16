@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: Le point $A$ est situé à $5$ unités à gauche de l'origine d'une droite graduée orientée vers la droite. Donner son abscisse.
-answer: '-5'
+text: Lire l'abscisse du point $A$ sur cette droite graduée.
+figure:
+  file: graduation.svg
+  description: De gauche à droite, la graduation −2 est suivie de celle du point A, puis de deux graduations intermédiaires et de la graduation 0. Les graduations sont régulièrement espacées.
+answer: -1,5
+explanation: Entre $-2$ et $0$, on compte quatre intervalles. La différence entre deux graduations consécutives vaut $2\div 4 = 0{,}5$. L'abscisse de $A$ est donc $-1{,}5$.

@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: Un parallélogramme a pour base $7$ cm et pour hauteur correspondante $4{,}5$ cm. Calculer son aire en cm².
+text: Calculer, en cm², l'aire du parallélogramme représenté ci-dessus.
+figure:
+  file: hauteur.svg
+  description: Dans le parallélogramme, le côté horizontal mesure 7 cm. Le segment en pointillés qui lui est perpendiculaire mesure 4,5 cm.
 answer: 31,5
+explanation: La hauteur relative à la base de $7$ cm mesure $4{,}5$ cm. L'aire est donc $7\times 4{,}5 = 31{,}5$ cm².
