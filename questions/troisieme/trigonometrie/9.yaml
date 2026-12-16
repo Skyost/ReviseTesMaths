@@ -5,4 +5,4 @@ associations:
   $\cos(\widehat{ABC})$: $\frac{3}{5}$
   $\sin(\widehat{ABC})$: $\frac{4}{5}$
   $\tan(\widehat{ABC})$: $\frac{4}{3}$
-explanation: Pour l'angle en $B$, le côté adjacent mesure $3$ cm, le côté opposé $4$ cm et l'hypoténuse $5$ cm. On obtient donc respectivement $\frac{3}{5}$, $\frac{4}{5}$ et $\frac{4}{3}$.
+explanation: Pour l'angle en $B$, le côté adjacent mesure $3$ cm, le côté opposé $4$ cm et l'hypoténuse $5$ cm. Le cosinus vaut donc $\frac{3}{5}$, le sinus $\frac{4}{5}$ et la tangente $\frac{4}{3}$.

@@ -5,4 +5,4 @@ associations:
   $\frac{1}{5}$: $20$ %
   $\frac{3}{4}$: $75$ %
   $\frac{7}{10}$: $70$ %
-explanation: On réduit chaque fraction au dénominateur $100$. On obtient respectivement $\frac{20}{100}$, $\frac{75}{100}$ et $\frac{70}{100}$.
+explanation: On écrit les fractions avec un dénominateur égal à $100$. On a $\frac{1}{5} = \frac{20}{100}$, $\frac{3}{4} = \frac{75}{100}$ et $\frac{7}{10} = \frac{70}{100}$.

@@ -5,4 +5,4 @@ associations:
   $x+5 = 2$: $-3$
   $3x = 6$: $2$
   $4-x = 0$: $4$
-explanation: On a respectivement $x = 2-5 = -3$, $x = 6\div 3 = 2$ et $x = 4$. On peut vérifier ces valeurs en les remplaçant dans chaque équation.
+explanation: Pour $x+5 = 2$, on a $x = 2-5 = -3$. Pour $3x = 6$, on a $x = 6\div 3 = 2$. Enfin, la différence $4-x$ est nulle pour $x = 4$.
