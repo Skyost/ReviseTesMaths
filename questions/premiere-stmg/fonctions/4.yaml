@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Un antécédent de $3$ est un nombre dont l'image par $f$ est $3$. C'est le cas de $7$ et de $-2$.

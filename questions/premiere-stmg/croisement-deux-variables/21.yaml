@@ -8,3 +8,4 @@ choices:
   - toujours égale à $1$
 answers:
   - 1
+explanation: Par exemple, pour déterminer la fréquence des internes parmi les élèves de première, on divise le nombre d'internes de première par le nombre d'élèves de première.

@@ -7,3 +7,4 @@ choices:
   - uniquement les nombres strictement négatifs
 answers:
   - 1
+explanation: À chaque entier naturel $n$ de son ensemble de définition, une suite numérique associe un réel $u_n$.

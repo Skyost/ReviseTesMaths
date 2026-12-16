@@ -7,3 +7,4 @@ choices:
   - Dans toutes les cases hors totaux
 answers:
   - 1
+explanation: Les effectifs marginaux se trouvent dans les marges du tableau. Ce sont les totaux des lignes et des colonnes.

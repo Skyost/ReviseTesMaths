@@ -7,3 +7,4 @@ choices:
   - $x^2+9x+14$
 answers:
   - 1
+explanation: D'après la double distributivité, on a $(x-2)(x+7) = x^2+7x-2x-14 = x^2+5x-14$.

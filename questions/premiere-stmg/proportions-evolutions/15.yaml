@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une quantité passe de $200$ à $170$. Donner le taux d'évolution en %, avec son signe.
 answer: '-15'
+explanation: Le taux d'évolution vaut $\frac{170-200}{200} = \frac{-30}{200} = -0{,}15$, soit $-15$ %.

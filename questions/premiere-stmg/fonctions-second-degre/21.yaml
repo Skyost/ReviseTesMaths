@@ -8,3 +8,4 @@ choices:
   - $x_1x_2$
 answers:
   - 1
+explanation: Les points où la parabole coupe l'axe des abscisses sont symétriques par rapport à son axe de symétrie. L'abscisse du sommet est donc la moyenne des deux racines, soit $\frac{x_1+x_2}{2}$.

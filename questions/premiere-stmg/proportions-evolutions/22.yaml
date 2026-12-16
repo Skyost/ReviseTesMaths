@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Deux évolutions successives de coefficients $C_1$ et $C_2$ ont pour coefficient global $C_1\times C_2$.
 answer: true
+explanation: Si la valeur initiale est $V_0$, on obtient $V_0\times C_1$ après la première évolution, puis $V_0\times C_1\times C_2$ après la seconde.

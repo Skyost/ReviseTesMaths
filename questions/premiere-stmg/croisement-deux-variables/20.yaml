@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans un groupe de $80$ clients, $50$ possèdent une carte et $20$ de ces derniers sont étudiants. Pour calculer la fréquence des étudiants parmi les détenteurs de la carte, par quel nombre divise-t-on $20$ ?
 answer: '50'
+explanation: On se limite aux clients qui détiennent une carte. La population de référence compte donc $50$ clients et la fréquence cherchée vaut $\frac{20}{50}$.

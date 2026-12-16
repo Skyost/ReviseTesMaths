@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de termes compte-t-on de $u_0$ à $u_{12}$ inclus ?
 answer: '13'
+explanation: Il y a $12-0+1 = 13$ entiers de $0$ à $12$ inclus. On compte donc $13$ termes.

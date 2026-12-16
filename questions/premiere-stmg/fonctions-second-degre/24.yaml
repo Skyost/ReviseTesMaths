@@ -5,3 +5,4 @@ associations:
   $x\mapsto x^2+1$: $0$
   $x\mapsto (x-1)(x-5)$: $3$
   $x\mapsto (x+4)x$: $-2$
+explanation: La fonction $x\mapsto x^2+1$ atteint son minimum en $0$. Pour $(x-1)(x-5)$, on calcule $\frac{1+5}{2} = 3$. Pour $(x+4)x$, on obtient $\frac{-4+0}{2} = -2$.

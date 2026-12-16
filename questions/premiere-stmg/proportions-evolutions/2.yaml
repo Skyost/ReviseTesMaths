@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans un lycée de $1\,200$ élèves, $384$ suivent une spécialité donnée. Quel pourcentage des élèves cela représente-t-il ?
 answer: '32'
+explanation: On a $\frac{384}{1\,200} = 0{,}32 = \frac{32}{100}$. Ainsi, $32$ % des élèves du lycée suivent cette spécialité.

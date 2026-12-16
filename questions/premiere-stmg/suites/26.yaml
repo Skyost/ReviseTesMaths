@@ -7,3 +7,4 @@ choices:
   - Constante
 answers:
   - 1
+explanation: On a $u_{n+1}-u_n = -2<0$. Ainsi, pour tout entier naturel $n$, on a $u_{n+1}<u_n$.

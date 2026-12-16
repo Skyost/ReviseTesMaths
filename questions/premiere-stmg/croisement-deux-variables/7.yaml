@@ -8,3 +8,4 @@ text: |-
   | Femmes | 62 | 48 |
   | Hommes | 59 | 31 |
 answer: '62'
+explanation: On lit $62$ à l'intersection de la ligne « Femmes » et de la colonne « Bus ».

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Parmi les $45$ adhérents d'un club, $15$ sont juniors. Les juniors sont $6$ à participer aux compétitions. Donner le nombre de juniors qui ne participent pas aux compétitions.
 answer: '9'
+explanation: On s'intéresse uniquement aux $15$ juniors. Parmi eux, $6$ participent aux compétitions. Il en reste donc $15-6 = 9$ qui n'y participent pas.

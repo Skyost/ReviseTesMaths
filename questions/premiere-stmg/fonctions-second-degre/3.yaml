@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans $f(x) = 5-3x-2x^2$, donner le coefficient de $x^2$.
 answer: '-2'
+explanation: On ordonne les termes suivant les puissances décroissantes de $x$. On a $f(x) = -2x^2-3x+5$. Le coefficient de $x^2$ est donc $-2$.

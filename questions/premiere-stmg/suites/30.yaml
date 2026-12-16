@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | $u_n$ | 2 | 8 | ? | 20 |
 answer: '14'
+explanation: Le terme manquant est $u_2$. On a $u_2 = u_1+6 = 8+6 = 14$. On retrouve bien $u_3 = 14+6 = 20$.

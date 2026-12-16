@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a $f(1) = 5$ et $f(3) = 11$ pour une fonction affine $f$. De combien augmente $f(x)$ lorsque $x$ augmente de $1$ ?
 answer: '3'
+explanation: Le coefficient directeur vaut $\frac{11-5}{3-1} = \frac{6}{2} = 3$. Lorsque $x$ augmente de $1$, son image augmente donc de $3$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une quantité double puis diminue de $25$ %. Quel est le taux d'évolution global en % ?
 answer: '50'
+explanation: Doubler une quantité, c'est la multiplier par $2$. Le coefficient multiplicateur global vaut $2\times (1-0{,}25) = 1{,}5$. Il s'agit donc d'une hausse de $50$ %.

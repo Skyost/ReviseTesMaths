@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Une fonction linéaire est de la forme $x\mapsto ax$. C'est le cas pour $0{,}7x$ et pour $-x = (-1)\times x$. Les deux autres fonctions ne s'annulent pas en $0$.

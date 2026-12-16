@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ | $\mathord{-}$ | $\mathord{-}$ | $0$ | $\mathord{+}$ | $\mathord{+}$ |
 answer: '15'
+explanation: On repère le $0$ dans la ligne de $f(x)$. La valeur de $x$ qui lui correspond est $15$. Ainsi, $f(15) = 0$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est le coefficient directeur de la fonction qui associe à un prix son montant après une remise de $12$ % ?
 answer: 0,88
+explanation: Après la remise, on paie $100-12 = 88$ % du prix initial. À un prix $x$, on associe donc $0{,}88x$.

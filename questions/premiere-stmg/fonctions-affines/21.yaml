@@ -12,3 +12,4 @@ choices:
   - $x\mapsto -2x-6$
 answers:
   - 1
+explanation: La fonction $x\mapsto 6-2x$ est strictement décroissante car $-2<0$. Elle s'annule en $3$. Elle est donc strictement positive avant $3$, puis strictement négative après $3$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Le nombre d'abonnés d'un service passe de $850$ à $935$. Donner sa variation absolue.
 answer: '85'
+explanation: On a $935-850 = 85$. Le service compte donc $85$ abonnés supplémentaires.

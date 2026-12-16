@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Soit $f$ définie sur $\mathbb{R}$ par $f(x) = x^2-5x+6$. Calculer $f(2)$.
 answer: '0'
+explanation: On a $f(2) = 2^2-5\times 2+6 = 4-10+6 = 0$. Ainsi, $2$ est une racine de $f$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une réduction de $16$ € représente $20$ % du prix initial d'un article. Calculer le prix initial en euros.
 answer: '80'
+explanation: Soit $x$ le prix initial en euros. On a $0{,}2x = 16$. D'où $x = 16\div 0{,}2 = 80$. L'article coûtait $80$ €.

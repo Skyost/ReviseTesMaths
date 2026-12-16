@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une fréquence vaut $0{,}18$ dans une population de $300$ personnes. Calculer l'effectif correspondant.
 answer: '54'
+explanation: On multiplie la fréquence par l'effectif total. On obtient $0{,}18\times 300 = 54$ personnes.

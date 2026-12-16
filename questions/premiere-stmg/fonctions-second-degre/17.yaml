@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On a $(x-4)(x+1) = x^2-3x-4$. Dans cette expression et dans $2x^2-8$, le coefficient de $x^2$ est strictement positif. Les deux autres paraboles sont tournées vers le bas.

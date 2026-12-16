@@ -7,3 +7,4 @@ choices:
   - $u_6$
 answers:
   - 1
+explanation: Les cinq premiers termes sont $u_0$, $u_1$, $u_2$, $u_3$ et $u_4$. Le cinquième terme est donc celui de rang $4$.

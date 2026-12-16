@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un magasin réalise $20$ % de ses ventes en ligne. Parmi ces ventes, $30$ % sont livrées en point relais. Quel pourcentage de l'ensemble des ventes est réalisé en ligne avec livraison en point relais ?
 answer: '6'
+explanation: On calcule $30$ % de $20$ %. On obtient $0{,}3\times 0{,}2 = 0{,}06$, soit $6$ % de l'ensemble des ventes.

@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Soit $(u_n)$ définie par $u_n = 2n+3$ pour tout entier naturel $n$. Calculer $u_{ {{randint(2, 9)}} }$.
 answer: '{{2*mustaches[0]+3}}'
+explanation: On remplace $n$ par ${{mustaches[0]}}$ dans l'expression de $u_n$. On obtient $u_{ {{mustaches[0]}} } = 2\times {{mustaches[0]}}+3 = {{2*mustaches[0]+3}}$.

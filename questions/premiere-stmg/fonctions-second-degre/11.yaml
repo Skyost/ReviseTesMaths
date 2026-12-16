@@ -7,3 +7,4 @@ choices:
   - $(3x+1)(x-5)$
 answers:
   - 1
+explanation: On utilise la forme $a(x-x_1)(x-x_2)$. On obtient $3(x-(-1))(x-5) = 3(x+1)(x-5)$.

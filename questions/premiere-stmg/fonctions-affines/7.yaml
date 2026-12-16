@@ -7,3 +7,4 @@ choices:
   - $y = 2x+4$
 answers:
   - 1
+explanation: L'équation est de la forme $y = 2x+b$. La droite passe par $A(0\,;-4)$, donc son ordonnée à l'origine vaut $-4$. D'où $y = 2x-4$.

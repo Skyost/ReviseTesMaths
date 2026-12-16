@@ -8,3 +8,4 @@ choices:
   - paire
 answers:
   - 1
+explanation: Une flèche montante indique que les images augmentent lorsque l'on parcourt l'intervalle de gauche à droite.

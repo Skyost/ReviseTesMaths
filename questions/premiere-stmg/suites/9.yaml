@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Soit $(u_n)$ définie pour tout entier $n\ge 6$ par $u_n = \frac{1}{n-5}$. Calculer son premier terme.
 answer: '1'
+explanation: Le premier terme est celui de rang $6$. On a $u_6 = \frac{1}{6-5} = 1$.

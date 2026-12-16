@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Élèves | ? | 43 | 70 |
 answer: '27'
+explanation: Parmi les $70$ élèves, $43$ viennent en bus. Il y a donc $70-43 = 27$ élèves qui viennent à pied.

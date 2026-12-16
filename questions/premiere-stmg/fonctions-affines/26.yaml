@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une fonction linéaire $g$ vérifie $g(3) = 8$. Calculer $g(12)$.
 answer: '32'
+explanation: Comme $g$ est linéaire, les images sont proportionnelles aux antécédents. Or $12 = 4\times 3$. D'où $g(12) = 4\times g(3) = 4\times 8 = 32$.

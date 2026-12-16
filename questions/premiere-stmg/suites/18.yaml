@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Si $v_{n+1} = v_n+4$ et $v_7 = 25$, combien vaut $v_6$ ?
 answer: '21'
+explanation: On a $v_7 = v_6+4$. D'où $v_6 = v_7-4 = 25-4 = 21$.

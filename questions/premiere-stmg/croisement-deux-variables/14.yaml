@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans un tableau croisé de fréquences exprimées sous forme décimale, quelle est la somme de toutes les fréquences hors totaux ?
 answer: '1'
+explanation: En additionnant toutes les fréquences hors totaux, on divise la somme des effectifs par l'effectif total $N$. On obtient $\frac{N}{N} = 1$.

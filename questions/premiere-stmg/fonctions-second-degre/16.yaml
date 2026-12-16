@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Lorsque $a>0$, la fonction $x\mapsto ax^2+bx+c$ admet un minimum sur $\mathbb{R}$.
 answer: true
+explanation: Comme $a>0$, la parabole est tournée vers le haut. L'ordonnée de son sommet est donc le minimum de la fonction.

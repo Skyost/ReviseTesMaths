@@ -8,3 +8,4 @@ choices:
   - l'effectif de $A$ par $100$ dans tous les cas
 answers:
   - 1
+explanation: On rapporte le nombre d'éléments de $A$ à celui de la population de référence $E$. La proportion cherchée est donc $\frac{n_A}{n_E}$.

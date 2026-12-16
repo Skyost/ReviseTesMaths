@@ -3,3 +3,4 @@ category: quick
 type: input
 text: On donne $f(x) = 4x+15$. Calculer $f({{randint(2, 9)}})$.
 answer: '{{4*mustaches[0]+15}}'
+explanation: On remplace $x$ par ${{mustaches[0]}}$ dans l'expression de $f(x)$. On obtient $f({{mustaches[0]}}) = 4\times {{mustaches[0]}}+15 = {{4*mustaches[0]+15}}$.

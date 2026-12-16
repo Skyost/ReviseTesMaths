@@ -7,3 +7,4 @@ choices:
   - $u_1$
 answers:
   - 1
+explanation: Le plus petit entier naturel supérieur ou égal à $3$ est $3$. La suite commence donc par $u_3$.

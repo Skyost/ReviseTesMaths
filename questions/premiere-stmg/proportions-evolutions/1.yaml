@@ -3,3 +3,4 @@ type: input
 text: Une entreprise compte $250$ salariés dont $100$ femmes. Donner la proportion de femmes dans cette entreprise sous forme décimale.
 decimalOnly: true
 answer: 0,4
+explanation: On divise le nombre de femmes par le nombre de salariés de l'entreprise. On obtient $\frac{100}{250} = 0{,}4$.

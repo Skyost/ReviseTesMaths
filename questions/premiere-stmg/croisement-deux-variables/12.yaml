@@ -7,3 +7,4 @@ choices:
   - $N-n_{i,j}$
 answers:
   - 1
+explanation: On divise l'effectif $n_{i,j}$ des individus présentant simultanément les deux valeurs par l'effectif total $N$. On obtient $\frac{n_{i,j}}{N}$.

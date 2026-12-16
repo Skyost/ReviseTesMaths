@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Déterminer l'antécédent de $0$ par la fonction $x\mapsto 5x-40$.
 answer: '8'
+explanation: On résout l'équation $5x-40 = 0$. On obtient $5x = 40$, soit $x = 8$.

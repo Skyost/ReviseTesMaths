@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner l'ordonnée à l'origine de la droite d'équation $y = 3(x-2)$.
 answer: '-6'
+explanation: On remplace $x$ par $0$ dans l'équation de la droite. On obtient $y = 3(0-2) = -6$.

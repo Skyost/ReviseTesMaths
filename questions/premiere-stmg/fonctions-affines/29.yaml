@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une recette est donnée par $R(x) = 35x$. Pour quelle quantité $x$ la recette vaut-elle $700$ € ?
 answer: '20'
+explanation: On cherche $x$ tel que $35x = 700$. D'où $x = 700\div 35 = 20$.

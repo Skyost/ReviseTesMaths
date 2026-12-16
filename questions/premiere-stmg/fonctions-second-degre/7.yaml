@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est le nombre maximal de racines réelles distinctes d'une fonction du second degré ?
 answer: '2'
+explanation: Une parabole coupe l'axe des abscisses en deux points au maximum. Par exemple, la fonction $x\mapsto x^2-1$ admet deux racines, $-1$ et $1$.

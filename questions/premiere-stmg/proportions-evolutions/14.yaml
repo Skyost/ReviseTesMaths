@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un prix passe de $80$ € à $92$ €. Calculer le taux d'évolution en %.
 answer: '15'
+explanation: Le prix a augmenté de $92-80 = 12$ €. On rapporte cette augmentation au prix initial. On obtient $\frac{12}{80} = 0{,}15$, soit une hausse de $15$ %.

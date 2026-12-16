@@ -8,3 +8,4 @@ text: |-
   | Groupe A | 15 | 8 |
   | Groupe B | 12 | 5 |
 answer: '40'
+explanation: Le groupe A compte $15+8 = 23$ personnes et le groupe B en compte $12+5 = 17$. Au total, on a $23+17 = 40$ personnes.

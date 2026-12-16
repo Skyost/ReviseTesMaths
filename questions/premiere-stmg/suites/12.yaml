@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Les expressions $3n+1$ et $2^n$ ne dépendent que de $n$. L'égalité $u_{n+1} = u_n+3$ est une relation de récurrence et $u_0 = 1$ donne seulement le premier terme.

@@ -8,3 +8,4 @@ choices:
   - raison
 answers:
   - 1
+explanation: Dans l'écriture $u_n$, l'indice $n$ donne le rang du terme. Par exemple, $u_5$ est le terme de rang $5$.

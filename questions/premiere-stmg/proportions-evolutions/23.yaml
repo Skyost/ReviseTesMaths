@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est le coefficient multiplicateur global associé à deux baisses successives de $10$ % ?
 answer: 0,81
+explanation: À chaque baisse de $10$ % correspond le coefficient multiplicateur $0{,}9$. Le coefficient multiplicateur global est donc $0{,}9\times 0{,}9 = 0{,}81$.

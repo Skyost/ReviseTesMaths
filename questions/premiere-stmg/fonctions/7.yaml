@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Les crochets sont fermés en $0$ et en $20$. Ces deux nombres appartiennent donc à l'ensemble de définition de $f$, contrairement à $-1$ et à $21$.

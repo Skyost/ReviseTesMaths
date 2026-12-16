@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans une entreprise de $500$ employés, $125$ travaillent à temps partiel. Donner la fréquence marginale du temps partiel en %.
 answer: '25'
+explanation: On rapporte le nombre de salariés à temps partiel à l'effectif total de l'entreprise. On a $\frac{125}{500} = 0{,}25$, soit $25$ %.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Pour quelle valeur de $x$ la fonction $x\mapsto 6x-42$ s'annule-t-elle ?
 answer: '7'
+explanation: On résout $6x-42 = 0$. On a $6x = 42$, d'où $x = 7$.

@@ -8,3 +8,4 @@ text: |-
   | Seconde | 18 | 12 |
   | Première | 14 | 16 |
 answer: '32'
+explanation: On additionne les effectifs de la colonne « Judo ». On obtient $18+14 = 32$ élèves.

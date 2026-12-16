@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un article coûte $60$ € hors taxe. On applique une taxe de $20$ % du prix hors taxe. Donner le prix toutes taxes comprises en euros.
 answer: '72'
+explanation: On a $60\times (1+0{,}2) = 60\times 1{,}2 = 72$. L'article coûte donc $72$ € toutes taxes comprises.

@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | $B(x)$ | $-40$ | 0 | 25 | 35 |
 answer: '25'
+explanation: On se place dans la colonne de $30$ et on lit la valeur de $B(x)$ sur la seconde ligne. On a $B(30) = 25$.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Dans une relation de récurrence, $u_{n+1}$ désigne le terme qui suit $u_n$.
 answer: true
+explanation: Lorsque l'on passe d'un terme au suivant, son rang augmente de $1$. Après le terme de rang $n$ vient donc celui de rang $n+1$.

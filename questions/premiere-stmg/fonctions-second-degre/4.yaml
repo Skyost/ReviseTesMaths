@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On considère $f(x) = 3x^2+2x-7$. Calculer $f(0)$.
 answer: '-7'
+explanation: On a $f(0) = 3\times 0^2+2\times 0-7 = -7$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une hausse de $25$ % est compensée par une baisse de combien de pour cent ?
 answer: '20'
+explanation: Le coefficient multiplicateur associé à la hausse est $1{,}25$. Son inverse vaut $\frac{1}{1{,}25} = 0{,}8 = 1-0{,}2$. Il faut donc appliquer une baisse de $20$ %.

@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer ${{randint(10, 45)}}$ % de $400$.
 answer: '{{4*mustaches[0]}}'
+explanation: Comme $400 = 4\times 100$, prendre ${{mustaches[0]}}$ % de $400$ revient à calculer ${{mustaches[0]}}\times 4 = {{mustaches[0]*4}}$.

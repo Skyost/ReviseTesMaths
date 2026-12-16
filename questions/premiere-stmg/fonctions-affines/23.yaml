@@ -10,3 +10,4 @@ answers:
   - 1
   - 2
   - 3
+explanation: On a $-0+4 = 4$, $-4+4 = 0$ et $-(-1)+4 = 5$. En revanche, pour $x = 3$, on obtient $y = -3+4 = 1$ et non $2$.

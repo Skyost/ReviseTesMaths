@@ -7,3 +7,4 @@ choices:
   - $c\ne 0$
 answers:
   - 1
+explanation: Le terme de degré $2$ est $ax^2$. Si $a = 0$, ce terme disparaît et il reste $bx+c$, qui est l'expression d'une fonction affine.

@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On a $(x-1)(2x+5) = 2x^2+3x-5$. Dans cette expression, comme dans $3x^2-2$, la plus grande puissance de $x$ de coefficient non nul est $2$.

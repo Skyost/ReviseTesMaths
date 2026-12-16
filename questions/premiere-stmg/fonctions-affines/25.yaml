@@ -2,3 +2,4 @@ category: quick
 type: input
 text: La fonction linéaire $f$ vérifie $f(5) = 35$. Donner son coefficient directeur.
 answer: '7'
+explanation: On a $f(x) = ax$. Comme $f(5) = 35$, on a $5a = 35$. D'où $a = 35\div 5 = 7$.

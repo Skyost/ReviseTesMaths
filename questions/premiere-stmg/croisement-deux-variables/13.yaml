@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Sur $200$ personnes interrogées, ${{randint(10, 45)}}$ sont à la fois étudiantes et salariées. Donner la fréquence correspondante en %.
 answer: '{{mustaches[0]/2}}'
+explanation: On divise l'effectif obtenu par $200$, puis on multiplie le résultat par $100$ pour l'exprimer en pourcentage. On obtient $\frac{ {{mustaches[0]}} }{200}\times 100 = \frac{ {{mustaches[0]}} }{2} = {{mustaches[0]/2}}$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une fonction paire définie sur $\mathbb{R}$ vérifie $g(-2) = 9$. Calculer $g(2)$.
 answer: '9'
+explanation: Comme $g$ est paire, deux réels opposés ont la même image. On a donc $g(2) = g(-2) = 9$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une part de marché passe de $18$ % à $15$ %. De combien de points de pourcentage a-t-elle diminué ?
 answer: '3'
+explanation: On soustrait les deux pourcentages. On a $18-15 = 3$. La part de marché a donc diminué de $3$ points de pourcentage.

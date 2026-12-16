@@ -7,3 +7,4 @@ choices:
   - $x\mapsto \frac{1}{x}$
 answers:
   - 1
+explanation: Une fonction affine est définie par $f(x) = ax+b$, où $a$ et $b$ sont deux nombres réels.

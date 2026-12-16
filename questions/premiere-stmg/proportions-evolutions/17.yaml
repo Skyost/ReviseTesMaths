@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le coefficient multiplicateur associé à une baisse de $12$ %.
 answer: 0,88
+explanation: Diminuer une quantité de $12$ %, c'est la multiplier par $1-\frac{12}{100} = 0{,}88$.

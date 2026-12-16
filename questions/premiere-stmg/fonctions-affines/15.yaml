@@ -5,3 +5,4 @@ associations:
   $y = 2x+5$: $5$
   $y = -x$: $0$
   $y = 7x-3$: $-3$
+explanation: Pour $x = 0$, on obtient $y = 5$ avec $y = 2x+5$, $y = 0$ avec $y = -x$ et $y = -3$ avec $y = 7x-3$.
