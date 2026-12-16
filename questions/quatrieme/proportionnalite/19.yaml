@@ -4,6 +4,6 @@ text: |-
   Les produits en croix sont égaux dans ce tableau.
 
   | A | 4 | 10 |
-  | --- | --- | --- |
+  | :---: | :---: | :---: |
   | B | 6 | 15 |
 answer: true

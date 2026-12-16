@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,6 +34,41 @@ Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => Pro
 );
 
 void main() {
+  testWidgets('An eight-column variation table fits in a narrow question', (tester) async {
+    // Use the bundled math fonts. Flutter's test font gives every symbol the same width.
+    await tester.runAsync(() async {
+      final fonts = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
+      for (final font in fonts) {
+        String family = font['family'];
+        if (!family.startsWith('packages/flutter_math_fork/')) {
+          continue;
+        }
+        FontLoader loader = FontLoader(family);
+        for (final face in font['fonts']) {
+          loader.addFont(rootBundle.load(face['asset']));
+        }
+        await loader.load();
+      }
+    });
+    const table = r'''Lire les variations de $f$.
+
+| $x$ | $-3$ |   | $-1$ |   | $2$ |   | $5$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $f(x)$ | $1$ | $\nearrow$ | $6$ | $\searrow$ | $-2$ | $\nearrow$ | $4$ |''';
+    // Match the available width on a 340 px phone after applying the page padding.
+    await tester.pumpWidget(
+      _app(
+        const Center(
+          child: SizedBox(width: 308, child: QuestionTextWidget(text: table)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(Table), findsOneWidget);
+    expect(tester.getSize(find.byType(Table)).width, lessThanOrEqualTo(308));
+    expect(find.descendant(of: find.byType(Table), matching: find.byType(Math)), findsWidgets);
+  });
+
   testWidgets('A standalone comparison sign renders as math', (tester) async {
     await tester.pumpWidget(_app(const QuestionTextWidget(text: r'$<$')));
     expect(find.byType(Math), findsWidgets);

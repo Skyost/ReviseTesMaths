@@ -4,7 +4,7 @@ text: |-
   On considère la fonction $f$ dont voici un tableau de valeurs.
 
   | $x$ | $-1$ | $0$ | $2$ | $4$ |
-  | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ | $2$ | $4$ | $-3$ | $1$ |
 
   Calculer $f(-1)+f(2)\times f(4)$.

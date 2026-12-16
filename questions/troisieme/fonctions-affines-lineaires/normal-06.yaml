@@ -4,7 +4,7 @@ text: |-
   Voici un tableau de valeurs d'une fonction affine $f$.
 
   | $x$ | 2 | 5 | 8 |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | $f(x)$ | 9 | 3 | ? |
 
   Calculer $f(8)$.

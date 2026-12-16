@@ -4,6 +4,6 @@ text: |-
   Calculer l'étendue de cette série.
 
   | Valeur | 14 | 17 | 25 |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Effectif | 3 | 12 | 1 |
 answer: '11'

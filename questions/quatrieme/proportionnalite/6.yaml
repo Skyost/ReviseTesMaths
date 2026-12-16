@@ -4,6 +4,6 @@ text: |-
   Quelle valeur empêche ce tableau d'être un tableau de proportionnalité ?
 
   | Nombre | 1 | 3 | 5 | 7 |
-  | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: |
   | Prix (€) | 4 | 12 | 21 | 28 |
 answer: '21'

@@ -4,6 +4,6 @@ text: |-
   Donner le coefficient de proportionnalité permettant de passer de la première ligne à la seconde.
 
   | Masse (kg) | 2 | 5 | 7 |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Prix (€) | 6 | 15 | 21 |
 answer: '3'

@@ -4,6 +4,6 @@ text: |-
   Donner l'effectif total de cette série.
 
   | Note | 8 | 10 | 12 |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Effectif | 3 | 7 | 5 |
 answer: '15'

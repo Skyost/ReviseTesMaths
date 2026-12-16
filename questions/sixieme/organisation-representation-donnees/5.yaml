@@ -4,6 +4,6 @@ text: |-
   Combien de livres a-t-on empruntés mardi ?
 
   | Jour | Lun. | Mar. | Mer. |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Livres | 12 | 18 | 15 |
 answer: '18'

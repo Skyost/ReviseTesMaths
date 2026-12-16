@@ -4,7 +4,7 @@ text: |-
   On donne les nombres de livres lus par les élèves d'un groupe.
 
   | Livres | 0 | 1 | 2 | 3 |
-  | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 2 | 4 | 5 | 2 |
 
   Déterminer la médiane de cette série.

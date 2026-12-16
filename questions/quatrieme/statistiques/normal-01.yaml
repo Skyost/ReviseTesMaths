@@ -4,7 +4,7 @@ text: |-
   On a relevé le nombre d'absences par élève dans une classe.
 
   | Absences | 0 | 1 | 2 | 3 |
-  | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 8 | 7 | 4 | 1 |
 
   Déterminer le nombre moyen d'absences par élève.

@@ -4,7 +4,7 @@ text: |-
   Voici les résultats d'une interrogation.
 
   | Note | 8 | 12 | 16 |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Effectif | 2 | 5 | 3 |
 
   Calculer la moyenne de la classe.

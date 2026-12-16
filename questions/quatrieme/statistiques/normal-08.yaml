@@ -4,7 +4,7 @@ text: |-
   Compléter le tableau suivant sachant que $40$ % des élèves ont choisi le tennis.
 
   | Sport | Tennis | Judo | Danse |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Effectif | ? | 9 | 6 |
 
   Combien d'élèves ont choisi le tennis ?

@@ -4,7 +4,7 @@ text: |-
   Le tableau donne les horaires de trois trains.
 
   | Train | Départ | Arrivée |
-  | --- | --- | --- |
+  | :---: | :---: | :---: |
   | A | 8 h 10 | 8 h 55 |
   | B | 8 h 25 | 9 h 02 |
   | C | 8 h 35 | 9 h 15 |

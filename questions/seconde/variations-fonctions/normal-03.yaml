@@ -4,7 +4,7 @@ text: |-
   On considère ce tableau de variations.
 
   | $x$ | $-3$ |   | $-1$ |   | $2$ |   | $5$ |
-  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ | $1$ | $\nearrow$ | $6$ | $\searrow$ | $-2$ | $\nearrow$ | $4$ |
 
   Calculer la différence entre le maximum et le minimum de $f$ sur $[-3\,;5]$.

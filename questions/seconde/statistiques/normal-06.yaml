@@ -4,7 +4,7 @@ text: |-
   Calculer l'écart type de cette série. Arrondir au dixième.
 
   | Valeur | 5 | 8 | 11 |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Effectif | 2 | 5 | 2 |
 answer: '2'
 explanation: La moyenne est $8$. La moyenne pondérée des carrés des écarts vaut $\frac{2\times 9+5\times 0+2\times 9}{9} = 4$. L'écart type vaut donc $\sqrt{4} = 2$.

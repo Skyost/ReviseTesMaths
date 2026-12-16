@@ -4,7 +4,7 @@ text: |-
   Voici les résultats d'une enquête.
 
   | Activité | Club A | Club B |
-  | --- | --- | --- |
+  | :---: | :---: | :---: |
   | Filles | 18 | 12 |
   | Garçons | 7 | 13 |
 

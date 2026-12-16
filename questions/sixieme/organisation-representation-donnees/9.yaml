@@ -4,7 +4,7 @@ text: |-
   Combien y a-t-il de filles en $6$e A ?
 
   | Classe | Filles | Garçons |
-  | --- | --- | --- |
+  | :---: | :---: | :---: |
   | 6e A | 13 | 11 |
   | 6e B | 10 | 15 |
 answer: '13'

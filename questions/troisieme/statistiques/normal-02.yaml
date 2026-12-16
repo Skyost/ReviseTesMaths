@@ -4,7 +4,7 @@ text: |-
   Voici les distances parcourues par $35$ sportifs.
 
   | Distance (km) | 3 | 5 | 7 | 10 |
-  | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 4 | 13 | 12 | 6 |
 
   Donner la distance médiane en km.

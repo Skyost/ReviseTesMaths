@@ -35,6 +35,16 @@ class QuestionTextWidget extends StatelessWidget {
       textAlign: textAlign,
       useDollarSignsForLatex: true,
       style: textColor == null ? null : context.theme.typography.body.md.copyWith(color: textColor),
+      // Let each column take only the space needed by its numbers and arrows.
+      // Longer tables remain scrollable without splitting signs from their values.
+      styleSheet: GptMarkdownStyleSheet(
+        table: TableStyle(
+          borderColor: context.theme.colors.mutedForeground,
+          headerBackground: context.theme.colors.muted,
+          cellPadding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+          columnWidth: const IntrinsicColumnWidth(),
+        ),
+      ),
       inlineLatexBuilder: (formula) => formula.asWidgetSpan(_buildFormula(formula.context, formula.tex, formula.style)),
       blockLatexBuilder: (formula) => _buildFormula(formula.context, formula.tex, formula.style),
     );
@@ -60,9 +70,10 @@ class QuestionTextWidget extends StatelessWidget {
           for (int i = 0; i < parts.length; i++) ...[
             if (i > 0) const TextSpan(text: ' '),
             WidgetSpan(
-              baseline: TextBaseline.alphabetic,
-              alignment: PlaceholderAlignment.baseline,
-              child: parts[i],
+              // flutter_math cannot measure a dry baseline during table layout.
+              // Allow for rounding when a cell is slightly narrower than its formula.
+              alignment: PlaceholderAlignment.middle,
+              child: FittedBox(fit: BoxFit.scaleDown, child: parts[i]),
             ),
           ],
         ],

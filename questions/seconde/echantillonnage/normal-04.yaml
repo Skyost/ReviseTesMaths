@@ -4,7 +4,7 @@ text: |-
   On réalise deux échantillons dans les mêmes conditions.
 
   | Échantillon | A | B |
-  | --- | --- | --- |
+  | :---: | :---: | :---: |
   | Taille | 200 | 800 |
   | Fréquence | 0,4 | 0,5 |
 

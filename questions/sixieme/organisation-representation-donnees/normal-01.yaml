@@ -4,7 +4,7 @@ text: |-
   Voici le nombre d'élèves inscrits à deux activités. Chaque élève ne pratique qu'une activité.
 
   | Classe | Judo | Danse |
-  | --- | --- | --- |
+  | :---: | :---: | :---: |
   | 6e A | 8 | 7 |
   | 6e B | 6 | 9 |
 

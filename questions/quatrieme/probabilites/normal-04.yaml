@@ -4,7 +4,7 @@ text: |-
   Une roue a quatre secteurs de couleurs différentes. Voici les probabilités d'obtenir chaque couleur.
 
   | Couleur | Bleu | Vert | Jaune | Rouge |
-  | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: |
   | Probabilité | 0,2 | 0,35 | ? | 0,15 |
 
   Donner la probabilité d'obtenir du jaune ou du rouge.

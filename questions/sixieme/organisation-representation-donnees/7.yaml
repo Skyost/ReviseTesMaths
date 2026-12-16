@@ -4,6 +4,6 @@ text: |-
   Donner le nombre total de vélos.
 
   | Couleur | Bleu | Rouge | Vert |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Vélos | 7 | 8 | 5 |
 answer: '20'

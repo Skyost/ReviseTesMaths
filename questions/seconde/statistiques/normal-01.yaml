@@ -4,7 +4,7 @@ text: |-
   Voici les notes obtenues par un groupe.
 
   | Note | 8 | 11 | 14 | 17 |
-  | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 2 | 4 | 3 | 1 |
 
   Calculer la moyenne pondérée de cette série.

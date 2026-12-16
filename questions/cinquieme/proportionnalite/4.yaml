@@ -4,6 +4,6 @@ text: |-
   Quelle valeur manque-t-il dans ce tableau de proportionnalité ?
 
   | Temps (h) | 2 | 3 | 5 |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Distance (km) | 14 | 21 | ? |
 answer: '35'

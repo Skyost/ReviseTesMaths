@@ -4,7 +4,7 @@ text: |-
   On a lancé un dé $120$ fois.
 
   | Face | 1 | 2 | 3 | 4 | 5 | 6 |
-  | --- | --- | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 18 | 22 | 16 | 24 | 21 | 19 |
 
   Donner la fréquence d'apparition d'un nombre strictement inférieur à $3$, sous forme de fraction irréductible.

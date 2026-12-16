@@ -4,7 +4,7 @@ text: |-
   Le tableau donne le nombre de livres lus par trois élèves en deux mois.
 
   | Élève | Mars | Avril |
-  | --- | --- | --- |
+  | :---: | :---: | :---: |
   | Lisa | 4 | 6 |
   | Mehdi | 7 | 2 |
   | Jules | 5 | 3 |

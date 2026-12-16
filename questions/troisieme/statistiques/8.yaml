@@ -4,6 +4,6 @@ text: |-
   Quel est le diviseur à utiliser pour calculer la moyenne pondérée de cette série ?
 
   | Valeur | 2 | 3 | 4 |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Effectif | 5 | 6 | 9 |
 answer: '20'

@@ -4,7 +4,7 @@ text: |-
   Lors d'une course, on relève la distance parcourue depuis le départ.
 
   | Durée (min) | 5 | 10 | 15 |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Distance (m) | 800 | 1 500 | 2 100 |
 
   Quelle distance, en m, a été parcourue entre la cinquième et la quinzième minute ?

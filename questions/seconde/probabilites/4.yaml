@@ -4,7 +4,7 @@ text: |-
   Une loi de probabilité est donnée par ce tableau.
 
   | Issue | A | B | C |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Probabilité | 0,28 | 0,5 | ? |
 
   Déterminer la probabilité manquante.

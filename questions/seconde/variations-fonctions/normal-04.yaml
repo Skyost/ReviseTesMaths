@@ -4,7 +4,7 @@ text: |-
   Voici le tableau de variations de $f$.
 
   | $x$ | $-2$ |   | $1$ |   | $4$ |
-  | --- | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ | $-5$ | $\nearrow$ | $3$ | $\searrow$ | $1$ |
 
   Quelles comparaisons peut-on en déduire ?

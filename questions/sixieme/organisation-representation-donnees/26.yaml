@@ -4,7 +4,7 @@ text: |-
   Quelle température a-t-on relevée à $14$ h ?
 
   | Heure | 8 h | 14 h | 20 h |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Température | 9 °C | 16 °C | 11 °C |
 choices:
   - $16$ °C

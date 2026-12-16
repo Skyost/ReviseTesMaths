@@ -4,7 +4,7 @@ text: |-
   Sur quel intervalle la fonction $h$ est-elle décroissante ?
 
   | $x$ | $0$ |   | $3$ |   | $7$ |
-  | --- | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: | :---: |
   | $h(x)$ | $-1$ | $\nearrow$ | $4$ | $\searrow$ | $2$ |
 choices:
   - $[3\,;7]$

@@ -4,7 +4,7 @@ text: |-
   On considère les résultats d'une collecte.
 
   | Classe | Papier (kg) | Carton (kg) |
-  | --- | --- | --- |
+  | :---: | :---: | :---: |
   | 6e A | 32 | 18 |
   | 6e B | 26 | 29 |
 

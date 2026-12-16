@@ -4,7 +4,7 @@ text: |-
   À quelle couleur correspond la plus grande probabilité lors d'un tirage au hasard ?
 
   | Couleur | Vert | Bleu | Rouge |
-  | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: |
   | Boules | 7 | 12 | 9 |
 choices:
   - Bleu

@@ -4,6 +4,6 @@ text: |-
   Compléter ce tableau de proportionnalité.
 
   | Nombre | 4 | 8 |
-  | --- | --- | --- |
+  | :---: | :---: | :---: |
   | Prix (€) | 7 | ? |
 answer: '14'

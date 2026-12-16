@@ -1,10 +1,10 @@
 category: normal
 type: input
 text: |-
-  Les durées de $40$ trajets ont été regroupées en classes.
+  Les durées de $40$ trajets ont été regroupées en classes. Les durées sont données en minutes.
 
-  | Durée (min) | 0 à moins de 10 | 10 à moins de 20 | 20 à moins de 30 |
-  | --- | --- | --- | --- |
+  | Durée | [0 ; 10[ | [10 ; 20[ | [20 ; 30[ |
+  | :---: | :---: | :---: | :---: |
   | Effectif | 8 | 22 | 10 |
 
   Quel pourcentage des trajets durent au moins $10$ min ?

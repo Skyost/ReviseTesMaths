@@ -4,6 +4,6 @@ text: |-
   Quelle valeur a le plus grand effectif ?
 
   | Valeur | 5 | 7 | 9 | 11 |
-  | --- | --- | --- | --- | --- |
+  | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 3 | 6 | 8 | 2 |
 answer: '9'
