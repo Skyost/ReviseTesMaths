@@ -3,7 +3,7 @@ import { site } from '~/site/meta'
 
 const title = 'Conditions d’utilisation'
 const description = 'Les conditions d’utilisation de l’application Révise tes maths, du mini-quiz et des ressources pédagogiques.'
-useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
+usePageHead({ title, description })
 </script>
 
 <template>

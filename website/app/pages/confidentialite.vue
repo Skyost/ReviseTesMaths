@@ -3,7 +3,7 @@ import { site } from '~/site/meta'
 
 const title = 'Politique de confidentialité'
 const description = 'Quelles données restent sur ton appareil et quelles informations circulent quand tu visites le site ou télécharges une classe.'
-useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
+usePageHead({ title, description })
 </script>
 
 <template>

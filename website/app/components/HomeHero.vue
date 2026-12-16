@@ -9,8 +9,8 @@
           Révise tes <span>maths&#8239;!</span>
         </h1>
         <p>
-          Des quiz corrigés, du calcul mental et des automatismes pour t’entraîner de la
-          <strong>6<sup>e</sup> à la 1<sup>re</sup>&nbsp;STMG</strong>, même hors ligne.
+          Des quiz corrigés, du calcul mental et des automatismes pour t’entraîner du
+          <strong>collège au lycée</strong>, même hors ligne.
         </p>
         <div class="links">
           <a
@@ -38,7 +38,7 @@
       <div class="art">
         <div class="phone">
           <img
-            src="/images/chapitres.webp"
+            src="/images/screenshots/chapitres.webp"
             alt="Accueil de Révise tes maths en cinquième avec les chapitres et les scores."
             width="1170"
             height="2412"

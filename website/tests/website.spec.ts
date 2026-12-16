@@ -19,7 +19,6 @@ test('the generated page loads its fonts, icons and captures locally', async ({ 
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
   await expect(page.locator('h1')).toHaveText(/Révise tes maths/)
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', domain + '/')
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', domain + '/images/partage.png')
   await expect(page.locator('nav .vue-icon')).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
   const fonts = await page.evaluate(() => [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family))
@@ -45,12 +44,42 @@ test('the generated page loads its fonts, icons and captures locally', async ({ 
   for (const [index, image] of ['niveaux', 'chapitres', 'choix', 'bilan', 'correction', 'mental'].entries()) {
     await choices.nth(index).click()
     await expect(choices.nth(index)).toHaveAttribute('aria-pressed', 'true')
-    await expect(capture).toHaveAttribute('href', `/images/${image}.webp`)
-    await expect(capture.locator('img')).toHaveAttribute('src', `/images/${image}.webp`)
+    await expect(capture).toHaveAttribute('href', `/images/screenshots/${image}.webp`)
+    await expect(capture.locator('img')).toHaveAttribute('src', `/images/screenshots/${image}.webp`)
     await expect(capture.locator('img')).toHaveJSProperty('naturalWidth', 1170)
     await expect(gallery.getByRole('heading', { level: 3 })).toHaveCount(2)
   }
   expect(issues).toEqual([])
+})
+
+test('social cards are available without JavaScript and reference correctly sized images', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false })
+  for (const [path, title] of [
+    ['/', 'Révise tes maths !'],
+    ['/conditions/', 'Conditions d’utilisation | Révise tes maths'],
+    ['/confidentialite/', 'Politique de confidentialité | Révise tes maths']
+  ] as const) {
+    await page.goto(path)
+    await expect(page).toHaveTitle(title)
+    const description = await page.locator('meta[name="description"]').getAttribute('content')
+    expect(description).toBeTruthy()
+    for (const [attribute, prefix, image] of [
+      ['property', 'og', 'open-graph.png'],
+      ['name', 'twitter', 'x.png']
+    ]) {
+      const meta = (key: string) => page.locator(`meta[${attribute}="${prefix}:${key}"]`)
+      await expect(meta('title')).toHaveAttribute('content', title)
+      await expect(meta('description')).toHaveAttribute('content', description!)
+      await expect(meta('url')).toHaveAttribute('content', domain + path)
+      await expect(meta('image')).toHaveAttribute('content', `${domain}/images/social/${image}`)
+      await expect(meta('image:alt')).toHaveAttribute('content', /Révise tes maths/)
+    }
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
+  }
+  await page.setContent('<img src="/images/social/open-graph.png" alt=""><img src="/images/social/x.png" alt="">')
+  const sizes = await page.evaluate(() => Array.from(document.images, image => [image.naturalWidth, image.naturalHeight]))
+  expect(sizes).toEqual([[1200, 630], [1200, 600]])
+  await page.close()
 })
 
 test('the mobile menu, FAQ and gallery work with a narrow viewport', async ({ page }) => {
@@ -78,7 +107,7 @@ test('the mobile menu, FAQ and gallery work with a narrow viewport', async ({ pa
   await next.click()
   await next.click()
   const trigger = gallery.getByRole('link', { name: /Agrandir/ })
-  await expect(trigger).toHaveAttribute('href', '/images/chapitres.webp')
+  await expect(trigger).toHaveAttribute('href', '/images/screenshots/chapitres.webp')
   await trigger.click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
@@ -127,7 +156,9 @@ test('links between the site and legal pages keep the right title and canonical 
   await expect(page).toHaveTitle(/Politique de confidentialité/)
   await expect(canonical).toHaveAttribute('href', domain + '/confidentialite/')
   await page.getByText('Retour à l’accueil').click()
-  await expect(page).toHaveTitle(/Quiz de maths/)
+  await expect(page).toHaveTitle('Révise tes maths !')
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Révise tes maths !')
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Révise tes maths !')
   await expect(canonical).toHaveAttribute('href', domain + '/')
   await page.locator('#quiz').getByText('17 h 15', { exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Bonne réponse')

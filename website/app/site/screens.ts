@@ -5,7 +5,7 @@
  */
 export const screens = [
   {
-    image: '/images/niveaux.webp',
+    image: '/images/screenshots/niveaux.webp',
     title: 'Ta classe',
     icon: 'lucide:graduation-cap',
     alt: 'Sélection de la classe avec 16 chapitres en sixième et 14 en cinquième.',
@@ -25,7 +25,7 @@ export const screens = [
     ]
   },
   {
-    image: '/images/chapitres.webp',
+    image: '/images/screenshots/chapitres.webp',
     title: 'Les chapitres',
     icon: 'lucide:book-open',
     alt: 'Liste des chapitres de cinquième avec une pastille verte à côté de Proportionnalité.',
@@ -45,7 +45,7 @@ export const screens = [
     ]
   },
   {
-    image: '/images/choix.webp',
+    image: '/images/screenshots/choix.webp',
     title: 'Les questions',
     icon: 'lucide:list-checks',
     alt: 'Question chronométrée sur la proportionnalité, avec une réponse cochée parmi trois propositions.',
@@ -65,7 +65,7 @@ export const screens = [
     ]
   },
   {
-    image: '/images/bilan.webp',
+    image: '/images/screenshots/bilan.webp',
     title: 'Le bilan',
     icon: 'lucide:trophy',
     alt: 'Fin de la série avec quatre bonnes réponses sur cinq en 27 secondes.',
@@ -85,7 +85,7 @@ export const screens = [
     ]
   },
   {
-    image: '/images/correction.webp',
+    image: '/images/screenshots/correction.webp',
     title: 'Les corrections',
     icon: 'lucide:pen-line',
     alt: 'Correction détaillée d’un calcul de réduction de 20 % sur un article à 60 €.',
@@ -105,7 +105,7 @@ export const screens = [
     ]
   },
   {
-    image: '/images/mental.webp',
+    image: '/images/screenshots/mental.webp',
     title: 'Le calcul mental',
     icon: 'lucide:calculator',
     alt: 'Choix des opérations, de la taille des nombres, des décimaux, des calculs enchaînés et du chronomètre.',
