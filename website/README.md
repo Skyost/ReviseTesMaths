@@ -1,0 +1,93 @@
+[Révise tes maths](../README.md) / [Application](../app/README.md) · [Questions](../questions/README.md) · **Site web**
+
+<img align="right" src="public/images/icone.png" width="82" alt="">
+
+# Le site de Révise tes maths
+
+[**Visiter le site**](https://revise.mes-cours-de-maths.fr/) · [Galerie](https://revise.mes-cours-de-maths.fr/#captures) · [Mini-quiz](https://revise.mes-cours-de-maths.fr/#quiz) · [API des classes](https://revise.mes-cours-de-maths.fr/api/v1/index.json)
+
+Le site présente l’application et propose trois questions à essayer dans le navigateur. Le même domaine sert les fichiers JSON que l’application télécharge pour les révisions hors ligne.
+
+[![Publication du site et des questions](https://github.com/Skyost/ReviseTesMaths/actions/workflows/website.yml/badge.svg?branch=main)](https://github.com/Skyost/ReviseTesMaths/actions/workflows/website.yml)
+
+## Lancer le site
+
+Utilise **Node.js 24** (à partir de 24.15) et **pnpm 12.28.0** pour suivre la configuration de GitHub Actions. Les autres versions compatibles de Node.js figurent dans [`package.json`](package.json).
+
+Depuis la racine du dépôt, lance le serveur de développement.
+
+```sh
+cd website
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Ouvre l’adresse affichée par Nuxt, généralement [localhost:3000](http://localhost:3000/). Garde le dossier [`questions/`](../questions/README.md) à côté de `website/`, même si tu travailles uniquement sur le site.
+
+## Les deux chemins d’une question
+
+| | Mini-quiz du site | Banque de l’application |
+| --- | --- | --- |
+| Source | Trois exercices sélectionnés dans [`data/quiz.ts`](data/quiz.ts) | Tous les exercices du dossier [`questions/`](../questions/) |
+| Lecture | Nuxt lit les YAML au chargement de sa configuration | Le [compilateur Dart](../questions/bin/compile_questions.dart) génère les fichiers JSON |
+| Résultat | [Quiz interactif](app/components/MiniQuiz.vue) intégré à la page d’accueil | `public/api/v1/`, copié dans le site statique |
+| Après modification | Relance `pnpm dev` ou `pnpm generate` | Recompile les questions avant de générer le site |
+
+### Changer un exercice du mini-quiz
+
+1. Choisis une question `choice` avec **une seule bonne réponse**, comme [cet exercice sur les durées](../questions/sixieme/espace-temps/27.yaml). L’énoncé, les propositions et le corrigé doivent se lire sans figure ni moteur de formules. Le site retire les délimiteurs `$` autour des nombres.
+2. Dans [`data/quiz.ts`](data/quiz.ts), remplace une entrée de `examples` par son chemin relatif à `questions/`, sans extension. Par exemple, `sixieme/espace-temps/27`.
+3. Vérifie la correction, le score et le bouton pour recommencer. Adapte les [tests du quiz](tests/website.spec.ts) si les réponses attendues ont changé.
+
+### Servir aussi l’API en local
+
+Le site et le mini-quiz fonctionnent avec Node.js et pnpm seuls. Pour reproduire la publication complète, installe aussi **Dart 3.14 ou plus récent**. Depuis `website/`, exécute ce bloc dans un second terminal.
+
+```sh
+(
+  cd ../questions &&
+  dart pub get --enforce-lockfile &&
+  dart analyze --fatal-infos &&
+  dart run bin/compile_questions.dart
+)
+```
+
+Avec le serveur de développement en cours d’exécution, ouvre [l’index local](http://localhost:3000/api/v1/index.json) ou [la classe de sixième](http://localhost:3000/api/v1/sixieme/bundle.json). Le dossier `public/api/` est généré et ignoré par Git.
+
+## Modifier une page
+
+| Élément | Sources |
+| --- | --- |
+| Présentation et FAQ | [Accueil](app/pages/index.vue) · [En-tête de la page](app/components/HomeHero.vue) · [Fonctionnalités](app/components/AppFeatures.vue) |
+| Captures et annotations | [Galerie](app/components/AppGallery.vue) · [Écrans, textes et coordonnées](app/site/screens.ts) · [Affichage d’un écran](app/components/GalleryScreen.vue) |
+| Navigation et mentions | [Menu](app/components/SiteHeader.vue) · [Pied de page](app/components/SiteFooter.vue) · [Confidentialité](app/pages/confidentialite.vue) · [Conditions](app/pages/conditions.vue) |
+| Couleurs, polices et icônes | [Styles SCSS](app/assets/app.scss) · [Configuration Nuxt](nuxt.config.ts) · [Licences](public/licenses/) |
+| Nom du site, description et liens publics | [Métadonnées du site](app/site/meta.ts) |
+
+Les annotations de la galerie ciblent des points de l’écran en pourcentage de sa largeur et de sa hauteur. Après avoir remplacé une capture, vérifie la position des flèches sur ordinateur et la lisibilité des notes sur téléphone.
+
+## Vérifier la version statique
+
+Depuis `website/`, lance les contrôles sur le site généré.
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm generate
+pnpm exec playwright install chromium
+pnpm test
+```
+
+[Playwright](playwright.config.ts) démarre son propre serveur sur le port `4398`. Les [tests](tests/website.spec.ts) parcourent notamment la galerie, le mini-quiz et les pages légales. Ils vérifient aussi le chargement local des polices et des images.
+
+> [!TIP]
+> `pnpm preview` sert les fichiers de `.output/public/`. Si une modification apparaît en développement mais pas dans la prévisualisation, relance `pnpm generate` avant de refaire le test.
+
+## Publication sur GitHub Pages
+
+Le [workflow GitHub Actions](../.github/workflows/website.yml) surveille `questions/`, `website/` et le fichier du workflow.
+
+- **Pull request vers `main`** — compilation des questions, vérification du site, génération statique et tests Playwright.
+- **Push sur `main` ou lancement manuel depuis `main`** — après ces contrôles, publication de `website/.output/public/` sur GitHub Pages.
+
+Avant la publication, le workflow compare les deux copies de l’API et vérifie [`CNAME`](public/CNAME) et [`.nojekyll`](public/.nojekyll). La source Pages du dépôt est **GitHub Actions**. Le domaine personnalisé est `revise.mes-cours-de-maths.fr`.

@@ -1,0 +1,143 @@
+[Révise tes maths](../README.md) / [Application](../app/README.md) · **Questions** · [Site web](../website/README.md)
+
+<img align="right" src="../app/assets/images/checkmark.svg" width="92" alt="">
+
+# La banque de questions
+
+**3 200 questions corrigées · 80 chapitres · 6 classes**
+
+Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliquer une étape de calcul, retrouve le chapitre et modifie ce fichier.
+
+[Écrire une question](#écrire-une-question) · [Faire varier les nombres](#faire-varier-les-nombres) · [Ajouter une figure](#ajouter-une-figure) · [Compiler et vérifier](#compiler-et-vérifier)
+
+## Trouver un chapitre
+
+| Classe | Chapitres | Questions | Exemple |
+| --- | ---: | ---: | --- |
+| [Sixième](sixieme/) | 16 | 640 | [Calculer une heure d’arrivée](sixieme/espace-temps/27.yaml) |
+| [Cinquième](cinquieme/) | 14 | 560 | [Évaluer une expression](cinquieme/calcul-litteral/15.yaml) |
+| [Quatrième](quatrieme/) | 10 | 400 | [Associer fractions et pourcentages](quatrieme/probabilites/15.yaml) |
+| [Troisième](troisieme/) | 11 | 440 | [Lire des antécédents sur un graphique](troisieme/fonctions/29.yaml) |
+| [Seconde](seconde/) | 16 | 640 | [Factoriser une expression](seconde/calcul-litteral-equations/1.yaml) |
+| [Première STMG](premiere-stmg/) | 13 | 520 | [Compenser une hausse de prix](premiere-stmg/proportions-evolutions/27.yaml) |
+
+Pour retrouver une question à partir d’une capture, cherche quelques mots de l’énoncé dans le dossier de la classe. Si les nombres changent, choisis un extrait sans valeur numérique.
+
+Le chapitre [Calcul littéral et équations](seconde/calcul-litteral-equations/) illustre l’organisation des sources.
+
+```text
+seconde/
+├── grade.yaml                       Classe, nom abrégé et ordre
+└── calcul-litteral-equations/
+    ├── chapter.yaml                 Chapitre, icône et ordre
+    ├── 1.yaml                       Question rapide
+    └── normal-01.yaml               Question normale
+```
+
+Les noms des dossiers et des fichiers servent d’identifiants dans l’API. Conserve-les quand tu corriges un exercice. Pour une nouvelle question, choisis un nom libre et évite `index.yaml`, réservé au compilateur. Le champ facultatif `order` de [`grade.yaml`](seconde/grade.yaml) et de [`chapter.yaml`](seconde/calcul-litteral-equations/chapter.yaml) fixe l’ordre d’affichage.
+
+## Écrire une question
+
+Voici [une question de quatrième](quatrieme/nombres-relatifs/10.yaml) sur le signe d’un produit.
+
+```yaml
+category: quick
+type: choice
+text: Quel est le signe d'un produit de cinq facteurs strictement négatifs ?
+choices:
+  - Négatif
+  - Positif
+  - Nul
+answers:
+  - 1
+explanation: On peut regrouper quatre des facteurs négatifs deux par deux. Il reste alors un facteur négatif, donc le produit est négatif.
+```
+
+- **Catégorie.** Une question `quick` vérifie le cours ou une application immédiate. Une question `normal` demande davantage de raisonnement. Chaque chapitre contient 30 rapides et 10 normales. Une série mixte de dix questions en tire cinq de chaque catégorie.
+- **Énoncé.** Écris les formules en LaTeX entre deux signes `$`. En YAML, les guillemets simples préservent les barres obliques inverses de `\frac` ou `\times`. Pour un [tableau de valeurs](premiere-stmg/fonctions-affines/normal-03.yaml), utilise un bloc multiligne `|-`.
+- **Correction.** Dans `explanation`, donne le raisonnement qui permet de retrouver la réponse. Les propositions sont mélangées à l’écran. Nomme donc la réponse (« négatif ») plutôt que sa position (« le premier choix »).
+
+### Choisir le type de réponse
+
+| Exemple | Champs à renseigner |
+| --- | --- |
+| [Choix unique ou multiple](premiere-stmg/proportions-evolutions/30.yaml) | `type: choice`, au moins deux propositions distinctes dans `choices` et les indices des bonnes réponses dans `answers`. La numérotation commence à **1**. |
+| [Phrase à compléter](seconde/echantillonnage/25.yaml) | `type: choice` et `fillBlank: true`. Marque un seul trou avec `…` ou `\dots` dans une formule et indique une seule bonne réponse. |
+| [Associations](quatrieme/probabilites/15.yaml) | `type: association`. Dans `associations`, relie chaque élément à une réponse distincte. Prévois au moins deux paires. |
+| [Réponse à saisir](quatrieme/probabilites/20.yaml) | `type: input` et `answer`. Pour les nombres, `0,3`, `0.3` et `3/10` sont équivalents. Ajoute `decimalOnly: true` pour exclure les fractions. |
+| [Vrai ou faux](premiere-stmg/loi-bernoulli/29.yaml) | `type: yesNo` avec `answer: true` ou `answer: false`. |
+
+## Faire varier les nombres
+
+Dans [cet exercice de cinquième](cinquieme/calcul-litteral/15.yaml), l’application tire une valeur de *x* à chaque présentation. Si elle tire 7, l’élève doit saisir 49 et le corrigé reprend le même 7.
+
+```yaml
+version: 2
+category: quick
+type: input
+text: Calculer $x^2$ pour $x = {{randint(4, 12)}}$.
+answer: '{{mustaches[0]*mustaches[0]}}'
+explanation: On remplace $x$ par ${{mustaches[0]}}$. On obtient ${{mustaches[0]}}^2 = {{mustaches[0]}}\times {{mustaches[0]}} = {{mustaches[0]*mustaches[0]}}$.
+```
+
+`randint(4, 12)` inclut les deux bornes. Les résultats des expressions de l’énoncé sont mémorisés dans leur ordre d’apparition, à partir de `mustaches[0]`. Pour tirer un autre entier en excluant les précédents, utilise `{{randint(4, 12, mustaches)}}`.
+
+Vérifie les deux bornes et les cas où deux propositions pourraient devenir identiques. Le [moteur de l’application](../app/lib/model/pedagogy/questions/context.dart) évalue les expressions au moment du tirage.
+
+## Ajouter une figure
+
+Dans [cet exercice de troisième](troisieme/fonctions/29.yaml), l’élève cherche les antécédents de zéro par lecture graphique.
+
+<p align="center">
+  <img src="troisieme/fonctions/antecedents.svg" width="330" alt="La ligne brisée passe par les points (−5, 2), (−3, 0), (−2, −2), (0, 2), (2, 2), (4, 0) et (5, −2).">
+</p>
+
+Place [le SVG](troisieme/fonctions/antecedents.svg) dans le dossier du chapitre et ajoute le bloc `figure` à la question.
+
+```yaml
+figure:
+  file: antecedents.svg
+  description: Sur la courbe, de gauche à droite, on relève les points de coordonnées (−5 ; 2), (−3 ; 0), (−2 ; −2), (0 ; 2), (2 ; 2), (4 ; 0) et (5 ; −2). Ils sont reliés par des segments.
+```
+
+Utilise un nom composé de lettres minuscules sans accent, de chiffres, de tirets ou de traits de soulignement, suivi de `.svg`. Décris les données nécessaires pour résoudre l’exercice avec un lecteur d’écran, sans dévoiler la réponse. Le compilateur attribue la version 3 à la question et y intègre la figure pour la consultation hors ligne.
+
+## Compiler et vérifier
+
+Avec **Dart 3.14 ou plus récent**, depuis la racine du dépôt, lance les mêmes contrôles que GitHub Actions.
+
+```sh
+cd questions
+dart pub get --enforce-lockfile
+dart analyze --fatal-infos
+dart run bin/compile_questions.dart
+```
+
+Le [compilateur](bin/compile_questions.dart) signale notamment les énoncés en double dans un chapitre, les indices invalides et les figures manquantes. Après validation, il remplace `website/public/api/v1/`. Seules les sources sont à versionner.
+
+Pour tester les exercices dans le moteur Flutter, continue depuis `questions/`.
+
+```sh
+cd ../app
+flutter pub get
+flutter test test/question_bank_test.dart
+```
+
+Le [test de la banque](../app/test/question_bank_test.dart) relit chaque classe, enregistre les questions dans une base temporaire, vérifie les corrections après mélange, analyse les formules et décode les figures. Il effectue cinq tirages pour chaque énoncé à données variables.
+
+<details>
+<summary><strong>Quels fichiers le compilateur publie-t-il ?</strong></summary>
+
+Les chemins suivants sont relatifs à `/api/v1/` sur le [site de l’application](https://revise.mes-cours-de-maths.fr/api/v1/index.json).
+
+| Fichier | Contenu |
+| --- | --- |
+| `index.json` | Liste ordonnée des classes |
+| `seconde/index.json` | Nom de la classe et liste de ses chapitres |
+| `seconde/bundle.json` | Toute la classe en un téléchargement, figures et corrigés compris |
+| `seconde/calcul-litteral-equations/index.json` | Métadonnées du chapitre et liste des questions |
+| `seconde/calcul-litteral-equations/1.json` | Un exercice individuel |
+
+Le [site et l’API](../website/README.md#publication-sur-github-pages) sont publiés ensemble.
+
+</details>
