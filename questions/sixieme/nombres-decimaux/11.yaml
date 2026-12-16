@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une tablette est partagée en $10$ parts égales. On en mange $3$. Quelle fraction de la tablette a-t-on mangée ?
+choices:
+  - $\frac{3}{10}$
+  - $\frac{7}{10}$
+  - $\frac{10}{3}$
+answers:
+  - 1

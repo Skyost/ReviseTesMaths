@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quels nombres sont égaux à $2{,}5$ ?
+choices:
+  - $2{,}50$
+  - $\frac{25}{10}$
+  - $2+\frac{5}{10}$
+  - $2{,}05$
+answers:
+  - 1
+  - 2
+  - 3

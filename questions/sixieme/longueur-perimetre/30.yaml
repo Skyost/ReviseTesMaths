@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un hexagone régulier a pour côté $2$ cm. Calculer son périmètre en cm.
+answer: '12'

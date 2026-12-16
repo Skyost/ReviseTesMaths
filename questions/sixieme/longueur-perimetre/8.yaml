@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Tout point de la médiatrice de $[AB]$ est à égale distance de $A$ et de $B$.
+answer: true

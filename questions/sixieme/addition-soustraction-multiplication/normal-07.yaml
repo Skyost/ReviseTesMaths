@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Calculer $B = 25-2{,}5\times (6{,}4-1{,}2)$.
+answer: '12'
+explanation: On effectue d'abord le calcul entre parenthèses. On obtient $B = 25-2{,}5\times 5{,}2 = 25-13 = 12$.

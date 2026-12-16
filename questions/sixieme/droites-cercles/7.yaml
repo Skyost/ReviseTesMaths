@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que signifie $M\in(d)$ ?
+choices:
+  - Le point $M$ appartient à la droite $(d)$.
+  - Le point $M$ est le milieu de $(d)$.
+  - La droite $(d)$ est parallèle à $(AM)$.
+answers:
+  - 1

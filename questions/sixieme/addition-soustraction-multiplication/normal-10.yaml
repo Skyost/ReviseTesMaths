@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un rouleau contient $12$ m de ruban. On découpe $5$ morceaux de $0{,}75$ m et $3$ morceaux de $1{,}20$ m. Quelle longueur de ruban reste-t-il, en m ?
+answer: 4,65
+explanation: On a utilisé $5\times 0{,}75+3\times 1{,}2 = 7{,}35$ m. Il reste $12-7{,}35 = 4{,}65$ m de ruban.

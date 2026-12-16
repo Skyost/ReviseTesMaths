@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un triangle équilatéral de côté $4{,}5$ cm a pour périmètre …
+choices:
+  - $13{,}5$ cm
+  - $18$ cm
+  - $9$ cm
+answers:
+  - 1

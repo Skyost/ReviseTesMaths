@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel instrument permet de reporter une longueur sans la mesurer ?
+choices:
+  - Un compas
+  - Un rapporteur
+  - Une règle non graduée
+answers:
+  - 1

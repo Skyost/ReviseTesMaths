@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Donner le plus petit de ces nombres.
+choices:
+  - $6{,}004$
+  - $6{,}04$
+  - $6{,}4$
+  - $6{,}404$
+answers:
+  - 1

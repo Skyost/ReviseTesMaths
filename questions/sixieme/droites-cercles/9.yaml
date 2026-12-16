@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Deux droites sécantes formant un angle droit sont …
+fillBlank: true
+choices:
+  - perpendiculaires
+  - parallèles
+  - confondues
+answers:
+  - 1

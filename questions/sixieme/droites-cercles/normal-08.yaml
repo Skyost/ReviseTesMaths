@@ -1,0 +1,15 @@
+category: normal
+type: choice
+text: Un quadrilatère a quatre côtés de même longueur et quatre angles droits. Quels noms peut-on lui donner ?
+choices:
+  - Carré
+  - Rectangle
+  - Losange
+  - Parallélogramme
+  - Triangle
+answers:
+  - 1
+  - 2
+  - 3
+  - 4
+explanation: C'est un carré. Il possède donc également toutes les propriétés du rectangle, du losange et du parallélogramme.

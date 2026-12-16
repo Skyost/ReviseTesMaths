@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles longueurs sont égales à $5$ m ?
+choices:
+  - $500$ cm
+  - $50$ dm
+  - $50$ cm
+  - $5\,000$ mm
+answers:
+  - 1
+  - 2
+  - 4

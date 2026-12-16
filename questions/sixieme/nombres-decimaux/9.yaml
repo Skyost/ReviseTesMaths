@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Écrire $3{,}05$ sous la forme d'une fraction décimale.
+choices:
+  - $\frac{305}{100}$
+  - $\frac{35}{100}$
+  - $\frac{305}{10}$
+answers:
+  - 1

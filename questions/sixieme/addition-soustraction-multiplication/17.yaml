@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Multiplier un nombre par $0{,}1$ revient à le diviser par $10$.
+answer: true

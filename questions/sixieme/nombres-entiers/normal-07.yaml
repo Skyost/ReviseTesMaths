@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On partage le segment compris entre les graduations $1\,200$ et $2\,000$ en $8$ parties égales. Donner l'abscisse du troisième trait après $1\,200$.
+answer: '1500'
+explanation: Chaque intervalle correspond à $(2\,000-1\,200)\div 8 = 100$. L'abscisse cherchée est donc $1\,200+3\times 100 = 1\,500$.

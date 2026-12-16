@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le résultat d'une addition est une …
+fillBlank: true
+choices:
+  - somme
+  - différence
+  - multiplication
+answers:
+  - 1

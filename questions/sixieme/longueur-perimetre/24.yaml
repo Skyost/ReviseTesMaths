@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux rectangles de même périmètre ont forcément les mêmes dimensions.
+answer: false
+explanation: Un rectangle de $2$ cm sur $5$ cm et un autre de $3$ cm sur $4$ cm ont le même périmètre.

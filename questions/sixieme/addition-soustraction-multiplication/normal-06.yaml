@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Placer des parenthèses dans $12-2\times 3+1$ pour obtenir $40$.
+choices:
+  - $(12-2)\times (3+1)$
+  - $(12-2)\times 3+1$
+  - $12-2\times (3+1)$
+answers:
+  - 1
+explanation: On a $(12-2)\times (3+1) = 10\times 4 = 40$.

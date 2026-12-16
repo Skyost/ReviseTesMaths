@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $0{,}9\dots 0{,}95$.
+fillBlank: true
+choices:
+  - $<$
+  - $>$
+  - $=$
+answers:
+  - 1

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les fractions décimales ?
+choices:
+  - $\frac{7}{10}$
+  - $\frac{23}{1000}$
+  - $\frac{5}{8}$
+  - $\frac{3}{7}$
+answers:
+  - 1
+  - 2

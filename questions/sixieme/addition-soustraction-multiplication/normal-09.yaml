@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Pour calculer $4{,}8\times 99$, Alice écrit $4{,}8\times 100-1$. Quel nombre aurait-elle dû soustraire à $4{,}8\times 100$ ?
+answer: 4,8
+explanation: On a $4{,}8\times 99 = 4{,}8\times (100-1) = 4{,}8\times 100-4{,}8$.

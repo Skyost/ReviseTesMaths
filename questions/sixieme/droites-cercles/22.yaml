@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Combien de rayons différents peut-on tracer dans un cercle ?
+choices:
+  - Une infinité
+  - Deux
+  - Quatre
+answers:
+  - 1

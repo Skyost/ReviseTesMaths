@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un carré est partagé en $100$ petits carrés identiques. On colorie $4$ rangées de $10$ carrés, puis $7$ autres carrés. Quelle proportion du grand carré est coloriée ? Donner le résultat en %.
+answer: '47'
+explanation: On a colorié $4\times 10+7 = 47$ petits carrés sur $100$, soit $47$ % du grand carré.

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Je suis un nombre de quatre chiffres compris entre $8\,000$ et $9\,000$. Mon chiffre des milliers est le double de celui des unités. Mon chiffre des centaines est $0$ et celui des dizaines vaut $7$. Qui suis-je ?
+answer: '8074'
+explanation: Le chiffre des milliers est $8$, donc celui des unités est $4$. On obtient $8\,074$.

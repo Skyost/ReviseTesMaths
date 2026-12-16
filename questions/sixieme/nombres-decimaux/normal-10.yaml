@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un élève écrit $0{,}9<0{,}125$ car $9<125$. Quelle écriture permet de corriger son erreur ?
+choices:
+  - $0{,}900>0{,}125$
+  - $0{,}009<0{,}125$
+  - $0{,}090<0{,}125$
+answers:
+  - 1
+explanation: On ne change pas la valeur du nombre en ajoutant des zéros à droite de sa partie décimale. On compare donc $900$ millièmes et $125$ millièmes.

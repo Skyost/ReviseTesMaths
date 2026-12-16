@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $6{,}4\dots 6{,}04$.
+fillBlank: true
+choices:
+  - $>$
+  - $<$
+  - $=$
+answers:
+  - 1

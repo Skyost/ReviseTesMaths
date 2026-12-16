@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux droites du plan se coupent en un seul point. Comment les appelle-t-on ?
+choices:
+  - Des droites sécantes
+  - Des droites parallèles
+  - Des droites confondues
+answers:
+  - 1

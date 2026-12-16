@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: $6{,}40 = 6{,}4$.
+answer: true

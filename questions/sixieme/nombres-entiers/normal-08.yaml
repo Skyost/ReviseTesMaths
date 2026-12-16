@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un nombre possède $273$ dizaines. La somme de ses chiffres vaut $17$. Déterminer ce nombre.
+answer: '2735'
+explanation: Le nombre s'écrit $2\,730$ plus son chiffre des unités. Or $17-(2+7+3) = 5$. Il s'agit de $2\,735$.

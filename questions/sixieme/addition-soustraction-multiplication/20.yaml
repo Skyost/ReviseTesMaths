@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: Dans $4+6\times 3$, quelle opération effectue-t-on en premier ?
+choices:
+  - La multiplication
+  - L'addition
+answers:
+  - 1

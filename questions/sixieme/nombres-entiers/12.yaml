@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque nombre à son écriture en unités.
+associations:
+  $3$ dizaines: $30$
+  $3$ centaines: $300$
+  $3$ milliers: $3\,000$

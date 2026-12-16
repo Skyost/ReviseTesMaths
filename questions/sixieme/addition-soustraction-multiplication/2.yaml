@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on les nombres que l'on multiplie ?
+choices:
+  - Des facteurs
+  - Des termes
+  - Des produits
+answers:
+  - 1

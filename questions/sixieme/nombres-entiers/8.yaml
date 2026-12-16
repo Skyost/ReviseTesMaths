@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Un nombre de six chiffres est toujours plus grand qu'un nombre de cinq chiffres.
+answer: true

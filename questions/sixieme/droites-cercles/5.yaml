@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Les droites $(AB)$ et $(BA)$ sont confondues.
+answer: true

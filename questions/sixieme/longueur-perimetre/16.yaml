@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le périmètre d'une figure est la longueur de son …
+fillBlank: true
+choices:
+  - contour
+  - diamètre
+  - côté
+answers:
+  - 1

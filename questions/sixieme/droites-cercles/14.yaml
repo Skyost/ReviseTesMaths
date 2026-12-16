@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que signifie $(d)\parallel(d')$ ?
+choices:
+  - Les droites sont parallèles.
+  - Les droites sont perpendiculaires.
+  - Les droites sont sécantes.
+answers:
+  - 1

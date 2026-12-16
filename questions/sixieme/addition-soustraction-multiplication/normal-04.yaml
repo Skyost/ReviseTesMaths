@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On a $37\times 46 = 1\,702$. En déduire, sans poser le calcul, le résultat de $3{,}7\times 0{,}46$.
+answer: 1,702
+explanation: On multiplie $37$ par $0{,}1$ et $46$ par $0{,}01$. Le produit est donc multiplié par $0{,}001$.

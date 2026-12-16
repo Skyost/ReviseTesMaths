@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans quelle liste les nombres sont-ils rangés dans l'ordre décroissant ?
+choices:
+  - $540>504>450$
+  - $450<504<540$
+  - $504>540>450$
+answers:
+  - 1

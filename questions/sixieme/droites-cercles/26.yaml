@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on un quadrilatère dont les côtés opposés sont parallèles deux à deux ?
+choices:
+  - Un parallélogramme
+  - Un triangle
+  - Un pentagone
+answers:
+  - 1

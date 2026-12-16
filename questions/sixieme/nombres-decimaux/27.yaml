@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Encadrer $3{,}65$ par deux entiers consécutifs.
+choices:
+  - $3<3{,}65<4$
+  - $3<3{,}65<5$
+  - $3{,}6<3{,}65<3{,}7$
+answers:
+  - 1

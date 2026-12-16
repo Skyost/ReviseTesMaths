@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux droites sécantes sont toujours perpendiculaires.
+answer: false
+explanation: Elles ne forment pas nécessairement un angle droit.

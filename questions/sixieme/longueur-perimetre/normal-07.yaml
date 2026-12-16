@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Le point $M$ appartient aux médiatrices de $[AB]$ et $[BC]$. On a $MA = 4{,}2$ cm. Calculer $MC$ en mm.
+answer: '42'
+explanation: On a $MA = MB$ et $MB = MC$. Donc $MC = 4{,}2$ cm, soit $42$ mm.

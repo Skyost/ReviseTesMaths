@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Sur une demi-droite graduée, l'intervalle entre $2{,}3$ et $2{,}4$ est partagé en $10$ intervalles de même longueur. Donner l'abscisse du septième trait après $2{,}3$.
+answer: 2,37
+explanation: Une graduation correspond à un centième. On obtient donc $2{,}3+0{,}07 = 2{,}37$.

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment s'écrit le nombre $2\,081$ en lettres ?
+choices:
+  - Deux-mille-quatre-vingt-un
+  - Deux-mille-huit-cent-un
+  - Deux-mille-quatre-vingt-onze
+answers:
+  - 1

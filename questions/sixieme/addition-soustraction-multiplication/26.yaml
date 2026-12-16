@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel regroupement permet de calculer rapidement $4\times 17\times 25$ ?
+choices:
+  - $(4\times 25)\times 17$
+  - $(4+25)\times 17$
+  - $(17+4)\times 25$
+answers:
+  - 1

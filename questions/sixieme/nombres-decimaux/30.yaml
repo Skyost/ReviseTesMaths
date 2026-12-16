@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Combien de centièmes y a-t-il dans $1{,}28$ ?
+answer: '128'

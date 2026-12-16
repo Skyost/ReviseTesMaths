@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Comparer $7\,099$ et $7\,909$. Compléter $7\,099 \dots 7\,909$.
+fillBlank: true
+choices:
+  - $<$
+  - $>$
+  - $=$
+answers:
+  - 1

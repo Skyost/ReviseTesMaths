@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On a $AB = 5$ cm. Combien y a-t-il de points situés à la fois à $3$ cm de $A$ et à $4$ cm de $B$ ?
+answer: '2'
+explanation: On trace les cercles de centres $A$ et $B$ et de rayons respectifs $3$ cm et $4$ cm. Ils se coupent en deux points.

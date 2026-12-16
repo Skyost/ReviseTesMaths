@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le nombre $10\,000$ s'écrit avec … chiffres.
+fillBlank: true
+choices:
+  - '5'
+  - '4'
+  - '6'
+answers:
+  - 1

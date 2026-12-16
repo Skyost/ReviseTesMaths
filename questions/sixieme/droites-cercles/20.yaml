@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Donner, en cm, le diamètre d'un cercle de rayon ${{randint(2, 15)}}$ cm.
+answer: '{{2*mustaches[0]}}'

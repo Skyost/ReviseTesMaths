@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: $5{,}08 = 5{,}8$.
+answer: false
+explanation: On a $5{,}08<5{,}80$.

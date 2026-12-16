@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on un segment joignant deux points d'un cercle ?
+choices:
+  - Une corde
+  - Un arc de cercle
+  - Un rayon
+answers:
+  - 1

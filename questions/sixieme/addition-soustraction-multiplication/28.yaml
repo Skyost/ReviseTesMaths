@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $7\times (10+3) = 7\times 10+\dots$ pour traduire la distributivité.
+fillBlank: true
+choices:
+  - $7\times 3$
+  - $3$
+  - $10\times 3$
+answers:
+  - 1

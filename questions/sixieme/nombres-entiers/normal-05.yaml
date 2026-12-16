@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un stade peut accueillir $20\,000$ spectateurs. On a vendu $8\,975$ billets le lundi et $9\,080$ le mardi. Donner un ordre de grandeur du nombre de places restantes.
+choices:
+  - $2\,000$
+  - $18\,000$
+  - $200$
+answers:
+  - 1
+explanation: On a vendu environ $9\,000+9\,000 = 18\,000$ billets. Il reste donc environ $2\,000$ places.

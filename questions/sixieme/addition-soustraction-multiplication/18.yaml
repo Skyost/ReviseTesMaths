@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un produit est toujours supérieur à chacun de ses facteurs.
+answer: false
+explanation: Par exemple, $4\times 0{,}5 = 2$ et $2<4$.

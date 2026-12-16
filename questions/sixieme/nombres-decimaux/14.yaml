@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Écrire $070{,}4500$ sans les zéros inutiles.
+choices:
+  - $70{,}45$
+  - $7{,}45$
+  - $70{,}405$
+answers:
+  - 1

@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Quels nombres peut-on intercaler strictement entre $3{,}15$ et $3{,}16$ ?
+choices:
+  - $3{,}152$
+  - $3{,}159$
+  - $3{,}150$
+  - $3{,}61$
+answers:
+  - 1
+  - 2
+explanation: On écrit $3{,}150<3{,}152<3{,}159<3{,}160$. Attention, $3{,}150$ est égal à $3{,}15$.

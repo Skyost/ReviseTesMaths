@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque objet à sa notation.
+associations:
+  Une droite: $(AB)$
+  Un segment: $[AB]$
+  Une demi-droite: $[AB)$

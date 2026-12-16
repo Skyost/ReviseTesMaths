@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Convertir $1{,}08$ km en m.
+answer: '1080'

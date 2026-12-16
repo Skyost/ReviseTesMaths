@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer les longueurs égales.
+associations:
+  $1$ dm: $10$ cm
+  $1$ m: $100$ cm
+  $1$ cm: $10$ mm

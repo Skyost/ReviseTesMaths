@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Parmi les nombres proposés, lesquels ont pour arrondi au dixième $4{,}7$ et pour arrondi à l'unité $5$ ?
+choices:
+  - $4{,}68$
+  - $4{,}74$
+  - $4{,}64$
+  - $4{,}76$
+answers:
+  - 1
+  - 2
+explanation: Les nombres $4{,}68$ et $4{,}74$ sont plus proches de $4{,}7$ que de $4{,}6$ ou $4{,}8$. Ils sont tous deux plus proches de $5$ que de $4$.

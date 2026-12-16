@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Ranger $1{,}2$, $1{,}02$ et $1{,}22$ dans l'ordre croissant.
+choices:
+  - $1{,}02<1{,}2<1{,}22$
+  - $1{,}2<1{,}02<1{,}22$
+  - $1{,}22<1{,}2<1{,}02$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Donner le produit de ${{randint(2, 9)}}$ par ${{randint(11, 15)}}$.
+answer: '{{mustaches[0]*mustaches[1]}}'

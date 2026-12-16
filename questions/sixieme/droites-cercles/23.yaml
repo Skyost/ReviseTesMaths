@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un disque est de centre $O$ et de rayon $5$ cm. Pour quelles valeurs de $OM$ le point $M$ appartient-il au disque ?
+choices:
+  - $3$ cm
+  - $5$ cm
+  - $6$ cm
+answers:
+  - 1
+  - 2

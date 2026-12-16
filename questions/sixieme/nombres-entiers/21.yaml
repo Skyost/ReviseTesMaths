@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Le produit de $49$ par $21$ est proche de $100$.
+answer: false
+explanation: On a $50\times 20 = 1\,000$.

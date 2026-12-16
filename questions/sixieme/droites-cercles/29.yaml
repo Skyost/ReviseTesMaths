@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un losange possède toujours quatre angles droits.
+answer: false
+explanation: Un losange possède quatre côtés de même longueur. Ses angles ne sont pas forcément droits.

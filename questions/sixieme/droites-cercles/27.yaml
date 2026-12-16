@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un quadrilatère a quatre angles droits. Que peut-on affirmer ?
+choices:
+  - C'est un rectangle.
+  - C'est un parallélogramme.
+  - C'est un carré.
+answers:
+  - 1
+  - 2

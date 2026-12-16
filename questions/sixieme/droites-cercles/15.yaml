@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On trace l'ensemble des points situés à $3$ cm de $O$. Quelle figure obtient-on ?
+choices:
+  - Un cercle
+  - Un disque
+  - Une droite
+answers:
+  - 1

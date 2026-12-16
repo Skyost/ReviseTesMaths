@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le point $A$ appartient au cercle de centre $O$. Le segment $[OA]$ est un …
+fillBlank: true
+choices:
+  - rayon
+  - diamètre
+answers:
+  - 1

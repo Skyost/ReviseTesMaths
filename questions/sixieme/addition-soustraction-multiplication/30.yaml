@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le meilleur ordre de grandeur de $19{,}8\times 5{,}1$ ?
+choices:
+  - $100$
+  - $10$
+  - $1\,000$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Un point $P$ appartient à la médiatrice de $[CD]$. On a $PC={{randint(2, 9)}}$ cm. Combien vaut $PD$ en cm ?
+answer: '{{mustaches[0]}}'

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle unité peut-on utiliser pour exprimer un périmètre ?
+choices:
+  - Le mètre
+  - Le mètre carré
+  - Le litre
+answers:
+  - 1

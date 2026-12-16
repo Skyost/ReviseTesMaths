@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment note-t-on le segment d'extrémités $A$ et $B$ ?
+choices:
+  - $[AB]$
+  - $AB$
+  - $(AB)$
+answers:
+  - 1

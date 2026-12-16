@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le nombre qui donne la longueur du segment $[MN]$ se note …
+fillBlank: true
+choices:
+  - $MN$
+  - $[MN]$
+  - $(MN)$
+answers:
+  - 1

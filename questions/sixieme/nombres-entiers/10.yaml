@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Quel est l'entier qui précède $100\,000$ ?
+answer: '99999'

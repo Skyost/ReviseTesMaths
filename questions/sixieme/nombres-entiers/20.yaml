@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner le meilleur ordre de grandeur de $397+204$ parmi ceux proposés.
+choices:
+  - $600$
+  - $60$
+  - $6\,000$
+answers:
+  - 1

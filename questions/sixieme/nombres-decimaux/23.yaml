@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel nombre peut-on intercaler entre $7{,}2$ et $7{,}21$ ?
+choices:
+  - $7{,}205$
+  - $7{,}215$
+  - $7{,}02$
+answers:
+  - 1

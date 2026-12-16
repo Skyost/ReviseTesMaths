@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter l'égalité $4{,}03 = 4+\dots$.
+fillBlank: true
+choices:
+  - $\frac{3}{100}$
+  - $\frac{3}{10}$
+  - $\frac{3}{1000}$
+answers:
+  - 1

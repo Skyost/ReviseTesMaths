@@ -1,0 +1,11 @@
+category: normal
+type: choice
+text: Deux antennes situées en $A$ et $B$ couvrent respectivement les habitations situées à moins de $4$ km et de $3$ km. Une maison est située à $5$ km de $A$ et à $2$ km de $B$. Par quelle antenne est-elle couverte ?
+choices:
+  - Celle située en $B$ uniquement
+  - Celle située en $A$ uniquement
+  - Les deux
+  - Aucune
+answers:
+  - 1
+explanation: On a $5>4$ et $2<3$. Seule l'antenne située en $B$ couvre cette maison.

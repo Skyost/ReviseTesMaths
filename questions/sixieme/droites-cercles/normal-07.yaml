@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un point $M$ est situé à $38$ mm de $O$. On considère le cercle de centre $O$ et de diamètre $7{,}4$ cm. Où se situe $M$ ?
+choices:
+  - À l'extérieur du disque
+  - Sur le cercle
+  - À l'intérieur du disque, sans être sur le cercle
+answers:
+  - 1
+explanation: Le rayon vaut $7{,}4\div 2 = 3{,}7$ cm, soit $37$ mm. Or $38>37$.

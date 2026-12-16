@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque expression à sa nature.
+associations:
+  $5+2$: Somme
+  $5-2$: Différence
+  $5\times 2$: Produit

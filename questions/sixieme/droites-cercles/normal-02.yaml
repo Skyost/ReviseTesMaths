@@ -1,0 +1,13 @@
+category: normal
+type: choice
+text: On considère trois droites $(d)$, $(e)$ et $(f)$ telles que $(d)\perp(e)$ et $(e)\perp(f)$. La droite $(g)$ est parallèle à $(d)$. Quelles droites sont perpendiculaires à $(e)$ ?
+choices:
+  - $(d)$
+  - $(f)$
+  - $(g)$
+  - $(e)$
+answers:
+  - 1
+  - 2
+  - 3
+explanation: Les droites $(d)$ et $(f)$ sont perpendiculaires à $(e)$ d'après l'énoncé. Comme $(g)$ est parallèle à $(d)$, elle est également perpendiculaire à $(e)$.

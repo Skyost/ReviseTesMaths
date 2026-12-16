@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est la valeur exacte du périmètre d'un cercle de rayon $3$ cm ?
+choices:
+  - $6\pi$ cm
+  - $3\pi$ cm
+  - $9\pi$ cm
+answers:
+  - 1

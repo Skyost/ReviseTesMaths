@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles expressions donnent le périmètre d'un rectangle de dimensions $L$ et $l$ ?
+choices:
+  - $2(L+l)$
+  - $2L+2l$
+  - $L\times l$
+  - $L+l$
+answers:
+  - 1
+  - 2

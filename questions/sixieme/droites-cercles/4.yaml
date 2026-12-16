@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans la notation $[AB)$, l'origine de la demi-droite est le point …
+fillBlank: true
+choices:
+  - $A$
+  - $B$
+answers:
+  - 1

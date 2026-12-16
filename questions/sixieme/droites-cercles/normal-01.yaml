@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On sait que $(d)\perp(d')$ et que $(d')\parallel(d'')$. Quelle est la position relative des droites $(d)$ et $(d'')$ ?
+choices:
+  - Elles sont perpendiculaires.
+  - Elles sont parallèles.
+  - On ne peut pas savoir.
+answers:
+  - 1
+explanation: Si deux droites sont parallèles, alors toute droite perpendiculaire à l'une est perpendiculaire à l'autre.

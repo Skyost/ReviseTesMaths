@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Avec les chiffres $1$, $4$, $6$ et $9$, utilisés une seule fois chacun, écrire le nombre le plus proche de $5\,000$.
+answer: '4961'
+explanation: Le plus grand nombre inférieur à $5\,000$ est $4\,961$. Le plus petit qui lui est supérieur est $6\,149$. Il y a seulement $39$ d'écart entre $4\,961$ et $5\,000$.

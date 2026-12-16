@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le chiffre $8$ dans $4{,}028$ est le chiffre des …
+fillBlank: true
+choices:
+  - millièmes
+  - centièmes
+  - dixièmes
+answers:
+  - 1

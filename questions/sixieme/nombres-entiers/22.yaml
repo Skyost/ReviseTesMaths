@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel calcul permet d'estimer $8\,028-1\,970$ ?
+choices:
+  - $8\,000-2\,000$
+  - $8\,000-200$
+  - $800-200$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle droite est perpendiculaire à un segment en son milieu ?
+choices:
+  - Sa médiatrice
+  - Une droite parallèle à ce segment
+  - La droite portant le segment
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $ABCD$ un parallélogramme tel que $(AB)\perp(BC)$. Que peut-on en déduire ?
+choices:
+  - C'est un rectangle.
+  - C'est nécessairement un carré.
+  - Ses diagonales sont nécessairement perpendiculaires.
+answers:
+  - 1
+explanation: Comme les côtés opposés sont parallèles, on obtient trois autres angles droits. Le quadrilatère est donc un rectangle.

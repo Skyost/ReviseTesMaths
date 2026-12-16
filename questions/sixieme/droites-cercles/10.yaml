@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel instrument utilise-t-on pour vérifier qu'un angle est droit ?
+choices:
+  - Une équerre
+  - Un compas
+  - Une règle non graduée
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le périmètre d'un cercle de diamètre $d$ est égal à …
+fillBlank: true
+choices:
+  - $\pi  d$
+  - $2\pi  d$
+  - $\pi  d^2$
+answers:
+  - 1

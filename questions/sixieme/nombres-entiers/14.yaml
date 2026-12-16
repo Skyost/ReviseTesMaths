@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les décompositions du nombre $3\,050$ ?
+choices:
+  - $3\times 1\,000+5\times 10$
+  - $30\times 100+50$
+  - $3\times 1\,000+5\times 100$
+  - $35\times 100$
+answers:
+  - 1
+  - 2
