@@ -30,23 +30,33 @@ class QuestionTextWidget extends StatelessWidget {
     if (formula != null) {
       return _buildFormula(context, formula[1]!, DefaultTextStyle.of(context).style);
     }
-    return GptMarkdown(
-      text,
-      textAlign: textAlign,
-      useDollarSignsForLatex: true,
-      style: textColor == null ? null : context.theme.typography.body.md.copyWith(color: textColor),
-      // Let each column take only the space needed by its numbers and arrows.
-      // Longer tables remain scrollable without splitting signs from their values.
-      styleSheet: GptMarkdownStyleSheet(
-        table: TableStyle(
-          borderColor: context.theme.colors.mutedForeground,
-          headerBackground: context.theme.colors.muted,
-          cellPadding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
-          columnWidth: const IntrinsicColumnWidth(),
+    // Keep an isolated operator inside a sentence from being read as punctuation.
+    String markdown = text.replaceAllMapped(RegExp(r'\$([^$]*)\$'), (match) {
+      String tex = match[1]!;
+      return const {'=', '+', '<', '>', '-'}.contains(tex) ? r'$\mathord{' + tex + r'}$' : match[0]!;
+    });
+    // Tiles default to single-line titles. Keep the text legible even when
+    // a choice spans multiple lines or contains inline formulas.
+    return DefaultTextStyle(
+      style: DefaultTextStyle.of(context).style,
+      child: GptMarkdown(
+        markdown,
+        textAlign: textAlign,
+        useDollarSignsForLatex: true,
+        style: textColor == null ? null : context.theme.typography.body.md.copyWith(color: textColor),
+        // Let each column take only the space needed by its numbers and arrows.
+        // Longer tables remain scrollable without splitting signs from their values.
+        styleSheet: GptMarkdownStyleSheet(
+          table: TableStyle(
+            borderColor: context.theme.colors.mutedForeground,
+            headerBackground: context.theme.colors.muted,
+            cellPadding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+            columnWidth: const IntrinsicColumnWidth(),
+          ),
         ),
+        inlineLatexBuilder: (formula) => formula.asWidgetSpan(_buildFormula(formula.context, formula.tex, formula.style)),
+        blockLatexBuilder: (formula) => _buildFormula(formula.context, formula.tex, formula.style),
       ),
-      inlineLatexBuilder: (formula) => formula.asWidgetSpan(_buildFormula(formula.context, formula.tex, formula.style)),
-      blockLatexBuilder: (formula) => _buildFormula(formula.context, formula.tex, formula.style),
     );
   }
 
@@ -63,7 +73,9 @@ class QuestionTextWidget extends StatelessWidget {
         fontSize: context.theme.typography.body.md.fontSize,
       ),
     );
-    List<Math> parts = math.texBreak().parts;
+    // A table can scroll horizontally and its cells should each retain a
+    // whole formula. Keep line breaks available for longer explanations.
+    List<Math> parts = text.contains('|') ? [math] : math.texBreak().parts;
     return Text.rich(
       TextSpan(
         children: [
@@ -78,6 +90,8 @@ class QuestionTextWidget extends StatelessWidget {
           ],
         ],
       ),
+      overflow: TextOverflow.clip,
+      textAlign: textAlign,
     );
   }
 }

@@ -19,6 +19,7 @@ import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 import 'package:scriny/scriny.dart';
 
@@ -72,6 +73,47 @@ void main() {
   testWidgets('A standalone comparison sign renders as math', (tester) async {
     await tester.pumpWidget(_app(const QuestionTextWidget(text: r'$<$')));
     expect(find.byType(Math), findsWidgets);
+  });
+
+  testWidgets('A long answer fits in the button and stays readable in the correction', (tester) async {
+    // At this width even the correct option needs several lines, especially
+    // once the check mark is shown to the left of the selected answer.
+    tester.view.physicalSize = const Size(340, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    const label = 'ne dépend pas du résultat de la première épreuve';
+    final question = ChapterQuestionContext(
+      const ChoiceQuestion(
+        chapterId: 'loi-bernoulli',
+        text: 'La probabilité du succès lors de la deuxième épreuve …',
+        choices: [label, 'est doublée'],
+        answers: {1},
+        fillBlank: true,
+      ),
+    ) as ChoiceQuestionContext;
+    final answer = Answer<Set<int>>(object: question.targetChoices!);
+    for (final review in [false, true]) {
+      await tester.pumpWidget(
+        _app(
+          Scaffold(
+            body: SingleChildScrollView(
+              child: QuestionWidget(questionContext: question, answer: answer, displayFeedback: review),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final option = find.text(label, findRichText: true);
+      expect(option, findsOneWidget);
+      expect(tester.getSize(option).height, greaterThan(30));
+      expect(tester.getTopRight(option).dx, lessThanOrEqualTo(340));
+    }
+  });
+
+  testWidgets('An isolated equality sign inside a sentence is kept as a formula', (tester) async {
+    await tester.pumpWidget(_app(const QuestionTextWidget(text: r'Compléter $1$ m² $=$ $100$ dm².')));
+    expect(find.byType(Math), findsNWidgets(3));
   });
 
   testWidgets('An association can be filled, undone and completed by tapping the answer buttons', (tester) async {

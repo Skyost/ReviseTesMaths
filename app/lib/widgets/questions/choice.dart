@@ -53,7 +53,9 @@ class ChoiceQuestionWidget extends StatelessWidget {
                 selected: answer.object.contains(i),
                 prefix: answer.object.contains(i) ? const Icon(FLucideIcons.check) : null,
                 onPress: () => _updateAnswer(i),
-                child: QuestionTextWidget(text: questionContext.parsedChoices[i]),
+                child: Flexible(
+                  child: QuestionTextWidget(text: questionContext.parsedChoices[i], textAlign: TextAlign.center),
+                ),
               ),
           ],
         )

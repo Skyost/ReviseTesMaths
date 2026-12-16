@@ -45,36 +45,7 @@ class AssociationQuestionWidget extends StatelessWidget {
         child: FTileGroup(
           description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
           children: [
-            for (int i = 0; i < questionContext.parsedQuestions.length; i++)
-              if (displayFeedback)
-                FTile(
-                  title: QuestionTextWidget(text: questionContext.parsedQuestions[i]),
-                  details: const Text('👉'),
-                  suffix: QuestionTextWidget(
-                    text: questionContext.parsedAnswers[questionContext.targetAssociations[i]!],
-                    textColor: questionContext.targetAssociations[i] == answer.object[i] ? Colors.teal : context.theme.colors.error,
-                  ),
-                )
-              else
-                FTile(
-                  title: QuestionTextWidget(text: questionContext.parsedQuestions[i]),
-                  details: answer.object.containsKey(i) ? const Text('👉') : null,
-                  suffix: answer.object.containsKey(i)
-                      ? QuestionTextWidget(
-                          text: questionContext.parsedAnswers[answer.object[i]!],
-                        )
-                      : DragTarget<int>(
-                          builder: (context, candidateData, rejectedData) => Icon(
-                            FLucideIcons.squareDashed,
-                            size: context.theme.typography.display.xl2.fontSize,
-                          ),
-                          onAcceptWithDetails: (details) {
-                            Map<int, int> newAnswers = Map.of(answer.object);
-                            newAnswers[i] = details.data;
-                            onAnswerUpdated?.call(newAnswers);
-                          },
-                        ),
-                ),
+            for (int i = 0; i < questionContext.parsedQuestions.length; i++) _createPairWidget(context, i),
           ],
         ),
       ),
@@ -112,6 +83,49 @@ class AssociationQuestionWidget extends StatelessWidget {
     ],
   );
 
+  /// Gives both sides of a completed pair room to wrap on narrow screens.
+  FTile _createPairWidget(BuildContext context, int index) {
+    Widget prompt = QuestionTextWidget(text: questionContext.parsedQuestions[index]);
+    int? selected = answer.object[index];
+    int? value = displayFeedback ? questionContext.targetAssociations[index] : selected;
+    if (value == null) {
+      return FTile(
+        title: prompt,
+        suffix: DragTarget<int>(
+          builder: (context, candidateData, rejectedData) => Icon(
+            FLucideIcons.squareDashed,
+            size: context.theme.typography.display.xl2.fontSize,
+          ),
+          onAcceptWithDetails: (details) {
+            Map<int, int> newAnswers = Map.of(answer.object);
+            newAnswers[index] = details.data;
+            onAnswerUpdated?.call(newAnswers);
+          },
+        ),
+      );
+    }
+    return FTile(
+      title: Row(
+        spacing: kSeparatorSize,
+        children: [
+          Expanded(child: prompt),
+          const Icon(FLucideIcons.arrowRight, size: 16),
+          Expanded(
+            child: QuestionTextWidget(
+              text: questionContext.parsedAnswers[value],
+              textColor: !displayFeedback
+                  ? null
+                  : value == selected
+                  ? Colors.teal
+                  : context.theme.colors.error,
+              textAlign: TextAlign.end,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// Sizes each answer to its content, including the undo icon once selected.
   Widget createAnswerWidget(BuildContext context, int i) {
     bool selected = answer.object.containsValue(i);
@@ -121,7 +135,9 @@ class AssociationQuestionWidget extends StatelessWidget {
       mainAxisSize: .min,
       suffix: selected ? const Icon(FLucideIcons.undo2) : null,
       onPress: () => _toggleAnswer(i),
-      child: QuestionTextWidget(text: questionContext.parsedAnswers[i]),
+      child: Flexible(
+        child: QuestionTextWidget(text: questionContext.parsedAnswers[i], textAlign: TextAlign.center),
+      ),
     );
     if (selected) {
       return button;

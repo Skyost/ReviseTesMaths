@@ -47,6 +47,11 @@ void main() {
       for (final chapter in bundle.chapters) {
         final questions = await database.listQuestions(chapterId: chapter.id);
         expect(questions, hasLength(chapter.questionCount), reason: chapter.id);
+        // Each chapter should allow a full series in either category.
+        for (final category in QuestionCategory.values) {
+          int minimum = category == QuestionCategory.quick ? 30 : 10;
+          expect(questions.where((q) => q.category == category).length, greaterThanOrEqualTo(minimum), reason: '$path/${chapter.id} — ${category.name}');
+        }
         for (final question in questions) {
           final id = '$path/${chapter.id} — ${question.text}';
           if (question.category == QuestionCategory.normal) {
