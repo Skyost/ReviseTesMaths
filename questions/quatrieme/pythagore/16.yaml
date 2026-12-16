@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Les côtés de l'angle droit d'un triangle rectangle mesurent $6$ cm et $8$ cm. Donner la longueur de l'hypoténuse en cm.
 answer: '10'
+explanation: Le carré de la longueur de l'hypoténuse vaut $6^2+8^2 = 36+64 = 100$. Cette longueur vaut donc $\sqrt{100} = 10$ cm.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une fraction dont le numérateur est nul et le dénominateur non nul est égale à $0$.
 answer: true
+explanation: Si $b\ne 0$, le nombre qui, multiplié par $b$, donne $0$ est $0$. Ainsi, $\frac{0}{b} = 0$.

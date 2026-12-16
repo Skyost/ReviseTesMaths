@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: $\frac{3}{8}-(-\frac{5}{8}) = 1$.
 answer: true
+explanation: Soustraire $-\frac{5}{8}$ revient à ajouter $\frac{5}{8}$. On obtient $\frac{3}{8}+\frac{5}{8} = \frac{8}{8} = 1$.

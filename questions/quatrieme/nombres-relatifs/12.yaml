@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Un produit non nul est négatif lorsqu'il comporte un nombre impair de facteurs négatifs. Ici, on en compte un ou trois. Un produit comportant un facteur nul est nul.

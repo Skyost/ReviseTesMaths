@@ -7,3 +7,4 @@ choices:
   - $B$
 answers:
   - 1
+explanation: D'après la réciproque du théorème de Pythagore, le triangle est rectangle. Son hypoténuse est $[AB]$. L'angle droit est donc en $C$.

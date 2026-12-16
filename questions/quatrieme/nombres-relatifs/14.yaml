@@ -3,3 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $(-36)\div (-9)$.
 decimalOnly: true
 answer: '4'
+explanation: Les deux nombres sont de même signe. On obtient un quotient positif égal à $36\div 9 = 4$.

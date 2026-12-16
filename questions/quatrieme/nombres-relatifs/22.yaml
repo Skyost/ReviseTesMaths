@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $-5^2$.
 answer: '-25'
+explanation: En l'absence de parenthèses, on calcule le carré de $5$ avant de prendre son opposé. On a $-5^2 = -(5\times 5) = -25$.

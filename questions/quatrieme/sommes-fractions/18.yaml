@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $-\frac{3}{8}+\frac{3}{8}$.
 answer: '0'
+explanation: Les deux termes sont opposés. Leur somme est donc nulle.

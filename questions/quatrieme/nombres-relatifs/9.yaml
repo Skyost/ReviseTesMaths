@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $-2{,}5\times (-4)$.
 answer: '10'
+explanation: Les deux facteurs ont le même signe. On calcule $2{,}5\times 4 = 10$ et on obtient un produit positif.

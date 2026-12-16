@@ -8,3 +8,4 @@ choices:
   - $AT^2$
 answers:
   - 1
+explanation: L'hypoténuse est $[AT]$. Les deux côtés de l'angle droit sont $[AM]$ et $[MT]$. On a donc $AT^2 = AM^2+MT^2$.

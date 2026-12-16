@@ -7,3 +7,4 @@ choices:
   - $5^{36}$
 answers:
   - 1
+explanation: Pour un quotient de deux puissances de même base non nulle, on soustrait les exposants. On obtient $5^{9-4} = 5^5$.

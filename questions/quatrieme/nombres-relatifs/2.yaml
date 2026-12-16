@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $(-12)+(+7)$.
 answer: '-5'
+explanation: Les deux termes sont de signes contraires. On garde le signe de $-12$ car $12>7$. On obtient $-(12-7) = -5$.

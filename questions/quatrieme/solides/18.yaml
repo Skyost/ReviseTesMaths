@@ -5,3 +5,4 @@ associations:
   Prisme de hauteur $2$ cm: $18$ cm³
   Cône de hauteur $3$ cm: $9$ cm³
   Pyramide de hauteur $4$ cm: $12$ cm³
+explanation: On multiplie l'aire de la base par la hauteur. Pour le cône et la pyramide seulement, on divise ensuite par $3$. On obtient $9\times 2 = 18$, $9\times 3\div 3 = 9$ et $9\times 4\div 3 = 12$.

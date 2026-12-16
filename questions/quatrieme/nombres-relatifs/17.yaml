@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Compléter l'égalité $(-7)\times \dots = 42$.
 answer: '-6'
+explanation: Le facteur cherché vaut $42\div (-7) = -6$. On vérifie que $(-7)\times (-6) = 42$.

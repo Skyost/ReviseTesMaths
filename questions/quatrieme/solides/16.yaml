@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer le volume, en cm³, d'un pavé droit de dimensions $3$ cm, $5$ cm et $8$ cm.
 answer: '120'
+explanation: Les dimensions sont toutes en cm. On obtient $\mathcal{V} = 3\times 5\times 8 = 120$ cm³.

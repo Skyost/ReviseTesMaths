@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Un produit non nul comportant un nombre pair de facteurs négatifs est positif.
 answer: true
+explanation: On peut regrouper tous les facteurs négatifs deux par deux. Chaque paire a un produit strictement positif.

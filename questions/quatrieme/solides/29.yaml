@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de litres contient un réservoir d'un volume de $0{,}75$ m³ ?
 answer: '750'
+explanation: Un mètre cube vaut $1\,000$ L. Le réservoir contient donc $0{,}75\times 1\,000 = 750$ L.

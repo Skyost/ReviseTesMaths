@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le rayon en cm d'une boule de diamètre $7$ cm.
 answer: 3,5
+explanation: Le rayon est la moitié du diamètre. Il vaut donc $7\div 2 = 3{,}5$ cm.

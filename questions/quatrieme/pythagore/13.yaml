@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un carré construit sur un côté de longueur $7$ cm a pour aire combien de cm² ?
 answer: '49'
+explanation: L'aire d'un carré est le carré de la longueur de son côté. On obtient donc $7^2 = 49$ cm².

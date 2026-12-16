@@ -8,3 +8,4 @@ choices:
   - $2n$
 answers:
   - 1
+explanation: On passe d'un entier au suivant en ajoutant une unité. Par exemple, pour $n = -3$, on obtient $-3+1 = -2$.

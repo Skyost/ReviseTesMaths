@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle est la valeur de $(-8)^0$ ?
 answer: '1'
+explanation: Tout nombre non nul élevé à la puissance $0$ vaut $1$. C'est le cas de $-8$.

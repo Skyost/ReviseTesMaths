@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer $(-{{randint(2, 9)}})\times (-{{randint(2, 9)}})$.
 answer: '{{mustaches[0]*mustaches[1]}}'
+explanation: Les deux facteurs sont négatifs. Leur produit est donc positif et vaut ${{mustaches[0]}}\times {{mustaches[1]}} = {{mustaches[0]*mustaches[1]}}$.

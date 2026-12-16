@@ -5,3 +5,4 @@ associations:
   $x+x$: $2x$
   $x\times x$: $x^2$
   $x-x$: $0$
+explanation: On ajoute deux termes identiques dans $x+x$, on multiplie deux facteurs identiques dans $x\times x$ et on retranche un nombre à lui-même dans $x-x$.

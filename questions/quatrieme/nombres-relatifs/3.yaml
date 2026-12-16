@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $-6-(-11)$.
 answer: '5'
+explanation: Soustraire $-11$ revient à ajouter $11$. On a donc $-6-(-11) = -6+11 = 5$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de sommets possède une pyramide à base carrée ?
 answer: '5'
+explanation: La base possède quatre sommets. On ajoute le sommet principal de la pyramide et on obtient cinq sommets.

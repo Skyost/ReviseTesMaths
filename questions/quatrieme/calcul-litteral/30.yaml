@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On développe chaque expression. Les deux expressions qui conviennent donnent $6x-6$. On a en revanche $3(2x-1) = 6x-3$ et $6(x-6) = 6x-36$.

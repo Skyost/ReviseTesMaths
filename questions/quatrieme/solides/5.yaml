@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien d'arêtes un cube possède-t-il ?
 answer: '12'
+explanation: On compte quatre arêtes sur chacune de deux faces opposées et quatre arêtes reliant ces deux faces, soit $4+4+4 = 12$.

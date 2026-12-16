@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $(-5)^2$.
 answer: '25'
+explanation: La base est $-5$. On a $(-5)^2 = (-5)\times (-5) = 25$.

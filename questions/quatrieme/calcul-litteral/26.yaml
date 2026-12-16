@@ -8,3 +8,4 @@ choices:
   - $10$
 answers:
   - 1
+explanation: Le facteur $5$ multiplie également le second terme. On a $5(2x-1) = 5\times 2x-5\times 1 = 10x-5$.

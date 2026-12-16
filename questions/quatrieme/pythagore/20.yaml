@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner l'arrondi au dixième de $\sqrt{20}$.
 answer: 4,5
+explanation: La calculatrice donne $\sqrt{20}\approx 4{,}472$. Le chiffre des centièmes est $7$. L'arrondi au dixième est donc $4{,}5$.

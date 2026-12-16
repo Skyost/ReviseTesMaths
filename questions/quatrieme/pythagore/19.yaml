@@ -7,3 +7,4 @@ choices:
   - $13$
 answers:
   - 1
+explanation: D'après le théorème de Pythagore, le carré de la longueur cherchée est $2^2+3^2 = 13$. On conserve la racine carrée pour donner la valeur exacte.

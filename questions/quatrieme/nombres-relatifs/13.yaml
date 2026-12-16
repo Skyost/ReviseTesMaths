@@ -3,3 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $(-56)\div 7$.
 decimalOnly: true
 answer: '-8'
+explanation: Le quotient est négatif car le dividende et le diviseur sont de signes contraires. Or, $56\div 7 = 8$.

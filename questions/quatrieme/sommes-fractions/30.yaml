@@ -8,3 +8,4 @@ choices:
   - $-\frac{7}{7}$
 answers:
   - 1
+explanation: Le terme manquant est la différence $\frac{2}{7}-\frac{5}{7}$, soit $\frac{2-5}{7} = -\frac{3}{7}$.

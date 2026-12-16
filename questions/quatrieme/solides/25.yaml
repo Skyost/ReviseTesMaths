@@ -7,3 +7,4 @@ choices:
   - $\frac{1}{3}\pi  r^3$
 answers:
   - 1
+explanation: Le volume de la boule fait intervenir le cube du rayon. L'expression $4\pi  r^2$ donne l'aire de la sphère qui la délimite.

@@ -7,3 +7,4 @@ choices:
   - $5-x^2$
 answers:
   - 1
+explanation: Le carré de $x$ se note $x^2$. On lui retranche ensuite $5$. Dans $(x-5)^2$, on effectuerait les opérations dans l'ordre inverse.

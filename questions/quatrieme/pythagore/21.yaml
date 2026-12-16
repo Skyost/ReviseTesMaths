@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une diagonale partage un rectangle en deux triangles rectangles.
 answer: true
+explanation: Chaque triangle contient un angle droit du rectangle. La diagonale est l'hypoténuse commune aux deux triangles.

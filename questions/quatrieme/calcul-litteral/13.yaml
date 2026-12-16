@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $x^2$ pour $x = -7$.
 answer: '49'
+explanation: On a $x^2 = (-7)^2 = (-7)\times (-7) = 49$.

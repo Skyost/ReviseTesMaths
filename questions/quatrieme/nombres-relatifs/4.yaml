@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $-4{,}2+1{,}7$.
 answer: -2,5
+explanation: La somme est négative car $4{,}2>1{,}7$. Sa valeur absolue est $4{,}2-1{,}7 = 2{,}5$.

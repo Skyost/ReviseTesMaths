@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer le carré de ${{randint(3, 13)}}$.
 answer: '{{mustaches[0]*mustaches[0]}}'
+explanation: Le carré d'un nombre s'obtient en le multipliant par lui-même. On a ${{mustaches[0]}}^2 = {{mustaches[0]}}\times {{mustaches[0]}} = {{mustaches[0]*mustaches[0]}}$.

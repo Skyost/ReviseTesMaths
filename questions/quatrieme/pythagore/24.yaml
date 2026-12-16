@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Le plus grand côté mesure $12$ cm. On compare donc $12^2 = 144$ et $7^2+9^2 = 130$. Ici, le triangle n'est pas rectangle.

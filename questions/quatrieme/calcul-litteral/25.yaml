@@ -7,3 +7,4 @@ choices:
   - $7x$
 answers:
   - 1
+explanation: On distribue $4$ sur les deux termes de la somme. On a $4(x+3) = 4\times x+4\times 3 = 4x+12$.

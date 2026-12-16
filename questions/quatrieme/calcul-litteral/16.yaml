@@ -6,3 +6,4 @@ choices:
   - Non
 answers:
   - 1
+explanation: Pour $x = 3$, le membre de gauche vaut $3\times 3-1 = 8$. Les deux membres sont égaux.

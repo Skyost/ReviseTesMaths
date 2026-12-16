@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: L'hypoténuse est le plus grand côté d'un triangle rectangle.
 answer: true
+explanation: D'après le théorème de Pythagore, le carré de sa longueur est la somme des carrés des deux autres longueurs. Il est donc strictement supérieur à chacun d'eux.

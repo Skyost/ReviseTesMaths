@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer $(-{{randint(2, 9)}})\times (+{{randint(2, 9)}})$.
 answer: '{{0-mustaches[0]*mustaches[1]}}'
+explanation: Les facteurs sont de signes contraires. Le produit est donc négatif et sa valeur absolue est ${{mustaches[0]}}\times {{mustaches[1]}} = {{mustaches[0]*mustaches[1]}}$.

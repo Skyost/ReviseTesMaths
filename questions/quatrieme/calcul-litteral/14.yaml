@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Pour $a = -2$ et $b = 5$, calculer $ab+b$.
 answer: '-5'
+explanation: On a $ab+b = (-2)\times 5+5 = -10+5 = -5$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: La base d'une pyramide est un pentagone. Combien cette pyramide a-t-elle de faces ?
 answer: '6'
+explanation: Aux cinq côtés du pentagone correspondent cinq faces latérales. Avec la base, on compte donc $5+1 = 6$ faces.

@@ -1,9 +1,11 @@
 category: quick
 type: choice
-text: Donner la valeur exacte du volume en cm³ d'un cylindre de rayon $2$ cm et de hauteur $5$ cm.
+text: Un cylindre de révolution a pour diamètre $3$ cm et pour hauteur $8$ cm. Donner la valeur exacte de son volume en cm³.
 choices:
-  - $20\pi$
-  - $10\pi$
-  - $40\pi$
+  - $18\pi$
+  - $72\pi$
+  - $12\pi$
+  - $6\pi$
 answers:
   - 1
+explanation: Le rayon de la base vaut $3\div 2 = 1{,}5$ cm. On a donc $\mathcal{V} = \pi \times 1{,}5^2\times 8 = \pi \times 2{,}25\times 8 = 18\pi$ cm³.

@@ -7,3 +7,4 @@ choices:
   - $x+12$
 answers:
   - 1
+explanation: On forme d'abord la somme $x+4$, puis on multiplie toute cette somme par $3$. Les parenthèses sont donc indispensables.

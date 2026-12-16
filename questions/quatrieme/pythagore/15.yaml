@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un triangle rectangle a pour côtés de l'angle droit $3$ cm et $4$ cm. Calculer le carré de la longueur de l'hypoténuse en cm².
 answer: '25'
+explanation: D'après le théorème de Pythagore, le carré cherché vaut $3^2+4^2 = 9+16 = 25$ cm². La longueur de l'hypoténuse serait de $5$ cm.

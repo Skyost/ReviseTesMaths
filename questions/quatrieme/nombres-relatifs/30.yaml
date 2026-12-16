@@ -7,3 +7,4 @@ choices:
   - $-3^8$
 answers:
   - 1
+explanation: Pour élever une puissance à une puissance, on multiplie les exposants. On obtient $(-3)^{2\times 4} = (-3)^8$.

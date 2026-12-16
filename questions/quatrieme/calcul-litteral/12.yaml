@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer $5-3a$ pour $a=-{{randint(1, 6)}}$.
 answer: '{{5+3*mustaches[0]}}'
+explanation: On remplace $a$ par $-{{mustaches[0]}}$, sans oublier les parenthèses. On obtient $5-3\times (-{{mustaches[0]}}) = 5+{{3*mustaches[0]}} = {{5+3*mustaches[0]}}$.
