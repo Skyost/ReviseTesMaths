@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer l'aire, en cm², d'un parallélogramme de base ${{randint(4, 10)}}$ cm et de hauteur correspondante ${{randint(2, 5)}}$ cm.
 answer: '{{mustaches[0]*mustaches[1]}}'
+explanation: On multiplie la base par la hauteur correspondante. On obtient ${{mustaches[0]}}\times {{mustaches[1]}} = {{mustaches[0]*mustaches[1]}}$ cm².

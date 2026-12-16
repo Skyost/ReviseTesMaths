@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer ${{randint(2, 9)}}$ % de $300$.
 answer: '{{3*mustaches[0]}}'
+explanation: Comme $300$ vaut trois fois $100$, on obtient trois fois ${{mustaches[0]}}$, soit ${{3*mustaches[0]}}$.

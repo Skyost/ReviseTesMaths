@@ -7,3 +7,4 @@ choices:
   - Nécessairement $A$
 answers:
   - 1
+explanation: Tous les points du cercle image sont à la même distance du symétrique de $A$. Celui-ci est donc le centre du nouveau cercle.

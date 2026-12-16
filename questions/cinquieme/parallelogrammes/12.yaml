@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Dans un parallélogramme, les angles opposés ont la même mesure.
 answer: true
+explanation: La symétrie centrale qui échange les sommets opposés conserve les mesures des angles.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Les diagonales du parallélogramme $ABCD$ se coupent en $O$. On a $AO = 3{,}6$ cm. Calculer $AC$ en cm.
 answer: 7,2
+explanation: Les diagonales se coupent en leur milieu. On a donc $AC = 2\times AO = 2\times 3{,}6 = 7{,}2$ cm.

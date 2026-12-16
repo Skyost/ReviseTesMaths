@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: On peut changer l'ordre des termes d'une somme de nombres relatifs.
 answer: true
+explanation: Ainsi, $(-3)+(+5) = (+5)+(-3)$. Les deux sommes valent $2$.

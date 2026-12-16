@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de nombres relatifs ont pour valeur absolue $6$ ?
 answer: '2'
+explanation: Les nombres $-6$ et $6$ sont tous les deux à six unités de zéro, de part et d'autre de l'origine.

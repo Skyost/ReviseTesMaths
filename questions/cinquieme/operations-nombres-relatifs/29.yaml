@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un ascenseur passe du niveau $-2$ au niveau $4$. De combien d'étages est-il monté ?
 answer: '6'
+explanation: Du niveau $-2$ au niveau $0$, l'ascenseur monte de deux étages. Il en monte encore quatre, soit six étages en tout.

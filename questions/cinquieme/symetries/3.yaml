@@ -7,3 +7,4 @@ choices:
   - Un pliage
 answers:
   - 1
+explanation: Un point et son symétrique sont situés de part et d'autre du centre à la même distance de celui-ci. On passe de l'un à l'autre par un demi-tour.

@@ -5,3 +5,4 @@ associations:
   $a\times b$: $ab$
   $a+a$: $2a$
   $a\times a\times a$: $a^3$
+explanation: On supprime le signe $\times$ entre deux lettres. On distingue ensuite la somme de deux termes égaux à $a$ du produit de trois facteurs égaux à $a$.

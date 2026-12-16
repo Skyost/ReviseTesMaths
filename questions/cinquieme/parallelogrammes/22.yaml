@@ -7,3 +7,4 @@ choices:
   - Un rectangle
 answers:
   - 1
+explanation: Les diagonales se coupent en leur milieu et sont perpendiculaires. Chacune est donc la médiatrice de l'autre. On en déduit que les quatre côtés ont la même longueur.

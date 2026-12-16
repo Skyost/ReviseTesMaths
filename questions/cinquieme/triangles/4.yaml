@@ -5,3 +5,4 @@ associations:
   Par $A$, perpendiculaire à $(BC)$: Hauteur
   Par $A$ et le milieu de $[BC]$: Médiane
   Perpendiculaire à $[BC]$ en son milieu: Médiatrice
+explanation: La hauteur et la médiane passent par $A$. La première est perpendiculaire à $(BC)$ et la seconde passe par le milieu de $[BC]$. La médiatrice de $[BC]$ passe par ce milieu et est perpendiculaire à $(BC)$. Elle ne passe pas nécessairement par $A$.

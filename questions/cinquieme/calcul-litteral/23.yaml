@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel nombre est solution de l'équation $2x+5 = 11$ ?
 answer: '3'
+explanation: On retranche $5$ à $11$, puis on divise le résultat par $2$. On trouve $3$. On vérifie que $2\times 3+5 = 11$.

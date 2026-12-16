@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une quantité augmente de $10$ %. Quel pourcentage de la quantité initiale obtient-on ?
 answer: '110'
+explanation: La quantité initiale représente $100$ %. On y ajoute $10$ % de cette quantité, soit $110$ % en tout.

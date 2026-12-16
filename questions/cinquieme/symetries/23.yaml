@@ -7,3 +7,4 @@ choices:
   - Un triangle rectangle
 answers:
   - 1
+explanation: Un demi-tour autour du point d'intersection de ses diagonales superpose le rectangle à lui-même.

@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: La somme des deux mesures doit être strictement inférieure à $180^\circ$. On obtient $159^\circ$ et $135^\circ$ pour les deux couples qui conviennent, contre $185^\circ$ et $180^\circ$ pour les autres.

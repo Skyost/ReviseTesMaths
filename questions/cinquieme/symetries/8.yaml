@@ -7,3 +7,4 @@ choices:
   - N'importe quel point du plan
 answers:
   - 1
+explanation: Le centre ne se déplace pas lorsque l'on effectue le demi-tour.

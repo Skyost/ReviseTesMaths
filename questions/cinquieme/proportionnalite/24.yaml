@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Sur une carte, $2$ cm représentent $4$ km. Combien de km représentent $7$ cm ?
 answer: '14'
+explanation: Sur la carte, $1$ cm représente $4\div 2 = 2$ km. Donc $7$ cm représentent $7\times 2 = 14$ km.

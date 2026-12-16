@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $(+7)+(+5)$.
 answer: '12'
+explanation: Les deux nombres sont positifs. On additionne leurs valeurs absolues et on conserve le signe $+$.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: La somme de deux nombres opposés est nulle.
 answer: true
+explanation: Deux nombres opposés ont la même valeur absolue. La différence de leurs valeurs absolues est donc nulle.

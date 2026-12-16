@@ -2,3 +2,4 @@ category: quick
 type: input
 text: L'aire d'un triangle vaut $24$ cm². On le partage en deux à l'aide d'une médiane. Donner l'aire d'une partie en cm².
 answer: '12'
+explanation: La médiane partage le triangle en deux triangles de même aire. Chacun a donc pour aire $24\div 2 = 12$ cm².

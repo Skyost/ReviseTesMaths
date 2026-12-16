@@ -5,3 +5,4 @@ associations:
   $-2{,}5$: $2{,}5$
   $4$: $-4$
   $-0{,}4$: $0{,}4$
+explanation: Pour chaque nombre proposé, on cherche le nombre de même valeur absolue et de signe contraire.

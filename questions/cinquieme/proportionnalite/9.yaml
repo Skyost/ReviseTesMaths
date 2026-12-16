@@ -8,3 +8,4 @@ choices:
   - l'axe vertical
 answers:
   - 1
+explanation: Quand la première grandeur vaut $0$, la seconde vaut aussi $0$. Le point de coordonnées $(0\,;0)$ appartient donc à la droite.

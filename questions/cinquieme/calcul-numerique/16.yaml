@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $2\times (7-3)+5$.
 answer: '13'
+explanation: On calcule $7-3 = 4$, puis $2\times 4 = 8$. Il reste à ajouter $5$ et on obtient $13$.

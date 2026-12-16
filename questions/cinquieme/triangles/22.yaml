@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: La troisième longueur doit être strictement comprise entre $7-4 = 3$ et $7+4 = 11$. Les longueurs $3$ cm et $11$ cm donneraient un triangle aplati.

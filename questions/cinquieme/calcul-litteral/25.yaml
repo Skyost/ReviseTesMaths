@@ -7,3 +7,4 @@ choices:
   - $7a-5$
 answers:
   - 1
+explanation: On multiplie chacun des deux termes par $5$. On a $5\times 2a-5\times 1 = 10a-5$.

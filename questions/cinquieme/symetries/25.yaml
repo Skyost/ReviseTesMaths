@@ -7,3 +7,4 @@ choices:
   - Sur un sommet
 answers:
   - 1
+explanation: Les diagonales du rectangle se coupent en leur milieu. Les sommets opposés sont donc symétriques par rapport à ce point.

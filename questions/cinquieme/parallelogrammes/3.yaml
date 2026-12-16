@@ -8,3 +8,4 @@ choices:
   - $(GH)$
 answers:
   - 1
+explanation: Les côtés $[EH]$ et $[FG]$ sont opposés. Or, les côtés opposés d'un parallélogramme sont parallèles.

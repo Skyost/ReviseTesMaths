@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $a+2b$ pour $a = 3$ et $b = 5$.
 answer: '13'
+explanation: On remplace chaque lettre par sa valeur. On obtient $3+2\times 5 = 3+10 = 13$.

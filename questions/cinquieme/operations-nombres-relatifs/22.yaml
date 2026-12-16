@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $4-7+2$.
 answer: '-1'
+explanation: On peut regrouper les termes positifs. On a $4-7+2 = 4+2-7 = 6-7 = -1$.

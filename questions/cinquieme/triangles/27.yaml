@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Un triangle ayant deux angles de même mesure est isocèle.
 answer: true
+explanation: Les côtés opposés aux deux angles de même mesure ont la même longueur. Le triangle est donc isocèle.

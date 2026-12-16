@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Dans un tableau de proportionnalité, on peut multiplier les deux nombres d'une colonne par $3$ pour obtenir une nouvelle colonne.
 answer: true
+explanation: Si on triple une quantité, on triple aussi la quantité qui lui est proportionnelle. Par exemple, à prix constant, trois cahiers coûtent le triple du prix d'un cahier.

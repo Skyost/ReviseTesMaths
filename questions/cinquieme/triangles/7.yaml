@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une médiane partage un triangle en deux triangles de même aire.
 answer: true
+explanation: Les deux triangles ont des bases de même longueur, à savoir les deux moitiés d'un même côté. La hauteur correspondante est commune aux deux triangles.

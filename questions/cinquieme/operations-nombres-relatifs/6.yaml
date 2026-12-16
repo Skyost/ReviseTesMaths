@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer $(-{{randint(2, 18)}})+(+{{mustaches[0]}})$.
 answer: '0'
+explanation: Les deux termes $-{{mustaches[0]}}$ et ${{mustaches[0]}}$ sont opposés. Leur somme est donc nulle.

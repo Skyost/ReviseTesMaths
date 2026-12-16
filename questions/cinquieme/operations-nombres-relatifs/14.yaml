@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $(+5)-(-8)$.
 answer: '13'
+explanation: Soustraire $-8$ revient à ajouter $8$. On a $5+8 = 13$.

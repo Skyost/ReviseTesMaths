@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: On peut construire un triangle non aplati de côtés $4$ cm, $5$ cm et $8$ cm.
 answer: true
+explanation: Le plus grand côté mesure $8$ cm et $4+5 = 9$. Comme $8<9$, l'inégalité triangulaire est vérifiée.

@@ -3,3 +3,4 @@ category: quick
 type: input
 text: $B$ est le symétrique de $A$ par rapport à $I$. On a $AI={{randint(2, 12)}}$ cm. Calculer $AB$ en cm.
 answer: '{{2*mustaches[0]}}'
+explanation: Le point $I$ est le milieu du segment $[AB]$. On a donc $AB = 2\times AI = 2\times {{mustaches[0]}} = {{2*mustaches[0]}}$ cm.

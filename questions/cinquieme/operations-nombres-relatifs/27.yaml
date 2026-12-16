@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Compléter l'égalité $-6+\dots = 4$.
 answer: '10'
+explanation: Il faut ajouter $6$ pour arriver à $0$, puis $4$ pour arriver à $4$. On ajoute donc $10$ en tout.

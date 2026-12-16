@@ -8,3 +8,4 @@ choices:
   - $a+2$
 answers:
   - 1
+explanation: Le produit de deux facteurs égaux à $a$ se lit « $a$ au carré ». On écrit $a^2$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de points sont leur propre symétrique dans une symétrie centrale ?
 answer: '1'
+explanation: Seul le centre de symétrie reste à sa place. Tous les autres points passent de l'autre côté du centre.

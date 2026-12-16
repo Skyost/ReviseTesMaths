@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $2^5$.
 answer: '32'
+explanation: On a $2^5 = 2\times 2\times 2\times 2\times 2 = 32$.

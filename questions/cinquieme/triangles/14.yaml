@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un triangle isocèle a un angle au sommet principal de $40^\circ$. Donner la mesure d'un angle à la base en degrés.
 answer: '70'
+explanation: Les angles à la base ont la même mesure. Il reste $180^\circ -40^\circ  = 140^\circ$ à partager en deux, soit $70^\circ$ par angle.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $-8+3+8$.
 answer: '3'
+explanation: On a $-8+8 = 0$. En regroupant les deux termes opposés, il reste $3$.

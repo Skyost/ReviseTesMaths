@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $10^4$.
 answer: '10000'
+explanation: On a $10^4 = 10\times 10\times 10\times 10$. On obtient $1$ suivi de quatre zéros.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: L'égalité $2x+1 = 9$ est vraie pour $x = 4$.
 answer: true
+explanation: Pour $x = 4$, le membre de gauche vaut $2\times 4+1 = 9$. Les deux membres ont donc la même valeur.

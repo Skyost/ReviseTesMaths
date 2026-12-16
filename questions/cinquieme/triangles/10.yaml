@@ -8,3 +8,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Comme $AB = AC$, le point $A$ appartient à la médiatrice de $[BC]$. La droite passant par $A$ et le milieu de $[BC]$ est donc aussi perpendiculaire à $(BC)$.

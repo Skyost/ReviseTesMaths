@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $x^2$ pour $x = 7$.
 answer: '49'
+explanation: On remplace $x$ par $7$. On obtient $7^2 = 7\times 7 = 49$.

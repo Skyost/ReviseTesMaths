@@ -7,3 +7,4 @@ choices:
   - La droite $(BC)$
 answers:
   - 1
+explanation: Pour construire la médiatrice d'un segment, on repère son milieu et on trace la perpendiculaire au segment passant par ce milieu.

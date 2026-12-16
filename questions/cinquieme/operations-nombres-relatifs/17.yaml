@@ -8,3 +8,4 @@ choices:
   - son double
 answers:
   - 1
+explanation: Pour tous nombres relatifs $a$ et $b$, on a $a-b = a+(-b)$.

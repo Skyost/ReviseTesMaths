@@ -7,3 +7,4 @@ choices:
   - $M$
 answers:
   - 1
+explanation: Les diagonales sont $[MT]$ et $[AH]$. Le point $I$ étant le milieu de $[AH]$, les points $A$ et $H$ sont symétriques par rapport à $I$.

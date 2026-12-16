@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $20-6+3$.
 answer: '17'
+explanation: L'addition et la soustraction ont la même priorité. On calcule de gauche à droite. On a $20-6+3 = 14+3 = 17$.

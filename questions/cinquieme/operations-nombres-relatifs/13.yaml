@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $(-9)-(-3)$.
 answer: '-6'
+explanation: L'opposé de $-3$ est $+3$. Donc $(-9)-(-3) = -9+3 = -6$.

@@ -7,3 +7,4 @@ choices:
   - Un quotient
 answers:
   - 1
+explanation: On calcule d'abord la somme entre parenthèses. La dernière opération effectuée est une multiplication. L'expression est donc un produit.

@@ -7,3 +7,4 @@ choices:
   - $7\times 3+5$
 answers:
   - 1
+explanation: Les deux termes de la somme sont $7$ et $3\times 5$. La multiplication étant prioritaire, les parenthèses sont inutiles.

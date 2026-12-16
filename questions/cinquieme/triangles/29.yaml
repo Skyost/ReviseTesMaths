@@ -7,3 +7,4 @@ choices:
   - $(BC)$
 answers:
   - 1
+explanation: Le triangle est rectangle en $C$, donc $(AC)\perp(BC)$. La droite $(AC)$ passe par $A$ et est perpendiculaire au côté opposé.

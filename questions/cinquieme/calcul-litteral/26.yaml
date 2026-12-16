@@ -7,3 +7,4 @@ choices:
   - $8(x+y)$
 answers:
   - 1
+explanation: Le facteur $4$ est commun aux deux termes. On le met en facteur et on obtient $4(x+y)$.

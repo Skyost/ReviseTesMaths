@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On agrandit un carré de côté $4$ cm dans le rapport $2{,}5$. Donner la longueur du nouveau côté en cm.
 answer: '10'
+explanation: Lors de l'agrandissement, toutes les longueurs sont multipliées par $2{,}5$. Le côté mesure donc $4\times 2{,}5 = 10$ cm.

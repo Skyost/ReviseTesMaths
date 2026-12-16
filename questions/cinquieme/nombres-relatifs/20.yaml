@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel nombre entier est strictement compris entre $-7$ et $-5$ ?
 answer: '-6'
+explanation: Les trois entiers $-7$, $-6$ et $-5$ sont consécutifs. On a $-7<-6<-5$.

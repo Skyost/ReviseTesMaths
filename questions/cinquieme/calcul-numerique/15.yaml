@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $36\div (3+6)$.
 answer: '4'
+explanation: Les parenthèses imposent de calculer $3+6 = 9$ avant d'effectuer la division. On obtient $36\div 9 = 4$.

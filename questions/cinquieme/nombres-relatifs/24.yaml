@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans un repère, donner l'ordonnée du point $B(2\,;-7)$.
 answer: '-7'
+explanation: La seconde coordonnée est l'ordonnée. L'abscisse de $B$ est $2$ et son ordonnée est $-7$.

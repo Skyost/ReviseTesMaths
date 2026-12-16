@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $(-4)-(+7)$.
 answer: '-11'
+explanation: On ajoute l'opposé de $+7$. On obtient $(-4)+(-7) = -(4+7) = -11$.

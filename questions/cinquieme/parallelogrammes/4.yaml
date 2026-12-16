@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Une diagonale joint deux sommets non consécutifs. Le sommet opposé à $L$ est $N$ et celui opposé à $U$ est $E$.

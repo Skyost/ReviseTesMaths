@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: $x\times 2$ s'écrit aussi $2x$.
 answer: true
+explanation: On peut changer l'ordre des facteurs d'un produit. On a donc $x\times 2 = 2\times x = 2x$.

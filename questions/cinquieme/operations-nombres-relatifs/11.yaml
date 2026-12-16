@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $5-12$.
 answer: '-7'
+explanation: On a $5-12 = 5+(-12)$. La différence est négative et sa valeur absolue est $12-5 = 7$.

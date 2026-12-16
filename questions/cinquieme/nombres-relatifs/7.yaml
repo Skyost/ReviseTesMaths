@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Donner l'opposé de $-{{randint(2, 30)}}$.
 answer: '{{mustaches[0]}}'
+explanation: Le nombre cherché est situé à la même distance de zéro que $-{{mustaches[0]}}$, de l'autre côté de l'origine. Il s'agit de ${{mustaches[0]}}$.

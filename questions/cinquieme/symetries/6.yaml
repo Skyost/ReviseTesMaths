@@ -7,3 +7,4 @@ choices:
   - La droite $(MN)$
 answers:
   - 1
+explanation: Par pliage suivant $(d)$, les points $M$ et $N$ se superposent. La droite $(d)$ coupe donc $[MN]$ perpendiculairement en son milieu.

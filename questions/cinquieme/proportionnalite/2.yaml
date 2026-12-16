@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Prix (€) | 6 | 15 | 21 |
 answer: '3'
+explanation: On a $6\div 2 = 15\div 5 = 21\div 7 = 3$. Chaque kilogramme coûte donc $3$ €.

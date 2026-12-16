@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $18-2\times 7$.
 answer: '4'
+explanation: On commence par la multiplication. On a $18-2\times 7 = 18-14 = 4$.

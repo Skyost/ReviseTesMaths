@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $15$ % de $200$.
 answer: '30'
+explanation: On a $\frac{15}{100}\times 200 = 15\times 2 = 30$.

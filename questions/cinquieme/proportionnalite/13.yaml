@@ -2,3 +2,4 @@ category: quick
 type: input
 text: À vitesse constante, une voiture parcourt $90$ km en une heure. Combien de km parcourt-elle en $20$ min ?
 answer: '30'
+explanation: Vingt minutes représentent le tiers d'une heure. La distance parcourue est donc le tiers de $90$ km, soit $30$ km.

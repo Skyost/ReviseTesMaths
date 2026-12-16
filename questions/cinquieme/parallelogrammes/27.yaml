@@ -8,3 +8,4 @@ choices:
   - $2\times (b+h)$
 answers:
   - 1
+explanation: Par découpage et recollement, on obtient un rectangle de même aire, de dimensions $b$ et $h$.

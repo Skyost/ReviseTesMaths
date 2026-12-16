@@ -7,3 +7,4 @@ choices:
   - $n-1$
 answers:
   - 1
+explanation: Deux entiers consécutifs diffèrent d'une unité. L'entier précédent est $n-1$ et le suivant est $n+1$.

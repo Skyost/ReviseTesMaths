@@ -7,3 +7,4 @@ choices:
   - Sécants
 answers:
   - 1
+explanation: On doit vérifier les deux paires de côtés opposés. Par exemple, si $ABCD$ est un parallélogramme, alors $(AB)\parallel(CD)$ et $(AD)\parallel(BC)$.

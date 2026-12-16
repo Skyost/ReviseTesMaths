@@ -7,3 +7,4 @@ choices:
   - $6+10-4$
 answers:
   - 1
+explanation: Les deux facteurs sont $6$ et $10-4$. Il faut des parenthèses pour effectuer la soustraction avant la multiplication.

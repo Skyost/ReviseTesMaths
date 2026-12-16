@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On partage une somme dans le ratio $2:3$. Combien de parts égales utilise-t-on au total ?
 answer: '5'
+explanation: Le premier reçoit deux parts et le second trois parts de même valeur. On compte donc $2+3 = 5$ parts.

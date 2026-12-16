@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le plus petit diviseur strictement positif de $42$.
 answer: '1'
+explanation: On a $42 = 1\times 42$. Or, $1$ est le plus petit entier strictement positif.

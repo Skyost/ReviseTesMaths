@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle est la distance entre les points d'abscisses $-7$ et $-2$ sur une droite graduée ?
 answer: '5'
+explanation: On soustrait la plus petite abscisse à la plus grande. On obtient $-2-(-7) = -2+7 = 5$.

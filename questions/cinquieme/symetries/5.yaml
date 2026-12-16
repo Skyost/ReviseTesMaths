@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si $A$ et $A'$ sont symétriques par rapport à $O$, alors $O$ est le milieu de $[AA']$.
 answer: true
+explanation: Les points $A$, $O$ et $A'$ sont alignés dans cet ordre et $OA = OA'$. C'est la définition du milieu.

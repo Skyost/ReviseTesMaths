@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Soustraire $-7$ revient à ajouter $7$. On a donc $(-3)-(-7) = -3+7 = 7-3 = 4$.

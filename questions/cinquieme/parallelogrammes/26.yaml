@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un parallélogramme a deux côtés consécutifs de longueurs $5$ cm et $3$ cm. Donner son périmètre en cm.
 answer: '16'
+explanation: Les côtés opposés ont la même longueur. Le périmètre vaut donc $2\times (5+3) = 16$ cm.

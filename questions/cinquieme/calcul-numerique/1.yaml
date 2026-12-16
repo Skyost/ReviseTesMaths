@@ -6,3 +6,4 @@ choices:
   - La multiplication
 answers:
   - 1
+explanation: La multiplication est prioritaire. On effectue donc $3\times 4$, puis on ajoute $5$ au résultat.

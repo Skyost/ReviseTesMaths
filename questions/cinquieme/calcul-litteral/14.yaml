@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $5a$ pour $a = 1{,}2$.
 answer: '6'
+explanation: Pour $a = 1{,}2$, on a $5a = 5\times 1{,}2 = 6$.

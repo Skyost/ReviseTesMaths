@@ -6,3 +6,4 @@ choices:
   - La symétrie axiale
 answers:
   - 1
+explanation: En effectuant un demi-tour, on conserve le sens de parcours des sommets. Un pliage, lui, inverse ce sens.

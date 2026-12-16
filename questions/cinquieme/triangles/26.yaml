@@ -7,3 +7,4 @@ choices:
   - Celui de diamètre $[AB]$
 answers:
   - 1
+explanation: Le cercle de centre $A$ et de rayon $4$ cm est l'ensemble des points situés à $4$ cm de $A$.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une figure représentée à l'échelle $\frac{3}{1}$ est un agrandissement.
 answer: true
+explanation: Chaque longueur représentée est trois fois plus grande que la longueur réelle car $\frac{3}{1} = 3$.

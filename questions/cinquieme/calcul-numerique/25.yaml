@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans $3^5$, quel est l'exposant ?
 answer: '5'
+explanation: Dans $3^5$, on multiplie cinq facteurs tous égaux à $3$. La base est $3$ et l'exposant est $5$.

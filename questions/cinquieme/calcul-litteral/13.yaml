@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer $2x+3$ pour $x={{randint(2, 9)}}$.
 answer: '{{2*mustaches[0]+3}}'
+explanation: On remplace $x$ par ${{mustaches[0]}}$ et on rétablit le signe de la multiplication. On obtient $2\times {{mustaches[0]}}+3 = {{2*mustaches[0]+3}}$.
