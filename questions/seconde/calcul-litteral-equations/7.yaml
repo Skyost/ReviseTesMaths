@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Compléter l'identité remarquable $(a+b)(a-b) = \dots$
+text: Compléter l'identité remarquable $(a+b)(a-b) = \dots$.
 fillBlank: true
 choices:
   - $a^2-b^2$

@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Les longueurs des côtés de deux triangles semblables sont deux à deux …
+text: Les longueurs des côtés homologues de deux triangles semblables sont toujours …
+fillBlank: true
 choices:
   - proportionnelles
-  - nécessairement égales
-  - égales à $1$ cm
+  - égales
 answers:
   - 1
 explanation: On passe d'un triangle à l'autre en multipliant les longueurs des trois côtés par un même nombre positif.

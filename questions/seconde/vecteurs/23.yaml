@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Deux vecteurs dont l'un est le produit de l'autre par un nombre réel sont …
+text: Deux vecteurs dont l'un est le produit de l'autre par un nombre réel sont nécessairement …
 fillBlank: true
 choices:
   - colinéaires
-  - nécessairement égaux
-  - nécessairement opposés
+  - égaux
+  - opposés
 answers:
   - 1
 explanation: Si $\overrightarrow{u} = k\overrightarrow{v}$ avec $k$ réel, les deux vecteurs sont colinéaires. Lorsqu'ils sont non nuls, ils ont la même direction.

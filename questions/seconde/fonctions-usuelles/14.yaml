@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Compléter $\sqrt[3]{-64} = \dots$
+text: Compléter $\sqrt[3]{-64} = \dots$.
 fillBlank: true
 choices:
   - $-4$

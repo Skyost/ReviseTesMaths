@@ -1,10 +1,11 @@
 category: quick
 type: choice
-text: Deux séries ont la même moyenne. Celle dont l'écart type est le plus faible présente …
+text: Deux séries ont la même moyenne et des écarts types différents. Celle dont l'écart type est le plus faible présente nécessairement …
+fillBlank: true
 choices:
   - une dispersion plus faible autour de la moyenne
-  - nécessairement la plus petite étendue
-  - nécessairement la médiane la plus faible
+  - la plus petite étendue
+  - la médiane la plus faible
 answers:
   - 1
 explanation: Plus l'écart type est petit, plus les valeurs de la série sont concentrées autour de la moyenne. On dit que la série est plus homogène.

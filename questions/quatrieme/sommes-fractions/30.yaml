@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Compléter $\frac{5}{7}+\dots = \frac{2}{7}$.
+text: Compléter $\frac{5}{7}+\left(\dots\right) = \frac{2}{7}$.
 fillBlank: true
 choices:
   - $-\frac{3}{7}$

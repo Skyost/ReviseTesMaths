@@ -3,7 +3,7 @@ type: choice
 text: Quelle est la nature des faces latérales d'un prisme droit ?
 choices:
   - Des rectangles
-  - Des triangles dans tous les cas
+  - Des triangles
   - Des disques
 answers:
   - 1

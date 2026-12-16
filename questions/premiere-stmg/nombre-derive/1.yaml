@@ -4,8 +4,8 @@ text: Une droite passant par deux points distincts d'une courbe $\mathcal{C}_f$ 
 fillBlank: true
 choices:
   - sécante
-  - normale dans tous les cas
-  - médiatrice
+  - normale
+  - tangente
 answers:
   - 1
 explanation: Si $A$ et $B$ sont deux points distincts de $\mathcal{C}_f$, la droite $(AB)$ est une sécante à cette courbe.

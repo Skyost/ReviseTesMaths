@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Un parallélogramme ayant un angle droit est un …
+text: Un parallélogramme ayant un angle droit est nécessairement un …
 fillBlank: true
 choices:
   - rectangle
-  - carré nécessairement
-  - triangle
+  - carré
+  - losange
 answers:
   - 1
 explanation: L'angle opposé est également droit et les deux angles consécutifs au premier mesurent chacun $180^\circ -90^\circ  = 90^\circ$. Les quatre angles sont donc droits.

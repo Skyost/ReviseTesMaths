@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: $ABC$ est isocèle en $A$. La médiane issue de $A$ est aussi…
+text: Le triangle $ABC$ est isocèle en $A$. Quelles droites sont confondues avec la médiane issue de $A$ ?
 choices:
   - La hauteur issue de $A$
   - La médiatrice de $[BC]$

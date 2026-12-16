@@ -1,10 +1,11 @@
 category: quick
 type: choice
-text: Deux angles consécutifs d'un parallélogramme sont…
+text: Deux angles consécutifs d'un parallélogramme sont toujours …
+fillBlank: true
 choices:
-  - Supplémentaires
-  - Toujours égaux
-  - Toujours droits
+  - supplémentaires
+  - égaux
+  - droits
 answers:
   - 1
 explanation: La somme des mesures de deux angles consécutifs d'un parallélogramme est égale à $180^\circ$.

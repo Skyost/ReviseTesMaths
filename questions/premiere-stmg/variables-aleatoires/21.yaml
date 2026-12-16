@@ -3,7 +3,7 @@ type: choice
 text: Si $X$ prend les valeurs $a$ et $b$ avec les probabilités respectives $p$ et $1-p$, quelle est son espérance ?
 choices:
   - $ap+b(1-p)$
-  - $\frac{a+b}{2}\text{ dans tous les cas}$
+  - $\frac{a+b}{2}$
   - $a+b$
 answers:
   - 1

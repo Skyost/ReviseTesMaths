@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Compléter l'égalité de Pythagore dans le triangle $MAT$ rectangle en $M$. $AT^2 = AM^2+\dots$
+text: Compléter l'égalité de Pythagore dans le triangle $MAT$ rectangle en $M$. $AT^2 = AM^2+\dots$.
 fillBlank: true
 choices:
   - $MT^2$

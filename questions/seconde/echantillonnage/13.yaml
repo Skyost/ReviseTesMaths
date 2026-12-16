@@ -4,8 +4,8 @@ text: La variation des fréquences observées entre plusieurs échantillons de m
 fillBlank: true
 choices:
   - fluctuation d'échantillonnage
-  - variation absolue d'un prix
-  - écart interquartile
+  - fréquence cumulée
+  - probabilité d'une issue
 answers:
   - 1
 explanation: D'un échantillon à l'autre, la fréquence d'une même issue peut varier. C'est ce que l'on appelle la fluctuation d'échantillonnage.

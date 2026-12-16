@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Dans un diagramme en bâtons, les hauteurs sont proportionnelles…
+text: Dans un diagramme en bâtons représentant les effectifs d'une série, à quoi les hauteurs des bâtons sont-elles proportionnelles ?
 choices:
   - Aux effectifs représentés
   - Aux largeurs des bâtons
-  - Aux valeurs inscrites sous les bâtons dans tous les cas
+  - Aux valeurs inscrites sous les bâtons
 answers:
   - 1
 explanation: Par exemple, si l'effectif d'une donnée est le double de celui d'une autre, le bâton qui la représente est deux fois plus haut.

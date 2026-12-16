@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Deux angles adjacents ont en commun…
+text: Quels éléments deux angles adjacents ont-ils toujours en commun ?
 choices:
   - Leur sommet
   - Un côté
   - Leurs deux côtés
-  - Leur mesure dans tous les cas
+  - Leur mesure
 answers:
   - 1
   - 2

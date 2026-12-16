@@ -1,6 +1,7 @@
 category: quick
 type: choice
 text: Multiplier un prix par $0{,}97$ revient à lui appliquer …
+fillBlank: true
 choices:
   - une réduction de $3$ %
   - une réduction de $97$ %

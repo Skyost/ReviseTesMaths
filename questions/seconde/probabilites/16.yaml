@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Compléter $P(A\cup B) = P(A)+P(B)-\dots$
+text: Compléter $P(A\cup B) = P(A)+P(B)-\dots$.
 fillBlank: true
 choices:
   - $P(A\cap B)$

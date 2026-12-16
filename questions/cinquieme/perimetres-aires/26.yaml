@@ -1,6 +1,7 @@
 category: quick
 type: choice
-text: Le périmètre d'un demi-disque de rayon $r$ vaut…
+text: Le périmètre d'un demi-disque de rayon $r$ vaut …
+fillBlank: true
 choices:
   - $\pi  r+2r$
   - $\pi  r$

@@ -4,7 +4,7 @@ text: Le nombre dérivé de $f$ en $a$, lorsqu'il existe, est la limite du taux 
 fillBlank: true
 choices:
   - $a$
-  - $0\text{ dans tous les cas}$
+  - $+\infty$
   - $f(a)$
 answers:
   - 1

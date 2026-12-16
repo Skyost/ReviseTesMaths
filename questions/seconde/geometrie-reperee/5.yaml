@@ -1,6 +1,7 @@
 category: quick
 type: choice
 text: Dans le repère $(O\,;\overrightarrow{i}\,;\overrightarrow{j})$, les coordonnées du point $M$ sont celles du vecteur …
+fillBlank: true
 choices:
   - $\overrightarrow{OM}$
   - $\overrightarrow{MO}$

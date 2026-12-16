@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Un parallélogramme a deux côtés consécutifs de même longueur. Que peut-on affirmer ?
+text: Un parallélogramme a deux côtés consécutifs de même longueur. Que peut-on en déduire ?
 choices:
   - C'est un losange.
   - C'est un rectangle.
-  - C'est nécessairement un carré.
+  - C'est un carré.
 answers:
   - 1
 explanation: Les côtés opposés ayant aussi la même longueur, les quatre côtés du parallélogramme ont la même longueur.

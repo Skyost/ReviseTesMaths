@@ -1,10 +1,11 @@
 category: quick
 type: choice
-text: Le symétrique d'un cercle de centre $A$ par rapport à $O$ a pour centre…
+text: Soient $A$ et $O$ deux points distincts. Le symétrique d'un cercle de centre $A$ par rapport à $O$ a pour centre …
+fillBlank: true
 choices:
-  - Le symétrique de $A$ par rapport à $O$
-  - Nécessairement $O$
-  - Nécessairement $A$
+  - le symétrique de $A$ par rapport à $O$
+  - le point $O$
+  - le point $A$
 answers:
   - 1
 explanation: Tous les points du cercle image sont à la même distance du symétrique de $A$. Celui-ci est donc le centre du nouveau cercle.

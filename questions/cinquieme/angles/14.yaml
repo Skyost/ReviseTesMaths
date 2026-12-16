@@ -1,10 +1,11 @@
 category: quick
 type: choice
-text: Deux angles correspondants sont situés…
+text: Deux angles correspondants sont situés …
+fillBlank: true
 choices:
-  - Du même côté de la sécante
-  - De part et d'autre de la sécante
-  - Au même sommet
+  - du même côté de la sécante
+  - de part et d'autre de la sécante
+  - au même sommet
 answers:
   - 1
 explanation: Les deux angles occupent la même position à chacune des intersections. L'un est à l'intérieur des deux droites, l'autre à l'extérieur.

@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: La courbe représentative de $f$ a pour équation …
+text: Dans un repère, quelle que soit la fonction $f$, sa courbe représentative a pour équation …
 fillBlank: true
 choices:
   - $y = f(x)$
-  - $x = f(y)\text{ dans tous les cas}$
+  - $x = f(y)$
   - $y = x$
 answers:
   - 1

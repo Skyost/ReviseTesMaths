@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Pour tout angle aigu $\alpha$, on a $\cos(\alpha)^2+\sin(\alpha)^2 = \dots$
+text: Pour tout angle aigu $\alpha$, on a $\cos(\alpha)^2+\sin(\alpha)^2 = \dots$.
 fillBlank: true
 choices:
   - $1$

@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Dans un repère, les points représentant une situation de proportionnalité sont alignés avec …
+text: Dans un repère, les points représentant une situation de proportionnalité sont toujours alignés avec …
 fillBlank: true
 choices:
-  - l'origine
-  - le point $(1\,;1)$ nécessairement
-  - l'axe vertical
+  - l'origine du repère
+  - le point de coordonnées $(1\,;1)$
+  - le point de coordonnées $(0\,;1)$
 answers:
   - 1
 explanation: Quand la première grandeur vaut $0$, la seconde vaut aussi $0$. Le point de coordonnées $(0\,;0)$ appartient donc à la droite.

@@ -4,8 +4,8 @@ text: Le nombre de valeurs inférieures ou égales à une donnée est son …
 fillBlank: true
 choices:
   - effectif cumulé croissant
-  - effectif total dans tous les cas
-  - écart interquartile
+  - effectif total
+  - effectif cumulé décroissant
 answers:
   - 1
 explanation: On range les valeurs dans l'ordre croissant et on ajoute les effectifs jusqu'à la valeur considérée, celle-ci comprise.

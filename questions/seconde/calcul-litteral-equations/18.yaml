@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Un quotient de deux nombres réels est nul si son numérateur est nul et son dénominateur est …
+text: Un quotient de deux réels est nul si, et seulement si, son numérateur est nul et son dénominateur est …
 fillBlank: true
 choices:
   - non nul
   - nul lui aussi
-  - strictement positif uniquement
+  - strictement positif
 answers:
   - 1
 explanation: Un quotient n'est défini que si son dénominateur est non nul. Sous cette condition, il s'annule exactement lorsque son numérateur s'annule.

@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Si on note $S$ le succès et $E$ l'échec, quelle égalité a-t-on ?
+text: Si on note $S$ le succès et $E$ l'échec, quelle égalité est toujours vérifiée ?
 choices:
   - $E = \overline{S}$
   - $E = S$
-  - $P(E) = P(S)\text{ dans tous les cas}$
+  - $P(E) = P(S)$
 answers:
   - 1
 explanation: L'échec est réalisé si, et seulement si, le succès ne l'est pas. L'événement $E$ est donc le contraire de $S$.

@@ -4,7 +4,7 @@ text: Pour étudier les variations de $f$ à l'aide de sa dérivée, quel tablea
 choices:
   - Le tableau de signes de $f'$
   - Le tableau de signes de $f$
-  - Le tableau de variations de $f'$ uniquement
+  - Le tableau de variations de $f'$
 answers:
   - 1
 explanation: Le signe de $f'(x)$ donne le sens de variation de $f$. On dresse donc d'abord le tableau de signes de $f'$, puis le tableau de variations de $f$.

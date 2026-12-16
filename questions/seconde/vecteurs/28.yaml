@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Si $\overrightarrow{AB} = \overrightarrow{BC}$, que représente $B$ pour le segment $[AC]$ ?
+text: Soient $A$, $B$ et $C$ trois points distincts tels que $\overrightarrow{AB} = \overrightarrow{BC}$. Que peut-on affirmer ?
 choices:
-  - Son milieu
-  - Son extrémité $A$ dans tous les cas
-  - Un point toujours extérieur à $[AC]$
+  - $B$ est le milieu de $[AC]$.
+  - $A$ est le milieu de $[BC]$.
+  - $C$ est le milieu de $[AB]$.
 answers:
   - 1
 explanation: La relation de Chasles donne $\overrightarrow{AC} = \overrightarrow{AB}+\overrightarrow{BC} = 2\overrightarrow{AB}$. C'est la caractérisation vectorielle du milieu.

@@ -1,10 +1,11 @@
 category: quick
 type: choice
-text: Un parallélogramme est un quadrilatère dont les côtés opposés sont deux à deux…
+text: Un parallélogramme est un quadrilatère dont les côtés opposés sont deux à deux …
+fillBlank: true
 choices:
-  - Parallèles
-  - Perpendiculaires
-  - Sécants
+  - parallèles
+  - perpendiculaires
+  - sécants
 answers:
   - 1
 explanation: On doit vérifier les deux paires de côtés opposés. Par exemple, si $ABCD$ est un parallélogramme, alors $(AB)\parallel(CD)$ et $(AD)\parallel(BC)$.

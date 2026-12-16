@@ -3,7 +3,7 @@ type: choice
 text: Par quel nombre divise-t-on la somme pondérée pour calculer la moyenne pondérée de $p$ valeurs de coefficients $c_1,\dots,c_p$ ?
 choices:
   - $c_1+\dots+c_p$
-  - $p\text{ dans tous les cas}$
+  - $p$
   - $c_1\times \dots\times c_p$
 answers:
   - 1

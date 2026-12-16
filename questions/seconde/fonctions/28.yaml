@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Quel est un centre de symétrie de la courbe représentative d'une fonction impaire ?
+text: Quel point est toujours un centre de symétrie de la courbe représentative d'une fonction impaire ?
 choices:
   - L'origine du repère
-  - Le point $(1\,;0)$ dans tous les cas
-  - Le point $(0\,;1)$ dans tous les cas
+  - Le point de coordonnées $(1\,;0)$
+  - Le point de coordonnées $(0\,;1)$
 answers:
   - 1
 explanation: La courbe contient simultanément les points de coordonnées $(x\,;f(x))$ et $(-x\,;-f(x))$. Ils sont symétriques par rapport à l'origine.

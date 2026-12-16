@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Quelle demi-droite partage un angle en deux angles adjacents de même mesure ? Sa …
+text: La demi-droite qui partage un angle en deux angles adjacents de même mesure est sa …
 fillBlank: true
 choices:
   - bissectrice
@@ -8,4 +8,4 @@ choices:
   - hauteur
 answers:
   - 1
-explanation: Le préfixe « bi » rappelle que l'angle est partagé en deux angles de même mesure.
+explanation: La bissectrice d'un angle est issue de son sommet. Par exemple, la bissectrice d'un angle de $70^\circ$ le partage en deux angles de $35^\circ$.

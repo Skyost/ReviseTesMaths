@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Qu'appelle-t-on racine carrée d'un nombre réel positif $a$ ?
+text: Qu'appelle-t-on racine carrée d'un réel $a\ge 0$ ?
 choices:
-  - Le nombre positif dont le carré vaut $a$
-  - Le nombre dont le double vaut $a$
-  - Les deux solutions de $x^2 = a$ dans tous les cas
+  - Le réel positif ou nul dont le carré vaut $a$
+  - Le réel dont le double vaut $a$
+  - Le carré de $a$
 answers:
   - 1
 explanation: On note ce nombre $\sqrt{a}$. Il vérifie à la fois $(\sqrt{a})^2 = a$ et $\sqrt{a}\ge 0$.

@@ -4,7 +4,7 @@ text: Deux vecteurs du plan sont colinéaires si et seulement si leur détermina
 fillBlank: true
 choices:
   - nul
-  - positif
+  - strictement positif
   - égal à $1$
 answers:
   - 1

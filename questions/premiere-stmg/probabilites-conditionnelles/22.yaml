@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Si $P(A)>0$, les événements $A$ et $B$ sont indépendants lorsque …
+text: On suppose que $P(A)>0$. Les événements $A$ et $B$ sont indépendants si, et seulement si, …
 fillBlank: true
 choices:
   - $P_A(B) = P(B)$
-  - $P_A(B) = 0\text{ uniquement}$
-  - $P_A(B) = P(A)\text{ uniquement}$
+  - $P_A(B) = 0$
+  - $P_A(B) = P(A)$
 answers:
   - 1
 explanation: Si $A$ et $B$ sont indépendants, savoir que $A$ est réalisé ne modifie pas la probabilité de $B$. On a alors $P_A(B) = P(B)$.

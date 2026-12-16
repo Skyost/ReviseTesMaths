@@ -1,6 +1,7 @@
 category: quick
 type: choice
-text: Deux angles supplémentaires ont pour somme…
+text: Deux angles supplémentaires ont pour somme …
+fillBlank: true
 choices:
   - $180^\circ$
   - $90^\circ$

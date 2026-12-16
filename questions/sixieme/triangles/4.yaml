@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Un triangle ayant deux côtés de même longueur est …
+text: Un triangle ayant deux côtés de même longueur est nécessairement …
 fillBlank: true
 choices:
   - isocèle
   - rectangle
-  - quelconque
+  - équilatéral
 answers:
   - 1
 explanation: Les deux côtés de même longueur se rejoignent au sommet principal du triangle isocèle.

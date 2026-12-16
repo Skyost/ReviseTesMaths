@@ -6,8 +6,8 @@ figure:
   description: Les diagonales AC et BD se coupent en O. Les segments AO et OC portent deux traits. Les segments BO et OD portent un trait.
 choices:
   - C'est un parallélogramme.
-  - C'est nécessairement un rectangle.
-  - C'est nécessairement un losange.
+  - C'est un rectangle.
+  - C'est un losange.
 answers:
   - 1
 explanation: On a $AO = OC$ et $BO = OD$. Les diagonales du quadrilatère $ABCD$ se coupent en leur milieu. C'est donc un parallélogramme.

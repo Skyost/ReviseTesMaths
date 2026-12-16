@@ -3,8 +3,8 @@ type: choice
 text: Comment appelle-t-on une droite qui coupe deux autres droites en deux points distincts ?
 choices:
   - Une sécante commune
-  - Une médiatrice dans tous les cas
-  - Un axe de symétrie
+  - Une médiatrice
+  - Une bissectrice
 answers:
   - 1
 explanation: La droite est sécante à chacune des deux autres. On peut ainsi repérer les angles formés à chacun des deux points d'intersection.

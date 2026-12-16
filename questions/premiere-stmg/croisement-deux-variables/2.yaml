@@ -5,7 +5,7 @@ fillBlank: true
 choices:
   - croisé d'effectifs
   - de variations
-  - de proportionnalité dans tous les cas
+  - de proportionnalité
 answers:
   - 1
 explanation: On inscrit les valeurs d'un caractère en ligne et celles de l'autre en colonne. On croise ainsi les deux caractères dans un même tableau.

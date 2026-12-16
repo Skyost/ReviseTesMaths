@@ -4,8 +4,8 @@ text: Le mot « parmi » permet souvent de repérer la population de référence
 fillBlank: true
 choices:
   - conditionnelle
-  - nécessairement nulle
-  - toujours égale à $1$
+  - marginale
+  - cumulée croissante
 answers:
   - 1
-explanation: Par exemple, pour déterminer la fréquence des internes parmi les élèves de première, on divise le nombre d'internes de première par le nombre d'élèves de première.
+explanation: Pour déterminer la fréquence des internes parmi les élèves de première, on se limite aux élèves de première. On divise donc le nombre d'internes de première par le nombre d'élèves de première.
