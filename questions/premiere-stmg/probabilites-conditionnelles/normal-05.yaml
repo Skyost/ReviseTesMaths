@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Dans un magasin, $40$ % des clients ont une carte de fidélité. Parmi ceux-ci, $75$ % utilisent un bon de réduction. Parmi les autres, $10$ % en utilisent un. On choisit un client au hasard. Calculer la probabilité qu'il utilise un bon de réduction.
+text: On choisit au hasard un client d'un magasin. On note $C$ l'événement « le client a une carte de fidélité » et $B$ l'événement « le client utilise un bon de réduction ». À l'aide de l'arbre ci-dessus, calculer $P(B)$.
+figure:
+  file: reduction.svg
+  description: Les branches menant à C et à son contraire portent 0,4 et 0,6. À partir de C, les branches menant à B et à son contraire portent 0,75 et 0,25. À partir du contraire de C, elles portent 0,1 et 0,9 dans le même ordre.
 answer: 0,36
-explanation: On distingue les clients ayant une carte et ceux qui n'en ont pas. La probabilité cherchée vaut $0{,}4\times 0{,}75+0{,}6\times 0{,}1 = 0{,}3+0{,}06 = 0{,}36$.
+explanation: Deux chemins mènent à $B$. Le client peut avoir la carte ou ne pas l'avoir. On a $P(C\cap B) = 0{,}4\times 0{,}75 = 0{,}3$ et $P(\overline{C}\cap B) = 0{,}6\times 0{,}1 = 0{,}06$. D'où $P(B) = 0{,}3+0{,}06 = 0{,}36$.

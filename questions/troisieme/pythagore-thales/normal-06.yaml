@@ -1,6 +1,6 @@
 category: normal
 type: input
-text: Les diagonales du trapèze $ABCD$ de bases $[AB]$ et $[CD]$ se coupent en $O$. À l'aide des indications de la figure, calculer $AC$ en cm.
+text: Les diagonales du trapèze $ABCD$ de bases $[AB]$ et $[CD]$ se coupent en $O$. On donne $AO = 4{,}2$ cm. Calculer $AC$ en cm.
 figure:
   file: trapeze.svg
   description: Un trapèze ABCD a pour bases parallèles AB et CD, de longueurs respectives 6 cm et 10 cm. Les diagonales se coupent en O. Le segment AO mesure 4,2 cm.

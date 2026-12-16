@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: Un chemin comporte deux branches de probabilités $0{,}3$ et $0{,}4$. Calculer sa probabilité.
+text: On fait tourner une première roue, puis une seconde. À l'aide de l'arbre de probabilités ci-dessus, calculer la probabilité d'obtenir du rouge ($R$), puis le numéro $1$.
+figure:
+  file: chemin.svg
+  description: Au premier tour, on obtient R avec une probabilité de 0,3 ou V avec une probabilité de 0,7. Dans les deux cas, on obtient ensuite 1 avec une probabilité de 0,4 ou 2 avec une probabilité de 0,6.
 answer: 0,12
+explanation: On multiplie les probabilités inscrites sur les branches du chemin menant à $R$, puis à $1$. On obtient $0{,}3\times 0{,}4 = 0{,}12$.

@@ -1,9 +1,14 @@
 category: quick
 type: choice
-text: Un arbre comporte une branche menant à $A$, puis une branche menant à $B$. Que lit-on sur cette deuxième branche ?
+text: Quelle est la probabilité égale à $0{,}7$ sur l'arbre de probabilités ci-dessus ?
+figure:
+  file: branche.svg
+  description: Les branches de départ mènent à A et à son contraire et portent respectivement 0,6 et 0,4. Les branches issues de A mènent à B et à son contraire et portent 0,7 et 0,3. Celles issues du contraire de A portent 0,2 et 0,8 dans le même ordre.
 choices:
   - $P_A(B)$
-  - $P(B)\text{ dans tous les cas}$
+  - $P_B(A)$
   - $P(A\cap B)$
+  - $P(B)$
 answers:
   - 1
+explanation: On lit $0{,}7$ sur la branche issue de $A$ et menant à $B$. Il s'agit de la probabilité de $B$ sachant que $A$ est réalisé, notée $P_A(B)$.
