@@ -1,255 +1,173 @@
 import 'dart:math';
 
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/practice.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:scriny/scriny.dart';
 
-/// Generates mental calculation questions.
-List<MentalCalculationQuestion> generateMentalCalculationQuestions(MentalCalculationQuestionListSettings settings) {
-  Random random = Random();
-  EvaluationContext evaluationContext = EvaluationContext();
-  List<MentalCalculationQuestion> questions = [];
-  NumberLiteral randomInteger({
-    Random? random,
-    NumberSize numberSize = NumberSize.small,
-    bool allowNegatives = false,
-  }) {
-    random ??= Random();
-    bool isNegative = allowNegatives ? (random.nextDouble() <= 0.25) : allowNegatives;
-    return NumberLiteral(
-      value: (isNegative ? -1 : 1) * numberSize.generateRandomNumber(random),
-    );
+/// Generates mental calculation questions using the selected operations.
+List<MentalCalculationQuestion> generateMentalCalculationQuestions(
+  MentalCalculationQuestionListSettings settings, {
+  Random? random,
+}) {
+  Random rng = random ?? Random();
+  List<NumberSize> sizes = settings.numberSizes.toList();
+  List<Operation> operations = settings.operations.toList();
+  if (sizes.isEmpty) {
+    throw ArgumentError.value(sizes, 'numberSizes', 'Select at least one size.');
   }
 
-  BinaryExpression binaryExpressionFromOperation({
-    required Operation operation,
-    required Expression left,
-    required Expression right,
-  }) => switch (operation) {
-    Operation.plus => AdditionExpression(left: left, right: right),
-    Operation.minus => SubtractionExpression(left: left, right: right),
-    Operation.multiply => MultiplicationExpression(left: left, right: right),
-    Operation.divide => DivisionExpression(left: left, right: right),
-  };
-  BinaryExpression generateRandomBinaryExpression({
-    Expression? left,
-    Expression? right,
-  }) {
-    Operation operation = random.randomElement(settings.operations.toList());
-    NumberSize randomAcceptedSize([NumberSize? other]) {
-      List<NumberSize> allowed = [];
-      if (operation == Operation.multiply || operation == Operation.divide) {
-        switch (other) {
-          case NumberSize.small:
-            allowed = [
-              if (settings.numberSizes.contains(NumberSize.big)) NumberSize.big,
-            ];
-            break;
-          case NumberSize.medium:
-            allowed = [
-              if (settings.numberSizes.contains(NumberSize.small)) NumberSize.small,
-              if (settings.numberSizes.contains(NumberSize.medium)) NumberSize.medium,
-            ];
-          case NumberSize.big:
-            allowed = [
-              if (settings.numberSizes.contains(NumberSize.small)) NumberSize.small,
-            ];
-            break;
-          default:
-            break;
-        }
-      }
-      return random.randomElement(allowed.isEmpty ? settings.numberSizes.toList() : allowed);
-    }
+  /// Generates an operand sign.
+  int sign() => settings.allowNegatives && rng.nextInt(4) == 0 ? -1 : 1;
 
-    if (operation == Operation.multiply || operation == Operation.divide) {
-      if (left != null && right != null) {
-        return binaryExpressionFromOperation(
-          left: left,
-          operation: operation,
-          right: right,
-        );
-      }
-      if (left == null && right == null) {
-        if (operation == Operation.divide) {
-          NumberLiteral divisor = randomInteger(
-            random: random,
-            numberSize: randomAcceptedSize(),
-            allowNegatives: settings.allowNegatives,
-          );
-          NumberLiteral factor = randomInteger(
-            random: random,
-            numberSize: randomAcceptedSize(NumberSize.of(divisor.evaluate(evaluationContext))),
-            allowNegatives: settings.allowNegatives,
-          );
-          NumberLiteral dividend = NumberLiteral(
-            value: divisor.value * factor.value,
-          );
-          return binaryExpressionFromOperation(
-            left: dividend,
-            operation: operation,
-            right: divisor,
-          );
-        }
-        NumberSize leftNumberSize = randomAcceptedSize();
-        return binaryExpressionFromOperation(
-          left: randomInteger(
-            random: random,
-            numberSize: leftNumberSize,
-            allowNegatives: settings.allowNegatives,
-          ),
-          operation: operation,
-          right: randomInteger(
-            random: random,
-            numberSize: randomAcceptedSize(leftNumberSize),
-            allowNegatives: settings.allowNegatives,
-          ),
-        );
-      }
-      bool wantMediumOrBigNumbers = settings.numberSizes.contains(NumberSize.medium) || settings.numberSizes.contains(NumberSize.big);
-      if (left == null) {
-        if (operation == Operation.divide) {
-          num value = right?.evaluate(evaluationContext) as num;
-          NumberSize rightNumberSize = NumberSize.of(value) ?? NumberSize.big;
-          left = NumberLiteral(
-            value: value * (wantMediumOrBigNumbers && rightNumberSize == NumberSize.small ? NumberSize.medium : NumberSize.small).generateRandomNumber(random),
-          );
-        } else {
-          left = randomInteger(
-            random: random,
-            numberSize: randomAcceptedSize(NumberSize.of(right!.evaluate(evaluationContext) as num?)),
-            allowNegatives: settings.allowNegatives,
-          );
-        }
+  /// Prefers small factors, or multiples of ten when using larger numbers.
+  int factor() {
+    NumberSize size = sizes.contains(NumberSize.small) ? NumberSize.small : rng.randomElement(sizes);
+    return sign() * (2 + rng.nextInt(9)) * size.inf;
+  }
+
+  /// Generates an integer of the given size.
+  int integer(NumberSize size) => sign() * size.generateRandomNumber(rng);
+
+  return generatePracticeSeries(
+    random: rng,
+    count: settings.count,
+    skills: operations,
+    generate: (operation, index) {
+      NumberSize size = rng.randomElement(sizes);
+      bool product = operation == Operation.multiply || operation == Operation.divide;
+      bool chain = settings.allowChains && index % 5 == 4;
+      bool decimal = settings.allowDecimals && !chain && index.isEven;
+
+      // Keep the first operand in integer tenths until the expression is built.
+      int units;
+      if (decimal && product && size != NumberSize.small) {
+        // For larger products, use halves of the form 20.5 or 300.5.
+        units = sign() * ((1 + rng.nextInt(9)) * size.inf * 10 + 5);
+      } else if (decimal) {
+        units = sign() * ((size.inf + rng.nextInt(size.sup - size.inf)) * 10 + 1 + rng.nextInt(9));
+      } else if (product && size != NumberSize.small) {
+        units = sign() * (1 + rng.nextInt(10)) * size.inf;
       } else {
-        if (operation == Operation.divide) {
-          num value = left.evaluate(evaluationContext) as num;
-          num divisor;
-          if (value is int) {
-            List<int> divisors = [];
-            for (int divisor = 1; divisor <= sqrt(value); divisor++) {
-              if (value % divisor == 0) {
-                divisors.add(divisor);
-                if (divisor != value ~/ divisor) {
-                  divisors.add(value ~/ divisor);
-                }
-              }
-            }
-            divisor = divisors.isEmpty ? value : random.randomElement(divisors);
-          } else {
-            divisor = value;
-          }
-          right = NumberLiteral(
-            value: divisor,
+        units = integer(size);
+      }
+      int other = product ? factor() : integer(rng.randomElement(sizes));
+
+      // For division, draw the quotient first. This avoids recurring decimals.
+      int leftUnits = operation == Operation.divide ? units * other : units;
+      NumberLiteral left = NumberLiteral(value: decimal ? leftUnits / 10 : leftUnits);
+      NumberLiteral right = NumberLiteral(value: other);
+      BinaryExpression expression = operation.expression(left, right, settings.allowNegatives);
+
+      if (chain) {
+        Operation outer = rng.randomElement(operations);
+        num intermediate = expression.evaluate(EvaluationContext()) as num;
+        // A zero sum or difference cannot be used as the divisor.
+        if (outer == Operation.divide && intermediate == 0) {
+          outer = operation;
+        }
+        if (outer == Operation.divide) {
+          expression = DivisionExpression(
+            left: NumberLiteral(value: intermediate.toInt() * factor()),
+            right: expression,
           );
         } else {
-          right = randomInteger(
-            random: random,
-            numberSize: randomAcceptedSize(NumberSize.of(left.evaluate(evaluationContext) as num)),
-            allowNegatives: settings.allowNegatives,
-          );
+          NumberLiteral extra = NumberLiteral(value: outer == Operation.multiply ? factor() : integer(rng.randomElement(sizes)));
+          expression = rng.nextBool() ? outer.expression(extra, expression, settings.allowNegatives) : outer.expression(expression, extra, settings.allowNegatives);
         }
       }
-      return binaryExpressionFromOperation(
-        left: left,
-        operation: operation,
-        right: right!,
+      return MentalCalculationQuestion(
+        expression: expression,
+        tenths: decimal,
       );
-    }
-    left ??= randomInteger(
-      random: random,
-      numberSize: randomAcceptedSize(NumberSize.of(right?.evaluate(evaluationContext) as num?)),
-      allowNegatives: settings.allowNegatives,
-    );
-    right ??= randomInteger(
-      random: random,
-      numberSize: randomAcceptedSize(NumberSize.of(left.evaluate(evaluationContext) as num?)),
-      allowNegatives: settings.allowNegatives,
-    );
-    if (operation == Operation.minus && !settings.allowNegatives) {
-      if ((left.evaluate(evaluationContext) as num) < (right.evaluate(evaluationContext) as num)) {
-        Expression temp = left;
-        left = right;
-        right = temp;
+    },
+  );
+}
+
+/// Allows to build a calculation from an operation.
+extension _OperationExpression on Operation {
+  /// Orders the operands of a subtraction when negative answers are disabled.
+  BinaryExpression expression(Expression left, Expression right, bool allowNegatives) {
+    if (this == Operation.minus && !allowNegatives) {
+      EvaluationContext context = EvaluationContext();
+      if ((left.evaluate(context) as num) < (right.evaluate(context) as num)) {
+        return SubtractionExpression(left: right, right: left);
       }
     }
-    return binaryExpressionFromOperation(
-      left: left,
-      operation: operation,
-      right: right,
-    );
+    return switch (this) {
+      Operation.plus => AdditionExpression(left: left, right: right),
+      Operation.minus => SubtractionExpression(left: left, right: right),
+      Operation.multiply => MultiplicationExpression(left: left, right: right),
+      Operation.divide => DivisionExpression(left: left, right: right),
+    };
   }
-
-  for (int i = 0; i < settings.count; i++) {
-    BinaryExpression expression = generateRandomBinaryExpression();
-    double randomValue = random.nextDouble();
-    if (randomValue < 0.1) {
-      expression = generateRandomBinaryExpression(left: expression);
-    } else if (randomValue > 0.9) {
-      expression = generateRandomBinaryExpression(right: expression);
-    }
-    questions.add(MentalCalculationQuestion(expression: expression));
-  }
-  return questions;
 }
 
 /// Represents a mental calculation question.
 class MentalCalculationQuestion extends Question {
-  /// The expression.
+  /// The expression displayed to the student.
   final Expression expression;
+
+  /// The result of the expression.
+  final num result;
 
   /// Creates a new mental calculation question instance.
   MentalCalculationQuestion({
     required this.expression,
-  }) : super(
-         text: expression.latex,
-       );
-}
+    bool tenths = false,
+  }) : result = _evaluate(expression, tenths),
+       super(text: expression.latex);
 
-/// Allows to get the LaTeX representation of an expression.
-extension _Latex on Expression {
-  /// Returns the LaTeX representation of the expression.
-  String get latex {
-    if (this is BinaryExpression) {
-      /// Returns true if the [other] expression should be surrounded by parenthesis.
-      bool shouldAddParenthesis(Expression other) {
-        if (other is! BinaryExpression) {
-          return false;
-        }
-        String operator = (this as BinaryExpression).symbol;
-        if (operator == AdditionExpression.plus || operator == SubtractionExpression.minus) {
-          return false;
-        }
-        if (operator != other.symbol) {
-          return true;
-        }
-        return false;
-      }
+  /// Removes floating point noise from exercises drawn in integer tenths.
+  static num _evaluate(Expression expression, bool tenths) {
+    num value = expression.evaluate(EvaluationContext()) as num;
+    return tenths ? (value * 10).round() / 10 : value;
+  }
 
-      Expression left = (this as BinaryExpression).left;
-      Expression right = (this as BinaryExpression).right;
-      String result = shouldAddParenthesis(left) ? '(${left.latex})' : left.latex;
-      result += ' ${(this as BinaryExpression).latexOperator} ';
-      result += shouldAddParenthesis(right) ? '(${right.latex})' : right.latex;
-      return result;
+  /// Shows the two steps of a calculation or checks the result with the inverse operation.
+  String? get explanation {
+    if (expression is! BinaryExpression) {
+      return null;
     }
-    if (this is NumberLiteral) {
-      num number = (this as NumberLiteral).value;
-      return number < 0 ? '($number)' : number.toString();
+    BinaryExpression binary = expression as BinaryExpression;
+    Expression left = binary.left;
+    Expression right = binary.right;
+    Expression inner = left is BinaryExpression ? left : right;
+    String answer = NumberLiteral(value: result).latex;
+    if (inner is BinaryExpression) {
+      num intermediate = inner.evaluate(EvaluationContext()) as num;
+      String value = NumberLiteral(value: intermediate).latex;
+      String a = left == inner ? value : left.latex;
+      String b = right == inner ? value : right.latex;
+      return 'On commence par les parenthèses. \$${inner.latex} = $value\$. Puis \$$a ${binary.latexOperator} $b = $answer\$.';
     }
-    return toString();
+    return switch (binary) {
+      AdditionExpression() => 'Vérifie par la soustraction. \$$answer - ${right.latex} = ${left.latex}\$.',
+      SubtractionExpression() => 'Vérifie par l’addition. \$$answer + ${right.latex} = ${left.latex}\$.',
+      MultiplicationExpression() when right is NumberLiteral && right.value != 0 => 'Vérifie par la division. \$$answer \\div ${right.latex} = ${left.latex}\$.',
+      DivisionExpression() => 'Vérifie par la multiplication. \$$answer \\times ${right.latex} = ${left.latex}\$.',
+      _ => null,
+    };
   }
 }
 
-/// Allows to get the LaTeX representation of an operator of a binary expression.
+/// Allows to get the LaTeX representation of a calculation.
+extension _Latex on Expression {
+  /// Preserves the order of operations, including nested divisions.
+  String get latex {
+    if (this case NumberLiteral(:final value)) {
+      String text = decimalText(value).replaceAll(',', '{,}');
+      return value < 0 ? '($text)' : text;
+    }
+    BinaryExpression binary = this as BinaryExpression;
+    String operand(Expression term) => term is BinaryExpression ? '(${term.latex})' : term.latex;
+    return '${operand(binary.left)} ${binary.latexOperator} ${operand(binary.right)}';
+  }
+}
+
+/// Allows to get the LaTeX representation of an operator.
 extension _LatexOperator on BinaryExpression {
   /// The LaTeX operator.
-  String? get latexOperator => switch (this) {
-    AdditionExpression() => '+',
-    SubtractionExpression() => '-',
-    MultiplicationExpression() => '\\times',
-    DivisionExpression() => '\\div',
-    _ => null,
-  };
+  String get latexOperator => Operation.values.firstWhere((operation) => operation.jsSymbol == symbol).latexSymbol;
 }

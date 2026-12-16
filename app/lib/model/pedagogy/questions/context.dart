@@ -26,6 +26,9 @@ abstract class QuestionContext<T> {
     required this.parsedText,
   });
 
+  /// The worked solution, when available.
+  String? get explanation => null;
+
   /// Verifies if the answer is correct.
   FutureOr<bool> verify(T userAnswer);
 }
@@ -55,6 +58,7 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
   ChapterQuestion get question => super.question as ChapterQuestion;
 
   /// Reuses the values drawn for this particular question.
+  @override
   String? get explanation => question.explanation == null ? null : _parseString(evaluationContext, question.explanation!);
 
   /// Parses a [string], evaluates the mustaches and returns the unwrapped string.

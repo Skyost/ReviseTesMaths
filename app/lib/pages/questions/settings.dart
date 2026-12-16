@@ -4,11 +4,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/fluency/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// The mental calculation settings sheet.
+/// The question list settings sheet.
 class QuestionListSettingsSheet extends StatefulWidget {
   /// The scroll controller.
   final ScrollController? scrollController;
@@ -19,7 +20,7 @@ class QuestionListSettingsSheet extends StatefulWidget {
   /// The settings instance.
   final QuestionListSettings settings;
 
-  /// Creates a new mental calculation settings sheet instance.
+  /// Creates a new question list settings sheet instance.
   const QuestionListSettingsSheet({
     super.key,
     this.scrollController,
@@ -35,37 +36,59 @@ class QuestionListSettingsSheet extends StatefulWidget {
     BuildContext context, {
     T? settings,
     required int maxQuestionCount,
-  }) => showFSheet<T>(
-    context: context,
-    side: FLayout.btt,
-    mainAxisMaxRatio: null,
-    useSafeArea: true,
-    builder: (context) => DraggableScrollableSheet(
-      builder: (context, scrollController) => ScrollConfiguration(
-        behavior: ScrollConfiguration.of(context).copyWith(
-          dragDevices: {
-            PointerDeviceKind.touch,
-            PointerDeviceKind.mouse,
-            PointerDeviceKind.trackpad,
-          },
-        ),
-        child: ColoredBox(
-          color: context.theme.colors.background,
-          child: QuestionListSettingsSheet(
-            scrollController: scrollController,
-            maxQuestionCount: maxQuestionCount,
-            settings: settings ?? (T == MentalCalculationQuestionListSettings ? const MentalCalculationQuestionListSettings() : const QuestionListSettings()),
+  }) {
+    QuestionListSettings initialSettings = settings ?? _defaultSettings<T>();
+    return showFSheet<T>(
+      context: context,
+      side: FLayout.btt,
+      mainAxisMaxRatio: null,
+      useSafeArea: true,
+      builder: (context) => DraggableScrollableSheet(
+        initialChildSize: switch (initialSettings) {
+          MentalCalculationQuestionListSettings() => (780 / MediaQuery.sizeOf(context).height).clamp(0.25, 1.0),
+          FluencyQuestionListSettings() => (480 / MediaQuery.sizeOf(context).height).clamp(0.25, 1.0),
+          _ => 0.5,
+        },
+        builder: (context, scrollController) => ScrollConfiguration(
+          behavior: ScrollConfiguration.of(context).copyWith(
+            dragDevices: {
+              PointerDeviceKind.touch,
+              PointerDeviceKind.mouse,
+              PointerDeviceKind.trackpad,
+            },
+          ),
+          child: ColoredBox(
+            color: context.theme.colors.background,
+            child: QuestionListSettingsSheet(
+              scrollController: scrollController,
+              maxQuestionCount: maxQuestionCount,
+              settings: initialSettings,
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
+
+  /// Returns the default settings for a series of the given type.
+  static QuestionListSettings _defaultSettings<T extends QuestionListSettings>() {
+    if (T == MentalCalculationQuestionListSettings) {
+      return const MentalCalculationQuestionListSettings();
+    }
+    if (T == FluencyQuestionListSettings) {
+      return const FluencyQuestionListSettings();
+    }
+    return const QuestionListSettings();
+  }
 }
 
-/// The mental calculation settings sheet state.
+/// The question list settings sheet state.
 class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
   /// The settings instance.
   late QuestionListSettings settings = widget.settings.copyWith();
+
+  /// Whether this is a locally generated training series.
+  bool get isTraining => settings is MentalCalculationQuestionListSettings || settings is FluencyQuestionListSettings;
 
   @override
   Widget build(BuildContext context) => ListView(
@@ -118,53 +141,75 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
             Padding(
               padding: const EdgeInsets.only(bottom: kSeparatorSize),
               child: _QuestionCountTile(
-                slider: settings is MentalCalculationQuestionListSettings,
+                slider: isTraining,
                 initial: settings.count,
                 max: widget.maxQuestionCount,
                 onChange: changeNumberOfQuestions,
               ),
             ),
-            if (settings is MentalCalculationQuestionListSettings) ...[
+            if (settings case FluencyQuestionListSettings fluency)
+              Padding(
+                padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
+                child: FSelect<FluencyLevel>(
+                  label: const Text('Niveau'),
+                  description: Text(fluency.level.topics),
+                  contentConstraints: const FAutoWidthPortalConstraints(maxHeight: 360),
+                  items: {
+                    for (FluencyLevel level in FluencyLevel.values) level.label: level,
+                  },
+                  control: .managed(
+                    initial: fluency.level,
+                    toggleable: false,
+                    onChange: (level) => setState(() => settings = fluency.copyWith(level: level)),
+                  ),
+                ),
+              ),
+            if (settings case MentalCalculationQuestionListSettings mental) ...[
               Padding(
                 padding: const EdgeInsets.only(bottom: kSeparatorSize),
                 child: _OperationsTile(
-                  value: (settings as MentalCalculationQuestionListSettings).operations,
+                  value: mental.operations,
                   onChange: changeOperations,
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.only(bottom: kSeparatorSize),
                 child: _NumberSizesTile(
-                  value: (settings as MentalCalculationQuestionListSettings).numberSizes,
+                  value: mental.numberSizes,
                   onChange: changeNumberSizes,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: kSeparatorSize),
-                child: FTile(
-                  title: const Text('Nombres négatifs'),
-                  prefix: const Icon(FLucideIcons.minus),
-                  subtitle: const Text('Inclure des nombres et des résultats négatifs'),
-                  suffix: FSwitch(
-                    value: (settings as MentalCalculationQuestionListSettings).allowNegatives,
-                    onChange: toggleNegatives,
-                  ),
-                  onPress: toggleNegatives,
-                ),
+              _OptionTile(
+                icon: FLucideIcons.minus,
+                title: 'Nombres négatifs',
+                subtitle: 'Inclure des nombres et des résultats négatifs',
+                value: mental.allowNegatives,
+                onChange: (value) => setState(() => settings = mental.copyWith(allowNegatives: value)),
+              ),
+              _OptionTile(
+                icon: FLucideIcons.decimalsArrowRight,
+                title: 'Nombres décimaux',
+                subtitle: 'Inclure des calculs avec des dixièmes',
+                value: mental.allowDecimals,
+                onChange: (value) => setState(() => settings = mental.copyWith(allowDecimals: value)),
+              ),
+              _OptionTile(
+                icon: FLucideIcons.parentheses,
+                title: 'Calculs enchaînés',
+                subtitle: 'Un calcul en deux étapes toutes les cinq questions',
+                value: mental.allowChains,
+                onChange: (value) => setState(() => settings = mental.copyWith(allowChains: value)),
               ),
             ],
             Padding(
               padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-              child: settings is MentalCalculationQuestionListSettings
-                  ? FTile(
-                      title: const Text('Chronomètre'),
-                      prefix: const Icon(FLucideIcons.clock),
-                      subtitle: const Text('Chronométrer la série de questions'),
-                      suffix: FSwitch(
-                        value: settings.chronometer,
-                        onChange: toggleChronometer,
-                      ),
-                      onPress: toggleChronometer,
+              child: isTraining
+                  ? _OptionTile(
+                      icon: FLucideIcons.clock,
+                      title: 'Chronomètre',
+                      subtitle: 'Chronométrer la série de questions',
+                      value: settings.chronometer,
+                      onChange: toggleChronometer,
                     )
                   : FSwitch(
                       label: const Text('Chronomètre'),
@@ -205,17 +250,52 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
     ),
   );
 
-  /// Toggles whether to include negatives in the questions.
-  void toggleNegatives([bool? value]) => setState(
-    () => settings = (settings as MentalCalculationQuestionListSettings).copyWith(
-      allowNegatives: value ?? !(settings as MentalCalculationQuestionListSettings).allowNegatives,
-    ),
-  );
-
   /// Toggles whether to include a chronometer in the questions.
   void toggleChronometer([bool? value]) => setState(
     () => settings = settings.copyWith(
       chronometer: value ?? !settings.chronometer,
+    ),
+  );
+}
+
+/// A switch that can also be toggled by pressing its tile.
+class _OptionTile extends StatelessWidget {
+  /// The option icon.
+  final IconData icon;
+
+  /// The option title.
+  final String title;
+
+  /// The option description.
+  final String subtitle;
+
+  /// Whether the option is enabled.
+  final bool value;
+
+  /// Triggered when the option changes.
+  final ValueChanged<bool> onChange;
+
+  /// Creates a new option tile instance.
+  const _OptionTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChange,
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: kSeparatorSize),
+    child: FTile(
+      prefix: Icon(icon),
+      title: Text(title),
+      subtitle: Text(subtitle, maxLines: 2),
+      suffix: FSwitch(
+        value: value,
+        onChange: onChange,
+      ),
+      onPress: () => onChange(!value),
     ),
   );
 }
@@ -326,13 +406,12 @@ class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTic
       FItemGroup(
         children: [
           for (Operation operation in Operation.values)
-            if (operation != Operation.plus)
-              FItem(
-                prefix: Icon(iconFromOperation(operation)),
-                suffix: widget.value.contains(operation) ? const Icon(FLucideIcons.check) : null,
-                title: Text(operationToString(operation)),
-                onPress: () => toggleOperation(operation),
-              ),
+            FItem(
+              prefix: Icon(iconFromOperation(operation)),
+              suffix: widget.value.contains(operation) ? const Icon(FLucideIcons.check) : null,
+              title: Text(operationToString(operation)),
+              onPress: widget.value.length == 1 && widget.value.contains(operation) ? null : () => toggleOperation(operation),
+            ),
         ],
       ),
     ],

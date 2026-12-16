@@ -6,9 +6,13 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/fluency/question.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/fluency/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
 import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
@@ -138,40 +142,32 @@ class _HomePageState extends ConsumerState<HomePage> {
           label: const Text('Entraînement général'),
           children: [
             FTile(
-              prefix: const Icon(FLucideIcons.plus),
+              prefix: const Icon(FLucideIcons.calculator),
               title: const Text('Calcul mental'),
               suffix: const Icon(FLucideIcons.chevronRight),
               onPress: isLoading
                   ? null
-                  : () async {
-                      setState(() => isLoading = true);
-                      MentalCalculationQuestionListSettings? settings = await QuestionListSettingsSheet.configure<MentalCalculationQuestionListSettings>(
-                        context,
-                        maxQuestionCount: 20,
-                      );
-                      if (!mounted) {
-                        return;
-                      }
-                      if (settings == null) {
-                        setState(() => isLoading = false);
-                      } else {
-                        List<MentalCalculationQuestionContext> questionContexts = [
-                          for (MentalCalculationQuestion question in generateMentalCalculationQuestions(settings))
-                            MentalCalculationQuestionContext(
-                              question,
-                            ),
-                        ];
-                        setState(() => isLoading = false);
-                        Navigator.pushNamed(
-                          context,
-                          QuestionsPage.routeName,
-                          arguments: {
-                            QuestionsPage.questionsArgument: questionContexts,
-                            QuestionsPage.enableCounterArgument: settings.chronometer,
-                          },
-                        );
-                      }
-                    },
+                  : () => startTraining(
+                      settings: const MentalCalculationQuestionListSettings(),
+                      generate: (settings) => [
+                        for (MentalCalculationQuestion question in generateMentalCalculationQuestions(settings)) MentalCalculationQuestionContext(question),
+                      ],
+                    ),
+            ),
+            FTile(
+              prefix: const Icon(FLucideIcons.zap),
+              title: const Text('Automatismes'),
+              suffix: const Icon(FLucideIcons.chevronRight),
+              onPress: isLoading
+                  ? null
+                  : () => startTraining(
+                      settings: FluencyQuestionListSettings(
+                        level: FluencyLevel.forGrade(ref.read(currentGradeProvider).value?.id),
+                      ),
+                      generate: (settings) => [
+                        for (FluencyQuestion question in generateFluencyQuestions(settings)) question.toContext(),
+                      ],
+                    ),
             ),
           ],
         ),
@@ -210,6 +206,33 @@ class _HomePageState extends ConsumerState<HomePage> {
         variant: .destructive,
       ),
     ];
+  }
+
+  /// Configures and starts a general training series.
+  Future<void> startTraining<T extends QuestionListSettings>({
+    required T settings,
+    required List<QuestionContext> Function(T) generate,
+  }) async {
+    setState(() => isLoading = true);
+    T? selected = await QuestionListSettingsSheet.configure<T>(
+      context,
+      settings: settings,
+      maxQuestionCount: 20,
+    );
+    if (!mounted) {
+      return;
+    }
+    setState(() => isLoading = false);
+    if (selected != null) {
+      Navigator.pushNamed(
+        context,
+        QuestionsPage.routeName,
+        arguments: {
+          QuestionsPage.questionsArgument: generate(selected),
+          QuestionsPage.enableCounterArgument: selected.chronometer,
+        },
+      );
+    }
   }
 
   /// Applies the automatic refresh preference only at startup. Pulling down

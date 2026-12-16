@@ -1,5 +1,4 @@
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
 
 /// Represents an answer.
 class Answer<T> {
@@ -20,7 +19,7 @@ class Answer<T> {
     ChoiceQuestionContext() => const Answer<Set<int>>(object: {}),
     AssociationQuestionContext() => const Answer<Map<int, int>>(object: {}),
     YesNoQuestionContext() => const Answer<bool?>(object: null),
-    InputQuestionContext() || MentalCalculationQuestionContext() || _ => const Answer<String>(object: ''),
+    _ => const Answer<String>(object: ''),
   };
 
   /// Copies this instance with the given parameters.

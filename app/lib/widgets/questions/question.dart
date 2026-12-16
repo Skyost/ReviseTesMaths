@@ -2,7 +2,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/practice.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/association.dart';
@@ -77,8 +77,8 @@ class QuestionWidget<T> extends StatelessWidget {
       answer: answer as Answer<bool?>,
       displayFeedback: displayFeedback,
     ),
-    MentalCalculationQuestionContext() => MentalCalculationQuestionWidget(
-      questionContext: questionContext as MentalCalculationQuestionContext,
+    NumericQuestionContext() => NumericQuestionWidget(
+      questionContext: questionContext as NumericQuestionContext,
       onAnswerUpdated: onAnswerUpdated as Function(String)?,
       answer: answer as Answer<String>,
       displayFeedback: displayFeedback,

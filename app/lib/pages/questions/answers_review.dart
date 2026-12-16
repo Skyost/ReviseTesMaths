@@ -65,7 +65,7 @@ class AnswersReview extends StatelessWidget {
                     answer: answers[i],
                     displayFeedback: true,
                   ),
-                  if (questions[i] case ChapterQuestionContext(explanation: final explanation?))
+                  if (questions[i] case QuestionContext(explanation: final explanation?))
                     Padding(
                       padding: const EdgeInsets.only(top: kSeparatorSize),
                       child: QuestionTextWidget(text: explanation),

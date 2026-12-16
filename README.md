@@ -28,7 +28,8 @@
 * **Séries paramétrables** avec choix du nombre de questions, du type de série et du chronomètre.
 * **Scores et engagement** pour stimuler la progression.
 * **Pastilles de mémorisation** pour réactiver ses souvenirs durablement (principe de mémorisation active).
-* **Calcul mental** via des séries spécifiques.
+* **Calcul mental** avec choix des opérations, de la taille des nombres, des décimaux, des nombres négatifs et des calculs enchaînés.
+* **Automatismes** de la sixième à la terminale, avec des questions générées localement et des corrigés détaillés.
 * **Questions personnalisées** (fonctionnalité à venir).
 
 ## Téléchargement

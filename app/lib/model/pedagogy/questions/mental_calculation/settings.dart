@@ -14,6 +14,12 @@ class MentalCalculationQuestionListSettings extends QuestionListSettings {
   /// Whether to include negative numbers in the questions.
   final bool allowNegatives;
 
+  /// Include calculations with tenths.
+  final bool allowDecimals;
+
+  /// Include occasional two-step calculations.
+  final bool allowChains;
+
   /// Creates a new mental calculation questions settings instance.
   const MentalCalculationQuestionListSettings({
     super.count,
@@ -29,6 +35,8 @@ class MentalCalculationQuestionListSettings extends QuestionListSettings {
       NumberSize.medium,
     },
     this.allowNegatives = false,
+    this.allowDecimals = false,
+    this.allowChains = true,
   });
 
   @override
@@ -37,16 +45,24 @@ class MentalCalculationQuestionListSettings extends QuestionListSettings {
       return super == other;
     }
     return identical(this, other) ||
-        (count == other.count && chronometer == other.chronometer && setEquals(operations, other.operations) && setEquals(numberSizes, other.numberSizes) && allowNegatives == other.allowNegatives);
+        (count == other.count &&
+            chronometer == other.chronometer &&
+            setEquals(operations, other.operations) &&
+            setEquals(numberSizes, other.numberSizes) &&
+            allowNegatives == other.allowNegatives &&
+            allowDecimals == other.allowDecimals &&
+            allowChains == other.allowChains);
   }
 
   @override
   int get hashCode => Object.hash(
     count,
     chronometer,
-    operations,
-    numberSizes,
+    Object.hashAllUnordered(operations),
+    Object.hashAllUnordered(numberSizes),
     allowNegatives,
+    allowDecimals,
+    allowChains,
   );
 
   @override
@@ -56,13 +72,16 @@ class MentalCalculationQuestionListSettings extends QuestionListSettings {
     Set<Operation>? operations,
     Set<NumberSize>? numberSizes,
     bool? allowNegatives,
-    bool? allowFractions,
+    bool? allowDecimals,
+    bool? allowChains,
   }) => MentalCalculationQuestionListSettings(
     count: count ?? this.count,
     chronometer: chronometer ?? this.chronometer,
     operations: operations ?? this.operations,
     numberSizes: numberSizes ?? this.numberSizes,
     allowNegatives: allowNegatives ?? this.allowNegatives,
+    allowDecimals: allowDecimals ?? this.allowDecimals,
+    allowChains: allowChains ?? this.allowChains,
   );
 }
 
@@ -95,7 +114,7 @@ enum Operation {
   /// The JS operation symbol.
   final String jsSymbol;
 
-  /// The JS operation symbol.
+  /// The LaTeX operation symbol.
   final String latexSymbol;
 
   /// Creates a new operation instance.
@@ -156,6 +175,6 @@ enum NumberSize {
   /// Generates a random number between [inf] and [sup].
   int generateRandomNumber([Random? random]) {
     random ??= Random();
-    return random.nextInt(sup - inf) + inf;
+    return random.nextInt(sup - inf + 1) + inf;
   }
 }
