@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Les diagonales du quadrilatère $VELO$ se coupent en $I$. On a $VI = IL = 4$ cm et $EI = IO = 3$ cm. Quelle propriété permet d'affirmer que $VELO$ est un parallélogramme ?
+choices:
+  - Ses diagonales se coupent en leur milieu.
+  - Ses diagonales sont de même longueur.
+  - Ses côtés consécutifs sont de même longueur.
+answers:
+  - 1
+explanation: Le point $I$ est à la fois le milieu de $[VL]$ et de $[EO]$. Donc $VELO$ est un parallélogramme.

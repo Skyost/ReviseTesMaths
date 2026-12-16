@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un robinet fournit $42$ L d'eau en $6$ min à débit constant. Combien de litres fournit-il par minute ?
+answer: '7'

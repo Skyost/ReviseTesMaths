@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un triangle a deux côtés de longueurs $6$ cm et $8$ cm. Quel est le plus grand entier pouvant mesurer le troisième côté en cm, pour un triangle non aplati ?
+answer: '13'

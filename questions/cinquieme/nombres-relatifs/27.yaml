@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels points appartiennent à l'axe des abscisses ?
+choices:
+  - $A(-3\,;0)$
+  - $B(2\,;0)$
+  - $C(0\,;-3)$
+  - $D(1\,;2)$
+answers:
+  - 1
+  - 2

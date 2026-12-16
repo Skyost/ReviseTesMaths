@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le symétrique d'une droite passant par le centre d'une symétrie centrale ?
+choices:
+  - La droite elle-même
+  - Une droite perpendiculaire
+  - Un point
+answers:
+  - 1

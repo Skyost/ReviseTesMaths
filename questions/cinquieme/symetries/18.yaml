@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles propriétés sont conservées par les deux symétries ?
+choices:
+  - L'alignement
+  - Les longueurs
+  - Les aires
+  - Aucune
+answers:
+  - 1
+  - 2
+  - 3

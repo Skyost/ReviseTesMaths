@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Traduire par un calcul le produit de $6$ par la différence de $10$ et de $4$.
+choices:
+  - $6\times (10-4)$
+  - $6\times 10-4$
+  - $6+10-4$
+answers:
+  - 1

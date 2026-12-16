@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner l'écriture simplifiée de $(+5)+(-3)-(-2)$.
+choices:
+  - $5-3+2$
+  - $5-3-2$
+  - $5+3-2$
+answers:
+  - 1

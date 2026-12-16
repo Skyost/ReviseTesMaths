@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque expression au mot qui convient.
+associations:
+  Symétrie axiale: Axe
+  Symétrie centrale: Centre
+  Extrémités d'un diamètre: Points opposés

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Ranger les nombres $-2{,}3$, $-2{,}03$, $0$ et $-2{,}33$ dans l'ordre croissant.
+choices:
+  - $-2{,}33<-2{,}3<-2{,}03<0$
+  - $-2{,}03<-2{,}3<-2{,}33<0$
+  - $0<-2{,}03<-2{,}3<-2{,}33$
+answers:
+  - 1
+explanation: Entre deux nombres négatifs, le plus petit est celui qui a la plus grande valeur absolue. On peut écrire $-2{,}3 = -2{,}30$.

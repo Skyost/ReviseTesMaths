@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le coefficient permettant de passer de la première à la deuxième ligne vaut $4$. Quel coefficient permet de passer de la deuxième à la première ?
+choices:
+  - $\frac{1}{4}$
+  - $4$
+  - $0{,}4$
+answers:
+  - 1

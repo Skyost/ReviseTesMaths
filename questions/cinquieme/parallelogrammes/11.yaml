@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Les diagonales du parallélogramme $MATH$ se coupent en $I$. Quel est le symétrique de $A$ par rapport à $I$ ?
+choices:
+  - $H$
+  - $T$
+  - $M$
+answers:
+  - 1

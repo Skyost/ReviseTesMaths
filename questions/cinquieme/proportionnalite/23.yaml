@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: À l'échelle $\frac{1}{500}$, $1$ cm sur le plan représente … en réalité.
+fillBlank: true
+choices:
+  - $5$ m
+  - $50$ m
+  - $500$ m
+answers:
+  - 1

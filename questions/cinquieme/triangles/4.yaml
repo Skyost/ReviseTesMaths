@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque droite à sa définition dans un triangle $ABC$ quelconque.
+associations:
+  Par $A$, perpendiculaire à $(BC)$: Hauteur
+  Par $A$ et le milieu de $[BC]$: Médiane
+  Perpendiculaire à $[BC]$ en son milieu: Médiatrice

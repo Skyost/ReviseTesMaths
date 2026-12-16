@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un parallélogramme dont les diagonales sont perpendiculaires est nécessairement…
+choices:
+  - Un losange
+  - Un carré
+  - Un rectangle
+answers:
+  - 1

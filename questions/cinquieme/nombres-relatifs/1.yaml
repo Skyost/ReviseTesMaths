@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel nombre traduit une température de $7$ °C en dessous de zéro ?
+choices:
+  - $-7$
+  - $7$
+  - $0$
+answers:
+  - 1

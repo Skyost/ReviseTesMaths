@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le plus grand côté d'un triangle non aplati a une longueur … à la somme des deux autres longueurs.
+fillBlank: true
+choices:
+  - strictement inférieure
+  - égale
+  - supérieure
+answers:
+  - 1

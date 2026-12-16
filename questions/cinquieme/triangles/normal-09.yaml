@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: $A$, $B$ et $C$ sont alignés dans cet ordre. On a $\widehat{ABD} = 110^\circ$ et $\widehat{BDC} = 55^\circ$. Donner la mesure de $\widehat{BCD}$ en degrés.
+answer: '55'
+explanation: On a $\widehat{DBC} = 180^\circ -110^\circ  = 70^\circ$. Dans le triangle $BCD$, il reste $180^\circ -70^\circ -55^\circ  = 55^\circ$.

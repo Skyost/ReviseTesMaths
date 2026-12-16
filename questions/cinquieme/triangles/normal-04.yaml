@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: L'un des angles d'un triangle isocèle mesure $40^\circ$. Quelles sont les mesures possibles de l'angle au sommet principal ?
+choices:
+  - $40^\circ$
+  - $100^\circ$
+  - $70^\circ$
+  - $140^\circ$
+answers:
+  - 1
+  - 2
+explanation: Il peut s'agir de l'angle au sommet principal. Si c'est un angle à la base, le sommet principal mesure $180^\circ -2\times 40^\circ  = 100^\circ$.

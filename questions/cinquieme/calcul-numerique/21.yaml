@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels nombres sont des multiples de $12$ ?
+choices:
+  - $24$
+  - $60$
+  - $6$
+  - $30$
+answers:
+  - 1
+  - 2

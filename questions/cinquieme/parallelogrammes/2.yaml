@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans le parallélogramme $ABCD$, quel est le côté opposé à $[AB]$ ?
+choices:
+  - $[CD]$
+  - $[BC]$
+  - $[AD]$
+answers:
+  - 1

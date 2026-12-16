@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Calculer $(5+{{randint(2, 8)}})\times 3$.
+answer: '{{15+mustaches[0]*3}}'

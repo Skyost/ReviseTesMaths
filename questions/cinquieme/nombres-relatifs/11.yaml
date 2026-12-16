@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels nombres sont opposés ?
+choices:
+  - $-5$ et $5$
+  - $+2{,}1$ et $-2{,}1$
+  - $-4$ et $-4$
+  - $0{,}3$ et $-3$
+answers:
+  - 1
+  - 2

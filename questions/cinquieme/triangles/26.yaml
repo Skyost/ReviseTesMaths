@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Après avoir tracé $[AB]$, on souhaite placer $C$ tel que $AC = 4$ cm. Sur quel cercle doit-on chercher $C$ ?
+choices:
+  - Celui de centre $A$ et de rayon $4$ cm
+  - Celui de centre $B$ et de rayon $4$ cm
+  - Celui de diamètre $[AB]$
+answers:
+  - 1

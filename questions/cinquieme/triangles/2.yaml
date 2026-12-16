@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La médiane issue de $A$ dans un triangle $ABC$ passe par le milieu du segment …
+fillBlank: true
+choices:
+  - $[BC]$
+  - $[AB]$
+  - $[AC]$
+answers:
+  - 1

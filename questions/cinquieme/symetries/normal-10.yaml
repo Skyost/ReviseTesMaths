@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Deux points distincts $A$ et $B$ sont symétriques par rapport à une droite $(d)$ et par rapport à un point $I$. Où se trouve nécessairement $I$ ?
+choices:
+  - Sur $(d)$
+  - Sur $[AB]$
+  - En $A$
+  - En $B$
+answers:
+  - 1
+  - 2
+explanation: Le point $I$ est le milieu de $[AB]$ et la droite $(d)$ est sa médiatrice. Elle passe donc par $I$.

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on la droite perpendiculaire à $[BC]$ en son milieu ?
+choices:
+  - La médiatrice de $[BC]$
+  - La médiane issue de $B$
+  - La droite $(BC)$
+answers:
+  - 1

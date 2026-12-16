@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les mesures possibles de deux angles d'un même triangle ?
+choices:
+  - $47^\circ$ et $112^\circ$
+  - $90^\circ$ et $45^\circ$
+  - $100^\circ$ et $85^\circ$
+  - $90^\circ$ et $90^\circ$
+answers:
+  - 1
+  - 2

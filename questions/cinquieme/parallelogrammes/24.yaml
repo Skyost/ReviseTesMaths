@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Tout losange est un carré.
+answer: false
+explanation: Un losange n'a pas nécessairement d'angle droit.

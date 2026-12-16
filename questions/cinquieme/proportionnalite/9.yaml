@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans un repère, les points représentant une situation de proportionnalité sont alignés avec …
+fillBlank: true
+choices:
+  - l'origine
+  - le point $(1\,;1)$ nécessairement
+  - l'axe vertical
+answers:
+  - 1

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque expression à son résultat.
+associations:
+  $-3-5$: $-8$
+  $-3+5$: $2$
+  $3-5$: $-2$

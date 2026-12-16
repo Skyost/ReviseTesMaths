@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux angles consécutifs d'un parallélogramme sont…
+choices:
+  - Supplémentaires
+  - Toujours égaux
+  - Toujours droits
+answers:
+  - 1

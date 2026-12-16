@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels nombres sont des facteurs du produit $5\times (8+2)$ tel qu'il est écrit ?
+choices:
+  - $5$
+  - $8+2$
+  - $8$
+  - $2$
+answers:
+  - 1
+  - 2

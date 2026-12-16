@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Soustraire un nombre relatif revient à ajouter …
+fillBlank: true
+choices:
+  - son opposé
+  - sa valeur absolue
+  - son double
+answers:
+  - 1

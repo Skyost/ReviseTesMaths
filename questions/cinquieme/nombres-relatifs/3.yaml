@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels nombres sont strictement positifs ?
+choices:
+  - $+4$
+  - $0{,}3$
+  - $0$
+  - $-5$
+answers:
+  - 1
+  - 2

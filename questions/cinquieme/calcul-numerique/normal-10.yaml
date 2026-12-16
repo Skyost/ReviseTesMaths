@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Calculer $D = 4{,}5\times (12-2^2)\div 3$.
+answer: '12'
+explanation: On a $2^2 = 4$, puis $12-4 = 8$. On obtient $D = 4{,}5\times 8\div 3 = 36\div 3 = 12$.

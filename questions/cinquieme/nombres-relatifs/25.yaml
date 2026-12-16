@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: La première coordonnée d'un point est son …
+fillBlank: true
+choices:
+  - abscisse
+  - ordonnée
+answers:
+  - 1

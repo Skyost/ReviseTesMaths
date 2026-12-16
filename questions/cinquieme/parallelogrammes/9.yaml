@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: $ABCD$ est un parallélogramme et $AB={{randint(2, 12)}}$ cm. Donner $CD$ en cm.
+answer: '{{mustaches[0]}}'

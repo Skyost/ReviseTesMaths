@@ -1,0 +1,14 @@
+category: normal
+type: choice
+text: On souhaite répartir $72$ élèves en équipes de même effectif, sans qu'il reste d'élève. Quels nombres d'équipes peut-on constituer ?
+choices:
+  - $6$
+  - $8$
+  - $9$
+  - $10$
+  - $5$
+answers:
+  - 1
+  - 2
+  - 3
+explanation: On a $72 = 6\times 12 = 8\times 9$. Les nombres $6$, $8$ et $9$ sont donc des diviseurs de $72$, contrairement à $5$ et $10$.

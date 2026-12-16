@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: À quel mouvement correspond une symétrie centrale ?
+choices:
+  - Un demi-tour
+  - Un quart de tour
+  - Un pliage
+answers:
+  - 1

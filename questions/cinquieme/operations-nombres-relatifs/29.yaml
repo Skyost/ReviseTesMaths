@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un ascenseur passe du niveau $-2$ au niveau $4$. De combien d'étages est-il monté ?
+answer: '6'

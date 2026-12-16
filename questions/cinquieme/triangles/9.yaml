@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: $M$ est le milieu de $[BC]$. Quelle est la médiane issue de $A$ dans le triangle $ABC$ ?
+choices:
+  - $(AM)$
+  - $(BM)$
+  - $(AC)$
+answers:
+  - 1

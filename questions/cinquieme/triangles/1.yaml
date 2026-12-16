@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un triangle $ABC$, par quel point passe nécessairement la hauteur issue de $A$ ?
+choices:
+  - $A$
+  - Le milieu de $[BC]$
+  - $B$
+answers:
+  - 1

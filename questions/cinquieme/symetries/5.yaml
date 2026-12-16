@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si $A$ et $A'$ sont symétriques par rapport à $O$, alors $O$ est le milieu de $[AA']$.
+answer: true

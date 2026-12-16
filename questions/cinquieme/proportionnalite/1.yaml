@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on le nombre par lequel on multiplie les valeurs de la première ligne d'un tableau de proportionnalité pour obtenir celles de la seconde ?
+choices:
+  - Le coefficient de proportionnalité
+  - Le quotient entier
+  - Le pourcentage
+answers:
+  - 1

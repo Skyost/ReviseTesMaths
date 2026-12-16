@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Calculer $(+7)+(+5)$.
+answer: '12'

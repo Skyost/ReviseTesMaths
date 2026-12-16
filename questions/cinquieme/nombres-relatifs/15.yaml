@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Sur une droite graduée orientée vers la droite, le plus grand de deux nombres distincts se situe le plus à …
+fillBlank: true
+choices:
+  - droite
+  - gauche
+answers:
+  - 1

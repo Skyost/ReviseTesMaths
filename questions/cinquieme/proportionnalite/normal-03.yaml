@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un cycliste parcourt $12$ km en $45$ min. Quelle distance parcourt-il en $1$ h $15$ min à la même vitesse, en km ?
+answer: '20'
+explanation: En $15$ minutes, il parcourt $12\div 3 = 4$ km. Comme $1$ h $15$ min $= 75$ min, il parcourt $5\times 4 = 20$ km.

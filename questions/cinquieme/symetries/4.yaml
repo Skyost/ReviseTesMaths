@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: Quelle transformation peut-on réaliser par pliage le long d'une droite ?
+choices:
+  - Une symétrie axiale
+  - Une symétrie centrale
+answers:
+  - 1

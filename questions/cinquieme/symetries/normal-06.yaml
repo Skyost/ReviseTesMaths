@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Le point $I$ est le milieu de $[AB]$ et de $[CD]$. Les droites $(AC)$ et $(BD)$ sont distinctes. Quelle est leur position relative ?
+choices:
+  - Elles sont parallèles.
+  - Elles sont perpendiculaires.
+  - Elles sont sécantes en $I$.
+answers:
+  - 1
+explanation: Par la symétrie de centre $I$, $A$ a pour image $B$ et $C$ a pour image $D$. Les droites $(AC)$ et $(BD)$ sont donc parallèles.

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un parallélogramme est un quadrilatère dont les côtés opposés sont deux à deux…
+choices:
+  - Parallèles
+  - Perpendiculaires
+  - Sécants
+answers:
+  - 1

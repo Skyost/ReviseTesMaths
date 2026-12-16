@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On note $I$ le milieu de $[AB]$ dans le triangle $ABC$. Quels triangles ont la même aire ?
+choices:
+  - $AIC$ et $BIC$
+  - $AIC$ et $ABC$
+  - $BIC$ et $ABC$
+answers:
+  - 1

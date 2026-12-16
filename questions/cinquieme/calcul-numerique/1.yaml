@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: Quelle est la dernière opération effectuée dans $5+3\times 4$ ?
+choices:
+  - L'addition
+  - La multiplication
+answers:
+  - 1

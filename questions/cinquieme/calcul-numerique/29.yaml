@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: $5^2 = 5\times 2$.
+answer: false
+explanation: On a $5^2 = 5\times 5 = 25$.

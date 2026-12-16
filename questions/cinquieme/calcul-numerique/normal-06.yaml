@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un élève écrit $36\div 6\times 2 = 36\div 12 = 3$. Quelle est la première erreur commise ?
+choices:
+  - Il a effectué la multiplication avant la division.
+  - Il a mal calculé $6\times 2$.
+  - Il a mal calculé $36\div 12$.
+answers:
+  - 1
+explanation: On effectue les opérations de même priorité de gauche à droite. On a $36\div 6\times 2 = 6\times 2 = 12$.

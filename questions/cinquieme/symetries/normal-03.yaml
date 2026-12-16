@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On construit les symétriques $D$, $E$ et $F$ des points $A$, $B$ et $C$ par rapport à un point $O$. On a $AB = 4$ cm, $BC = 5$ cm et $DF = 6$ cm. Calculer le périmètre de $ABC$ en cm.
+answer: '15'
+explanation: La symétrie centrale conserve les longueurs. Donc $AC = DF = 6$ cm. Le périmètre est $4+5+6 = 15$ cm.

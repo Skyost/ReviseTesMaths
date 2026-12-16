@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le symétrique d'un cercle de centre $A$ par rapport à $O$ a pour centre…
+choices:
+  - Le symétrique de $A$ par rapport à $O$
+  - Nécessairement $O$
+  - Nécessairement $A$
+answers:
+  - 1

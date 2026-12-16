@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Dans un calcul sans parenthèses, on effectue toujours les additions avant les soustractions.
+answer: false
+explanation: Elles ont la même priorité. On les effectue de gauche à droite.

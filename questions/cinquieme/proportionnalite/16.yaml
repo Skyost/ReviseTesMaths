@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque pourcentage à une écriture fractionnaire.
+associations:
+  $20$ %: $\frac{1}{5}$
+  $40$ %: $\frac{2}{5}$
+  $60$ %: $\frac{3}{5}$

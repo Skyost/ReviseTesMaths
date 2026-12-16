@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux points distincts $M$ et $N$ sont symétriques par rapport à $(d)$. Que représente $(d)$ pour $[MN]$ ?
+choices:
+  - Sa médiatrice
+  - Une droite parallèle à $(MN)$
+  - La droite $(MN)$
+answers:
+  - 1

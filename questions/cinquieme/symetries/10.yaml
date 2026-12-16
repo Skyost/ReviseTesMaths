@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Combien de points sont leur propre symétrique dans une symétrie axiale ?
+choices:
+  - Une infinité
+  - Un seul
+  - Aucun
+answers:
+  - 1

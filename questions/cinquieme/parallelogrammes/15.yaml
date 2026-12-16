@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Dans un parallélogramme, un angle mesure ${{randint(25, 85)}}^\circ$. Donner la mesure d'un angle consécutif en degrés.
+answer: '{{180-mustaches[0]}}'

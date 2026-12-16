@@ -1,0 +1,13 @@
+category: normal
+type: choice
+text: Un parallélogramme est à la fois un rectangle et un losange. Quelles propriétés possèdent ses diagonales ?
+choices:
+  - Elles sont perpendiculaires.
+  - Elles ont la même longueur.
+  - Elles se coupent en leur milieu.
+  - Elles sont parallèles.
+answers:
+  - 1
+  - 2
+  - 3
+explanation: C'est un carré. Ses diagonales ont les propriétés de celles du rectangle, du losange et du parallélogramme.

@@ -1,0 +1,14 @@
+category: normal
+type: choice
+text: L'opposé d'un entier est strictement compris entre $-9$ et $-5$. Quelles valeurs peut prendre cet entier ?
+choices:
+  - $6$
+  - $7$
+  - $8$
+  - $-7$
+  - $9$
+answers:
+  - 1
+  - 2
+  - 3
+explanation: Les entiers strictement compris entre $-9$ et $-5$ sont $-8$, $-7$ et $-6$. Leurs opposés sont $8$, $7$ et $6$.

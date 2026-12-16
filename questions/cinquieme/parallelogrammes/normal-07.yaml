@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Dans un quadrilatère non croisé $MATH$, on a $(MA)\parallel(TH)$ et $MA = TH = 5$ cm. De plus, $AT = 5$ cm. Quelle est la nature la plus précise de $MATH$ ?
+choices:
+  - Losange
+  - Rectangle non carré
+  - Carré nécessairement
+answers:
+  - 1
+explanation: Deux côtés opposés sont parallèles et de même longueur. Donc $MATH$ est un parallélogramme. Comme $MA = AT$, c'est un losange.

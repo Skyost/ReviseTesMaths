@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le produit $7\times 7\times 7\times 7$ s'écrit …
+fillBlank: true
+choices:
+  - $7^4$
+  - $4^7$
+  - $7\times 4$
+answers:
+  - 1

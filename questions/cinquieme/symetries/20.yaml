@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une symétrie centrale transforme un angle aigu en un angle obtus.
+answer: false
+explanation: La mesure de l'angle est conservée.

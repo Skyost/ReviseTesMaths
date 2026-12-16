@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner la nature du calcul $(8+2)\times 5$.
+choices:
+  - Un produit
+  - Une somme
+  - Un quotient
+answers:
+  - 1

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Un triangle de périmètre ${{randint(12, 40)}}$ cm est transformé par une symétrie centrale. Donner le périmètre de son symétrique en cm.
+answer: '{{mustaches[0]}}'

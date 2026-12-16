@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère les points $A(-2\,;3)$, $B(4\,;3)$ et $C(4\,;-1)$ dans un repère orthogonal. Donner les coordonnées de $D$ pour que $ABCD$ soit un rectangle.
+choices:
+  - $(-2\,;-1)$
+  - $(-1\,;-2)$
+  - $(3\,;4)$
+answers:
+  - 1
+explanation: Les côtés $[AD]$ et $[BC]$ sont verticaux, et les côtés $[AB]$ et $[CD]$ sont horizontaux. Le point $D$ a donc l'abscisse de $A$ et l'ordonnée de $C$.

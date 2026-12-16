@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: Quelle transformation conserve le sens de parcours des sommets d'un triangle ?
+choices:
+  - La symétrie centrale
+  - La symétrie axiale
+answers:
+  - 1

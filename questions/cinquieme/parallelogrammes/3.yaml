@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter sachant que $EFGH$ est un parallélogramme. $(EH)\parallel\dots$
+fillBlank: true
+choices:
+  - $(FG)$
+  - $(EF)$
+  - $(GH)$
+answers:
+  - 1

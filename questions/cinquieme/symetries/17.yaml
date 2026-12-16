@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Par une symétrie centrale, $A$ a pour image $D$ et $B$ a pour image $E$. Quelle est l'image de $[AB]$ ?
+choices:
+  - $[DE]$
+  - $[AD]$
+  - $[BE]$
+answers:
+  - 1

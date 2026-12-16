@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les diagonales du parallélogramme $LUNE$ ?
+choices:
+  - $[LN]$
+  - $[UE]$
+  - $[LU]$
+  - $[NE]$
+answers:
+  - 1
+  - 2

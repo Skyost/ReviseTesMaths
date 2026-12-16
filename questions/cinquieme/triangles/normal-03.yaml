@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un triangle isocèle a pour périmètre $28$ cm et l'un de ses côtés mesure $6$ cm. Calculer, en cm, la longueur de chacun des deux côtés égaux.
+answer: '11'
+explanation: Si les deux côtés égaux mesuraient $6$ cm, le troisième mesurerait $16$ cm. Or $6+6<16$. La base mesure donc $6$ cm, d'où $(28-6)\div 2 = 11$ cm.

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque parallélogramme à sa nature la plus précise.
+associations:
+  Un angle droit et deux côtés inégaux: Rectangle
+  Quatre côtés égaux et un angle aigu: Losange
+  Quatre côtés égaux et un angle droit: Carré

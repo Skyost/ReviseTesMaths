@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Le nombre $0$ est à la fois positif et négatif.
+answer: true

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelles sont les coordonnées de l'origine d'un repère ?
+choices:
+  - $(0\,;0)$
+  - $(1\,;0)$
+  - $(0\,;1)$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On effectue deux symétries centrales successives de même centre. Quelle figure obtient-on ?
+choices:
+  - La figure de départ
+  - Un agrandissement
+  - Un quart de tour de la figure
+answers:
+  - 1

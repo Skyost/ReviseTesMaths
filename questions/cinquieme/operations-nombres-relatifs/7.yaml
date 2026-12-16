@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le résultat de l'addition de deux nombres strictement négatifs est …
+fillBlank: true
+choices:
+  - strictement négatif
+  - strictement positif
+  - nul
+answers:
+  - 1

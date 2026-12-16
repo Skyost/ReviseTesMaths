@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Par rapport à une droite, on effectue une symétrie …
+fillBlank: true
+choices:
+  - axiale
+  - centrale
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel calcul donne $2$ ?
+choices:
+  - $24\div (3\times 4)$
+  - $24\div 3\times 4$
+  - $24-3\times 4$
+answers:
+  - 1

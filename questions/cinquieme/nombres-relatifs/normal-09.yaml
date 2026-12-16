@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Dans un repère, un point $P$ a deux coordonnées opposées. Son ordonnée vaut $-6{,}5$. À quel point correspond-il ?
+choices:
+  - $P(6{,}5\,;-6{,}5)$
+  - $P(-6{,}5\,;6{,}5)$
+  - $P(-6{,}5\,;-6{,}5)$
+answers:
+  - 1
+explanation: L'abscisse est l'opposé de $-6{,}5$, soit $6{,}5$. L'ordonnée est donnée dans l'énoncé.

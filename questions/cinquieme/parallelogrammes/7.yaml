@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le centre de symétrie d'un parallélogramme ?
+choices:
+  - Le point d'intersection de ses diagonales
+  - Un sommet
+  - Le milieu d'un côté
+answers:
+  - 1

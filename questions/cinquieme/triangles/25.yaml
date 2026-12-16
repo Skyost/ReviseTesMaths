@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel instrument utilise-t-on pour tracer un angle dont on connaît la mesure ?
+choices:
+  - Un rapporteur
+  - Un compas seul
+  - Une règle seule
+answers:
+  - 1

@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles figures sont toujours des parallélogrammes ?
+choices:
+  - Les carrés
+  - Les rectangles
+  - Les losanges
+  - Tous les quadrilatères
+answers:
+  - 1
+  - 2
+  - 3

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner le plus grand entier strictement inférieur à $-3$.
+answer: '-4'

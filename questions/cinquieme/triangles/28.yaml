@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un triangle a deux angles mesurant chacun $60^\circ$. Quelle est sa nature la plus précise ?
+choices:
+  - Équilatéral
+  - Rectangle
+  - Isocèle non équilatéral
+answers:
+  - 1

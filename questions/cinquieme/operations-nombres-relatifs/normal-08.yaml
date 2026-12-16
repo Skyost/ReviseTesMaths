@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère $D = (-7)-(-12)$ et $E = (-12)-(-7)$. Quelle relation existe-t-il entre $D$ et $E$ ?
+choices:
+  - Ce sont deux nombres opposés.
+  - Ils sont égaux.
+  - Ils sont tous deux négatifs.
+answers:
+  - 1
+explanation: On a $D = -7+12 = 5$ et $E = -12+7 = -5$. Ils sont donc opposés.

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $-5{,}1\dots -5{,}01$.
+fillBlank: true
+choices:
+  - $<$
+  - $>$
+  - $=$
+answers:
+  - 1

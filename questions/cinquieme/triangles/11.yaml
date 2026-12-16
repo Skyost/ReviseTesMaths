@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une hauteur peut être une droite portant un côté du triangle.
+answer: true
+explanation: C'est le cas dans un triangle rectangle.

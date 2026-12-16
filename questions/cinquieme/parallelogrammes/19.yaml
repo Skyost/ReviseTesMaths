@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un quadrilatère non croisé possède deux côtés opposés parallèles et de même longueur. Quelle est sa nature la plus précise avec ces informations ?
+choices:
+  - Parallélogramme
+  - Rectangle
+  - Losange
+answers:
+  - 1

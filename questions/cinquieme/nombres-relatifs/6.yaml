@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Tout nombre relatif est un nombre entier.
+answer: false
+explanation: Par exemple, $-2{,}4$ est un nombre relatif qui n'est pas entier.

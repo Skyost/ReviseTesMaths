@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Ajouter $2$ à tous les nombres d'un tableau de proportionnalité donne toujours un tableau de proportionnalité.
+answer: false
+explanation: Les couples $(1\,;2)$ et $(2\,;4)$ deviennent $(3\,;4)$ et $(4\,;6)$. Les quotients ne sont plus égaux.

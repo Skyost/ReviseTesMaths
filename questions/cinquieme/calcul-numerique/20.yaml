@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: $7+(2\times 5) = 7+2\times 5$.
+answer: true

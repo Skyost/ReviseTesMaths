@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un élève calcule $-4-(-6)-3$ et obtient $-13$. Quelle écriture aurait-il dû utiliser après avoir supprimé les parenthèses ?
+choices:
+  - $-4+6-3$
+  - $-4-6-3$
+  - $4+6-3$
+answers:
+  - 1
+explanation: Soustraire $-6$ revient à ajouter $6$. Le résultat correct est $-4+6-3 = -1$.

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles longueurs, en cm, peut avoir le troisième côté d'un triangle non aplati dont deux côtés mesurent $4$ cm et $7$ cm ?
+choices:
+  - $5$
+  - $10$
+  - $3$
+  - $11$
+answers:
+  - 1
+  - 2

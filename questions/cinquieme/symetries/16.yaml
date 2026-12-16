@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le point $A$ se trouve trois carreaux à droite de $O$. Où se trouve son symétrique par rapport à $O$ ?
+choices:
+  - Trois carreaux à gauche de $O$
+  - Trois carreaux au-dessus de $O$
+  - Six carreaux à gauche de $O$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Où se trouve le centre de symétrie d'un rectangle ?
+choices:
+  - À l'intersection des diagonales
+  - Au milieu d'un côté
+  - Sur un sommet
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Soit $ABC$ un triangle tel que $AB = 5$ cm et $AC = 8$ cm. Son périmètre vaut $24$ cm. Quelle est la longueur de son plus grand côté en cm ?
+answer: '11'
+explanation: Le côté $[BC]$ mesure $24-5-8 = 11$ cm. C'est le plus grand côté et on a bien $11<5+8$.

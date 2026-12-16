@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner le plus petit diviseur strictement positif de $42$.
+answer: '1'

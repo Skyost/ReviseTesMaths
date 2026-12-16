@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles propriétés permettent chacune d'affirmer qu'un quadrilatère non croisé est un parallélogramme ?
+choices:
+  - Ses côtés opposés sont deux à deux de même longueur.
+  - Ses diagonales ont le même milieu.
+  - Ses diagonales sont de même longueur.
+answers:
+  - 1
+  - 2

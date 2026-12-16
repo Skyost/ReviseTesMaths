@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si $OA = OA'$, alors $A$ et $A'$ sont nécessairement symétriques par rapport à $O$.
+answer: false
+explanation: Il faut aussi que $O$ appartienne au segment $[AA']$.

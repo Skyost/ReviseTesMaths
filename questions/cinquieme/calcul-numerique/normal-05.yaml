@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Placer des parenthèses dans le calcul $8+4\times 3-1$ de façon à obtenir $24$.
+choices:
+  - $(8+4)\times (3-1)$
+  - $(8+4)\times 3-1$
+  - $8+4\times (3-1)$
+answers:
+  - 1
+explanation: On a $(8+4)\times (3-1) = 12\times 2 = 24$.

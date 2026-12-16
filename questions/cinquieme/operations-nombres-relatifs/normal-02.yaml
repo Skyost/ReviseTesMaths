@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Calculer astucieusement $B = -7{,}4+12{,}8+7{,}4-2{,}8$.
+answer: '10'
+explanation: On regroupe les termes opposés. On a $B = (-7{,}4+7{,}4)+(12{,}8-2{,}8) = 0+10 = 10$.

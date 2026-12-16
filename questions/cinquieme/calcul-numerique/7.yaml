@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: La multiplication et la division ont le même niveau de priorité.
+answer: true

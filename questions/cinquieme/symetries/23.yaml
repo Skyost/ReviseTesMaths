@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle figure possède un centre de symétrie ?
+choices:
+  - Un rectangle
+  - Un triangle équilatéral
+  - Un triangle rectangle
+answers:
+  - 1

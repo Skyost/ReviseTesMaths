@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quel calcul permet de prendre $18$ % de $250$ ?
+choices:
+  - $\frac{18}{100}\times 250$
+  - $0{,}18\times 250$
+  - $18\times 250$
+  - $250\div 18$
+answers:
+  - 1
+  - 2

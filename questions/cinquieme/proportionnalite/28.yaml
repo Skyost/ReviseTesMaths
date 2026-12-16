@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un agrandissement de rapport $2$ double les mesures des angles.
+answer: false
+explanation: Les mesures des angles sont conservées.

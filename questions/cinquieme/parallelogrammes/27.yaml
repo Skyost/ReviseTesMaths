@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'aire d'un parallélogramme de base $b$ et de hauteur correspondante $h$ vaut …
+fillBlank: true
+choices:
+  - $b\times h$
+  - $\frac{b\times h}{2}$
+  - $2\times (b+h)$
+answers:
+  - 1

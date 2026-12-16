@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un parallélogramme ayant un angle droit est un …
+fillBlank: true
+choices:
+  - rectangle
+  - carré nécessairement
+  - triangle
+answers:
+  - 1

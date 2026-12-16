@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Calculer $A = 25-3\times (8-2)+4$.
+answer: '11'
+explanation: On calcule d'abord $8-2 = 6$, puis $3\times 6 = 18$. Ainsi, $A = 25-18+4 = 11$.

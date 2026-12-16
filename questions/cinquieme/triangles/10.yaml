@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: $ABC$ est isocèle en $A$. La médiane issue de $A$ est aussi…
+choices:
+  - La hauteur issue de $A$
+  - La médiatrice de $[BC]$
+  - La médiatrice de $[AB]$
+answers:
+  - 1
+  - 2

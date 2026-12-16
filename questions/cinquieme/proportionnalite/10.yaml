@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Il suffit que les points d'un graphique soient alignés pour qu'il y ait proportionnalité.
+answer: false
+explanation: La droite doit également passer par l'origine du repère.

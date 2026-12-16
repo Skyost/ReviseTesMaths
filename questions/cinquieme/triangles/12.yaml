@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le point commun aux trois médiatrices d'un triangle ?
+choices:
+  - Le centre de son cercle circonscrit
+  - Toujours un sommet
+  - Toujours le milieu d'un côté
+answers:
+  - 1

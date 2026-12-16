@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quels quadrilatères possèdent toujours un centre de symétrie ?
+choices:
+  - Le carré
+  - Le parallélogramme
+  - Le losange
+  - Le quadrilatère quelconque
+answers:
+  - 1
+  - 2
+  - 3

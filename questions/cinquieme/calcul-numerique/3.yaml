@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: L'expression $18\div (7-4)$ est un …
+fillBlank: true
+choices:
+  - quotient
+  - produit
+answers:
+  - 1

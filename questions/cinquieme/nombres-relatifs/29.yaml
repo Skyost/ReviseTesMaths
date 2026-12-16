@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque nombre à son opposé.
+associations:
+  $-2{,}5$: $2{,}5$
+  $4$: $-4$
+  $-0{,}4$: $0{,}4$
