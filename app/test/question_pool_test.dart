@@ -80,6 +80,23 @@ void main() {
     }
   });
 
+  test('Calculated values use French decimal notation and remain numbers for later calculations', () async {
+    final question = ChapterQuestionContext(
+      const InputQuestion(
+        chapterId: 'test',
+        text: 'On obtient {{11/2}} puis {{mustaches[0]*2}}.',
+        answer: '{{mustaches[1]/2}}',
+        explanation: 'La moitié de {{mustaches[1]}} est {{mustaches[0]}}.',
+      ),
+    ) as InputQuestionContext;
+    expect(question.parsedText, 'On obtient 5,5 puis 11.');
+    expect(question.parsedAnswer, '5,5');
+    expect(question.explanation, 'La moitié de 11 est 5,5.');
+    expect(await question.verify('5,5'), isTrue);
+    expect(await question.verify('5.5'), isTrue);
+    expect(await question.verify('5'), isFalse);
+  });
+
   test('Explanations and gap choices survive local storage', () async {
     final database = QuestionDatabase(executor: NativeDatabase.memory());
     addTearDown(database.close);

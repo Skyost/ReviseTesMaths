@@ -73,6 +73,11 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
         if (mustachesVariableIdentifier != null) {
           evaluationContext.setIdentifierValue(mustachesVariableIdentifier, mustaches);
         }
+        // Keep the numeric value in mustaches for subsequent calculations.
+        // Only the text shown to the student uses a decimal comma.
+        if (result is double && result.isFinite) {
+          return result.toString().replaceFirst(RegExp(r'\.0$'), '').replaceFirst('.', ',');
+        }
         return result.toString();
       });
     }
