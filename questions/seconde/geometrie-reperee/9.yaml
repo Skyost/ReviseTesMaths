@@ -1,9 +1,14 @@
 category: quick
 type: choice
-text: Soient $A(2\,;-3)$ et $B(-1\,;5)$. Donner les coordonnées de $\overrightarrow{AB}$.
+text: À l'aide du repère ci-dessus, déterminer les coordonnées du vecteur $\overrightarrow{AB}$.
+figure:
+  file: coordonnees.svg
+  description: Un vecteur a pour origine A(−2 ; −2) et pour extrémité B(3 ; 2).
 choices:
-  - $(-3\,;8)$
-  - $(3\,;-8)$
-  - $(1\,;2)$
+  - $(5\,;4)$
+  - $(-5\,;-4)$
+  - $(1\,;0)$
+  - $(3\,;2)$
 answers:
   - 1
+explanation: Pour aller de $A$ à $B$, on se déplace de cinq unités vers la droite et de quatre unités vers le haut. On a $3-(-2) = 5$ et $2-(-2) = 4$.

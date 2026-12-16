@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Dans un repère orthonormé, donner les coordonnées du projeté orthogonal de $A(2\,;-7)$ sur l'axe des abscisses.
+text: Dans ce repère orthonormé, quel est le projeté orthogonal du point $M$ sur l'axe des abscisses ?
+figure:
+  file: projection.svg
+  description: Dans le repère orthonormé, on donne les points M(2 ; −2), A(2 ; 0), B(0 ; −2) et C(2 ; 2).
 choices:
-  - $(2\,;0)$
-  - $(0\,;-7)$
-  - $(0\,;2)$
+  - $A$
+  - $B$
+  - $C$
 answers:
   - 1
+explanation: Le point $A$ appartient à l'axe des abscisses et la droite $(MA)$ lui est perpendiculaire.

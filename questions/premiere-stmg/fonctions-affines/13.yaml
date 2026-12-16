@@ -1,4 +1,14 @@
 category: quick
-type: input
-text: Calculer la pente de la droite passant par $A(0\,;5)$ et $B(4\,;3)$.
-answer: -0,5
+type: choice
+text: Quelle fonction affine a-t-on représentée ?
+figure:
+  file: lecture-affine.svg
+  description: La droite passe par les points de coordonnées (−2 ; 0), (0 ; 1) et (2 ; 2).
+choices:
+  - $x\mapsto 0{,}5x+1$
+  - $x\mapsto 2x+1$
+  - $x\mapsto 0{,}5x-2$
+  - $x\mapsto -2x+1$
+answers:
+  - 1
+explanation: On lit $1$ pour ordonnée à l'origine. Lorsque $x$ augmente de $2$, l'image augmente de $1$. Le coefficient directeur vaut donc $\frac{1}{2} = 0{,}5$.

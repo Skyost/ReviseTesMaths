@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: Soient $A(2\,;1)$ et $B(5\,;10)$. Calculer le coefficient directeur de $(AB)$.
-answer: '3'
+text: Déterminer la pente de la droite $(AB)$ par lecture graphique.
+figure:
+  file: pente.svg
+  description: Dans le repère, la droite passe par A(−4 ; 3) et B(4 ; −1).
+answer: -0,5
+explanation: On lit $A(-4\,;3)$ et $B(4\,;-1)$. La pente vaut donc $\frac{-1-3}{4-(-4)} = -\frac{4}{8} = -0{,}5$.

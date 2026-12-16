@@ -1,9 +1,14 @@
 category: quick
 type: choice
-text: Une parabole coupe l'axe des abscisses en $A(-3\,;0)$ et $B(7\,;0)$. Donner l'équation de son axe de symétrie.
+text: Donner l'équation de l'axe de symétrie de la parabole représentée ci-dessus.
+figure:
+  file: axe-symetrie.svg
+  description: La parabole coupe l'axe des abscisses en A(−3 ; 0) et en B(5 ; 0). Elle est tournée vers le bas.
 choices:
-  - $x = 2$
-  - $x = 5$
-  - $y = 2$
+  - $x = 1$
+  - $x = 4$
+  - $y = 1$
+  - $x = -1$
 answers:
   - 1
+explanation: On lit les racines $-3$ et $5$. L'abscisse du sommet est la moyenne des racines, soit $\frac{-3+5}{2} = 1$. L'axe de symétrie a pour équation $x = 1$.

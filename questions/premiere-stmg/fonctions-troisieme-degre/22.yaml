@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Si un polynôme $f$ de degré $3$ a pour racines $-3$, $2$ et $5$ et pour coefficient de $x^3$ le nombre $-2$, quelle est sa forme factorisée ?
+text: Le coefficient de $x^3$ est $0{,}5$. Quelle est la forme factorisée du polynôme dont on donne la courbe représentative ?
+figure:
+  file: racines.svg
+  description: La courbe d'une fonction du troisième degré coupe l'axe des abscisses aux points (−2 ; 0), (1 ; 0) et (3 ; 0).
 choices:
-  - $-2(x+3)(x-2)(x-5)$
-  - $-2(x-3)(x+2)(x+5)$
-  - $2(x+3)(x-2)(x-5)$
+  - $0{,}5(x+2)(x-1)(x-3)$
+  - $0{,}5(x-2)(x+1)(x+3)$
+  - $0{,}5(x+2)(x+1)(x-3)$
 answers:
   - 1
+explanation: On lit les racines $-2$, $1$ et $3$. Les trois facteurs correspondants sont donc $x+2$, $x-1$ et $x-3$. On multiplie leur produit par $0{,}5$.

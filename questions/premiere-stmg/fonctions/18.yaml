@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: Combien de solutions possède l'équation $f(x) = g(x)$ si les courbes de $f$ et $g$ ont exactement deux points communs ?
-answer: '2'
+text: On a représenté $f$ en trait plein et $g$ en pointillés sur $[-4\,;4]$. Combien de solutions l'équation $f(x) = g(x)$ admet-elle sur cet intervalle ?
+figure:
+  file: solutions.svg
+  description: La courbe de f relie les points (−4 ; −2), (−2 ; 3), (0 ; −2), (2 ; 3) et (4 ; −2). Celle de g est la droite horizontale d'ordonnée 1.
+answer: '4'
+explanation: Les solutions sont les abscisses des points communs aux deux courbes. On compte quatre points d'intersection.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="216" viewBox="0 0 282 216">
+  <path d="M20 22V196 M49 22V196 M78 22V196 M107 22V196 M165 22V196 M194 22V196 M223 22V196 M252 22V196 M20 196H252 M20 167H252 M20 138H252 M20 80H252 M20 51H252 M20 22H252" fill="none" stroke="#cbd5e1" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 109 L263 109" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M257.68 111.77 L263 109 L257.68 106.23 Z" fill="#1e293b" stroke="#1e293b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 202 L136 10" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138.77 15.32 L136 10 L133.23 15.32 Z" fill="#1e293b" stroke="#1e293b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 106v6 M49 106v6 M78 106v6 M107 106v6 M165 106v6 M194 106v6 M223 106v6 M252 106v6 M133 196h6 M133 167h6 M133 138h6 M133 80h6 M133 51h6 M133 22h6" fill="none" stroke="#1e293b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="271" y="114" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e293b" font-style="italic">x</text>
+  <text x="149" y="17" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e293b" font-style="italic">y</text>
+  <text x="126" y="124" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">0</text>
+  <text x="20" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">−4</text>
+  <text x="49" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">−3</text>
+  <text x="78" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">−2</text>
+  <text x="107" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">−1</text>
+  <text x="165" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">1</text>
+  <text x="194" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">2</text>
+  <text x="223" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">3</text>
+  <text x="252" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">4</text>
+  <text x="130" y="171" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1e293b">−2</text>
+  <text x="130" y="142" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1e293b">−1</text>
+  <text x="130" y="84" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1e293b">1</text>
+  <text x="130" y="55" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1e293b">2</text>
+  <text x="130" y="26" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1e293b">3</text>
+  <circle cx="194" cy="167" r="3.8" fill="#be245d" stroke="#ffffff" stroke-width="1"/>
+  <text x="209" y="171" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#be245d" font-style="italic">M</text>
+  <circle cx="194" cy="109" r="3.8" fill="#be245d" stroke="#ffffff" stroke-width="1"/>
+  <text x="206" y="99" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#be245d" font-style="italic">A</text>
+  <circle cx="136" cy="167" r="3.8" fill="#be245d" stroke="#ffffff" stroke-width="1"/>
+  <text x="125" y="186" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#be245d" font-style="italic">B</text>
+  <circle cx="194" cy="51" r="3.8" fill="#be245d" stroke="#ffffff" stroke-width="1"/>
+  <text x="183" y="42" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#be245d" font-style="italic">C</text>
+</svg>
