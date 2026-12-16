@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le nombre entier qui suit l'entier $n$ est …
+fillBlank: true
+choices:
+  - $n+1$
+  - $n-1$
+  - $2n$
+answers:
+  - 1

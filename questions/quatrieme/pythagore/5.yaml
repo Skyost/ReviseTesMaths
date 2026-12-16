@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Pour appliquer le théorème de Pythagore, il suffit de connaître deux côtés d'un triangle quelconque.
+answer: false
+explanation: Le triangle doit être rectangle.

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Calculer $2x+3$ pour $x={{randint(2, 9)}}$.
+answer: '{{2*mustaches[0]+3}}'

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Exprimer, en fonction de $x$, le triple de la somme de $x$ et de $4$.
+choices:
+  - $3(x+4)$
+  - $3x+4$
+  - $x+12$
+answers:
+  - 1

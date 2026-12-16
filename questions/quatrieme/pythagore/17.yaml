@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: L'hypoténuse d'un triangle rectangle mesure $13$ cm et un autre côté $5$ cm. Quel calcul donne la longueur du troisième côté en cm ?
+choices:
+  - $\sqrt{13^2-5^2}$
+  - $\sqrt{13^2+5^2}$
+  - $13-5$
+answers:
+  - 1

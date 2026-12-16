@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Une fraction dont le numérateur est nul et le dénominateur non nul est égale à $0$.
+answer: true

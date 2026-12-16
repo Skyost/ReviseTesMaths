@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel solide obtient-on en faisant tourner un triangle rectangle autour d'un côté de l'angle droit ?
+choices:
+  - Un cône
+  - Un cylindre
+  - Une boule
+answers:
+  - 1

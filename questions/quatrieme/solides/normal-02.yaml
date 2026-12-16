@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une pyramide à base carrée a pour hauteur $9$ cm et pour arête de base $6$ cm. Calculer son volume en cm³.
+answer: '108'
+explanation: L'aire de la base est $6^2 = 36$ cm². Le volume de la pyramide vaut $36\times 9\div 3 = 108$ cm³.

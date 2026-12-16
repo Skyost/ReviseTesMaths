@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le facteur commun à $7x$ et $7y$ ?
+choices:
+  - $7$
+  - $x$
+  - $y$
+answers:
+  - 1

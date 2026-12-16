@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: En ajoutant $2$ au numérateur et au dénominateur d'une fraction, on obtient une fraction qui lui est égale.
+answer: false
+explanation: Par exemple, $\frac{1}{2}\ne \frac{3}{4}$.

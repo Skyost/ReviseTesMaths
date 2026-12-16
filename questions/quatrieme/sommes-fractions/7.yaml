@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Compléter l'égalité $\frac{ {{randint(2, 9)}} }{7}=\frac{\dots}{35}$.
+answer: '{{5*mustaches[0]}}'

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles mesures représentent le même volume que $25$ cL ?
+choices:
+  - $250$ cm³
+  - $0{,}25$ dm³
+  - $25$ cm³
+  - $2{,}5$ L
+answers:
+  - 1
+  - 2

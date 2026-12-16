@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $\frac{7}{11}-\frac{9}{11}$.
+choices:
+  - $-\frac{2}{11}$
+  - $\frac{2}{11}$
+  - $-\frac{2}{22}$
+answers:
+  - 1

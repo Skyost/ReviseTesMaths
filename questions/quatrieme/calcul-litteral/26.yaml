@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $5(2x-1) = 10x-\dots$.
+fillBlank: true
+choices:
+  - $5$
+  - $1$
+  - $10$
+answers:
+  - 1

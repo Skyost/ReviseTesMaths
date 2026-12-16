@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un triangle est tel que $MN^2\ne MP^2+PN^2$. Que peut-on affirmer ?
+choices:
+  - Il n'est pas rectangle en $P$.
+  - Il n'est rectangle en aucun sommet.
+  - Il est rectangle en $M$.
+answers:
+  - 1
+explanation: On ne sait pas si $[MN]$ est le plus grand côté.

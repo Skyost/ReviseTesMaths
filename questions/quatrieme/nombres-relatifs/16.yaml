@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: Quel est le signe du quotient de deux nombres non nuls de signes contraires ?
+choices:
+  - Négatif
+  - Positif
+answers:
+  - 1

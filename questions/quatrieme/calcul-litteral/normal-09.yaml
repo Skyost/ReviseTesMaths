@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Léo affirme que le carré de la somme de deux nombres est égal à la somme de leurs carrés. Quels couples de nombres permettent de montrer qu'il se trompe ?
+choices:
+  - $2$ et $3$
+  - $0$ et $5$
+  - $1$ et $-1$
+  - $4$ et $0$
+answers:
+  - 1
+  - 3
+explanation: On a $(2+3)^2 = 25$ et $2^2+3^2 = 13$. De même, $(1-1)^2 = 0$ et $1^2+(-1)^2 = 2$. Un seul contre-exemple suffit.

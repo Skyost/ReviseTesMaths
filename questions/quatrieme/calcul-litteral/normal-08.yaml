@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $n$ un nombre entier. On ajoute les trois entiers consécutifs $n-1$, $n$ et $n+1$. De quel nombre la somme obtenue est-elle toujours un multiple ?
+choices:
+  - $3$
+  - $2$
+  - $4$
+answers:
+  - 1
+explanation: On a $(n-1)+n+(n+1) = 3n$. Comme $n$ est un entier, la somme est un multiple de $3$.

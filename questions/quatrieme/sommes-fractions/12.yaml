@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque fraction à sa forme irréductible.
+associations:
+  $\frac{18}{30}$: $\frac{3}{5}$
+  $\frac{24}{36}$: $\frac{2}{3}$
+  $\frac{14}{35}$: $\frac{2}{5}$

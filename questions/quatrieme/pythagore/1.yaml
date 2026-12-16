@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans un triangle rectangle, le côté opposé à l'angle droit est appelé …
+fillBlank: true
+choices:
+  - hypoténuse
+  - hauteur
+  - médiatrice
+answers:
+  - 1

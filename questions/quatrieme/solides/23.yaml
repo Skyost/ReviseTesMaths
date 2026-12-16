@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner la valeur exacte du volume en cm³ d'un cylindre de rayon $2$ cm et de hauteur $5$ cm.
+choices:
+  - $20\pi$
+  - $10\pi$
+  - $40\pi$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Écrire $-4$ sous la forme d'une fraction de dénominateur $9$.
+choices:
+  - $-\frac{36}{9}$
+  - $-\frac{4}{9}$
+  - $-\frac{13}{9}$
+answers:
+  - 1

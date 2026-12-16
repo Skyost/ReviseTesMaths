@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un triangle $ABC$ rectangle en $A$, quelle est l'hypoténuse ?
+choices:
+  - $[BC]$
+  - $[AB]$
+  - $[AC]$
+answers:
+  - 1

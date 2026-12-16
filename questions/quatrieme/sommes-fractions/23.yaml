@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $\frac{1}{2}+\frac{5}{6}$.
+choices:
+  - $\frac{4}{3}$
+  - $\frac{6}{8}$
+  - $1$
+answers:
+  - 1

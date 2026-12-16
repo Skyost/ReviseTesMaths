@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Deux faces voisines d'un polyèdre ont en commun une …
+fillBlank: true
+choices:
+  - arête
+  - base
+  - hauteur
+answers:
+  - 1

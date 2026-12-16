@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Le patron d'un cylindre est composé de deux disques de rayon $3$ cm et d'un rectangle. Le cylindre a pour hauteur $8$ cm. Quelles sont les dimensions du rectangle ?
+choices:
+  - $8$ cm et $6\pi$ cm
+  - $8$ cm et $3\pi$ cm
+  - $8$ cm et $9\pi$ cm
+answers:
+  - 1
+explanation: L'un des côtés correspond à la hauteur du cylindre. L'autre a la même longueur que le périmètre d'une base, soit $2\times \pi \times 3 = 6\pi$ cm.

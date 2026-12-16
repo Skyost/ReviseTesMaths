@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Pour $a = -2$ et $b = 5$, calculer $ab+b$.
+answer: '-5'

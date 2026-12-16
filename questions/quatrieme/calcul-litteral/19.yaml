@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans l'égalité $4x-5 = 2x+1$, le membre de droite est …
+fillBlank: true
+choices:
+  - $2x+1$
+  - $4x-5$
+  - $1$
+answers:
+  - 1

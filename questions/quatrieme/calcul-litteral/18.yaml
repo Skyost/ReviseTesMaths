@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Pour quelles valeurs de $x$ l'égalité $x^2 = 9$ est-elle vraie ?
+choices:
+  - $3$
+  - $-3$
+  - $9$
+  - $-9$
+answers:
+  - 1
+  - 2

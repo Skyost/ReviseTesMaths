@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un triangle est inscrit dans un cercle dont un diamètre $[AB]$ mesure $17$ cm. Le troisième sommet $C$ est tel que $AC = 8$ cm et $BC = 15$ cm. Calculer l'aire du triangle en cm².
+answer: '60'
+explanation: On a $8^2+15^2 = 289 = 17^2$. D'après la réciproque du théorème de Pythagore, le triangle est rectangle en $C$. Son aire vaut $8\times 15\div 2 = 60$ cm².

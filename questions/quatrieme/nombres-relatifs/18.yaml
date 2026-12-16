@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque expression à son résultat.
+associations:
+  $-3-4$: $-7$
+  $(-3)\times (-4)$: $12$
+  $(-3)+4$: $1$

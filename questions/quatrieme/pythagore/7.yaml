@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le triangle $RST$ est rectangle en $T$. Quelles égalités sont vraies ?
+choices:
+  - $RS^2 = RT^2+ST^2$
+  - $RT^2 = RS^2-ST^2$
+  - $ST^2 = RS^2+RT^2$
+answers:
+  - 1
+  - 2

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un cône de révolution est posé sur sa base. Quelle est la forme de son contour vu de dessus ?
+choices:
+  - Un cercle
+  - Un triangle
+  - Un rectangle
+answers:
+  - 1

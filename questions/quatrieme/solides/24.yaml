@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner le volume en cm³ d'un cône de rayon $3$ cm et de hauteur $4$ cm.
+choices:
+  - $12\pi$
+  - $36\pi$
+  - $4\pi$
+answers:
+  - 1

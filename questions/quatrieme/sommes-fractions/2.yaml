@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans la fraction $-\frac{5}{8}$, le nombre $8$ est le …
+fillBlank: true
+choices:
+  - dénominateur
+  - numérateur
+  - quotient
+answers:
+  - 1

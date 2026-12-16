@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une pyramide dont toutes les faces sont des triangles possède cinq sommets.
+answer: false
+explanation: Sa base est alors un triangle. Elle possède donc quatre sommets.

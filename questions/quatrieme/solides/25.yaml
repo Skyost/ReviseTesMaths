@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle formule donne le volume d'une boule de rayon $r$ ?
+choices:
+  - $\frac{4}{3}\pi  r^3$
+  - $4\pi  r^2$
+  - $\frac{1}{3}\pi  r^3$
+answers:
+  - 1

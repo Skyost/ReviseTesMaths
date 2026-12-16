@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Un produit non nul comportant un nombre pair de facteurs négatifs est positif.
+answer: true

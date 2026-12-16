@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: $(-1)^{101} = -1$.
+answer: true

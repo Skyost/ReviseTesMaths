@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels produits sont strictement négatifs ?
+choices:
+  - $3\times (-5)$
+  - $(-1)\times (-2)\times (-3)$
+  - $(-7)\times 0$
+  - $(-4)\times (-5)$
+answers:
+  - 1
+  - 2

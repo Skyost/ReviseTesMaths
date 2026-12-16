@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles sont les représentations possibles d'un solide sur une feuille ?
+choices:
+  - Une vue de dessus
+  - Une perspective cavalière
+  - Un patron
+  - Un volume en cm³
+answers:
+  - 1
+  - 2
+  - 3

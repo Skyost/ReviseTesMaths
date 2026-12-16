@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: Déterminer, sans la calculer, le signe de $(-7)^{42}$.
+choices:
+  - Positif
+  - Négatif
+answers:
+  - 1

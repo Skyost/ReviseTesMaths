@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est la nature des faces latérales d'une pyramide ?
+choices:
+  - Des triangles
+  - Des rectangles
+  - Des disques
+answers:
+  - 1

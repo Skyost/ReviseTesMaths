@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Un produit de $17$ facteurs non nuls contient $8$ facteurs positifs. Déterminer le signe de ce produit sans le calculer.
+choices:
+  - Négatif
+  - Positif
+answers:
+  - 1
+explanation: Il comporte $17-8 = 9$ facteurs négatifs. Comme $9$ est impair, le produit est négatif.

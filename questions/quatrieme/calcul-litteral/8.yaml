@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier l'écriture de $3\times x\times y$.
+choices:
+  - $3xy$
+  - $3x+y$
+  - $3(x+y)$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On a $AB = 8{,}5$ cm, $AC = 7{,}5$ cm et $BC = 4$ cm. Quelle est la nature du triangle $ABC$ ?
+choices:
+  - Rectangle en $C$
+  - Rectangle en $B$
+  - Il n'est pas rectangle.
+answers:
+  - 1
+explanation: On a $AB^2 = 72{,}25$ et $AC^2+BC^2 = 56{,}25+16 = 72{,}25$. D'après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $C$.

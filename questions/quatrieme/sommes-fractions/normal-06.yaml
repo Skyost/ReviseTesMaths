@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Deux amis se partagent un gâteau. Tom en mange les $\frac{3}{8}$ et Léa le tiers. Quelle fraction du gâteau reste-t-il ?
+choices:
+  - $\frac{7}{24}$
+  - $\frac{17}{24}$
+  - $\frac{4}{11}$
+answers:
+  - 1
+explanation: À eux deux, ils mangent $\frac{9}{24}+\frac{8}{24} = \frac{17}{24}$ du gâteau. Il en reste donc $1-\frac{17}{24} = \frac{7}{24}$.

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour calculer la diagonale d'un carré de côté $4$ cm, quelle égalité utilise-t-on, en notant $d$ sa longueur en cm ?
+choices:
+  - $d^2 = 4^2+4^2$
+  - $d^2 = 4+4$
+  - $d = 4^2+4^2$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On ajoute un même nombre à $-\frac{7}{10}$ et à $\frac{2}{5}$. La somme des deux résultats vaut $0$. Quel nombre a-t-on ajouté ?
+choices:
+  - $\frac{3}{20}$
+  - $\frac{3}{10}$
+  - $-\frac{3}{20}$
+answers:
+  - 1
+explanation: La somme de départ vaut $-\frac{7}{10}+\frac{4}{10} = -\frac{3}{10}$. Pour obtenir $0$, on doit donc ajouter deux fois la moitié de $\frac{3}{10}$, soit deux fois $\frac{3}{20}$.

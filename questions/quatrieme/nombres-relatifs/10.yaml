@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le signe d'un produit de cinq facteurs strictement négatifs ?
+choices:
+  - Négatif
+  - Positif
+  - Nul
+answers:
+  - 1

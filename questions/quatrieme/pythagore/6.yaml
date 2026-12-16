@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Écrire l'égalité de Pythagore dans le triangle $ABC$ rectangle en $B$.
+choices:
+  - $AC^2 = AB^2+BC^2$
+  - $AB^2 = AC^2+BC^2$
+  - $AC = AB+BC$
+answers:
+  - 1

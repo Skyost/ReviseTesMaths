@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un carré a pour côté $7$ cm. Calculer la longueur de sa diagonale en cm. Arrondir au dixième.
+answer: 9,9
+explanation: La diagonale est l'hypoténuse d'un triangle rectangle isocèle. Elle mesure $\sqrt{7^2+7^2} = \sqrt{98}\approx 9{,}9$ cm.

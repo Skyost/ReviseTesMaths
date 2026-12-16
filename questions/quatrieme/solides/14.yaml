@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le volume d'un prisme droit est le produit de l'aire de sa base par sa …
+fillBlank: true
+choices:
+  - hauteur
+  - longueur de base
+  - largeur
+answers:
+  - 1

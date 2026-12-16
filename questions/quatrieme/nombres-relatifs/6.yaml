@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Le produit de deux nombres strictement négatifs est négatif.
+answer: false
+explanation: Deux facteurs négatifs donnent un produit positif.

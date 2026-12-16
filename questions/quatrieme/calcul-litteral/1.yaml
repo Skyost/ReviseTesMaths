@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces expressions, lesquelles sont des expressions littérales ?
+choices:
+  - $7x+3$
+  - $4\times (8-1)$
+  - $a^2+b^2$
+  - $2{,}5$
+answers:
+  - 1
+  - 3

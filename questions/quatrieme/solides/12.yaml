@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles figures apparaissent dans le patron d'un cylindre droit découpé suivant une génératrice ?
+choices:
+  - Deux disques
+  - Un rectangle
+  - Un triangle
+  - Un secteur de disque autre qu'un disque entier
+answers:
+  - 1
+  - 2

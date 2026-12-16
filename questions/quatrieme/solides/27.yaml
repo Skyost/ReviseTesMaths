@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: En doublant l'arête d'un cube, on double son volume.
+answer: false
+explanation: Le volume est multiplié par $2\times 2\times 2 = 8$.

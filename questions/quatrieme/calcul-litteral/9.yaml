@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Réécrire $7a^2$ en faisant apparaître tous les signes de multiplication.
+choices:
+  - $7\times a\times a$
+  - $7\times 2\times a$
+  - $7\times a\times 7\times a$
+answers:
+  - 1

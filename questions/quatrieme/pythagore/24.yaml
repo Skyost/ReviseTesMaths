@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Pour vérifier si un triangle de côtés $7$ cm, $9$ cm et $12$ cm est rectangle, quelles expressions compare-t-on ?
+choices:
+  - $12^2$
+  - $7^2+9^2$
+  - $7^2$
+  - $9^2+12^2$
+answers:
+  - 1
+  - 2

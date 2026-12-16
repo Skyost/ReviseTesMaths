@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $\frac{4}{13}+\frac{6}{13}$.
+choices:
+  - $\frac{10}{13}$
+  - $\frac{10}{26}$
+  - $\frac{24}{13}$
+answers:
+  - 1

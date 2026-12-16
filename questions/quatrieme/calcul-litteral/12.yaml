@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Calculer $5-3a$ pour $a=-{{randint(1, 6)}}$.
+answer: '{{5+3*mustaches[0]}}'

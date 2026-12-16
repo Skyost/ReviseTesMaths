@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un carré de côté $x$ cm et un rectangle de longueur $2x$ cm et de largeur $3$ cm ont-ils le même périmètre ?
+choices:
+  - Non, celui du rectangle mesure $6$ cm de plus.
+  - Oui, pour toute valeur de $x$.
+  - Oui, pour $x = 3$.
+answers:
+  - 1
+explanation: Le périmètre du carré est $4x$ cm. Celui du rectangle est $(4x+6)$ cm. La différence vaut toujours $6$ cm.

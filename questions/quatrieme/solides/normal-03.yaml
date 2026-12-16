@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une pyramide a un volume de $84$ cm³. Sa base est un rectangle de longueur $7$ cm et de largeur $4$ cm. Calculer sa hauteur en cm.
+answer: '9'
+explanation: L'aire de sa base vaut $7\times 4 = 28$ cm². On a donc $28\times h\div 3 = 84$, d'où $h = 84\times 3\div 28 = 9$ cm.

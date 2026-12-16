@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier $((-3)^2)^4$.
+choices:
+  - $(-3)^8$
+  - $(-3)^6$
+  - $-3^8$
+answers:
+  - 1

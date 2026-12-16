@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles longueurs, en cm, peuvent être celles d'un triangle rectangle ?
+choices:
+  - $8$, $15$ et $17$
+  - $9$, $12$ et $15$
+  - $5$, $6$ et $7$
+answers:
+  - 1
+  - 2

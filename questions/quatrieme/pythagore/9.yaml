@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Calculer le carré de ${{randint(3, 13)}}$.
+answer: '{{mustaches[0]*mustaches[0]}}'

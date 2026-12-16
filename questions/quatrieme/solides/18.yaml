@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque solide à son volume pour une base d'aire $9$ cm².
+associations:
+  Prisme de hauteur $2$ cm: $18$ cm³
+  Cône de hauteur $3$ cm: $9$ cm³
+  Pyramide de hauteur $4$ cm: $12$ cm³

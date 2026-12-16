@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $2^3\times 2^7 = 2^{\dots}$.
+fillBlank: true
+choices:
+  - $10$
+  - $21$
+  - $4$
+answers:
+  - 1

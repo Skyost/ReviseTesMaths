@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel nombre, multiplié par $7$, donne $3$ ?
+choices:
+  - $\frac{3}{7}$
+  - $\frac{7}{3}$
+  - $21$
+answers:
+  - 1

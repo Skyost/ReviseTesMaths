@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un triangle $DEF$ est rectangle et son hypoténuse est $[DE]$. Quel est le sommet de l'angle droit ?
+choices:
+  - $F$
+  - $D$
+  - $E$
+answers:
+  - 1

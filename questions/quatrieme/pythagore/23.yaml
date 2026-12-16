@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel résultat utilise-t-on pour démontrer qu'un triangle est rectangle à partir des longueurs de ses trois côtés ?
+choices:
+  - La réciproque du théorème de Pythagore
+  - La somme des angles seule
+  - La définition d'une médiane
+answers:
+  - 1

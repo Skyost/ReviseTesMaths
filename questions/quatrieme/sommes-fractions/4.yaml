@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: La fraction $\frac{5}{3}$ est égale à $1{,}67$.
+answer: false
+explanation: $1{,}67$ est l'arrondi au centième de $\frac{5}{3}$.

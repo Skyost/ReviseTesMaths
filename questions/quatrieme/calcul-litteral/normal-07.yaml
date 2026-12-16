@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une entreprise facture $100$ € pour le déplacement et le matériel, puis $7$ € par m² peint. On lui confie deux murs de $12$ m² et de $15$ m² en une seule intervention. Calculer le prix à payer en euros.
+answer: '289'
+explanation: Pour $x$ m², le prix à payer en euros est $100+7x$. On peint $12+15 = 27$ m². Le prix vaut donc $100+7\times 27 = 289$ €.

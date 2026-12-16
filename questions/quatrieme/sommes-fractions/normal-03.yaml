@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soient $a = -\frac{5}{8}$ et $b = -\frac{3}{4}$. Calculer $a-b$.
+choices:
+  - $\frac{1}{8}$
+  - $-\frac{11}{8}$
+  - $-\frac{1}{8}$
+answers:
+  - 1
+explanation: Soustraire $b$ revient à ajouter son opposé. Ainsi, $a-b = -\frac{5}{8}+\frac{6}{8} = \frac{1}{8}$.

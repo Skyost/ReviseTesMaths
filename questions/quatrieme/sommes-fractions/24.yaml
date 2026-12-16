@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $\frac{4}{5}-\frac{3}{10}$.
+choices:
+  - $\frac{1}{2}$
+  - $\frac{1}{5}$
+  - $\frac{1}{10}$
+answers:
+  - 1

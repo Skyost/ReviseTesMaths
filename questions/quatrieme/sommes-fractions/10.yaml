@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier le plus possible la fraction $\frac{24}{42}$.
+choices:
+  - $\frac{4}{7}$
+  - $\frac{12}{21}$
+  - $\frac{3}{7}$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Lundi, Mila a lu les $\frac{3}{10}$ d'un livre. Mardi, elle a lu le quart du livre. A-t-elle lu plus de la moitié du livre ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1
+explanation: Elle a lu $\frac{6}{20}+\frac{5}{20} = \frac{11}{20}$ du livre. Or $\frac{11}{20}>\frac{10}{20} = \frac{1}{2}$.

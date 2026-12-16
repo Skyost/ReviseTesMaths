@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: L'égalité $3x-1 = 8$ est-elle vraie pour $x = 3$ ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1

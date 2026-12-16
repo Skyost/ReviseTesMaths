@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Une glace est constituée d'un cornet conique entièrement rempli et d'une demi-boule posée dessus. Le cône et la demi-boule ont pour rayon $3$ cm. La hauteur du cône est de $12$ cm. Donner le volume exact de glace en cm³.
+choices:
+  - $54\pi$
+  - $72\pi$
+  - $126\pi$
+answers:
+  - 1
+explanation: Le cône contient $\pi \times 3^2\times 12\div 3 = 36\pi$ cm³ de glace. La demi-boule en contient $\frac{1}{2}\times \frac{4}{3}\times \pi \times 3^3 = 18\pi$ cm³. Le volume total vaut $54\pi$ cm³.

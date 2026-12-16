@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $AB^2 = AC^2+BC^2$, en quel point le triangle $ABC$ est-il rectangle ?
+choices:
+  - $C$
+  - $A$
+  - $B$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Écrire $(-3)\times (-3)\times (-3)\times (-3)$ sous la forme d'une puissance.
+choices:
+  - $(-3)^4$
+  - $-3^4$
+  - $(-4)^3$
+answers:
+  - 1

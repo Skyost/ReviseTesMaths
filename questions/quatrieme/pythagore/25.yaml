@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un triangle de côtés $5$ cm, $12$ cm et $13$ cm est rectangle.
+answer: true
+explanation: On a $5^2+12^2 = 169 = 13^2$.

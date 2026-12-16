@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est l'aire en cm² de la base d'un cylindre de rayon $4$ cm ?
+choices:
+  - $16\pi$
+  - $8\pi$
+  - $4\pi$
+answers:
+  - 1

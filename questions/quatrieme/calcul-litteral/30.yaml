@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles expressions sont égales à $6x-6$ pour tout nombre $x$ ?
+choices:
+  - $6(x-1)$
+  - $2(3x-3)$
+  - $3(2x-1)$
+  - $6(x-6)$
+answers:
+  - 1
+  - 2

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le produit de deux nombres non nuls de même signe est …
+fillBlank: true
+choices:
+  - positif
+  - négatif
+  - nul
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Calculer $A = 2a^2-3b$ pour $a = -4$ et $b = -5$.
+answer: '47'
+explanation: On remplace les lettres par les nombres donnés. On a $A = 2\times (-4)^2-3\times (-5) = 32+15 = 47$.

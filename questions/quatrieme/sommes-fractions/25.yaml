@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $1-\frac{7}{15}$.
+choices:
+  - $\frac{8}{15}$
+  - $-\frac{6}{15}$
+  - $\frac{7}{15}$
+answers:
+  - 1

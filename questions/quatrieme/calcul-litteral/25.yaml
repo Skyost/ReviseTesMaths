@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Développer $4(x+3)$.
+choices:
+  - $4x+12$
+  - $4x+3$
+  - $7x$
+answers:
+  - 1

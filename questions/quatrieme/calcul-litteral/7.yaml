@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Pour tout nombre $x$, on a $x\times (-1) = -x$.
+answer: true

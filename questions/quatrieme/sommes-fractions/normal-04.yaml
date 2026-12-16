@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Calculer astucieusement $C = \frac{11}{7}+\frac{3}{5}-\frac{4}{7}+\frac{2}{5}$.
+answer: '2'
+explanation: On regroupe les fractions de même dénominateur. On obtient $C = (\frac{11}{7}-\frac{4}{7})+(\frac{3}{5}+\frac{2}{5}) = 1+1 = 2$.

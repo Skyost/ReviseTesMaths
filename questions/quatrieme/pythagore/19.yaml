@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est la longueur exacte, en cm, de l'hypoténuse d'un triangle rectangle dont les deux autres côtés mesurent $2$ cm et $3$ cm ?
+choices:
+  - $\sqrt{13}$
+  - $5$
+  - $13$
+answers:
+  - 1

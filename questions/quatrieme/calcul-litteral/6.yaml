@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un rectangle a pour longueur $x$ cm et pour largeur $3$ cm. Exprimer son périmètre en cm en fonction de $x$.
+choices:
+  - $2x+6$
+  - $3x$
+  - $x+3$
+answers:
+  - 1

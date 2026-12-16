@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Réduire $8a+5-2a-7$.
+choices:
+  - $6a-2$
+  - $6a+2$
+  - $4a$
+answers:
+  - 1

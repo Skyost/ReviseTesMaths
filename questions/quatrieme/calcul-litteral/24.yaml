@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque expression à sa forme réduite.
+associations:
+  $x+x$: $2x$
+  $x\times x$: $x^2$
+  $x-x$: $0$

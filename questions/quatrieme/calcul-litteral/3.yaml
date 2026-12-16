@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle expression donne la différence entre le carré de $x$ et $5$ ?
+choices:
+  - $x^2-5$
+  - $(x-5)^2$
+  - $5-x^2$
+answers:
+  - 1

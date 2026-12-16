@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Tester l'égalité $3(x-2) = x^2-10$ pour $x = -1$.
+choices:
+  - Elle est vraie.
+  - Elle est fausse.
+answers:
+  - 1
+explanation: Le membre de gauche vaut $3\times (-1-2) = -9$. Le membre de droite vaut $(-1)^2-10 = -9$. Les deux membres sont égaux.
