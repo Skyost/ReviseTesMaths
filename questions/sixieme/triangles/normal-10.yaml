@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: On souhaite construire un triangle $ABC$ tel que $AB = 6$ cm, $AC = 4$ cm et $BC = 5$ cm. Après avoir tracé $[AB]$, quels arcs de cercle doit-on tracer pour placer $C$ ?
+choices:
+  - Centre $A$, rayon $4$ cm
+  - Centre $B$, rayon $5$ cm
+  - Centre $A$, rayon $5$ cm
+  - Centre $B$, rayon $4$ cm
+answers:
+  - 1
+  - 2
+explanation: Le point $C$ est à $4$ cm de $A$ et à $5$ cm de $B$. Il se trouve donc à l'intersection des deux arcs correspondants.

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux angles supplémentaires sont nécessairement adjacents.
+answer: false
+explanation: La somme de leurs mesures suffit. Ils peuvent avoir des sommets différents.

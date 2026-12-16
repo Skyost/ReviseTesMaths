@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on un triangle ayant trois côtés de même longueur ?
+choices:
+  - Un triangle équilatéral
+  - Un triangle rectangle
+  - Un triangle plat
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un paquet de $8$ yaourts coûte $3{,}60$ €. Un paquet de $6$ yaourts identiques coûte $2{,}82$ €. Lequel est le plus avantageux à l'unité ?
+choices:
+  - Celui de $8$ yaourts
+  - Celui de $6$ yaourts
+  - Les deux reviennent au même prix.
+answers:
+  - 1
+explanation: Un yaourt coûte $3{,}60\div 8 = 0{,}45$ € dans le premier paquet et $2{,}82\div 6 = 0{,}47$ € dans le second.

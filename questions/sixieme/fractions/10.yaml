@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Une fraction dont le numérateur est supérieur au dénominateur est supérieure à $1$ (pour des entiers strictement positifs).
+answer: true

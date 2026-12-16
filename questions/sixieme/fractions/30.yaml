@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une pizza est découpée en $8$ parts égales. On en mange $3$. Quelle fraction reste-t-il ?
+choices:
+  - $\frac{5}{8}$
+  - $\frac{3}{8}$
+  - $\frac{8}{5}$
+answers:
+  - 1

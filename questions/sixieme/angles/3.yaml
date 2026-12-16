@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment peut-on également noter l'angle $\widehat{BAC}$ ?
+choices:
+  - $\widehat{CAB}$
+  - $\widehat{ABC}$
+  - $\widehat{ACB}$
+answers:
+  - 1

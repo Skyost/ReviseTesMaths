@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les mesures possibles d'un angle obtus ?
+choices:
+  - $91^\circ$
+  - $179^\circ$
+  - $90^\circ$
+  - $180^\circ$
+answers:
+  - 1
+  - 2

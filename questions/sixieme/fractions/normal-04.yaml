@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Lundi, Camille lit $\frac{2}{5}$ d'un livre. Mardi, elle en lit $\frac{3}{10}$. Quelle fraction du livre lui reste-t-il à lire ?
+choices:
+  - $\frac{3}{10}$
+  - $\frac{7}{10}$
+  - $\frac{5}{15}$
+answers:
+  - 1
+explanation: Elle a lu $\frac{2}{5}+\frac{3}{10} = \frac{4}{10}+\frac{3}{10} = \frac{7}{10}$ du livre. Il reste $\frac{10}{10}-\frac{7}{10} = \frac{3}{10}$ du livre.

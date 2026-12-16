@@ -1,0 +1,11 @@
+category: normal
+type: choice
+text: Quel entier compris entre $50$ et $70$ est à la fois un multiple de $8$ et un multiple de $3$ ?
+choices:
+  - Aucun
+  - $56$
+  - $64$
+  - $60$
+answers:
+  - 1
+explanation: Les seuls multiples de $8$ dans cet intervalle sont $56$ et $64$. Aucun n'est divisible par $3$.

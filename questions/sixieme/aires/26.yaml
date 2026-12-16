@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle formule donne l'aire d'un triangle de base $b$ et de hauteur correspondante $h$ ?
+choices:
+  - $\frac{b\times h}{2}$
+  - $b\times h$
+  - $2\times (b+h)$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un triangle $ABC$ est isocèle en $A$. Quels côtés sont nécessairement de même longueur ?
+choices:
+  - $[AB]$
+  - $[AC]$
+  - $[BC]$
+answers:
+  - 1
+  - 2

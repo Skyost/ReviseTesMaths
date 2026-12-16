@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: À quoi correspond l'aire d'une figure ?
+choices:
+  - À la mesure de sa surface
+  - À la longueur de son contour
+  - Au nombre de ses sommets
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Deux angles sont à la fois supplémentaires et de même mesure. Quelle est la nature de ces angles ?
+choices:
+  - Ils sont droits.
+  - Ils sont aigus.
+  - Ils sont obtus.
+answers:
+  - 1
+explanation: La somme de leurs mesures vaut $180^\circ$. Comme ils ont la même mesure, chacun mesure $180^\circ \div 2 = 90^\circ$.

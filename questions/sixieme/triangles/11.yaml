@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un triangle peut avoir deux angles droits.
+answer: false
+explanation: Ces deux angles auraient déjà pour somme $180^\circ$.

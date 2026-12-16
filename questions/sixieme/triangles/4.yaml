@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un triangle ayant deux côtés de même longueur est …
+fillBlank: true
+choices:
+  - isocèle
+  - rectangle
+  - quelconque
+answers:
+  - 1

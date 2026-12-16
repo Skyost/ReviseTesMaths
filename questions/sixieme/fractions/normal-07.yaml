@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Quelles fractions sont strictement comprises entre $\frac{1}{2}$ et $1$ ?
+choices:
+  - $\frac{4}{6}$
+  - $\frac{5}{8}$
+  - $\frac{3}{6}$
+  - $\frac{9}{8}$
+answers:
+  - 1
+  - 2
+explanation: On écrit $\frac{1}{2} = \frac{3}{6} = \frac{4}{8}$. On a donc $\frac{3}{6}<\frac{4}{6}<\frac{6}{6}$ et $\frac{4}{8}<\frac{5}{8}<\frac{8}{8}$.

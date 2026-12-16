@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel instrument utilise-t-on pour mesurer un angle ?
+choices:
+  - Un rapporteur
+  - Une règle graduée
+  - Un compas
+answers:
+  - 1

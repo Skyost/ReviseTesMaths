@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels sont les côtés de l'angle $\widehat{xOy}$ ?
+choices:
+  - $[Ox)$
+  - $[Oy)$
+  - $[xy]$
+  - $[xO)$
+answers:
+  - 1
+  - 2

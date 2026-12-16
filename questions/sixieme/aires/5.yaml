@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Convertir ${{randint(2, 15)}}$ dm² en cm².
+answer: '{{100*mustaches[0]}}'

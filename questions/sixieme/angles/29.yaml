@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quel est le plus grand de ces angles ?
+choices:
+  - $120^\circ$
+  - $102^\circ$
+  - $90^\circ$
+  - $12^\circ$
+answers:
+  - 1

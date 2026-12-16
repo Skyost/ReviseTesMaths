@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un carré de côté $4$ cm a pour aire $16$ cm.
+answer: false
+explanation: On exprime ici l'aire en cm².

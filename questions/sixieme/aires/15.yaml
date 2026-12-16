@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Un rectangle a pour dimensions ${{randint(6, 12)}}$ m et ${{randint(2, 5)}}$ m. Calculer son aire en m².
+answer: '{{mustaches[0]*mustaches[1]}}'

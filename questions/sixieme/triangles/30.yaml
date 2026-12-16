@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque propriété à la nature du triangle.
+associations:
+  Trois côtés égaux: Équilatéral
+  Un angle droit: Rectangle
+  Un seul angle de $110^\circ$: Obtusangle

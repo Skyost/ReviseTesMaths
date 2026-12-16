@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles fractions sont égales à $1$ ?
+choices:
+  - $\frac{7}{7}$
+  - $\frac{12}{12}$
+  - $\frac{1}{7}$
+  - $\frac{0}{5}$
+answers:
+  - 1
+  - 2

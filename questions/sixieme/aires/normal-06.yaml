@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une figure recouvre $16$ carreaux entiers et $8$ demi-carreaux. Chaque carreau est un carré de côté $2$ cm. Calculer l'aire de la figure en cm².
+answer: '80'
+explanation: La figure recouvre l'équivalent de $16+8\div 2 = 20$ carreaux. Un carreau a pour aire $4$ cm². On obtient donc $80$ cm².

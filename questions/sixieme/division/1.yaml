@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans la division euclidienne de $47$ par $6$, le dividende est …
+fillBlank: true
+choices:
+  - $47$
+  - $6$
+  - $7$
+answers:
+  - 1

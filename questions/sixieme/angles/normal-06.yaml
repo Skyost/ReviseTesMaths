@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Une porte ouverte forme un angle de $105^\circ$ avec sa position initiale. On la referme de $28^\circ$, puis on l'ouvre de $12^\circ$. Quelle est la nature de l'angle obtenu ?
+choices:
+  - Aigu
+  - Droit
+  - Obtus
+answers:
+  - 1
+explanation: On a $105-28+12 = 89$. L'angle obtenu mesure $89^\circ$, il est donc aigu.

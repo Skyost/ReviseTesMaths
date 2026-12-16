@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelle demi-droite partage un angle en deux angles adjacents de même mesure ? Sa …
+fillBlank: true
+choices:
+  - bissectrice
+  - médiatrice
+  - hauteur
+answers:
+  - 1

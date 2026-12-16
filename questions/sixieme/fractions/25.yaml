@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le double de $\frac{3}{5}$ ?
+choices:
+  - $\frac{6}{5}$
+  - $\frac{6}{10}$
+  - $\frac{3}{10}$
+answers:
+  - 1

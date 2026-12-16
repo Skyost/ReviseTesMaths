@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On considère la fraction $\frac{31}{7}$. Quel est le plus petit entier que l'on peut ajouter à son numérateur pour obtenir un nombre entier supérieur à $4$ ?
+answer: '4'
+explanation: On a $31 = 7\times 4+3$. Le multiple de $7$ suivant est $35$. Il faut donc ajouter $35-31 = 4$.

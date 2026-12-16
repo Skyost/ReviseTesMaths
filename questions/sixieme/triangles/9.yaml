@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel instrument utilise-t-on pour reporter deux longueurs lors de la construction d'un triangle ?
+choices:
+  - Un compas
+  - Un rapporteur
+  - Une équerre non graduée
+answers:
+  - 1

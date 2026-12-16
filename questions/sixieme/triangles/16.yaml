@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: L'un des angles aigus d'un triangle rectangle mesure ${{randint(15, 75)}}^\circ$. Donner la mesure de l'autre en degrés.
+answer: '{{90-mustaches[0]}}'

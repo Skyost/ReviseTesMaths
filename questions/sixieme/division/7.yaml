@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Le reste d'une division euclidienne peut être égal au diviseur.
+answer: false
+explanation: Le reste est strictement inférieur au diviseur.

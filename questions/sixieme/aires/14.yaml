@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'aire d'un rectangle de longueur $L$ et de largeur $l$ est égale à …
+fillBlank: true
+choices:
+  - $L\times l$
+  - $2\times (L+l)$
+  - $L+l$
+answers:
+  - 1

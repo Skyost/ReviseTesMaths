@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans le triangle $ABC$, quel est le côté opposé au sommet $A$ ?
+choices:
+  - $[BC]$
+  - $[AB]$
+  - $[AC]$
+answers:
+  - 1

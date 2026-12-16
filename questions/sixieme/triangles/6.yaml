@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $EF = EG$, quelle est la base du triangle $EFG$ isocèle en $E$ ?
+choices:
+  - $[FG]$
+  - $[EF]$
+  - $[EG]$
+answers:
+  - 1

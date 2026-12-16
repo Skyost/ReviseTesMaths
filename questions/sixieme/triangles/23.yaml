@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une hauteur passe toujours par le milieu du côté opposé.
+answer: false
+explanation: Elle est perpendiculaire à ce côté mais ne le coupe pas nécessairement en son milieu.

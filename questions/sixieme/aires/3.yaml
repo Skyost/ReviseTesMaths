@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles unités permettent d'exprimer une aire ?
+choices:
+  - Le cm²
+  - Le km²
+  - Le m
+  - Le cm³
+answers:
+  - 1
+  - 2

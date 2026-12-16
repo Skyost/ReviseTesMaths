@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Donner la mesure, en degrés, de l'angle supplémentaire d'un angle de ${{randint(20, 150)}}^\circ$.
+answer: '{{180-mustaches[0]}}'

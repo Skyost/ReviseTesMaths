@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si on double le côté d'un carré, son aire double.
+answer: false
+explanation: Le côté est multiplié deux fois par $2$. L'aire est donc multipliée par $4$.

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer les aires égales.
+associations:
+  $1$ cm²: $100$ mm²
+  $1$ dm²: $100$ cm²
+  $1$ m²: $100$ dm²

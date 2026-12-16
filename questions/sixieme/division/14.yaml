@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si $7$ est un diviseur de $63$, alors $63$ est un multiple de $7$.
+answer: true

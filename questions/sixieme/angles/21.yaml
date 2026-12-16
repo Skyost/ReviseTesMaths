@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Deux angles adjacents ont en commun…
+choices:
+  - Leur sommet
+  - Un côté
+  - Leurs deux côtés
+  - Leur mesure dans tous les cas
+answers:
+  - 1
+  - 2

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un triangle $MNP$ est rectangle en $N$. Quel angle mesure $90^\circ$ ?
+choices:
+  - $\widehat{MNP}$
+  - $\widehat{NMP}$
+  - $\widehat{MPN}$
+answers:
+  - 1

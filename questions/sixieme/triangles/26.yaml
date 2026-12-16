@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelles droites permettent de construire le centre du cercle circonscrit à un triangle quelconque ?
+choices:
+  - Les médiatrices de ses côtés
+  - Ses hauteurs
+  - Les droites portant ses côtés
+answers:
+  - 1

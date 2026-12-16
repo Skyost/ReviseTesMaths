@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La hauteur issue de $A$ dans un triangle $ABC$ est perpendiculaire à …
+fillBlank: true
+choices:
+  - $(BC)$
+  - $(AB)$
+  - $(AC)$
+answers:
+  - 1

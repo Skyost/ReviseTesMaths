@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $\frac{2}{7}+\frac{3}{7}$.
+choices:
+  - $\frac{5}{7}$
+  - $\frac{5}{14}$
+  - $\frac{6}{7}$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle égalité traduit la division euclidienne de $29$ par $4$ ?
+choices:
+  - $29 = 4\times 7+1$
+  - $29 = 4\times 6+5$
+  - $29 = 4\times 8-3$
+answers:
+  - 1

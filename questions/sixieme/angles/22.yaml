@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux angles ayant le même sommet sont forcément adjacents.
+answer: false
+explanation: Ils doivent également avoir un côté commun et être situés de part et d'autre de celui-ci.

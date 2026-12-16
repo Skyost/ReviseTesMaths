@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles mesures peuvent être celles des trois angles d'un triangle ?
+choices:
+  - $40^\circ$, $60^\circ$ et $80^\circ$
+  - $25^\circ$, $45^\circ$ et $110^\circ$
+  - $30^\circ$, $60^\circ$ et $80^\circ$
+answers:
+  - 1
+  - 2

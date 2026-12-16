@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un angle de $89^\circ$ est un angle droit.
+answer: false
+explanation: Un angle droit mesure exactement $90^\circ$.

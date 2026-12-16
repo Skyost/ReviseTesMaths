@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter l'égalité $1$ m² $=$ … dm².
+fillBlank: true
+choices:
+  - $100$
+  - $10$
+  - $1\,000$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si on prolonge les côtés d'un angle, alors sa mesure augmente.
+answer: false
+explanation: L'ouverture de l'angle ne change pas.

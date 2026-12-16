@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux figures de même aire sont nécessairement superposables.
+answer: false
+explanation: Un rectangle de $2$ cm sur $8$ cm et un carré de côté $4$ cm ont la même aire.

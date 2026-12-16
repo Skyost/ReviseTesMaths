@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: $ABC$ est rectangle en $A$. Quelle est la hauteur issue de $B$ ?
+choices:
+  - $(AB)$
+  - $(BC)$
+  - $(AC)$
+answers:
+  - 1
+explanation: La droite $(AB)$ passe par $B$ et est perpendiculaire à $(AC)$. C'est donc la hauteur issue de $B$.

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Deux angles adjacents forment un angle droit. Le premier mesure le double du second. Donner la mesure du plus petit en degrés.
+answer: '30'
+explanation: L'angle droit est partagé en trois parts égales. La plus petite mesure est donc $90^\circ \div 3 = 30^\circ$.

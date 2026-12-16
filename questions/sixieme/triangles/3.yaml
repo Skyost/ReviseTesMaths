@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est l'angle opposé au côté $[EF]$ dans le triangle $DEF$ ?
+choices:
+  - $\widehat{EDF}$
+  - $\widehat{DEF}$
+  - $\widehat{DFE}$
+answers:
+  - 1

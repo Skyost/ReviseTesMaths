@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Dans un triangle, deux angles mesurent $28^\circ$ et $62^\circ$. Quelle est la nature de ce triangle ?
+choices:
+  - Rectangle
+  - Isocèle
+  - Équilatéral
+answers:
+  - 1
+explanation: Le troisième angle mesure $180^\circ -28^\circ -62^\circ  = 90^\circ$. Le triangle est donc rectangle.

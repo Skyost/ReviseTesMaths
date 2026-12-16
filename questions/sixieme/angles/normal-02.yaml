@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Les points $A$, $O$ et $B$ sont alignés dans cet ordre. On a $\widehat{AOC} = 42^\circ$. La demi-droite $[OD)$ est la bissectrice de $\widehat{COB}$. Calculer la mesure de $\widehat{DOB}$ en degrés.
+answer: '69'
+explanation: On a $\widehat{COB} = 180^\circ -42^\circ  = 138^\circ$. La bissectrice partage cet angle en deux angles de $69^\circ$.

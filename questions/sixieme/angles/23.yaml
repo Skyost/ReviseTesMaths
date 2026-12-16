@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on deux angles de même sommet dont les côtés sont dans le prolongement l'un de l'autre deux à deux ?
+choices:
+  - Opposés par le sommet
+  - Adjacents
+  - Supplémentaires
+answers:
+  - 1

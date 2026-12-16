@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quels sont les multiples de $6$ ?
+choices:
+  - $18$
+  - $42$
+  - $0$
+  - $16$
+answers:
+  - 1
+  - 2
+  - 3

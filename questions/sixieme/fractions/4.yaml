@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le quotient de $7$ par $5$ s'écrit …
+fillBlank: true
+choices:
+  - $\frac{7}{5}$
+  - $\frac{5}{7}$
+  - $7-5$
+answers:
+  - 1

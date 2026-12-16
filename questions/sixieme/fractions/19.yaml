@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Encadrer $\frac{11}{4}$ par deux entiers consécutifs.
+choices:
+  - $2<\frac{11}{4}<3$
+  - $3<\frac{11}{4}<4$
+  - $1<\frac{11}{4}<2$
+answers:
+  - 1

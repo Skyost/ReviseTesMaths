@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un rectangle a pour aire $72$ cm² et pour longueur $12$ cm. Calculer son périmètre en cm.
+answer: '36'
+explanation: Sa largeur vaut $72\div 12 = 6$ cm. Son périmètre est donc $2\times (12+6) = 36$ cm.

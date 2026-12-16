@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Deux angles sont opposés par le sommet. L'un mesure ${{randint(15, 165)}}^\circ$. Donner la mesure de l'autre en degrés.
+answer: '{{mustaches[0]}}'

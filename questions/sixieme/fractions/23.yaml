@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $\frac{7}{9}-\frac{5}{9}$.
+choices:
+  - $\frac{2}{9}$
+  - $\frac{2}{18}$
+  - $\frac{12}{9}$
+answers:
+  - 1

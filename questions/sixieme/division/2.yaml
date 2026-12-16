@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on le résultat d'une division ?
+choices:
+  - Le quotient
+  - Le produit
+  - La différence
+answers:
+  - 1

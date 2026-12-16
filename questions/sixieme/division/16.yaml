@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le nombre $125$ est divisible par …
+fillBlank: true
+choices:
+  - $5$
+  - $2$
+  - $10$
+answers:
+  - 1

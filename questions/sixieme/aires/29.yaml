@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles dimensions donnent un rectangle d'aire $24$ cm² ?
+choices:
+  - $3$ cm sur $8$ cm
+  - $4$ cm sur $6$ cm
+  - $2$ cm sur $10$ cm
+answers:
+  - 1
+  - 2

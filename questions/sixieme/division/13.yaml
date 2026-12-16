@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quels sont les diviseurs de $24$ ?
+choices:
+  - $3$
+  - $8$
+  - $12$
+  - $9$
+answers:
+  - 1
+  - 2
+  - 3

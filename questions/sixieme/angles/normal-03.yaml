@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Deux droites sécantes forment un angle de $38^\circ$. Donner les mesures des quatre angles ainsi formés.
+choices:
+  - Deux angles de $38^\circ$ et deux de $142^\circ$
+  - Quatre angles de $38^\circ$
+  - Deux angles de $38^\circ$ et deux de $52^\circ$
+answers:
+  - 1
+explanation: Les angles opposés par le sommet ont la même mesure. Deux angles adjacents ainsi formés sont supplémentaires et $180-38 = 142$.

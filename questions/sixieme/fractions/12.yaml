@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $\frac{3}{8}\dots \frac{5}{8}$.
+fillBlank: true
+choices:
+  - $<$
+  - $>$
+  - $=$
+answers:
+  - 1

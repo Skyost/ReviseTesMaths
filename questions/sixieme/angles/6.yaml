@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est l'unité de mesure des angles utilisée dans ce chapitre ?
+choices:
+  - Le degré
+  - Le centimètre
+  - Le gramme
+answers:
+  - 1

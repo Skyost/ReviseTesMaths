@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Sur un quadrillage, $1$ carreau représente $2$ cm². Quelle est, en cm², l'aire d'une figure de $9$ carreaux ?
+answer: '18'

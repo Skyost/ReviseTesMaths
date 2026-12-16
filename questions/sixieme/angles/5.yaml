@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Où doit-on placer le centre du rapporteur ? Sur le … de l'angle.
+fillBlank: true
+choices:
+  - sommet
+  - côté
+  - milieu
+answers:
+  - 1

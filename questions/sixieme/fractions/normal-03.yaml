@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On partage chaque unité d'une demi-droite graduée en $4$ intervalles de même longueur. On part du point d'abscisse $2$ et on avance de $3$ graduations. Donner l'abscisse du point obtenu sous forme fractionnaire.
+choices:
+  - $\frac{11}{4}$
+  - $\frac{5}{4}$
+  - $\frac{9}{4}$
+answers:
+  - 1
+explanation: On a $2 = \frac{8}{4}$. Il faut donc calculer $\frac{8}{4}+\frac{3}{4} = \frac{11}{4}$.

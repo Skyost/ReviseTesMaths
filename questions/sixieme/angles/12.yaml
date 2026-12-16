@@ -1,0 +1,11 @@
+version: 2
+category: quick
+type: choice
+text: Un angle de ${{randint(10, 85)}}^\circ$ est …
+fillBlank: true
+choices:
+  - aigu
+  - obtus
+  - plat
+answers:
+  - 1

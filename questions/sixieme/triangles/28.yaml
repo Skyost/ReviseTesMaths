@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Par quels points passe le cercle circonscrit à $ABC$ ?
+choices:
+  - $A$
+  - $B$
+  - $C$
+  - Le milieu de $[AB]$
+answers:
+  - 1
+  - 2
+  - 3

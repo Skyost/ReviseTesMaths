@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles fractions sont égales à $\frac{1}{2}$ ?
+choices:
+  - $\frac{4}{8}$
+  - $\frac{3}{6}$
+  - $\frac{5}{10}$
+  - $\frac{2}{5}$
+answers:
+  - 1
+  - 2
+  - 3

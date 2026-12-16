@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque fraction à son écriture décimale.
+associations:
+  $\frac{1}{4}$: $0{,}25$
+  $\frac{3}{4}$: $0{,}75$
+  $\frac{1}{5}$: $0{,}2$

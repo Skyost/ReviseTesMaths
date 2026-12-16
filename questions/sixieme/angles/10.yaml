@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on un angle de mesure $0^\circ$ ?
+choices:
+  - Un angle nul
+  - Un angle plein
+  - Un angle plat
+answers:
+  - 1

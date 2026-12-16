@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque angle à sa nature.
+associations:
+  $37^\circ$: Aigu
+  $90^\circ$: Droit
+  $130^\circ$: Obtus

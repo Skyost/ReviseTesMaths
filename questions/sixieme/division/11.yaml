@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: On peut diviser un nombre par $0$.
+answer: false
+explanation: Une division par zéro est impossible.

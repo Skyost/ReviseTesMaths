@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment lit-on la fraction $\frac{3}{4}$ ?
+choices:
+  - Trois quarts
+  - Quatre tiers
+  - Trois demis
+answers:
+  - 1
