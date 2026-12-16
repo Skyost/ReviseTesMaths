@@ -1,10 +1,9 @@
 category: quick
 type: choice
-text: Des points représentant une situation de proportionnalité sont alignés avec …
-fillBlank: true
+text: On place dans un repère les points $A(2\,;6)$ et $B(3\,;9)$. Avec quel point sont-ils alignés ?
 choices:
-  - l'origine du repère
-  - le point de coordonnées $(1\,;1)$
-  - le premier point de l'axe des ordonnées après l'origine
+  - L'origine du repère
+  - Le point de coordonnées $(1\,;1)$
+  - Le point de coordonnées $(0\,;3)$
 answers:
   - 1

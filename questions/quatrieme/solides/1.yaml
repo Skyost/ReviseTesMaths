@@ -1,9 +1,9 @@
 category: quick
 type: choice
-text: Comment appelle-t-on un solide dont toutes les faces sont des polygones ?
+text: En perspective cavalière, comment représente-t-on les arêtes cachées d'un polyèdre ?
 choices:
-  - Un polyèdre
-  - Un cylindre
-  - Une boule
+  - En pointillés
+  - En traits pleins
+  - On ne les représente jamais.
 answers:
   - 1

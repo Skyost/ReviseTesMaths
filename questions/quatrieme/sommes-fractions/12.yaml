@@ -1,6 +1,6 @@
 category: quick
 type: association
-text: Associer chaque fraction à sa forme irréductible.
+text: Associer chaque fraction à la fraction irréductible qui lui est égale.
 associations:
   $\frac{18}{30}$: $\frac{3}{5}$
   $\frac{24}{36}$: $\frac{2}{3}$

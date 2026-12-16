@@ -1,9 +1,10 @@
 category: quick
 type: choice
-text: Deux angles adjacents ont en commun…
+text: Les angles $\widehat{AOB}$ et $\widehat{BOC}$ sont adjacents. Donner leur côté commun.
 choices:
-  - Un sommet et un côté
-  - Deux côtés et aucun sommet
-  - Uniquement leur sommet
+  - $[OB)$
+  - $[OA)$
+  - $[OC)$
+  - $[AB]$
 answers:
   - 1

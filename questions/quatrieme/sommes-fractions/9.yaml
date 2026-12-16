@@ -1,10 +1,4 @@
 category: quick
-type: choice
-text: Par quel nombre entier, autre que $1$, peut-on diviser à la fois $18$ et $35$ ?
-choices:
-  - Il n'en existe pas.
-  - $3$
-  - $5$
-  - $7$
-answers:
-  - 1
+type: input
+text: Quel est le plus grand diviseur commun à $18$ et $35$ ?
+answer: '1'

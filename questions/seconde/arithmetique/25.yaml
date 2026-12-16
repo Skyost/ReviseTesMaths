@@ -1,6 +1,6 @@
 category: quick
 type: association
-text: Associer chaque nombre à sa décomposition en produit de facteurs premiers.
+text: Retrouver la décomposition en produit de facteurs premiers de chacun de ces entiers.
 associations:
   $72$: $2^3\times 3^2$
   $108$: $2^2\times 3^3$

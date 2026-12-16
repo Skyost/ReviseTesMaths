@@ -1,6 +1,6 @@
 category: quick
 type: association
-text: Associer chaque expression à son résultat.
+text: Associer chaque somme ou différence à son résultat.
 associations:
   $-3-5$: $-8$
   $-3+5$: $2$

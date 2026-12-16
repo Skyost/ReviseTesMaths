@@ -1,9 +1,10 @@
 category: quick
 type: choice
-text: Quel nombre, multiplié par $7$, donne $3$ ?
+text: Quel nombre, multiplié par $-9$, donne $4$ ?
 choices:
-  - $\frac{3}{7}$
-  - $\frac{7}{3}$
-  - $21$
+  - $-\frac{4}{9}$
+  - $\frac{4}{9}$
+  - $-\frac{9}{4}$
+  - $-36$
 answers:
   - 1

@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Donner le plus petit de ces nombres.
+text: Lequel de ces nombres décimaux est le plus petit ?
 choices:
   - $6{,}004$
   - $6{,}04$

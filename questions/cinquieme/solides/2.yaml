@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Quels solides sont des polyèdres ?
+text: Parmi les solides suivants, lesquels ne possèdent que des faces polygonales ?
 choices:
   - Une pyramide à base carrée
   - Un prisme droit

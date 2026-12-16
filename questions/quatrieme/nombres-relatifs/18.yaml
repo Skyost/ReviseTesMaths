@@ -1,6 +1,6 @@
 category: quick
 type: association
-text: Associer chaque expression à son résultat.
+text: Associer chaque calcul à la valeur obtenue.
 associations:
   $-3-4$: $-7$
   $(-3)\times (-4)$: $12$
