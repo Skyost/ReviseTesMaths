@@ -1,15 +1,14 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
-import 'package:jovial_svg/jovial_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/widgets/animations/fade_in.dart';
 import 'package:revise_tes_maths/widgets/animations/scale_in.dart';
+import 'package:vector_graphics/vector_graphics.dart';
 
 /// Allows to display an image with a halftone background.
-class ImageWithHalftoneBackground extends StatefulWidget {
-  /// The read image function.
-  final Future<ScalableImage> Function() readImage;
+class ImageWithHalftoneBackground extends StatelessWidget {
+  /// The foreground SVG compiled by Flutter.
+  final String asset;
 
   /// The background max width.
   final double backgroundMaxWidth;
@@ -23,85 +22,45 @@ class ImageWithHalftoneBackground extends StatefulWidget {
   /// Creates a new image with halftone background instance.
   const ImageWithHalftoneBackground({
     super.key,
-    required this.readImage,
+    required this.asset,
     this.backgroundMaxWidth = 400,
     this.imageMaxWidth = 200,
     this.backgroundColor = Colors.red,
   });
 
   @override
-  State<StatefulWidget> createState() => _ImageWithHalftoneBackgroundState();
-}
-
-/// The image with halftone background state.
-class _ImageWithHalftoneBackgroundState extends State<ImageWithHalftoneBackground> with AutomaticKeepAliveClientMixin<ImageWithHalftoneBackground> {
-  /// The image background.
-  ScalableImage? imageBackground;
-
-  /// The image.
-  ScalableImage? image;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      ScalableImage imageBackground = await ScalableImage.fromSIAsset(rootBundle, 'assets/images/halftone-background.si');
-      ScalableImage image = await widget.readImage();
-      if (mounted) {
-        setState(() {
-          this.imageBackground = imageBackground;
-          this.image = image;
-        });
-      }
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
-    super.build(context);
-    double backgroundSize = math.min(MediaQuery.sizeOf(context).width, widget.backgroundMaxWidth);
-    double size = math.min(MediaQuery.sizeOf(context).width, widget.imageMaxWidth);
-    if (imageBackground == null || image == null) {
-      return SizedBox(
-        width: backgroundSize,
-        height: backgroundSize,
-      );
-    }
+    final width = MediaQuery.sizeOf(context).width;
+    final backgroundSize = math.min(width, backgroundMaxWidth);
+    final imageSize = math.min(width, imageMaxWidth);
     return Stack(
       alignment: Alignment.center,
       children: [
-        Center(
-          child: SizedBox(
-            height: backgroundSize,
+        SizedBox.square(
+          dimension: backgroundSize,
+          child: VectorGraphic(
+            loader: const AssetBytesLoader('assets/images/halftone-background.svg'),
             width: backgroundSize,
-            child: FadeInWidget(
+            colorFilter: ColorFilter.mode(backgroundColor, BlendMode.srcATop),
+            imageBuilder: (context, child) => FadeInWidget(
               delay: const Duration(milliseconds: 500),
               duration: const Duration(milliseconds: 2000),
-              child: ColorFiltered(
-                colorFilter: ColorFilter.mode(widget.backgroundColor, BlendMode.srcATop),
-                child: ScalableImageWidget(
-                  si: imageBackground!,
-                ),
-              ),
+              child: child,
             ),
           ),
         ),
-        Center(
-          child: SizedBox(
-            height: size,
-            width: size,
-            child: ScaleInWidget(
+        SizedBox.square(
+          dimension: imageSize,
+          child: VectorGraphic(
+            loader: AssetBytesLoader(asset),
+            width: imageSize,
+            imageBuilder: (context, child) => ScaleInWidget(
               curve: Curves.bounceInOut,
-              child: ScalableImageWidget(
-                si: image!,
-              ),
+              child: child,
             ),
           ),
         ),
       ],
     );
   }
-
-  @override
-  bool get wantKeepAlive => imageBackground != null && image != null;
 }

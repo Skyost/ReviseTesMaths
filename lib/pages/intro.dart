@@ -1,9 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
-import 'package:jovial_svg/jovial_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
@@ -12,6 +10,7 @@ import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/widgets/animations/gradient_text.dart';
 import 'package:revise_tes_maths/widgets/animations/scale_in.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:vector_graphics/vector_graphics.dart';
 
 /// The intro page.
 class IntroPage extends ConsumerWidget {
@@ -109,15 +108,6 @@ class _LightBulb extends StatefulWidget {
 
 /// The light bulb widget state.
 class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMixin<_LightBulb>, TickerProviderStateMixin {
-  /// The light bulb image background.
-  ScalableImage? lightBulbBackground;
-
-  /// The empty light bulb image.
-  ScalableImage? emptyLightBulb;
-
-  /// The filled light bulb image.
-  ScalableImage? filledLightBulb;
-
   /// The wink animation controller.
   late final AnimationController winkAnimationController = AnimationController(vsync: this);
 
@@ -127,34 +117,31 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      ScalableImage lightBulbBackground = await ScalableImage.fromSIAsset(rootBundle, 'assets/images/halftone-background.si');
-      ScalableImage emptyLightBulb = await ScalableImage.fromSIAsset(rootBundle, 'assets/images/intro/lightbulb-empty.si');
-      ScalableImage filledLightBulb = await ScalableImage.fromSIAsset(rootBundle, 'assets/images/intro/lightbulb-light.si');
-      if (mounted) {
-        setState(() {
-          this.lightBulbBackground = lightBulbBackground;
-          this.emptyLightBulb = emptyLightBulb;
-          this.filledLightBulb = filledLightBulb;
-        });
-        startWinkAnimation();
-        startLightAnimation();
-      }
-    });
+    startWinkAnimation();
+    startLightAnimation();
   }
 
   /// Starts the wink animation.
   Future<void> startWinkAnimation() async {
     await Future.delayed(const Duration(milliseconds: 500));
+    if (!mounted) {
+      return;
+    }
     await winkAnimationController.animateTo(0.5, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
     await winkAnimationController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
     await Future.delayed(const Duration(milliseconds: 500));
+    if (!mounted) {
+      return;
+    }
     await winkAnimationController.animateTo(1, duration: const Duration(milliseconds: 800), curve: Curves.easeInOut);
   }
 
-  /// Starts the wink animation.
+  /// Starts the light animation.
   Future<void> startLightAnimation() async {
     await Future.delayed(const Duration(milliseconds: 2500));
+    if (!mounted) {
+      return;
+    }
     await lightAnimationController.animateTo(1, duration: const Duration(milliseconds: 2000));
     lightAnimationController.repeat(min: 0.25, max: 1, period: const Duration(milliseconds: 1500), reverse: true);
   }
@@ -162,54 +149,42 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    double backgroundSize = math.min(MediaQuery.sizeOf(context).width, 400);
-    double size = math.min(MediaQuery.sizeOf(context).width, 200);
-    if (lightBulbBackground == null || emptyLightBulb == null || filledLightBulb == null) {
-      return SizedBox(
-        width: backgroundSize,
-        height: backgroundSize,
-      );
-    }
+    final width = MediaQuery.sizeOf(context).width;
+    final backgroundSize = math.min(width, 400.0);
+    final size = math.min(width, 200.0);
     return Stack(
       alignment: Alignment.center,
       children: [
-        Center(
-          child: SizedBox(
-            height: backgroundSize,
-            width: backgroundSize,
-            child: FadeTransition(
-              opacity: lightAnimationController,
-              child: ColorFiltered(
-                colorFilter: const ColorFilter.mode(Color(0xfffed94f), BlendMode.srcATop),
-                child: ScalableImageWidget(
-                  si: lightBulbBackground!,
-                ),
-              ),
+        SizedBox.square(
+          dimension: backgroundSize,
+          child: FadeTransition(
+            opacity: lightAnimationController,
+            child: VectorGraphic(
+              loader: const AssetBytesLoader('assets/images/halftone-background.svg'),
+              width: backgroundSize,
+              colorFilter: const ColorFilter.mode(Color(0xfffed94f), BlendMode.srcATop),
             ),
           ),
         ),
-        Center(
-          child: SizedBox(
+        SizedBox.square(
+          dimension: size,
+          child: VectorGraphic(
+            loader: const AssetBytesLoader('assets/images/intro/lightbulb-empty.svg'),
             height: size,
-            width: size,
-            child: ScaleInWidget(
+            imageBuilder: (context, child) => ScaleInWidget(
               curve: Curves.ease,
               duration: const Duration(milliseconds: 300),
-              child: ScalableImageWidget(
-                si: emptyLightBulb!,
-              ),
+              child: child,
             ),
           ),
         ),
-        Center(
-          child: SizedBox(
-            height: size,
-            width: size,
-            child: FadeTransition(
-              opacity: winkAnimationController,
-              child: ScalableImageWidget(
-                si: filledLightBulb!,
-              ),
+        SizedBox.square(
+          dimension: size,
+          child: FadeTransition(
+            opacity: winkAnimationController,
+            child: VectorGraphic(
+              loader: const AssetBytesLoader('assets/images/intro/lightbulb-light.svg'),
+              height: size,
             ),
           ),
         ),
@@ -225,7 +200,7 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
   }
 
   @override
-  bool get wantKeepAlive => emptyLightBulb != null || filledLightBulb != null;
+  bool get wantKeepAlive => true;
 }
 
 /// Eager initialization of the grade list.

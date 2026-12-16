@@ -1,10 +1,8 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
-import 'package:jovial_svg/jovial_svg.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/animations/fade_in.dart';
@@ -33,11 +31,11 @@ class AboutPage extends ConsumerWidget {
       ],
     ),
     children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
+      const Padding(
+        padding: EdgeInsets.only(bottom: kSeparatorSize * 2),
         child: ImageWithHalftoneBackground(
-          readImage: () => ScalableImage.fromSIAsset(rootBundle, 'assets/images/about.si'),
-          backgroundColor: const Color(0xff518e93),
+          asset: 'assets/images/about.svg',
+          backgroundColor: Color(0xff518e93),
         ),
       ),
       const Padding(

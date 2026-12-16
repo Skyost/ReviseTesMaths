@@ -1,7 +1,5 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
-import 'package:jovial_svg/jovial_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
@@ -50,7 +48,7 @@ class EndOfQuestions extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
           child: ImageWithHalftoneBackground(
-            readImage: () => ScalableImage.fromSIAsset(rootBundle, 'assets/images/checkmark.si'),
+            asset: 'assets/images/checkmark.svg',
             backgroundColor: color.shade200,
           ),
         ),

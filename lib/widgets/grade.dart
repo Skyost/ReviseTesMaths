@@ -1,9 +1,8 @@
-import 'package:flutter/services.dart';
-import 'package:jovial_svg/jovial_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/animations/scale_in.dart';
+import 'package:vector_graphics/vector_graphics.dart';
 
 /// A widget that displays a grade.
 class GradeWidget extends StatefulWidget {
@@ -88,15 +87,11 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
           color: backgroundColor,
           height: widget.height,
           width: widget.width,
-          child: ColorFiltered(
+          child: VectorGraphic(
+            loader: const AssetBytesLoader('assets/images/grades.svg'),
+            height: widget.height,
             colorFilter: ColorFilter.mode(dotsColor, BlendMode.srcATop),
-            child: ScalableImageWidget.fromSISource(
-              si: ScalableImageSource.fromSI(rootBundle, 'assets/images/grades.si'),
-              switcher: (context, child) => AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
-                child: child,
-              ),
-            ),
+            transitionDuration: const Duration(milliseconds: 200),
           ),
         ),
         Positioned.fill(
