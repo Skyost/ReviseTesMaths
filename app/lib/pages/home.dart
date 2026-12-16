@@ -21,6 +21,7 @@ import 'package:revise_tes_maths/model/settings/show_intro.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/about.dart';
 import 'package:revise_tes_maths/pages/categories.dart';
+import 'package:revise_tes_maths/pages/custom_questions/decks.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
@@ -169,6 +170,12 @@ class _HomePageState extends ConsumerState<HomePage> {
                       ],
                     ),
             ),
+            FTile(
+              prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
+              title: const Text('Questions personnalisées', softWrap: true, maxLines: 3),
+              suffix: const Icon(FLucideIcons.chevronRight),
+              onPress: isLoading ? null : () => Navigator.pushNamed(context, CustomDecksPage.routeName),
+            ),
           ],
         ),
       ),
@@ -184,14 +191,6 @@ class _HomePageState extends ConsumerState<HomePage> {
               onPress: isLoading ? null : () => Navigator.pushNamed(context, SettingsPage.routeName),
             ),
             FTile(
-              prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
-              title: const Text('Questions personnalisées', softWrap: true, maxLines: 3),
-              suffix: FBadge(
-                child: const Text('Bientôt !'),
-              ),
-              onPress: isLoading ? null : null,
-            ),
-            FTile(
               prefix: const Icon(FLucideIcons.smartphone),
               title: const Text('À propos'),
               suffix: const Icon(FLucideIcons.chevronRight),
@@ -199,11 +198,6 @@ class _HomePageState extends ConsumerState<HomePage> {
             ),
           ],
         ),
-      ),
-      const FAlert(
-        title: Text('Version bêta'),
-        subtitle: Text('Cette application est encore en version bêta, ce qui signifie que des bugs peuvent survenir. N\'hésitez pas à les signaler !'),
-        variant: .destructive,
       ),
     ];
   }

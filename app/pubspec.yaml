@@ -50,6 +50,8 @@ dependencies:
   custom_refresh_indicator: ^4.1.0
   scriny: ^0.4.1
   http: ^1.7.0
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:

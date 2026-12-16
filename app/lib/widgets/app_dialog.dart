@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
@@ -37,3 +38,78 @@ Future<T?> showAppDialog<T>({
     ),
   ),
 );
+
+/// Asks the user to confirm an action. Returns `true` only if confirmed.
+Future<bool> showConfirmationDialog({
+  required BuildContext context,
+  required Widget title,
+  required Widget body,
+  required String confirmLabel,
+  bool destructive = false,
+}) async =>
+    await showAppDialog<bool>(
+      context: context,
+      title: title,
+      body: body,
+      actions: [
+        FButton(
+          variant: .outline,
+          onPress: () => Navigator.pop(context, false),
+          child: const Text('Annuler'),
+        ),
+        FButton(
+          variant: destructive ? .destructive : .primary,
+          onPress: () => Navigator.pop(context, true),
+          child: Text(confirmLabel),
+        ),
+      ],
+    ) ==
+    true;
+
+/// Asks the user to type a short text. Returns `null` if cancelled or left empty.
+Future<String?> showTextInputDialog({
+  required BuildContext context,
+  required Widget title,
+  required String label,
+  String initialValue = '',
+  required String confirmLabel,
+  int? maxLength,
+}) async {
+  TextEditingController controller = TextEditingController(text: initialValue);
+  void submit(BuildContext context) => Navigator.pop(context, controller.text.trim());
+  try {
+    String? result = await showAppDialog<String>(
+      context: context,
+      title: title,
+      body: Builder(
+        builder: (context) => FTextField(
+          control: .managed(controller: controller),
+          label: Text(label),
+          autofocus: true,
+          maxLength: maxLength,
+          textInputAction: TextInputAction.done,
+          onSubmit: (_) => submit(context),
+        ),
+      ),
+      actions: [
+        Builder(
+          builder: (context) => FButton(
+            variant: .outline,
+            onPress: () => Navigator.pop(context),
+            child: const Text('Annuler'),
+          ),
+        ),
+        Builder(
+          builder: (context) => FButton(
+            onPress: () => submit(context),
+            child: Text(confirmLabel),
+          ),
+        ),
+      ],
+    );
+    return result == null || result.isEmpty ? null : result;
+  } finally {
+    // Let the closing animation finish before releasing the controller.
+    Future.delayed(const Duration(seconds: 1), controller.dispose);
+  }
+}

@@ -3,11 +3,13 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
+import 'package:revise_tes_maths/model/reminders/revision_reminders.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
 import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
 import 'package:revise_tes_maths/model/settings/entry.dart';
+import 'package:revise_tes_maths/model/settings/revision_reminders.dart';
 import 'package:revise_tes_maths/model/settings/theme.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
@@ -125,6 +127,11 @@ class SettingsPage extends ConsumerWidget {
           ),
         ),
       ),
+      if (RevisionReminders.isSupported)
+        Padding(
+          padding: const EdgeInsets.only(bottom: kSeparatorSize),
+          child: _RevisionRemindersTile(),
+        ),
       _CheckboxSettingsTile(
         provider: autoRefreshCurrentGradeSettingsEntryProvider,
         icon: FLucideIcons.refreshCcw,
@@ -179,6 +186,70 @@ class _SynchronizeGradeTileState extends ConsumerState<_SynchronizeGradeTile> {
         success = result;
       });
     }
+  }
+}
+
+/// Enables the revision reminders once notifications are allowed, and picks their hour.
+class _RevisionRemindersTile extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    AsyncValue<bool> enabled = ref.watch(enableRevisionRemindersSettingsEntryProvider);
+    AsyncValue<int> hour = ref.watch(revisionReminderHourSettingsEntryProvider);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: kSeparatorSize,
+      children: [
+        FTile(
+          enabled: enabled is AsyncData<bool>,
+          prefix: const Icon(FLucideIcons.bellRing),
+          title: const Text('Rappels de révision', maxLines: 3),
+          subtitle: const Text('Recevoir une notification quand un chapitre est à réviser', maxLines: 4),
+          onPress: enabled is AsyncData<bool> ? () => changeValue(context, ref, !enabled.value) : null,
+          suffix: FSwitch(
+            value: enabled.value == true,
+            onChange: (value) => changeValue(context, ref, value),
+          ),
+        ),
+        if (enabled.value == true && hour is AsyncData<int>)
+          FSelect<int>(
+            label: const Text('Heure des rappels'),
+            items: {
+              for (int value in RevisionReminderHourSettingsEntry.kHours) '$value h': value,
+            },
+            control: .managed(
+              initial: hour.value,
+              toggleable: false,
+              onChange: (value) {
+                if (value != null) {
+                  ref.read(revisionReminderHourSettingsEntryProvider.notifier).changeValue(value);
+                }
+              },
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// Asks for the notification permission before enabling the reminders.
+  Future<void> changeValue(BuildContext context, WidgetRef ref, bool value) async {
+    if (value && !await ref.read(revisionRemindersProvider).requestPermission()) {
+      if (context.mounted) {
+        await showAppDialog<void>(
+          context: context,
+          title: const Text('Notifications bloquées'),
+          body: const Text('Pour recevoir les rappels, autorise les notifications de Révise tes maths dans les réglages de ton appareil.'),
+          actions: [
+            FButton(
+              onPress: () => Navigator.pop(context),
+              child: const Text('Fermer'),
+            ),
+          ],
+        );
+      }
+      return;
+    }
+    await ref.read(enableRevisionRemindersSettingsEntryProvider.notifier).changeValue(value);
   }
 }
 

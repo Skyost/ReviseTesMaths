@@ -26,17 +26,24 @@ class QuestionsPage extends ConsumerStatefulWidget {
   /// The enable counter argument.
   static const String enableCounterArgument = 'enableCounter';
 
+  /// The return route argument.
+  static const String returnRouteNameArgument = 'returnRouteName';
+
   /// The questions to display.
   final List<QuestionContext> questions;
 
   /// Whether to enable the countdown.
   final bool enableCounter;
 
+  /// The route to go back to once the series is over.
+  final String returnRouteName;
+
   /// Creates a new questions page.
   const QuestionsPage({
     super.key,
     required this.questions,
     this.enableCounter = false,
+    this.returnRouteName = HomePage.routeName,
   });
 
   @override
@@ -89,7 +96,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
         key: const ValueKey('question-end'),
         questions: widget.questions,
         answers: answers,
-        onDone: () => Navigator.popUntil(context, ModalRoute.withName(HomePage.routeName)),
+        onDone: () => Navigator.popUntil(context, ModalRoute.withName(widget.returnRouteName)),
         duration: countupController?.currentDuration,
       );
     }

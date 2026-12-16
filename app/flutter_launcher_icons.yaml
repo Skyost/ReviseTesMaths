@@ -1,0 +1,22 @@
+# Regenerate the launcher icons from ../logo.svg with:
+#   rsvg-convert -w 1024 -h 1024 ../logo.svg -o assets/icon/icon.png
+#   dart pub global run flutter_launcher_icons -f flutter_launcher_icons.yaml
+# (it is not a dev dependency because it conflicts with vector_graphics_compiler).
+flutter_launcher_icons:
+  image_path: assets/icon/icon.png
+  android: true
+  # The frame stays inside the safe zone of round and squircle masks.
+  adaptive_icon_background: "#f1d5b1"
+  adaptive_icon_foreground: assets/icon/foreground.png
+  min_sdk_android: 21
+  ios: true
+  remove_alpha_ios: true
+  web:
+    generate: true
+    background_color: "#f1d5b1"
+    theme_color: "#e5554a"
+  windows:
+    generate: true
+    icon_size: 256
+  macos:
+    generate: true

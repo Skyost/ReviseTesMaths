@@ -28,9 +28,10 @@
 * **Séries paramétrables** avec choix du nombre de questions, du type de série et du chronomètre.
 * **Scores et engagement** pour stimuler la progression.
 * **Pastilles de mémorisation** pour réactiver ses souvenirs durablement (principe de mémorisation active).
+* **Rappels de révision** facultatifs, par notification locale à l'heure choisie, quand un chapitre est à réviser (Android, iOS et macOS).
 * **Calcul mental** avec choix des opérations, de la taille des nombres, des décimaux, des nombres négatifs et des calculs enchaînés.
 * **Automatismes** de la sixième à la terminale, avec des questions générées localement et des corrigés détaillés.
-* **Questions personnalisées** (fonctionnalité à venir).
+* **Questions personnalisées** : chacun peut écrire ses propres séries (choix, réponse à saisir, vrai ou faux, associations), avec formules et correction, et s'y entraîner hors ligne.
 
 ## Téléchargement
 
@@ -62,6 +63,10 @@ flutter run
 ```
 
 Les commandes `flutter analyze` et `flutter test` s’exécutent aussi dans ce répertoire.
+
+Les builds Android de publication sont signés avec la clé décrite dans `app/android/key.properties` (`storeFile`, `storePassword`, `keyAlias` et `keyPassword`). Ce fichier n'est pas versionné. En son absence, la clé de debug est utilisée.
+
+Les icônes de l'application sont générées à partir de [logo.svg](logo.svg). La procédure est décrite en tête de [app/flutter_launcher_icons.yaml](app/flutter_launcher_icons.yaml).
 
 ### Questions
 

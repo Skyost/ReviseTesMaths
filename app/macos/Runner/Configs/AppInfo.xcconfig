@@ -8,7 +8,7 @@
 PRODUCT_NAME = revise_tes_maths
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.reviseTesMaths
+PRODUCT_BUNDLE_IDENTIFIER = fr.skyost.revisetesmaths
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2025 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2025 Skyost. All rights reserved.

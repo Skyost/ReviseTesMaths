@@ -1,4 +1,4 @@
-package com.example.revise_tes_maths
+package fr.skyost.revisetesmaths
 
 import io.flutter.embedding.android.FlutterActivity
 
