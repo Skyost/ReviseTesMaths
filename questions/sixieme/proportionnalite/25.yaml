@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans une classe de $20$ élèves, $5$ sont externes. Quel pourcentage des élèves sont externes ?
 answer: '25'
+explanation: On a $\frac{5}{20} = \frac{25}{100}$. Il y a donc $25$ % d'externes.

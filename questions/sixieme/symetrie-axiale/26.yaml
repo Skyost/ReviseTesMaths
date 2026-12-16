@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien d'axes de symétrie possède un triangle équilatéral ?
 answer: '3'
+explanation: Chaque droite passant par un sommet et par le milieu du côté opposé est un axe de symétrie. Il y a trois sommets.

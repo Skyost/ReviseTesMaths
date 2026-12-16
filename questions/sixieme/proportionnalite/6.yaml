@@ -8,3 +8,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On multiplie le nombre de stylos par $2$ et la durée du trajet par la vitesse. En revanche, lorsque l'âge d'une personne double, sa masse ne double pas nécessairement.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une boîte et une masse de $3$ kg équilibrent une masse de $8$ kg. Quelle est la masse de la boîte en kg ?
 answer: '5'
+explanation: On retire $3$ kg sur chacun des deux plateaux. Il reste la boîte d'un côté et $8-3 = 5$ kg de l'autre.

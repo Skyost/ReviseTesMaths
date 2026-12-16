@@ -3,3 +3,4 @@ type: input
 text: Donner l'écriture décimale de $\frac{0}{8}$.
 decimalOnly: true
 answer: '0'
+explanation: Le nombre qui, multiplié par $8$, donne $0$ est $0$.

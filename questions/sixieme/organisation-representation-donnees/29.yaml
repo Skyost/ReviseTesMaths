@@ -7,3 +7,4 @@ choices:
   - Quel âge a ta sœur ?
 answers:
   - 1
+explanation: On cherche un nombre. La réponse à « As-tu un frère ? » serait simplement « oui » ou « non ».

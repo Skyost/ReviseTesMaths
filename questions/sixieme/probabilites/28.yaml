@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On peut obtenir pile au premier lancer seulement ou au second lancer seulement. Dans les deux cas, l'autre lancer doit donner face.

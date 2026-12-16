@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $1$ h en secondes.
 answer: '3600'
+explanation: Une heure contient $60$ minutes de $60$ secondes chacune. On obtient $60\times 60 = 3\,600$ s.

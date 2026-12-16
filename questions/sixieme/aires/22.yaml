@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Deux figures superposables ont la même aire.
 answer: true
+explanation: Si on les superpose, elles occupent exactement la même surface.

@@ -7,3 +7,4 @@ choices:
   - $\frac{20}{12}$
 answers:
   - 1
+explanation: Il y a $12$ lancers ayant donné pile sur les $20$ lancers effectués. La fraction cherchée est donc $\frac{12}{20}$, soit $\frac{3}{5}$.

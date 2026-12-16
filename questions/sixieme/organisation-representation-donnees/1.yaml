@@ -7,3 +7,4 @@ choices:
   - Un axe
 answers:
   - 1
+explanation: Une ligne est horizontale. Dans une même ligne, on passe d'une case à la suivante en se déplaçant vers la droite.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un disque a pour aire $18$ cm². Donner l'aire de son symétrique en cm².
 answer: '18'
+explanation: Le disque et son symétrique sont superposables. Ils occupent donc la même surface, soit $18$ cm².

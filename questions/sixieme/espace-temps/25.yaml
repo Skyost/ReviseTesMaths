@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Exprimer $\frac{1}{3}$ d'heure en minutes.
 answer: '20'
+explanation: On partage les $60$ minutes d'une heure en trois durées égales. On obtient $60\div 3 = 20$ min.

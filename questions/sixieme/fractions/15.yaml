@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Compléter l'égalité $\frac{3}{5} = \frac{\dots}{20}$.
 answer: '12'
+explanation: On a $5\times 4 = 20$. Il faut donc également multiplier le numérateur par $4$. On obtient $3\times 4 = 12$.

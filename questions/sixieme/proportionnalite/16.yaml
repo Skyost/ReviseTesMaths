@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: À prix constant, on peut additionner le prix de $2$ kg et celui de $3$ kg pour obtenir le prix de $5$ kg.
 answer: true
+explanation: On a $2+3 = 5$. On peut donc ajouter les deux colonnes correspondantes du tableau de proportionnalité.

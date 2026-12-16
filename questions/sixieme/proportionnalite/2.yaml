@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Le prix payé et la masse de pommes achetées sont proportionnels si le prix au kg est fixe.
 answer: true
+explanation: On obtient le prix à payer en multipliant la masse en kg par un même nombre, le prix d'un kilogramme de pommes.

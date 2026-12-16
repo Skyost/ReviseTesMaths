@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Vélos | 7 | 8 | 5 |
 answer: '20'
+explanation: On ajoute les nombres de vélos de chaque couleur. On obtient $7+8+5 = 20$ vélos.

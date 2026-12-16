@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Sur $100$ lancers, on a obtenu $47$ fois face. Combien de fois a-t-on obtenu pile ?
 answer: '53'
+explanation: Les lancers qui n'ont pas donné face ont donné pile. Il y en a $100-47 = 53$.

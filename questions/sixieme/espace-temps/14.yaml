@@ -8,3 +8,4 @@ choices:
   - cm
 answers:
   - 1
+explanation: En comptant les cubes de $1$ cm d'arête que contient un solide, on obtient son volume en cm³.

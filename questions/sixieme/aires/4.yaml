@@ -8,3 +8,4 @@ choices:
   - $1\,000$
 answers:
   - 1
+explanation: Dans un carré de côté $1$ m, on peut placer $10$ rangées de $10$ carrés de côté $1$ dm. On a donc $10\times 10 = 100$ dm².

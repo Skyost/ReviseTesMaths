@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On paie $5$ € pour $2$ kg de poires. Combien coûtent $4$ kg de ces poires en euros ?
 answer: '10'
+explanation: On achète deux fois plus de poires. On paie donc deux fois plus cher, soit $2\times 5 = 10$ €.

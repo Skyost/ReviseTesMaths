@@ -8,3 +8,4 @@ text: |-
   | 6e A | 13 | 11 |
   | 6e B | 10 | 15 |
 answer: '13'
+explanation: On se place sur la ligne « 6e A » et on lit la valeur de la colonne « Filles ». Le nombre $11$ correspond aux garçons.

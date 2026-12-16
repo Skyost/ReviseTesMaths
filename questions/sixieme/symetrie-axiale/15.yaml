@@ -7,3 +7,4 @@ choices:
   - $[AB')$
 answers:
   - 1
+explanation: Le symétrique d'un segment est un segment dont les extrémités sont les symétriques des extrémités du segment de départ.

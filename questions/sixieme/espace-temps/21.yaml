@@ -5,3 +5,4 @@ associations:
   Un quart d'heure: $15$ min
   Une demi-heure: $30$ min
   Trois quarts d'heure: $45$ min
+explanation: On partage les $60$ minutes d'une heure en quatre parts de $15$ minutes. Deux parts représentent une demi-heure et trois parts représentent trois quarts d'heure.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On double le nombre de points à chaque étape. Le premier motif comporte $3$ points. Combien le deuxième en comporte-t-il ?
 answer: '6'
+explanation: Le deuxième motif comporte deux fois autant de points que le premier, soit $2\times 3 = 6$ points.

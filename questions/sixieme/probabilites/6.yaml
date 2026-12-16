@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la probabilité d'un événement impossible.
 answer: '0'
+explanation: Aucune issue ne réalise cet événement. Par exemple, la probabilité d'obtenir $8$ avec un dé classique est nulle.

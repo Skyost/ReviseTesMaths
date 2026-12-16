@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la probabilité d'un événement certain.
 answer: '1'
+explanation: Toutes les issues sont favorables. La probabilité est donc de $100$ %, soit $1$.

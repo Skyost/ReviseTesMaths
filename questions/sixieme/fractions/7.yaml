@@ -3,3 +3,4 @@ type: input
 text: Donner l'écriture décimale de $\frac{1}{2}$.
 decimalOnly: true
 answer: 0,5
+explanation: On a $\frac{1}{2} = \frac{5}{10} = 0{,}5$.

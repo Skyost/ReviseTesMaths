@@ -7,3 +7,4 @@ choices:
   - On trace sa médiatrice.
 answers:
   - 1
+explanation: La symétrie conserve l'alignement et les longueurs. Il suffit donc de construire les images des deux extrémités, puis de les relier.

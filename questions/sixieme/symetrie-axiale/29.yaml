@@ -5,3 +5,4 @@ associations:
   Carré: $4$
   Triangle équilatéral: $3$
   Triangle isocèle non équilatéral: $1$
+explanation: Le carré a deux axes passant par des sommets et deux autres passant par des milieux de côtés. Dans le triangle équilatéral, un axe passe par chaque sommet. Dans le dernier triangle, seul le sommet principal est sur l'axe.

@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Le point $M$ est à ${{randint(2, 8)}}$ cm de l'axe. À quelle distance de cet axe se situe son symétrique, en cm ?
 answer: '{{mustaches[0]}}'
+explanation: Les deux points sont de part et d'autre de l'axe, à la même distance de celui-ci. Cette distance vaut donc ${{mustaches[0]}}$ cm.

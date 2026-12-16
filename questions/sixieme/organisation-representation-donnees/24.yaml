@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner l'abscisse du point $A(3\,;5)$.
 answer: '3'
+explanation: L'abscisse est la première des deux coordonnées. La seconde, $5$, est l'ordonnée de $A$.

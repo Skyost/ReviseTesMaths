@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si une barre représente le triple d'une autre, on peut la découper en trois parties de la longueur de l'autre barre.
 answer: true
+explanation: En mettant bout à bout trois exemplaires de la petite barre, on reconstitue la grande.

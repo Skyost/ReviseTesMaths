@@ -7,3 +7,4 @@ choices:
   - traits pleins
 answers:
   - 1
+explanation: Les pointillés permettent de distinguer les arêtes cachées des arêtes visibles, tracées en traits pleins.

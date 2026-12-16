@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $25$ % de $80$.
 answer: '20'
+explanation: Prendre $25$ % d'une quantité revient à en prendre le quart. On obtient $80\div 4 = 20$.

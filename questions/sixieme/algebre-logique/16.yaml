@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Léa a $4$ billes de plus que Tom. Tom en a $13$. Combien Léa a-t-elle de billes ?
 answer: '17'
+explanation: On connaît le nombre de billes de Tom. Pour obtenir celui de Léa, on ajoute $4$. On a $13+4 = 17$.

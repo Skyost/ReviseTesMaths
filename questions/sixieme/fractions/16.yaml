@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Compléter l'égalité $\frac{12}{18} = \frac{2}{\dots}$.
 answer: '3'
+explanation: Pour passer de $12$ à $2$, on divise par $6$. On divise donc aussi $18$ par $6$.

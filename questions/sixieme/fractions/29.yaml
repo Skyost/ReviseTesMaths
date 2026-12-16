@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: $4\times \frac{2}{4} = 2$.
 answer: true
+explanation: On a $\frac{2}{4} = \frac{1}{2}$. Le produit de $4$ par un demi est égal à la moitié de $4$.

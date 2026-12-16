@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Je retranche $8$ à un nombre et j'obtiens $12$. Quel était le nombre de départ ?
 answer: '20'
+explanation: On ajoute à $12$ les $8$ unités qui ont été retranchées. On obtient $12+8 = 20$.

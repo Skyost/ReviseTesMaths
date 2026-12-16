@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien d'axes de symétrie possède un rectangle qui n'est pas un carré ?
 answer: '2'
+explanation: Chaque droite qui joint les milieux de deux côtés opposés est un axe. Par pliage suivant une diagonale, deux côtés de longueurs différentes ne se superposeraient pas.

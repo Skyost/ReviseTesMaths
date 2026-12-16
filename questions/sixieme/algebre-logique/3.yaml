@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Je pense à un nombre. Son double vaut $46$. Quel est ce nombre ?
 answer: '23'
+explanation: Le nombre cherché est la moitié de $46$. On obtient $46\div 2 = 23$.

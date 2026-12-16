@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de sommets possède un cube ?
 answer: '8'
+explanation: Les deux faces opposées du dessus et du dessous ont chacune quatre sommets. On obtient $4+4 = 8$ sommets.

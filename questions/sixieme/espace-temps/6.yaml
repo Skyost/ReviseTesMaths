@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Un cube est un pavé droit.
 answer: true
+explanation: Les faces d'un cube sont des carrés. Or, un carré est un rectangle. Le cube est donc un pavé droit particulier.

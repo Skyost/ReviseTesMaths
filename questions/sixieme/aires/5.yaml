@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Convertir ${{randint(2, 15)}}$ dm² en cm².
 answer: '{{100*mustaches[0]}}'
+explanation: Un décimètre carré vaut $100$ cm². Il suffit donc de calculer ${{mustaches[0]}}\times 100 = {{100*mustaches[0]}}$.

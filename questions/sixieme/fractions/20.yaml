@@ -7,3 +7,4 @@ choices:
   - $2+\frac{3}{4}$
 answers:
   - 1
+explanation: Huit quarts forment deux unités. Il reste un quart. On obtient $\frac{9}{4} = \frac{8}{4}+\frac{1}{4} = 2+\frac{1}{4}$.

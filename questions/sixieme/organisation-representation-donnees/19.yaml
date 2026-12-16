@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un disque représente $40$ personnes. Combien de personnes un quart de disque représente-t-il ?
 answer: '10'
+explanation: On divise le nombre total de personnes par $4$. On obtient $40\div 4 = 10$ personnes.

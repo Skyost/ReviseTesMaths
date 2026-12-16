@@ -7,3 +7,4 @@ choices:
   - Un disque
 answers:
   - 1
+explanation: Les arêtes d'un cube ont toutes la même longueur. Chaque face a donc quatre côtés de même longueur et quatre angles droits.

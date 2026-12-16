@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le dénominateur de $\frac{7}{12}$.
 answer: '12'
+explanation: Le dénominateur est le nombre situé en dessous du trait de fraction. L'unité a été partagée en $12$ parts égales.

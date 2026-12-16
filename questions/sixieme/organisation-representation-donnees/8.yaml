@@ -8,3 +8,4 @@ text: |-
   | 6e A | 7 | 19 |
   | 6e B | 5 | 21 |
 answer: '5'
+explanation: On lit le nombre situé à l'intersection de la ligne « 6e B » et de la colonne « Externes ».

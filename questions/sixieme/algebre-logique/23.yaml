@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Le premier motif comporte $5$ points. On ajoute $2$ points pour passer au motif suivant. Combien le troisième comporte-t-il de points ?
 answer: '9'
+explanation: Du premier au troisième motif, on ajoute deux fois $2$ points. On obtient $5+2+2 = 9$ points.

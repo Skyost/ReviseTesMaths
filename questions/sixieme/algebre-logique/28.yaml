@@ -8,3 +8,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On remplace chaque nombre manquant par $6$. On a bien $6+4 = 10$ et $3\times 6 = 18$. En revanche, $6-2 = 4$.

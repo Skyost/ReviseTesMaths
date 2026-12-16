@@ -3,3 +3,4 @@ type: input
 text: Exprimer $1$ h $30$ min en heures, en écriture décimale.
 decimalOnly: true
 answer: 1,5
+explanation: On a $30$ min $= 0{,}5$ h car $30$ min représentent une demi-heure. On obtient donc $1+0{,}5 = 1{,}5$ h.

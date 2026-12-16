@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer $100$ % de ${{randint(15, 95)}}$.
 answer: '{{mustaches[0]}}'
+explanation: Prendre $100$ % d'une quantité, c'est en prendre la totalité. On retrouve donc ${{mustaches[0]}}$.

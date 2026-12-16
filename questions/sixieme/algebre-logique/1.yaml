@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel nombre faut-il ajouter à $8$ pour obtenir $15$ ?
 answer: '7'
+explanation: On cherche l'écart entre $8$ et $15$. On calcule donc $15-8 = 7$.

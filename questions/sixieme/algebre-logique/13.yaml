@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Deux boules identiques équilibrent une masse de $90$ g. Donner la masse d'une boule en g.
 answer: '45'
+explanation: Les deux boules ont la même masse. On divise donc la masse totale par $2$. On obtient $90\div 2 = 45$ g.

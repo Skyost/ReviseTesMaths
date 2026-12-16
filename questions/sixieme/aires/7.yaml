@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $450$ cm² en dm².
 answer: 4,5
+explanation: Il faut $100$ cm² pour former $1$ dm². On calcule donc $450\div 100 = 4{,}5$.

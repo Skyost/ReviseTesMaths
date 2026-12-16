@@ -8,3 +8,4 @@ choices:
   - rayon $6$ cm
 answers:
   - 1
+explanation: La distance entre le centre et chaque point du cercle est conservée. Le rayon reste donc égal à $3$ cm.

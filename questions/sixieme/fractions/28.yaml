@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer les trois quarts de $20$.
 answer: '15'
+explanation: Un quart de $20$ vaut $20\div 4 = 5$. Les trois quarts de $20$ valent donc $3\times 5 = 15$.

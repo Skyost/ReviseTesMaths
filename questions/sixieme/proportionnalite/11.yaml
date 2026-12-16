@@ -2,3 +2,4 @@ category: quick
 type: input
 text: À prix constant, $3$ m de tissu coûtent $12$ €. Combien coûtent $5$ m en euros ?
 answer: '20'
+explanation: Un mètre de tissu coûte $12\div 3 = 4$ €. Cinq mètres coûtent donc $5\times 4 = 20$ €.

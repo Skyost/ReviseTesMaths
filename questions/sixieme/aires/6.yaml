@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $3{,}2$ m² en dm².
 answer: '320'
+explanation: Comme $1$ m² vaut $100$ dm², on obtient $3{,}2\times 100 = 320$ dm².

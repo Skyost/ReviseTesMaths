@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Sur une carte, $1$ cm représente $2$ km. Quelle distance réelle représentent $5$ cm, en km ?
 answer: '10'
+explanation: La longueur sur la carte est multipliée par $5$. La distance réelle vaut donc $5\times 2 = 10$ km.

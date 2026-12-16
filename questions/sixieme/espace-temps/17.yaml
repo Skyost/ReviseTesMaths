@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $1$ h $15$ min en minutes.
 answer: '75'
+explanation: On remplace une heure par $60$ minutes. On obtient $60+15 = 75$ min.

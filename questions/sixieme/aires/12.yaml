@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer l'aire, en cm², d'un carré de côté ${{randint(2, 12)}}$ cm.
 answer: '{{mustaches[0]*mustaches[0]}}'
+explanation: On multiplie la longueur du côté par elle-même. On obtient ${{mustaches[0]}}\times {{mustaches[0]}} = {{mustaches[0]*mustaches[0]}}$ cm².

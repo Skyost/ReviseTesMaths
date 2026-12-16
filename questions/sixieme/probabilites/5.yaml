@@ -7,3 +7,4 @@ choices:
   - Une issue défavorable
 answers:
   - 1
+explanation: Toutes les issues réalisent cet événement. Par exemple, on est certain d'obtenir moins de $7$ avec un dé classique.

@@ -13,3 +13,4 @@ choices:
   - '24'
 answers:
   - 1
+explanation: On additionne les deux effectifs de la ligne. On obtient $17+8 = 25$.

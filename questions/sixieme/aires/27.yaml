@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On assemble sans les superposer deux figures d'aires $3{,}5$ m² et $2$ m². Donner l'aire obtenue en m².
 answer: 5,5
+explanation: Les figures ne se superposent pas. On peut donc ajouter leurs aires. On obtient $3{,}5+2 = 5{,}5$ m².

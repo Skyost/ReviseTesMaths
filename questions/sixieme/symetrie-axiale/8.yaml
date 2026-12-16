@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Le point $A$ est à $3$ cm de l'axe. On note $A'$ son symétrique. Calculer $AA'$ en cm.
 answer: '6'
+explanation: L'axe coupe le segment $[AA']$ en son milieu. On a donc $AA' = 3+3 = 6$ cm.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une pièce équilibrée peut donner trois fois de suite le même résultat.
 answer: true
+explanation: On peut par exemple obtenir « pile, pile, pile ». Une pièce équilibrée n'impose pas une alternance entre pile et face.

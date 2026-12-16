@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Un angle mesure ${{randint(25, 150)}}^\circ$. Donner la mesure de son symétrique en degrés.
 answer: '{{mustaches[0]}}'
+explanation: La symétrie axiale conserve les mesures d'angles. On retrouve donc un angle de ${{mustaches[0]}}^\circ$.

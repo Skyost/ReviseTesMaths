@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $2$ min $30$ s en secondes.
 answer: '150'
+explanation: Deux minutes correspondent à $2\times 60 = 120$ secondes. On ajoute $30$ secondes et on obtient $150$ secondes.

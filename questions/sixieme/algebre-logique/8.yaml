@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Deux cases identiques représentent le même nombre. Leur somme vaut $34$. Quelle est la valeur d'une case ?
 answer: '17'
+explanation: On partage $34$ en deux parts égales. Chaque case vaut donc $34\div 2 = 17$.

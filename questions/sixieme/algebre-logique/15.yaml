@@ -5,3 +5,4 @@ associations:
   Son double vaut $18$.: $9$
   Son triple vaut $18$.: $6$
   Sa moitié vaut $18$.: $36$
+explanation: On calcule respectivement $18\div 2 = 9$, $18\div 3 = 6$ et $18\times 2 = 36$.

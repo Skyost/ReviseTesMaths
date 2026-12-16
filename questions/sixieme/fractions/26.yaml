@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Donner la moitié de ${{randint(2, 15)}}$ dizaines, en unités.
 answer: '{{mustaches[0]*5}}'
+explanation: Une dizaine vaut $10$ unités. La moitié d'une dizaine vaut donc $5$ unités. On obtient ${{mustaches[0]}}\times 5 = {{mustaches[0]*5}}$ unités.

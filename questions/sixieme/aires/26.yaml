@@ -7,3 +7,4 @@ choices:
   - $2\times (b+h)$
 answers:
   - 1
+explanation: L'aire du triangle est la moitié de celle d'un rectangle de dimensions $b$ et $h$. On obtient donc $\frac{b\times h}{2}$.

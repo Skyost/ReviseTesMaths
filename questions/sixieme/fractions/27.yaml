@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer le tiers de $27$.
 answer: '9'
+explanation: Pour prendre le tiers d'une quantité, on la divise par $3$. Or, $27\div 3 = 9$.

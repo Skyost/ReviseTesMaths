@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Le triple d'un nombre vaut $27$. Quel est ce nombre ?
 answer: '9'
+explanation: On cherche le nombre qui, multiplié par $3$, donne $27$. Or, $3\times 9 = 27$.

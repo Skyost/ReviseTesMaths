@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de faces possède un cube ?
 answer: '6'
+explanation: On compte les faces du dessus et du dessous, puis les quatre faces latérales.

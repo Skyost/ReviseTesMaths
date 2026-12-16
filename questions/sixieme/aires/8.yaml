@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de cm² y a-t-il dans $1$ m² ?
 answer: '10000'
+explanation: Un mètre vaut $100$ cm. Un carré de côté $1$ m a donc pour aire $100\times 100 = 10\,000$ cm².

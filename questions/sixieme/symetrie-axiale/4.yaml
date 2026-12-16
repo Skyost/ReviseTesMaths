@@ -7,3 +7,4 @@ choices:
   - La parallèle à $(d)$ passant par $A$
 answers:
   - 1
+explanation: Les points $A$ et $A'$ se superposent par pliage suivant $(d)$. Le pli coupe donc $[AA']$ perpendiculairement en son milieu.

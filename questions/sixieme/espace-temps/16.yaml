@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Combien de minutes y a-t-il dans ${{randint(2, 8)}}$ h ?
 answer: '{{mustaches[0]*60}}'
+explanation: Il y a $60$ minutes dans une heure. Il y en a donc ${{mustaches[0]}}\times 60 = {{mustaches[0]*60}}$ dans ${{mustaches[0]}}$ h.

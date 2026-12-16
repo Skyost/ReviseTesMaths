@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Sur un plan, $1$ cm représente $3$ m. Quelle longueur sur le plan correspond à $12$ m, en cm ?
 answer: '4'
+explanation: On cherche combien de fois $3$ m sont contenus dans $12$ m. Or, $12\div 3 = 4$. Il faut donc tracer un segment de $4$ cm.

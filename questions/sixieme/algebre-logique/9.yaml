@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel nombre complète l'égalité $4\times \dots = 36$ ?
 answer: '9'
+explanation: Le facteur manquant vaut $36\div 4 = 9$. On vérifie que $4\times 9 = 36$.

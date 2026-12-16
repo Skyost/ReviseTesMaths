@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Trois cahiers identiques coûtent $6$ €. Quel est le prix d'un cahier en euros ?
 answer: '2'
+explanation: On revient à l'unité en divisant le prix des trois cahiers par $3$. Un cahier coûte donc $6\div 3 = 2$ €.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $50$ % de $36$.
 answer: '18'
+explanation: La moitié de $36$ vaut $36\div 2 = 18$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de carreaux entiers représentent $6$ demi-carreaux ?
 answer: '3'
+explanation: Deux demi-carreaux forment un carreau entier. On a donc $6\div 2 = 3$ carreaux.
