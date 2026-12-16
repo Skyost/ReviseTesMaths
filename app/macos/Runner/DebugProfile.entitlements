@@ -8,5 +8,8 @@
 	<true/>
 	<key>com.apple.security.network.server</key>
 	<true/>
+	<!-- Download the questions before using them offline. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
 </dict>
 </plist>

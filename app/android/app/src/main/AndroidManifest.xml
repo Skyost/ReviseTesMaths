@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Download the selected grade and refresh its questions in release builds. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="revise_tes_maths"
         android:name="${applicationName}"
