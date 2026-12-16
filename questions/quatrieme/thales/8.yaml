@@ -2,3 +2,4 @@ category: quick
 type: input
 text: $N$ est un point de $[AC]$. On a $AC = 9$ cm et $AN = 5{,}4$ cm. Calculer $NC$ en cm.
 answer: 3,6
+explanation: On a $AC = AN+NC$. D'où $NC = AC-AN = 9-5{,}4 = 3{,}6$ cm.

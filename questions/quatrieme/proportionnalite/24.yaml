@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Parmi $25$ élèves, $7$ viennent à vélo. Quel pourcentage des élèves cela représente-t-il ?
 answer: '28'
+explanation: La proportion d'élèves venant à vélo vaut $\frac{7}{25} = \frac{28}{100}$, soit $28$ %.

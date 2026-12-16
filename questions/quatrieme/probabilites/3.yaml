@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Parmi les entiers de $1$ à $10$, on trouve $4\times 1 = 4$ et $4\times 2 = 8$. Le multiple suivant est $12$, qui dépasse $10$.

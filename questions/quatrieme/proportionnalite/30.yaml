@@ -8,3 +8,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Pour un côté de longueur $c$, le périmètre vaut $4c$ et le demi-périmètre $2c$. L'aire vaut $c^2$. Si on double le côté, l'aire est multipliée par $4$.

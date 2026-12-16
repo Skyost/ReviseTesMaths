@@ -12,3 +12,4 @@ choices:
   - $\frac{3+2}{26}$
 answers:
   - 1
+explanation: La note $10$ apparaît trois fois et la note $16$ deux fois. On divise la somme $3\times 10+2\times 16$ par l'effectif total $3+2 = 5$.

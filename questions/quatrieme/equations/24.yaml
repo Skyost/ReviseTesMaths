@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Résoudre $2x+3 = x-4$.
 answer: '-7'
+explanation: On retranche $x$ aux deux membres. Il vient $x+3 = -4$. On retranche ensuite $3$ et on obtient $x = -7$.

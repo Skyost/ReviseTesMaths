@@ -8,3 +8,4 @@ choices:
   - deux cercles
 answers:
   - 1
+explanation: Par exemple, si $A$, $M$, $B$ sont alignés dans cet ordre sur une droite, il faut retrouver l'ordre correspondant $A$, $N$, $C$ sur l'autre.

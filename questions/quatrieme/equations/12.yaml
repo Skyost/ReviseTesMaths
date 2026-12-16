@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Résoudre $-x = 9$.
 answer: '-9'
+explanation: On multiplie chaque membre par $-1$. L'opposé de $9$ est $-9$, donc $x = -9$.

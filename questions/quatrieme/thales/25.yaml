@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Les rapports $\frac{4}{6}$ et $\frac{10}{15}$ sont égaux.
 answer: true
+explanation: En simplifiant le premier rapport par $2$ et le second par $5$, on obtient dans les deux cas $\frac{2}{3}$.

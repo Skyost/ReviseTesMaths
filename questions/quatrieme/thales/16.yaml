@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un triangle est une réduction d'un autre dans le rapport $0{,}4$. Quelle longueur, en cm, correspond à un côté de $15$ cm du grand triangle ?
 answer: '6'
+explanation: Pour passer du grand triangle au petit, on multiplie chaque longueur par $0{,}4$. On obtient $15\times 0{,}4 = 6$ cm.

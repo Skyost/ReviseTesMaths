@@ -7,3 +7,4 @@ choices:
   - Équiprobable
 answers:
   - 1
+explanation: Chaque face du dé équilibré a une probabilité strictement positive d'apparaître. Pour que la probabilité de l'événement vaille $1$, toutes les faces doivent lui être favorables.

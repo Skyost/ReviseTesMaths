@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un secteur représente $20$ % de l'effectif total. Calculer son angle en degrés dans un diagramme circulaire.
 answer: '72'
+explanation: Un disque entier correspond à $360^\circ$. On calcule donc $0{,}2\times 360^\circ  = 72^\circ$.

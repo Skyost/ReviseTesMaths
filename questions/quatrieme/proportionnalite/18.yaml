@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a $\frac{5}{8} = \frac{15}{x}$. Déterminer $x$.
 answer: '24'
+explanation: On multiplie le numérateur par $3$ pour passer de $5$ à $15$. On a donc aussi $x = 8\times 3 = 24$.

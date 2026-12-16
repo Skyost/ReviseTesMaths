@@ -8,3 +8,4 @@ choices:
   - son étendue
 answers:
   - 1
+explanation: On rapporte le nombre de fois où la donnée apparaît au nombre total de valeurs de la série. On obtient une proportion.

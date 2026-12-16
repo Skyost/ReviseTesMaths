@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a $\frac{AN}{AC} = \frac{MN}{BC}$. Si $AN = 3$ cm, $AC = 4$ cm et $BC = 8$ cm, calculer $MN$ en cm.
 answer: '6'
+explanation: On a $\frac{3}{4} = \frac{MN}{8}$. D'après l'égalité des produits en croix, $MN = 3\times 8\div 4 = 6$ cm.

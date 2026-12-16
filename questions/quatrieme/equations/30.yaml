@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Pour $x = 5$, on a $5-2 = 3$ et $2\times 5+1 = 11$. Les deux autres équations ont pour solutions respectives $-5$ et $\frac{1}{5}$.

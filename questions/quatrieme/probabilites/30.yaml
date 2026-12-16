@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Il faut trois issues favorables sur six. Les nombres impairs sont $1$, $3$ et $5$. Les nombres supérieurs ou égaux à $4$ sont $4$, $5$ et $6$. Les deux autres événements n'ont que deux issues favorables chacun.

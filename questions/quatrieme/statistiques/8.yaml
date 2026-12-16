@@ -1,4 +1,5 @@
 category: quick
 type: input
-text: Les fréquences de trois catégories sont $25$ %, $32$ % et $x$ %. Déterminer $x$.
+text: Une série est répartie en trois catégories de fréquences respectives $25$ %, $32$ % et $x$ %. Déterminer $x$.
 answer: '43'
+explanation: La somme des fréquences vaut $100$ %. On a donc $x = 100-25-32 = 43$.

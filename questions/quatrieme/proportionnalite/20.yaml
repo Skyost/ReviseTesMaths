@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Pour $4$ personnes, il faut $300$ g de riz. Quelle masse de riz faut-il pour $6$ personnes, en g, à raison de la même quantité par personne ?
 answer: '450'
+explanation: Pour une personne, il faut $300\div 4 = 75$ g de riz. Pour six personnes, il en faut donc $75\times 6 = 450$ g.

@@ -8,3 +8,4 @@ choices:
   - périmètres
 answers:
   - 1
+explanation: Si $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$, le théorème de Thalès donne $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.

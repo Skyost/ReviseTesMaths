@@ -8,3 +8,4 @@ choices:
   - fréquences
 answers:
   - 1
+explanation: Par exemple, pour le lancer d'un dé classique, les issues sont $1$, $2$, $3$, $4$, $5$ et $6$.

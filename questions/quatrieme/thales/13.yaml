@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Sachant que $\frac{6}{AB} = \frac{2}{3}$, calculer $AB$.
 answer: '9'
+explanation: On obtient $2\times AB = 6\times 3$, soit $2\times AB = 18$. On en déduit que $AB = 9$.

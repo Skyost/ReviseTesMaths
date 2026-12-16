@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer la moyenne de la série $-2\,;3\,;5\,;6$.
 answer: '3'
+explanation: La somme des valeurs est $-2+3+5+6 = 12$. Il y a quatre valeurs, donc la moyenne est $12\div 4 = 3$.

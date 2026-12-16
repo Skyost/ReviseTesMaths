@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une voiture consomme $6$ L pour $100$ km. À consommation constante au kilomètre, combien de litres consomme-t-elle pour $350$ km ?
 answer: '21'
+explanation: Pour parcourir $350$ km, la voiture parcourt $3{,}5$ fois la distance de référence. Elle consomme donc $6\times 3{,}5 = 21$ L.

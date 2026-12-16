@@ -3,3 +3,4 @@ type: input
 text: Sachant que $AM = 3$ cm et $AB = 12$ cm, donner l'écriture décimale du rapport $\frac{AM}{AB}$.
 decimalOnly: true
 answer: 0,25
+explanation: On a $\frac{AM}{AB} = \frac{3}{12} = \frac{1}{4} = 0{,}25$.

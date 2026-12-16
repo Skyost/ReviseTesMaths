@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une probabilité peut être égale à $1$.
 answer: true
+explanation: C'est la probabilité d'un événement certain, par exemple obtenir un nombre entier en lançant un dé classique.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a $M\in[AB]$, $AM = 4$ cm et $MB = 7$ cm. Calculer $AB$ en cm.
 answer: '11'
+explanation: Comme $M$ appartient au segment $[AB]$, on a $AB = AM+MB = 4+7 = 11$ cm.

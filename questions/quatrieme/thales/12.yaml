@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Sachant que $\frac{AM}{10} = \frac{3}{5}$, calculer $AM$.
 answer: '6'
+explanation: En effectuant les produits en croix, on obtient $5\times AM = 10\times 3$. Donc $AM = 30\div 5 = 6$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Déterminer $x$ sachant que $\frac{x}{12} = \frac{3}{4}$.
 answer: '9'
+explanation: L'égalité des produits en croix donne $4x = 12\times 3$. D'où $x = 36\div 4 = 9$.

@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Sur chacune des sécantes, on forme le rapport entre les longueurs correspondantes en partant de $A$. On compare donc $\frac{AM}{AB}$ et $\frac{AN}{AC}$.

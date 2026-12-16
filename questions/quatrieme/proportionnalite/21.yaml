@@ -3,3 +3,4 @@ type: input
 text: Écrire $35$ % sous forme décimale.
 decimalOnly: true
 answer: 0,35
+explanation: On a $35$ % $= \frac{35}{100} = 0{,}35$.

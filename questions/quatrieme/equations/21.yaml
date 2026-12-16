@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Résoudre $4x-7 = 1$.
 answer: '2'
+explanation: On ajoute $7$ aux deux membres. On a $4x = 8$, puis $x = 8\div 4 = 2$.

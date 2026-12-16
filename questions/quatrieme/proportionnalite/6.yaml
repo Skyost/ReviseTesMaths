@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | Prix (€) | 4 | 12 | 21 | 28 |
 answer: '21'
+explanation: Pour les première, deuxième et quatrième colonnes, le coefficient vaut $4$. On devrait donc avoir $5\times 4 = 20$ à la place de $21$.

@@ -7,3 +7,4 @@ choices:
   - $-A$
 answers:
   - 1
+explanation: L'événement $\overline{A}$ est réalisé lorsque $A$ ne l'est pas. On lit cette notation « $A$ barre ».

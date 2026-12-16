@@ -9,3 +9,4 @@ choices:
   - $\frac{100}{ {{mustaches[0]}} }$
 answers:
   - 1
+explanation: Appliquer $t$ % à une quantité revient à la multiplier par $\frac{t}{100}$. Ici, on prend $t = {{mustaches[0]}}$.

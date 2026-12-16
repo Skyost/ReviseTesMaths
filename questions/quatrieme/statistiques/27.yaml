@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est l'angle, en degrés, correspondant au tiers de l'effectif dans un diagramme semi-circulaire ?
 answer: '60'
+explanation: Dans un diagramme semi-circulaire, l'angle total est de $180^\circ$. Son tiers vaut $180^\circ \div 3 = 60^\circ$.

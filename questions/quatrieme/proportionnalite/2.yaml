@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si le prix au kilogramme est constant, le prix à payer est proportionnel à la masse achetée.
 answer: true
+explanation: En multipliant la masse achetée en kg par le prix d'un kilogramme, on obtient le prix à payer. Le prix au kilogramme est donc le coefficient de proportionnalité.

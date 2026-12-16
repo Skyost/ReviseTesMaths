@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Déterminer la solution de $x+4 = -7$.
 answer: '-11'
+explanation: On retranche $4$ aux deux membres. On a $x = -7-4 = -11$.

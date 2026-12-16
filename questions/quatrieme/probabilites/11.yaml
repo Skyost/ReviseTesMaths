@@ -8,3 +8,4 @@ choices:
   - impossibilité
 answers:
   - 1
+explanation: Dans cette situation, on obtient la probabilité d'un événement en divisant le nombre d'issues favorables par le nombre total d'issues.

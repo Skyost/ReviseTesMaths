@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la médiane de la série $18\,;5\,;10\,;15\,;9$.
 answer: '10'
+explanation: On ordonne la série. On obtient $5\,;9\,;10\,;15\,;18$. La troisième valeur est donc $10$.

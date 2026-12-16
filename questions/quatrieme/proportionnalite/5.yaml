@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: |
   | Distance (km) | 12 | 24 |
 answer: '6'
+explanation: On passe de la durée à la distance en multipliant par $6$. En effet, $12\div 2 = 24\div 4 = 6$.

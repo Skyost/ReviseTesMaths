@@ -10,3 +10,4 @@ choices:
   - $[BC]$
 answers:
   - 1
+explanation: Sur la figure, les points $A$, $N$ et $C$ sont alignés. Le côté $[AN]$ du petit triangle est donc porté par la même droite que $[AC]$.

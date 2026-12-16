@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Résoudre ${{randint(2, 9)}} x={{mustaches[0]*mustaches[0]+2*mustaches[0]}}$.
 answer: '{{mustaches[0]+2}}'
+explanation: On divise les deux membres de l'équation par ${{mustaches[0]}}$. On a $x = {{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[0]+2}}$.

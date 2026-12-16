@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Ajouter à une série une valeur égale à sa moyenne ne modifie pas cette moyenne.
 answer: true
+explanation: Si l'on remplace toutes les valeurs par la moyenne, leur somme reste la même. En ajoutant une valeur égale à cette moyenne, on obtient encore une série de valeurs toutes égales.

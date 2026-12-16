@@ -8,3 +8,4 @@ choices:
   - quotient de deux effectifs
 answers:
   - 1
+explanation: Pour trouver ce coefficient, on choisit une colonne dont le premier nombre est non nul et on divise le second nombre par le premier.

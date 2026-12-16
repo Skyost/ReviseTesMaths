@@ -8,3 +8,4 @@ choices:
   - ${{mustaches[0]}}+2$
 answers:
   - 1
+explanation: Le rapport vaut $\frac{1}{2}$. La longueur $MN$ est donc égale à la moitié de $BC$. Il faut diviser ${{mustaches[0]}}$ par $2$.

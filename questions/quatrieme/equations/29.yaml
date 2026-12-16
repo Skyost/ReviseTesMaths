@@ -7,3 +7,4 @@ choices:
   - $4x+3 = 10$
 answers:
   - 1
+explanation: Les trois stylos coûtent $3x$ €. On ajoute le prix du cahier et on obtient le montant total, soit $3x+4 = 10$.

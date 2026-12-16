@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Résoudre $5-2x = 11$.
 answer: '-3'
+explanation: On retranche $5$ aux deux membres. On obtient $-2x = 6$. On divise ensuite par $-2$, d'où $x = -3$.

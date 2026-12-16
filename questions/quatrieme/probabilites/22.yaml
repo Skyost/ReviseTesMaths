@@ -8,3 +8,4 @@ choices:
   - $P(A)$
 answers:
   - 1
+explanation: Exactement l'un des deux événements $A$ et $\overline{A}$ se réalise. Leurs probabilités ont donc pour somme $1$.

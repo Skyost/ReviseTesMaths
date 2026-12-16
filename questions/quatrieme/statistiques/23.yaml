@@ -5,3 +5,4 @@ associations:
   Moyenne: $4$
   Médiane: $2$
   Étendue: $8$
+explanation: La moyenne vaut $(1+2+9)\div 3 = 4$. La valeur centrale est $2$ et l'écart entre les valeurs extrêmes vaut $9-1 = 8$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On lance $50$ fois une pièce. On obtient $28$ fois pile. Donner la fréquence de l'issue « face » en %.
 answer: '44'
+explanation: On a obtenu $50-28 = 22$ fois face. La fréquence cherchée vaut $\frac{22}{50} = \frac{44}{100}$, soit $44$ %.
