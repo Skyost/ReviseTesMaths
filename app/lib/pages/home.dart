@@ -25,6 +25,7 @@ import 'package:revise_tes_maths/pages/settings.dart';
 import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/app_card.dart';
+import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/grade.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
@@ -61,7 +62,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       if (showIntro) {
         Navigator.pushNamed(context, IntroPage.routeName);
       } else {
-        await refreshGrade();
+        await refreshGrade(automatic: true);
       }
     });
   }
@@ -94,14 +95,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         child: Align(
           alignment: Alignment.centerRight,
           child: GestureDetector(
-            onTap: isLoading
-                ? null
-                : () async {
-                    Grade? grade = await Navigator.pushNamed(context, kDebugMode ? IntroPage.routeName : GradePickerPage.routeName) as Grade?;
-                    if (grade != null) {
-                      ref.read(currentGradeProvider.notifier).changeGrade(grade);
-                    }
-                  },
+            onTap: isLoading ? null : () => Navigator.pushNamed(context, kDebugMode ? IntroPage.routeName : GradePickerPage.routeName),
             child: Text(
               'Pas la bonne classe ?',
               style: context.theme.typography.body.xs.copyWith(
@@ -218,30 +212,35 @@ class _HomePageState extends ConsumerState<HomePage> {
     ];
   }
 
-  /// Refreshes the current grade.
-  Future<void> refreshGrade() async {
+  /// Applies the automatic refresh preference only at startup. Pulling down
+  /// to refresh must still work when automatic downloads have been disabled.
+  Future<void> refreshGrade({bool automatic = false}) async {
     Grade? grade = await ref.read(currentGradeProvider.future);
     if (!mounted) {
       return;
     }
     if (grade == null) {
-      await promptAndChangeGrade();
+      await Navigator.pushNamed(context, GradePickerPage.routeName);
       return;
     }
-    bool refreshCurrentGrade = await ref.readOnce(autoRefreshCurrentGradeSettingsEntryProvider.future);
-    if (mounted && refreshCurrentGrade) {
-      await ref.read(currentGradeProvider.notifier).refreshGrade();
-    }
-  }
-
-  /// Prompts the user to change the grade.
-  Future<void> promptAndChangeGrade() async {
-    if (!mounted) {
+    if (automatic && !await ref.readOnce(autoRefreshCurrentGradeSettingsEntryProvider.future)) {
       return;
     }
-    Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
-    if (mounted && grade != null) {
-      await ref.read(currentGradeProvider.notifier).changeGrade(grade);
+    if (mounted) {
+      bool success = await ref.read(currentGradeProvider.notifier).refreshGrade();
+      if (mounted && !automatic && !success) {
+        await showAppDialog<void>(
+          context: context,
+          title: const Text('Synchronisation impossible'),
+          body: const Text('Tu peux continuer à réviser avec les questions déjà téléchargées.'),
+          actions: [
+            FButton(
+              onPress: () => Navigator.pop(context),
+              child: const Text('Fermer'),
+            ),
+          ],
+        );
+      }
     }
   }
 }

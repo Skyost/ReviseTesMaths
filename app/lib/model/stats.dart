@@ -83,7 +83,7 @@ class StatsNotifier extends AsyncNotifier<Stats> {
   /// Should be called when the questions are synchronized.
   Future<void> onQuestionsSynchronized() async {
     Stats stats = await future;
-    _writeAndUpdate(
+    await _writeAndUpdate(
       stats.copyWith(
         lastSynchronizationDate: DateTime.now(),
       ),

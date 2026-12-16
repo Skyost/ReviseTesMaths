@@ -12,6 +12,21 @@ import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/stats.dart';
+import 'package:revise_tes_maths/utils/utils.dart';
+
+/// Downloads a document from the questions API. Bound the wait when the
+/// connection is lost during the initial grade selection or a refresh.
+Future<T> _download<T>(String endpoint) async {
+  http.Response response = await http.get(Uri.parse('$kApiUrl$endpoint')).timeout(const Duration(seconds: 20));
+  if (response.statusCode != 200) {
+    throw HttpException('Impossible de télécharger les données (${response.statusCode}).');
+  }
+  Object? data = jsonDecode(utf8.decode(response.bodyBytes));
+  if (data is! T) {
+    throw const FormatException('Données inattendues.');
+  }
+  return data;
+}
 
 /// The grades provider.
 final gradeListProvider = AsyncNotifierProvider.autoDispose<GradeListNotifier, List<Grade>>(GradeListNotifier.new);
@@ -21,28 +36,21 @@ class GradeListNotifier extends AsyncNotifier<List<Grade>> {
   @override
   FutureOr<List<Grade>> build() => _getGrades();
 
-  /// Refreshes the grades.
+  /// Refreshes the list and lets the picker offer a retry on failure.
   Future<void> refreshGrades() async {
-    List<Grade> grades = await _getGrades();
-    state = AsyncData(grades);
+    state = const AsyncLoading();
+    AsyncValue<List<Grade>> result = await AsyncValue.guard(_getGrades);
+    if (ref.mounted) {
+      state = result;
+    }
   }
 
-  /// Queries the grades.
+  /// Fetches the grade summaries in parallel, keeping the course order.
   Future<List<Grade>> _getGrades() async {
-    http.Response response = await http.get(Uri.parse('$kApiUrl/index.json'));
-    if (response.statusCode != 200) {
-      return [];
-    }
-    List gradesUrls = jsonDecode(utf8.decode(response.bodyBytes));
-    List<Grade> grades = [];
-    for (String gradeUrl in gradesUrls) {
-      response = await http.get(Uri.parse('$kApiUrl$gradeUrl/index.json'));
-      if (response.statusCode != 200) {
-        continue;
-      }
-      grades.add(Grade.fromJson(jsonDecode(utf8.decode(response.bodyBytes))));
-    }
-    return grades;
+    List urls = await _download<List>('/index.json');
+    return Future.wait([
+      for (String url in urls) _download<Map<String, dynamic>>('$url/index.json').then(Grade.fromJson),
+    ]);
   }
 }
 
@@ -51,6 +59,9 @@ final currentGradeProvider = AsyncNotifierProvider<CurrentGradeNotifier, Grade?>
 
 /// The current grade notifier.
 class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
+  /// Identifies the latest request so a slow refresh cannot undo a grade change.
+  int _request = 0;
+
   @override
   FutureOr<Grade?> build() async {
     File gradeFile = await Grade._getGradeFile();
@@ -61,33 +72,43 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
     return Grade.fromJson(jsonGrade);
   }
 
-  /// Refreshes the current grade.
-  Future<void> refreshGrade() async {
+  /// Refreshes the current grade without clearing the locally saved questions.
+  Future<bool> refreshGrade() async {
     Grade? grade = await future;
-    if (grade != null) {
-      await changeGrade(grade);
-    }
+    return grade != null && await changeGrade(grade);
   }
 
-  /// Changes the current grade.
-  Future<void> changeGrade(Grade grade) async {
-    // Refresh the chapter list too, even when the previous selection was
-    // saved before new chapters were published.
-    http.Response response = await http.get(Uri.parse('$kApiUrl/${grade.id}/bundle.json'));
-    if (response.statusCode != 200) {
-      throw HttpException('Impossible de télécharger les questions (${response.statusCode}).');
+  /// Downloads and validates a complete grade before replacing the local copy.
+  /// Returns false if the user needs to retry or has since picked another grade.
+  Future<bool> changeGrade(Grade grade) async {
+    int request = ++_request;
+    try {
+      // The local list may predate the publication of some chapters.
+      GradeBundle bundle = GradeBundle.fromJson(await _download<Map<String, dynamic>>('/${grade.id}/bundle.json'));
+      if (grade.id != bundle.grade.id) {
+        throw const FormatException('Classe inattendue.');
+      }
+      File gradeFile = await Grade._getGradeFile();
+      File chapterListFile = await Chapter.getChapterListFile();
+      if (!ref.mounted || request != _request) {
+        return false;
+      }
+      await ref.read(questionDatabaseProvider).updateQuestions(bundle.questions);
+      gradeFile.writeAsStringSync(jsonEncode(bundle.grade));
+      chapterListFile.writeAsStringSync(jsonEncode(bundle.chapters));
+      // A new name or question count does not change the chapter URLs.
+      // Let the chapter list reload even when the grade itself is unchanged.
+      if (state.value == bundle.grade) {
+        ref.notifyListeners();
+      } else {
+        state = AsyncData(bundle.grade);
+      }
+      await ref.read(statsProvider.notifier).onQuestionsSynchronized();
+      return true;
+    } catch (error, stackTrace) {
+      printException(error, stackTrace);
+      return false;
     }
-    GradeBundle bundle = GradeBundle.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
-    if (grade.id != bundle.grade.id) {
-      throw const FormatException('Classe inattendue.');
-    }
-    File gradeFile = await Grade._getGradeFile();
-    File chapterListFile = await Chapter.getChapterListFile();
-    await ref.read(questionDatabaseProvider).updateQuestions(bundle.questions);
-    gradeFile.writeAsStringSync(jsonEncode(bundle.grade));
-    chapterListFile.writeAsStringSync(jsonEncode(bundle.chapters));
-    state = AsyncData(bundle.grade);
-    await ref.read(statsProvider.notifier).onQuestionsSynchronized();
   }
 }
 

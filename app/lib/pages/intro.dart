@@ -88,7 +88,6 @@ class IntroPage extends ConsumerWidget {
               Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
               if (grade != null && context.mounted) {
                 ref.read(showIntroSettingsEntryProvider.notifier).changeValue(false);
-                ref.read(currentGradeProvider.notifier).changeGrade(grade);
                 Navigator.pop(context);
               }
             },

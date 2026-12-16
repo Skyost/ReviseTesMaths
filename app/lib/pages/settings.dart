@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
+import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
 import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
@@ -127,11 +128,58 @@ class SettingsPage extends ConsumerWidget {
       _CheckboxSettingsTile(
         provider: autoRefreshCurrentGradeSettingsEntryProvider,
         icon: FLucideIcons.refreshCcw,
-        title: const Text('Rafraîchissement automatique'),
-        subtitle: const Text('Rafraîchir les questions et les chapitres automatiquement'),
+        title: const Text('Rafraîchissement automatique', maxLines: 3),
+        subtitle: const Text("Mettre à jour les questions à l'ouverture de l'application", maxLines: 4),
       ),
+      if (ref.watch(currentGradeProvider).value != null)
+        Padding(
+          padding: const EdgeInsets.only(top: kSeparatorSize),
+          child: _SynchronizeGradeTile(),
+        ),
     ],
   );
+}
+
+/// Allows the student to update the selected grade independently of the startup setting.
+class _SynchronizeGradeTile extends ConsumerStatefulWidget {
+  @override
+  ConsumerState<_SynchronizeGradeTile> createState() => _SynchronizeGradeTileState();
+}
+
+/// Reports the result of a manual synchronization without leaving the settings page.
+class _SynchronizeGradeTileState extends ConsumerState<_SynchronizeGradeTile> {
+  /// Whether a download is in progress.
+  bool downloading = false;
+
+  /// The result of the last attempt, if any.
+  bool? success;
+
+  @override
+  Widget build(BuildContext context) => FTile(
+    prefix: downloading ? const FCircularProgress() : const Icon(FLucideIcons.download),
+    title: const Text('Synchroniser maintenant', maxLines: 3),
+    subtitle: switch (success) {
+      true => const Text('Les questions sont à jour.', maxLines: 2),
+      false => const Text('La synchronisation a échoué. Les questions déjà téléchargées restent disponibles.', maxLines: 6),
+      null => null,
+    },
+    onPress: downloading ? null : synchronize,
+  );
+
+  /// Disables the action until the current download completes.
+  Future<void> synchronize() async {
+    setState(() {
+      downloading = true;
+      success = null;
+    });
+    bool result = await ref.read(currentGradeProvider.notifier).refreshGrade();
+    if (mounted) {
+      setState(() {
+        downloading = false;
+        success = result;
+      });
+    }
+  }
 }
 
 /// A tile that allows to change a boolean setting.
@@ -164,7 +212,7 @@ class _CheckboxSettingsTile<T extends SettingsEntry<bool>> extends ConsumerWidge
       enabled: value is AsyncData<bool>,
       title: title,
       subtitle: subtitle,
-      onPress: () => changeValue(ref, value.value),
+      onPress: value is AsyncData<bool> ? () => changeValue(ref, !value.value) : null,
       prefix: Icon(icon),
       suffix: FSwitch(
         value: value.value == true,
@@ -174,7 +222,7 @@ class _CheckboxSettingsTile<T extends SettingsEntry<bool>> extends ConsumerWidge
   }
 
   /// Changes the value of the settings entry.
-  void changeValue(WidgetRef ref, bool? value) => ref.read(provider.notifier).changeValue(value == true ? true : false);
+  void changeValue(WidgetRef ref, bool value) => ref.read(provider.notifier).changeValue(value);
 }
 
 /// The tile that allows to change the theme.
