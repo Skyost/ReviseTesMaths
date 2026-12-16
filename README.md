@@ -23,8 +23,9 @@
 
 ## Fonctionnalités principales
 
-* **Questions rapides ou classiques** pour chaque chapitre. Les questions sont téléchargées et stockées localement.
-* **Séries paramétrables** : nombre de questions, minuteur, type…
+* **3 200 questions corrigées** réparties entre les 80 chapitres de [mes-cours-de-maths.fr](https://mes-cours-de-maths.fr/), de la sixième à la première STMG.
+* **Révisions hors ligne** avec les questions, les tableaux et les figures de la classe choisie. Les questions peuvent être mises à jour automatiquement ou depuis les paramètres.
+* **Séries paramétrables** avec choix du nombre de questions, du type de série et du chronomètre.
 * **Scores et engagement** pour stimuler la progression.
 * **Pastilles de mémorisation** pour réactiver ses souvenirs durablement (principe de mémorisation active).
 * **Calcul mental** via des séries spécifiques.
@@ -65,7 +66,9 @@ Les commandes `flutter analyze` et `flutter test` s’exécutent aussi dans ce r
 
 [questions/](questions/) contient les fichiers YAML et leur compilateur Dart. Chaque classe possède un fichier `grade.yaml`. Chaque chapitre contient un fichier `chapter.yaml` et un fichier YAML par question. Le chapitre [Calcul littéral et équations](questions/seconde/calcul-litteral-equations/) sert d’exemple.
 
-Le champ facultatif `order` de `grade.yaml` et de `chapter.yaml` permet de reprendre la progression du cours. Les questions rapides (`category: quick`) portent sur le cours et ses applications immédiates. Les questions normales (`category: normal`) demandent davantage de raisonnement. Leur champ `explanation` détaille la démarche dans la correction.
+Le champ facultatif `order` de `grade.yaml` et de `chapter.yaml` permet de reprendre la progression du cours. Les questions rapides (`category: quick`) portent sur le cours et ses applications immédiates. Les questions normales (`category: normal`) demandent davantage de raisonnement. Chaque chapitre comprend 30 questions rapides et 10 questions normales. Une série mixte de 10 questions en propose 5 de chaque catégorie.
+
+Le champ `explanation` donne la correction de chaque question. On peut y rappeler une définition, détailler un calcul ou justifier une réponse à l'aide d'une propriété. Les propositions étant mélangées, désigner chacune par son contenu et éviter les renvois à sa position.
 
 | Type | Réponse attendue |
 | --- | --- |
@@ -97,7 +100,7 @@ dart run bin/compile_questions.dart
 
 Le compilateur régénère `docs/api/v1/`. Il conserve les fichiers individuels et regroupe également les chapitres et leurs questions dans un fichier `bundle.json` par classe. Seuls les fichiers sources sont à versionner. L’application continue à télécharger les questions depuis [l’API publiée](https://revise.mes-cours-de-maths.fr/api/v1/).
 
-Après compilation, la commande `flutter test test/question_bank_test.dart` depuis `app/` vérifie le chargement des questions, leur stockage, la correspondance des réponses après mélange, la lecture des formules LaTeX et le décodage des figures.
+Après compilation, la commande `flutter test test/question_bank_test.dart` depuis `app/` vérifie le nombre de questions par chapitre, leur stockage, la présence des corrections, la correspondance des réponses après mélange, la lecture des formules LaTeX et le décodage des figures.
 
 ### Publication sur GitHub Pages
 

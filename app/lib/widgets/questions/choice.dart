@@ -116,6 +116,10 @@ class ChoiceQuestionWidget extends StatelessWidget {
     }
     String choice = questionContext.parsedChoices[index];
     if (text.contains('…')) {
+      // A trailing gap also serves as the sentence's final punctuation.
+      if (text.endsWith('…') && !RegExp(r'[.!?…]$').hasMatch(choice)) {
+        choice = '$choice.';
+      }
       return text.replaceFirst('…', choice);
     }
     // The gap is inside a formula. Avoid nesting dollar delimiters.

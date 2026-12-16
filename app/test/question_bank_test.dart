@@ -70,9 +70,6 @@ void main() {
               picture.picture.dispose();
             }
           }
-          if (question.category == QuestionCategory.normal) {
-            expect(question.explanation, isNotEmpty, reason: id);
-          }
           for (int i = 0; i < (question.text.contains('{{') ? 5 : 1); i++) {
             await _checkQuestion(question, id);
           }
@@ -85,7 +82,10 @@ void main() {
 /// Checks one draw, including shuffled answers and formulas in the explanation.
 Future<void> _checkQuestion(ChapterQuestion question, String id) async {
   final context = ChapterQuestionContext(question);
-  final texts = [context.parsedText, ?context.explanation];
+  // Check the actual explanation after the draw and the local database round trip.
+  final explanation = context.explanation;
+  expect(explanation, isNotEmpty, reason: id);
+  final texts = [context.parsedText, ?explanation];
   switch (context) {
     case InputQuestionContext():
       final expected = context.parsedAnswer!;

@@ -191,7 +191,7 @@ void main() {
       await tester.tap(find.text('rectangle', findRichText: true).first);
       await tester.pumpAndSettle();
       if (fillBlank) {
-        expect(find.text('Un carré est un rectangle', findRichText: true), findsWidgets);
+        expect(find.text('Un carré est un rectangle.', findRichText: true), findsWidgets);
       }
       expect(find.textContaining('angles droits', findRichText: true), findsNothing);
       await tester.tap(find.text('Terminer'));
