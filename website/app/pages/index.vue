@@ -45,7 +45,7 @@ usePageHead()
         <details>
           <summary>Qui a créé l’appli&#8239;?</summary>
           <p>
-            C’est mon projet de {{ site.author }}, professeur agrégé de mathématiques et auteur de
+            C’est le projet de {{ site.author }}, professeur agrégé de mathématiques et auteur de
             <a :href="site.lessons">Mes cours de maths</a>. Tu as remarqué une erreur dans un exercice&#8239;?
             <a :href="site.contact">envoie un message</a> en précisant la classe et le chapitre.
           </p>
