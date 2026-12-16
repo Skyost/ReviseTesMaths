@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: En retranchant $3$ aux deux membres de $2x+3 = 15$, on obtient …
+fillBlank: true
+choices:
+  - $2x = 12$
+  - $2x = 18$
+  - $x = 12$
+answers:
+  - 1

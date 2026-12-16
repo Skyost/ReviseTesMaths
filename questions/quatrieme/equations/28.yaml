@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On double un nombre puis on ajoute $3$ au résultat. On obtient $17$. Quelle équation traduit cette phrase ?
+choices:
+  - $2x+3 = 17$
+  - $2(x+3) = 17$
+  - $2x-3 = 17$
+answers:
+  - 1

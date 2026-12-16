@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: La médiane des tailles des élèves d'une classe est $158$ cm. Que peut-on affirmer ?
+choices:
+  - Au moins la moitié des élèves mesurent $158$ cm ou moins.
+  - Tous les élèves mesurent $158$ cm.
+  - La moyenne est $158$ cm.
+answers:
+  - 1

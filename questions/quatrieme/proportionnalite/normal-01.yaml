@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Un commerçant vend $1{,}2$ kg de pommes $3{,}30$ € et $2$ kg de ces mêmes pommes $5{,}50$ €. Ces prix sont-ils proportionnels aux masses achetées ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1
+explanation: On effectue les produits en croix. On a $1{,}2\times 5{,}50 = 6{,}60$ et $2\times 3{,}30 = 6{,}60$. Les deux produits sont égaux.

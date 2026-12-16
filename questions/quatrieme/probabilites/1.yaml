@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Les différents résultats possibles d'une expérience aléatoire sont appelés des …
+fillBlank: true
+choices:
+  - issues
+  - effectifs
+  - fréquences
+answers:
+  - 1

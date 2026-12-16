@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Une roue a quatre secteurs de couleurs différentes. Voici les probabilités d'obtenir chaque couleur.
+
+  | Couleur | Bleu | Vert | Jaune | Rouge |
+  | --- | --- | --- | --- | --- |
+  | Probabilité | 0,2 | 0,35 | ? | 0,15 |
+
+  Donner la probabilité d'obtenir du jaune ou du rouge.
+answer: 0,45
+explanation: La probabilité d'obtenir du jaune vaut $1-(0{,}2+0{,}35+0{,}15) = 0{,}3$. Celle d'obtenir du jaune ou du rouge vaut donc $0{,}3+0{,}15 = 0{,}45$.

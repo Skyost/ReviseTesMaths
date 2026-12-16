@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles équations ont la même solution que $x = 5$ ?
+choices:
+  - $x-2 = 3$
+  - $2x+1 = 11$
+  - $x+5 = 0$
+  - $5x = 1$
+answers:
+  - 1
+  - 2

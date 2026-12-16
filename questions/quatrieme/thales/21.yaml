@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On veut démontrer que deux droites sont parallèles à l'aide de rapports de longueurs égaux. Quel résultat peut-on utiliser ?
+choices:
+  - La réciproque du théorème de Thalès
+  - Le théorème de Pythagore
+  - La contraposée du théorème de Thalès
+answers:
+  - 1

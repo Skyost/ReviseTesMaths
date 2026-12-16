@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles grandeurs sont proportionnelles à la longueur du côté d'un carré ?
+choices:
+  - Son périmètre
+  - Son demi-périmètre
+  - Son aire
+answers:
+  - 1
+  - 2

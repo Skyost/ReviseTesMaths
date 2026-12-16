@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un rectangle a pour périmètre $54$ cm. Sa longueur mesure $3$ cm de plus que sa largeur. Calculer sa largeur en cm.
+answer: '12'
+explanation: On note $x$ la largeur en cm. On a $2x+2(x+3) = 54$, soit $4x+6 = 54$. Donc $4x = 48$ et $x = 12$.

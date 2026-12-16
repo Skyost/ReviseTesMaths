@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Lors d'un contrôle, les $12$ élèves d'un groupe ont obtenu $11$ de moyenne et les $18$ élèves d'un autre groupe $14$ de moyenne. Calculer la moyenne des $30$ élèves.
+answer: 12,8
+explanation: La somme des notes est $12\times 11+18\times 14 = 384$. La moyenne est donc $384\div 30 = 12{,}8$.

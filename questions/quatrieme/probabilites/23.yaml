@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On sait que $P(A) = 0{,}68$. Donner $P(\overline{A})$.
+answer: 0,32

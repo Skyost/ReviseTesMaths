@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Les rapports $2{,}4\div 6$ et $3\div 8$ sont égaux.
+answer: false
+explanation: On a $2{,}4\div 6 = 0{,}4$ et $3\div 8 = 0{,}375$.

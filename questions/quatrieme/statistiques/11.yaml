@@ -1,0 +1,14 @@
+category: quick
+type: choice
+text: |-
+  Quelle expression permet de calculer la moyenne pondérée de cette série ?
+
+  | Note | 10 | 16 |
+  | --- | --- | --- |
+  | Effectif | 3 | 2 |
+choices:
+  - $\frac{3\times 10+2\times 16}{5}$
+  - $\frac{10+16}{2}$
+  - $\frac{3+2}{26}$
+answers:
+  - 1

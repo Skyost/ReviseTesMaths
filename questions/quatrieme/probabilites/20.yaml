@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une urne contient $7$ boules rouges et $3$ boules vertes. On tire une boule au hasard. Donner la probabilité de tirer une boule verte sous forme décimale.
+answer: 0,3

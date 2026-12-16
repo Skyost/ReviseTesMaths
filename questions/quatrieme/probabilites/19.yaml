@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On tire au hasard une carte dans un jeu de $32$ cartes comportant quatre as. Quelle est la probabilité de tirer un as ?
+choices:
+  - $\frac{1}{8}$
+  - $\frac{1}{4}$
+  - $\frac{1}{32}$
+answers:
+  - 1

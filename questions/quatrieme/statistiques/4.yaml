@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Sur $50$ personnes interrogées, ${{randint(5, 45)}}$ ont un chat. Donner la fréquence des personnes ayant un chat en %.
+answer: '{{2*mustaches[0]}}'

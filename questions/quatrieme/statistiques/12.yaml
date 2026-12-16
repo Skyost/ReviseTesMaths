@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une note de $8$ a pour coefficient $1$ et une note de $14$ a pour coefficient $2$. Calculer la moyenne pondérée.
+answer: '12'

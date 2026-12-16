@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque équation à sa solution.
+associations:
+  $x+5 = 2$: $-3$
+  $3x = 6$: $2$
+  $4-x = 0$: $4$

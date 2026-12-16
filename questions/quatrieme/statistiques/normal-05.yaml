@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Voici les temps, en secondes, de six coureurs. $13{,}4\,;12{,}8\,;13{,}2\,;14{,}1\,;12{,}9\,;13{,}6$. Calculer le temps médian en secondes en prenant la moyenne des deux temps centraux.
+answer: 13,3
+explanation: On les range dans l'ordre croissant. On obtient $12{,}8\,;12{,}9\,;13{,}2\,;13{,}4\,;13{,}6\,;14{,}1$. Le temps médian est $(13{,}2+13{,}4)\div 2 = 13{,}3$ s.

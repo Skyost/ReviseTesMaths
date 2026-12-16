@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel résultat permet de démontrer que deux droites ne sont pas parallèles lorsque les rapports de longueurs attendus sont différents ?
+choices:
+  - La contraposée du théorème de Thalès
+  - La réciproque du théorème de Pythagore
+  - Le théorème de Pythagore
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un dé équilibré est numéroté de $1$ à $6$. Quelle est la probabilité d'obtenir un diviseur de $6$ ?
+choices:
+  - $\frac{4}{6}$
+  - $\frac{3}{6}$
+  - $\frac{2}{6}$
+answers:
+  - 1

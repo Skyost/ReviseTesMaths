@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que signifie « résoudre une équation » ?
+choices:
+  - Trouver toutes ses solutions
+  - Donner la valeur du membre de gauche
+  - Choisir une valeur de l'inconnue
+answers:
+  - 1

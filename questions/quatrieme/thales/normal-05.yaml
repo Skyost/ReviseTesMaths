@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Dans le triangle $EFG$, $I\in[EF]$ et $J\in[EG]$. On a $EI = 3{,}6$ cm, $EF = 6$ cm, $EJ = 4{,}5$ cm et $EG = 7{,}5$ cm. Les droites $(IJ)$ et $(FG)$ sont-elles parallèles ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1
+explanation: Les points $E$, $I$, $F$ et $E$, $J$, $G$ sont alignés dans le même ordre. On a $3{,}6\div 6 = 4{,}5\div 7{,}5 = 0{,}6$. D'après la réciproque du théorème de Thalès, les droites sont parallèles.

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le théorème de Thalès permet d'obtenir une égalité de …
+fillBlank: true
+choices:
+  - rapports de longueurs
+  - mesures d'angles droits
+  - périmètres
+answers:
+  - 1

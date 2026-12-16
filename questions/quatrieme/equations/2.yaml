@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans l'équation $3t+7 = 12$, quelle est l'inconnue ?
+choices:
+  - $t$
+  - $3$
+  - $7$
+  - $12$
+answers:
+  - 1

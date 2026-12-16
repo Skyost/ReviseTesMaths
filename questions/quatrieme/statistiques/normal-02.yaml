@@ -1,0 +1,10 @@
+category: normal
+type: input
+text: |-
+  Déterminer la médiane de cette série.
+
+  | Note | 7 | 9 | 12 | 15 |
+  | --- | --- | --- | --- | --- |
+  | Effectif | 4 | 5 | 8 | 4 |
+answer: '12'
+explanation: L'effectif total vaut $21$. La médiane est la onzième note de la série ordonnée. Les notes de rangs $10$ à $17$ sont égales à $12$.

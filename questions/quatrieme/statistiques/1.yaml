@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une enquête porte sur le nombre de livres lus par chaque élève. Que représente l'effectif de la valeur $3$ ?
+choices:
+  - Le nombre d'élèves ayant lu trois livres
+  - Le nombre total de livres lus
+  - Le nombre d'élèves interrogés
+answers:
+  - 1

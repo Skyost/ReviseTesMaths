@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: On lance dix fois une pièce équilibrée. On est sûr d'obtenir exactement cinq fois face.
+answer: false
+explanation: On peut, par exemple, obtenir dix fois pile.

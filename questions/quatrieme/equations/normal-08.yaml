@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: La somme de trois nombres entiers consécutifs vaut $96$. Quel est le plus petit de ces trois nombres ?
+answer: '31'
+explanation: On note $n$ le plus petit. On a $n+(n+1)+(n+2) = 96$, soit $3n+3 = 96$. Donc $3n = 93$ et $n = 31$.

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: La somme de ${{randint(3, 8)}}$ notes est égale à ${{mustaches[0]*mustaches[0]+9*mustaches[0]}}$. Calculer la moyenne de ces notes.
+answer: '{{mustaches[0]+9}}'

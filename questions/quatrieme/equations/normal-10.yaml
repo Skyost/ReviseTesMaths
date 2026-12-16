@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un père a $42$ ans et son fils a $12$ ans. Dans combien d'années le père aura-t-il le double de l'âge de son fils ?
+answer: '18'
+explanation: Dans $x$ années, le père aura $(42+x)$ ans et le fils $(12+x)$ ans. On résout $42+x = 2(12+x)$, soit $42+x = 24+2x$. On obtient $x = 18$.

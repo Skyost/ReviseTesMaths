@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle expérience est aléatoire ?
+choices:
+  - Tirer une carte au hasard dans un jeu mélangé
+  - Calculer le double de $12$
+  - Compter les faces d'un cube
+answers:
+  - 1

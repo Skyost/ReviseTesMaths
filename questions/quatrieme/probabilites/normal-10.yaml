@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On tire un ticket au hasard. Dans la boîte A, $18$ tickets sur $60$ sont gagnants. Dans la boîte B, $14$ tickets sur $40$ sont gagnants. Dans quelle boîte a-t-on le plus de chances de gagner ?
+choices:
+  - Dans la boîte B
+  - Dans la boîte A
+  - On a autant de chances dans les deux boîtes.
+answers:
+  - 1
+explanation: Pour la boîte A, la probabilité vaut $\frac{18}{60} = 0{,}3$. Pour la boîte B, elle vaut $\frac{14}{40} = 0{,}35$. Comme $0{,}35>0{,}3$, il vaut mieux choisir la boîte B.

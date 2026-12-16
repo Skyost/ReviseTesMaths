@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une donnée a pour fréquence $0{,}15$ dans une série de $80$ valeurs. Quel est son effectif ?
+answer: '12'

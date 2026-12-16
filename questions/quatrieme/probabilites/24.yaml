@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $P(\overline{B}) = \frac{2}{7}$, combien vaut $P(B)$ ?
+choices:
+  - $\frac{5}{7}$
+  - $\frac{2}{7}$
+  - $\frac{7}{2}$
+answers:
+  - 1

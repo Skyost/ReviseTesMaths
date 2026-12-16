@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles écritures désignent une même probabilité que $0{,}4$ ?
+choices:
+  - $\frac{2}{5}$
+  - $40$ %
+  - $\frac{4}{100}$
+  - $\frac{1}{4}$
+answers:
+  - 1
+  - 2

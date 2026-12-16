@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles données suffit-il de connaître pour calculer l'étendue d'une série ?
+choices:
+  - Sa plus petite valeur
+  - Sa plus grande valeur
+  - Sa moyenne
+  - Son effectif total
+answers:
+  - 1
+  - 2

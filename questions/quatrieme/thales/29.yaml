@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Dans un triangle $ABC$, $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$. On a $MN = 4{,}5$ cm. Calculer $BC$ en cm.
+answer: '9'

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: $4$ est solution de $2x+3 = 5x-8$.
+answer: false
+explanation: Pour $x = 4$, le membre de gauche vaut $11$ et celui de droite $12$.

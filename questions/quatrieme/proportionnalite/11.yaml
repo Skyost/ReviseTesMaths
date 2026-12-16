@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un tableau de proportionnalité, une colonne contient $8$ et $12$. Quelle colonne peut-on obtenir en divisant ces deux nombres par $4$ ?
+choices:
+  - $2$ et $3$
+  - $4$ et $8$
+  - $2$ et $6$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+version: 2
+category: quick
+type: choice
+text: On a $\frac{MN}{BC} = \frac{1}{2}$ et $BC={{randint(4, 12)}}$ cm. Quelle expression donne $MN$ en cm ?
+choices:
+  - ${{mustaches[0]}}\div 2$
+  - ${{mustaches[0]}}\times 2$
+  - ${{mustaches[0]}}+2$
+answers:
+  - 1

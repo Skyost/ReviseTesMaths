@@ -1,0 +1,11 @@
+version: 2
+category: quick
+type: choice
+text: Appliquer un pourcentage de ${{randint(15, 90)}}$ % à une quantité revient à la multiplier par …
+fillBlank: true
+choices:
+  - $\frac{ {{mustaches[0]}} }{100}$
+  - ${{mustaches[0]}}$
+  - $\frac{100}{ {{mustaches[0]}} }$
+answers:
+  - 1

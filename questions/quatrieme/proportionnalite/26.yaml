@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles expressions permettent de calculer $30$ % de $50$ ?
+choices:
+  - $50\times 0{,}3$
+  - $\frac{30\times 50}{100}$
+  - $50\div 30$
+  - $30\times 50$
+answers:
+  - 1
+  - 2

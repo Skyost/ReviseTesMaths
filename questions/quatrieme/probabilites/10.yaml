@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un événement a pour probabilité $1$. Comment le qualifie-t-on dans le cas d'un dé équilibré ?
+choices:
+  - Certain
+  - Impossible
+  - Équiprobable
+answers:
+  - 1

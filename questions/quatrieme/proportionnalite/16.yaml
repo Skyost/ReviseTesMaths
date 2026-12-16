@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $\frac{3}{5} = \frac{6}{x}$, quelle égalité obtient-on en effectuant les produits en croix ?
+choices:
+  - $3x = 5\times 6$
+  - $5x = 3\times 6$
+  - $6x = 3\times 5$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Les segments $[AE]$ et $[BD]$ se coupent en $C$. Les droites $(AB)$ et $(DE)$ sont parallèles. On donne $CE = 6$ cm, $CD = 3$ cm et $CB = 5$ cm. Calculer $AE$ en cm.
+answer: '16'
+explanation: D'après le théorème de Thalès, $\frac{CE}{CA} = \frac{CD}{CB} = \frac{3}{5}$. Donc $CA = 6\times 5\div 3 = 10$ cm. Le point $C$ appartient à $[AE]$, donc $AE = 10+6 = 16$ cm.

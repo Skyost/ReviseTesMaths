@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le quotient de l'effectif d'une donnée par l'effectif total est …
+fillBlank: true
+choices:
+  - sa fréquence
+  - sa moyenne
+  - son étendue
+answers:
+  - 1

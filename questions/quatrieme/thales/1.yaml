@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un triangle $ABC$, $M$ appartient à $[AB]$ et $N$ à $[AC]$. Quelle hypothèse manque-t-il pour appliquer le théorème de Thalès aux triangles $AMN$ et $ABC$ ?
+choices:
+  - $(MN)\parallel(BC)$
+  - $(MN)\perp(BC)$
+  - $AM = AN$
+answers:
+  - 1

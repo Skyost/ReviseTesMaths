@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On choisit au hasard une lettre du mot MATHÉMATIQUES en pointant l'un de ses caractères. Quelle est la probabilité d'obtenir une voyelle ?
+choices:
+  - $\frac{6}{13}$
+  - $\frac{5}{13}$
+  - $\frac{6}{12}$
+answers:
+  - 1
+explanation: Le mot contient $13$ lettres. Les six voyelles sont A, É, A, I, U et E. La probabilité cherchée est donc $\frac{6}{13}$.

@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si $\frac{AM}{AB} = \frac{AN}{AC}$ et si toutes ces longueurs sont non nulles, alors $\frac{AB}{AM} = \frac{AC}{AN}$.
+answer: true

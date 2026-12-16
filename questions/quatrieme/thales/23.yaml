@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux rapports de longueurs égaux suffisent, à eux seuls, à démontrer que deux droites sont parallèles.
+answer: false
+explanation: Il faut aussi vérifier les alignements et l'ordre des points.

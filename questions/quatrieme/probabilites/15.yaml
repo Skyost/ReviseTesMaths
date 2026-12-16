@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque probabilité à son écriture en pourcentage.
+associations:
+  $\frac{1}{5}$: $20$ %
+  $\frac{3}{4}$: $75$ %
+  $\frac{7}{10}$: $70$ %

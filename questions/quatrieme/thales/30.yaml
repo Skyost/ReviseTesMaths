@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: On a $\frac{AM}{AB} = 0{,}8$ et $\frac{AN}{AC} = 0{,}75$ avec $M\in[AB]$ et $N\in[AC]$ dans le triangle $ABC$. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1

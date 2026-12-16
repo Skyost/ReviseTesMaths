@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une voiture consomme $6$ L pour $100$ km. À consommation constante au kilomètre, combien de litres consomme-t-elle pour $350$ km ?
+answer: '21'

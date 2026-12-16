@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On tire au hasard une carte dans un jeu de $54$ cartes dont deux jokers et treize cœurs. Quelle est la probabilité de ne pas tirer un cœur ?
+choices:
+  - $\frac{41}{54}$
+  - $\frac{39}{52}$
+  - $\frac{13}{54}$
+answers:
+  - 1
+explanation: On note $C$ l'événement « tirer un cœur ». On a $P(C) = \frac{13}{54}$, donc $P(\overline{C}) = 1-\frac{13}{54} = \frac{41}{54}$.

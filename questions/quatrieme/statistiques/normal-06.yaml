@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Dans la série $4\,;6\,;7\,;9\,;10$, on remplace $10$ par $20$. Quels indicateurs augmentent ?
+choices:
+  - La moyenne
+  - L'étendue
+  - La médiane
+  - L'effectif total
+answers:
+  - 1
+  - 2
+explanation: La somme augmente de $10$ et l'effectif reste égal à $5$. La moyenne augmente donc de $2$. L'étendue passe de $6$ à $16$ et la médiane reste égale à $7$.

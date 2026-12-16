@@ -1,0 +1,11 @@
+category: quick
+type: input
+text: |-
+  Voici la répartition des votes lors d'une élection.
+
+  | Candidat | A | B | C |
+  | --- | --- | --- | --- |
+  | Voix | 12 | 9 | 4 |
+
+  Combien de suffrages a-t-on exprimés ?
+answer: '25'

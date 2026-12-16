@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: On tire un jeton parmi dix jetons numérotés de $1$ à $10$. Quelles issues réalisent l'événement « obtenir un multiple de $4$ » ?
+choices:
+  - $4$
+  - $8$
+  - $2$
+  - $10$
+answers:
+  - 1
+  - 2

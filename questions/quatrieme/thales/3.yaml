@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans le triangle $ABC$, on a $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$. Quel côté du triangle $ABC$ correspond au côté $[AN]$ du triangle $AMN$ ?
+choices:
+  - $[AC]$
+  - $[AB]$
+  - $[BC]$
+answers:
+  - 1

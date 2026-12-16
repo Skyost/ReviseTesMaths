@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Les points $O$, $A$, $M$ d'une part, $O$, $B$, $N$ d'autre part, sont alignés et $(AB)\parallel(MN)$. Quels rapports sont égaux à $\frac{OA}{OM}$ d'après le théorème de Thalès ?
+choices:
+  - $\frac{OB}{ON}$
+  - $\frac{AB}{MN}$
+  - $\frac{ON}{OB}$
+  - $\frac{MN}{AB}$
+answers:
+  - 1
+  - 2

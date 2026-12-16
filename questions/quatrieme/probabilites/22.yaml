@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $P(A)+P(\overline{A}) = \dots$.
+fillBlank: true
+choices:
+  - $1$
+  - $0$
+  - $P(A)$
+answers:
+  - 1

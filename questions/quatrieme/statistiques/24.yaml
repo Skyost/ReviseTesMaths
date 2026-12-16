@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On ajoute $3$ à chaque valeur d'une série. L'étendue …
+fillBlank: true
+choices:
+  - ne change pas
+  - augmente de $3$
+  - est multipliée par $3$
+answers:
+  - 1

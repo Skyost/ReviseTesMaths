@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter l'égalité $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{\dots}$ dans un triangle $ABC$ où $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$.
+fillBlank: true
+choices:
+  - $BC$
+  - $AB$
+  - $AC$
+answers:
+  - 1

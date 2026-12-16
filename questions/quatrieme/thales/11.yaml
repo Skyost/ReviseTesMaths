@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On a $\frac{AM}{AB} = \frac{AN}{AC}$. Quelle égalité obtient-on en effectuant les produits en croix ?
+choices:
+  - $AM\times AC = AB\times AN$
+  - $AM\times AN = AB\times AC$
+  - $AM\times AB = AN\times AC$
+answers:
+  - 1

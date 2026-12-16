@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels événements ont pour probabilité $\frac{1}{2}$ lors du lancer d'un dé équilibré numéroté de $1$ à $6$ ?
+choices:
+  - Obtenir un nombre impair
+  - Obtenir un nombre supérieur ou égal à $4$
+  - Obtenir un multiple de $3$
+  - Obtenir un nombre strictement inférieur à $3$
+answers:
+  - 1
+  - 2

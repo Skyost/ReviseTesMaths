@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Un loueur demande $5$ € de frais fixes puis $3$ € par heure de location. Le prix à payer est-il proportionnel à la durée de location ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: Une heure coûte $5+3 = 8$ € et deux heures coûtent $5+6 = 11$ €. En doublant la durée, on ne double pas le prix.

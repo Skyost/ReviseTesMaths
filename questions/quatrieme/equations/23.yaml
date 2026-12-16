@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $5x+1 = 2x+10$, quelle équation obtient-on en retranchant $2x$ aux deux membres ?
+choices:
+  - $3x+1 = 10$
+  - $7x+1 = 10$
+  - $3x+1 = 2x+10$
+answers:
+  - 1

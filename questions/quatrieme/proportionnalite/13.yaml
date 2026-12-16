@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Des points représentant une situation de proportionnalité sont alignés avec …
+fillBlank: true
+choices:
+  - l'origine du repère
+  - le point de coordonnées $(1\,;1)$
+  - le premier point de l'axe des ordonnées après l'origine
+answers:
+  - 1

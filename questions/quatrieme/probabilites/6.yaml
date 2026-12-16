@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est l'événement contraire de « obtenir au moins un six » lors de deux lancers d'un dé ?
+choices:
+  - N'obtenir aucun six
+  - Obtenir exactement un six
+  - Obtenir deux six
+answers:
+  - 1

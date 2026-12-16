@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une paire de chaussures est soldée à $54$ € au lieu de $72$ €. Quel est le pourcentage de réduction ?
+answer: '25'
+explanation: La réduction est de $72-54 = 18$ €. Le pourcentage de réduction vaut $\frac{18}{72}\times 100 = 25$ %.

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On tire un jeton au hasard parmi vingt jetons numérotés de $1$ à $20$. Donner la probabilité d'obtenir un multiple de $3$ ou de $5$ en %.
+answer: '45'
+explanation: Les numéros convenant sont $3$, $5$, $6$, $9$, $10$, $12$, $15$, $18$ et $20$. On ne compte $15$ qu'une fois. La probabilité est $\frac{9}{20}$, soit $45$ %.

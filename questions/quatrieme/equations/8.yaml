@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Résoudre $x+{{randint(2, 9)}}={{randint(10, 20)}}$.
+answer: '{{mustaches[1]-mustaches[0]}}'

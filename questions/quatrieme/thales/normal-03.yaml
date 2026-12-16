@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On a $M\in[CA]$, $N\in[CB]$ et $(MN)\parallel(AB)$ dans le triangle $CAB$. De plus, $CM = 4{,}8$ cm, $MN = 3{,}2$ cm et $AB = 4$ cm. Calculer $MA$ en cm.
+answer: 1,2
+explanation: D'après le théorème de Thalès, $\frac{CM}{CA} = \frac{MN}{AB}$. On obtient $CA = 4{,}8\times 4\div 3{,}2 = 6$ cm. Donc $MA = 6-4{,}8 = 1{,}2$ cm.

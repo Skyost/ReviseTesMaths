@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux segments $[AE]$ et $[BD]$ se coupent en $C$ et $(AB)\parallel(DE)$. Quel rapport est égal à $\frac{CA}{CE}$ d'après le théorème de Thalès ?
+choices:
+  - $\frac{CB}{CD}$
+  - $\frac{CD}{CB}$
+  - $\frac{AB}{CD}$
+answers:
+  - 1

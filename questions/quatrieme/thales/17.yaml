@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque rapport de longueurs à son écriture décimale.
+associations:
+  $\frac{3}{12}$: $0{,}25$
+  $\frac{6}{10}$: $0{,}6$
+  $\frac{9}{12}$: $0{,}75$

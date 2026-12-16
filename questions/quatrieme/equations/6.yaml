@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles équations ont pour solution $3$ ?
+choices:
+  - $2x = 6$
+  - $5-x = 2$
+  - $x+1 = 5$
+  - $3x = -9$
+answers:
+  - 1
+  - 2

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Pour passer d'une ligne à l'autre d'un tableau de proportionnalité, on multiplie par un même nombre appelé …
+fillBlank: true
+choices:
+  - coefficient de proportionnalité
+  - produit en croix
+  - quotient de deux effectifs
+answers:
+  - 1

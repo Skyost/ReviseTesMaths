@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Pour résoudre $x+7 = 12$, on … aux deux membres de l'équation.
+fillBlank: true
+choices:
+  - retranche $7$
+  - ajoute $7$
+  - retranche $12$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Pour calculer une moyenne pondérée, on divise toujours par le nombre de valeurs distinctes.
+answer: false
+explanation: On multiplie chaque valeur par son effectif. On additionne les produits obtenus, puis on divise par l'effectif total.

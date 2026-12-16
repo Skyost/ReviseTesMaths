@@ -1,0 +1,13 @@
+category: quick
+type: choice
+text: |-
+  Ce tableau est-il un tableau de proportionnalité ?
+
+  | Masse (kg) | 2 | 3 | 5 |
+  | --- | --- | --- | --- |
+  | Prix (€) | 5 | 7,50 | 12,50 |
+choices:
+  - Oui
+  - Non
+answers:
+  - 1

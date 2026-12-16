@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels points appartiennent à la droite passant par l'origine du repère et par $A(2\,;6)$ ?
+choices:
+  - $B(1\,;3)$
+  - $C(5\,;15)$
+  - $D(3\,;7)$
+  - $E(6\,;2)$
+answers:
+  - 1
+  - 2

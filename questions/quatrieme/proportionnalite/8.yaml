@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Pour ${{randint(2, 5)}}$ cahiers identiques, on paie ${{mustaches[0]*3}}$ €. Combien coûtent ${{randint(6, 9)}}$ cahiers au même tarif, en euros ?
+answer: '{{mustaches[2]*3}}'

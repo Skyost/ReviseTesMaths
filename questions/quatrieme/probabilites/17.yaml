@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une pièce équilibrée est lancée une fois. Donner la probabilité d'obtenir face sous forme décimale.
+answer: 0,5

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un triangle $ABC$, les points $M$ et $N$ sont les milieux respectifs de $[AB]$ et $[AC]$. Quelle est la position relative des droites $(MN)$ et $(BC)$ ?
+choices:
+  - Elles sont parallèles.
+  - Elles sont perpendiculaires.
+  - Elles sont sécantes.
+answers:
+  - 1

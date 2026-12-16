@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Lorsque toutes les issues ont la même probabilité, on est en situation d'…
+fillBlank: true
+choices:
+  - équiprobabilité
+  - égalité des effectifs observés
+  - impossibilité
+answers:
+  - 1

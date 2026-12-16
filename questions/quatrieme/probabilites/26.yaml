@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une roue équilibrée comporte huit secteurs de même angle dont trois sont jaunes. Quelle est la probabilité que la roue s'arrête sur un secteur non jaune ?
+choices:
+  - $\frac{5}{8}$
+  - $\frac{3}{8}$
+  - $\frac{1}{5}$
+answers:
+  - 1

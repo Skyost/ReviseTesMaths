@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment note-t-on généralement l'événement contraire de $A$ ?
+choices:
+  - $\overline{A}$
+  - $P(A)$
+  - $-A$
+answers:
+  - 1

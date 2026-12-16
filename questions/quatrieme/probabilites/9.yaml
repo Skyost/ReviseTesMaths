@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Si $A$ est un événement impossible, que vaut $P(A)$ ?
+answer: '0'

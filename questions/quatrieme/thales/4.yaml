@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Les droites $(AM)$ et $(BN)$ se coupent en $O$. On a $(AB)\parallel(MN)$. Quel est le sommet commun aux triangles $OAB$ et $OMN$ ?
+choices:
+  - $O$
+  - $A$
+  - $M$
+answers:
+  - 1

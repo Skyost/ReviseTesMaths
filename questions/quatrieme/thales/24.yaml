@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: On a $M\in[AB]$ et $N\in[AC]$ dans le triangle $ABC$. Quels rapports compare-t-on pour savoir si $(MN)$ et $(BC)$ sont parallèles ?
+choices:
+  - $\frac{AM}{AB}$
+  - $\frac{AN}{AC}$
+  - $\frac{MB}{AC}$
+  - $\frac{AM}{AN}$
+answers:
+  - 1
+  - 2

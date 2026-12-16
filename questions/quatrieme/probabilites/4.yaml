@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On lance un dé numéroté de $1$ à $6$. Combien d'issues réalisent l'événement « obtenir un nombre inférieur ou égal à $4$ » ?
+answer: '4'

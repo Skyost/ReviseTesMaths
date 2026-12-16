@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels sont les rangs des deux valeurs centrales d'une série ordonnée de $32$ données ?
+choices:
+  - $16$
+  - $17$
+  - $15$
+  - $18$
+answers:
+  - 1
+  - 2

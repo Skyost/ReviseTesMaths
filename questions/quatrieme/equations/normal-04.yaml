@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Résoudre $4(x+3) = 2(3x-1)$.
+answer: '7'
+explanation: On développe les deux membres. On obtient $4x+12 = 6x-2$, puis $14 = 2x$. La solution est $x = 7$.

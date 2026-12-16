@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Résoudre ${{randint(2, 9)}} x={{mustaches[0]*mustaches[0]+2*mustaches[0]}}$.
+answer: '{{mustaches[0]+2}}'

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Une égalité qui comporte un nombre de valeur inconnue est une …
+fillBlank: true
+choices:
+  - équation
+  - expression numérique
+  - opération
+answers:
+  - 1

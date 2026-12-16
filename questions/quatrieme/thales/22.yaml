@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Pour appliquer la réciproque du théorème de Thalès, on vérifie en particulier que les points sont alignés dans …
+fillBlank: true
+choices:
+  - le même ordre
+  - un ordre quelconque
+  - deux cercles
+answers:
+  - 1
