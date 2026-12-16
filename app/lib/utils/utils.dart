@@ -55,9 +55,11 @@ extension DateTimeUtils on DateTime {
 
 /// Contains some useful duration methods.
 extension DurationUtils on Duration {
-  /// Returns the duration formatted as `mm:ss`.
+  /// Returns the duration formatted as `mm:ss` or `hh:mm:ss` after the first hour.
   String get hms {
-    String result = '${inMinutes.toString().padLeft(2, '0')}:${inSeconds.toString().padLeft(2, '0')}';
+    int minutes = inMinutes % Duration.minutesPerHour;
+    int seconds = inSeconds % Duration.secondsPerMinute;
+    String result = '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
     if (inHours > 0) {
       result = '${inHours.toString().padLeft(2, '0')}:$result';
     }
