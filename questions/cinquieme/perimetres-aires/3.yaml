@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $6{,}08$ m en cm.
 answer: '608'
+explanation: On a $6$ m $= 600$ cm et $0{,}08$ m $= 8$ cm. On obtient donc $608$ cm.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un événement a pour probabilité $0{,}35$. Donner la probabilité de son événement contraire.
 answer: 0,65
+explanation: La somme des deux probabilités est égale à $1$. On calcule donc $1-0{,}35 = 0{,}65$.

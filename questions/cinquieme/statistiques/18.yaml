@@ -8,3 +8,4 @@ choices:
   - calculer l'étendue
 answers:
   - 1
+explanation: La médiane se détermine à partir de la position des valeurs dans la série ordonnée. Il faut donc les ranger au préalable.

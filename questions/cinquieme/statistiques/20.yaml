@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la médiane de la série $8\,;2\,;7$.
 answer: '7'
+explanation: On ordonne la série et on obtient $2\,;7\,;8$. La valeur du milieu est $7$.

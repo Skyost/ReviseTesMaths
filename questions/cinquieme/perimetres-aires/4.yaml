@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $3{,}6$ m² en cm².
 answer: '36000'
+explanation: Un carré de côté $1$ m a pour aire $100\times 100 = 10\,000$ cm². On calcule donc $3{,}6\times 10\,000 = 36\,000$.

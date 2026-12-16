@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Les fractions $\frac{15}{20}$ et $\frac{9}{12}$ sont égales.
 answer: true
+explanation: En simplifiant $\frac{15}{20}$ par $5$ et $\frac{9}{12}$ par $3$, on obtient dans les deux cas $\frac{3}{4}$.

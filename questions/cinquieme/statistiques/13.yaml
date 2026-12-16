@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer la moyenne de $4{,}5$ et $7{,}5$.
 answer: '6'
+explanation: La somme vaut $4{,}5+7{,}5 = 12$. La moyenne des deux nombres vaut donc $12\div 2 = 6$.

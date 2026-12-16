@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Deux droites parallèles coupées par une sécante déterminent des angles alternes-internes de même mesure.
 answer: true
+explanation: Le demi-tour autour du milieu du segment joignant les deux points d'intersection superpose ces deux angles.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On double toutes les longueurs d'un rectangle. Par combien le périmètre est-il multiplié ?
 answer: '2'
+explanation: Chaque côté est deux fois plus long. La somme des longueurs des quatre côtés est donc également multipliée par $2$.

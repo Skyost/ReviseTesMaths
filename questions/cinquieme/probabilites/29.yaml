@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Un événement de probabilité $0{,}01$ peut se réaliser.
 answer: true
+explanation: La probabilité $0{,}01$ correspond à une chance sur cent. L'événement est peu probable, mais il est possible.

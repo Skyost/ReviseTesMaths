@@ -7,3 +7,4 @@ choices:
   - $2\pi  r+2r$
 answers:
   - 1
+explanation: Le contour est constitué d'un demi-cercle de longueur $\pi  r$ et d'un diamètre de longueur $2r$. On additionne ces deux longueurs.

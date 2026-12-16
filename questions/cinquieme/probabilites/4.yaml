@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On cherche les multiples de $3$ compris entre $1$ et $6$. On a $3\times 1 = 3$ et $3\times 2 = 6$.

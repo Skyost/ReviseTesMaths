@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un pentagone régulier a pour côté $3{,}2$ cm. Donner son périmètre en cm.
 answer: '16'
+explanation: Le pentagone régulier a cinq côtés de même longueur. Son périmètre vaut donc $5\times 3{,}2 = 16$ cm.

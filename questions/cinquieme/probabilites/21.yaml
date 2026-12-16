@@ -7,3 +7,4 @@ choices:
   - $\frac{3}{4}$
 answers:
   - 1
+explanation: Trois des douze secteurs sont favorables. En simplifiant par $3$, on obtient $\frac{3}{12} = \frac{1}{4}$.

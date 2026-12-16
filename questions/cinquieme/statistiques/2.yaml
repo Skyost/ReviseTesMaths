@@ -7,3 +7,4 @@ choices:
   - On divise par le nombre de valeurs.
 answers:
   - 1
+explanation: Chaque valeur est comptée autant de fois qu'elle apparaît. La somme des effectifs donne donc le nombre total de données.

@@ -7,3 +7,4 @@ choices:
   - $\pi  rh^2$
 answers:
   - 1
+explanation: L'aire d'une base vaut $\pi  r^2$. Il suffit de la multiplier par la hauteur $h$ du cylindre.

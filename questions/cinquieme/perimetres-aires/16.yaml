@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: L'aire d'un disque de rayon $1$ cm vaut $\pi$ cm².
 answer: true
+explanation: En remplaçant le rayon par $1$ dans la formule de l'aire du disque, on obtient $\pi \times 1^2 = \pi$.

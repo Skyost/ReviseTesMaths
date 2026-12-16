@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel entier est égal à $4\times \frac{9}{4}$ ?
 answer: '9'
+explanation: Par définition du quotient, $\frac{9}{4}$ est le nombre qui, multiplié par $4$, donne $9$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer la moyenne de $8$, $10$ et $15$.
 answer: '11'
+explanation: On calcule la somme des trois valeurs, puis on la divise par $3$. On obtient $(8+10+15)\div 3 = 33\div 3 = 11$.

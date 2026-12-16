@@ -7,3 +7,4 @@ choices:
   - $6a^2$
 answers:
   - 1
+explanation: Un cube est un pavé droit dont les trois dimensions sont égales. On a donc $\mathcal{V} = a\times a\times a = a^3$.

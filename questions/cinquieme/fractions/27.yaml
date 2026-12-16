@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer les $\frac{7}{10}$ de $50$.
 answer: '35'
+explanation: Un dixième de $50$ vaut $5$. Sept dixièmes de $50$ valent donc $7\times 5 = 35$.

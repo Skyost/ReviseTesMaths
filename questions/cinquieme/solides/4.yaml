@@ -7,3 +7,4 @@ choices:
   - Des disques
 answers:
   - 1
+explanation: Chaque face latérale relie un côté d'une base au côté correspondant de l'autre base. Les arêtes latérales sont perpendiculaires aux bases.

@@ -7,3 +7,4 @@ choices:
   - Un disque et un secteur de disque
 answers:
   - 1
+explanation: Les bases sont deux disques de même rayon. Lorsqu'on déroule la surface latérale, on obtient un rectangle.

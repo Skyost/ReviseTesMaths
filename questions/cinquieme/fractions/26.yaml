@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $\frac{5}{6}\times 18$.
 answer: '15'
+explanation: On commence par calculer un sixième de $18$, soit $18\div 6 = 3$. On multiplie ensuite par $5$ et on obtient $15$.

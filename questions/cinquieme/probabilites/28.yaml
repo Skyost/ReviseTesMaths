@@ -12,3 +12,4 @@ choices:
   - Vert
 answers:
   - 1
+explanation: Chaque boule a la même chance d'être tirée. La couleur la plus probable est donc celle qui est représentée par le plus grand nombre de boules, ici $12$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Deux angles correspondants sont formés par deux parallèles et une sécante. L'un mesure $127^\circ$. Donner la mesure de l'autre en degrés.
 answer: '127'
+explanation: Les droites coupées par la sécante sont parallèles. Les deux angles correspondants ont donc la même mesure, ici $127^\circ$.

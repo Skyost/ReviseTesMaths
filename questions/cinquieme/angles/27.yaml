@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un angle de $116^\circ$ est partagé en deux par sa bissectrice. Combien mesure chacun des angles obtenus, en degrés ?
 answer: '58'
+explanation: La bissectrice partage l'angle en deux angles de même mesure. On obtient $116^\circ \div 2 = 58^\circ$.

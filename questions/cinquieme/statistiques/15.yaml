@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle est la somme de quatre notes de moyenne $12$ ?
 answer: '48'
+explanation: On retrouve la somme en multipliant la moyenne par le nombre de notes. On obtient $12\times 4 = 48$.

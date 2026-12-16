@@ -8,3 +8,4 @@ choices:
   - $=$
 answers:
   - 1
+explanation: Les dénominateurs sont identiques et positifs. Il suffit de comparer les numérateurs. Or, $5<7$.

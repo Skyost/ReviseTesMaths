@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Compléter l'égalité $\frac{18}{24} = \frac{3}{\dots}$.
 answer: '4'
+explanation: Pour obtenir $3$ au numérateur, on divise $18$ par $6$. On a donc aussi $24\div 6 = 4$ au dénominateur.

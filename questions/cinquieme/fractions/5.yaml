@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Compléter l'égalité $\frac{5}{7} = \frac{\dots}{21}$.
 answer: '15'
+explanation: Le dénominateur est multiplié par $3$. On multiplie donc également le numérateur par $3$ et on obtient $5\times 3 = 15$.

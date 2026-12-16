@@ -7,3 +7,4 @@ choices:
   - On obtiendra la couleur la plus représentée.
 answers:
   - 1
+explanation: Si le sac contient, par exemple, huit boules, chacune a une chance sur huit d'être tirée. Les couleurs, elles, ne sont pas forcément équiprobables.

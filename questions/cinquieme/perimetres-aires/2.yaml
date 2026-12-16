@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $0{,}72$ km en m.
 answer: '720'
+explanation: Un kilomètre vaut $1\,000$ m. On obtient $0{,}72\times 1\,000 = 720$ m.

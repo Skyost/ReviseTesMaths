@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $1$ dm³ en cm³.
 answer: '1000'
+explanation: Un cube de $1$ dm d'arête mesure $10$ cm dans chacune des trois directions. Son volume vaut $10\times 10\times 10 = 1\,000$ cm³.

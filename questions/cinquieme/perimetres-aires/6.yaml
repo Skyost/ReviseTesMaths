@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de m² y a-t-il dans un hectare ?
 answer: '10000'
+explanation: Un hectare est l'aire d'un carré de côté $100$ m. On a $100\times 100 = 10\,000$ m².

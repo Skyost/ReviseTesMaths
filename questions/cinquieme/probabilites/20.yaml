@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une urne contient $2$ jetons blancs et $8$ noirs. On tire un jeton au hasard. Donner la probabilité de tirer un jeton blanc en %.
 answer: '20'
+explanation: Il y a $2$ jetons blancs parmi les $10$ jetons. On a $\frac{2}{10} = \frac{20}{100}$, soit $20$ %.

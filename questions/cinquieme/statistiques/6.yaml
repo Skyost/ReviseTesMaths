@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une donnée apparaît $6$ fois dans une série de $24$ valeurs. Donner sa fréquence en %.
 answer: '25'
+explanation: On a $\frac{6}{24} = \frac{1}{4} = \frac{25}{100}$. La fréquence est donc de $25$ %.

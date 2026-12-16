@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de faces latérales possède un prisme droit à base triangulaire ?
 answer: '3'
+explanation: À chaque côté du triangle de base correspond une face latérale rectangulaire. On en compte donc trois.

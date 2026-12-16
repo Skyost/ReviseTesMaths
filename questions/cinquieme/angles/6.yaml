@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Deux angles sont supplémentaires. L'un mesure $132^\circ$. Donner la mesure de l'autre en degrés.
 answer: '48'
+explanation: La somme des mesures est égale à $180^\circ$. L'autre angle mesure donc $180^\circ -132^\circ  = 48^\circ$.

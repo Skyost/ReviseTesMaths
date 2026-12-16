@@ -7,3 +7,4 @@ choices:
   - $\frac{1}{7}$
 answers:
   - 1
+explanation: Les huit faces sont équiprobables. Une seule porte le numéro $7$. On a donc une chance sur huit d'obtenir $7$.

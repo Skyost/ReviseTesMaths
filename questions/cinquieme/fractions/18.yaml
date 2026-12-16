@@ -7,3 +7,4 @@ choices:
   - $2<\frac{23}{6}<3$
 answers:
   - 1
+explanation: On a $6\times 3 = 18$ et $6\times 4 = 24$. Comme $18<23<24$, on en déduit que $3<\frac{23}{6}<4$.

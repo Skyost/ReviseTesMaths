@@ -7,3 +7,4 @@ choices:
   - $\frac{1}{5}$
 answers:
   - 1
+explanation: Il y a $20-5 = 15$ billets perdants. La probabilité de perdre est donc $\frac{15}{20} = \frac{3}{4}$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un parallélogramme a deux côtés consécutifs de longueurs $6$ cm et $9$ cm. Donner son périmètre en cm.
 answer: '30'
+explanation: Les côtés opposés ont la même longueur. On a $\mathcal{P} = 2\times (6+9) = 30$ cm.

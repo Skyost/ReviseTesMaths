@@ -5,3 +5,4 @@ associations:
   $1$ a: $100$ m²
   $1$ ha: $100$ a
   $1$ km²: $100$ ha
+explanation: Un are vaut $100$ m² et un hectare vaut $10\,000$ m². Dans $1$ km², soit $1\,000\,000$ m², on compte donc $100$ hectares.

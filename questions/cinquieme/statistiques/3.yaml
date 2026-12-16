@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est l'effectif de la note $15$ dans la série $11\,;15\,;12\,;16\,;15$ ?
 answer: '2'
+explanation: La note $15$ apparaît en deuxième et en cinquième positions. On la compte donc deux fois.

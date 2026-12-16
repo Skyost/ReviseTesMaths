@@ -7,3 +7,4 @@ choices:
   - $25\pi$
 answers:
   - 1
+explanation: L'aire de la base est $\pi \times 2^2 = 4\pi$ cm². Le volume du cylindre vaut donc $4\pi \times 5 = 20\pi$ cm³.

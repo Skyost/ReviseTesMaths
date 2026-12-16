@@ -7,3 +7,4 @@ choices:
   - $3\pi$
 answers:
   - 1
+explanation: La base est un disque de rayon $3$ cm. Son aire vaut donc $\pi \times 3^2 = 9\pi$ cm².

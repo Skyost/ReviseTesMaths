@@ -7,3 +7,4 @@ choices:
   - Moyenne moins minimum
 answers:
   - 1
+explanation: L'étendue mesure l'écart entre les deux valeurs extrêmes de la série. On retranche donc la plus petite à la plus grande.

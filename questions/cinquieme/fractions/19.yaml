@@ -7,3 +7,4 @@ choices:
   - $\frac{30}{13}$
 answers:
   - 1
+explanation: On ajoute les numérateurs et on conserve le dénominateur commun. On obtient $\frac{5+6}{13} = \frac{11}{13}$.

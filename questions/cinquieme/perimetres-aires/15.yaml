@@ -7,3 +7,4 @@ choices:
   - $10\pi$
 answers:
   - 1
+explanation: Le rayon vaut $10\div 2 = 5$ cm. L'aire du disque vaut donc $\mathcal{A} = \pi \times 5^2 = 25\pi$ cm².

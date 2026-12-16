@@ -7,3 +7,4 @@ choices:
   - Un calcul dont on connaît le résultat
 answers:
   - 1
+explanation: On connaît les résultats possibles, appelés issues, sans pouvoir dire à l'avance lequel sera obtenu. C'est le cas du lancer d'un dé.

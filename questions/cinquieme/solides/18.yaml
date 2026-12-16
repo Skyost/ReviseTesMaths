@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un cube a pour volume $125$ cm³. Donner la longueur de son arête en cm.
 answer: '5'
+explanation: On cherche le nombre positif dont le cube vaut $125$. Or, $5\times 5\times 5 = 125$.

@@ -7,3 +7,4 @@ choices:
   - Aux valeurs inscrites sous les bâtons dans tous les cas
 answers:
   - 1
+explanation: Par exemple, si l'effectif d'une donnée est le double de celui d'une autre, le bâton qui la représente est deux fois plus haut.

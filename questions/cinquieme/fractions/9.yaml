@@ -7,3 +7,4 @@ choices:
   - $4+21 = 7+12$
 answers:
   - 1
+explanation: On vérifie l'égalité des produits en croix. Ici, $4\times 21 = 84$ et $7\times 12 = 84$.

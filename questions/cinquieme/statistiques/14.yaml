@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Cinq notes ont pour somme $65$. Donner leur moyenne.
 answer: '13'
+explanation: La moyenne est le quotient de la somme des notes par le nombre de notes. On a $65\div 5 = 13$.

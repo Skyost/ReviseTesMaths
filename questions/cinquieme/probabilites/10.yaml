@@ -7,3 +7,4 @@ choices:
   - Obtenir plus de $1$
 answers:
   - 1
+explanation: Même le plus grand résultat possible, $6$, est strictement inférieur à $7$. Toutes les issues réalisent donc l'événement.
