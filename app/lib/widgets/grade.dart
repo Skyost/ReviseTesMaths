@@ -40,13 +40,14 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
         fontFamily: 'LuckiestGuy',
         color: color,
         fontSize: 100,
+        height: 1.5,
         fontWeight: FontWeight.bold,
         foreground: foreground,
         shadows: shadows,
         letterSpacing: 3,
       );
       // Fit the whole label, including its outline and shadow, inside the card.
-      return FittedBox(
+      Widget label = FittedBox(
         fit: BoxFit.scaleDown,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -87,6 +88,11 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
             style: textStyle,
           ),
         ),
+      );
+      // Center the visible lettering and shadow within the line, allowing for the accent in ème and ère.
+      return FractionalTranslation(
+        translation: Offset(0, gradeParts.$2.contains('è') ? 0.15 : 0.12),
+        child: label,
       );
     }
 
