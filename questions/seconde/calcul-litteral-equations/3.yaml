@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque opération à sa notation.
+associations:
+  $a+a$: $2a$
+  $a \times a$: $a^2$
+  $a \times b$: $ab$

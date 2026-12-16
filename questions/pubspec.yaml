@@ -1,0 +1,10 @@
+name: revise_tes_maths_questions
+description: Compilation des questions de Révise tes maths en JSON.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  path: ^1.9.1
+  yaml: ^3.1.4

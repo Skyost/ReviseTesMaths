@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner la forme factorisée de $a^2 + 2ab + b^2$.
+choices:
+  - $(a+b)^2$
+  - $(a-b)^2$
+  - $(a+b)(a-b)$
+answers:
+  - 1

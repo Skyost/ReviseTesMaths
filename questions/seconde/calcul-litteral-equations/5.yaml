@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: L'équation $x^2 = {{randint(-10,10)}}$ possède au moins une solution.
+answer: '{{mustaches[0] >= 0}}'

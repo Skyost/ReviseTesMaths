@@ -50,7 +50,6 @@ dependencies:
   custom_refresh_indicator: ^4.1.0
   scriny: ^0.4.1
   http: ^1.7.0
-  yaml: ^3.1.4
 
 dev_dependencies:
   flutter_test:

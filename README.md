@@ -45,7 +45,35 @@ _Bientôt !_
 * **Forui** pour l'interface.
 * **Riverpod** pour la gestion des états.
 
-Voir le fichier [pubspec.yaml](pubspec.yaml) pour la liste complète des dépendances.
+Voir [app/pubspec.yaml](app/pubspec.yaml) pour la liste complète des dépendances de l’application.
+
+## Développement
+
+### Application
+
+Le projet Flutter se trouve dans [app/](app/). Depuis la racine du dépôt, avec Flutter 3.50 ou plus récent, lancez les commandes suivantes.
+
+```sh
+cd app
+flutter pub get
+flutter run
+```
+
+Les commandes `flutter analyze` et `flutter test` s’exécutent aussi dans ce répertoire.
+
+### Questions
+
+[questions/](questions/) contient les fichiers YAML et leur compilateur Dart. Chaque classe possède un fichier `grade.yaml`. Chaque chapitre contient un fichier `chapter.yaml` et un fichier YAML par question. Le chapitre [Calcul littéral et équations](questions/seconde/calcul-litteral-equations/) sert d’exemple.
+
+Pour générer l’API depuis la racine du dépôt, Dart 3.14 ou plus récent suffit.
+
+```sh
+cd questions
+dart pub get
+dart run bin/compile_questions.dart
+```
+
+Le compilateur régénère `docs/api/v1/`. Seuls les fichiers sources sont à versionner. L’application continue à télécharger les questions depuis [l’API publiée](https://revise.mes-cours-de-maths.fr/api/v1/).
 
 ## Contribuer
 

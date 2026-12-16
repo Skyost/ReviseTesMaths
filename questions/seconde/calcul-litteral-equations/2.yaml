@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Donner les solutions de $(x-{{randint(1,10)}})(x+{{randint(1,10,mustaches)}}) = 0$.
+choices:
+  - ${{-1 * mustaches[0]}}$
+  - ${{-1 * mustaches[1]}}$
+  - ${{mustaches[0]}}$
+  - ${{mustaches[1]}}$
+answers:
+  - 2
+  - 3
