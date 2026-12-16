@@ -60,6 +60,10 @@ dev_dependencies:
   drift_dev: ^2.36.0
   build_runner: ^2.17.2
   vector_graphics_compiler: ^1.3.9
+  # Store screenshots, command-line options and local question fixtures.
+  args: ^2.7.0
+  image: ^4.9.2
+  yaml: ^3.1.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

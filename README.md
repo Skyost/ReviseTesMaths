@@ -41,6 +41,8 @@
 
 [Parcourir les captures de l’application](https://revise.mes-cours-de-maths.fr/#captures).
 
+Depuis `app/`, lancez `dart run tool/screenshots/screenshots.dart` après `flutter pub get`. Ouvrez ensuite `build/screenshots/index.html` pour parcourir les captures brutes et les visuels des stores. Le [guide du générateur](app/tool/screenshots/README.md) détaille les scènes, les formats et les thèmes disponibles.
+
 ## Technologies utilisées
 
 * **Flutter / Dart** pour le développement multiplateforme.
