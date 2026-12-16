@@ -33,7 +33,16 @@ export default defineNuxtConfig({
     trailingSlash: true
   },
   appConfig: { quiz },
+  experimental: { payloadExtraction: 'client' },
   compatibilityDate: '2026-12-01',
+  hooks: {
+    'build:manifest'(manifest) {
+      // Skip speculative downloads of optional scripts, including Nuxt Icon’s unused SVG renderer.
+      for (const chunk of Object.values(manifest)) {
+        if (chunk.resourceType === 'script') chunk.prefetch = false
+      }
+    }
+  },
   eslint: { config: { stylistic: true } },
   fonts: {
     provider: 'google',

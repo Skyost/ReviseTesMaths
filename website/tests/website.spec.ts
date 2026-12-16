@@ -95,6 +95,22 @@ test('the quiz explains mistakes, scores each question once and restarts', async
   await expect(quiz.getByText('17 h 15', { exact: true })).toBeEnabled()
 })
 
+test('links between the site and legal pages keep the right title and canonical URL', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('footer').getByText('Conditions d’utilisation').click()
+  await expect(page).toHaveTitle(/Conditions d’utilisation/)
+  const canonical = page.locator('link[rel=canonical]')
+  await expect(canonical).toHaveAttribute('href', domain + '/conditions/')
+  await page.locator('article').getByText('politique de confidentialité').click()
+  await expect(page).toHaveTitle(/Politique de confidentialité/)
+  await expect(canonical).toHaveAttribute('href', domain + '/confidentialite/')
+  await page.getByText('Retour à l’accueil').click()
+  await expect(page).toHaveTitle(/Quiz de maths/)
+  await expect(canonical).toHaveAttribute('href', domain + '/')
+  await page.locator('#quiz').getByText('17 h 15', { exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Bonne réponse')
+})
+
 test('the legal pages have direct URLs and render without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false })
   for (const [path, title] of [

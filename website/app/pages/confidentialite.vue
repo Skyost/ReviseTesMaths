@@ -55,13 +55,18 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
     <p>
       Tes réponses au mini-quiz et ton score restent en mémoire dans ton navigateur pendant la partie.
       Recharge la page pour les effacer. Le site et l’application n’intègrent ni publicité ni outil de suivi publicitaire.
-      Le site ne dépose pas de cookies de mesure d’audience.
+    </p>
+    <p>
+      Pour repérer les pages lentes, Cloudflare peut ajouter au site un script qui mesure les temps de chargement dans ton navigateur.
+      Ces <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">mesures de performance</a>
+      portent sur les pages consultées et ne comprennent ni tes réponses au quiz ni ton score.
+      Elles reposent sur l’intérêt légitime à améliorer le site et n’utilisent pas de cookies de mesure d’audience.
     </p>
     <p>
       Le site et les fichiers de questions sont hébergés par GitHub Pages et distribués via Cloudflare.
       Pour acheminer les requêtes et protéger le service, ces prestataires traitent des données techniques telles que
       l’adresse IP, le fichier demandé et l’heure de connexion.
-      <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages#collecte-de-données">GitHub Pages enregistre les adresses IP à des fins de sécurité</a>.
+      <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages enregistre les adresses IP à des fins de sécurité</a>.
       Ces traitements reposent sur l’intérêt légitime à assurer le bon fonctionnement et la sécurité du service.
     </p>
     <p>
