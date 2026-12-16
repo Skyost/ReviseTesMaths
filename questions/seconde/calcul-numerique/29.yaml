@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles expressions sont égales à $\sqrt{50}$ ?
+choices:
+  - $5\sqrt{2}$
+  - $\sqrt{25}\times \sqrt{2}$
+  - $\sqrt{25}+\sqrt{25}$
+  - $10\sqrt{5}$
+answers:
+  - 1
+  - 2

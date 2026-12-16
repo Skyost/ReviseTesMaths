@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soient $\overrightarrow{u}$ et $\overrightarrow{v}$ deux vecteurs. Réduire $2(\overrightarrow{u}-3\overrightarrow{v})-3(\overrightarrow{u}+\overrightarrow{v})$.
+choices:
+  - $-\overrightarrow{u}-9\overrightarrow{v}$
+  - $-\overrightarrow{u}-3\overrightarrow{v}$
+  - $5\overrightarrow{u}-9\overrightarrow{v}$
+answers:
+  - 1
+explanation: On développe. On obtient $2\overrightarrow{u}-6\overrightarrow{v}-3\overrightarrow{u}-3\overrightarrow{v} = -\overrightarrow{u}-9\overrightarrow{v}$.

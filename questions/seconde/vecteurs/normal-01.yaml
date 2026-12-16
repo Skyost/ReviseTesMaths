@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Simplifier $\overrightarrow{AB}+\overrightarrow{CD}+\overrightarrow{BC}+\overrightarrow{DE}$.
+choices:
+  - $\overrightarrow{AE}$
+  - $\overrightarrow{EA}$
+  - $\overrightarrow{AD}$
+answers:
+  - 1
+explanation: On change l'ordre des termes pour appliquer la relation de Chasles. On obtient $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DE} = \overrightarrow{AE}$.

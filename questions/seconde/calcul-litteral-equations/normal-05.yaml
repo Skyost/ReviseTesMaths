@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Résoudre dans $\mathbb{R}$ l'équation $5x^2 = 20x$.
+choices:
+  - $0$
+  - $4$
+  - $-4$
+  - $5$
+answers:
+  - 1
+  - 2
+explanation: On se ramène à une équation produit nul. On a $5x^2-20x = 0$, soit $5x(x-4) = 0$. Ainsi, $\mathcal{S} = \{0\,;4\}$.

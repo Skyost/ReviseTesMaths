@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Donner l'ensemble des solutions réelles de $\frac{2x-1}{3}\ge x+4$.
+choices:
+  - $]-\infty \,;-13]$
+  - $[-13\,;+\infty [$
+  - $]-\infty \,;13]$
+answers:
+  - 1
+explanation: En multipliant par $3$, on obtient $2x-1\ge 3x+12$, soit $-x\ge 13$. Ainsi, $x\le -13$.

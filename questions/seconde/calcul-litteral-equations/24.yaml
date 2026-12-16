@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Déterminer les solutions réelles de $x^2 = 11$.
+choices:
+  - $-\sqrt{11}$
+  - $\sqrt{11}$
+  - $11$
+  - $-11$
+answers:
+  - 1
+  - 2

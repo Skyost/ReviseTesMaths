@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Deux vecteurs du plan sont colinéaires si et seulement si leur déterminant est …
+fillBlank: true
+choices:
+  - nul
+  - positif
+  - égal à $1$
+answers:
+  - 1

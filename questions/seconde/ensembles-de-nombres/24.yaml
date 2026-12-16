@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Résoudre dans $\mathbb{R}$ l'inéquation $-2x\ge 6$.
+choices:
+  - $]-\infty \,;-3]$
+  - $[-3\,;+\infty [$
+  - $]-\infty \,;3]$
+answers:
+  - 1

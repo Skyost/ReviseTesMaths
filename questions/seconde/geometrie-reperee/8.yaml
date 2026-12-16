@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter la première coordonnée du vecteur $\overrightarrow{AB}$ lorsque $A(x_A\,;y_A)$ et $B(x_B\,;y_B)$. On a $\overrightarrow{AB}(\dots\,;y_B-y_A)$.
+fillBlank: true
+choices:
+  - $x_B-x_A$
+  - $x_A-x_B$
+  - $x_A+x_B$
+answers:
+  - 1

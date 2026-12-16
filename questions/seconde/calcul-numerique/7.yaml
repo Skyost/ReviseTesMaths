@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $\frac{7}{12}\div \frac{14}{3}$.
+choices:
+  - $\frac{1}{8}$
+  - $8$
+  - $\frac{49}{18}$
+answers:
+  - 1

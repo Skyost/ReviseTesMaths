@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Quel est le plus grand carré parfait qui divise $72$ ?
+answer: '36'

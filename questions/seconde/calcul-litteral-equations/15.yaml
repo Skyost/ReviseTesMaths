@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier $\frac{6x^2}{3x}$ pour $x\ne 0$.
+choices:
+  - $2x$
+  - $2$
+  - $3x$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Traduire $x\in]-\infty \,;4]$ par une inégalité.
+choices:
+  - $x\le 4$
+  - $x<4$
+  - $x\ge 4$
+answers:
+  - 1

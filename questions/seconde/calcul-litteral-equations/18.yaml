@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un quotient de deux nombres réels est nul si son numérateur est nul et son dénominateur est …
+fillBlank: true
+choices:
+  - non nul
+  - nul lui aussi
+  - strictement positif uniquement
+answers:
+  - 1

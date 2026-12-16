@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quand dit-on qu'une base est orthogonale ?
+choices:
+  - Lorsque les directions des deux vecteurs sont perpendiculaires
+  - Lorsque les deux vecteurs sont de même norme uniquement
+  - Lorsque les deux vecteurs ont la même direction
+answers:
+  - 1

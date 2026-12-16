@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Développer et réduire $(x-5)^2$.
+choices:
+  - $x^2-10x+25$
+  - $x^2-25$
+  - $x^2-5x+25$
+answers:
+  - 1

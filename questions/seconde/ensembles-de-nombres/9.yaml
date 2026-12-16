@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{D}\subset\dots\subset\mathbb{R}$.
+fillBlank: true
+choices:
+  - $\mathbb{Q}$
+  - $\mathbb{N}$
+  - $\mathbb{Z}$
+answers:
+  - 1

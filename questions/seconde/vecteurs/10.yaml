@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter la relation de Chasles $\overrightarrow{AB}+\overrightarrow{BC} = \dots$
+fillBlank: true
+choices:
+  - $\overrightarrow{AC}$
+  - $\overrightarrow{CA}$
+  - $\overrightarrow{BA}$
+answers:
+  - 1

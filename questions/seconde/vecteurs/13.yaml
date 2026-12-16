@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le vecteur opposé à $\overrightarrow{RS}$ ?
+choices:
+  - $\overrightarrow{SR}$
+  - $\overrightarrow{RS}$
+  - $\overrightarrow{SS}$
+answers:
+  - 1

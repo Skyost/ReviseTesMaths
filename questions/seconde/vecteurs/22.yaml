@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Soit $\overrightarrow{u}$ un vecteur de norme $6$. Associer chaque vecteur à sa norme.
+associations:
+  $-\overrightarrow{u}$: $6$
+  $2\overrightarrow{u}$: $12$
+  $-\frac{1}{3}\overrightarrow{u}$: $2$

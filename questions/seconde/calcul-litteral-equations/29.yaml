@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque équation à son ensemble de solutions dans $\mathbb{R}$.
+associations:
+  $x^2 = 0$: $\{0\}$
+  $x^2 = 1$: $\{-1\,;1\}$
+  $x^2 = -1$: $\emptyset$

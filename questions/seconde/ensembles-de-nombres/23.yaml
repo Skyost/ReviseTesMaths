@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner le plus grand entier solution de $2x<9$.
+answer: '4'

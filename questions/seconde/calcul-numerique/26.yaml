@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier $\sqrt{48}$ en écrivant le résultat sous la forme $a\sqrt{b}$ avec $a$ et $b$ entiers positifs et $b$ le plus petit possible.
+choices:
+  - $4\sqrt{3}$
+  - $2\sqrt{12}$
+  - $3\sqrt{4}$
+answers:
+  - 1

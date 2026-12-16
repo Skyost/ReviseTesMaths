@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quels vecteurs ont pour norme $5$ dans une base orthonormée ?
+choices:
+  - $\overrightarrow{u}(3\,;4)$
+  - $\overrightarrow{v}(-5\,;0)$
+  - $\overrightarrow{w}(1\,;4)$
+  - $\overrightarrow{t}(-4\,;-3)$
+answers:
+  - 1
+  - 2
+  - 4

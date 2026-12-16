@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Réduire $5\sqrt{2}-3\sqrt{2}$.
+choices:
+  - $2\sqrt{2}$
+  - $2$
+  - $2\sqrt{0}$
+answers:
+  - 1

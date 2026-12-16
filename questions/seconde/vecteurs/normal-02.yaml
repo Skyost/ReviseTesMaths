@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Simplifier $\overrightarrow{MA}-\overrightarrow{MB}+\overrightarrow{BC}$.
+choices:
+  - $\overrightarrow{BA}+\overrightarrow{BC}$
+  - $\overrightarrow{AC}$
+  - $\overrightarrow{CA}$
+answers:
+  - 1
+explanation: On a $\overrightarrow{MA}-\overrightarrow{MB} = \overrightarrow{BM}+\overrightarrow{MA} = \overrightarrow{BA}$. Il reste donc $\overrightarrow{BA}+\overrightarrow{BC}$.

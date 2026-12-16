@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Développer $(2x-1)(x+3)$.
+choices:
+  - $2x^2+5x-3$
+  - $2x^2+7x-3$
+  - $2x^2+6x-3$
+answers:
+  - 1

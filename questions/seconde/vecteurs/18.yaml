@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Calculer $\Vert -3\overrightarrow{u}\Vert$ sachant que $\Vert \overrightarrow{u}\Vert = 4$.
+answer: '12'

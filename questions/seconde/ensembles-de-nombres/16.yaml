@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'ensemble des réels appartenant à la fois à $I$ et à $J$ est noté …
+fillBlank: true
+choices:
+  - $I\cap J$
+  - $I\cup J$
+  - $I\subset J$
+answers:
+  - 1

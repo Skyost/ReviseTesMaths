@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $ABCD$ un parallélogramme de centre $O$. Simplifier $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}$.
+choices:
+  - $\overrightarrow{0}$
+  - $\overrightarrow{AC}$
+  - $\overrightarrow{BD}$
+answers:
+  - 1
+explanation: Le point $O$ est le milieu de chacune des diagonales. On a $\overrightarrow{OA}+\overrightarrow{OC} = \overrightarrow{0}$ et $\overrightarrow{OB}+\overrightarrow{OD} = \overrightarrow{0}$. La somme est donc nulle.

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Pour former une base du plan, deux vecteurs doivent être …
+fillBlank: true
+choices:
+  - non colinéaires
+  - opposés
+  - égaux
+answers:
+  - 1

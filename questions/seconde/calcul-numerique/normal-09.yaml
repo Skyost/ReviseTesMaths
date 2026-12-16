@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $a$ un réel strictement positif. Simplifier $\frac{(a^{-2}\times a^5)^2}{a^{-1}}$.
+choices:
+  - $a^7$
+  - $a^5$
+  - $a^{-6}$
+answers:
+  - 1
+explanation: Au numérateur, on a $(a^{-2+5})^2 = (a^3)^2 = a^6$. On soustrait ensuite l'exposant du dénominateur. On obtient $a^{6-(-1)} = a^7$.

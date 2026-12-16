@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Les points $A$ et $B$ ont pour abscisses $4$ et $9$. Calculer l'abscisse du milieu de $[AB]$.
+answer: 6,5

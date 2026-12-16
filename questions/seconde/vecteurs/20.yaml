@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Réduire $5\overrightarrow{u}-8\overrightarrow{u}$.
+choices:
+  - $-3\overrightarrow{u}$
+  - $3\overrightarrow{u}$
+  - $13\overrightarrow{u}$
+answers:
+  - 1

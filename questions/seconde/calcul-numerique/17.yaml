@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles expressions sont égales à $\frac{1}{9}$ ?
+choices:
+  - $3^{-2}$
+  - $9^{-1}$
+  - $-3^2$
+  - $(-3)^2$
+answers:
+  - 1
+  - 2

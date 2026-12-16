@@ -1,0 +1,11 @@
+category: normal
+type: choice
+text: À quel plus petit ensemble usuel appartient le nombre $A = \frac{\sqrt{81}-12}{8}$ ?
+choices:
+  - $\mathbb{D}$
+  - $\mathbb{Z}$
+  - $\mathbb{Q}$
+  - $\mathbb{N}$
+answers:
+  - 1
+explanation: On a $A = \frac{9-12}{8} = -\frac{3}{8} = -0{,}375$. Ce nombre est décimal et n'est pas entier.

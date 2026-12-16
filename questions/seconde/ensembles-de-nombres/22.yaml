@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Résoudre l'inéquation $x+4\le 7$.
+choices:
+  - $]-\infty \,;3]$
+  - $[3\,;+\infty [$
+  - $]-\infty \,;11]$
+answers:
+  - 1

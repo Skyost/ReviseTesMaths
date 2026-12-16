@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $I$ le milieu de $[AB]$ et $M$ un point du plan. Simplifier $\overrightarrow{MA}+\overrightarrow{MB}$.
+choices:
+  - $2\overrightarrow{MI}$
+  - $\overrightarrow{AB}$
+  - $2\overrightarrow{IM}$
+answers:
+  - 1
+explanation: D'après la relation de Chasles, la somme vaut $\overrightarrow{MI}+\overrightarrow{IA}+\overrightarrow{MI}+\overrightarrow{IB}$. Comme $I$ est le milieu de $[AB]$, $\overrightarrow{IA}+\overrightarrow{IB} = \overrightarrow{0}$. Il reste $2\overrightarrow{MI}$.

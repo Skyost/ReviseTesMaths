@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Écrire $2^4\times 3^4$ sous la forme d'une seule puissance.
+choices:
+  - $6^4$
+  - $6^8$
+  - $5^4$
+answers:
+  - 1

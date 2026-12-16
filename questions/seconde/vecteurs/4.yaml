@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le sens du vecteur $\overrightarrow{MN}$ lorsque $M\ne N$ ?
+choices:
+  - De $M$ vers $N$
+  - De $N$ vers $M$
+  - Du milieu de $[MN]$ vers $M$
+answers:
+  - 1

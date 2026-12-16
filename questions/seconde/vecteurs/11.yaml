@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier $\overrightarrow{MN}+\overrightarrow{NM}$.
+choices:
+  - $\overrightarrow{0}$
+  - $2\overrightarrow{MN}$
+  - $\overrightarrow{NM}$
+answers:
+  - 1

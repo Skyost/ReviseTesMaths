@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le symbole $\mathbb{N}$ désigne l'ensemble des …
+fillBlank: true
+choices:
+  - entiers naturels
+  - entiers relatifs
+  - nombres rationnels
+answers:
+  - 1

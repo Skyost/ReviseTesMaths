@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Tout repère orthogonal est orthonormé.
+answer: false
+explanation: Les vecteurs de la base peuvent avoir des normes différentes.

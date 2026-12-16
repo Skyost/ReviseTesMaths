@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Qu'appelle-t-on racine carrée d'un nombre réel positif $a$ ?
+choices:
+  - Le nombre positif dont le carré vaut $a$
+  - Le nombre dont le double vaut $a$
+  - Les deux solutions de $x^2 = a$ dans tous les cas
+answers:
+  - 1

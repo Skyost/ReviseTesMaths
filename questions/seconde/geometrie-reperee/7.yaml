@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans une base du plan, quelles sont les coordonnées du vecteur nul ?
+choices:
+  - $(0\,;0)$
+  - $(1\,;1)$
+  - $(1\,;0)$
+answers:
+  - 1

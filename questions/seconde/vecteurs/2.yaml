@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles sont les caractéristiques d'un vecteur non nul ?
+choices:
+  - Sa direction
+  - Son sens
+  - Sa norme
+  - Son point de départ imposé
+answers:
+  - 1
+  - 2
+  - 3

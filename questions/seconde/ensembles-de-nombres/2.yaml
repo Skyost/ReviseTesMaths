@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces nombres, lesquels sont des entiers naturels ?
+choices:
+  - $0$
+  - $\sqrt{25}$
+  - $-2$
+  - $\frac{1}{3}$
+answers:
+  - 1
+  - 2

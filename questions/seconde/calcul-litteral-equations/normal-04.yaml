@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Résoudre dans $\mathbb{R}$ l'équation $\frac{2x-1}{3} = \frac{x+4}{2}$.
+answer: '14'
+explanation: On multiplie les deux membres par $6$. On a $2(2x-1) = 3(x+4)$, soit $4x-2 = 3x+12$. Ainsi, $\mathcal{S} = \{14\}$.

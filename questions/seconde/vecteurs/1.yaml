@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle transformation est associée au déplacement représenté par $\overrightarrow{AB}$ ?
+choices:
+  - La translation qui transforme $A$ en $B$
+  - La translation qui transforme $B$ en $A$ si $A\ne B$
+  - La symétrie de centre $A$
+answers:
+  - 1

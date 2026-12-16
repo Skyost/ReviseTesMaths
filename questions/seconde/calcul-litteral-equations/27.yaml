@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: L'équation $\frac{x-1}{x-1} = 0$ admet $1$ pour solution.
+answer: false
+explanation: Le réel $1$ annule le dénominateur. C'est une valeur interdite.

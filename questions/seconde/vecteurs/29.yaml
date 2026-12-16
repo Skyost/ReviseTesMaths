@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CA}$.
+choices:
+  - $\overrightarrow{0}$
+  - $\overrightarrow{AC}$
+  - $2\overrightarrow{AB}$
+answers:
+  - 1

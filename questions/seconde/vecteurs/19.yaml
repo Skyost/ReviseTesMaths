@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels vecteurs ont le même sens que $\overrightarrow{u}$, supposé non nul ?
+choices:
+  - $2\overrightarrow{u}$
+  - $0{,}5\overrightarrow{u}$
+  - $-3\overrightarrow{u}$
+  - $-\overrightarrow{u}$
+answers:
+  - 1
+  - 2

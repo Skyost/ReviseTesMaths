@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: On considère $A(-1\,;2)$, $B(3\,;5)$, $C(2\,;-3)$ et $D(8\,;1)$. Les droites $(AB)$ et $(CD)$ sont-elles parallèles ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: Les vecteurs $\overrightarrow{AB}(4\,;3)$ et $\overrightarrow{CD}(6\,;4)$ ont pour déterminant $4\times 4-6\times 3 = -2$. Ils ne sont pas colinéaires. Les droites ne sont donc pas parallèles.

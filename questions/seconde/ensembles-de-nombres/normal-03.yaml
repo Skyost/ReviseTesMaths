@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soient $I = ]-\infty \,;2[$ et $J = ]2\,;+\infty [$. Donner une autre écriture de $I\cup J$.
+choices:
+  - $\mathbb{R}\setminus\{2\}$
+  - $\mathbb{R}$
+  - $\{2\}$
+answers:
+  - 1
+explanation: La réunion contient tous les réels strictement inférieurs à $2$ et tous ceux strictement supérieurs à $2$. Seul le réel $2$ est exclu.

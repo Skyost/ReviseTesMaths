@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Par définition, $\overrightarrow{u}-\overrightarrow{v} = \overrightarrow{u}+\dots$
+fillBlank: true
+choices:
+  - $(-\overrightarrow{v})$
+  - $\overrightarrow{v}$
+  - $(-\overrightarrow{u})$
+answers:
+  - 1

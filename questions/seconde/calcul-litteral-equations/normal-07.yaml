@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Résoudre $\frac{x^2-25}{x-5} = 0$ dans $\mathbb{R}$.
+choices:
+  - $-5$
+  - $5$
+  - $0$
+answers:
+  - 1
+explanation: La valeur $5$ est interdite. Le numérateur s'annule pour $x = -5$ ou $x = 5$. On ne garde donc que $-5$ et $\mathcal{S} = \{-5\}$.

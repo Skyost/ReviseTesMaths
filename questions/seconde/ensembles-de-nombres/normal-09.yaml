@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Sur une droite graduée, quelles sont les abscisses des points situés à une distance de $3{,}5$ du point d'abscisse $-2$ ?
+choices:
+  - $-5{,}5$
+  - $1{,}5$
+  - $-1{,}5$
+  - $5{,}5$
+answers:
+  - 1
+  - 2
+explanation: On cherche les réels $x$ tels que $\vert x+2\vert = 3{,}5$. Les deux abscisses sont $-2-3{,}5 = -5{,}5$ et $-2+3{,}5 = 1{,}5$.

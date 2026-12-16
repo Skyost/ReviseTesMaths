@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner l'ensemble des solutions de $2x+5 = 2x-1$.
+choices:
+  - $\emptyset$
+  - $\{0\}$
+  - $\mathbb{R}$
+answers:
+  - 1

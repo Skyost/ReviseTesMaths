@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Calculer $\sqrt{(-{{randint(2, 12)}})^2}$.
+answer: '{{mustaches[0]}}'

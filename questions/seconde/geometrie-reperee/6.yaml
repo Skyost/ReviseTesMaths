@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $\overrightarrow{u} = 3\overrightarrow{i}-2\overrightarrow{j}$, donner les coordonnées de $\overrightarrow{u}$ dans la base $(\overrightarrow{i}\,;\overrightarrow{j})$.
+choices:
+  - $(3\,;-2)$
+  - $(-2\,;3)$
+  - $(3\,;2)$
+answers:
+  - 1

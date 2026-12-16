@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Écrire sous forme d'intervalle l'ensemble des réels $x$ tels que $\vert x\vert\le 2$.
+choices:
+  - $[-2\,;2]$
+  - $]-2\,;2[$
+  - $[0\,;2]$
+answers:
+  - 1

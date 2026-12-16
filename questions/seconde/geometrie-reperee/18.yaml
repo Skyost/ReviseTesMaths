@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque vecteur à ses coordonnées sachant que $\overrightarrow{u}(2\,;3)$ et $\overrightarrow{v}(-1\,;1)$.
+associations:
+  $\overrightarrow{u}+\overrightarrow{v}$: $(1\,;4)$
+  $\overrightarrow{u}-\overrightarrow{v}$: $(3\,;2)$
+  $2\overrightarrow{u}$: $(4\,;6)$

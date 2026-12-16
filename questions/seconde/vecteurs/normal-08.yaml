@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soient $A$, $B$ et $C$ trois points non alignés. On définit $D$ par $\overrightarrow{AD} = \overrightarrow{AB}+\overrightarrow{AC}$. Quel quadrilatère est un parallélogramme ?
+choices:
+  - $ABDC$
+  - $ABCD$
+  - $ADBC$
+answers:
+  - 1
+explanation: On a $\overrightarrow{BD} = \overrightarrow{BA}+\overrightarrow{AD} = \overrightarrow{AC}$. Les côtés opposés $[BD]$ et $[AC]$ du quadrilatère $ABDC$ correspondent à deux vecteurs égaux.

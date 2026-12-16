@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Les points $A$, $B$, $C$ et $D$ sont distincts et $\overrightarrow{AB} = 3\overrightarrow{CD}$. Quelle est la position relative de $(AB)$ et de $(CD)$ ?
+choices:
+  - Elles sont parallèles, éventuellement confondues.
+  - Elles sont perpendiculaires.
+  - Elles sont sécantes en un unique point.
+answers:
+  - 1

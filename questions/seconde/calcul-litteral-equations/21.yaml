@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: L'ensemble des solutions de $3(x-1) = 3x-3$ est $\mathbb{R}$.
+answer: true

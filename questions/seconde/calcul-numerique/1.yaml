@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner le plus petit dénominateur commun à $\frac{5}{12}$ et $\frac{7}{18}$.
+answer: '36'

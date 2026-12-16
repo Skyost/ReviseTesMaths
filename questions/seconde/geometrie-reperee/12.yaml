@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le point $I$ est le milieu du segment $[AB]$. On a $A(-3\,;1)$ et $B(7\,;5)$. Donner les coordonnées de $I$.
+choices:
+  - $(2\,;3)$
+  - $(4\,;6)$
+  - $(5\,;2)$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Deux vecteurs dont l'un est le produit de l'autre par un nombre réel sont …
+fillBlank: true
+choices:
+  - colinéaires
+  - nécessairement égaux
+  - nécessairement opposés
+answers:
+  - 1

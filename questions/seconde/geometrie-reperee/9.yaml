@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soient $A(2\,;-3)$ et $B(-1\,;5)$. Donner les coordonnées de $\overrightarrow{AB}$.
+choices:
+  - $(-3\,;8)$
+  - $(3\,;-8)$
+  - $(1\,;2)$
+answers:
+  - 1

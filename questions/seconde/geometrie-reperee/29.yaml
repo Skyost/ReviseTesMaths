@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Lesquels de ces vecteurs sont colinéaires au vecteur de coordonnées $(2\,;5)$ ?
+choices:
+  - $(4\,;10)$
+  - $(-2\,;-5)$
+  - $(5\,;2)$
+  - $(0\,;0)$
+answers:
+  - 1
+  - 2
+  - 4

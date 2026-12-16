@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces nombres, lesquels sont irrationnels ?
+choices:
+  - $\sqrt{3}$
+  - $\pi$
+  - $\sqrt{9}$
+  - $\frac{22}{7}$
+answers:
+  - 1
+  - 2

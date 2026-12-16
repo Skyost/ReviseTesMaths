@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on un réel qui n'est pas rationnel ?
+choices:
+  - Un nombre irrationnel
+  - Un entier relatif
+  - Un décimal
+answers:
+  - 1

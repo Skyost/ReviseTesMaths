@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Dans un triangle $ABC$, les points $M$ et $N$ vérifient $\overrightarrow{AM} = 3\overrightarrow{AB}$ et $\overrightarrow{AN} = 3\overrightarrow{AC}$. Quelles affirmations sont vraies ?
+choices:
+  - $\overrightarrow{MN} = 3\overrightarrow{BC}$
+  - $(MN)\parallel(BC)$
+  - $\overrightarrow{MN} = 3\overrightarrow{CB}$
+  - $MN = BC$
+answers:
+  - 1
+  - 2
+explanation: On a $\overrightarrow{MN} = -3\overrightarrow{AB}+3\overrightarrow{AC} = 3(\overrightarrow{BA}+\overrightarrow{AC}) = 3\overrightarrow{BC}$. Les vecteurs sont colinéaires et les droites sont donc parallèles.

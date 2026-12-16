@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles expressions sont égales à $4x^2-9$ pour tout réel $x$ ?
+choices:
+  - $(2x-3)(2x+3)$
+  - $(2x)^2-3^2$
+  - $(2x-3)^2$
+  - $4(x^2-9)$
+answers:
+  - 1
+  - 2

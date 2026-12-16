@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels nombres appartiennent à l'intervalle $[-2\,;3[$ ?
+choices:
+  - $-2$
+  - $2{,}9$
+  - $3$
+  - $-2{,}1$
+answers:
+  - 1
+  - 2

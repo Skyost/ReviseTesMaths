@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $a<b$, quelle inégalité obtient-on en multipliant par $-3$ ?
+choices:
+  - $-3a>-3b$
+  - $-3a<-3b$
+  - $3a>3b$
+answers:
+  - 1

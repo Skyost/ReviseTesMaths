@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $3^5\times 3^{-2} = 3^{\dots}$.
+fillBlank: true
+choices:
+  - $3$
+  - $-10$
+  - $7$
+answers:
+  - 1

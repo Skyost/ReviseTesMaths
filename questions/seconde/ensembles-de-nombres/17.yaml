@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Déterminer $[1\,;6]\cap[4\,;8]$.
+choices:
+  - $[4\,;6]$
+  - $[1\,;8]$
+  - $[1\,;4]$
+answers:
+  - 1

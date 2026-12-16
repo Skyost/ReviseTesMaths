@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Résoudre dans $\mathbb{R}$ l'équation $(x+1)^2 = 0$.
+choices:
+  - $-1$
+  - $1$
+  - $0$
+answers:
+  - 1

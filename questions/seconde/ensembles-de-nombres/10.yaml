@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner le plus petit des ensembles usuels auquel appartient $\frac{-14}{7}$.
+choices:
+  - $\mathbb{Z}$
+  - $\mathbb{N}$
+  - $\mathbb{D}$
+answers:
+  - 1

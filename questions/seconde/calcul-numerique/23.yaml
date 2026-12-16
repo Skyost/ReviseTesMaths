@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Pour tous réels positifs $a$ et $b$, $\sqrt{a}\times \sqrt{b} = \sqrt{ab}$.
+answer: true

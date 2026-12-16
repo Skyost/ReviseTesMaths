@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel vecteur représente un déplacement nul ?
+choices:
+  - $\overrightarrow{AA}$
+  - $\overrightarrow{AB}\text{ avec } A\ne B$
+  - $\overrightarrow{BA}\text{ avec } A\ne B$
+answers:
+  - 1

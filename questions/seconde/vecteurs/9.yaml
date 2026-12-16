@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: $ABCD$ est un parallélogramme. Quel vecteur est égal à $\overrightarrow{AB}$ ?
+choices:
+  - $\overrightarrow{DC}$
+  - $\overrightarrow{CD}$
+  - $\overrightarrow{AD}$
+answers:
+  - 1

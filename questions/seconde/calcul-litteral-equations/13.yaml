@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Pour tout réel $x$, $(x+\sqrt{2})^2 = x^2+2$.
+answer: false
+explanation: Le double produit $2\sqrt{2}x$ a été oublié.

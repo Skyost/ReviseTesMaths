@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On donne $\overrightarrow{u}(x\,;y)$ et $\overrightarrow{v}(x'\,;y')$. Quelle est l'expression de $\det(\overrightarrow{u}\,;\overrightarrow{v})$ ?
+choices:
+  - $xy'-x'y$
+  - $xx'-yy'$
+  - $xy'+x'y$
+answers:
+  - 1

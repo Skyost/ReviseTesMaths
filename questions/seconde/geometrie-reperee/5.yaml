@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans le repère $(O\,;\overrightarrow{i}\,;\overrightarrow{j})$, les coordonnées du point $M$ sont celles du vecteur …
+choices:
+  - $\overrightarrow{OM}$
+  - $\overrightarrow{MO}$
+  - $\overrightarrow{MM}$
+answers:
+  - 1

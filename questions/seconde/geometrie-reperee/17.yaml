@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On a $\overrightarrow{v}(2\,;-5)$. Donner les coordonnées de $-3\overrightarrow{v}$.
+choices:
+  - $(-6\,;15)$
+  - $(-6\,;-15)$
+  - $(6\,;-15)$
+answers:
+  - 1

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner le centre de l'intervalle $[2\,;10]$.
+answer: '6'

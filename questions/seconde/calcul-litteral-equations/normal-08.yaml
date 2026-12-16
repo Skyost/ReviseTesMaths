@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Résoudre dans $\mathbb{R}$ l'équation $\frac{(3x+1)(x-1)}{x^2-25} = 0$.
+choices:
+  - $-\frac{1}{3}$
+  - $1$
+  - $-5$
+  - $5$
+answers:
+  - 1
+  - 2
+explanation: Les valeurs interdites sont $-5$ et $5$. Pour les autres réels, on résout $(3x+1)(x-1) = 0$. Les deux solutions $-\frac{1}{3}$ et $1$ conviennent.

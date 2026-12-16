@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Écrire $E = \sqrt{180}-2\sqrt{20}+\sqrt{45}$ sous la forme $a\sqrt{5}$. Donner la valeur de $a$.
+answer: '5'
+explanation: On a $\sqrt{180} = 6\sqrt{5}$, $\sqrt{20} = 2\sqrt{5}$ et $\sqrt{45} = 3\sqrt{5}$. Ainsi, $E = (6-4+3)\sqrt{5} = 5\sqrt{5}$.

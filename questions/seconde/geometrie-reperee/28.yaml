@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Les vecteurs de coordonnées $(1\,;2)$ et $(2\,;1)$ sont colinéaires.
+answer: false
+explanation: Leur déterminant vaut $1\times 1-2\times 2 = -3$. Il est non nul.

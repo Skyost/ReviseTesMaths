@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux vecteurs de même direction et de même norme sont nécessairement égaux.
+answer: false
+explanation: Ils peuvent être de sens opposés, comme $\overrightarrow{AB}$ et $\overrightarrow{BA}$ lorsque $A\ne B$.

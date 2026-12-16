@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: L'intersection de $[0\,;2[$ et de $[2\,;4]$ est vide.
+answer: true

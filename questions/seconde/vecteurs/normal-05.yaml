@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On considère un segment $[AB]$ de longueur $8$ cm et le point $M$ tel que $\overrightarrow{AM} = -\frac{3}{4}\overrightarrow{AB}$. Calculer $BM$ en cm.
+answer: '14'
+explanation: On a $AM = \frac{3}{4}\times 8 = 6$ cm. Les vecteurs $\overrightarrow{AM}$ et $\overrightarrow{AB}$ sont de sens opposés. Le point $A$ est donc entre $M$ et $B$, d'où $BM = 6+8 = 14$ cm.

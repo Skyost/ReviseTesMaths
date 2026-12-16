@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque intervalle à l'un de ses éléments parmi les nombres proposés.
+associations:
+  $]-\infty \,;-1[$: $-2$
+  $[-1\,;1]$: $0$
+  $]1\,;+\infty [$: $3$

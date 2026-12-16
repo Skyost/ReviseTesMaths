@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier la fraction $\frac{84}{126}$ pour la rendre irréductible.
+choices:
+  - $\frac{2}{3}$
+  - $\frac{4}{6}$
+  - $\frac{7}{9}$
+answers:
+  - 1

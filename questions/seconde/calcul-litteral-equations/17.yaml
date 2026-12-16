@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les valeurs interdites de $\frac{1}{x^2-16}$ ?
+choices:
+  - $-4$
+  - $4$
+  - $0$
+  - $16$
+answers:
+  - 1
+  - 2

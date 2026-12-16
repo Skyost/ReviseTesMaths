@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Déterminer $]-\infty \,;2]\cup[1\,;+\infty [$.
+choices:
+  - $\mathbb{R}$
+  - $[1\,;2]$
+  - $\emptyset$
+answers:
+  - 1

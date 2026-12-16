@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $\overrightarrow{AB} = \overrightarrow{BC}$, que représente $B$ pour le segment $[AC]$ ?
+choices:
+  - Son milieu
+  - Son extrémité $A$ dans tous les cas
+  - Un point toujours extérieur à $[AC]$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Donner l'écriture scientifique de $D = \frac{6\times 10^4\times 8\times 10^{-7}}{3\times 10^2}$.
+choices:
+  - $1{,}6\times 10^{-4}$
+  - $1{,}6\times 10^{-5}$
+  - $16\times 10^{-3}$
+answers:
+  - 1
+explanation: On a $D = \frac{6\times 8}{3}\times 10^{4-7-2} = 16\times 10^{-5}$. En écriture scientifique, $D = 1{,}6\times 10^{-4}$.

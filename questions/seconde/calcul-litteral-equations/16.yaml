@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Donner la valeur interdite de l'expression $\frac{2x+1}{x- {{randint(2, 9)}} }$.
+answer: '{{mustaches[0]}}'

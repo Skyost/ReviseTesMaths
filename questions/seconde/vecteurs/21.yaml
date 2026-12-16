@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $I$ est le milieu de $[AB]$, donner $\overrightarrow{AI}$ en fonction de $\overrightarrow{AB}$.
+choices:
+  - $\frac{1}{2}\overrightarrow{AB}$
+  - $2\overrightarrow{AB}$
+  - $-\frac{1}{2}\overrightarrow{AB}$
+answers:
+  - 1

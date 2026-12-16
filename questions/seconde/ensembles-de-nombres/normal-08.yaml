@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Écrire à l'aide d'une valeur absolue la condition $x\in[-7\,;1]$.
+choices:
+  - $\vert x+3\vert\le 4$
+  - $\vert x-3\vert\le 4$
+  - $\vert x+4\vert\le 3$
+answers:
+  - 1
+explanation: Le centre de l'intervalle est $\frac{-7+1}{2} = -3$ et son rayon est $4$. La condition s'écrit $\vert x-(-3)\vert\le 4$, soit $\vert x+3\vert\le 4$.

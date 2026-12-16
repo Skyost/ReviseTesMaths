@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Pour tous vecteurs $\overrightarrow{u}$ et $\overrightarrow{v}$, on a $\overrightarrow{u}+\overrightarrow{v} = \overrightarrow{v}+\overrightarrow{u}$.
+answer: true

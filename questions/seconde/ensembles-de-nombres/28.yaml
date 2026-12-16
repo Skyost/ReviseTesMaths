@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les solutions de $\vert x\vert = 3$ ?
+choices:
+  - $-3$
+  - $3$
+  - $0$
+  - $9$
+answers:
+  - 1
+  - 2

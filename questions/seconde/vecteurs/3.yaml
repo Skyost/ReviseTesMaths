@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si $A\ne B$, la direction de $\overrightarrow{AB}$ est celle de …
+fillBlank: true
+choices:
+  - la droite $(AB)$
+  - la médiatrice de $[AB]$
+  - toute droite perpendiculaire à $(AB)$
+answers:
+  - 1

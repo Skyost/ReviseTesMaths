@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soit $x\ne -3$. Simplifier $\frac{x^2-9}{x+3}$.
+choices:
+  - $x-3$
+  - $x+3$
+  - $x^2-3$
+answers:
+  - 1

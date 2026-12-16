@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $-\frac{3}{7}\times \frac{14}{9}$.
+choices:
+  - $-\frac{2}{3}$
+  - $\frac{2}{3}$
+  - $-\frac{3}{2}$
+answers:
+  - 1

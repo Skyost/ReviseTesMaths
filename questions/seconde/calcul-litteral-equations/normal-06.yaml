@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Déterminer les solutions réelles de $(2x-1)^2 = 9$.
+choices:
+  - $-1$
+  - $2$
+  - $-2$
+  - $1$
+answers:
+  - 1
+  - 2
+explanation: On a $2x-1 = -3$ ou $2x-1 = 3$. On obtient $2x = -2$ ou $2x = 4$, d'où $\mathcal{S} = \{-1\,;2\}$.

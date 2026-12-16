@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Tout nombre rationnel est décimal.
+answer: false
+explanation: Le nombre $\frac{1}{3}$ est rationnel mais son écriture décimale est illimitée et périodique.

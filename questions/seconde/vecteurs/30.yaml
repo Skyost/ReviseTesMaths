@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On a $\overrightarrow{u} = -4\overrightarrow{v}$ et $\overrightarrow{v}\ne \overrightarrow{0}$. Déterminer $k$ tel que $\overrightarrow{v} = k\overrightarrow{u}$.
+answer: -0,25

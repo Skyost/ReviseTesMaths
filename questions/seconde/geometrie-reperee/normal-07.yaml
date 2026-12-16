@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Les points $A(2\,;-1)$, $B(5\,;3)$ et $C(11\,;11)$ sont-ils alignés ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1
+explanation: On a $\overrightarrow{AB}(3\,;4)$ et $\overrightarrow{AC}(9\,;12)$. Leur déterminant vaut $3\times 12-9\times 4 = 0$. Les vecteurs sont colinéaires, donc les trois points sont alignés.

@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Pour $a\ne 0$, on a $a^0 = 1$.
+answer: true

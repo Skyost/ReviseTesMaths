@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Dans un repère, on donne $A(-2\,;5)$ et $I(3\,;-1)$. Déterminer les coordonnées du symétrique $B$ de $A$ par rapport à $I$.
+choices:
+  - $(8\,;-7)$
+  - $(5\,;-6)$
+  - $(4\,;3)$
+answers:
+  - 1
+explanation: Le point $I$ est le milieu de $[AB]$. Donc $x_B = 2x_I-x_A = 8$ et $y_B = 2y_I-y_A = -7$.

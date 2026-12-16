@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si $\overrightarrow{AC} = -2\overrightarrow{AB}$ avec $A\ne B$, que peut-on affirmer ?
+choices:
+  - Les points $A$, $B$ et $C$ sont alignés.
+  - $A$ est entre $B$ et $C$.
+  - $B$ est le milieu de $[AC]$.
+answers:
+  - 1
+  - 2

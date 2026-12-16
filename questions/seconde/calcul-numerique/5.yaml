@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Diviser par un nombre non nul revient à multiplier par son …
+fillBlank: true
+choices:
+  - inverse
+  - opposé
+  - carré
+answers:
+  - 1

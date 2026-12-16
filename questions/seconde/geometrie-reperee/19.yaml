@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans une base orthonormée, quelle est la norme du vecteur $\overrightarrow{u}(x\,;y)$ ?
+choices:
+  - $\sqrt{x^2+y^2}$
+  - $x^2+y^2$
+  - $\sqrt{x+y}$
+answers:
+  - 1

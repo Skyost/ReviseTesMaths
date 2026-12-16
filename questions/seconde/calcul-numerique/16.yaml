@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le signe de $(-5)^{-7}$ ?
+choices:
+  - Strictement négatif
+  - Strictement positif
+  - Nul
+answers:
+  - 1

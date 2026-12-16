@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans le parallélogramme $ABCD$, quel vecteur est égal à $\overrightarrow{AB}+\overrightarrow{AD}$ ?
+choices:
+  - $\overrightarrow{AC}$
+  - $\overrightarrow{BD}$
+  - $\overrightarrow{CA}$
+answers:
+  - 1

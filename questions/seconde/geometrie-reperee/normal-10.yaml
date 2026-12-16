@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soient $A(1\,;-2)$ et $B(7\,;4)$. Le point $M$ vérifie $\overrightarrow{AM} = \frac{2}{3}\overrightarrow{AB}$. Donner les coordonnées de $M$.
+choices:
+  - $(5\,;2)$
+  - $(4\,;4)$
+  - $(3\,;0)$
+answers:
+  - 1
+explanation: On a $\overrightarrow{AB}(6\,;6)$, donc $\overrightarrow{AM}(4\,;4)$. On ajoute ces coordonnées à celles de $A$. Ainsi, $M(5\,;2)$.
