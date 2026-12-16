@@ -49,13 +49,14 @@ export default defineNuxtConfig({
     defaults: { subsets: ['latin'], styles: ['normal'] },
     families: [
       { name: 'Luckiest Guy', weights: [400], global: true },
+      { name: 'Caveat', weights: [700], global: true },
       { name: 'Nunito', weights: ['200 1000'], global: true }
     ]
   },
   icon: {
     provider: 'none',
     class: 'vue-icon',
-    clientBundle: { scan: true }
+    clientBundle: { scan: { globInclude: ['**/*.{vue,ts}'] } }
   },
   sitemap: { zeroRuntime: true }
 })

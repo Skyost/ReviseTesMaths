@@ -61,7 +61,7 @@ useSeoMeta({ title: 'Quiz de maths du collège au lycée' })
         <h2 id="sortie">
           Bientôt disponible&#8239;!
         </h2>
-        <p>L’appli n’est pas encore disponible sur les stores. En attendant, tu peux suivre les sorties sur GitHub ou explorer le code source.</p>
+        <p>En attendant la sortie sur les stores, tu peux suivre les versions de l’appli sur GitHub ou explorer son code.</p>
         <div class="links">
           <a
             :href="`${site.github}/releases`"
@@ -142,14 +142,20 @@ useSeoMeta({ title: 'Quiz de maths du collège au lycée' })
 }
 
 .download {
-  padding-block: var(--space);
+  padding-block: 3.85rem 4.15rem;
   background: var(--sun);
-  border-block: var(--line);
+  border-top: var(--line);
   text-align: center;
 
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.55rem);
+  }
+
   p {
-    margin: 1rem auto 1.8rem;
-    max-width: 33rem;
+    margin: 1rem auto 1.65rem;
+    max-width: 31rem;
+    font-size: 1.13rem;
+    line-height: 1.45;
     text-wrap: balance;
   }
 }
@@ -163,16 +169,28 @@ useSeoMeta({ title: 'Quiz de maths du collège au lycée' })
 
 .links {
   flex-wrap: wrap;
-  gap: 1.65rem;
+  gap: 1.8rem;
 }
 
 .code {
-  gap: 0.4rem;
+  gap: 0.55rem;
 }
 
 @media (width <= 50rem) {
   .faq {
     grid-template-columns: 1fr;
+  }
+
+  .download {
+    padding-block: 3.1rem 3.3rem;
+
+    p {
+      font-size: 1.04rem;
+    }
+  }
+
+  .links {
+    gap: 1.45rem;
   }
 }
 </style>

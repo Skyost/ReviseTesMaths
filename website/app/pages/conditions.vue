@@ -57,8 +57,8 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
     <p>
       Le site est publié par <a :href="site.contact">{{ site.author }}</a>.
       GitHub, Inc. assure l’hébergement via GitHub Pages, avec Cloudflare pour la diffusion du site et des fichiers de questions.
-      Les polices <a href="/licenses/luckiest-guy.txt">Luckiest Guy</a> et <a href="/licenses/nunito.txt">Nunito</a>
-      et les icônes <a href="/licenses/lucide.txt">Lucide</a> et <a href="/licenses/bootstrap-icons.txt">Bootstrap Icons</a>
+      Les polices <a href="/licenses/luckiest-guy.txt">Luckiest Guy</a>, <a href="/licenses/nunito.txt">Nunito</a> et
+      <a href="/licenses/caveat.txt">Caveat</a> ainsi que les icônes <a href="/licenses/lucide.txt">Lucide</a> et <a href="/licenses/bootstrap-icons.txt">Bootstrap Icons</a>
       sont fournies sous leurs licences respectives.
     </p>
   </article>

@@ -1,112 +1,99 @@
 <script setup lang="ts">
-const screens = [
-  { image: 'niveaux', title: 'Choisis ta classe', alt: 'Sélection de la classe avec 16 chapitres en sixième et 14 en cinquième.' },
-  { image: 'chapitres', title: 'Trouve ton chapitre', alt: 'Liste des chapitres de cinquième avec une pastille verte à côté de Proportionnalité.' },
-  { image: 'choix', title: 'Fais une série', alt: 'Question chronométrée sur la proportionnalité, avec une réponse cochée parmi trois propositions.' },
-  { image: 'bilan', title: 'Découvre ton score', alt: 'Fin de la série avec quatre bonnes réponses sur cinq en 27 secondes.' },
-  { image: 'correction', title: 'Comprends tes erreurs', alt: 'Correction détaillée d’un calcul de réduction de 20 % sur un article à 60 €.' },
-  { image: 'mental', title: 'Calcul mental', alt: 'Choix des opérations, de la taille des nombres, des décimaux, des calculs enchaînés et du chronomètre.' }
-]
+import { screens } from '~/site/screens'
 
-const strip = useTemplateRef('strip')
 const viewer = useTemplateRef('viewer')
-const atStart = ref(true)
-const atEnd = ref(false)
-const current = ref(0)
+const current = ref(1)
 const screen = computed(() => screens[current.value]!)
-
-function updateArrows() {
-  const list = strip.value!
-  atStart.value = list.scrollLeft <= 1
-  atEnd.value = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1
-}
-
-function scroll(direction: number) {
-  const list = strip.value!
-  const [first, second] = list.querySelectorAll('li')
-  list.scrollBy({ left: direction * (second!.offsetLeft - first!.offsetLeft) })
-}
-
-function open(index: number) {
-  current.value = index
-  viewer.value?.showModal()
-}
 
 function change(direction: number) {
   current.value = (current.value + direction + screens.length) % screens.length
 }
 
-onMounted(() => {
-  updateArrows()
-  window.addEventListener('resize', updateArrows)
-})
-onUnmounted(() => window.removeEventListener('resize', updateArrows))
+let start: Touch | undefined
+
+function onTouchStart(event: TouchEvent) {
+  start = event.touches.length === 1 ? event.touches[0] : undefined
+}
+
+function onTouchEnd(event: TouchEvent) {
+  const end = event.changedTouches[0]
+  if (!start || !end) return
+
+  const dx = end.clientX - start.clientX
+  const dy = end.clientY - start.clientY
+  if (Math.abs(dx) > Math.max(50, Math.abs(dy))) change(dx < 0 ? 1 : -1)
+  start = undefined
+}
 </script>
 
 <template>
   <section
     id="captures"
-    class="wrap"
+    class="paper"
     aria-labelledby="galerie"
   >
-    <div class="top">
-      <h2 id="galerie">
-        L’appli en images
-      </h2>
-      <div class="arrows">
-        <button
-          class="round"
-          aria-label="Faire défiler les captures vers la gauche"
-          :disabled="atStart"
-          @click="scroll(-1)"
+    <div class="wrap">
+      <div class="pick">
+        <h2 id="galerie">
+          L’appli en images
+        </h2>
+        <p>Choisis un écran pour l’explorer.</p>
+        <div
+          class="choices"
+          role="group"
+          aria-label="Écrans de l’application"
         >
-          <Icon
-            name="lucide:arrow-left"
-            size="23"
-          />
-        </button>
-        <button
-          class="round"
-          aria-label="Faire défiler les captures vers la droite"
-          :disabled="atEnd"
-          @click="scroll(1)"
-        >
-          <Icon
-            name="lucide:arrow-right"
-            size="23"
-          />
-        </button>
-      </div>
-    </div>
-    <ul
-      ref="strip"
-      @scroll.passive="updateArrows"
-    >
-      <li
-        v-for="(item, index) in screens"
-        :key="item.image"
-      >
-        <a
-          :href="`/images/${item.image}.webp`"
-          aria-haspopup="dialog"
-          :aria-label="`Agrandir la capture «&#8239;${item.title}&#8239;»`"
-          @click.prevent="open(index)"
-        >
-          <img
-            :src="`/images/${item.image}.webp`"
-            :alt="item.alt"
-            loading="lazy"
-            width="1170"
-            height="2412"
+          <button
+            v-for="(item, index) in screens"
+            :key="item.image"
+            :aria-pressed="current === index"
+            @click="current = index"
           >
-          {{ item.title }}
-          <Icon
-            name="lucide:zoom-in"
-            size="17"
-          />
-        </a>
-      </li>
-    </ul>
+            <Icon
+              :name="item.icon"
+              size="24"
+            />
+            {{ item.title }}
+            <Icon
+              name="lucide:chevron-right"
+              size="21"
+            />
+          </button>
+        </div>
+        <div class="arrows switcher">
+          <button
+            class="round"
+            aria-label="Capture précédente"
+            @click="change(-1)"
+          >
+            <Icon
+              name="lucide:arrow-left"
+              size="22"
+            />
+          </button>
+          <b aria-live="polite">
+            {{ screen.title }}
+            <small>{{ current + 1 }} / {{ screens.length }}</small>
+          </b>
+          <button
+            class="round"
+            aria-label="Capture suivante"
+            @click="change(1)"
+          >
+            <Icon
+              name="lucide:arrow-right"
+              size="22"
+            />
+          </button>
+        </div>
+      </div>
+      <GalleryScreen
+        :screen="screen"
+        @zoom="viewer?.showModal()"
+        @touchstart.passive="onTouchStart"
+        @touchend.passive="onTouchEnd"
+      />
+    </div>
     <dialog
       ref="viewer"
       aria-label="Captures d’écran"
@@ -114,7 +101,11 @@ onUnmounted(() => window.removeEventListener('resize', updateArrows))
       @keydown.left.prevent="change(-1)"
       @keydown.right.prevent="change(1)"
     >
-      <div class="viewer">
+      <div
+        class="viewer"
+        @touchstart.passive="onTouchStart"
+        @touchend.passive="onTouchEnd"
+      >
         <button
           aria-label="Fermer la capture"
           class="round close"
@@ -126,7 +117,7 @@ onUnmounted(() => window.removeEventListener('resize', updateArrows))
           />
         </button>
         <img
-          :src="`/images/${screen.image}.webp`"
+          :src="screen.image"
           :alt="screen.alt"
           width="1170"
           height="2412"
@@ -164,10 +155,66 @@ onUnmounted(() => window.removeEventListener('resize', updateArrows))
 
 <style scoped lang="scss">
 section {
-  padding-block: var(--space);
+  overflow: clip;
 }
 
-.top,
+.wrap {
+  display: grid;
+  grid-template-columns: 37% 63%;
+  align-items: center;
+  padding-block: 4.7rem 5.2rem;
+}
+
+h2 {
+  font-size: clamp(1.95rem, 3.24vw, 2.64rem);
+  line-height: 1.04;
+}
+
+.pick p {
+  font-size: 1.17rem;
+  margin-top: 0.35rem;
+}
+
+.choices {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 1.9rem;
+  max-width: 19rem;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.76rem 1rem;
+    font-weight: 850;
+    font-size: 1.16rem;
+    text-align: left;
+    line-height: 1.4;
+    border: 2px solid transparent;
+    border-radius: 0.8rem;
+  }
+
+  .vue-icon:last-child {
+    margin-left: auto;
+    visibility: hidden;
+  }
+
+  button:hover,
+  [aria-pressed='true'] {
+    background: white;
+    border-color: var(--ink);
+
+    .vue-icon:last-child {
+      visibility: visible;
+    }
+  }
+
+  button[aria-pressed='true'] {
+    background: var(--sun);
+    box-shadow: 4px 4px var(--ink);
+  }
+}
+
 .arrows {
   display: flex;
   align-items: center;
@@ -180,54 +227,72 @@ section {
   background: var(--sun);
 }
 
-ul {
-  --gap: clamp(1.25rem, 3vw, 2.4rem);
-  --count: 4;
-
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% + var(--gap)) / var(--count) - var(--gap));
-  list-style: none;
-  gap: var(--gap);
-  position: relative;
-  padding: 1rem 0.65rem;
-  margin: 2rem -0.65rem -1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0.65rem;
-  scrollbar-width: none;
-  scroll-behavior: smooth;
+.switcher {
+  display: none;
 }
 
-li {
-  scroll-snap-align: start;
+@media (width <= 69rem) {
+  .wrap {
+    padding-block: 3.2rem;
+  }
 
-  a {
-    display: block;
-    text-align: center;
-    text-wrap: balance;
-    font-weight: 900;
-    text-decoration: none;
+  .pick p {
     font-size: 1.05rem;
-    cursor: zoom-in;
   }
 
-  img {
-    width: 100%;
-    border: var(--line);
-    border-radius: 10% / 5%;
-    box-shadow: 4px 5px var(--ink);
-    margin-bottom: 1.5rem;
-    transition: transform 160ms;
+  .choices {
+    margin-top: 1rem;
+    gap: 0.15rem;
+    width: 78%;
+
+    button {
+      padding-inline: 0.65rem;
+      gap: 0.6rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (width <= 58rem) {
+  .wrap {
+    display: block;
+    max-width: 44rem;
+    padding-block: 2.8rem;
   }
 
-  a:hover img {
-    transform: translateY(-0.4rem);
+  h2 {
+    font-size: clamp(2rem, 7vw, 2.6rem);
   }
 
-  .vue-icon {
-    margin-left: 0.15rem;
-    vertical-align: -0.15em;
+  .pick p,
+  .choices {
+    display: none;
+  }
+
+  .switcher {
+    display: flex;
+    margin-block: 1.2rem 1.65rem;
+    gap: 0.4rem;
+
+    b {
+      font-weight: 950;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: clamp(0.9rem, 4.7vw, 1rem);
+    }
+
+    small {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #484850;
+      white-space: nowrap;
+    }
+
+    button {
+      width: 2.6rem;
+      height: 2.6rem;
+    }
   }
 }
 
@@ -282,31 +347,13 @@ dialog {
   background: white;
 }
 
-@media (width <= 62rem) {
-  ul {
-    --count: 3;
-  }
-}
-
-@media (width <= 46rem) {
-  ul {
-    --count: 2;
+@media (width <= 38rem) {
+  .wrap {
+    padding-block: 2.5rem 2.85rem;
   }
 }
 
 @media (width <= 34rem) {
-  ul {
-    --count: 1.2;
-  }
-
-  .top {
-    align-items: flex-start;
-  }
-
-  .top .arrows {
-    gap: 0.65rem;
-  }
-
   .round {
     width: 2.75rem;
     height: 2.75rem;
