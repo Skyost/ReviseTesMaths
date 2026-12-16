@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Le point $I$ est le milieu de $[EF]$. On a $EI = 3{,}5$ cm. Calculer $EF$ en cm.
 answer: '7'
+explanation: On a $EI = IF = 3{,}5$ cm. Donc $EF = 3{,}5+3{,}5 = 7$ cm.

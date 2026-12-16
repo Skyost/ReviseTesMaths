@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le quotient de la division euclidienne de $38$ par $5$.
 answer: '7'
+explanation: On a $5\times 7\le 38<5\times 8$. On peut donc retirer $7$ fois $5$ à $38$.

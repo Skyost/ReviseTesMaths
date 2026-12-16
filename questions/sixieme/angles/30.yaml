@@ -2,3 +2,4 @@ category: quick
 type: input
 text: La moitié d'un angle droit mesure combien de degrés ?
 answer: '45'
+explanation: Un angle droit mesure $90^\circ$. Or, $90^\circ \div 2 = 45^\circ$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la mesure, en degrés, d'un angle d'un triangle équilatéral.
 answer: '60'
+explanation: Les trois angles ont la même mesure. La somme de leurs mesures étant égale à $180^\circ$, chacun mesure $180^\circ \div 3 = 60^\circ$.

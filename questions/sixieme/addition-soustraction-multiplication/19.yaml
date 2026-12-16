@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Donner le produit de ${{randint(2, 9)}}$ par ${{randint(11, 15)}}$.
 answer: '{{mustaches[0]*mustaches[1]}}'
+explanation: Le produit est le résultat d'une multiplication. On a ${{mustaches[0]}}\times {{mustaches[1]}} = {{mustaches[0]*mustaches[1]}}$.

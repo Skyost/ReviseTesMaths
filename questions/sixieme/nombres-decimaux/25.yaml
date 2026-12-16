@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner l'arrondi au dixième de $2{,}437$.
 answer: 2,4
+explanation: Le chiffre des centièmes est $3$. Comme $3<5$, on conserve le chiffre des dixièmes.

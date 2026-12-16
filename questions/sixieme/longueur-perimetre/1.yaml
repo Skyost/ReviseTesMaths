@@ -7,3 +7,4 @@ choices:
   - $(AB)$
 answers:
   - 1
+explanation: Les crochets indiquent que le segment est limité par ses deux extrémités $A$ et $B$.

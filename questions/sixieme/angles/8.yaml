@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de degrés mesure un angle plat ?
 answer: '180'
+explanation: Un angle plat correspond à deux angles droits, soit $90^\circ +90^\circ  = 180^\circ$.

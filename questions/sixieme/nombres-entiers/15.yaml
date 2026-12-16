@@ -8,3 +8,4 @@ choices:
   - $=$
 answers:
   - 1
+explanation: Les chiffres des milliers sont les mêmes. On compare donc les chiffres des centaines. Or, $0<9$.

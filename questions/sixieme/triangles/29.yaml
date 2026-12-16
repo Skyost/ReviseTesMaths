@@ -2,3 +2,4 @@ category: quick
 type: input
 text: $O$ est le centre du cercle circonscrit à $ABC$. On a $OA = 5$ cm. Donner $OB$ en cm.
 answer: '5'
+explanation: Les segments $[OA]$ et $[OB]$ sont deux rayons d'un même cercle. On a donc $OB = OA = 5$ cm.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la partie entière de $6{,}048$.
 answer: '6'
+explanation: On a $6{,}048 = 6+0{,}048$. Le nombre $6$ est la partie entière de $6{,}048$.

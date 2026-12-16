@@ -7,3 +7,4 @@ choices:
   - $[AB)$
 answers:
   - 1
+explanation: Les deux parenthèses indiquent que l'on peut prolonger le tracé au-delà de $A$ et de $B$.

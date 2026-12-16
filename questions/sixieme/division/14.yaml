@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si $7$ est un diviseur de $63$, alors $63$ est un multiple de $7$.
 answer: true
+explanation: Les deux affirmations se traduisent par la même égalité, à savoir $63 = 7\times 9$.

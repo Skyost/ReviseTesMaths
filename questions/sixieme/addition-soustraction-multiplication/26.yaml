@@ -7,3 +7,4 @@ choices:
   - $(17+4)\times 25$
 answers:
   - 1
+explanation: Le produit de $4$ par $25$ est égal à $100$. Il reste donc à calculer $100\times 17$.

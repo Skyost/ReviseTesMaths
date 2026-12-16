@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Compléter l'égalité $6\times \dots = 7{,}2$.
 answer: 1,2
+explanation: Le facteur manquant est le quotient de $7{,}2$ par $6$. On a $7{,}2\div 6 = 1{,}2$.

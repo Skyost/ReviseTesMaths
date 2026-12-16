@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $7\,000+300+4$.
 answer: '7304'
+explanation: On a $7$ milliers, $3$ centaines et $4$ unités. Il n'y a pas de dizaine isolée.

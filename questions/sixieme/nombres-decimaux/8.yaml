@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Une fraction décimale a pour dénominateur $10$, $100$, $1\,000$… On peut écrire $\frac{5}{8}$ sous la forme $\frac{625}{1000}$, mais $8$ ne figure pas dans cette liste.

@@ -7,3 +7,4 @@ choices:
   - Une droite
 answers:
   - 1
+explanation: Tous ces points sont à la même distance de $O$. On obtient le cercle de centre $O$ et de rayon $3$ cm.

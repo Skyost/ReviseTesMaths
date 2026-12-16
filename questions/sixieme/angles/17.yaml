@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Deux angles sont supplémentaires. Donner la somme de leurs mesures en degrés.
 answer: '180'
+explanation: Deux angles supplémentaires ont pour somme un angle plat.

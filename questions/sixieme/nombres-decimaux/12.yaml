@@ -3,3 +3,4 @@ type: input
 text: Quelle est l'écriture décimale de $25$ % ?
 decimalOnly: true
 answer: 0,25
+explanation: Un pourcentage est une proportion exprimée sur $100$. Ainsi, $25$ % correspond à $\frac{25}{100} = 0{,}25$.

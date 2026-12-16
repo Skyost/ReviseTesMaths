@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Tout nombre entier non nul est un diviseur de lui-même.
 answer: true
+explanation: Si on divise un entier non nul par lui-même, le quotient est $1$ et le reste est nul.

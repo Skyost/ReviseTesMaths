@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $43{,}7\times 0{,}1$.
 answer: 4,37
+explanation: En multipliant par $0{,}1$, chaque chiffre prend une valeur dix fois plus petite. Le $4$ devient donc le chiffre des unités.

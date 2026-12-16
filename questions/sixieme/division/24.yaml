@@ -3,3 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $350\div 1\,000$.
 decimalOnly: true
 answer: 0,35
+explanation: On a $350\div 1\,000 = 0{,}350 = 0{,}35$.

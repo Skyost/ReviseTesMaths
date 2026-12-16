@@ -8,3 +8,4 @@ choices:
   - $\pi  d^2$
 answers:
   - 1
+explanation: Le quotient du périmètre d'un cercle par son diamètre est toujours égal à $\pi$. On en déduit que $P = \pi \times d$.

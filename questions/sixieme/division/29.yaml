@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de boîtes de $6$ œufs peut-on remplir avec $40$ œufs ?
 answer: '6'
+explanation: On a $40 = 6\times 6+4$. Les quatre derniers œufs ne permettent pas de remplir une boîte supplémentaire.

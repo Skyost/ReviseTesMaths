@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Tout nombre entier est un nombre décimal.
 answer: true
+explanation: On peut toujours écrire un entier sous la forme d'une fraction décimale. Par exemple, $7 = \frac{70}{10}$.

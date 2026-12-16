@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un carré a pour périmètre $28$ cm. Donner la longueur d'un côté en cm.
 answer: '7'
+explanation: On partage le périmètre en quatre longueurs égales. Or, $28\div 4 = 7$.

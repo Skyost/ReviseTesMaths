@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Donner le double de ${{randint(12, 48)}}$.
 answer: '{{2*mustaches[0]}}'
+explanation: Pour obtenir le double d'un nombre, on le multiplie par $2$. On a $2\times {{mustaches[0]}} = {{2*mustaches[0]}}$.

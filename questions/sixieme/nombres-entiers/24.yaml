@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la moitié de $1\,200$.
 answer: '600'
+explanation: On a $2\times 600 = 1\,200$. La moitié de $1\,200$ est donc $600$.

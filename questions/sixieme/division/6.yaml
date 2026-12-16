@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Quel est le plus grand reste possible dans une division euclidienne par ${{randint(2, 20)}}$ ?
 answer: '{{mustaches[0]-1}}'
+explanation: Le reste est un entier compris entre $0$ et le diviseur exclu. Sa plus grande valeur est donc ${{mustaches[0]}}-1 = {{mustaches[0]-1}}$.

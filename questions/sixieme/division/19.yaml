@@ -3,3 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $14\div 4$.
 decimalOnly: true
 answer: 3,5
+explanation: Diviser par $4$ revient à diviser deux fois par $2$. On obtient successivement $7$ et $3{,}5$.

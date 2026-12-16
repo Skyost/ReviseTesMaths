@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a $AB = 8$ cm et $M$ est le milieu de $[AB]$. Donner $AM$ en cm.
 answer: '4'
+explanation: Le milieu partage le segment en deux segments de même longueur. Ainsi, $AM = 8\div 2 = 4$ cm.

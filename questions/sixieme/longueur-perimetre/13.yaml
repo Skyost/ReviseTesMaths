@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Convertir $1{,}08$ km en m.
 answer: '1080'
+explanation: On a $1$ km $= 1\,000$ m. Donc $1{,}08$ km $= 1\,080$ m.

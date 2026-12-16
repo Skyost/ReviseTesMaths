@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: $6{,}40 = 6{,}4$.
 answer: true
+explanation: On a $40$ centièmes, c'est-à-dire $4$ dixièmes.

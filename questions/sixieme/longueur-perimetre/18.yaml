@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Donner le périmètre, en cm, d'un carré de côté ${{randint(2, 15)}}$ cm.
 answer: '{{4*mustaches[0]}}'
+explanation: Les quatre côtés du carré ont la même longueur. Son périmètre vaut donc $4\times {{mustaches[0]}} = {{4*mustaches[0]}}$ cm.

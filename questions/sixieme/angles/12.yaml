@@ -9,3 +9,4 @@ choices:
   - plat
 answers:
   - 1
+explanation: On a $0^\circ <{{mustaches[0]}}^\circ <90^\circ$. L'angle est donc aigu.

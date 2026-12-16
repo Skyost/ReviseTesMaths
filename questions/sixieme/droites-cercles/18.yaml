@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Un diamètre d'un cercle est une corde de ce cercle.
 answer: true
+explanation: Les deux extrémités d'un diamètre appartiennent au cercle. C'est donc une corde qui passe par le centre du cercle.

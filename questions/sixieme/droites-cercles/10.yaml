@@ -7,3 +7,4 @@ choices:
   - Une règle non graduée
 answers:
   - 1
+explanation: On fait coïncider le sommet de l'angle droit de l'équerre avec celui de l'angle à vérifier, puis on compare les côtés.

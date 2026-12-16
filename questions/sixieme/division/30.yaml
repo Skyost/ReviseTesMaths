@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de boîtes de $6$ œufs faut-il au minimum pour ranger $40$ œufs ?
 answer: '7'
+explanation: On a $40 = 6\times 6+4$. Il faut six boîtes pleines et une septième boîte pour les quatre œufs restants.

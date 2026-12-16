@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle est la valeur du chiffre $3$ dans $3\,042\,100$ ?
 answer: '3000000'
+explanation: Le chiffre $3$ est le chiffre des unités de millions. Il vaut donc $3\times 1\,000\,000$.

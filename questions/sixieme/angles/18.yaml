@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Donner la mesure, en degrés, de l'angle supplémentaire d'un angle de ${{randint(20, 150)}}^\circ$.
 answer: '{{180-mustaches[0]}}'
+explanation: La somme doit être égale à $180^\circ$. On calcule donc $180^\circ -{{mustaches[0]}}^\circ  = {{180-mustaches[0]}}^\circ$.

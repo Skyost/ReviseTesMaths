@@ -7,3 +7,4 @@ choices:
   - $504>540>450$
 answers:
   - 1
+explanation: On range les nombres du plus grand au plus petit. Parmi ceux dont le chiffre des centaines est $5$, on compare les chiffres des dizaines.

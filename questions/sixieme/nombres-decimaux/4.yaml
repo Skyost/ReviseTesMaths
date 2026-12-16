@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle est la valeur du chiffre $7$ dans $3{,}072$ ?
 answer: 0,07
+explanation: Le chiffre $7$ occupe le rang des centièmes. Il vaut donc $\frac{7}{100} = 0{,}07$.

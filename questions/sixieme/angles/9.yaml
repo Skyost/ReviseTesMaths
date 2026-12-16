@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un tour complet correspond à un angle de combien de degrés ?
 answer: '360'
+explanation: Un tour complet correspond à quatre angles droits, soit $4\times 90^\circ  = 360^\circ$.

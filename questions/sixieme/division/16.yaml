@@ -8,3 +8,4 @@ choices:
   - $10$
 answers:
   - 1
+explanation: Le chiffre des unités de $125$ est $5$. Or, les entiers dont le chiffre des unités est $0$ ou $5$ sont divisibles par $5$.

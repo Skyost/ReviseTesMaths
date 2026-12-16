@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On a $(4+2)\times 5 = 6\times 5 = 30$. En distribuant, on obtient aussi $4\times 5+2\times 5 = 30$. Les deux autres résultats sont $14$ et $28$.

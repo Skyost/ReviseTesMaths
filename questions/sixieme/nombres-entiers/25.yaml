@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Calculer ${{randint(12, 89)}}\times 100$.
 answer: '{{mustaches[0]*100}}'
+explanation: En multipliant par $100$, le chiffre des unités de ${{mustaches[0]}}$ devient le chiffre des centaines de ${{mustaches[0]*100}}$.

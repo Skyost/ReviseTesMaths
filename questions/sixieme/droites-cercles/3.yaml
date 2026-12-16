@@ -5,3 +5,4 @@ associations:
   Une droite: $(AB)$
   Un segment: $[AB]$
   Une demi-droite: $[AB)$
+explanation: On utilise deux parenthèses pour une droite, deux crochets pour un segment et un crochet du côté de l'origine pour une demi-droite.

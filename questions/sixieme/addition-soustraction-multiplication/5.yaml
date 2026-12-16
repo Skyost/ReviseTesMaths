@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $2{,}5+3{,}7$.
 answer: 6,2
+explanation: On additionne $5$ dixièmes et $7$ dixièmes. On obtient une unité et deux dixièmes. Ainsi, $2{,}5+3{,}7 = 6{,}2$.

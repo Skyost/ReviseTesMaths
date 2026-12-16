@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On a $L+l+L+l = 2(L+l) = 2L+2l$. Le produit $L\times l$ donne l'aire du rectangle.

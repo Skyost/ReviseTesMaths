@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Deux angles sont opposés par le sommet. L'un mesure ${{randint(15, 165)}}^\circ$. Donner la mesure de l'autre en degrés.
 answer: '{{mustaches[0]}}'
+explanation: Deux angles opposés par le sommet ont la même mesure. Le second mesure donc également ${{mustaches[0]}}^\circ$.

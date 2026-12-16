@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $8-2{,}45$.
 answer: 5,55
+explanation: On peut décomposer le calcul. On a $8-2 = 6$, puis $6-0{,}45 = 5{,}55$.

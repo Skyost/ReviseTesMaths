@@ -8,3 +8,4 @@ choices:
   - $6{,}404$
 answers:
   - 1
+explanation: On écrit les quatre nombres avec trois chiffres après la virgule. On a $6{,}004<6{,}040<6{,}400<6{,}404$.

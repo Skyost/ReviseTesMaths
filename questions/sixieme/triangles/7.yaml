@@ -7,3 +7,4 @@ choices:
   - Un triangle plat
 answers:
   - 1
+explanation: Si $ABC$ est équilatéral, alors $AB = BC = CA$. On utilise le même codage sur les trois côtés.

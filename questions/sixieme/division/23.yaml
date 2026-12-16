@@ -3,3 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $7\div 100$.
 decimalOnly: true
 answer: 0,07
+explanation: On a $7\div 100 = \frac{7}{100}$. Il s'agit de sept centièmes.

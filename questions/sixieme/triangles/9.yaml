@@ -7,3 +7,4 @@ choices:
   - Une équerre non graduée
 answers:
   - 1
+explanation: On trace deux arcs de cercle dont les rayons sont les longueurs à reporter. Leur intersection donne le troisième sommet.

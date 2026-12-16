@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $1{,}2\times 0{,}3$.
 answer: 0,36
+explanation: On a $12\times 3 = 36$. Les deux facteurs possèdent chacun un chiffre après la virgule. On obtient donc $36$ centièmes.

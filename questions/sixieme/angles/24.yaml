@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Deux angles opposés par le sommet ont la même mesure.
 answer: true
+explanation: Ces deux angles sont supplémentaires d'un même angle. Ils ont donc la même mesure.

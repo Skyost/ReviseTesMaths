@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer le périmètre, en m, d'un rectangle de longueur $8$ m et de largeur $3$ m.
 answer: '22'
+explanation: On additionne deux longueurs et deux largeurs. On obtient $8+3+8+3 = 22$ m.

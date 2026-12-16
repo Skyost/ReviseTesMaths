@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Un nombre de six chiffres est toujours plus grand qu'un nombre de cinq chiffres.
 answer: true
+explanation: Le plus petit entier de six chiffres est $100\,000$. Or, le plus grand entier de cinq chiffres est $99\,999$.

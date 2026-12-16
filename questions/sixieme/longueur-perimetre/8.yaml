@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Tout point de la médiatrice de $[AB]$ est à égale distance de $A$ et de $B$.
 answer: true
+explanation: Si $M$ est sur la médiatrice, les points $A$ et $B$ sont symétriques par rapport à cette droite. On a donc $MA = MB$.

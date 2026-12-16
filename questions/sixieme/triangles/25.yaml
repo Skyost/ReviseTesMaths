@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de médiatrices peut-on tracer dans un triangle ?
 answer: '3'
+explanation: Chaque côté possède une médiatrice. Or, un triangle a trois côtés.

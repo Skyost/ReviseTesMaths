@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $12{,}08+0{,}9$.
 answer: 12,98
+explanation: On a $0{,}9 = 0{,}90$. D'où $12{,}08+0{,}90 = 12{,}98$.

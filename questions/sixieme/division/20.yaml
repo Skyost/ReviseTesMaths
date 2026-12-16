@@ -3,3 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $7{,}2\div 3$.
 decimalOnly: true
 answer: 2,4
+explanation: On partage $72$ dixièmes en trois parts égales. Chaque part vaut $24$ dixièmes, soit $2{,}4$.

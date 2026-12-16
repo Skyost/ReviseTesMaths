@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel nombre doit-on ajouter à $875$ pour obtenir $1\,000$ ?
 answer: '125'
+explanation: De $875$ à $900$, il manque $25$. De $900$ à $1\,000$, il manque $100$. On ajoute donc $25+100 = 125$.

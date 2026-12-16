@@ -8,3 +8,4 @@ choices:
   - $=$
 answers:
   - 1
+explanation: Les parties entières sont égales. On compare donc les chiffres des dixièmes. Or, $4>0$.

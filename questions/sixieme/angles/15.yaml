@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Deux angles aigus peuvent avoir la même mesure.
 answer: true
+explanation: On peut, par exemple, tracer deux angles de $35^\circ$ ayant des sommets différents.

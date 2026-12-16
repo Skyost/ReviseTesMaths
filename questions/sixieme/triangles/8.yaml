@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Un triangle équilatéral est aussi isocèle.
 answer: true
+explanation: Parmi les trois côtés de même longueur, on peut en choisir deux. Le triangle vérifie donc la définition d'un triangle isocèle.

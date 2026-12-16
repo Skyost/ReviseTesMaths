@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Les droites $(AB)$ et $(BA)$ sont confondues.
 answer: true
+explanation: Les deux droites passent par les deux mêmes points distincts $A$ et $B$. Or, par ces deux points, il ne passe qu'une seule droite.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer $8{,}5\times 0{,}01$.
 answer: 0,085
+explanation: On prend le centième de $8{,}5$. On a $8{,}5\div 100 = 0{,}085$.

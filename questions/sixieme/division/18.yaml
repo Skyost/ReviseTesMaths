@@ -3,3 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $63\div 7$.
 decimalOnly: true
 answer: '9'
+explanation: On cherche le nombre qui, multiplié par $7$, donne $63$. Or, $7\times 9 = 63$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien peut-on tracer de parallèles à une droite donnée passant par un point extérieur à cette droite ?
 answer: '1'
+explanation: Si l'on pouvait en tracer deux distinctes, elles seraient parallèles entre elles et passeraient pourtant par le même point.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de droites passent par deux points distincts ?
 answer: '1'
+explanation: Deux points distincts suffisent à définir une droite. Par un seul point, il en passe une infinité.

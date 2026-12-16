@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Un point $P$ appartient à la médiatrice de $[CD]$. On a $PC={{randint(2, 9)}}$ cm. Combien vaut $PD$ en cm ?
 answer: '{{mustaches[0]}}'
+explanation: Tout point de la médiatrice de $[CD]$ est à égale distance de $C$ et de $D$. On a donc $PD = PC = {{mustaches[0]}}$ cm.

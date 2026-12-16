@@ -8,3 +8,4 @@ choices:
   - côté
 answers:
   - 1
+explanation: Pour un polygone, on obtient cette longueur en ajoutant les longueurs de tous ses côtés.

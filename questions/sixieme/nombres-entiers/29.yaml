@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est le plus grand nombre de trois chiffres différents ?
 answer: '987'
+explanation: On choisit le plus grand chiffre possible pour les centaines, puis pour les dizaines, puis pour les unités. On obtient successivement $9$, $8$ et $7$.

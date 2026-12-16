@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de centièmes y a-t-il dans $1{,}28$ ?
 answer: '128'
+explanation: On a $1{,}28 = 1+\frac{28}{100} = \frac{128}{100}$.

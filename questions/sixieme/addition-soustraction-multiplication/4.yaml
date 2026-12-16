@@ -5,3 +5,4 @@ associations:
   $5+2$: Somme
   $5-2$: Différence
   $5\times 2$: Produit
+explanation: On reconnaît une somme au signe $+$, une différence au signe $-$ et un produit au signe $\times$.

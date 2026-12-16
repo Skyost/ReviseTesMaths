@@ -6,3 +6,4 @@ choices:
   - L'addition
 answers:
   - 1
+explanation: En l'absence de parenthèses, la multiplication est prioritaire sur l'addition. On commence donc par calculer $6\times 3$.
