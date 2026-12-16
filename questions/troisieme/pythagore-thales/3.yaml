@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si $RS^2 = RT^2+ST^2$, alors les droites $(RT)$ et $(ST)$ sont perpendiculaires.
 answer: true
+explanation: D'après la réciproque du théorème de Pythagore, le triangle $RST$ est rectangle en $T$. Les droites $(RT)$ et $(ST)$ sont donc perpendiculaires.

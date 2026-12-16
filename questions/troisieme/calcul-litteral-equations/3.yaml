@@ -7,3 +7,4 @@ choices:
   - $-x^2$
 answers:
   - 1
+explanation: On multiplie les coefficients entre eux et les lettres entre elles. On a $(-4)\times 3\times x\times x = -12x^2$.

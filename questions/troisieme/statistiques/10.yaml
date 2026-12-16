@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Les trois notes d'un élève ont pour coefficients respectifs $1$, $2$ et $3$. Par quel nombre faut-il diviser la somme pondérée ?
 answer: '6'
+explanation: Il faut tenir compte du nombre de fois où chaque note est comptée. La somme des coefficients vaut $1+2+3 = 6$.

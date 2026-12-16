@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 3
+explanation: Pour être divisible par $5$, le nombre doit se terminer par $0$ ou $5$. Pour être aussi divisible par $2$, il doit donc se terminer par $0$.

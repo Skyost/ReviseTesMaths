@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le plus grand nombre premier inférieur à $100$.
 answer: '97'
+explanation: Les nombres $98$ et $99$ sont divisibles respectivement par $2$ et par $3$. Comme $97<10^2$, on vérifie qu'il n'est divisible par aucun des nombres premiers $2$, $3$, $5$ et $7$.

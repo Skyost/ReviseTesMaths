@@ -7,3 +7,4 @@ choices:
   - Le côté opposé au plus grand angle
 answers:
   - 1
+explanation: Le rapport de similitude est strictement positif. En multipliant toutes les longueurs par ce rapport, on conserve leur ordre.

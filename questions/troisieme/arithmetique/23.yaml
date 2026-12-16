@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel nombre a pour décomposition en produit de facteurs premiers $2^3\times 3\times 7$ ?
 answer: '168'
+explanation: On calcule $2^3 = 8$, puis $8\times 3\times 7 = 24\times 7 = 168$.

@@ -7,3 +7,4 @@ choices:
   - $C\in[AB]$
 answers:
   - 1
+explanation: On a $AB+BC = 4+7 = 11 = AC$. Les points $A$, $B$ et $C$ sont donc alignés dans cet ordre.

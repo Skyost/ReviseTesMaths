@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On a $(-3)^2 = 9$ et $-3+3 = 0$, donc $(-3+3)(-3-1) = 0$. En revanche, $3\times (-3) = -9$.

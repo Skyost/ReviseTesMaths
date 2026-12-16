@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de solutions distinctes l'équation $(x+2)(x+2) = 0$ admet-elle ?
 answer: '1'
+explanation: Les deux facteurs sont identiques. Dans les deux cas, on résout $x+2 = 0$. L'unique solution est donc $-2$.

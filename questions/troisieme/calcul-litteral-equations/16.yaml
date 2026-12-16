@@ -8,3 +8,4 @@ choices:
   - $a^2+b^2$
 answers:
   - 1
+explanation: En développant $(a-b)(a+b)$, on obtient $a^2+ab-ab-b^2 = a^2-b^2$.

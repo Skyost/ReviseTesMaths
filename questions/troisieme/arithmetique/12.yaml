@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Le reste est un entier positif ou nul strictement inférieur au diviseur. Ici, il peut prendre toutes les valeurs entières de $0$ à $7$.

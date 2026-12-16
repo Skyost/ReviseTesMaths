@@ -7,3 +7,4 @@ choices:
   - Ils sont tous les deux impairs.
 answers:
   - 1
+explanation: Les deux nombres ne sont pas nécessairement premiers. Par exemple, $8$ et $9$ sont premiers entre eux, bien qu'aucun ne soit premier.

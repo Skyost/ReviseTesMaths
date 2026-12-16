@@ -7,3 +7,4 @@ choices:
   - La contraposée du théorème de Thalès
 answers:
   - 1
+explanation: On a $AB^2+AC^2 = 6^2+8^2 = 100$ et $BC^2 = 10^2 = 100$. D'après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $A$.

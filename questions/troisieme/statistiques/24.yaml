@@ -7,3 +7,4 @@ choices:
   - $[20\,;25[$
 answers:
   - 1
+explanation: La borne de gauche est incluse et celle de droite est exclue. Ainsi, $15$ appartient à $[15\,;20[$ et n'appartient pas à $[10\,;15[$.

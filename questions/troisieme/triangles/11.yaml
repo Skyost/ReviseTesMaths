@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Le pied d'une hauteur d'un triangle peut se trouver à l'extérieur de ce triangle.
 answer: true
+explanation: Dans un triangle ayant un angle obtus, deux hauteurs coupent les droites portant les côtés opposés en dehors de ces côtés.

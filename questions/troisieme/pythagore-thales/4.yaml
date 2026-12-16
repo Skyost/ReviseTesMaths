@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un triangle rectangle a une hypoténuse de $17$ cm et un côté de l'angle droit de $8$ cm. Calculer le troisième côté en cm.
 answer: '15'
+explanation: D'après le théorème de Pythagore, le carré de la longueur cherchée vaut $17^2-8^2 = 289-64 = 225$. Cette longueur vaut donc $\sqrt{225} = 15$ cm.

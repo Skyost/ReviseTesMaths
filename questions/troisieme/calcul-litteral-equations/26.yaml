@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Les nombres $5$ et $-5$ ont pour carré $25$. On peut aussi factoriser $x^2-25$ en $(x-5)(x+5)$.

@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si un produit de deux facteurs est nul, alors au moins un de ses facteurs est nul.
 answer: true
+explanation: Si les deux facteurs étaient non nuls, leur produit serait non nul. Il suffit que l'un des deux soit nul pour que le produit soit nul.

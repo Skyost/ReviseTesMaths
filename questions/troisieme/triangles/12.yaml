@@ -2,3 +2,4 @@ category: quick
 type: input
 text: L'aire d'un triangle est $24$ cm². Sa base mesure $8$ cm. Calculer la hauteur correspondante en cm.
 answer: '6'
+explanation: On a $\frac{8\times h}{2} = 24$, soit $4h = 24$. La hauteur mesure donc $24\div 4 = 6$ cm.

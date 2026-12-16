@@ -7,3 +7,4 @@ choices:
   - $IJ = IK+JK$
 answers:
   - 1
+explanation: L'hypoténuse est le côté opposé à l'angle droit en $K$. Il s'agit de $[IJ]$. On applique le théorème de Pythagore.

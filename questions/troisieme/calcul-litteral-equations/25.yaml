@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la solution non nulle de $x(2x-6) = 0$.
 answer: '3'
+explanation: On a $x = 0$ ou $2x-6 = 0$. Le second facteur s'annule pour $x = 3$. C'est la seule solution non nulle.

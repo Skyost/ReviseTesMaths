@@ -7,3 +7,4 @@ choices:
   - $2\times 3^3$
 answers:
   - 1
+explanation: On a $36 = 4\times 9 = 2\times 2\times 3\times 3 = 2^2\times 3^2$. Il fallait poursuivre la décomposition car $4$ et $9$ ne sont pas premiers.

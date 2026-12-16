@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans un diagramme circulaire, quelle est la mesure en degrés de l'angle correspondant à une fréquence de $35$ % ?
 answer: '126'
+explanation: Le disque entier correspond à $360^\circ$. L'angle mesure donc $0{,}35\times 360^\circ  = 126^\circ$.

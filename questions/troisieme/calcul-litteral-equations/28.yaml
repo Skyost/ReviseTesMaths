@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Résoudre $x^2 = 0$.
 answer: '0'
+explanation: On a $x\times x = 0$. Les deux facteurs sont identiques, donc la seule solution est $0$.

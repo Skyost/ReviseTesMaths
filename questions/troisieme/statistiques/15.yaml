@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: L'effectif est pair et $60\div 2 = 30$. La dernière valeur de la première moitié est de rang $30$ et la première de la seconde moitié de rang $31$.

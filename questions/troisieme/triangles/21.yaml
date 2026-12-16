@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Deux triangles égaux sont semblables.
 answer: true
+explanation: Deux triangles égaux sont superposables. Leurs angles sont donc deux à deux de même mesure, ce qui suffit pour conclure qu'ils sont semblables.

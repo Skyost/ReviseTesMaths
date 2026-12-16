@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Un triangle équilatéral a trois angles de $60^\circ$. Un triangle rectangle isocèle a un angle de $90^\circ$ et deux de $45^\circ$. Dans chacun de ces deux cas, les trois mesures sont imposées.

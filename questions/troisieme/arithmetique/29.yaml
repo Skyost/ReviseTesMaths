@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le plus grand diviseur commun à $24$ et à $36$.
 answer: '12'
+explanation: On a $24 = 2^3\times 3$ et $36 = 2^2\times 3^2$. Le plus grand produit de facteurs communs est $2^2\times 3 = 12$.

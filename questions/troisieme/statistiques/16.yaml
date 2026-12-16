@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la médiane de $9\,;5\,;7\,;9\,;6\,;9\,;4$.
 answer: '7'
+explanation: On obtient, dans l'ordre croissant, $4\,;5\,;6\,;7\,;9\,;9\,;9$. La quatrième valeur est $7$.

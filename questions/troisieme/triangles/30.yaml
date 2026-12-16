@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Si toutes les longueurs d'un triangle sont multipliées par $4$, par combien son aire est-elle multipliée ?
 answer: '16'
+explanation: La base et la hauteur correspondante sont toutes deux multipliées par $4$. Leur produit, et donc l'aire, est multiplié par $4^2 = 16$.

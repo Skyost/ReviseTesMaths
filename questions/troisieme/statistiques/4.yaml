@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une valeur a pour effectif $15$ et pour fréquence $0{,}25$. Donner l'effectif total de la série.
 answer: '60'
+explanation: On a $0{,}25 = \frac{1}{4}$. Les $15$ valeurs représentent donc le quart de la série. L'effectif total est $4\times 15 = 60$.

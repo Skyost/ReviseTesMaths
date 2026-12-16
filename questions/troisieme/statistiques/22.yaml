@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Le nombre de données n'a pas changé. Le maximum et le minimum augmentent tous deux de $2$, donc leur différence reste la même. La moyenne et la médiane augmentent de $2$.

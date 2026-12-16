@@ -8,3 +8,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Le sommet principal est $B$. Les deux côtés de même longueur ont ce sommet pour extrémité commune. On a donc $BA = BC$.

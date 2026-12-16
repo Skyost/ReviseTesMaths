@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Calculer la moyenne de $-4$, $-2$, $3$ et $7$.
 answer: '1'
+explanation: On a $-4-2+3+7 = 4$. En divisant par l'effectif total, on obtient $4\div 4 = 1$.

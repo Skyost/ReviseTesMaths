@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Le nombre $2$ est le seul nombre premier pair.
 answer: true
+explanation: Le nombre $2$ a pour seuls diviseurs positifs $1$ et $2$. Tout entier pair supérieur à $2$ admet au moins trois diviseurs positifs distincts, à savoir $1$, $2$ et lui-même.

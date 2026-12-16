@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner le plus grand multiple de $7$ strictement inférieur à $100$.
 answer: '98'
+explanation: On a $7\times 14 = 98$ et $7\times 15 = 105$. Le nombre $100$ est compris entre ces deux multiples consécutifs de $7$.

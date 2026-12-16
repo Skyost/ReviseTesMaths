@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Deux angles d'un triangle mesurent ${{randint(25, 55)}}^\circ$ et $65^\circ$. Calculer la mesure du troisième angle en degrés.
 answer: '{{115-mustaches[0]}}'
+explanation: La somme des mesures des trois angles vaut $180^\circ$. On calcule $180^\circ -65^\circ -{{mustaches[0]}}^\circ  = 115^\circ -{{mustaches[0]}}^\circ  = {{115-mustaches[0]}}^\circ$.

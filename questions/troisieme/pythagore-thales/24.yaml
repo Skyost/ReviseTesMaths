@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un segment de longueur $15$ cm devient un segment de longueur $6$ cm après réduction. Donner le rapport de cette réduction.
 answer: 0,4
+explanation: Le rapport est le quotient de la longueur obtenue par la longueur initiale. On calcule $6\div 15 = 0{,}4$.

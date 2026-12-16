@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Combien de paires d'angles de même mesure suffit-il de repérer au minimum pour conclure que deux triangles sont semblables ?
 answer: '2'
+explanation: La somme des mesures des trois angles vaut $180^\circ$ dans chacun des triangles. Si deux paires d'angles sont de même mesure, la troisième l'est nécessairement.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner l'arrondi au centième de $\sqrt{50}$.
 answer: 7,07
+explanation: On a $\sqrt{50}\approx 7{,}071$. Le chiffre des millièmes est $1$. On conserve donc le chiffre des centièmes.

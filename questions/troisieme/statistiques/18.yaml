@@ -7,3 +7,4 @@ choices:
   - Exactement la moitié des trajets durent moins de $12$ min.
 answers:
   - 1
+explanation: Au moins la moitié des durées sont supérieures ou égales à la médiane. Plusieurs trajets peuvent durer exactement $12$ minutes.

@@ -5,3 +5,4 @@ associations:
   $3\,;4\,;5$: $6\,;8\,;10$
   $2\,;3\,;4$: $6\,;9\,;12$
   $4\,;4\,;5$: $8\,;8\,;10$
+explanation: On range les longueurs dans l'ordre croissant et on cherche un même coefficient pour les trois côtés. Les rapports d'agrandissement sont respectivement $2$, $3$ et $2$.

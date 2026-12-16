@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Un triangle rectangle peut également être isocèle.
 answer: true
+explanation: Par exemple, une diagonale d'un carré le partage en deux triangles rectangles isocèles. Les deux côtés de l'angle droit ont la même longueur.

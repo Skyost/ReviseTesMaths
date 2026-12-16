@@ -2,3 +2,4 @@ category: quick
 type: input
 text: La moyenne des $24$ notes d'une classe est $13{,}5$. Donner la somme des notes.
 answer: '324'
+explanation: Le produit de la moyenne par l'effectif total donne la somme des notes. On calcule $13{,}5\times 24 = 324$.

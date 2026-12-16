@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Un produit est nul si et seulement si l'un au moins de ses facteurs est nul. On a donc $x-4 = 0$ ou $x+7 = 0$, soit $x = 4$ ou $x = -7$.

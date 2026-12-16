@@ -7,3 +7,4 @@ choices:
   - $\frac{6}{9} = \frac{10}{16}$
 answers:
   - 1
+explanation: On a $6\times 16 = 96$ et $9\times 10 = 90$. Comme les dénominateurs sont positifs et que $96>90$, on a $\frac{6}{9}>\frac{10}{16}$.

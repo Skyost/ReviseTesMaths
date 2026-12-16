@@ -7,3 +7,4 @@ choices:
   - $74$
 answers:
   - 1
+explanation: Le carré de la longueur de l'hypoténuse est $5^2+7^2 = 25+49 = 74$. On obtient donc $\sqrt{74}$ cm.

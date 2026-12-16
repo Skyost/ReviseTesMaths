@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Dans un diagramme en bâtons représentant des effectifs, le bâton le plus haut correspond à l'effectif le plus élevé.
 answer: true
+explanation: Une même unité de hauteur correspond au même nombre d'individus pour tous les bâtons. Les hauteurs sont donc proportionnelles aux effectifs.

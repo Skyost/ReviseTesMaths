@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si on double toutes les valeurs d'une série, on double sa moyenne.
 answer: true
+explanation: La somme des valeurs est doublée et l'effectif total reste le même. Leur quotient est donc doublé.

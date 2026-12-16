@@ -8,3 +8,4 @@ choices:
   - ${{mustaches[0]}}\div 4$
 answers:
   - 1
+explanation: Le carré de la longueur du côté est égal à ${{mustaches[0]}}$. On cherche la valeur positive de cette longueur. On obtient donc $\sqrt{ {{mustaches[0]}} }$ cm.

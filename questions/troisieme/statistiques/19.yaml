@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Effectif | 3 | 12 | 1 |
 answer: '11'
+explanation: On lit les valeurs extrêmes sur la première ligne du tableau. On calcule $25-14 = 11$.

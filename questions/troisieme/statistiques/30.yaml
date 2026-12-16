@@ -7,3 +7,4 @@ choices:
   - La médiane
 answers:
   - 1
+explanation: L'étendue est la différence entre la plus grande et la plus petite valeur. Elle n'utilise pas les valeurs intermédiaires.
