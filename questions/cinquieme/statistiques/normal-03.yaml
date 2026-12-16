@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Voici les tailles, en cm, de sept élèves. $151\,;158\,;149\,;162\,;154\,;153\,;156$. Déterminer la taille médiane en cm.
+answer: '154'
+explanation: On range les tailles dans l'ordre croissant. On obtient $149\,;151\,;153\,;154\,;156\,;158\,;162$. La quatrième valeur est $154$ cm.

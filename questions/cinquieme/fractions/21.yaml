@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quel dénominateur commun peut-on choisir pour additionner $\frac{1}{4}$ et $\frac{3}{8}$ ?
+choices:
+  - $8$
+  - $16$
+  - $12$
+  - $4$
+answers:
+  - 1
+  - 2

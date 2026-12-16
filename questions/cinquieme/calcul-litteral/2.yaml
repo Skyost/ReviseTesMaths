@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Simplifier l'écriture $4\times x$.
+choices:
+  - $4x$
+  - $x^4$
+  - $4+x$
+answers:
+  - 1

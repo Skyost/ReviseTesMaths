@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On lance un dé cubique numéroté de $1$ à $6$. Laquelle de ces propositions est une issue ?
+choices:
+  - Obtenir $4$
+  - Obtenir un nombre pair
+  - Obtenir au moins $3$
+answers:
+  - 1

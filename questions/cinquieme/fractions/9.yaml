@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel calcul permet de vérifier que $\frac{4}{7} = \frac{12}{21}$ ?
+choices:
+  - $4\times 21 = 7\times 12$
+  - $4\times 12 = 7\times 21$
+  - $4+21 = 7+12$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'aire d'un disque de rayon $r$ est égale à …
+fillBlank: true
+choices:
+  - $\pi  r^2$
+  - $2\pi  r$
+  - $\pi  r$
+answers:
+  - 1

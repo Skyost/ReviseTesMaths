@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si on obtient pile trois fois de suite, on obtient nécessairement face au lancer suivant.
+answer: false
+explanation: Le quatrième lancer peut encore donner pile.

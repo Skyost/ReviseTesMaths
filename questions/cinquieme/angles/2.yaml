@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un angle mesure $109^\circ$. Quelle est sa nature ?
+choices:
+  - Obtus
+  - Aigu
+  - Plat
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Une figure est formée d'un rectangle de $10$ cm sur $6$ cm et d'un demi-disque extérieur dont le diamètre est un côté de $6$ cm. Donner le périmètre exact de la figure en cm.
+choices:
+  - $26+3\pi$
+  - $32+3\pi$
+  - $26+6\pi$
+answers:
+  - 1
+explanation: Le diamètre est à l'intérieur de la figure. On additionne donc $10+6+10 = 26$ cm et la longueur du demi-cercle, soit $3\pi$ cm.

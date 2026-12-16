@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si on double uniquement le dénominateur d'une fraction non nulle, sa valeur ne change pas.
+answer: false
+explanation: On divise sa valeur par $2$.

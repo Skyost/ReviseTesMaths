@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si deux angles alternes-internes ont la même mesure, que peut-on en déduire sur les droites coupées par la sécante ?
+choices:
+  - Elles sont parallèles.
+  - Elles sont perpendiculaires.
+  - Elles sont confondues.
+answers:
+  - 1

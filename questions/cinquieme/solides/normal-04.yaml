@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un cylindre a pour diamètre $8$ cm et pour hauteur $10$ cm. Calculer son volume en cm³, arrondi à l'unité.
+answer: '503'
+explanation: Le rayon vaut $4$ cm. On obtient $\pi \times 4^2\times 10 = 160\pi \approx 503$ cm³.

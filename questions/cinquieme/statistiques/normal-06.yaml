@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Voici les températures relevées dans une journée.
+
+  | Heure | 6 h | 12 h | 18 h |
+  | --- | --- | --- | --- |
+  | Température (°C) | -3 | 7 | 2 |
+
+  Calculer l'étendue des températures relevées, en °C.
+answer: '10'
+explanation: La température maximale est $7$ °C et la minimale est $-3$ °C. L'étendue vaut $7-(-3) = 10$ °C.

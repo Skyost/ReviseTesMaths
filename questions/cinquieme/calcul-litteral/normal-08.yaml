@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un carré de côté $x$ cm et un triangle équilatéral de côté $8$ cm ont le même périmètre. Déterminer $x$.
+answer: '6'
+explanation: Le périmètre du triangle vaut $3\times 8 = 24$ cm. On doit donc avoir $4x = 24$, d'où $x = 6$.

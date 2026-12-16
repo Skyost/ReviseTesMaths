@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Voici les résultats d'une interrogation.
+
+  | Note | 8 | 12 | 16 |
+  | --- | --- | --- | --- |
+  | Effectif | 2 | 5 | 3 |
+
+  Calculer la moyenne de la classe.
+answer: 12,4
+explanation: La somme des notes vaut $2\times 8+5\times 12+3\times 16 = 124$. L'effectif total vaut $10$. La moyenne est donc $12{,}4$.

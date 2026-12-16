@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels solides sont des polyèdres ?
+choices:
+  - Une pyramide à base carrée
+  - Un prisme droit
+  - Un cône
+  - Une boule
+answers:
+  - 1
+  - 2

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque angle à son supplémentaire.
+associations:
+  $25^\circ$: $155^\circ$
+  $80^\circ$: $100^\circ$
+  $105^\circ$: $75^\circ$

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Un triangle a pour base $12$ cm et pour hauteur correspondante ${{randint(2, 9)}}$ cm. Donner son aire en cm².
+answer: '{{6*mustaches[0]}}'

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque unité à une unité de même valeur.
+associations:
+  $1$ a: $100$ m²
+  $1$ ha: $100$ a
+  $1$ km²: $100$ ha

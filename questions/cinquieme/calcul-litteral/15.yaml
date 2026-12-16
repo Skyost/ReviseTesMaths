@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Calculer $x^2$ pour $x = 7$.
+answer: '49'

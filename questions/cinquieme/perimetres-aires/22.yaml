@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: L'aire d'un parallélogramme est toujours le produit des longueurs de deux côtés consécutifs.
+answer: false
+explanation: On multiplie la longueur d'une base par la hauteur correspondante.

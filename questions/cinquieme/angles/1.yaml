@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner le sommet de l'angle $\widehat{EDF}$.
+choices:
+  - $D$
+  - $E$
+  - $F$
+answers:
+  - 1

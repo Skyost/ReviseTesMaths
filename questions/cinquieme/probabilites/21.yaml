@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une roue équilibrée comporte $12$ secteurs égaux dont $3$ sont jaunes. Quelle fraction irréductible donne la probabilité d'obtenir le jaune ?
+choices:
+  - $\frac{1}{4}$
+  - $\frac{1}{3}$
+  - $\frac{3}{4}$
+answers:
+  - 1

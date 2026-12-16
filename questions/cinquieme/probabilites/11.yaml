@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner la probabilité d'obtenir un nombre strictement négatif en lançant un dé numéroté de $1$ à $6$.
+answer: '0'

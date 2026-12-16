@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles fractions sont irréductibles ?
+choices:
+  - $\frac{5}{12}$
+  - $\frac{7}{15}$
+  - $\frac{8}{14}$
+  - $\frac{9}{21}$
+answers:
+  - 1
+  - 2

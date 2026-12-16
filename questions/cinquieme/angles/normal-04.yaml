@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Deux angles correspondants mesurent respectivement $65^\circ$ et $115^\circ$. Que peut-on affirmer ?
+choices:
+  - Les droites coupées ne sont pas parallèles.
+  - Les droites coupées sont parallèles car les angles sont supplémentaires.
+  - Les angles sont opposés par le sommet.
+answers:
+  - 1
+explanation: Si les droites étaient parallèles, ces angles correspondants auraient la même mesure. Or $65^\circ \ne 115^\circ$.

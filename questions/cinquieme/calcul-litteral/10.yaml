@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Réduire $3x+5x$.
+choices:
+  - $8x$
+  - $8x^2$
+  - $15x$
+answers:
+  - 1

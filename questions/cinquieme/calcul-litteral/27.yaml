@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles expressions donnent le périmètre d'un carré de côté $c$ ?
+choices:
+  - $4c$
+  - $c+c+c+c$
+  - $c^2$
+  - $c+4$
+answers:
+  - 1
+  - 2

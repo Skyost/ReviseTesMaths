@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si toutes les valeurs sont égales, alors l'étendue est nulle.
+answer: true

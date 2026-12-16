@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Encadrer $\frac{23}{6}$ par deux entiers consécutifs.
+choices:
+  - $3<\frac{23}{6}<4$
+  - $4<\frac{23}{6}<5$
+  - $2<\frac{23}{6}<3$
+answers:
+  - 1

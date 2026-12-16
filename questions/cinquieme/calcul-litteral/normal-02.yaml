@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un rectangle a pour largeur $x$ cm et pour longueur $(x+3)$ cm. Exprimer son périmètre en cm en fonction de $x$ sous forme réduite.
+choices:
+  - $4x+6$
+  - $2x+3$
+  - $4x+3$
+answers:
+  - 1
+explanation: On additionne les longueurs des quatre côtés. On obtient $x+x+(x+3)+(x+3) = 4x+6$.

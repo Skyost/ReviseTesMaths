@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $a\times a = \dots$ avec l'écriture la plus simple.
+fillBlank: true
+choices:
+  - $a^2$
+  - $2a$
+  - $a+2$
+answers:
+  - 1

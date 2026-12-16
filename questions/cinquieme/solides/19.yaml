@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Calculer le volume d'un pavé droit de dimensions $3$ cm, $5$ cm et $7$ cm, en cm³.
+answer: '105'

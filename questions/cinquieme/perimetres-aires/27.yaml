@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est l'aire d'un demi-disque de rayon $4$ cm, en cm² ?
+choices:
+  - $8\pi$
+  - $4\pi$
+  - $16\pi$
+answers:
+  - 1

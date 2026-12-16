@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Par quel nombre divise-t-on l'effectif d'une donnée pour obtenir sa fréquence ?
+choices:
+  - L'effectif total
+  - La somme des valeurs
+  - L'étendue
+answers:
+  - 1

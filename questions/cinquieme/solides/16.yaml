@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle formule donne le volume d'un cube d'arête $a$ ?
+choices:
+  - $a^3$
+  - $a^2$
+  - $6a^2$
+answers:
+  - 1

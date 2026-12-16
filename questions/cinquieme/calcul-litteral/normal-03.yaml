@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère les expressions $A = 2x+3$ et $B = 5x-9$. Pour quelle valeur de $x$ parmi celles proposées a-t-on $A = B$ ?
+choices:
+  - $4$
+  - $2$
+  - $5$
+answers:
+  - 1
+explanation: Pour $x = 4$, on a $A = 2\times 4+3 = 11$ et $B = 5\times 4-9 = 11$. Les deux membres sont égaux.

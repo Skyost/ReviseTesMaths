@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Thomas augmente chacune de ses notes de $2$ points. Sa moyenne était $11{,}5$ et son étendue $9$. Quelles sont les nouvelles valeurs de ces indicateurs ?
+choices:
+  - Moyenne $13{,}5$ et étendue $9$
+  - Moyenne $13{,}5$ et étendue $11$
+  - Moyenne $11{,}5$ et étendue $9$
+answers:
+  - 1
+explanation: La moyenne augmente de $2$ points. Le maximum et le minimum augmentent tous les deux de $2$, donc leur différence ne change pas.

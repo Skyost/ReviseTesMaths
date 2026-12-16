@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles données ne sont pas numériques ?
+choices:
+  - La couleur des yeux
+  - Le sport préféré
+  - La taille en cm
+  - Le nombre de frères
+answers:
+  - 1
+  - 2

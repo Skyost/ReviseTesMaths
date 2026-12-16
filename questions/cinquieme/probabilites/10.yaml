@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On lance un dé numéroté de $1$ à $6$. Quel événement est certain ?
+choices:
+  - Obtenir moins de $7$
+  - Obtenir $6$
+  - Obtenir plus de $1$
+answers:
+  - 1

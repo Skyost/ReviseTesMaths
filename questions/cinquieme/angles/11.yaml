@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Deux angles alternes-internes se trouvent de part et d'autre de la …
+fillBlank: true
+choices:
+  - sécante
+  - bissectrice
+  - médiatrice
+answers:
+  - 1

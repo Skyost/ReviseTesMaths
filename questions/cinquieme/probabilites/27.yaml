@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On choisit au hasard une carte dans un jeu de $32$ cartes. Combien d'issues réalisent l'événement « tirer un roi » ?
+answer: '4'

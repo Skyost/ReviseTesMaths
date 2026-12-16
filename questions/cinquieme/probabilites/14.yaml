@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux événements sont contraires lorsque l'un se réalise exactement quand l'autre …
+fillBlank: true
+choices:
+  - ne se réalise pas
+  - se réalise aussi
+answers:
+  - 1

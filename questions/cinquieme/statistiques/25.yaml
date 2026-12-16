@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une série a pour minimum $4$ et pour étendue $13$. Donner son maximum.
+answer: '17'

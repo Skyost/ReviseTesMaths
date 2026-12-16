@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est la formule du volume d'un cylindre de rayon $r$ et de hauteur $h$ ?
+choices:
+  - $\pi  r^2h$
+  - $2\pi  rh$
+  - $\pi  rh^2$
+answers:
+  - 1

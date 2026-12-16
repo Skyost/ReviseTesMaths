@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux angles adjacents ont en commun…
+choices:
+  - Un sommet et un côté
+  - Deux côtés et aucun sommet
+  - Uniquement leur sommet
+answers:
+  - 1

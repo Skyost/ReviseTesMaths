@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un élève a obtenu $9$, $13$ et $14$ à ses trois premiers devoirs. Quelle note doit-il obtenir au quatrième pour avoir $13$ de moyenne, les notes ayant le même coefficient ?
+answer: '16'
+explanation: La somme des quatre notes doit être $4\times 13 = 52$. Les trois premières ont pour somme $36$. Il doit donc obtenir $16$.

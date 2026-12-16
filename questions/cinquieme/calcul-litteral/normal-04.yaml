@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Je choisis un nombre, je lui ajoute $5$, puis je multiplie le résultat par $3$. Quelles expressions traduisent ce programme si le nombre choisi est $x$ ?
+choices:
+  - $3(x+5)$
+  - $3x+15$
+  - $3x+5$
+  - $x+15$
+answers:
+  - 1
+  - 2
+explanation: Après l'addition, on obtient $x+5$. Il faut multiplier toute la somme par $3$. En développant, on obtient $3x+15$.

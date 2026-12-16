@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: À une ou plusieurs issues d'une expérience aléatoire, on peut associer un …
+fillBlank: true
+choices:
+  - événement
+  - effectif total
+  - tirage supplémentaire
+answers:
+  - 1

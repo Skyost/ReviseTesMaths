@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment calcule-t-on l'effectif total d'une série ?
+choices:
+  - On additionne les effectifs.
+  - On additionne les valeurs distinctes.
+  - On divise par le nombre de valeurs.
+answers:
+  - 1

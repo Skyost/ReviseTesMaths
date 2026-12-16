@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Un losange a pour côté ${{randint(2, 15)}}$ cm. Calculer son périmètre en cm.
+answer: '{{4*mustaches[0]}}'

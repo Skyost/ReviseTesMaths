@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles contenances correspondent à $3$ dm³ ?
+choices:
+  - $3$ L
+  - $300$ cL
+  - $30$ mL
+  - $3\,000$ mL
+answers:
+  - 1
+  - 2
+  - 4

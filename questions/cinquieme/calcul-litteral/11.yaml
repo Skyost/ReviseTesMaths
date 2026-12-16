@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Réduire $9a-4a$.
+choices:
+  - $5a$
+  - $5$
+  - $13a$
+answers:
+  - 1

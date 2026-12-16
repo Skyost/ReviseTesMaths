@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Calculer $a+2b$ pour $a = 3$ et $b = 5$.
+answer: '13'

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une expérience qui possède deux issues est forcément une situation d'équiprobabilité.
+answer: false
+explanation: On peut tirer une boule rouge ou une boule bleue dans un sac contenant trois rouges et une bleue.

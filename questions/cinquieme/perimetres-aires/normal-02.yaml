@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On découpe un disque de rayon $3$ cm dans un carré de côté $8$ cm. Donner la valeur exacte de l'aire restante en cm².
+choices:
+  - $64-9\pi$
+  - $64-6\pi$
+  - $32-9\pi$
+answers:
+  - 1
+explanation: Le carré a pour aire $8^2 = 64$ cm² et le disque $\pi \times 3^2 = 9\pi$ cm². On soustrait ces deux aires.

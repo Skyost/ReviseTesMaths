@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le contraire de « obtenir au moins $4$ » ?
+choices:
+  - Obtenir strictement moins de $4$
+  - Obtenir au plus $4$
+  - Obtenir plus de $4$
+answers:
+  - 1

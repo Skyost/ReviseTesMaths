@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le triple de $\frac{2}{7}$ ?
+choices:
+  - $\frac{6}{7}$
+  - $\frac{2}{21}$
+  - $\frac{6}{21}$
+answers:
+  - 1

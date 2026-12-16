@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux angles correspondants ont-ils le même sommet ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: Ils se trouvent aux deux points d'intersection avec la sécante.

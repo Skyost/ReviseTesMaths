@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un dé équilibré est numéroté de $1$ à $6$. Quelle est la probabilité d'obtenir un nombre strictement supérieur à $4$ ?
+choices:
+  - $\frac{1}{3}$
+  - $\frac{1}{2}$
+  - $\frac{1}{6}$
+answers:
+  - 1

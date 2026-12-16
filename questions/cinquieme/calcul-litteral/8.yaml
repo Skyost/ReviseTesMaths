@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: $x\times 2$ s'écrit aussi $2x$.
+answer: true

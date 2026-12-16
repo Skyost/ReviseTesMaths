@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles figures ont une aire de $36$ cm² ?
+choices:
+  - Un carré de côté $6$ cm
+  - Un triangle de base $12$ cm et de hauteur correspondante $6$ cm
+  - Un disque de rayon $6$ cm
+answers:
+  - 1
+  - 2

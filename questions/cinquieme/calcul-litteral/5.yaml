@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner une expression de la somme de $x$ et de $7$.
+choices:
+  - $x+7$
+  - $7x$
+  - $x-7$
+answers:
+  - 1

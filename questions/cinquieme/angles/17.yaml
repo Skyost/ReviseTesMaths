@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux angles alternes-internes sont toujours de même mesure.
+answer: false
+explanation: Il faut que les deux droites coupées par la sécante soient parallèles.

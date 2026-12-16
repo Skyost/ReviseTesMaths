@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le périmètre d'un demi-disque de rayon $r$ vaut…
+choices:
+  - $\pi  r+2r$
+  - $\pi  r$
+  - $2\pi  r+2r$
+answers:
+  - 1

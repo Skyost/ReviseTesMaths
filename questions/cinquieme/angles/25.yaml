@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles paires d'angles ont nécessairement la même mesure lorsque deux parallèles sont coupées par une sécante ?
+choices:
+  - Deux angles correspondants
+  - Deux angles alternes-internes
+  - Deux angles opposés par le sommet
+  - Deux angles adjacents quelconques
+answers:
+  - 1
+  - 2
+  - 3

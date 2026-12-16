@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est l'entier qui suit immédiatement l'entier $n$ ?
+choices:
+  - $n+1$
+  - $2n$
+  - $n-1$
+answers:
+  - 1

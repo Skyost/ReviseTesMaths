@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Le nombre $3$ est solution de l'équation $4x = 7$.
+answer: false
+explanation: Pour $x = 3$, on a $4x = 12$.

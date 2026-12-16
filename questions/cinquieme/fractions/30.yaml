@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle fraction faut-il ajouter à $\frac{5}{12}$ pour obtenir $1$ ?
+choices:
+  - $\frac{7}{12}$
+  - $\frac{6}{12}$
+  - $\frac{5}{7}$
+answers:
+  - 1

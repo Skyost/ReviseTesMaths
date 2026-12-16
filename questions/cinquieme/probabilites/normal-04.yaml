@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Une roue équilibrée est partagée en trois secteurs dont deux mesurent $90^\circ$ et $120^\circ$. Quelle est la probabilité de tomber sur le troisième secteur ?
+choices:
+  - $\frac{5}{12}$
+  - $\frac{1}{3}$
+  - $\frac{7}{12}$
+answers:
+  - 1
+explanation: Le troisième secteur mesure $360^\circ -90^\circ -120^\circ  = 150^\circ$. Sa probabilité est donc $\frac{150}{360} = \frac{5}{12}$.

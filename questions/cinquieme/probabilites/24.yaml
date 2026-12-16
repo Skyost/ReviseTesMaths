@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelle probabilité correspond à une chance sur quatre ?
+choices:
+  - $25$ %
+  - $0{,}25$
+  - $4$ %
+  - $40$ %
+answers:
+  - 1
+  - 2

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on une expression dans laquelle interviennent une ou plusieurs lettres représentant des nombres ?
+choices:
+  - Une expression littérale
+  - Une expression uniquement numérique
+  - Une figure géométrique
+answers:
+  - 1

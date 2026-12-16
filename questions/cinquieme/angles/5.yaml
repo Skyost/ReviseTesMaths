@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux angles supplémentaires ont pour somme…
+choices:
+  - $180^\circ$
+  - $90^\circ$
+  - $360^\circ$
+answers:
+  - 1

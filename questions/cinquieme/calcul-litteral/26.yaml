@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Factoriser $4x+4y$.
+choices:
+  - $4(x+y)$
+  - $4(x+4y)$
+  - $8(x+y)$
+answers:
+  - 1

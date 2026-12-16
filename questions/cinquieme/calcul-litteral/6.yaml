@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles expressions sont égales à $x+x+x$ pour tout nombre $x$ ?
+choices:
+  - $3x$
+  - $2x+x$
+  - $x^3$
+  - $x+3$
+answers:
+  - 1
+  - 2

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: De quelles figures est constitué le patron d'un cylindre de révolution ?
+choices:
+  - Deux disques et un rectangle
+  - Deux disques et un triangle
+  - Un disque et un secteur de disque
+answers:
+  - 1

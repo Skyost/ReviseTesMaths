@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Calculer le volume, en cm³, d'un cube d'arête ${{randint(2, 7)}}$ cm.
+answer: '{{mustaches[0]*mustaches[0]*mustaches[0]}}'

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle opération permet de calculer l'étendue d'une série ?
+choices:
+  - Maximum moins minimum
+  - Maximum plus minimum
+  - Moyenne moins minimum
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une boîte contient quatre jetons verts et deux jaunes. On ajoute uniquement des jetons jaunes. Combien doit-on en ajouter pour que la probabilité de tirer un jeton vert au hasard soit $0{,}4$ ?
+answer: '4'
+explanation: On a $0{,}4 = \frac{4}{10}$. Il faut donc $10$ jetons en tout. Il y en a déjà $6$, on en ajoute $4$.

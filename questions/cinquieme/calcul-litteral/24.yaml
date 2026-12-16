@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Développer $3(x+4)$.
+choices:
+  - $3x+12$
+  - $3x+4$
+  - $7x$
+answers:
+  - 1

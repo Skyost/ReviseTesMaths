@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Développer, puis réduire $E = 3(x+2)+5x$.
+choices:
+  - $8x+6$
+  - $8x+2$
+  - $3x+11$
+answers:
+  - 1
+explanation: Par distributivité, $E = 3x+6+5x$. On regroupe $3x$ et $5x$ pour obtenir $8x+6$.

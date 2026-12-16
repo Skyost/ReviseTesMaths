@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un cylindre a pour rayon $3$ cm et pour hauteur $8$ cm. On déroule sa surface latérale. Quelles sont les dimensions du rectangle obtenu ?
+choices:
+  - $8$ cm et $6\pi$ cm
+  - $8$ cm et $3\pi$ cm
+  - $8$ cm et $9\pi$ cm
+answers:
+  - 1
+explanation: Une dimension est la hauteur du cylindre. L'autre est le périmètre d'une base, soit $2\times \pi \times 3 = 6\pi$ cm.

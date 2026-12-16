@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Qu'est-ce qu'une expérience aléatoire ?
+choices:
+  - Une expérience dont on ne peut pas prévoir avec certitude le résultat
+  - Une expérience qui donne toujours le même résultat
+  - Un calcul dont on connaît le résultat
+answers:
+  - 1

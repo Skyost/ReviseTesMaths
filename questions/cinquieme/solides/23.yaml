@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un cylindre a pour rayon $3$ cm. Donner l'aire exacte d'une base en cm².
+choices:
+  - $9\pi$
+  - $6\pi$
+  - $3\pi$
+answers:
+  - 1

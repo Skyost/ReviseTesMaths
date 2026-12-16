@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que représente-t-on en pointillés dans une perspective cavalière ?
+choices:
+  - Les arêtes cachées
+  - Les arêtes les plus courtes
+  - Les arêtes verticales
+answers:
+  - 1

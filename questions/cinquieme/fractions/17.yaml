@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le plus grand de ces nombres ?
+choices:
+  - $\frac{7}{8}$
+  - $\frac{3}{4}$
+  - $\frac{1}{2}$
+answers:
+  - 1

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque expression à son écriture simplifiée.
+associations:
+  $a\times b$: $ab$
+  $a+a$: $2a$
+  $a\times a\times a$: $a^3$

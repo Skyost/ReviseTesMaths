@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un triangle rectangle a pour côtés de l'angle droit $5$ cm et $8$ cm. Calculer son aire en cm².
+answer: '20'

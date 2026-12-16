@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Deux angles alternes-internes sont formés par deux droites parallèles et une sécante. La somme de leurs mesures vaut $146^\circ$. Donner la mesure de chacun en degrés.
+answer: '73'
+explanation: Les deux droites sont parallèles, donc les angles alternes-internes ont la même mesure. On obtient $146^\circ \div 2 = 73^\circ$.

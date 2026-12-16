@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est l'événement contraire de « obtenir un nombre pair » lors du lancer d'un dé classique ?
+choices:
+  - Obtenir un nombre impair
+  - Obtenir un multiple de $3$
+  - Obtenir $1$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Deux droites parallèles sont coupées par une sécante. Deux angles sont alternes-internes. L'un mesure ${{randint(20, 150)}}^\circ$. Donner la mesure de l'autre en degrés.
+answer: '{{mustaches[0]}}'

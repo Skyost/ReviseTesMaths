@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le nombre de fois qu'une donnée apparaît dans une série est son …
+fillBlank: true
+choices:
+  - effectif
+  - étendue
+  - pourcentage
+answers:
+  - 1

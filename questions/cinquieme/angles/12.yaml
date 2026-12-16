@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Où se situent deux angles alternes-internes par rapport aux deux droites coupées ?
+choices:
+  - À l'intérieur
+  - À l'extérieur
+  - L'un à l'intérieur et l'autre à l'extérieur
+answers:
+  - 1

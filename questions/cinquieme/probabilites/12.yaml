@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une probabilité peut être égale à $-0{,}1$.
+answer: false
+explanation: Une probabilité est comprise entre $0$ et $1$.

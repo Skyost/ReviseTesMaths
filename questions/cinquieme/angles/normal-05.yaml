@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: On considère deux angles alternes-internes. L'un mesure $72^\circ$ et l'autre est supplémentaire d'un angle de $108^\circ$. Les droites coupées par la sécante sont-elles parallèles ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1
+explanation: Le deuxième angle mesure $180^\circ -108^\circ  = 72^\circ$. Les angles alternes-internes sont donc de même mesure. On en déduit que les droites sont parallèles.

@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quels nombres peuvent être la probabilité d'un événement ?
+choices:
+  - $0$
+  - $\frac{7}{8}$
+  - $100$ %
+  - $\frac{7}{5}$
+answers:
+  - 1
+  - 2
+  - 3

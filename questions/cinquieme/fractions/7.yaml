@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles fractions sont égales à $\frac{2}{3}$ ?
+choices:
+  - $\frac{8}{12}$
+  - $\frac{14}{21}$
+  - $\frac{4}{9}$
+  - $\frac{3}{2}$
+answers:
+  - 1
+  - 2

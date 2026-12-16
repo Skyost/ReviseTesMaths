@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: La moyenne est toujours une valeur de la série.
+answer: false
+explanation: La moyenne de $2$ et de $4$ est $3$.

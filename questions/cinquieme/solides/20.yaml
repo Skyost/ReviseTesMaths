@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le volume d'un prisme droit d'aire de base $B$ et de hauteur $h$ est égal à …
+fillBlank: true
+choices:
+  - $B\times h$
+  - $B+h$
+  - $\frac{B\times h}{2}$
+answers:
+  - 1

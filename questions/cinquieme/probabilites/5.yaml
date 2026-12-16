@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que signifie « tirer une boule au hasard » parmi des boules indiscernables au toucher ?
+choices:
+  - Chaque boule a la même chance d'être tirée.
+  - Chaque couleur a nécessairement la même chance d'être tirée.
+  - On obtiendra la couleur la plus représentée.
+answers:
+  - 1

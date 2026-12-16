@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Deux droites parallèles sont coupées par une sécante. L'un des angles formés mesure $118^\circ$. Calculer la mesure d'un des angles aigus en degrés.
+answer: '62'
+explanation: Deux angles adjacents formant un angle plat sont supplémentaires. On a $180^\circ -118^\circ  = 62^\circ$. Tous les angles aigus ainsi formés ont la même mesure.

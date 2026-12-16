@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner la valeur exacte de l'aire d'un disque de diamètre $10$ cm, en cm².
+choices:
+  - $25\pi$
+  - $100\pi$
+  - $10\pi$
+answers:
+  - 1

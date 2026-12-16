@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La fraction $\frac{35}{49}$ se simplifie par …
+fillBlank: true
+choices:
+  - $7$
+  - $5$
+  - $3$
+answers:
+  - 1

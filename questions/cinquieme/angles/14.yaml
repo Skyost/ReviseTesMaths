@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux angles correspondants sont situés…
+choices:
+  - Du même côté de la sécante
+  - De part et d'autre de la sécante
+  - Au même sommet
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux angles correspondants mesurent $58^\circ$ et $62^\circ$. Les droites coupées par la sécante sont-elles parallèles ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: Si elles étaient parallèles, ces deux angles auraient la même mesure.

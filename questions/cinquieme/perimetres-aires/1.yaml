@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le périmètre d'une figure est une …
+fillBlank: true
+choices:
+  - longueur
+  - aire
+  - durée
+answers:
+  - 1

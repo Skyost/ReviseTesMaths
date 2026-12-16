@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quel calcul donne le périmètre d'un cercle de diamètre $12$ cm, en cm ?
+choices:
+  - $12\pi$
+  - $2\times \pi \times 6$
+  - $2\times \pi \times 12$
+  - $36\pi$
+answers:
+  - 1
+  - 2

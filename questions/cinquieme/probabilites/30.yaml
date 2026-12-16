@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le plus probable de ces trois événements ?
+choices:
+  - Gagner avec une probabilité de $\frac{2}{3}$
+  - Gagner avec une probabilité de $60$ %
+  - Gagner avec une probabilité de $0{,}5$
+answers:
+  - 1

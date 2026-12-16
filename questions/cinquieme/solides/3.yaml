@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans un polyèdre, le segment commun à deux faces voisines est une …
+fillBlank: true
+choices:
+  - arête
+  - base
+  - hauteur
+answers:
+  - 1

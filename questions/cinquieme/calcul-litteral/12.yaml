@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: On a $4x+2 = 6x$ pour tout nombre $x$.
+answer: false
+explanation: Pour $x = 0$, on obtient $2$ dans le premier membre et $0$ dans le second.

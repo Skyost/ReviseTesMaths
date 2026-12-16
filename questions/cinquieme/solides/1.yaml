@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on un solide dont les faces sont des polygones ?
+choices:
+  - Un polyèdre
+  - Un cylindre
+  - Un disque
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: On peut écrire $3\times 5$ sous la forme $35$.
+answer: false
+explanation: Entre deux nombres écrits en chiffres, on ne supprime pas le signe de multiplication.

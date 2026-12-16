@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Avant de déterminer une médiane, on commence par …
+fillBlank: true
+choices:
+  - ordonner les valeurs
+  - faire la somme
+  - calculer l'étendue
+answers:
+  - 1

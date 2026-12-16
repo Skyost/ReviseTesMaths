@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Deux angles ayant le même sommet et dont les côtés sont dans le prolongement l'un de l'autre deux à deux sont …
+fillBlank: true
+choices:
+  - opposés par le sommet
+  - correspondants
+  - alternes-internes
+answers:
+  - 1

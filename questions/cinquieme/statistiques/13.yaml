@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Calculer la moyenne de $4{,}5$ et $7{,}5$.
+answer: '6'

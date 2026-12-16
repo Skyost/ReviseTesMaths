@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: On lance un dé numéroté de $1$ à $6$. Quelles issues réalisent l'événement « obtenir un multiple de $3$ » ?
+choices:
+  - $3$
+  - $6$
+  - $1$
+  - $5$
+answers:
+  - 1
+  - 2

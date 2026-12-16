@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel graphique est particulièrement adapté pour suivre la taille d'un enfant au cours du temps ?
+choices:
+  - Un graphique cartésien
+  - Un diagramme circulaire
+  - Un diagramme en secteurs
+answers:
+  - 1

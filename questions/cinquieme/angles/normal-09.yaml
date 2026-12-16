@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Dans un triangle $ABC$, on a $\widehat{ABC} = 48^\circ$ et $\widehat{ACB} = 67^\circ$. On trace par $A$ la parallèle à $(BC)$. Quelles mesures retrouve-t-on en $A$ par égalité des angles alternes-internes avec les deux angles donnés ?
+choices:
+  - $48^\circ$
+  - $67^\circ$
+  - $65^\circ$
+  - $115^\circ$
+answers:
+  - 1
+  - 2
+explanation: La droite $(AB)$ est une sécante aux deux parallèles, de même que $(AC)$. On retrouve ainsi les angles de $48^\circ$ et de $67^\circ$ en $A$.

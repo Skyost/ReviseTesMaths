@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $\frac{7}{10}-\frac{1}{5}$.
+choices:
+  - $\frac{1}{2}$
+  - $\frac{6}{5}$
+  - $\frac{4}{10}$
+answers:
+  - 1

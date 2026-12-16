@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Compléter $\frac{5}{6}\dots \frac{7}{6}$.
+fillBlank: true
+choices:
+  - $<$
+  - $>$
+  - $=$
+answers:
+  - 1

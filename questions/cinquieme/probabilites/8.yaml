@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un dé équilibré possède $8$ faces numérotées de $1$ à $8$. Quelle est la probabilité d'obtenir $7$ ?
+choices:
+  - $\frac{1}{8}$
+  - $\frac{7}{8}$
+  - $\frac{1}{7}$
+answers:
+  - 1

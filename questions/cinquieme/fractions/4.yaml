@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner l'écriture fractionnaire de $0{,}6$ ayant $5$ pour dénominateur.
+choices:
+  - $\frac{3}{5}$
+  - $\frac{6}{5}$
+  - $\frac{1}{5}$
+answers:
+  - 1

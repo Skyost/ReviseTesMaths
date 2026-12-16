@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une égalité vraie pour $x = 1$ est nécessairement vraie pour tout nombre $x$.
+answer: false
+explanation: Par exemple, $2x = x+1$ est vraie pour $1$, mais fausse pour $2$.

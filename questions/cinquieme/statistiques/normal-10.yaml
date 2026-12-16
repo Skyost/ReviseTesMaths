@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  On donne les nombres de livres lus par les élèves d'un groupe.
+
+  | Livres | 0 | 1 | 2 | 3 |
+  | --- | --- | --- | --- | --- |
+  | Effectif | 2 | 4 | 5 | 2 |
+
+  Déterminer la médiane de cette série.
+answer: '2'
+explanation: Il y a $13$ élèves. On cherche la septième valeur de la série ordonnée. Les six premières sont $0$ ou $1$. La septième vaut $2$.

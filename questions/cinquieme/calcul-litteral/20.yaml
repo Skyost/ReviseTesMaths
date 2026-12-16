@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans l'équation $5t+3 = 8$, l'inconnue est …
+fillBlank: true
+choices:
+  - $t$
+  - $5$
+  - $8$
+answers:
+  - 1

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque solide au nombre de ses faces.
+associations:
+  Cube: $6$
+  Prisme droit à base triangulaire: $5$
+  Pyramide à base triangulaire: $4$

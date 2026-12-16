@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque effectif à sa fréquence pour un effectif total de $20$.
+associations:
+  $2$: $10$ %
+  $5$: $25$ %
+  $12$: $60$ %

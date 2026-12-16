@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment écrit-on le triple de $n$ ?
+choices:
+  - $3n$
+  - $n+3$
+  - $n^3$
+answers:
+  - 1
