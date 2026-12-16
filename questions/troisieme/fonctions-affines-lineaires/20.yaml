@@ -7,3 +7,4 @@ choices:
   - $x\mapsto -2x-5$
 answers:
   - 1
+explanation: On écrit $f(x) = ax+b$ en remplaçant $a$ par $-2$ et $b$ par $5$. On obtient $f(x) = -2x+5$.

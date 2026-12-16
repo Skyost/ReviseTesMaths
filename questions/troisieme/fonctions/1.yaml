@@ -8,3 +8,4 @@ choices:
   - une infinité de nombres
 answers:
   - 1
+explanation: Un nombre pour lequel la fonction est définie a une seule image. Plusieurs nombres différents peuvent en revanche avoir la même image.

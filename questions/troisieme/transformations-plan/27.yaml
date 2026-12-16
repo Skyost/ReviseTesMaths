@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un triangle a une aire de $32$ cm². Donner l'aire de son image par une homothétie de rapport $0{,}5$, en cm².
 answer: '8'
+explanation: Les longueurs sont divisées par $2$. Les aires sont donc divisées par $2^2 = 4$. L'aire cherchée vaut $32\div 4 = 8$ cm².

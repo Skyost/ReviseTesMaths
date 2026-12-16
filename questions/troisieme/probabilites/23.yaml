@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On lance un dé à six faces puis une pièce. Combien de couples de résultats peut-on obtenir ?
 answer: '12'
+explanation: Pour chacun des six résultats du dé, on peut obtenir deux résultats avec la pièce. On compte donc $6\times 2 = 12$ couples.

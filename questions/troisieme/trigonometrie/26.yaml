@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Dans un triangle rectangle, l'hypoténuse mesure $14$ cm. Quelle est la longueur en cm du côté opposé à un angle de $30^\circ$ ?
 answer: '7'
+explanation: La longueur cherchée vaut $14\times \sin(30^\circ ) = 14\times 0{,}5 = 7$ cm.

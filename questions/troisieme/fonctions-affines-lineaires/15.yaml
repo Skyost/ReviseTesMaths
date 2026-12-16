@@ -5,3 +5,4 @@ associations:
   $x\mapsto 4-2x$: $-2$
   $x\mapsto 2x+4$: $2$
   $x\mapsto x-2$: $1$
+explanation: On repère le coefficient de $x$ dans chaque expression. Attention, $4-2x = -2x+4$ et $x-2 = 1\times x-2$.

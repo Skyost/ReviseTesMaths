@@ -7,3 +7,4 @@ choices:
   - Au tropique du Cancer
 answers:
   - 1
+explanation: La latitude indique la position d'un point au nord ou au sud de l'équateur. Tous les points de l'équateur ont donc pour latitude $0^\circ$.

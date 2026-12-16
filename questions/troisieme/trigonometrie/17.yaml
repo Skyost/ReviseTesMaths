@@ -2,3 +2,4 @@ category: quick
 type: input
 text: À l'aide de la calculatrice, donner $\cos(60^\circ )$.
 answer: 0,5
+explanation: Avec la calculatrice réglée en degrés, on obtient $\cos(60^\circ ) = \frac{1}{2} = 0{,}5$.

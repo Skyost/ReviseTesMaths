@@ -7,3 +7,4 @@ choices:
   - $(0\,;1)$
 answers:
   - 1
+explanation: Si $f$ est linéaire, alors $f(0) = a\times 0 = 0$. La droite passe donc par l'origine du repère.

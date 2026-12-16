@@ -5,3 +5,4 @@ associations:
   $x\mapsto x^2$: $4$
   $x\mapsto 2x$: $-4$
   $x\mapsto x+2$: $0$
+explanation: On remplace $x$ par $-2$ dans chaque expression. On obtient $(-2)^2 = 4$, $2\times (-2) = -4$ et $-2+2 = 0$.

@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On doit obtenir un pile et un face. Le pile peut être obtenu au premier ou au second lancer.

@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Quels rapports correspondent à une réduction ?
+text: Quels rapports d'homothétie correspondent à une réduction ?
 choices:
   - $0{,}4$
   - $-0{,}8$
@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: On obtient une réduction lorsque la valeur absolue du rapport est strictement comprise entre $0$ et $1$. C'est le cas de $0{,}4$ et de $-0{,}8$.

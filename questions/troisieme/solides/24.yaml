@@ -5,3 +5,4 @@ associations:
   $30^\circ$ N: Latitude nord
   $20^\circ$ O: Longitude ouest
   $10^\circ$ S: Latitude sud
+explanation: Les indications N et S situent le point par rapport à l'équateur. Les indications E et O le situent par rapport au méridien de Greenwich.

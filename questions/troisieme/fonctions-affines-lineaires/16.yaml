@@ -5,3 +5,4 @@ figure:
   file: ordonnee-origine.svg
   description: Dans le repère, la droite passe par les points (−1 ; 3), (0 ; 2) et (5 ; −3).
 answer: '2'
+explanation: La droite coupe l'axe des ordonnées au point de coordonnées $(0\,;2)$. On lit donc $f(0) = 2$.

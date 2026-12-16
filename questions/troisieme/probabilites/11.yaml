@@ -7,3 +7,4 @@ choices:
   - $\frac{1}{4}$
 answers:
   - 1
+explanation: Les diviseurs positifs de $12$ sont $1$, $2$, $3$, $4$, $6$ et $12$. La probabilité cherchée vaut $\frac{6}{12} = \frac{1}{2}$.

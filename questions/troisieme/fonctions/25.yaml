@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Le point $A(2\,;9)$ appartient à la courbe représentative de la fonction $x\mapsto x^2+5$.
 answer: true
+explanation: On calcule l'image de l'abscisse de $A$. On obtient $2^2+5 = 9$, qui est bien l'ordonnée du point $A$.

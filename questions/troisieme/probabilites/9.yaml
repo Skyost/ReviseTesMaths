@@ -1,5 +1,6 @@
 version: 2
 category: quick
 type: input
-text: Une urne contient ${{randint(2, 9)}}$ jetons blancs et ${{10-mustaches[0]}}$ jetons noirs. On tire un jeton au hasard. Donner la probabilité de tirer un jeton blanc en %.
+text: Une urne contient ${{randint(2, 8)}}$ jetons blancs et ${{10-mustaches[0]}}$ jetons noirs. On tire un jeton au hasard. Donner la probabilité de tirer un jeton blanc en %.
 answer: '{{10*mustaches[0]}}'
+explanation: On compte ${{mustaches[0]}}+{{mustaches[1]}} = 10$ jetons en tout. Il y a donc ${{mustaches[0]}}$ chances sur $10$ de tirer un jeton blanc, soit ${{10*mustaches[0]}}$ % de chances.

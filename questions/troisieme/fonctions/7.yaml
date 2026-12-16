@@ -7,3 +7,4 @@ choices:
   - $h(-3) = 4$
 answers:
   - 1
+explanation: On place entre parenthèses le nombre dont on cherche l'image. Le résultat, ici $3$, s'écrit à droite du signe $=$.

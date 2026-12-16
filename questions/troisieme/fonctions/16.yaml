@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ | $4$ | $2$ | $-3$ | $0$ |
 answer: '-3'
+explanation: On repère $1$ sur la ligne des $x$. Dans la même colonne, on lit $-3$ sur la ligne des images.

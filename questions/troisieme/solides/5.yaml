@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Un cube a pour volume $216$ cm³. Calculer la longueur de son arête en cm.
 answer: '6'
+explanation: Si on note $a$ la longueur d'une arête en cm, on a $a^3 = 216$. Or, $6\times 6\times 6 = 216$. Une arête mesure donc $6$ cm.

@@ -7,3 +7,4 @@ choices:
   - $27\pi$
 answers:
   - 1
+explanation: On applique la formule du volume de la boule. On obtient $\mathcal{V} = \frac{4}{3}\times \pi \times 3^3 = \frac{4}{3}\times \pi \times 27 = 36\pi$ cm³.

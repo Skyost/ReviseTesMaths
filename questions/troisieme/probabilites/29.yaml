@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Lors d'un tirage avec remise, le contenu de l'urne est le même avant chaque tirage.
 answer: true
+explanation: La boule tirée est replacée dans l'urne avant de tirer la suivante. Le nombre de boules de chaque couleur est donc inchangé.

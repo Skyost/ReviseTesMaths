@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une expérience possède quatre issues de probabilités $0{,}1$, $0{,}2$, $0{,}25$ et $p$. Déterminer $p$.
 answer: 0,45
+explanation: La somme des probabilités des quatre issues vaut $1$. On a donc $p = 1-(0{,}1+0{,}2+0{,}25) = 0{,}45$.

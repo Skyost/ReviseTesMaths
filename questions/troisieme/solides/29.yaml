@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Deux points sont sur le même méridien aux latitudes $15^\circ$ N et $35^\circ$ N. Quel écart de latitude les sépare, en degrés ?
 answer: '20'
+explanation: Les deux points sont au nord de l'équateur. On soustrait donc les deux mesures. On obtient $35^\circ -15^\circ  = 20^\circ$.

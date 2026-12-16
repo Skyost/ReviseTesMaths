@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une homothétie de rapport non nul conserve les mesures des angles.
 answer: true
+explanation: L'image d'un triangle par une homothétie de rapport non nul est un triangle semblable au triangle de départ. Les angles correspondants ont donc la même mesure.

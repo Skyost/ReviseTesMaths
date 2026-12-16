@@ -7,3 +7,4 @@ choices:
   - $\frac{\cos(35^\circ )}{8}$
 answers:
   - 1
+explanation: Pour isoler $x$, on multiplie les deux membres de l'égalité par $8$. On obtient $x = 8\times \cos(35^\circ )$.

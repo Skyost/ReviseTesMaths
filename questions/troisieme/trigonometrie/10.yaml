@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Le sinus d'un angle est un nombre sans unité.
 answer: true
+explanation: Il s'agit du quotient de deux longueurs exprimées dans la même unité. Les unités se simplifient.

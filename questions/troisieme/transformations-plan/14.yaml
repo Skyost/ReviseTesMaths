@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle est la mesure en degrés de l'angle correspondant à un sixième de tour ?
 answer: '60'
+explanation: On partage les $360^\circ$ du tour complet en six angles de même mesure. On obtient $360^\circ \div 6 = 60^\circ$.

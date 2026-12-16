@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une fonction linéaire $g$ vérifie $g(4) = 10$. Calculer $g(2)$.
 answer: '5'
+explanation: Comme $g$ est linéaire, les images sont proportionnelles aux antécédents. On divise $4$ par $2$ et on obtient $g(2) = 10\div 2 = 5$.

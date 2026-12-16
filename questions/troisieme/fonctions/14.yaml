@@ -7,3 +7,4 @@ choices:
   - $x\mapsto 5-x^2$
 answers:
   - 1
+explanation: Une fois $5$ retranché au nombre choisi, on obtient $x-5$. C'est cette différence tout entière que l'on élève au carré.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Déterminer l'antécédent de $13$ par la fonction $x\mapsto 2x-1$.
 answer: '7'
+explanation: On résout $2x-1 = 13$. On a $2x = 14$, puis $x = 7$. On vérifie que $2\times 7-1 = 13$.

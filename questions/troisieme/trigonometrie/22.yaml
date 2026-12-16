@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On sait que $\cos(\alpha) = 0{,}5$ et que $\alpha$ est un angle aigu. Donner sa mesure en degrés.
 answer: '60'
+explanation: On utilise la fonction $\arccos$ de la calculatrice en mode degrés. On obtient $\alpha = \arccos(0{,}5) = 60^\circ$.

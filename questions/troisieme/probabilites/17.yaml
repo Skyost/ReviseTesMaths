@@ -7,3 +7,4 @@ choices:
   - Une droite graduée
 answers:
   - 1
+explanation: Chaque branche représente un résultat possible à une étape donnée. Un chemin permet de lire la succession des résultats obtenus.

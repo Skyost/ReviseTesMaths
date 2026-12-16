@@ -7,3 +7,4 @@ choices:
   - Elle ne change pas.
 answers:
   - 1
+explanation: Le coefficient directeur donne la variation de l'ordonnée quand on avance d'une unité en abscisse. Ajouter $-3$ revient à retrancher $3$.

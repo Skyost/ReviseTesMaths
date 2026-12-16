@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner l'image de $0$ par une fonction linéaire.
 answer: '0'
+explanation: L'image d'un nombre par une fonction linéaire s'obtient en le multipliant par un nombre fixé. Le produit de ce nombre par $0$ est nul.

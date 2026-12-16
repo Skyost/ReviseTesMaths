@@ -3,3 +3,4 @@ category: quick
 type: input
 text: On considère $f:x\mapsto 3x+2$. Calculer $f({{randint(2, 9)}})$.
 answer: '{{3*mustaches[0]+2}}'
+explanation: On remplace $x$ par ${{mustaches[0]}}$. On a $f({{mustaches[0]}}) = 3\times {{mustaches[0]}}+2 = {{3*mustaches[0]+2}}$.

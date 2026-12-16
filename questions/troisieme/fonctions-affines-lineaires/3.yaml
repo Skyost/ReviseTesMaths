@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Toute fonction linéaire est une fonction affine.
 answer: true
+explanation: Une fonction linéaire s'écrit $x\mapsto ax$. C'est le cas particulier d'une fonction affine pour lequel $b = 0$.

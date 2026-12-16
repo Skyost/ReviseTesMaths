@@ -7,3 +7,4 @@ choices:
   - Un rectangle
 answers:
   - 1
+explanation: Le plan coupe le cylindre suivant une section superposable aux bases. Comme le cylindre est plein, l'intérieur du disque fait partie de la section.

@@ -8,3 +8,4 @@ choices:
   - surface
 answers:
   - 1
+explanation: La boule contient tous les points $M$ tels que $OM\le r$. La sphère est constituée des seuls points pour lesquels $OM = r$.

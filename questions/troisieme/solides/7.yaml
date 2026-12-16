@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Pour une pyramide ou un cône, on divise par $3$ le produit de l'aire de la base par la hauteur. Pour un prisme droit ou un cylindre, ce produit est déjà le volume.

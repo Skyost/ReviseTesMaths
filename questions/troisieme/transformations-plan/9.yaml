@@ -7,3 +7,4 @@ choices:
   - Un rayon
 answers:
   - 1
+explanation: Par exemple, la flèche d'origine $A$ et d'extrémité $B$ représente le vecteur $\overrightarrow{AB}$.

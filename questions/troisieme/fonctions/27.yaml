@@ -7,3 +7,4 @@ choices:
   - Sa distance à l'origine
 answers:
   - 1
+explanation: Le point recherché a pour coordonnées $(3\,;f(3))$. Après l'avoir repéré, on se déplace horizontalement pour lire $f(3)$ sur l'axe des ordonnées.

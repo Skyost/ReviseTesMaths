@@ -14,3 +14,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: La valeur $4$ apparaît deux fois sur la ligne des images. On a $h(-2) = 4$ et $h(2) = 4$.

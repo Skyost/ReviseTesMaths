@@ -7,3 +7,4 @@ choices:
   - $\sin(\alpha)\times \cos(\alpha)$
 answers:
   - 1
+explanation: Le sinus et le cosinus sont deux quotients de même dénominateur, la longueur de l'hypoténuse. En les divisant, on retrouve le quotient du côté opposé par le côté adjacent.

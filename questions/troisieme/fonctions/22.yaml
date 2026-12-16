@@ -7,3 +7,4 @@ choices:
   - $(0\,;1)$
 answers:
   - 1
+explanation: L'origine appartient à la fois à l'axe des abscisses et à l'axe des ordonnées. Ses deux coordonnées sont donc nulles.

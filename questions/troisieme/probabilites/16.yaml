@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Une pièce équilibrée peut donner quatre fois de suite pile.
 answer: true
+explanation: Lors de quatre lancers indépendants, la probabilité d'obtenir quatre fois pile est $(\frac{1}{2})^4 = \frac{1}{16}$. Elle n'est donc pas nulle.

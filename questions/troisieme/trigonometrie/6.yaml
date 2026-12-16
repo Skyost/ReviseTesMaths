@@ -7,3 +7,4 @@ choices:
   - $\frac{AB}{AC}$
 answers:
   - 1
+explanation: L'hypoténuse est $[BC]$ et le côté adjacent à l'angle en $B$ est $[AB]$. On a donc $\cos(\widehat{ABC}) = \frac{AB}{BC}$.

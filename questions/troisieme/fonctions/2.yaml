@@ -7,3 +7,4 @@ choices:
   - La variable de $f$
 answers:
   - 1
+explanation: Le nombre $3$ est celui auquel on applique la fonction $f$. Le résultat obtenu, $7$, est l'image de $3$ par $f$.

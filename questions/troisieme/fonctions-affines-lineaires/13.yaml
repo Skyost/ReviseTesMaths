@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Déterminer l'antécédent de $11$ par la fonction $x\mapsto 3x+2$.
 answer: '3'
+explanation: On résout $3x+2 = 11$. On obtient $3x = 9$, puis $x = 3$.

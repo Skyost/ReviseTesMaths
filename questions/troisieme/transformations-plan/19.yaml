@@ -3,3 +3,4 @@ category: quick
 type: input
 text: L'homothétie de centre $O$ et de rapport $3$ transforme $A$ en $A'$. Si $OA={{randint(2, 9)}}$ cm, donner $OA'$ en cm.
 answer: '{{3*mustaches[0]}}'
+explanation: Le rapport étant $3$, on a $OA' = 3\times OA = 3\times {{mustaches[0]}} = {{3*mustaches[0]}}$ cm.

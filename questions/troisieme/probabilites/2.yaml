@@ -8,3 +8,4 @@ choices:
   - certaines
 answers:
   - 1
+explanation: Si les $n$ issues d'une expérience sont équiprobables, chacune a pour probabilité $\frac{1}{n}$.

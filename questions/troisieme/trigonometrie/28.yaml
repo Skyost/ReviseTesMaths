@@ -7,3 +7,4 @@ choices:
   - $\arcsin(\frac{7}{5})$
 answers:
   - 1
+explanation: On a $\tan(\widehat{ABC}) = \frac{AC}{AB} = \frac{7}{5}$. On utilise donc $\arctan$ pour obtenir la mesure de l'angle.

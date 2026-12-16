@@ -7,3 +7,4 @@ choices:
   - $\arccos$
 answers:
   - 1
+explanation: Par exemple, si $\sin(\alpha) = 0{,}5$ et si $\alpha$ est aigu, on obtient $\alpha = \arcsin(0{,}5) = 30^\circ$.

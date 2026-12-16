@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quel est le rapport de l'homothétie de centre $O$ qui correspond à la symétrie centrale de centre $O$ ?
 answer: '-1'
+explanation: Les points distincts du centre et leurs images sont de part et d'autre du centre et à la même distance de celui-ci. Le rapport est donc négatif et sa valeur absolue vaut $1$.

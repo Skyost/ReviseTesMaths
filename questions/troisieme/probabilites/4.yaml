@@ -7,3 +7,4 @@ choices:
   - Tirer deux boules rouges
 answers:
   - 1
+explanation: L'événement donné est réalisé dès que l'une des deux boules au moins est rouge. Pour réaliser son contraire, aucune des deux ne doit être rouge.

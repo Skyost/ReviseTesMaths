@@ -7,3 +7,4 @@ choices:
   - $(-2\,;6)$
 answers:
   - 1
+explanation: Les points de la courbe sont de la forme $(x\,;f(x))$. Pour $x = 2$, on a $f(x) = -6$.

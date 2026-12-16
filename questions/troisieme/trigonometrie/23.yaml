@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On a $\tan(\alpha) = 1$. Donner la mesure de l'angle aigu $\alpha$ en degrés.
 answer: '45'
+explanation: On a $\alpha = \arctan(1) = 45^\circ$. C'est l'un des angles aigus d'un triangle rectangle isocèle.

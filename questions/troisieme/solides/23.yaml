@@ -7,3 +7,4 @@ choices:
   - À l'équateur
 answers:
   - 1
+explanation: Le méridien de Greenwich correspond à la longitude $0^\circ$. À partir de celui-ci, on mesure les longitudes vers l'est ou vers l'ouest.

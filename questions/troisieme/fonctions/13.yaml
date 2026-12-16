@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Par la fonction $x\mapsto x^2+3$, combien $1$ a-t-il d'antécédents ?
 answer: '0'
+explanation: On devrait avoir $x^2+3 = 1$, soit $x^2 = -2$. Or, le carré d'un nombre réel ne peut pas être strictement négatif.

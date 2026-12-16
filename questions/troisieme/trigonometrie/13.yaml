@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Le côté opposé a une longueur strictement positive et inférieure à celle de l'hypoténuse. Le sinus est donc strictement compris entre $0$ et $1$.

@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Soit $f:x\mapsto {{randint(2, 9)}} x-4$. Calculer $f(3)$.
 answer: '{{3*mustaches[0]-4}}'
+explanation: On remplace $x$ par $3$. On a $f(3) = {{mustaches[0]}}\times 3-4 = {{3*mustaches[0]}}-4 = {{3*mustaches[0]-4}}$.

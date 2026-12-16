@@ -7,3 +7,4 @@ choices:
   - $x\mapsto x+10$
 answers:
   - 1
+explanation: Augmenter $x$ de $10$ % revient à ajouter $0{,}1x$ à $x$. On obtient $x+0{,}1x = 1{,}1x$.

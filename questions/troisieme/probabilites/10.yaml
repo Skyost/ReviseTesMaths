@@ -7,3 +7,4 @@ choices:
   - $\frac{1}{52}$
 answers:
   - 1
+explanation: Les $52$ cartes sont équiprobables. On obtient $\frac{4}{52} = \frac{1}{13}$ en simplifiant par $4$.
