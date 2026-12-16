@@ -1,0 +1,113 @@
+import { expect, test } from '@playwright/test'
+
+const domain = 'https://revise.mes-cours-de-maths.fr'
+const github = 'https://github.com/Skyost/ReviseTesMaths'
+
+test.use({ reducedMotion: 'reduce' })
+
+test('the generated page loads its fonts, icons and captures locally', async ({ page, baseURL }) => {
+  const issues: string[] = []
+  page.on('pageerror', error => issues.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error' || /hydration/i.test(message.text())) issues.push(message.text())
+  })
+  page.on('response', (response) => {
+    if (!response.url().startsWith(baseURL!) || response.status() >= 400) issues.push(response.url())
+  })
+
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+  await expect(page.locator('h1')).toHaveText(/Révise tes maths/)
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', domain + '/')
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', domain + '/images/partage.png')
+  await expect(page.locator('nav .vue-icon')).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  const fonts = await page.evaluate(() => [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family))
+  expect(fonts).toEqual(expect.arrayContaining(['Nunito', 'Luckiest Guy']))
+
+  await page.getByRole('link', { name: 'Téléchargement' }).click()
+  const download = page.locator('#telechargement')
+  await expect(download).toBeInViewport()
+  await expect(download.getByRole('heading')).toHaveText(/Bientôt disponible/)
+  await expect(download.getByText('Versions GitHub')).toHaveAttribute('href', github + '/releases')
+  await expect(download.getByText('Code source', { exact: true })).toHaveAttribute('href', github)
+  const captures = page.locator('#captures li img')
+  await expect(captures).toHaveCount(6)
+  for (const capture of await captures.all()) {
+    await capture.scrollIntoViewIfNeeded()
+    await expect(capture).toHaveJSProperty('naturalWidth', 1170)
+  }
+  expect(issues).toEqual([])
+})
+
+test('the mobile menu, FAQ and gallery work with a narrow viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/')
+  const menu = page.getByRole('button', { name: /le menu/ })
+  await menu.click()
+  await page.keyboard.press('Escape')
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await menu.click()
+  await page.mouse.click(10, 620)
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await menu.click()
+  await page.getByRole('link', { name: 'Captures d’écran' }).click()
+  await expect(page.locator('#captures')).toBeInViewport()
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  const gallery = page.locator('#captures li')
+  await page.getByRole('button', { name: /vers la droite/ }).click()
+  await expect(gallery.nth(1)).toBeInViewport({ ratio: 0.9 })
+  const trigger = gallery.nth(1).getByRole('link')
+  await trigger.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByText('2 / 6')).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(dialog.getByText('3 / 6')).toBeVisible()
+  await dialog.getByRole('button', { name: 'Capture précédente' }).click()
+  await expect(dialog.getByText('2 / 6')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(trigger).toBeFocused()
+  await page.getByText('Comment réviser sans connexion', { exact: false }).click()
+  await expect(page.getByText(/Synchroniser maintenant/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
+test('the quiz explains mistakes, scores each question once and restarts', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Essayer le quiz' }).click()
+  const quiz = page.locator('#quiz')
+  await expect(quiz).toBeInViewport()
+  await quiz.getByText('17 h 25').click()
+  await expect(quiz.getByRole('status')).toContainText('17 h 15')
+  await expect(quiz.getByText('17 h 15', { exact: true })).toBeDisabled()
+  await quiz.getByText('Question suivante').click()
+  await quiz.getByText('Négatif', { exact: true }).click()
+  await expect(quiz.getByRole('status')).toContainText('Bonne réponse')
+  await quiz.getByText('Question suivante').click()
+  await quiz.getByText('Un cône', { exact: true }).click()
+  await quiz.getByText('Voir mon score').click()
+  await expect(quiz.getByRole('heading', { name: /Ton score/ })).toContainText('2 / 3')
+  await quiz.getByText('Recommencer').click()
+  await expect(quiz.getByText('Question 1 sur 3')).toBeVisible()
+  await expect(quiz.getByRole('status')).toBeEmpty()
+  await expect(quiz.getByText('17 h 15', { exact: true })).toBeEnabled()
+})
+
+test('the legal pages have direct URLs and render without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false })
+  for (const [path, title] of [
+    ['/confidentialite/', 'Politique de confidentialité'],
+    ['/conditions/', 'Conditions d’utilisation']
+  ] as const) {
+    await page.goto('/')
+    await page.locator('footer').getByText(title).click()
+    await expect(page).toHaveURL(path)
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', domain + path)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
+    await page.getByText('Retour à l’accueil').click()
+    await expect(page).toHaveURL('/')
+  }
+  await page.close()
+})

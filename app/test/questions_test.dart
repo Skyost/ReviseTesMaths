@@ -74,7 +74,7 @@ void main() {
   });
 
   // Use a real diagram compiled with the question bank when running integration tests.
-  final file = File('../docs/api/v1/troisieme/bundle.json');
+  final file = File('../website/public/api/v1/troisieme/bundle.json');
   testWidgets('Zooming in on a graph preserves the current answer', (tester) async {
     final grade = GradeBundle.fromJson(jsonDecode(file.readAsStringSync()));
     final graph = grade.questions.whereType<InputQuestion>().firstWhere((q) => q.chapterId == 'fonctions' && q.figure != null);

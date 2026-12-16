@@ -1,0 +1,268 @@
+<script setup lang="ts">
+const { quiz: questions } = useAppConfig()
+const position = ref(0)
+const score = ref(0)
+const selected = ref<string>()
+const prompt = useTemplateRef('prompt')
+const question = computed(() => questions[position.value])
+
+function answer(choice: string) {
+  if (selected.value !== undefined) return
+  selected.value = choice
+  if (choice === question.value?.answer) score.value++
+}
+
+async function next() {
+  if (question.value) {
+    position.value++
+  }
+  else {
+    position.value = 0
+    score.value = 0
+  }
+  selected.value = undefined
+  await nextTick()
+  prompt.value?.focus({ preventScroll: true })
+}
+</script>
+
+<template>
+  <section
+    id="quiz"
+    aria-labelledby="mini-quiz"
+  >
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="mini-quiz">
+          À toi de jouer&#8239;!
+        </h2>
+        <p>Trois questions tirées de l’appli. Choisis une réponse pour découvrir la correction.</p>
+      </div>
+      <div class="sheet">
+        <template v-if="question">
+          <div class="progress">
+            Question {{ position + 1 }} sur {{ questions.length }}
+            <div aria-hidden="true">
+              <span
+                v-for="i in questions.length"
+                :key="i"
+                :class="{ filled: i <= position + 1 }"
+              />
+            </div>
+          </div>
+          <h3
+            ref="prompt"
+            tabindex="-1"
+          >
+            {{ question.text }}
+          </h3>
+          <div class="choices">
+            <button
+              v-for="choice in question.choices"
+              :key="choice"
+              :aria-disabled="selected !== undefined"
+              :class="{
+                right: selected !== undefined && choice === question.answer,
+                wrong: selected === choice && choice !== question.answer,
+              }"
+              @click="answer(choice)"
+            >
+              {{ choice }}
+              <Icon
+                v-if="selected !== undefined && choice === question.answer"
+                name="lucide:check"
+                size="20"
+              />
+              <Icon
+                v-else-if="selected === choice"
+                name="lucide:x"
+                size="20"
+              />
+            </button>
+          </div>
+          <div role="status">
+            <p v-if="selected !== undefined">
+              <strong v-if="selected === question.answer">Bonne réponse&#8239;!</strong>
+              <strong v-else>La bonne réponse était «&#8239;{{ question.answer }}&#8239;».</strong>
+              {{ question.explanation }}
+            </p>
+          </div>
+          <button
+            v-if="selected !== undefined"
+            class="action primary"
+            @click="next"
+          >
+            {{ position + 1 === questions.length ? 'Voir mon score' : 'Question suivante' }}
+            <Icon
+              name="lucide:arrow-right"
+              size="20"
+            />
+          </button>
+        </template>
+        <div
+          v-else
+          class="result"
+        >
+          <h3
+            ref="prompt"
+            tabindex="-1"
+          >
+            Ton score
+            <span>{{ score }} / {{ questions.length }}</span>
+          </h3>
+          <p>{{ score === questions.length ? 'Un sans-faute, bravo\u202f!' : 'Tu peux refaire la série pour améliorer ton score.' }}</p>
+          <button
+            class="action primary"
+            @click="next"
+          >
+            <Icon
+              name="lucide:rotate-ccw"
+              size="20"
+            />
+            Recommencer
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped lang="scss">
+section {
+  padding-block: var(--space);
+  background: var(--aqua);
+  border-block: var(--line);
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.intro p {
+  margin-top: 0.8rem;
+  max-width: 22rem;
+  font-size: 1.24rem;
+}
+
+.sheet {
+  padding: clamp(1.3rem, 3.5vw, 2.4rem);
+  border: var(--line);
+  box-shadow: 6px 6px 0 var(--ink);
+  background-color: white;
+  border-radius: 1.25rem;
+
+  .action {
+    margin-top: 1.3rem;
+    min-height: 3rem;
+    font-size: 1rem;
+  }
+
+  p {
+    margin-top: 1.4rem;
+    font-size: 1rem;
+  }
+}
+
+.progress,
+.progress div {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.progress {
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  font-size: 0.98rem;
+  font-weight: 850;
+
+  span {
+    display: block;
+    border-radius: 1rem;
+    border: 2px solid;
+    width: 1.8rem;
+    height: 0.75rem;
+  }
+
+  .filled {
+    background: var(--sun);
+  }
+}
+
+.choices {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+
+  button {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 2px solid;
+    border-radius: 0.65rem;
+    padding: 0.65rem 0.8rem;
+    font-weight: 850;
+
+    &[aria-disabled='true'] {
+      cursor: default;
+    }
+
+    &[aria-disabled='false']:hover {
+      background: var(--paper);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    &.right {
+      background: #c3f5d6;
+      color: #15563e;
+    }
+
+    &.wrong {
+      background: #ffd8cf;
+      color: #98211b;
+    }
+  }
+}
+
+.result {
+  text-align: center;
+
+  span {
+    margin-top: 1rem;
+    font: 400 4rem/1 var(--display);
+    display: block;
+  }
+
+  p {
+    margin-top: 0;
+  }
+}
+
+@media (width <= 50rem) {
+  .wrap {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .intro p {
+    max-width: none;
+    font-size: 1.1rem;
+  }
+}
+
+@media (width <= 34rem) {
+  .choices {
+    flex-direction: column;
+  }
+
+  .progress span {
+    width: 1.15rem;
+  }
+}
+</style>

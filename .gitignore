@@ -47,4 +47,4 @@ app.*.map.json
 /app/android/app/release
 
 # Generated questions API
-/docs/api/
+/website/public/api/

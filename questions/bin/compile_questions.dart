@@ -9,7 +9,7 @@ import 'package:yaml/yaml.dart';
 void main() {
   final source = File.fromUri(Platform.script).parent.parent;
   final destination = Directory(
-    path.join(source.parent.path, 'docs', 'api', 'v1'),
+    path.join(source.parent.path, 'website', 'public', 'api', 'v1'),
   );
   final documents = <String, String>{};
   final order = <String, int>{};

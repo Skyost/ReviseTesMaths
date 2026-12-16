@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 610" fill="none">
+  <defs>
+    <pattern id="print" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <circle cx="6" cy="6" r="2.35" fill="#e88f0d"/>
+    </pattern>
+    <radialGradient id="fade" cx=".35" cy=".35" r=".65">
+      <stop offset=".35" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white"/>
+    </radialGradient>
+    <mask id="tone">
+      <circle cx="300" cy="310" r="237" fill="url(#fade)"/>
+    </mask>
+    <path id="cross" d="M-12-34Q-12-38-8-38H8Q12-38 12-34V-11H34Q38-11 38-7V8Q38 12 34 12H12V34Q12 38 8 38H-8Q-12 38-12 34V12H-34Q-38 12-38 8V-7Q-38-11-34-11H-12Z"/>
+  </defs>
+  <circle cx="300" cy="310" r="237" fill="#ffda47"/>
+  <circle cx="300" cy="310" r="237" mask="url(#tone)" fill="url(#print)" opacity=".8"/>
+  <g stroke="#17191f" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Multiplication sign -->
+    <g transform="translate(129 113) rotate(30)" stroke-width="4">
+      <use href="#cross" fill="#17191f" transform="translate(6 3)"/>
+      <use href="#cross" fill="#5ed5ca"/>
+      <path d="M-5-29V-6Q-5-4-7-4H-27" stroke="white" stroke-width="3"/>
+    </g>
+    <!-- Lightning -->
+    <g transform="translate(513 151) rotate(14)" stroke-width="4">
+      <path d="M-7-54 25-54 3-10 33-14-19 60-7 9-35 15Z" fill="#17191f" transform="translate(5 4)"/>
+      <path d="M-7-54 25-54 3-10 33-14-19 60-7 9-35 15Z" fill="#ff5947"/>
+      <path d="M-20-4-2-45H11" stroke="white" stroke-width="3.5"/>
+    </g>
+    <!-- Set square -->
+    <g transform="translate(97 462) rotate(-17)" stroke-width="4">
+      <path d="M-45-65Q-45-71-40-66L64 39Q68 44 61 44H-41Q-45 44-45 40ZM-21-13V21H13Z" fill="#17191f" fill-rule="evenodd" transform="translate(4 6)"/>
+      <path d="M-45-65Q-45-71-40-66L64 39Q68 44 61 44H-41Q-45 44-45 40ZM-21-13V21H13Z" fill="#54c8e5" fill-rule="evenodd"/>
+      <path d="M-37-44V33H-31" stroke="#bceff8" stroke-width="4"/>
+      <path d="M-25 43V33M-14 43V37M-3 43V33M8 43V37M19 43V33M30 43V37M41 43V33" stroke-width="3"/>
+    </g>
+    <!-- Division sign -->
+    <g transform="translate(494 462) rotate(16)" stroke-width="4">
+      <g transform="translate(4 4)" fill="#17191f">
+        <rect x="-45" y="-10" width="90" height="21" rx="5"/>
+        <circle cy="-33" r="11"/>
+        <circle cy="33" r="11"/>
+      </g>
+      <rect x="-45" y="-10" width="90" height="21" rx="5" fill="#62dcd0"/>
+      <circle cy="-33" r="11" fill="#62dcd0"/>
+      <circle cy="33" r="11" fill="#62dcd0"/>
+      <path d="M-35-3H9M-4-36l2-1M-4 30l2-1" stroke="#fff" stroke-width="3"/>
+    </g>
+    <!-- Ink accents -->
+    <path d="m177 49-9-24m27 16 6-24m15 32 19-17M550 310l25-3m-24 19 13 3M131 541l-15 17m37-15-6 28" stroke-width="5"/>
+    <path d="M49 218q3 21 21 24-19 3-21 25-4-22-21-25 17-3 21-24ZM440 541q2 15 13 17-11 2-13 18-3-15-14-18 11-2 14-17Z" fill="#ffda47" stroke-width="3"/>
+    <path d="M563 360q4 21 23 25-19 2-23 23-3-21-21-23 18-4 21-25ZM420 24q2 10 14 14-12 3-14 15-2-12-14-15 11-4 14-14Z" fill="#17191f" stroke-width="2"/>
+    <path d="M8 357c45 27 119-14 95-37-23-21-44 56 48 31m-24-9 25 8-15 20" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+<script setup lang="ts">
+import { site } from '~/site/meta'
+
+const title = 'Politique de confidentialité'
+const description = 'Quelles données restent sur ton appareil et quelles informations circulent quand tu visites le site ou télécharges une classe.'
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
+</script>
+
+<template>
+  <article class="legal">
+    <NuxtLink to="/">
+      <Icon name="lucide:arrow-left" />
+      Retour à l’accueil
+    </NuxtLink>
+    <h1>{{ title }}</h1>
+    <p>Dernière mise à jour le <time datetime="2026-12-17">17 décembre 2026</time>.</p>
+
+    <h2>Qui s’occupe de tes données&#8239;?</h2>
+    <p>
+      {{ site.author }}, professeur de mathématiques, édite le site et l’application {{ site.name }}.
+      Il est responsable des traitements décrits ici. Tu peux <a :href="site.contact">le contacter</a>
+      pour toute question sur ta vie privée.
+    </p>
+
+    <h2>Quand tu révises</h2>
+    <p>
+      L’application fonctionne sans compte. Elle ne te demande ni ton nom, ni ton adresse e-mail, ni le nom de ton établissement.
+      Ta classe, les exercices téléchargés, tes préférences, tes scores, les dates de révision et de synchronisation
+      et les échéances des pastilles de mémorisation restent sur ton appareil.
+      L’appli utilise ces informations pour te permettre de réviser hors ligne et de retrouver ta progression.
+    </p>
+    <p>
+      Si ta version permet de créer tes propres questions, celles-ci et les paquets qui les regroupent sont enregistrés
+      sur ton appareil. Si tu actives les rappels de révision, l’appli demande l’autorisation d’afficher des notifications
+      et les programme sur cet appareil en fonction des chapitres à revoir.
+    </p>
+    <p>
+      L’appli corrige tes réponses sur ton appareil. Elle ne transmet ni tes réponses ni tes scores à un serveur, à ton établissement ou à un enseignant.
+      Les réponses de la série servent à afficher le bilan et la correction. L’appli ne crée pas d’historique détaillé de tes réponses.
+    </p>
+    <p>
+      Tu peux désactiver les scores et les pastilles dans les paramètres. Pour effacer les données enregistrées,
+      utilise les réglages de stockage de ton appareil ou supprime l’application et ses données.
+      Les éventuelles sauvegardes de ton appareil dépendent des réglages de ton système.
+    </p>
+
+    <h2>Quand tu télécharges des questions</h2>
+    <p>
+      L’appli consulte la liste des classes et télécharge les exercices de la classe choisie sur {{ site.url }}.
+      L’adresse du fichier demandé indique donc le niveau scolaire. Une connexion est nécessaire pour le premier téléchargement et les mises à jour.
+      Tu peux désactiver le rafraîchissement automatique et lancer la synchronisation toi-même.
+    </p>
+
+    <h2>Quand tu visites le site</h2>
+    <p>
+      Tes réponses au mini-quiz et ton score restent en mémoire dans ton navigateur pendant la partie.
+      Recharge la page pour les effacer. Le site et l’application n’intègrent ni publicité ni outil de suivi publicitaire.
+      Le site ne dépose pas de cookies de mesure d’audience.
+    </p>
+    <p>
+      Le site et les fichiers de questions sont hébergés par GitHub Pages et distribués via Cloudflare.
+      Pour acheminer les requêtes et protéger le service, ces prestataires traitent des données techniques telles que
+      l’adresse IP, le fichier demandé et l’heure de connexion.
+      <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages#collecte-de-données">GitHub Pages enregistre les adresses IP à des fins de sécurité</a>.
+      Ces traitements reposent sur l’intérêt légitime à assurer le bon fonctionnement et la sécurité du service.
+    </p>
+    <p>
+      Les prestataires peuvent traiter ces données en dehors de l’Union européenne, notamment aux États-Unis.
+      Leurs politiques précisent les critères de conservation et les garanties appliquées aux transferts internationaux.
+      Consulte les informations de
+      <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> et de
+      <a href="https://www.cloudflare.com/fr-fr/privacypolicy/">Cloudflare</a>.
+    </p>
+
+    <h2>Si tu nous écris</h2>
+    <p>
+      Les liens vers les cours, le formulaire de contact et GitHub ouvrent des sites distincts, qui appliquent leurs propres politiques.
+      Un message de contact est facultatif. Ton adresse de réponse et le contenu du message servent à traiter ta demande
+      et sont conservés le temps nécessaire à son suivi. Cette utilisation repose sur l’intérêt légitime à répondre aux demandes d’aide.
+      Les signalements sur GitHub sont publics. N’y indique aucune information personnelle.
+    </p>
+
+    <h2>Tes droits</h2>
+    <p>
+      Selon ta situation, tu peux demander l’accès à tes données, leur rectification, leur effacement ou la limitation de leur traitement,
+      et t’opposer au traitement fondé sur l’intérêt légitime. Pour exercer tes droits,
+      <a :href="site.contact">contacte {{ site.author }}</a>.
+      Tu peux aussi <a href="https://www.cnil.fr/fr/adresser-une-plainte">adresser une réclamation à la CNIL</a>.
+    </p>
+  </article>
+</template>

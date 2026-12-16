@@ -34,11 +34,11 @@
 
 ## Téléchargement
 
-L'application n’est pas encore disponible au téléchargement sur les stores. Suivez ce dépôt pour être informé des futures versions !
+**Bientôt disponible !** En attendant la sortie sur les stores, vous pouvez [essayer le mini-quiz](https://revise.mes-cours-de-maths.fr/#quiz), suivre les [versions GitHub](https://github.com/Skyost/ReviseTesMaths/releases) et consulter le [code source](app/).
 
 ## Captures d’écran
 
-_Bientôt !_
+[Parcourir les captures de l’application](https://revise.mes-cours-de-maths.fr/#captures).
 
 ## Technologies utilisées
 
@@ -99,13 +99,33 @@ dart pub get
 dart run bin/compile_questions.dart
 ```
 
-Le compilateur régénère `docs/api/v1/`. Il conserve les fichiers individuels et regroupe également les chapitres et leurs questions dans un fichier `bundle.json` par classe. Seuls les fichiers sources sont à versionner. L’application continue à télécharger les questions depuis [l’API publiée](https://revise.mes-cours-de-maths.fr/api/v1/).
+Le compilateur régénère `website/public/api/v1/`. Il conserve les fichiers individuels et regroupe également les chapitres et leurs questions dans un fichier `bundle.json` par classe. Seuls les fichiers sources sont à versionner. L’application continue à télécharger les questions depuis [l’API publiée](https://revise.mes-cours-de-maths.fr/api/v1/index.json).
 
 Après compilation, la commande `flutter test test/question_bank_test.dart` depuis `app/` vérifie le nombre de questions par chapitre, leur stockage, la présence des corrections, la correspondance des réponses après mélange, la lecture des formules LaTeX et le décodage des figures.
 
+### Site web
+
+Le [site de présentation](https://revise.mes-cours-de-maths.fr/) se trouve dans [website/](website/). Il utilise Nuxt, TypeScript et SCSS. Les polices et les icônes sont intégrées à la génération avec `@nuxt/fonts` et `@nuxt/icon`. Depuis la racine du dépôt, avec Node.js 24 et pnpm, lancez les commandes suivantes.
+
+```sh
+cd website
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Le [mini-quiz](website/data/quiz.ts) lit trois questions directement dans les fichiers YAML. Pour servir également l’API en local, compilez les questions avant de générer le site. Depuis `website/`, vérifiez la version statique avec les commandes suivantes.
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm generate
+pnpm exec playwright install chromium
+pnpm test
+```
+
 ### Publication sur GitHub Pages
 
-Le [workflow de publication](.github/workflows/questions.yml) vérifie et compile les questions quand une modification touche `questions/`, `docs/` ou le workflow lui-même. Les pull requests vers `main` exécutent ces contrôles sans publier. Après un push sur `main` ou un lancement manuel depuis cette branche, GitHub Actions publie directement le contenu de `docs/` sur GitHub Pages.
+Le [workflow de publication](.github/workflows/website.yml) compile les questions, vérifie le site et lance les tests Playwright quand une modification touche `questions/`, `website/` ou le workflow lui-même. Les pull requests vers `main` exécutent ces contrôles sans publier. Après un push sur `main` ou un lancement manuel depuis cette branche, GitHub Actions publie `website/.output/public/` sur GitHub Pages. Le site et l’API sont ainsi déployés ensemble, en conservant les URL sous `/api/v1/`.
 
 Dans les paramètres du dépôt, sélectionnez **GitHub Actions** sous **Settings → Pages → Build and deployment → Source** et conservez le domaine personnalisé `revise.mes-cours-de-maths.fr`.
 

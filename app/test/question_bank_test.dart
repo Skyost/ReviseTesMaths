@@ -36,7 +36,7 @@ void main() {
   });
 
   // Exercise the same JSON, Drift storage, shuffling and TeX parser as the app.
-  const api = '../docs/api/v1';
+  const api = '../website/public/api/v1';
   final index = File('$api/index.json');
   if (!index.existsSync()) {
     test('Compiled question bank', () {}, skip: 'Run dart run bin/compile_questions.dart in questions/ first.');
