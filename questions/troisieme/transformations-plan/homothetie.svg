@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="115" viewBox="0 0 300 115">
+  <path d="M17 57 L275 57" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 50 L46 64" fill="none" stroke="#007c79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 50 L116 64" fill="none" stroke="#007c79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M186 50 L186 64" fill="none" stroke="#007c79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 50 L256 64" fill="none" stroke="#007c79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78.5 63 L78.5 51" fill="none" stroke="#be245d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M83.5 63 L83.5 51" fill="none" stroke="#be245d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148.5 63 L148.5 51" fill="none" stroke="#be245d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M153.5 63 L153.5 51" fill="none" stroke="#be245d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M218.5 63 L218.5 51" fill="none" stroke="#be245d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M223.5 63 L223.5 51" fill="none" stroke="#be245d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="41" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#1e293b">A</text>
+  <text x="116" y="41" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#1e293b">O</text>
+  <text x="256" y="41" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#1e293b">A′</text>
+</svg>

@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: Lors d'une homothétie de centre $O$ et de rapport strictement négatif, un point $M$ distinct de $O$ et son image sont …
-fillBlank: true
-choices:
-  - de part et d'autre de $O$
-  - du même côté de $O$
-  - toujours confondus
-answers:
-  - 1
+type: input
+text: À l'aide du codage, déterminer le rapport de l'homothétie de centre $O$ qui transforme $A$ en $A'$.
+figure:
+  file: homothetie.svg
+  description: Les points A, O et A prime sont alignés dans cet ordre. Le segment AO et les deux moitiés du segment OA prime portent le même codage.
+answer: '-2'
+explanation: On lit $OA' = 2\times OA$. De plus, $A$ et $A'$ sont de part et d'autre du centre $O$. Le rapport est donc égal à $-2$.

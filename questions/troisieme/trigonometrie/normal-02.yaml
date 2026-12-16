@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Le triangle $EDF$ est rectangle en $E$. On a $DF = 7$ cm et $\widehat{EDF} = 28^\circ$. Calculer $DE$ en cm. Arrondir au centième.
+text: À l'aide de la figure, calculer la longueur $DE$ en cm. Arrondir au centième.
+figure:
+  file: cosinus.svg
+  description: Le triangle EDF est rectangle en E. Son hypoténuse DF mesure 7 cm et l'angle EDF mesure 28 degrés.
 answer: 6,18
-explanation: On utilise le cosinus. On a $\cos(28^\circ ) = \frac{DE}{7}$. On obtient $DE = 7\times \cos(28^\circ )\approx 6{,}18$ cm.
+explanation: Le triangle $EDF$ est rectangle en $E$. On a $\cos(\widehat{EDF}) = \frac{DE}{DF}$. Ainsi, $DE = 7\times \cos(28^\circ )\approx 6{,}18$ cm.

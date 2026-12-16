@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="211" viewBox="0 0 296 211">
+  <path d="M28 15v180 M58 15v180 M88 15v180 M118 15v180 M148 15v180 M178 15v180 M208 15v180 M238 15v180 M268 15v180 M28 15h240 M28 45h240 M28 75h240 M28 105h240 M28 135h240 M28 165h240 M28 195h240" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 101l8 8 M152 101l-8 8" fill="none" stroke="#be245d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="161" y="99" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#be245d" font-style="italic">O</text>
+  <path d="M84 131l8 8 M92 131l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="77" y="153" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">A</text>
+  <path d="M114 41l8 8 M122 41l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="107" y="37" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">B</text>
+  <path d="M174 161l8 8 M182 161l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="189" y="182" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">C</text>
+  <path d="M204 71l8 8 M212 71l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="219" y="67" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">D</text>
+</svg>

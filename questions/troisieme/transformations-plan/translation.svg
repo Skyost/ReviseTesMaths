@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="198" viewBox="0 0 300 198">
+  <path d="M18 17v168 M42 17v168 M66 17v168 M90 17v168 M114 17v168 M138 17v168 M162 17v168 M186 17v168 M210 17v168 M234 17v168 M258 17v168 M282 17v168 M18 17h264 M18 41h264 M18 65h264 M18 89h264 M18 113h264 M18 137h264 M18 161h264 M18 185h264" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 85l8 8 M46 85l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="42" y="80" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">A</text>
+  <path d="M110 37l8 8 M118 37l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="114" y="32" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">B</text>
+  <path d="M134 157l8 8 M142 157l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="138" y="152" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">C</text>
+  <path d="M206 109l8 8 M214 109l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="210" y="104" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">D</text>
+  <path d="M206 157l8 8 M214 157l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="210" y="152" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">E</text>
+  <path d="M182 85l8 8 M190 85l-8 8" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="186" y="80" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b" font-style="italic">F</text>
+  <path d="M48 85 L107 46" fill="none" stroke="#007c79" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M102.15 54.74 L107 46 L97.05 47.04 Z" fill="#007c79" stroke="#007c79" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

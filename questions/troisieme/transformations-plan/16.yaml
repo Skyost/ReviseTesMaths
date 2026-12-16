@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Une rotation de centre $O$ et d'angle $90^\circ$ dans le sens des aiguilles d'une montre transforme le point situé à midi sur une horloge en quel point, si $O$ est le centre de l'horloge ?
+text: Donner l'image du point $A$ par la rotation de centre $O$ et d'angle $90^\circ$ dans le sens des aiguilles d'une montre.
+figure:
+  file: rotation.svg
+  description: Par rapport à O, A est deux carreaux à gauche et un en bas. B est un à gauche et deux en haut. C est un à droite et deux en bas. D est deux à droite et un en haut.
 choices:
-  - Le point situé à $3$ h
-  - Le point situé à $9$ h
-  - Le point situé à $6$ h
+  - $B$
+  - $C$
+  - $D$
 answers:
   - 1
+explanation: En effectuant un quart de tour dans le sens des aiguilles d'une montre autour de $O$, on arrive un carreau à gauche de $O$ et deux carreaux au-dessus. C'est le point $B$.

@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Dans le triangle $ABC$ rectangle en $A$, quel est le côté opposé à l'angle $\widehat{ABC}$ ?
+text: Quel est le côté opposé à l'angle marqué dans le triangle rectangle ci-dessus ?
+figure:
+  file: cote-oppose.svg
+  description: Le triangle ABC est rectangle en A. L'angle marqué est celui de sommet B.
 choices:
   - $[AC]$
   - $[AB]$
   - $[BC]$
 answers:
   - 1
+explanation: L'angle marqué a pour sommet $B$. Le côté opposé à cet angle est le seul qui n'a pas $B$ pour extrémité. C'est donc $[AC]$.

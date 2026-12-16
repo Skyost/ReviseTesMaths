@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: $ABCD$ est un parallélogramme. Quelle est l'image de $D$ par la translation qui transforme $A$ en $B$ ?
+text: Quelle est l'image du point $C$ par la translation qui transforme $A$ en $B$ ?
+figure:
+  file: translation.svg
+  description: De A à B, on avance de trois carreaux vers la droite et de deux vers le haut. En partant de C, D est trois à droite et deux en haut, E trois à droite et F deux à droite et trois en haut.
 choices:
-  - $C$
-  - $A$
-  - $B$
+  - $D$
+  - $E$
+  - $F$
 answers:
   - 1
+explanation: Pour passer de $A$ à $B$, on se déplace de trois carreaux vers la droite et de deux carreaux vers le haut. En partant de $C$, on arrive donc en $D$.

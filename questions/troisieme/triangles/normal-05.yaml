@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Soit $ABC$ un triangle tel que $AB = 8$ cm, $AC = 6$ cm et $BC = 10$ cm. Calculer la longueur de la hauteur issue de $A$ en cm.
+text: On note $H$ le pied de la hauteur issue de $A$. À l'aide des longueurs indiquées sur la figure, calculer $AH$ en cm.
+figure:
+  file: hauteur.svg
+  description: Le triangle ABC a pour côtés AB de longueur 8 cm, AC de longueur 6 cm et BC de longueur 10 cm. Le point H est le pied de la hauteur issue de A.
 answer: 4,8
-explanation: Comme $6^2+8^2 = 10^2$, le triangle est rectangle en $A$. Son aire vaut $6\times 8\div 2 = 24$ cm². Si $h$ est la hauteur cherchée en cm, on a $10h\div 2 = 24$, d'où $h = 4{,}8$.
+explanation: On a $AC^2+AB^2 = 6^2+8^2 = 100 = BC^2$. D'après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $A$. Son aire vaut donc $6\times 8\div 2 = 24$ cm². Or, elle vaut aussi $10\times AH\div 2$. D'où $AH = 4{,}8$ cm.

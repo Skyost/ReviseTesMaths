@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="286" height="185" viewBox="0 0 286 185">
+  <path d="M71 61 A38 38 0 0 0 102.3 44.55 L71 23 Z" fill="#fccbdf"/>
+  <path d="M71 61 A38 38 0 0 0 102.3 44.55" fill="none" stroke="#be245d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 149 L71 23 L254 149 Z" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 134 L86 134 L86 149" fill="none" stroke="#be245d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="168" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b">P</text>
+  <text x="57" y="20" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b">M</text>
+  <text x="262" y="168" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b">N</text>
+</svg>
