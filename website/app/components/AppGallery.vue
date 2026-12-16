@@ -2,19 +2,29 @@
 import { screens } from '~/site/screens'
 
 const viewer = useTemplateRef('viewer')
+/** The preview and the dialog share one index, initially set to the chapter list. */
 const current = ref(1)
 const screen = computed(() => screens[current.value]!)
 
+/**
+ * Moves one screen at a time, wrapping at either end of the gallery.
+ * @param direction Use `-1` for the previous screen or `1` for the next one.
+ */
 function change(direction: number) {
   current.value = (current.value + direction + screens.length) % screens.length
 }
 
 let start: Touch | undefined
 
+/** Records the swipe origin for a single finger and clears it when another finger touches the screen. */
 function onTouchStart(event: TouchEvent) {
   start = event.touches.length === 1 ? event.touches[0] : undefined
 }
 
+/**
+ * Changes screens when horizontal movement exceeds both 50 CSS pixels and vertical
+ * movement, so scrolling the page or tapping the zoom link keeps the current screen.
+ */
 function onTouchEnd(event: TouchEvent) {
   const end = event.changedTouches[0]
   if (!start || !end) return

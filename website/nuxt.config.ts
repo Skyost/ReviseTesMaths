@@ -36,8 +36,8 @@ export default defineNuxtConfig({
   experimental: { payloadExtraction: 'client' },
   compatibilityDate: '2026-12-01',
   hooks: {
+    /** Prevents speculative downloads of optional scripts, including Nuxt Icon’s SVG renderer. */
     'build:manifest'(manifest) {
-      // Skip speculative downloads of optional scripts, including Nuxt Icon’s unused SVG renderer.
       for (const chunk of Object.values(manifest)) {
         if (chunk.resourceType === 'script') chunk.prefetch = false
       }

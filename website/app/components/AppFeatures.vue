@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/** Home page highlights. The chapter and question counts are maintained here by hand. */
 const features = [
   {
     icon: 'lucide:book-open',

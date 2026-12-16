@@ -5,6 +5,7 @@ const menu = ref(false)
 const toggle = useTemplateRef('toggle')
 const header = useTemplateRef('header')
 
+/** Closes the mobile menu when the user presses outside the header or moves focus away from it. */
 function closeOutside(event: Event) {
   if (menu.value && event.target instanceof Node && !header.value?.contains(event.target)) menu.value = false
 }
@@ -20,6 +21,7 @@ watch(menu, (expanded, _, onCleanup) => {
   })
 })
 
+/** Handles Escape by closing the menu and returning keyboard focus to its toggle. */
 function dismiss() {
   if (menu.value) {
     menu.value = false

@@ -1,26 +1,36 @@
 import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 
-// Build the demo from the same sources as the app, even before compiling the API.
+/** Paths relative to the app's question bank, without the YAML extension, in quiz order. */
 const examples = [
   'sixieme/espace-temps/27',
   'quatrieme/nombres-relatifs/10',
   'quatrieme/solides/11'
 ]
 
+/** Fields read from each YAML question when building the demo. */
 interface ChoiceQuestion {
   type: string
   text: string
   choices: string[]
+  /** One-based positions in the original list of choices. The demo requires exactly one. */
   answers: number[]
   explanation: string
 }
 
-// The examples use plain numbers inside the app's LaTeX delimiters.
+/**
+ * Prepares a question, choice or explanation for display as plain French text.
+ * Only select examples whose LaTeX delimiters enclose plain numbers.
+ */
 function plain(text: string) {
   return text.replaceAll('$', '').replaceAll('\'', '’').replaceAll(' ?', '\u202f?')
 }
 
+/**
+ * Builds the mini-quiz when Nuxt loads its configuration, independently of the compiled API.
+ * Each item stores the correct answer by its displayed text so the choices can rotate
+ * without changing how the component checks the answer.
+ */
 export const quiz = examples.map((id, index) => {
   const file = new URL(`../../questions/${id}.yaml`, import.meta.url)
   const question: ChoiceQuestion = parse(readFileSync(file, 'utf8'))
@@ -28,7 +38,6 @@ export const quiz = examples.map((id, index) => {
     throw new Error(`Expected a single-choice question in ${id}`)
   }
   const choices = question.choices.map(plain)
-  // Answers are numbered from 1. Vary the position of the correct answer.
   const answer = choices[question.answers[0]! - 1]!
   const start = (index + 1) % choices.length
   return {

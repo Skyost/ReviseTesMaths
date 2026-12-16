@@ -1,4 +1,8 @@
-// Les pointes des flèches sont positionnées en pourcentage du cadre de la capture.
+/**
+ * Screenshots in navigation order. Each screen has two notes, displayed from top to bottom.
+ * A note's `x` and `y` locate its arrow tip as percentages of the frame's width and
+ * height, measured from the top left. The same coordinates anchor the mobile markers.
+ */
 export const screens = [
   {
     image: '/images/niveaux.webp',
@@ -122,4 +126,5 @@ export const screens = [
   }
 ]
 
+/** A screenshot and its annotations, shared by the gallery and the enlarged view. */
 export type GalleryItem = typeof screens[number]

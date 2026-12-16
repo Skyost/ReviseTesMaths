@@ -4,14 +4,24 @@ const position = ref(0)
 const score = ref(0)
 const selected = ref<string>()
 const prompt = useTemplateRef('prompt')
+/** Advancing past the last question yields `undefined` and displays the score. */
 const question = computed(() => questions[position.value])
 
+/**
+ * Scores only the first choice for the current question. Buttons marked `aria-disabled`
+ * can still receive clicks while the explanation is visible.
+ * @param choice The displayed text of the selected answer.
+ */
 function answer(choice: string) {
   if (selected.value !== undefined) return
   selected.value = choice
   if (choice === question.value?.answer) score.value++
 }
 
+/**
+ * Advances through the questions to the score screen. From there, it restarts the quiz.
+ * Waits for Vue to render the new heading before focusing it without scrolling.
+ */
 async function next() {
   if (question.value) {
     position.value++

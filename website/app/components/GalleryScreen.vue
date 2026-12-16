@@ -4,7 +4,12 @@ import type { GalleryItem } from '~/site/screens'
 defineProps<{ screen: GalleryItem }>()
 defineEmits<{ zoom: [] }>()
 
-// Les flèches partent du titre de chaque note, à droite du cadre de 290 × 595.
+/**
+ * Draws a curved arrow from a note heading to its target in the 290 × 595 SVG viewBox.
+ * @param note Target coordinates expressed as percentages of the screenshot frame.
+ * @param index Zero-based note position determining which heading the arrow starts from.
+ * @returns SVG path data for the curve and arrowhead.
+ */
 function arrow(note: GalleryItem['notes'][number], index: number) {
   const x = Math.round(290 * note.x / 100)
   const y = Math.round(595 * note.y / 100)
