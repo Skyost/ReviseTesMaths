@@ -55,7 +55,7 @@ class QuestionWidget<T> extends StatelessWidget {
     YesNoQuestionContext() => YesNoQuestionWidget(
       questionContext: questionContext as YesNoQuestionContext,
       onAnswerUpdated: onAnswerUpdated as Function(bool)?,
-      answer: answer as Answer<bool>,
+      answer: answer as Answer<bool?>,
       displayFeedback: displayFeedback,
     ),
     MentalCalculationQuestionContext() => MentalCalculationQuestionWidget(

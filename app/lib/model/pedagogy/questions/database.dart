@@ -96,8 +96,8 @@ class QuestionDatabase extends _$QuestionDatabase {
 
   /// Updates the questions.
   Future<void> updateQuestions(List<ChapterQuestion> questions) async {
-    await delete(questionTable).go();
     await batch((batch) {
+      batch.deleteAll(questionTable);
       batch.insertAll(
         questionTable,
         [
@@ -133,7 +133,9 @@ extension _ReviseTesMaths on DriftQuestion {
       category: category,
       text: questionText,
       verifyScript: verifyScript,
+      explanation: data['explanation'],
       choices: data['choices'].cast<String>(),
+      fillBlank: data['fillBlank'] ?? false,
       answers: data['answers'] is List ? Set.from(data['answers'].cast<int>()) : null,
     ),
     AssociationQuestion.type => AssociationQuestion(
@@ -141,6 +143,7 @@ extension _ReviseTesMaths on DriftQuestion {
       category: category,
       text: questionText,
       verifyScript: verifyScript,
+      explanation: data['explanation'],
       associations: data['associations'].cast<String, String>(),
     ),
     InputQuestion.type => InputQuestion(
@@ -148,6 +151,7 @@ extension _ReviseTesMaths on DriftQuestion {
       category: category,
       text: questionText,
       verifyScript: verifyScript,
+      explanation: data['explanation'],
       answer: data['answer']?.toString(),
     ),
     YesNoQuestion.type => YesNoQuestion(
@@ -155,6 +159,7 @@ extension _ReviseTesMaths on DriftQuestion {
       category: category,
       text: questionText,
       verifyScript: verifyScript,
+      explanation: data['explanation'],
       answer: data['answer']?.toString(),
     ),
     _ => throw Exception('Unknown question type: $type.'),
@@ -170,19 +175,16 @@ extension _Drift on ChapterQuestion {
     category: category,
     questionText: text,
     verifyScript: verifyScript,
-    data: switch (this) {
-      ChoiceQuestion() => {
-        'choices': (this as ChoiceQuestion).choices,
-        'answers': (this as ChoiceQuestion).answers?.toList(),
-      },
-      AssociationQuestion() => {
-        'associations': (this as AssociationQuestion).associations,
-      },
-      InputQuestion() => {
-        'answer': (this as InputQuestion).answer,
-      },
-      YesNoQuestion() => {
-        'answer': (this as YesNoQuestion).answer,
+    data: {
+      if (explanation != null) 'explanation': explanation,
+      ...switch (this) {
+        ChoiceQuestion(:final choices, :final answers, :final fillBlank) => {
+          'choices': choices,
+          'answers': answers?.toList(),
+          if (fillBlank) 'fillBlank': true,
+        },
+        AssociationQuestion(:final associations) => {'associations': associations},
+        InputQuestion(:final answer) || YesNoQuestion(:final answer) => {'answer': answer},
       },
     },
   );

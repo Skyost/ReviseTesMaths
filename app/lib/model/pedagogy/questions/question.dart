@@ -29,6 +29,9 @@ sealed class ChapterQuestion extends Question with HasVerifyScript {
   /// The chapter id.
   final String chapterId;
 
+  /// A worked solution, shown only during the review.
+  final String? explanation;
+
   /// The question category.
   final QuestionCategory category;
 
@@ -41,6 +44,7 @@ sealed class ChapterQuestion extends Question with HasVerifyScript {
     this.category = QuestionCategory.normal,
     required super.text,
     this.verifyScript,
+    this.explanation,
   }) : super();
 
   /// Creates a new chapter question instance from a given JSON map.
@@ -72,6 +76,9 @@ class ChoiceQuestion extends ChapterQuestion {
   /// The choice question type.
   static const String type = 'choice';
 
+  /// Whether to insert the selected choice into a gap in the question.
+  final bool fillBlank;
+
   /// The choices.
   final List<String> choices;
 
@@ -84,7 +91,9 @@ class ChoiceQuestion extends ChapterQuestion {
     super.category,
     required super.text,
     super.verifyScript,
+    super.explanation,
     required this.choices,
+    this.fillBlank = false,
     this.answers,
   });
 
@@ -100,7 +109,9 @@ class ChoiceQuestion extends ChapterQuestion {
         ),
         text: json['text'],
         verifyScript: json['verifyScript'],
+        explanation: json['explanation'],
         choices: json['choices'].cast<String>(),
+        fillBlank: json['fillBlank'] ?? false,
         answers: json['answers'] is List ? Set.from(json['answers'].cast<int>()) : null,
       );
 
@@ -114,7 +125,9 @@ class ChoiceQuestion extends ChapterQuestion {
     'category': category.name,
     'text': text,
     'verifyScript': verifyScript,
+    if (explanation != null) 'explanation': explanation,
     'choices': choices,
+    if (fillBlank) 'fillBlank': true,
     'answers': answers?.toList(),
   };
 }
@@ -133,6 +146,7 @@ class AssociationQuestion extends ChapterQuestion {
     super.category,
     required super.text,
     super.verifyScript,
+    super.explanation,
     required this.associations,
   });
 
@@ -148,6 +162,7 @@ class AssociationQuestion extends ChapterQuestion {
         ),
         text: json['text'],
         verifyScript: json['verifyScript'],
+        explanation: json['explanation'],
         associations: json['associations'].cast<String, String>(),
       );
 
@@ -161,6 +176,7 @@ class AssociationQuestion extends ChapterQuestion {
     'category': category.name,
     'text': text,
     'verifyScript': verifyScript,
+    if (explanation != null) 'explanation': explanation,
     'associations': associations,
   };
 }
@@ -179,6 +195,7 @@ class InputQuestion extends ChapterQuestion {
     super.category,
     required super.text,
     super.verifyScript,
+    super.explanation,
     this.answer,
   });
 
@@ -194,6 +211,7 @@ class InputQuestion extends ChapterQuestion {
         ),
         text: json['text'],
         verifyScript: json['verifyScript'],
+        explanation: json['explanation'],
         answer: json['answer']?.toString(),
       );
 
@@ -207,6 +225,7 @@ class InputQuestion extends ChapterQuestion {
     'category': category.name,
     'text': text,
     'verifyScript': verifyScript,
+    if (explanation != null) 'explanation': explanation,
     'answer': answer,
   };
 }
@@ -225,6 +244,7 @@ class YesNoQuestion extends ChapterQuestion {
     super.category,
     required super.text,
     super.verifyScript,
+    super.explanation,
     this.answer,
   });
 
@@ -240,6 +260,7 @@ class YesNoQuestion extends ChapterQuestion {
         ),
         text: json['text'],
         verifyScript: json['verifyScript'],
+        explanation: json['explanation'],
         answer: json['answer']?.toString(),
       );
 
@@ -253,6 +274,7 @@ class YesNoQuestion extends ChapterQuestion {
     'category': category.name,
     'text': text,
     'verifyScript': verifyScript,
+    if (explanation != null) 'explanation': explanation,
     'answer': answer,
   };
 }

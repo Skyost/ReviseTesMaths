@@ -5,6 +5,7 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
+import 'package:revise_tes_maths/widgets/questions/text.dart';
 
 /// The answers review sheet.
 class AnswersReview extends StatelessWidget {
@@ -56,10 +57,20 @@ class AnswersReview extends StatelessWidget {
                   .all(.delta(color: answers[i].isCorrect ? Colors.teal : context.theme.colors.error)),
                 ]),
               ),
-              child: QuestionWidget(
-                questionContext: questions[i],
-                answer: answers[i],
-                displayFeedback: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  QuestionWidget(
+                    questionContext: questions[i],
+                    answer: answers[i],
+                    displayFeedback: true,
+                  ),
+                  if (questions[i] case ChapterQuestionContext(explanation: final explanation?))
+                    Padding(
+                      padding: const EdgeInsets.only(top: kSeparatorSize),
+                      child: QuestionTextWidget(text: explanation),
+                    ),
+                ],
               ),
             ),
         ],

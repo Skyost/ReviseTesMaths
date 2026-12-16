@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
@@ -37,12 +39,14 @@ final questionPoolProvider = StreamProvider.autoDispose.family<List<ChapterQuest
 
 /// Allows to query for the questions of a given category.
 extension QuestionsOfCategory on List<ChapterQuestion> {
-  /// Prepares the question before displaying them.
-  List<ChapterQuestionContext> prepare() {
-    List<ChapterQuestion> questions = List.from(this);
-    questions.shuffle();
-    return [
-      for (ChapterQuestion question in questions) ChapterQuestionContext(question),
-    ];
+  /// Draw from the full pool, balancing mixed series while both decks last.
+  List<ChapterQuestionContext> prepare({int? count, Random? random}) {
+    final size = min(count ?? length, length);
+    final quick = where((q) => q.category == QuestionCategory.quick).toList()..shuffle(random);
+    final normal = where((q) => q.category == QuestionCategory.normal).toList()..shuffle(random);
+    final extra = size.isOdd && (random ?? Random()).nextBool() ? 1 : 0;
+    final quickCount = (size ~/ 2 + extra).clamp(max(0, size - normal.length), min(size, quick.length)).toInt();
+    final questions = [...quick.take(quickCount), ...normal.take(size - quickCount)]..shuffle(random);
+    return [for (final question in questions) ChapterQuestionContext(question)];
   }
 }

@@ -36,50 +36,94 @@ class ChoiceQuestionWidget extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
         child: QuestionTextWidget(
-          text: questionContext.parsedText,
+          text: _prompt,
           textAlign: TextAlign.center,
         ),
       ),
-      FTileGroup(
-        description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
-        children: [
-          for (int i = 0; i < questionContext.parsedChoices.length; i++)
-            if (displayFeedback && questionContext.targetChoices != null)
-              FTile(
-                suffix: FCheckbox(
-                  value: answer.object.contains(i) || questionContext.targetChoices!.contains(i),
-                  style: answer.object.contains(i) || questionContext.targetChoices!.contains(i)
-                      ? .delta(
-                          decoration: .delta([
-                            .all(.shapeDelta(color: questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error)),
-                          ]),
-                        )
-                      : const .context(),
-                ),
-                enabled: false,
-                title: QuestionTextWidget(
-                  text: questionContext.parsedChoices[i],
-                  textColor: answer.object.contains(i) || questionContext.targetChoices!.contains(i) ? (questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error) : null,
-                ),
-              )
-            else
-              FTile(
-                suffix: FCheckbox(
-                  value: answer.object.contains(i),
-                  onChange: (value) => _updateAnswer(i, add: value),
-                ),
-                title: QuestionTextWidget(
-                  text: questionContext.parsedChoices[i],
-                ),
+      if (questionContext.question.fillBlank && !displayFeedback)
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: kSeparatorSize,
+          runSpacing: kSeparatorSize,
+          children: [
+            for (int i = 0; i < questionContext.parsedChoices.length; i++)
+              FButton(
+                variant: .outline,
+                mainAxisSize: .min,
+                selected: answer.object.contains(i),
+                prefix: answer.object.contains(i) ? const Icon(FLucideIcons.check) : null,
                 onPress: () => _updateAnswer(i),
+                child: QuestionTextWidget(text: questionContext.parsedChoices[i]),
               ),
-        ],
-      ),
+          ],
+        )
+      else
+        FTileGroup(
+          label: !displayFeedback && questionContext.targetChoices != null && !_single ? const Text('Plusieurs réponses attendues') : null,
+          description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
+          children: [
+            for (int i = 0; i < questionContext.parsedChoices.length; i++)
+              if (displayFeedback && questionContext.targetChoices != null)
+                FTile(
+                  suffix: FCheckbox(
+                    value: answer.object.contains(i) || questionContext.targetChoices!.contains(i),
+                    style: answer.object.contains(i) || questionContext.targetChoices!.contains(i)
+                        ? .delta(
+                            decoration: .delta([
+                              .all(.shapeDelta(color: questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error)),
+                            ]),
+                          )
+                        : const .context(),
+                  ),
+                  enabled: false,
+                  title: QuestionTextWidget(
+                    text: questionContext.parsedChoices[i],
+                    textColor: answer.object.contains(i) || questionContext.targetChoices!.contains(i) ? (questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error) : null,
+                  ),
+                )
+              else
+                FTile(
+                  suffix: _single
+                      ? FRadio(value: answer.object.contains(i), onChange: (_) => _updateAnswer(i))
+                      : FCheckbox(
+                          value: answer.object.contains(i),
+                          onChange: (value) => _updateAnswer(i, add: value),
+                        ),
+                  title: QuestionTextWidget(
+                    text: questionContext.parsedChoices[i],
+                  ),
+                  onPress: () => _updateAnswer(i),
+                ),
+          ],
+        ),
     ],
   );
 
+  bool get _single => questionContext.targetChoices?.length == 1;
+
+  String get _prompt {
+    final text = questionContext.parsedText;
+    if (!questionContext.question.fillBlank) {
+      return text;
+    }
+    final index = (displayFeedback ? questionContext.targetChoices : answer.object)?.singleOrNull;
+    if (index == null) {
+      return text;
+    }
+    final choice = questionContext.parsedChoices[index];
+    if (text.contains('…')) {
+      return text.replaceFirst('…', choice);
+    }
+    // The gap is inside a formula. Avoid nesting dollar delimiters.
+    return text.replaceFirst(r'\dots', ' ${choice.replaceAll(r'$', '')} ');
+  }
+
   /// Updates the user answer.
   void _updateAnswer(int index, {bool? add}) {
+    if (_single) {
+      onAnswerUpdated?.call({index});
+      return;
+    }
     Set<int> answers = Set.of(answer.object);
     add ??= !answers.contains(index);
     if (add) {

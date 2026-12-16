@@ -15,7 +15,7 @@ class YesNoQuestionWidget extends StatelessWidget {
   final Function(bool)? onAnswerUpdated;
 
   /// The user answer.
-  final Answer<bool> answer;
+  final Answer<bool?> answer;
 
   /// Whether to display the feedback.
   final bool displayFeedback;
@@ -25,63 +25,34 @@ class YesNoQuestionWidget extends StatelessWidget {
     super.key,
     required this.questionContext,
     this.onAnswerUpdated,
-    this.answer = const Answer(object: false),
+    this.answer = const Answer(object: null),
     this.displayFeedback = false,
   });
 
   @override
-  Widget build(BuildContext context) {
-    Widget tabs = FTabs(
-      control: .managed(
-        initial: answer.object ? 0 : 1,
-        onChange: displayFeedback ? null : (index) => onAnswerUpdated?.call(index == 0),
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
+        child: QuestionTextWidget(text: questionContext.parsedText, textAlign: TextAlign.center),
       ),
-      style: displayFeedback
-          ? .delta(
-              spacing: 0,
-              labelTextStyle: .delta([
-                .exact({.selected}, .delta(color: answer.isCorrect ? Colors.teal : context.theme.colors.error)),
-              ]),
-            )
-          : const .context(),
-      children: [
-        const FTabEntry(
-          label: Text('Vrai'),
-          child: SizedBox.shrink(),
-        ),
-        const FTabEntry(
-          label: Text('Faux'),
-          child: SizedBox.shrink(),
-        ),
-      ],
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-          child: Center(
-            child: QuestionTextWidget(
-              text: questionContext.parsedText,
-              textAlign: TextAlign.center,
+      FTileGroup(
+        description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
+        children: [
+          for (final value in [true, false])
+            FTile(
+              title: Text(value ? 'Vrai' : 'Faux'),
+              prefix: FRadio(
+                value: answer.object == value,
+                enabled: !displayFeedback,
+                onChange: (_) => onAnswerUpdated?.call(value),
+              ),
+              onPress: displayFeedback ? null : () => onAnswerUpdated?.call(value),
+              suffix: displayFeedback && value == questionContext.targetAnswer ? const Icon(FLucideIcons.check, color: Colors.teal, semanticLabel: 'Réponse attendue') : null,
             ),
-          ),
-        ),
-        displayFeedback
-            ? Padding(
-                padding: const EdgeInsets.only(bottom: kSeparatorSize),
-                child: IgnorePointer(
-                  child: tabs,
-                ),
-              )
-            : tabs,
-        if (displayFeedback)
-          FLabel(
-            layout: .vertical,
-            child: AnswerDescriptionWidget(answer: answer),
-          ),
-      ],
-    );
-  }
+        ],
+      ),
+    ],
+  );
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,11 +7,73 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:revise_tes_maths/model/memorization_level/database.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 
 void main() {
+  test('Each series draws from the entire chapter and balances the available categories', () {
+    final questions = [
+      for (int i = 0; i < 40; i++)
+        InputQuestion(
+          chapterId: 'mixed',
+          category: i < 30 ? QuestionCategory.quick : QuestionCategory.normal,
+          text: '$i',
+          answer: '$i',
+        ),
+    ];
+    for (final size in [1, 5, 10, 19, 20, 25, 40]) {
+      final series = questions.prepare(count: size, random: Random(42));
+      final normal = series.where((q) => q.question.category == QuestionCategory.normal).length;
+      expect(series.map((q) => q.parsedText).toSet(), hasLength(size));
+      expect(normal, inInclusiveRange(min(10, size ~/ 2), min(10, (size + 1) ~/ 2)));
+    }
+    final quick = questions.take(30).toList().prepare(count: 5, random: Random(42));
+    expect(quick.any((q) => int.parse(q.parsedText) >= 5), isTrue);
+    expect(questions.skip(30).toList().prepare(count: 5), hasLength(5));
+  });
+
+  test('French decimals, equivalent fractions and thousands separators work without access to the solution', () async {
+    final question = ChapterQuestionContext<String>(const InputQuestion(chapterId: 'test', text: 'Calculer.', answer: '0,75'));
+    for (final value in ['0,75', ' 0.750 ', '3/4', '6 ÷ 8']) {
+      expect(await question.verify(value), isTrue, reason: value);
+    }
+    for (final value in ['', '0,075', '3/0', '1++', 'parsedAnswer', 'return parsedAnswer', '075']) {
+      expect(await question.verify(value), isFalse, reason: value);
+    }
+    final large = ChapterQuestionContext<String>(const InputQuestion(chapterId: 'test', text: 'Calculer.', answer: '2030000'));
+    expect(await large.verify('2 030 000'), isTrue);
+    expect(await large.verify('2 03 0000'), isFalse);
+  });
+
+  test('Templates reuse the same draws after shuffling and exclude previous values', () async {
+    for (int i = 0; i < 20; i++) {
+      final question = ChapterQuestionContext(
+        const ChoiceQuestion(
+          chapterId: 'test',
+          text: '{{randint(1,2)}} {{randint(1,2,mustaches)}}',
+          choices: ['{{mustaches[0]}}', '{{mustaches[1]}}', '0'],
+          answers: {2},
+          explanation: 'Somme = {{mustaches[0] + mustaches[1]}}.',
+        ),
+      ) as ChoiceQuestionContext;
+      final numbers = question.parsedText.split(' ');
+      expect(numbers.toSet(), {'1', '2'});
+      expect(question.explanation, 'Somme = 3.');
+      expect(await question.verify({question.parsedChoices.indexOf(numbers.last)}), isTrue);
+      expect(await question.verify({question.parsedChoices.indexOf(numbers.first)}), isFalse);
+    }
+  });
+
+  test('Explanations and gap choices survive local storage', () async {
+    final database = QuestionDatabase(executor: NativeDatabase.memory());
+    addTearDown(database.close);
+    const question = ChoiceQuestion(chapterId: 'test', text: 'Un …', fillBlank: true, choices: ['cercle', 'disque'], answers: {1}, explanation: 'Tous les points sont à la même distance du centre.');
+    await database.updateQuestions([question]);
+    expect((await database.listQuestions()).single.toJson(), question.toJson());
+  });
+
   test('The question pool reads stored questions and follows updates for the requested chapter and category', () async {
     final database = QuestionDatabase(executor: NativeDatabase.memory());
     addTearDown(database.close);

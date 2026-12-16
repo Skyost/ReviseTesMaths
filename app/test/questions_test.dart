@@ -30,6 +30,50 @@ Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => Pro
 );
 
 void main() {
+  testWidgets('A single choice replaces the previous selection and a gap is filled in the prompt', (tester) async {
+    for (final fillBlank in [false, true]) {
+      final question = ChapterQuestionContext(
+        ChoiceQuestion(
+          chapterId: 'test',
+          text: 'Un carré est un …',
+          fillBlank: fillBlank,
+          choices: const ['rectangle', 'triangle'],
+          answers: const {1},
+          explanation: 'Il possède quatre angles droits.',
+        ),
+      ) as ChoiceQuestionContext;
+      Answer? submitted;
+      await tester.pumpWidget(
+        _app(
+          QuestionDisplay(
+            key: ValueKey(fillBlank),
+            questions: [question],
+            answers: const [],
+            onAnswerSubmitted: (answer) => submitted = answer,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(FRadio), fillBlank ? findsNothing : findsNWidgets(2));
+      await tester.tap(find.text('triangle', findRichText: true).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('rectangle', findRichText: true).first);
+      await tester.pumpAndSettle();
+      if (fillBlank) {
+        expect(find.text('Un carré est un rectangle', findRichText: true), findsWidgets);
+      }
+      expect(find.textContaining('angles droits', findRichText: true), findsNothing);
+      await tester.tap(find.text('Terminer'));
+      await tester.pumpAndSettle();
+      expect(await question.verify(submitted!.object), isTrue);
+      await tester.pumpWidget(_app(AnswersReview(questions: [question], answers: [submitted!.copyWith(isCorrect: true)])));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Question 1'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('angles droits', findRichText: true), findsWidgets);
+    }
+  });
+
   testWidgets('A chapter can start a series even when its questions arrive after several frames', (tester) async {
     const question = InputQuestion(chapterId: 'sums', text: '1 + 1', answer: '2');
     await tester.pumpWidget(
@@ -117,6 +161,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(tester.widgetList<FRadio>(find.byType(FRadio)).every((radio) => !radio.value), isTrue);
     await tester.tap(find.text('Vrai'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Terminer'));

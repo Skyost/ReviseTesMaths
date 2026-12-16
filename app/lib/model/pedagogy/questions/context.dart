@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
@@ -40,19 +41,21 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
 
   /// Creates a new chapter question context instance from a given [question].
   factory ChapterQuestionContext(ChapterQuestion question) {
-    EvaluationContext evaluationContext = EvaluationContext();
+    EvaluationContext evaluationContext = EvaluationContext(functions: const [...EvaluationContext.defaultFunctions, _RandomInteger()]);
     String parsedText = _parseString(evaluationContext, question.text, mustachesVariableIdentifier: 'mustaches');
     return switch (question) {
-          ChoiceQuestion() => ChoiceQuestionContext._fromQuestion(question, evaluationContext, parsedText),
-          AssociationQuestion() => AssociationQuestionContext._fromQuestion(question, evaluationContext, parsedText),
-          InputQuestion() => InputQuestionContext._fromQuestion(question, evaluationContext, parsedText),
-          YesNoQuestion() => YesNoQuestionContext._fromQuestion(question, evaluationContext, parsedText),
-        }
-        as ChapterQuestionContext<T>;
+      ChoiceQuestion() => ChoiceQuestionContext._fromQuestion(question, evaluationContext, parsedText),
+      AssociationQuestion() => AssociationQuestionContext._fromQuestion(question, evaluationContext, parsedText),
+      InputQuestion() => InputQuestionContext._fromQuestion(question, evaluationContext, parsedText),
+      YesNoQuestion() => YesNoQuestionContext._fromQuestion(question, evaluationContext, parsedText),
+    } as ChapterQuestionContext<T>;
   }
 
   @override
   ChapterQuestion get question => super.question as ChapterQuestion;
+
+  /// Reuses the values drawn for this particular question.
+  String? get explanation => question.explanation == null ? null : _parseString(evaluationContext, question.explanation!);
 
   /// Parses a [string], evaluates the mustaches and returns the unwrapped string.
   static String _parseString(EvaluationContext evaluationContext, String string, {String? mustachesVariableIdentifier}) {
@@ -252,8 +255,35 @@ class InputQuestionContext extends ChapterQuestionContext<String> {
     if (question.shouldVerifyWithScript) {
       return await _verifyWithScript(userAnswer);
     }
-    String parsedUserAnswer = ScrinyParser.tryParseProgram(userAnswer, evaluationContext: evaluationContext)?.run()?.toString() ?? userAnswer;
-    return parsedAnswer == parsedUserAnswer;
+    final expected = parsedAnswer;
+    if (expected == null) {
+      return false;
+    }
+    if (userAnswer.trim() == expected.trim()) {
+      return true;
+    }
+    final target = _number(expected);
+    if (target == null) {
+      return false;
+    }
+    final value = _number(userAnswer);
+    return value != null && value == target;
+  }
+
+  /// Accept French decimal and thousands separators, fractions and arithmetic.
+  /// Student input must never run a program or read the solution's variables.
+  static num? _number(String text) {
+    final normalized = text.trim().replaceAll('−', '-').replaceAll('×', '*').replaceAll('÷', '/').replaceAll(',', '.');
+    final expression = normalized.replaceAll(RegExp(r'(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))'), '');
+    if (expression.length > 128 || !RegExp(r'^[0-9.()+*/\- ]+$').hasMatch(expression)) {
+      return null;
+    }
+    try {
+      final result = num.tryParse(expression) ?? ScrinyParser.parseExpression(expression).evaluate(EvaluationContext());
+      return result is num && result.isFinite ? result : null;
+    } catch (_) {
+      return null;
+    }
   }
 }
 
@@ -298,5 +328,32 @@ class YesNoQuestionContext extends ChapterQuestionContext<bool> {
     }
     bool targetAnswerResult = targetAnswer == true;
     return targetAnswerResult == userAnswer;
+  }
+}
+
+/// Inclusive integer bounds, optionally excluding earlier draws (mustaches).
+class _RandomInteger extends EvaluableFunction {
+  const _RandomInteger() : super(identifier: 'randint');
+
+  @override
+  int get minimumArguments => 2;
+
+  @override
+  int get maximumArguments => 3;
+
+  @override
+  int run(List<Object?> arguments) {
+    final min = arguments[0] as int;
+    final max = arguments[1] as int;
+    final skipped = arguments.length == 3 ? (arguments[2] as List).whereType<int>().where((n) => n >= min && n <= max).toSet().toList() : <int>[];
+    skipped.sort();
+    var value = min + Random().nextInt(max - min + 1 - skipped.length);
+    for (final n in skipped) {
+      if (value < n) {
+        break;
+      }
+      value++;
+    }
+    return value;
   }
 }

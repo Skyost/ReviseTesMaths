@@ -87,7 +87,7 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
             prefix: const Icon(FLucideIcons.blend),
             title: const Text('Mixte'),
             subtitle: const Text(
-              'Le meilleur des deux mondes !',
+              'Alterner questions rapides et questions normales, à parts égales si possible.',
               maxLines: 3,
             ),
             suffix: const Icon(FLucideIcons.chevronRight),
@@ -128,10 +128,10 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
           (
             chapterId: widget.chapterId,
             category: category.category,
-            count: settings.count,
+            count: null,
           ),
         ).future,
-      )).prepare();
+      )).prepare(count: settings.count);
       if (!mounted) {
         return;
       }

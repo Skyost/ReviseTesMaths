@@ -72,7 +72,7 @@ class _QuestionDisplayState extends State<QuestionDisplay> {
         ),
       ),
       FButton(
-        onPress: widget.onAnswerSubmitted == null ? null : () => widget.onAnswerSubmitted!(answer),
+        onPress: answer.object == null || widget.onAnswerSubmitted == null ? null : () => widget.onAnswerSubmitted!(answer),
         suffix: Icon(currentQuestionIndex + 1 == widget.questions.length ? FLucideIcons.check : FLucideIcons.chevronRight),
         child: Text(currentQuestionIndex + 1 == widget.questions.length ? 'Terminer' : 'Suivant'),
       ),
