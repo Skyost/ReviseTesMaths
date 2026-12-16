@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On tire au hasard une lettre du mot BANANE, après avoir écrit chacune des six lettres sur un papier. Quelle est la probabilité d'obtenir une voyelle ?
+choices:
+  - $\frac{1}{2}$
+  - $\frac{2}{6}$
+  - $\frac{4}{6}$
+answers:
+  - 1
+explanation: Il y a deux A et un E. On a donc trois issues favorables sur six, soit une probabilité de $\frac{3}{6} = \frac{1}{2}$.

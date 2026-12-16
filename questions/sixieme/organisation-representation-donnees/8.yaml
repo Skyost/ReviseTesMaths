@@ -1,0 +1,10 @@
+category: quick
+type: input
+text: |-
+  Combien d'élèves de $6$e B sont externes ?
+
+  | Classe | Externes | Internes |
+  | --- | --- | --- |
+  | 6e A | 7 | 19 |
+  | 6e B | 5 | 21 |
+answer: '5'

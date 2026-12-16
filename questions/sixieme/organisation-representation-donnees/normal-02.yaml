@@ -1,0 +1,19 @@
+category: normal
+type: choice
+text: |-
+  Le tableau donne le nombre de livres lus par trois élèves en deux mois.
+
+  | Élève | Mars | Avril |
+  | --- | --- | --- |
+  | Lisa | 4 | 6 |
+  | Mehdi | 7 | 2 |
+  | Jules | 5 | 3 |
+
+  Qui a lu le plus de livres sur les deux mois ?
+choices:
+  - Lisa
+  - Mehdi
+  - Jules
+answers:
+  - 1
+explanation: Lisa a lu $10$ livres, Mehdi $9$ et Jules $8$. C'est donc Lisa qui a lu le plus de livres.

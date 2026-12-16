@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Dans un diagramme en bâtons, $2$ cm représentent $8$ élèves. Le bâton correspondant au basket mesure $3{,}5$ cm. Combien d'élèves pratiquent le basket ?
+answer: '14'
+explanation: Un centimètre représente $4$ élèves. Le nombre d'élèves pratiquant le basket est donc $3{,}5\times 4 = 14$.

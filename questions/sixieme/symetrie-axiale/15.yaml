@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le symétrique du segment $[AB]$ si les symétriques de $A$ et $B$ sont $A'$ et $B'$ ?
+choices:
+  - $[A'B']$
+  - $(A'B')$
+  - $[AB')$
+answers:
+  - 1

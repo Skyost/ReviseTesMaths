@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel instrument utilise-t-on pour tracer la perpendiculaire à l'axe passant par un point donné ?
+choices:
+  - Une équerre
+  - Une règle seule
+  - Un rapporteur sans graduation
+answers:
+  - 1

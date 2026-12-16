@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On lance deux fois une pièce équilibrée de manière indépendante. Quelle est la probabilité d'obtenir deux fois pile ?
+choices:
+  - $\frac{1}{4}$
+  - $\frac{1}{2}$
+  - $\frac{3}{4}$
+answers:
+  - 1
+explanation: Les quatre résultats PP, PF, FP et FF sont équiprobables. Seul le résultat PP convient.

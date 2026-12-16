@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel mot désigne la droite par rapport à laquelle on effectue une symétrie axiale ?
+choices:
+  - L'axe
+  - Le centre
+  - Le rayon
+answers:
+  - 1

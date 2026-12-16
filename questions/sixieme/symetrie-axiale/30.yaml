@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Les diagonales d'un rectangle sont toujours des axes de symétrie.
+answer: false
+explanation: C'est le cas pour un carré, mais pas pour les autres rectangles.

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si $A$ et $A'$ sont deux points distincts symétriques par rapport à $(d)$, que peut-on affirmer ?
+choices:
+  - $(d)$ coupe $[AA']$ en son milieu.
+  - $(d)$ est perpendiculaire à $(AA')$.
+  - $A$ appartient à $(d)$.
+answers:
+  - 1
+  - 2

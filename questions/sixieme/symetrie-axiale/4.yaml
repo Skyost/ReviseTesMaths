@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le point $A$ n'appartient pas à $(d)$. On note $A'$ son symétrique par rapport à $(d)$. Quelle est la médiatrice de $[AA']$ ?
+choices:
+  - $(d)$
+  - $(AA')$
+  - La parallèle à $(d)$ passant par $A$
+answers:
+  - 1

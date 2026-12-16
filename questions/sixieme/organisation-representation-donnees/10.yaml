@@ -1,0 +1,15 @@
+category: quick
+type: choice
+text: |-
+  Trouver le nombre manquant dans la colonne « Total ».
+
+  | Rouge | Bleu | Total |
+  | --- | --- | --- |
+  | 17 | 8 | … |
+fillBlank: true
+choices:
+  - '25'
+  - '9'
+  - '24'
+answers:
+  - 1

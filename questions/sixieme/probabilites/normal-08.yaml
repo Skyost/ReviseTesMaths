@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On choisit au hasard un entier de $1$ à $20$ inclus. Quelle est la probabilité qu'il soit à la fois pair et multiple de $3$ ?
+choices:
+  - $\frac{3}{20}$
+  - $\frac{6}{20}$
+  - $\frac{10}{20}$
+answers:
+  - 1
+explanation: Les nombres qui conviennent sont $6$, $12$ et $18$. Il y a donc $3$ issues favorables sur $20$.

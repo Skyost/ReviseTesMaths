@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un sac contient $4$ billes rouges et $6$ billes jaunes. On en tire une au hasard. Quelle couleur a-t-on le plus de chances d'obtenir ?
+choices:
+  - Jaune
+  - Rouge
+  - Les deux couleurs ont la même probabilité.
+answers:
+  - 1

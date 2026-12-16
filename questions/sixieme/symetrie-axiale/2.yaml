@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Deux figures symétriques par rapport à une droite se superposent par …
+fillBlank: true
+choices:
+  - pliage
+  - agrandissement
+  - découpage
+answers:
+  - 1

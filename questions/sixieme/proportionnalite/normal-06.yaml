@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Sur les $80$ élèves de sixième, $32$ viennent à pied. Quel pourcentage des élèves de sixième viennent à pied ?
+answer: '40'
+explanation: Sur $80$ élèves, $32$ viennent à pied. Cela correspond à $8$ sur $20$, soit $40$ sur $100$.

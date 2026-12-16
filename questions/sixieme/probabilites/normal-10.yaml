@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On tire au hasard une bille dans un sac contenant $2$ billes rouges et $3$ bleues. La première bille est bleue. On ne la remet pas dans le sac. Quelle est la probabilité de tirer alors une bille rouge ?
+choices:
+  - $\frac{1}{2}$
+  - $\frac{2}{5}$
+  - $\frac{3}{4}$
+answers:
+  - 1
+explanation: Il reste $2$ billes rouges et $2$ billes bleues. La probabilité de tirer une bille rouge vaut donc $\frac{2}{4} = \frac{1}{2}$.

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Dans un panier, il y a trois fois plus de pommes que de poires. Il y a $32$ fruits en tout et uniquement des pommes et des poires. Combien y a-t-il de pommes ?
+answer: '24'
+explanation: On représente les poires par une barre et les pommes par trois barres identiques. Une barre correspond à $32\div 4 = 8$ fruits. Il y a donc $3\times 8 = 24$ pommes.

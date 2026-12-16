@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un motif est formé d'un point central et de quatre branches. Au rang $1$, chaque branche comporte un point. À chaque étape, on ajoute un point à chaque branche. À quel rang obtient-on $29$ points en tout ?
+answer: '7'
+explanation: On retire le point central. Les $28$ points restants sont répartis sur quatre branches, soit $7$ points par branche. On est donc au rang $7$.

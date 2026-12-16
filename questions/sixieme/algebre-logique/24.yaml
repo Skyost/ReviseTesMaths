@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une suite de motifs comporte successivement $4$, $7$, $10$ et $13$ carreaux. Combien ajoute-t-on de carreaux à chaque étape ?
+answer: '3'

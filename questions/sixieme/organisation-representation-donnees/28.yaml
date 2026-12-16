@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles données peut-on recueillir en mesurant une longueur ?
+choices:
+  - La taille d'un élève
+  - La longueur d'un saut
+  - La couleur des yeux
+  - La durée d'une course
+answers:
+  - 1
+  - 2

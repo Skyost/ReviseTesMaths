@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Sur une balance en équilibre, on retire $10$ g à gauche. Que doit-on faire à droite pour rétablir l'équilibre ?
+choices:
+  - Retirer $10$ g
+  - Ajouter $10$ g
+  - Ne rien faire
+answers:
+  - 1

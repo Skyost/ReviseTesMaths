@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un tableau, comment appelle-t-on une suite horizontale de cases ?
+choices:
+  - Une ligne
+  - Une colonne
+  - Un axe
+answers:
+  - 1

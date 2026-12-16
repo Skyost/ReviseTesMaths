@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quels solides sont des polyèdres ?
+choices:
+  - Le cube
+  - Le pavé droit
+  - Le cylindre
+  - La boule
+answers:
+  - 1
+  - 2

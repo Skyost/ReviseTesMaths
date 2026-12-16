@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un élève affirme que deux points $M$ et $N$ sont symétriques par rapport à $(d)$ car $(d)$ passe par le milieu du segment $[MN]$. Que doit-il encore vérifier ?
+choices:
+  - Que $(d)$ est perpendiculaire à $(MN)$.
+  - Que $(d)$ est parallèle à $(MN)$.
+  - Que $M$ appartient à $(d)$.
+answers:
+  - 1
+explanation: Pour que $M$ et $N$ soient symétriques, il faut que $(d)$ soit la médiatrice du segment $[MN]$.

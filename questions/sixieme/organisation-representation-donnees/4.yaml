@@ -1,0 +1,14 @@
+category: quick
+type: choice
+text: |-
+  On a demandé à des élèves leur sport préféré. Que représente le nombre $9$ ?
+
+  | Sport | Judo | Foot | Tennis |
+  | --- | --- | --- | --- |
+  | Élèves | 5 | 9 | 4 |
+choices:
+  - Le nombre d'élèves préférant le foot
+  - Le nombre de sports
+  - Le nombre total d'élèves
+answers:
+  - 1

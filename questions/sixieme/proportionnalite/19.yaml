@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Écrire $25$ % sous forme de fraction de dénominateur $100$.
+choices:
+  - $\frac{25}{100}$
+  - $\frac{100}{25}$
+  - $\frac{25}{10}$
+answers:
+  - 1

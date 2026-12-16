@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un cube de $3$ cm d'arête est constitué de cubes de $1$ cm d'arête. On retire un petit cube à chacun des huit sommets. Quel est le volume restant en cm³ ?
+answer: '19'
+explanation: Le grand cube contient $3\times 3\times 3 = 27$ petits cubes. Après en avoir retiré $8$, il en reste $19$.

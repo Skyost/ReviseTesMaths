@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: De quelle figure plane sont constituées les six faces d'un cube ?
+choices:
+  - Un carré
+  - Un triangle
+  - Un disque
+answers:
+  - 1

@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  On a relevé le nombre d'entrées à la piscine.
+
+  | Jour | Lun. | Mar. | Mer. |
+  | --- | --- | --- | --- |
+  | Entrées | 145 | 128 | 201 |
+
+  Combien y a-t-il eu d'entrées de plus mercredi que mardi ?
+answer: '73'
+explanation: On calcule la différence entre les nombres d'entrées des deux jours. On a $201-128 = 73$.

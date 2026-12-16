@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Une séance de cinéma débute à $20$ h $35$. Il y a $12$ min de publicité, puis un film de $1$ h $48$ min. À quelle heure la séance se termine-t-elle ?
+choices:
+  - $22$ h $35$
+  - $22$ h $23$
+  - $23$ h $05$
+answers:
+  - 1
+explanation: La publicité et le film durent au total $2$ h car $12+48 = 60$. La séance se termine donc à $22$ h $35$.

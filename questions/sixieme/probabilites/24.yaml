@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On a obtenu $12$ fois pile en $20$ lancers. Quelle fraction des lancers ont donné pile ?
+choices:
+  - $\frac{12}{20}$
+  - $\frac{8}{20}$
+  - $\frac{20}{12}$
+answers:
+  - 1

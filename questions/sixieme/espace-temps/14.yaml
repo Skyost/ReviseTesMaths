@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le volume d'un solide s'exprime par exemple en …
+fillBlank: true
+choices:
+  - cm³
+  - cm²
+  - cm
+answers:
+  - 1

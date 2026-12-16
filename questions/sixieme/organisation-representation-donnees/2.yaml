@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une colonne se lit de …
+fillBlank: true
+choices:
+  - haut en bas
+  - gauche à droite
+answers:
+  - 1

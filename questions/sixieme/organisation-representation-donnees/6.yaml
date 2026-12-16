@@ -1,0 +1,14 @@
+category: quick
+type: choice
+text: |-
+  Quel jour a-t-on vendu le plus de billets ?
+
+  | Jour | Lun. | Mar. | Mer. |
+  | --- | --- | --- | --- |
+  | Billets | 85 | 58 | 80 |
+choices:
+  - Lundi
+  - Mardi
+  - Mercredi
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On aligne des carrés formés d'allumettes. Deux carrés voisins ont un côté commun. Le premier carré nécessite quatre allumettes. Combien en faut-il pour construire dix carrés ?
+answer: '31'
+explanation: On ajoute $3$ allumettes par nouveau carré. Pour $10$ carrés, il en faut donc $4+9\times 3 = 31$.

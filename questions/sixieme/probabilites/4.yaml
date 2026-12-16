@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: On lance un dé classique à six faces. Quelles issues réalisent l'événement « obtenir un nombre pair » ?
+choices:
+  - $2$
+  - $4$
+  - $6$
+  - $3$
+answers:
+  - 1
+  - 2
+  - 3

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle fraction du disque représente un secteur d'angle droit ?
+choices:
+  - $\frac{1}{4}$
+  - $\frac{1}{2}$
+  - $\frac{1}{3}$
+answers:
+  - 1

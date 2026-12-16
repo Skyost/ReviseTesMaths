@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles situations sont des situations de proportionnalité ?
+choices:
+  - Le prix et le nombre de stylos à $2$ € l'unité
+  - La durée et la distance parcourue à vitesse constante
+  - L'âge et la masse d'une personne
+answers:
+  - 1
+  - 2

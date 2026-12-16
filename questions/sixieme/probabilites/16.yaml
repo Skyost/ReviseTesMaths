@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un sac contient uniquement des billes vertes. On en tire une au hasard. Quelle est la probabilité de tirer une bille verte ?
+answer: '1'

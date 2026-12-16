@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: On empile ${{randint(2, 6)}}$ couches de ${{randint(4, 10)}}$ petits cubes de $1$ cm³ chacun. Donner le volume obtenu en cm³.
+answer: '{{mustaches[0]*mustaches[1]}}'

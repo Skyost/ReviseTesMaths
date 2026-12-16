@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: À l'échelle $\frac{1}{1000}$, $1$ cm représente $1\,000$ m.
+answer: false
+explanation: Il représente $1\,000$ cm, soit $10$ m.

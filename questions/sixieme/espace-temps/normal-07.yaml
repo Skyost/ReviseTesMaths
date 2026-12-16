@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un bateau quitte le port à $23$ h $48$ et revient le lendemain à $1$ h $17$. Combien de minutes a duré la sortie ?
+answer: '89'
+explanation: Il s'écoule $12$ min jusqu'à minuit puis $77$ min. La sortie a duré $12+77 = 89$ min.

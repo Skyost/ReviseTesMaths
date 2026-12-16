@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque phrase au nombre cherché.
+associations:
+  Son double vaut $18$.: $9$
+  Son triple vaut $18$.: $6$
+  Sa moitié vaut $18$.: $36$

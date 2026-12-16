@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles grandeurs la symétrie axiale conserve-t-elle ?
+choices:
+  - Les longueurs
+  - Les aires
+  - Les mesures d'angles
+  - Aucune de ces grandeurs
+answers:
+  - 1
+  - 2
+  - 3

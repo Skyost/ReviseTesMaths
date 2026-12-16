@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une enquête porte sur $48$ personnes. Un diagramme circulaire représente les réponses. Un secteur correspond à $12$ personnes. Donner la mesure de son angle en degrés.
+answer: '90'
+explanation: Le secteur représente $\frac{12}{48} = \frac{1}{4}$ du disque. Son angle mesure donc $360^\circ \div 4 = 90^\circ$.

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer les durées égales.
+associations:
+  Un quart d'heure: $15$ min
+  Une demi-heure: $30$ min
+  Trois quarts d'heure: $45$ min

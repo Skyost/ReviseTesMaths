@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le symétrique d'un cercle de rayon $3$ cm est un cercle de …
+fillBlank: true
+choices:
+  - rayon $3$ cm
+  - diamètre $3$ cm
+  - rayon $6$ cm
+answers:
+  - 1

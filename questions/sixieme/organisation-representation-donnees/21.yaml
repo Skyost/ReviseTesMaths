@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle représentation permet de suivre l'évolution de la température au cours d'une journée ?
+choices:
+  - Un graphique cartésien
+  - Un diagramme circulaire donnant une répartition
+  - Un tableau de numération
+answers:
+  - 1

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Combien de minutes y a-t-il dans ${{randint(2, 8)}}$ h ?
+answer: '{{mustaches[0]*60}}'

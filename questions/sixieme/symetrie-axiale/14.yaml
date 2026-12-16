@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment construit-on le symétrique d'un segment ?
+choices:
+  - On relie les symétriques de ses extrémités.
+  - On relie chaque extrémité à son symétrique.
+  - On trace sa médiatrice.
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un pull coûte $36$ €. Le commerçant effectue une remise de $25$ %. Quel est le nouveau prix du pull en euros ?
+answer: '27'
+explanation: La remise est égale au quart de $36$ €, soit $9$ €. Le pull coûte donc $36-9 = 27$ €.

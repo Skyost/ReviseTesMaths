@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles durées sont égales à $90$ minutes ?
+choices:
+  - $1{,}5$ h
+  - $1$ h $30$ min
+  - $1{,}30$ h
+  - $0{,}9$ h
+answers:
+  - 1
+  - 2

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une carte est à l'échelle $\frac{1}{25000}$. Deux villages sont distants de $8$ cm sur la carte. Quelle distance les sépare à vol d'oiseau, en km ?
+answer: '2'
+explanation: On a $8\times 25\,000 = 200\,000$ cm, soit $2\,000$ m ou encore $2$ km.

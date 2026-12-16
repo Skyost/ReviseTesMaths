@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle question permet de connaître le nombre de frères et sœurs de chaque élève ?
+choices:
+  - Combien as-tu de frères et sœurs ?
+  - As-tu un frère ?
+  - Quel âge a ta sœur ?
+answers:
+  - 1

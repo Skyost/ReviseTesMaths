@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On écrit chaque lettre du mot MATHS sur un papier différent. On tire un papier au hasard. Quelle est la probabilité d'obtenir la lettre A ?
+choices:
+  - $\frac{1}{5}$
+  - $\frac{1}{4}$
+  - $\frac{2}{5}$
+answers:
+  - 1

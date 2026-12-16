@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux points distincts à égale distance d'une droite sont toujours symétriques par rapport à cette droite.
+answer: false
+explanation: Ils peuvent être du même côté de la droite.

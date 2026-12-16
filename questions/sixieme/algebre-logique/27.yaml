@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si on double un nombre puis qu'on ajoute $3$, on obtient toujours le même résultat qu'en ajoutant $3$ puis en doublant le tout.
+answer: false
+explanation: En partant de $1$, on obtient respectivement $5$ et $8$.

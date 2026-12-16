@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  On a interrogé $60$ élèves sur leur moyen de transport. Chacun a donné une seule réponse.
+
+  | Trajet | À pied | Vélo | Bus |
+  | --- | --- | --- | --- |
+  | Élèves | 18 | ? | 27 |
+
+  Combien viennent à vélo ?
+answer: '15'
+explanation: Il y a $18+27 = 45$ élèves à pied ou en bus. Il reste donc $60-45 = 15$ élèves à vélo.

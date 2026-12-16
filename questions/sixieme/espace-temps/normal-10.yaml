@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un match comporte deux périodes de $45$ min séparées par une pause de $15$ min. Il commence à $14$ h $50$ et se termine à $16$ h $42$. Combien de minutes de temps additionnel a-t-on jouées ?
+answer: '7'
+explanation: Il s'est écoulé $112$ min. La durée prévue, pause comprise, était de $2\times 45+15 = 105$ min. On a donc joué $7$ min de plus.

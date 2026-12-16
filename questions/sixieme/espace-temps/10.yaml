@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Tout assemblage de six carrés identiques est un patron de cube.
+answer: false
+explanation: Si on aligne les six carrés, on ne peut pas obtenir un cube en pliant.

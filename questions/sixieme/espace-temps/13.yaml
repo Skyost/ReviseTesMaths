@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un cube est formé de $2$ couches de $4$ cubes identiques. Combien contient-il de petits cubes ?
+answer: '8'

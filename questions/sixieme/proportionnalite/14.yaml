@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Un crayon coûte $0{,}50$ €. Associer chaque quantité au prix correspondant.
+associations:
+  $2$ crayons: $1$ €
+  $6$ crayons: $3$ €
+  $10$ crayons: $5$ €

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un rectangle a pour périmètre $50$ cm. Sa longueur dépasse sa largeur de $5$ cm. Calculer sa largeur en cm.
+answer: '10'
+explanation: La somme de la longueur et de la largeur vaut $25$ cm. On retire $5$ cm et on partage le reste en deux. La largeur vaut $(25-5)\div 2 = 10$ cm.

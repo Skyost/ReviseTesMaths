@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un diagramme en bâtons, que compare-t-on pour lire les effectifs ?
+choices:
+  - Les hauteurs des bâtons
+  - Les largeurs des bâtons
+  - Les espaces entre les bâtons
+answers:
+  - 1

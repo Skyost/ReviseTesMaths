@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on un événement qui se réalise à chaque fois ?
+choices:
+  - Un événement certain
+  - Un événement impossible
+  - Une issue défavorable
+answers:
+  - 1

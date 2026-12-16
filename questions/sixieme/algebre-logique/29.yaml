@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un motif de rang $5$ comporte $5$ groupes de $3$ points et un point isolé. Combien compte-t-il de points ?
+answer: '16'

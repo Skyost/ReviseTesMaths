@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: En lançant un dé équilibré $60$ fois, on obtient nécessairement dix fois le $6$.
+answer: false
+explanation: Le nombre de $6$ peut varier d'une série à l'autre.

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: $1{,}2$ h $= 1$ h $20$ min.
+answer: false
+explanation: On a $0{,}2\times 60 = 12$. Donc $1{,}2$ h $= 1$ h $12$ min.

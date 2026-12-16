@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: En perspective cavalière, les arêtes cachées sont représentées en …
+fillBlank: true
+choices:
+  - pointillés
+  - traits pleins
+answers:
+  - 1

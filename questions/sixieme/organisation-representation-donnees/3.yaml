@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle représentation permet de croiser deux informations ?
+choices:
+  - Un tableau à double entrée
+  - Une demi-droite graduée
+  - Un tableau à une seule case
+answers:
+  - 1

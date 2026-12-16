@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une balance en équilibre porte nécessairement le même nombre d'objets sur chacun des deux plateaux.
+answer: false
+explanation: Ce sont les masses totales qui sont égales.

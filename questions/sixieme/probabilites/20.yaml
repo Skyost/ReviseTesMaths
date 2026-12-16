@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Quand on lance deux fois une pièce équilibrée, on obtient forcément une fois pile et une fois face.
+answer: false
+explanation: On peut par exemple obtenir deux fois pile.

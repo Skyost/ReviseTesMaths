@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Une roue équilibrée est partagée en $8$ secteurs identiques. Trois sont rouges, deux sont bleus et les autres sont verts. Quelle est la probabilité que la flèche s'arrête sur le vert ?
+choices:
+  - $\frac{3}{8}$
+  - $\frac{5}{8}$
+  - $\frac{2}{8}$
+answers:
+  - 1
+explanation: Il y a $8-3-2 = 3$ secteurs verts. Chaque secteur a la même probabilité d'être désigné.

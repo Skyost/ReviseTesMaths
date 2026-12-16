@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: On lance deux fois une pièce. Quelles issues correspondent à « obtenir exactement une fois pile » ?
+choices:
+  - Pile puis face
+  - Face puis pile
+  - Pile puis pile
+  - Face puis face
+answers:
+  - 1
+  - 2

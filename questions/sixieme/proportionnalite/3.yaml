@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: La taille d'un enfant est proportionnelle à son âge.
+answer: false
+explanation: Un enfant de $10$ ans n'est pas forcément deux fois plus grand qu'un enfant de $5$ ans.

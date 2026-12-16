@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un marchand vend $2$ melons pour $5$ € et $4$ pour $9$ €. Le prix est-il proportionnel au nombre de melons ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: Le double de $5$ est $10$.

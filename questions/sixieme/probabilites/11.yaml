@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On lance une pièce équilibrée. Quelle est la probabilité d'obtenir « pile » ?
+choices:
+  - $\frac{1}{2}$
+  - $1$
+  - $\frac{1}{4}$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le pourcentage $50$ % correspond à …
+fillBlank: true
+choices:
+  - la moitié
+  - un quart
+  - un dixième
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On lance un dé équilibré à six faces numérotées de $1$ à $6$. Quelle est la probabilité d'obtenir un nombre impair ?
+choices:
+  - $\frac{3}{6}$
+  - $\frac{2}{6}$
+  - $\frac{1}{6}$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Je choisis un nombre, je le multiplie par $4$, puis j'ajoute $7$. J'obtiens $43$. Quel nombre ai-je choisi ?
+answer: '9'
+explanation: On effectue les opérations en sens inverse. On calcule $43-7 = 36$, puis $36\div 4 = 9$.

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Obtenir $7$ en lançant un dé numéroté de $1$ à $6$ est …
+fillBlank: true
+choices:
+  - impossible
+  - certain
+  - possible
+answers:
+  - 1

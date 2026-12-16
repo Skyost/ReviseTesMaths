@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Deux grandeurs sont proportionnelles. Si l'une est multipliée par $3$, que devient l'autre ?
+choices:
+  - Elle est multipliée par $3$.
+  - On lui ajoute $3$.
+  - Elle est divisée par $3$.
+answers:
+  - 1

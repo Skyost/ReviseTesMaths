@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Un ticket coûte ${{randint(2, 6)}}$ €. Quel est le prix de ${{randint(3, 9)}}$ tickets en euros ?
+answer: '{{mustaches[0]*mustaches[1]}}'

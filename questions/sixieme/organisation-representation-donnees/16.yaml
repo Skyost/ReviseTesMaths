@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on également un diagramme circulaire ?
+choices:
+  - Un diagramme en camembert
+  - Un diagramme en bâtons
+  - Un graphique cartésien
+answers:
+  - 1

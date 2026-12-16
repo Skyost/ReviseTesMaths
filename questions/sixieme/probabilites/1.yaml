@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Parmi ces expériences, lesquelles sont aléatoires ?
+choices:
+  - Lancer un dé équilibré
+  - Tirer au hasard une carte dans un jeu mélangé
+  - Calculer $2+3$
+answers:
+  - 1
+  - 2

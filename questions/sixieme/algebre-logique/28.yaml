@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles égalités peut-on compléter avec le nombre $6$ ?
+choices:
+  - $\dots+4 = 10$
+  - $3\times \dots = 18$
+  - $\dots-2 = 5$
+answers:
+  - 1
+  - 2

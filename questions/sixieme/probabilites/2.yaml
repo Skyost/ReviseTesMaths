@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Chaque résultat possible d'une expérience aléatoire est appelé une …
+fillBlank: true
+choices:
+  - issue
+  - probabilité
+  - fréquence
+answers:
+  - 1

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Sur $100$ lancers, on a obtenu $47$ fois face. Combien de fois a-t-on obtenu pile ?
+answer: '53'

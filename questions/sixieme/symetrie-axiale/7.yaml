@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Le point $M$ est à ${{randint(2, 8)}}$ cm de l'axe. À quelle distance de cet axe se situe son symétrique, en cm ?
+answer: '{{mustaches[0]}}'

@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque figure à son nombre d'axes de symétrie.
+associations:
+  Carré: $4$
+  Triangle équilatéral: $3$
+  Triangle isocèle non équilatéral: $1$

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Il est $16$ h $50$. Quelle heure sera-t-il dans $25$ minutes ?
+choices:
+  - $17$ h $15$
+  - $17$ h $25$
+  - $17$ h $05$
+answers:
+  - 1

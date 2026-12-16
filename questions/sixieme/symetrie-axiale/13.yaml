@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le symétrique de $A$ est $B$. Donner le symétrique de $B$ par rapport au même axe.
+choices:
+  - $A$
+  - $B$
+  - Le milieu de $[AB]$
+answers:
+  - 1

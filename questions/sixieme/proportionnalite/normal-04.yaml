@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Un cinéma propose un abonnement à $10$ €, puis chaque séance coûte $4$ €. Quelle affirmation permet de montrer que le prix total n'est pas proportionnel au nombre de séances ?
+choices:
+  - Une séance revient à $14$ € et deux à $18$ €.
+  - Une séance coûte moins cher que deux.
+  - Le prix augmente à chaque séance.
+answers:
+  - 1
+explanation: Si le prix était proportionnel, deux séances reviendraient à $2\times 14 = 28$ €. Or elles reviennent à $10+2\times 4 = 18$ €.

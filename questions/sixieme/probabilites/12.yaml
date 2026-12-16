@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On lance un dé équilibré numéroté de $1$ à $6$. Quelle est la probabilité d'obtenir $5$ ?
+choices:
+  - $\frac{1}{6}$
+  - $\frac{5}{6}$
+  - $\frac{1}{5}$
+answers:
+  - 1

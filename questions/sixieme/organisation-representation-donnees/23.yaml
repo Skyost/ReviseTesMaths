@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: Que lit-on sur l'axe vertical d'un repère ?
+choices:
+  - Les ordonnées
+  - Les abscisses
+answers:
+  - 1

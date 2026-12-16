@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un schéma en barres représente une somme de $24$ € partagée en trois parts égales. Chaque part vaut …
+fillBlank: true
+choices:
+  - $8$ €
+  - $21$ €
+  - $72$ €
+answers:
+  - 1

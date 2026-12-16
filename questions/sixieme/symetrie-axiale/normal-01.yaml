@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On note $M'$ le symétrique de $M$ par rapport à $(d)$ et $H$ le point d'intersection de $(MM')$ avec $(d)$. On a $MH = 2{,}8$ cm. Calculer $MM'$ en mm.
+answer: '56'
+explanation: La droite $(d)$ est la médiatrice de $[MM']$. Donc $MM' = 2\times 2{,}8 = 5{,}6$ cm, soit $56$ mm.

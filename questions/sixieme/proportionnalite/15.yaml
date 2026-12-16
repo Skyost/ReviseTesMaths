@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: À prix constant, si on achète la moitié du nombre de cahiers, on paie …
+fillBlank: true
+choices:
+  - la moitié
+  - le double
+  - le même prix
+answers:
+  - 1

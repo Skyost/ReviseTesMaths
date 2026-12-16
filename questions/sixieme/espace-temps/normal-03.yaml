@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un solide est formé de $5$ couches identiques et a pour volume $90$ cm³. Chaque couche est constituée de $3$ rangées identiques de cubes de $1$ cm³. Combien de cubes contient une rangée ?
+answer: '6'
+explanation: Il y a $90\div 5 = 18$ cubes par couche, soit $18\div 3 = 6$ cubes par rangée.

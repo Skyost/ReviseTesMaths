@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on l'axe horizontal d'un repère ? L'axe des …
+fillBlank: true
+choices:
+  - abscisses
+  - ordonnées
+answers:
+  - 1

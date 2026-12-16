@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un nombre augmenté de $5$ vaut $12$. Pour le retrouver, on calcule …
+fillBlank: true
+choices:
+  - $12-5$
+  - $12+5$
+  - $12\times 5$
+answers:
+  - 1

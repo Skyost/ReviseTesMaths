@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Combien d'axes de symétrie possède un cercle ?
+choices:
+  - Une infinité
+  - Deux
+  - Quatre
+answers:
+  - 1

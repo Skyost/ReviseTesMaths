@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un train part de Bordeaux à $8$ h $47$ et arrive à Toulouse à $11$ h $12$. Quelle est la durée du trajet en minutes ?
+answer: '145'
+explanation: Il s'écoule $13$ min jusqu'à $9$ h, puis $2$ h et enfin $12$ min. La durée du trajet vaut $13+120+12 = 145$ min.

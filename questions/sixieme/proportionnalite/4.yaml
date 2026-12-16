@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le côté d'un carré et son périmètre sont-ils proportionnels ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1
+explanation: Le périmètre s'obtient en multipliant le côté par $4$.

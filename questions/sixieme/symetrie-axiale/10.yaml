@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Sur un quadrillage, un point est situé à $4$ carreaux à gauche d'un axe vertical. Où placer son symétrique sur la même ligne ?
+choices:
+  - À $4$ carreaux à droite de l'axe
+  - À $8$ carreaux à droite de l'axe
+  - Sur l'axe
+answers:
+  - 1

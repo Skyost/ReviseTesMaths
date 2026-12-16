@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel événement a le plus de chances de se réaliser ?
+choices:
+  - Celui de probabilité $0{,}8$
+  - Celui de probabilité $0{,}25$
+  - Celui de probabilité $0{,}5$
+answers:
+  - 1

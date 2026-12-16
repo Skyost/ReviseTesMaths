@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Le sac A contient $3$ jetons gagnants sur $5$ et le sac B en contient $5$ sur $10$. Dans quel sac vaut-il mieux tirer un jeton au hasard pour gagner ?
+choices:
+  - Le sac A
+  - Le sac B
+  - Les deux sacs donnent les mêmes chances.
+answers:
+  - 1
+explanation: On a $\frac{3}{5} = \frac{6}{10}$. Comme $\frac{6}{10}>\frac{5}{10}$, on a plus de chances de gagner avec le sac A.

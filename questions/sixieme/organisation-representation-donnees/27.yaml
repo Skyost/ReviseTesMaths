@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Un graphique est toujours gradué de $1$ en $1$.
+answer: false
+explanation: On choisit les graduations en fonction des données.

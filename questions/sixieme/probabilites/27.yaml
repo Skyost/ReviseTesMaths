@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On lance une pièce, puis un dé à six faces. Combien de résultats différents peut-on obtenir en tenant compte des deux lancers ?
+answer: '12'
