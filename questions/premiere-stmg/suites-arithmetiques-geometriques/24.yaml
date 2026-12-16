@@ -9,3 +9,4 @@ choices:
 answers:
   - 1
   - 2
+explanation: Pour tout entier naturel $n$, on a $u_{n+1} = 2u_n$ et $v_{n+1} = 0{,}8v_n$. Les suites $(u_n)$ et $(v_n)$ sont donc géométriques de raisons $2$ et $0{,}8$.

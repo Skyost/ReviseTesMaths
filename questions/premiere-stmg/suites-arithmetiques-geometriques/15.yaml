@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Les trois premiers termes d'une suite géométrique sont $3$, $6$ et $12$. Donner son quatrième terme.
 answer: '24'
+explanation: On a $6\div 3 = 2$ et $12\div 6 = 2$. La raison de cette suite géométrique est donc $2$. Le quatrième terme est $12\times 2 = 24$.

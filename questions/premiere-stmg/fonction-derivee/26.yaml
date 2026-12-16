@@ -7,3 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: | :---: |
   | $f'(x)$ | $\mathord{-}$ | $\mathord{-}$ | $0$ | $\mathord{+}$ | $\mathord{+}$ |
 answer: '1'
+explanation: La dérivée est négative avant $1$ et positive après $1$. La fonction $f$ décroît donc sur $[-3\,;1]$ puis croît sur $[1\,;5]$. Son minimum est atteint en $1$.

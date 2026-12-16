@@ -7,3 +7,4 @@ choices:
   - $x\mapsto -2x^2+5$
 answers:
   - 1
+explanation: Pour tout réel $x$, on a $g'(x) = -2\times 3x^2+5\times 1 = -6x^2+5$.

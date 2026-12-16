@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On donne $P(A) = 0{,}6$ et $P(A\cap B) = 0{,}15$. Calculer $P_A(B)$.
 answer: 0,25
+explanation: On a $P_A(B) = \frac{P(A\cap B)}{P(A)} = \frac{0{,}15}{0{,}6} = 0{,}25$.

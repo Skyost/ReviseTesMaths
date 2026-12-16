@@ -7,3 +7,4 @@ choices:
   - La probabilité de $A$ et de $B$
 answers:
   - 1
+explanation: L'événement placé en indice est celui que l'on sait réalisé. On cherche donc la probabilité que $B$ se réalise sachant que $A$ est réalisé.

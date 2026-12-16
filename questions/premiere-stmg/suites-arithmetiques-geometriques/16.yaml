@@ -3,3 +3,4 @@ category: quick
 type: input
 text: Soit $(v_n)$ géométrique de premier terme $v_0= {{randint(2, 9)}}$ et de raison $2$. Calculer $v_3$.
 answer: '{{mustaches[0]*8}}'
+explanation: De $v_0$ à $v_3$, on multiplie trois fois par la raison. On obtient $v_3 = {{mustaches[0]}}\times 2^3 = {{mustaches[0]*8}}$.

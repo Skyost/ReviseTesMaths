@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Les points représentant les termes d'une suite arithmétique sont alignés.
 answer: true
+explanation: Pour tout entier naturel $n$, on a $u_n = rn+u_0$. Les points de coordonnées $(n\,;u_n)$ appartiennent donc tous à la droite d'équation $y = rx+u_0$.

@@ -7,3 +7,4 @@ choices:
   - Géométrique de raison $1{,}35$
 answers:
   - 1
+explanation: Si $u_n$ désigne le salaire en euros l'année de rang $n$, on a $u_{n+1} = u_n+35$. La suite $(u_n)$ est donc arithmétique de raison $35$.

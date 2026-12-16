@@ -7,3 +7,4 @@ choices:
   - $\frac{b-a}{f(b)-f(a)}$
 answers:
   - 1
+explanation: On divise la différence des images par la différence des antécédents, pris dans le même ordre. On obtient $\frac{f(b)-f(a)}{b-a}$.

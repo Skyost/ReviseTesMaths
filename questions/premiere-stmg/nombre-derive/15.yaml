@@ -2,3 +2,4 @@ category: quick
 type: input
 text: La tangente à la courbe de $g$ au point d'abscisse $1$ est horizontale. Que vaut $g'(1)$ ?
 answer: '0'
+explanation: Une droite horizontale a un coefficient directeur nul. Comme il s'agit de la tangente à la courbe de $g$ au point d'abscisse $1$, on en déduit que $g'(1) = 0$.

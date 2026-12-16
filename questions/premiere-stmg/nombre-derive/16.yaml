@@ -2,3 +2,4 @@ category: quick
 type: yesNo
 text: Si $f'(a)<0$, alors la tangente au point d'abscisse $a$ a une pente strictement négative.
 answer: true
+explanation: La pente de la tangente est son coefficient directeur. Or celui-ci est égal à $f'(a)$, qui est ici strictement négatif.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Quelle est la raison de la suite géométrique définie par $v_{n+1} = 0{,}92v_n$ et $v_0 = 100$ ?
 answer: 0,92
+explanation: On a $v_{n+1} = q\times v_n$ avec $q = 0{,}92$. Le nombre $100$ est le premier terme de la suite.

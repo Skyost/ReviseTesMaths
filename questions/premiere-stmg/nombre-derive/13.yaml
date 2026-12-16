@@ -7,3 +7,4 @@ choices:
   - L'abscisse du sommet
 answers:
   - 1
+explanation: Le taux de variation est le coefficient directeur d'une sécante. À la limite, on obtient le coefficient directeur de la tangente à la courbe au point d'abscisse $a$.

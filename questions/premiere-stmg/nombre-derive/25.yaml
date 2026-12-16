@@ -7,3 +7,4 @@ choices:
   - $y = -2x$
 answers:
   - 1
+explanation: On remplace $a$ par $0$ dans l'équation de la tangente. On obtient $y = f'(0)(x-0)+f(0)$, soit $y = -2x+4$.

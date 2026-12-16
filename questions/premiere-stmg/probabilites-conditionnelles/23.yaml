@@ -7,3 +7,4 @@ choices:
   - $P(A\cup B) = 0$
 answers:
   - 1
+explanation: Lorsque $A$ et $B$ sont indépendants, la probabilité qu'ils se réalisent simultanément est le produit de leurs probabilités.

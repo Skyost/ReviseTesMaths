@@ -5,3 +5,4 @@ associations:
   $x\mapsto 2x^3$: $x\mapsto 6x^2$
   $x\mapsto 3x^2$: $x\mapsto 6x$
   $x\mapsto 6x$: $x\mapsto 6$
+explanation: On a $(2x^3)' = 2\times 3x^2 = 6x^2$, $(3x^2)' = 3\times 2x = 6x$ et $(6x)' = 6$.

@@ -2,3 +2,4 @@ category: quick
 type: input
 text: $A$ et $B$ sont indépendants, $P(A) = 0{,}3$ et $P(B) = 0{,}6$. Donner $P(A\cap B)$.
 answer: 0,18
+explanation: Comme $A$ et $B$ sont indépendants, on a $P(A\cap B) = P(A)\times P(B) = 0{,}3\times 0{,}6 = 0{,}18$.

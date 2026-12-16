@@ -10,3 +10,4 @@ text: |-
 
   Sachant qu'il est en classe A, quelle est la probabilité qu'il ait choisi l'option ?
 answer: 0,75
+explanation: La classe A compte $15+5 = 20$ élèves, dont $15$ ont choisi l'option. La probabilité cherchée est donc $\frac{15}{20} = 0{,}75$.

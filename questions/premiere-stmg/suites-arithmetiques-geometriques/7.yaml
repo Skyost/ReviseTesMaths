@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Donner la raison de la suite arithmétique définie par $u_n = 10-4n$.
 answer: '-4'
+explanation: Soit $n\in\mathbb{N}$. On a $u_{n+1}-u_n = 10-4(n+1)-(10-4n) = -4$. La raison de la suite est donc $-4$.

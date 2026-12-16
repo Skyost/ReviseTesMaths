@@ -7,3 +7,4 @@ choices:
   - $y = 0$
 answers:
   - 1
+explanation: Comme $f'(5) = 0$, la tangente est horizontale. Elle passe par le point de coordonnées $(5\,;-3)$. Elle a donc pour équation $y = -3$.

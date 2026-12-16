@@ -1,11 +1,12 @@
 category: quick
 type: choice
-text: Quelles probabilités sont de somme $1$ pour $P(A)>0$ ?
+text: On suppose que $P(A)>0$ et $P(B)>0$. Quelles sont les deux probabilités dont la somme est toujours égale à $1$ ?
 choices:
   - $P_A(B)$
   - $P_A(\overline{B})$
-  - $P_B(A)\text{ dans tous les cas}$
-  - $P(\overline{A})\text{ dans tous les cas}$
+  - $P_B(A)$
+  - $P(\overline{A})$
 answers:
   - 1
   - 2
+explanation: Sachant que $A$ est réalisé, soit $B$ se réalise, soit il ne se réalise pas. Ainsi, $P_A(B)+P_A(\overline{B}) = 1$.

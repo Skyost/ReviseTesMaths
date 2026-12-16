@@ -10,3 +10,4 @@ text: |-
 
   Sachant qu'il a payé par carte, donner la probabilité qu'il ait acheté en ligne.
 answer: 0,7
+explanation: Il y a $42+18 = 60$ clients qui ont payé par carte. Parmi eux, $42$ ont acheté en ligne. On obtient $\frac{42}{60} = 0{,}7$.

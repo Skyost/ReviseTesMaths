@@ -7,3 +7,4 @@ choices:
   - Une valeur interdite
 answers:
   - 1
+explanation: Au voisinage de $a$, la fonction $f$ croît jusqu'à $a$ puis décroît à partir de $a$. La valeur $f(a)$ est donc un maximum local de $f$.

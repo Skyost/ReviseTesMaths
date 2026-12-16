@@ -7,3 +7,4 @@ choices:
   - La variation absolue de $f$
 answers:
   - 1
+explanation: Le taux d'accroissement et le taux de variation entre $a$ et $b$ désignent le même quotient, à savoir $\frac{f(b)-f(a)}{b-a}$.

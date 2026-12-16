@@ -5,3 +5,4 @@ associations:
   $y = 4x-2$: $4$
   $y = 3-x$: $-1$
   $y = 7$: $0$
+explanation: On lit le coefficient directeur de chaque tangente. Il vaut $4$ pour $y = 4x-2$, $-1$ pour $y = -x+3$ et $0$ pour $y = 7$.

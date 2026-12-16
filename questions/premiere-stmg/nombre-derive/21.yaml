@@ -7,3 +7,4 @@ choices:
   - $\frac{f(a+h)}{a}$
 answers:
   - 1
+explanation: Le taux de variation vaut $\frac{f(a+h)-f(a)}{(a+h)-a}$. Or $(a+h)-a = h$. On obtient donc $\frac{f(a+h)-f(a)}{h}$.

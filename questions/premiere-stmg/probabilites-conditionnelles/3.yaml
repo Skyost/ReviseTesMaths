@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Si $P(A) = 0{,}32$, donner $P(\overline{A})$.
 answer: 0,68
+explanation: On a $P(\overline{A}) = 1-P(A) = 1-0{,}32 = 0{,}68$.

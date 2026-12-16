@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Pour $f:x\mapsto x^2$, calculer le taux de variation de $f$ entre $1$ et $3$.
 answer: '4'
+explanation: On a $f(1) = 1$ et $f(3) = 9$. Le taux de variation vaut donc $\frac{9-1}{3-1} = \frac{8}{2} = 4$.

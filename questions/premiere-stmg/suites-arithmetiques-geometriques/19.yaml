@@ -7,3 +7,4 @@ choices:
   - $\frac{v_{n+1}}{n+1}$
 answers:
   - 1
+explanation: On a $v_{n+1} = q\times v_n$. Comme $v_n\ne 0$, on peut diviser les deux membres par $v_n$. On obtient $q = \frac{v_{n+1}}{v_n}$.

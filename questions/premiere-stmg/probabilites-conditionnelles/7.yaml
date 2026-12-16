@@ -7,3 +7,4 @@ choices:
   - $P(I\cap S)$
 answers:
   - 1
+explanation: On sait que l'élève est interne. On place donc $I$ en indice. L'événement dont on cherche la probabilité est $S$, d'où la notation $P_I(S)$.

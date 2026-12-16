@@ -7,3 +7,4 @@ choices:
   - $x\mapsto x$
 answers:
   - 1
+explanation: La fonction $x\mapsto x$ est affine de coefficient directeur $1$. Sa dérivée est donc la fonction constante $x\mapsto 1$.

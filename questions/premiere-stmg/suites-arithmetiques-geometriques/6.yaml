@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Soit $(u_n)$ une suite arithmétique de premier terme $u_1 = 5$ et de raison $2$. Calculer $u_6$.
 answer: '15'
+explanation: De $u_1$ à $u_6$, on ajoute $6-1 = 5$ fois la raison. D'où $u_6 = 5+5\times 2 = 15$.

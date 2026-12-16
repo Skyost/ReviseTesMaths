@@ -7,3 +7,4 @@ choices:
   - $u_n = u_0+(n-1)r$
 answers:
   - 1
+explanation: On passe du terme de rang $0$ à celui de rang $n$ en ajoutant $n$ fois la raison $r$. On a donc $u_n = u_0+nr$.

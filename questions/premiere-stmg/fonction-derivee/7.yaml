@@ -8,3 +8,4 @@ choices:
   - $x\mapsto 2$
 answers:
   - 1
+explanation: Pour tout réel $x$, la dérivée de la fonction carré en $x$ vaut $2x$. On peut le retrouver en écrivant $(x^2)' = 2x^{2-1} = 2x$.

@@ -6,3 +6,4 @@ choices:
   - Non
 answers:
   - 1
+explanation: On a $P(A)>0$ et $P_A(B) = 0{,}5 = P(B)$. Les événements $A$ et $B$ sont donc indépendants.

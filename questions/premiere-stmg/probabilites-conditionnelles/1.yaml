@@ -8,3 +8,4 @@ choices:
   - $\overline{A}$
 answers:
   - 1
+explanation: L'intersection de $A$ et de $B$ est constituée des issues qui réalisent à la fois $A$ et $B$. Elle se note $A\cap B$.

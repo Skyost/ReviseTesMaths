@@ -7,3 +7,4 @@ choices:
   - $y = f'(a)x+f(a)\text{ dans tous les cas}$
 answers:
   - 1
+explanation: La tangente a pour coefficient directeur $f'(a)$ et passe par le point de coordonnées $(a\,;f(a))$. Son équation est donc $y = f'(a)(x-a)+f(a)$.

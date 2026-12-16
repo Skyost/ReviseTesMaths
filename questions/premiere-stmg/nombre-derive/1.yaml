@@ -8,3 +8,4 @@ choices:
   - médiatrice
 answers:
   - 1
+explanation: Si $A$ et $B$ sont deux points distincts de $\mathcal{C}_f$, la droite $(AB)$ est une sécante à cette courbe.

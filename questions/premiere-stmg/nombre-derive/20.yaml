@@ -8,3 +8,4 @@ choices:
   - $f(a)$
 answers:
   - 1
+explanation: Pour que le point d'abscisse $b$ se rapproche du point d'abscisse $a$ sur la courbe, on fait tendre $b$ vers $a$, avec $b\ne a$.

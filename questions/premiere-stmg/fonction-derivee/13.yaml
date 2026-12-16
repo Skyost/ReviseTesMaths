@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Si $f(x) = x^2-5x+6$, calculer $f'(3)$.
 answer: '1'
+explanation: On a $f'(x) = 2x-5$. D'où $f'(3) = 2\times 3-5 = 1$.

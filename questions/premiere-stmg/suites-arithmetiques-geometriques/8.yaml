@@ -7,3 +7,4 @@ choices:
   - $u_{n+1}\times u_n$
 answers:
   - 1
+explanation: Si, pour tout entier naturel $n$, on a $u_{n+1}-u_n = r$, où $r$ est un réel indépendant de $n$, alors $u_{n+1} = u_n+r$. La suite est donc arithmétique de raison $r$.

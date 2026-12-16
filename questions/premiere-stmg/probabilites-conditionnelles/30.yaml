@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On lance deux fois une pièce équilibrée de manière indépendante. Sachant que le premier lancer a donné pile, donner la probabilité d'obtenir face au deuxième lancer.
 answer: 0,5
+explanation: Les lancers sont indépendants. Le résultat du premier lancer ne modifie donc pas la probabilité d'obtenir face au deuxième lancer. Comme la pièce est équilibrée, cette probabilité vaut $\frac{1}{2} = 0{,}5$.

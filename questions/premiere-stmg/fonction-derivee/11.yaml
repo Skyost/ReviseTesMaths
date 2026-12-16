@@ -7,3 +7,4 @@ choices:
   - $4x$
 answers:
   - 1
+explanation: La dérivée de $x\mapsto x^2$ est $x\mapsto 2x$ et celle de la fonction constante $x\mapsto -3$ est nulle. Ainsi, $f'(x) = 4\times 2x = 8x$.

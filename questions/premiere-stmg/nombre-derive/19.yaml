@@ -1,4 +1,5 @@
 category: quick
 type: input
-text: La tangente en $A(3\,;-2)$ est parallèle à la droite d'équation $y = -5x+1$. Donner le nombre dérivé de $f$ en $3$.
+text: La tangente à la courbe représentative de $f$ en $A(3\,;-2)$ est parallèle à la droite d'équation $y = -5x+1$. Donner le nombre dérivé de $f$ en $3$.
 answer: '-5'
+explanation: Deux droites parallèles non verticales ont le même coefficient directeur. Celui de la droite d'équation $y = -5x+1$ vaut $-5$. D'où $f'(3) = -5$.

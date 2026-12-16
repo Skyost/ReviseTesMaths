@@ -2,3 +2,4 @@ category: quick
 type: input
 text: Une tangente à la courbe de $f$ est parallèle à l'axe des abscisses au point d'abscisse $a$. Que vaut $f'(a)$ ?
 answer: '0'
+explanation: La tangente est horizontale. Son coefficient directeur est donc nul. Or ce coefficient directeur est égal à $f'(a)$.

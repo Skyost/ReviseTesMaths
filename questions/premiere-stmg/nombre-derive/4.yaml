@@ -2,3 +2,4 @@ category: quick
 type: input
 text: On sait que $f(2) = 7$ et $f(5) = 19$. Calculer le taux de variation de $f$ entre $2$ et $5$.
 answer: '4'
+explanation: On a $\frac{f(5)-f(2)}{5-2} = \frac{19-7}{5-2} = \frac{12}{3} = 4$.

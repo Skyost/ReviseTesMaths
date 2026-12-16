@@ -8,3 +8,4 @@ choices:
   - $P_A(B) = P(A)\text{ uniquement}$
 answers:
   - 1
+explanation: Si $A$ et $B$ sont indépendants, savoir que $A$ est réalisé ne modifie pas la probabilité de $B$. On a alors $P_A(B) = P(B)$.

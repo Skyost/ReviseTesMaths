@@ -7,3 +7,4 @@ choices:
   - Constante
 answers:
   - 1
+explanation: Le premier terme est strictement positif et on a $0<0{,}75<1$. Chaque terme est donc strictement positif et strictement inférieur au précédent.
