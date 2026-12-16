@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: On donne $\frac{AB}{CD} = \frac{OA}{OC}$. Si $AB = 5$ cm, $OA = 2$ cm et $OC = 6$ cm, calculer $CD$ en cm.
-answer: '15'
-explanation: On a $\frac{5}{CD} = \frac{2}{6}$. Par égalité des produits en croix, $2\times CD = 5\times 6$. On en déduit $CD = 15$ cm.
+text: On donne $\frac{AB}{CD} = \frac{OA}{OC}$. Si $AB = {{randint(2, 9)}}$ cm, $OA = {{randint(2, 5)}}$ cm et $OC = {{mustaches[1]*randint(2, 4)}}$ cm, calculer $CD$ en cm.
+answer: '{{mustaches[0]*mustaches[2]/mustaches[1]}}'
+explanation: On a $\frac{ {{mustaches[0]}} }{CD} = \frac{ {{mustaches[1]}} }{ {{mustaches[2]}} }$. Par égalité des produits en croix, ${{mustaches[1]}}\times CD = {{mustaches[0]}}\times {{mustaches[2]}}$. On en déduit $CD = {{mustaches[0]*mustaches[2]}}\div {{mustaches[1]}} = {{mustaches[0]*mustaches[2]/mustaches[1]}}$ cm.

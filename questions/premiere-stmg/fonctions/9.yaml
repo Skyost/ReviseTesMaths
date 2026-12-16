@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Soit $g$ définie sur $\mathbb{R}$ par $g(x) = x^2-2x$. Donner l'image de $-3$ par $g$.
-answer: '15'
-explanation: On a $g(-3) = (-3)^2-2\times (-3) = 9+6 = 15$.
+text: Soit $g$ définie sur $\mathbb{R}$ par $g(x) = x^2-{{randint(2, 6)}}x$. Donner l'image de $-{{randint(2, 6)}}$ par $g$.
+answer: '{{mustaches[1]*mustaches[1]+mustaches[0]*mustaches[1]}}'
+explanation: On a $g(-{{mustaches[1]}}) = (-{{mustaches[1]}})^2-{{mustaches[0]}}\times (-{{mustaches[1]}}) = {{mustaches[1]*mustaches[1]}}+{{mustaches[0]*mustaches[1]}} = {{mustaches[1]*mustaches[1]+mustaches[0]*mustaches[1]}}$.

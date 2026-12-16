@@ -1,5 +1,6 @@
+version: 2
 category: normal
 type: input
-text: Un stock diminue de $35$ unités par semaine. Il reste $380$ unités au bout de six semaines. En supposant cette évolution affine, combien d'unités y avait-il au départ ?
-answer: '590'
-explanation: Au bout de $x$ semaines, le stock est $S(x) = -35x+b$. Comme $S(6) = 380$, on a $-210+b = 380$. Le stock initial est donc $b = 590$ unités.
+text: Un stock diminue de ${{randint(15, 45)}}$ unités par semaine. Il reste ${{randint(150, 500)}}$ unités au bout de ${{randint(3, 9)}}$ semaines. En supposant cette évolution affine, combien d'unités y avait-il au départ ?
+answer: '{{mustaches[1]+mustaches[0]*mustaches[2]}}'
+explanation: Au bout de $x$ semaines, le stock est $S(x) = -{{mustaches[0]}}x+b$. Comme $S({{mustaches[2]}}) = {{mustaches[1]}}$, on a $-{{mustaches[0]*mustaches[2]}}+b = {{mustaches[1]}}$. Le stock initial est donc $b = {{mustaches[1]+mustaches[0]*mustaches[2]}}$ unités.

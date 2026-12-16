@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Résoudre $5-2x = 11$.
-answer: '-3'
-explanation: On retranche $5$ aux deux membres. On obtient $-2x = 6$. On divise ensuite par $-2$, d'où $x = -3$.
+text: Résoudre ${{randint(2, 9)}}-{{randint(2, 5)}}x = {{mustaches[0]+mustaches[1]*randint(1, 6)}}$.
+answer: '{{-(mustaches[2]-mustaches[0])/mustaches[1]}}'
+explanation: On retranche ${{mustaches[0]}}$ aux deux membres. On obtient $-{{mustaches[1]}}x = {{mustaches[2]-mustaches[0]}}$. On divise ensuite par $-{{mustaches[1]}}$, d'où $x = -{{(mustaches[2]-mustaches[0])/mustaches[1]}}$.

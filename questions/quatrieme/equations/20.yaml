@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Résoudre $3x+1 = 16$.
-answer: '5'
-explanation: On retranche $1$ aux deux membres. On obtient $3x = 15$. On divise ensuite par $3$ et on obtient $x = 5$.
+text: Résoudre ${{randint(2, 6)}}x+{{randint(1, 9)}} = {{mustaches[0]*randint(2, 9)+mustaches[1]}}$.
+answer: '{{(mustaches[2]-mustaches[1])/mustaches[0]}}'
+explanation: On retranche ${{mustaches[1]}}$ aux deux membres. On obtient ${{mustaches[0]}}x = {{mustaches[2]-mustaches[1]}}$. On divise ensuite par ${{mustaches[0]}}$ et on obtient $x = {{(mustaches[2]-mustaches[1])/mustaches[0]}}$.

@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Déterminer l'antécédent de $11$ par la fonction $x\mapsto 3x+2$.
-answer: '3'
-explanation: On résout $3x+2 = 11$. On obtient $3x = 9$, puis $x = 3$.
+text: Par la fonction $x\mapsto {{randint(2, 7)}}x+{{randint(1, 9)}}$, déterminer l'antécédent de ${{mustaches[0]*randint(2, 9)+mustaches[1]}}$.
+answer: '{{(mustaches[2]-mustaches[1])/mustaches[0]}}'
+explanation: On résout ${{mustaches[0]}}x+{{mustaches[1]}} = {{mustaches[2]}}$. On obtient ${{mustaches[0]}}x = {{mustaches[2]-mustaches[1]}}$, puis $x = {{(mustaches[2]-mustaches[1])/mustaches[0]}}$.

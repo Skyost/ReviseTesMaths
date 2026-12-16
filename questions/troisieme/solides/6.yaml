@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Un prisme droit a pour volume $140$ cm³ et pour hauteur $7$ cm. Calculer l'aire de sa base en cm².
-answer: '20'
-explanation: Le volume est le produit de l'aire d'une base par la hauteur. On calcule donc $140\div 7 = 20$ cm².
+text: Un prisme droit a pour hauteur ${{randint(3, 9)}}$ cm et pour volume ${{mustaches[0]*randint(5, 30)}}$ cm³. Calculer l'aire de sa base en cm².
+answer: '{{mustaches[1]/mustaches[0]}}'
+explanation: Le volume est le produit de l'aire d'une base par la hauteur. On calcule donc ${{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$ cm².

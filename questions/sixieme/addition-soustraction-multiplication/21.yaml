@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer $8+2\times 5$.
-answer: '18'
-explanation: On effectue d'abord la multiplication. On obtient $8+2\times 5 = 8+10 = 18$.
+text: Calculer ${{randint(3, 15)}}+{{randint(2, 9)}}\times {{randint(2, 9)}}$.
+answer: '{{mustaches[0]+mustaches[1]*mustaches[2]}}'
+explanation: On effectue d'abord la multiplication. On obtient ${{mustaches[0]}}+{{mustaches[1]}}\times {{mustaches[2]}} = {{mustaches[0]}}+{{mustaches[1]*mustaches[2]}} = {{mustaches[0]+mustaches[1]*mustaches[2]}}$.

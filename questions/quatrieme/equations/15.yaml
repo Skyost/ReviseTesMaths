@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Résoudre $-6x = 42$.
-answer: '-7'
-explanation: On divise les deux membres par $-6$. On a $x = 42\div (-6) = -7$.
+text: Résoudre $-{{randint(2, 9)}}x = {{mustaches[0]*randint(2, 9)}}$.
+answer: '{{-mustaches[1]/mustaches[0]}}'
+explanation: On divise les deux membres par $-{{mustaches[0]}}$. On a $x = {{mustaches[1]}}\div (-{{mustaches[0]}}) = -{{mustaches[1]/mustaches[0]}}$.

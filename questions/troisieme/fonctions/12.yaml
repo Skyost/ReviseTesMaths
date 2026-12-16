@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Déterminer l'antécédent de $13$ par la fonction $x\mapsto 2x-1$.
-answer: '7'
-explanation: On résout $2x-1 = 13$. On a $2x = 14$, puis $x = 7$. On vérifie que $2\times 7-1 = 13$.
+text: Par la fonction $x\mapsto {{randint(2, 6)}}x-{{randint(1, 9)}}$, déterminer l'antécédent de ${{mustaches[0]*randint(3, 9)-mustaches[1]}}$.
+answer: '{{(mustaches[2]+mustaches[1])/mustaches[0]}}'
+explanation: On résout ${{mustaches[0]}}x-{{mustaches[1]}} = {{mustaches[2]}}$. On a ${{mustaches[0]}}x = {{mustaches[2]+mustaches[1]}}$, puis $x = {{(mustaches[2]+mustaches[1])/mustaches[0]}}$. On vérifie que ${{mustaches[0]}}\times {{(mustaches[2]+mustaches[1])/mustaches[0]}}-{{mustaches[1]}} = {{mustaches[2]}}$.

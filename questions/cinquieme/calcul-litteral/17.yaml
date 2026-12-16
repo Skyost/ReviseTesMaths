@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer $a+2b$ pour $a = 3$ et $b = 5$.
-answer: '13'
-explanation: On remplace chaque lettre par sa valeur. On obtient $3+2\times 5 = 3+10 = 13$.
+text: Calculer $a+{{randint(2, 4)}}b$ pour $a = {{randint(2, 9)}}$ et $b = {{randint(2, 9)}}$.
+answer: '{{mustaches[1]+mustaches[0]*mustaches[2]}}'
+explanation: On remplace chaque lettre par sa valeur. On obtient ${{mustaches[1]}}+{{mustaches[0]}}\times {{mustaches[2]}} = {{mustaches[1]}}+{{mustaches[0]*mustaches[2]}} = {{mustaches[1]+mustaches[0]*mustaches[2]}}$.

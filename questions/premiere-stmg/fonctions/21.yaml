@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Si $f$ est impaire et si $f(3) = -7$, calculer $f(-3)$.
-answer: '7'
-explanation: Comme $f$ est impaire, on a $f(-3) = -f(3) = -(-7) = 7$.
+text: Si $f$ est impaire et si $f({{randint(2, 9)}}) = -{{randint(2, 15)}}$, calculer $f(-{{mustaches[0]}})$.
+answer: '{{mustaches[1]}}'
+explanation: Comme $f$ est impaire, on a $f(-{{mustaches[0]}}) = -f({{mustaches[0]}}) = -(-{{mustaches[1]}}) = {{mustaches[1]}}$.

@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer $(-4)-(+7)$.
-answer: '-11'
-explanation: On ajoute l'opposé de $+7$. On obtient $(-4)+(-7) = -(4+7) = -11$.
+text: Calculer $(-{{randint(2, 12)}})-(+{{randint(2, 12)}})$.
+answer: '{{-(mustaches[0]+mustaches[1])}}'
+explanation: On ajoute l'opposé de $+{{mustaches[1]}}$. On obtient $(-{{mustaches[0]}})+(-{{mustaches[1]}}) = -({{mustaches[0]}}+{{mustaches[1]}}) = -{{mustaches[0]+mustaches[1]}}$.

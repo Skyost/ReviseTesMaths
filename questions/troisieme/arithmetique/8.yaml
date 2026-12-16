@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Donner le plus grand multiple de $7$ strictement inférieur à $100$.
-answer: '98'
-explanation: On a $7\times 14 = 98$ et $7\times 15 = 105$. Le nombre $100$ est compris entre ces deux multiples consécutifs de $7$.
+text: Donner le plus grand multiple de ${{randint(6, 9)}}$ strictement inférieur à ${{randint(60, 130)}}$.
+answer: '{{mustaches[0]*floor((mustaches[1]-1)/mustaches[0])}}'
+explanation: On a ${{mustaches[0]}}\times {{floor((mustaches[1]-1)/mustaches[0])}} = {{mustaches[0]*floor((mustaches[1]-1)/mustaches[0])}}$ et ${{mustaches[0]}}\times {{floor((mustaches[1]-1)/mustaches[0])+1}} = {{mustaches[0]*(floor((mustaches[1]-1)/mustaches[0])+1)}}$. Ce dernier multiple n'est plus strictement inférieur à ${{mustaches[1]}}$.

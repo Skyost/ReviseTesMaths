@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Quelle est l'aire d'un triangle de base $8$ cm et de hauteur correspondante $5$ cm, en cm² ?
-answer: '20'
-explanation: On multiplie la base par la hauteur correspondante, puis on divise par $2$. On obtient $8\times 5\div 2 = 20$ cm².
+text: Quelle est l'aire d'un triangle de base ${{2*randint(2, 7)}}$ cm et de hauteur correspondante ${{randint(3, 9)}}$ cm, en cm² ?
+answer: '{{mustaches[0]*mustaches[1]/2}}'
+explanation: On multiplie la base par la hauteur correspondante, puis on divise par $2$. On obtient ${{mustaches[0]}}\times {{mustaches[1]}}\div 2 = {{mustaches[0]*mustaches[1]/2}}$ cm².

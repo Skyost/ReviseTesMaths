@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Parmi les $45$ adhérents d'un club, $15$ sont juniors. Les juniors sont $6$ à participer aux compétitions. Donner le nombre de juniors qui ne participent pas aux compétitions.
-answer: '9'
-explanation: On s'intéresse uniquement aux $15$ juniors. Parmi eux, $6$ participent aux compétitions. Il en reste donc $15-6 = 9$ qui n'y participent pas.
+text: Parmi les ${{randint(40, 80)}}$ adhérents d'un club, ${{randint(12, 30)}}$ sont juniors. Les juniors sont ${{randint(3, 10)}}$ à participer aux compétitions. Donner le nombre de juniors qui ne participent pas aux compétitions.
+answer: '{{mustaches[1]-mustaches[2]}}'
+explanation: On s'intéresse uniquement aux ${{mustaches[1]}}$ juniors. Parmi eux, ${{mustaches[2]}}$ participent aux compétitions. Il en reste donc ${{mustaches[1]}}-{{mustaches[2]}} = {{mustaches[1]-mustaches[2]}}$ qui n'y participent pas.

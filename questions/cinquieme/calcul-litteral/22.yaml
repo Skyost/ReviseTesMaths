@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Trouver la solution de l'équation $4x = 28$.
-answer: '7'
-explanation: On cherche le nombre qui, multiplié par $4$, donne $28$. On obtient $x = 28\div 4 = 7$.
+text: Trouver la solution de l'équation ${{randint(3, 9)}}x = {{mustaches[0]*randint(2, 9)}}$.
+answer: '{{mustaches[1]/mustaches[0]}}'
+explanation: On cherche le nombre qui, multiplié par ${{mustaches[0]}}$, donne ${{mustaches[1]}}$. On obtient $x = {{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$.

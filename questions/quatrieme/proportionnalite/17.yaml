@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Déterminer $x$ sachant que $\frac{x}{12} = \frac{3}{4}$.
-answer: '9'
-explanation: L'égalité des produits en croix donne $4x = 12\times 3$. D'où $x = 36\div 4 = 9$.
+text: Déterminer $x$ sachant que $\frac{ {{randint(1, 5)}} }{ {{mustaches[0]+randint(1, 4)}} } = \frac{x}{ {{mustaches[1]*randint(2, 5)}} }$.
+answer: '{{mustaches[0]*mustaches[2]/mustaches[1]}}'
+explanation: L'égalité des produits en croix donne ${{mustaches[1]}}x = {{mustaches[0]}}\times {{mustaches[2]}}$. D'où $x = {{mustaches[0]*mustaches[2]}}\div {{mustaches[1]}} = {{mustaches[0]*mustaches[2]/mustaches[1]}}$.

@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: On sait que $g$ est impaire et que $g(-5) = 8$. Que vaut $g(5)$ ?
-answer: '-8'
-explanation: Comme $g$ est impaire, on a $g(5) = -g(-5) = -8$.
+text: On sait que $g$ est impaire et que $g(-{{randint(2, 9)}}) = {{randint(2, 15)}}$. Que vaut $g({{mustaches[0]}})$ ?
+answer: '{{-mustaches[1]}}'
+explanation: Comme $g$ est impaire, on a $g({{mustaches[0]}}) = -g(-{{mustaches[0]}}) = -{{mustaches[1]}}$.

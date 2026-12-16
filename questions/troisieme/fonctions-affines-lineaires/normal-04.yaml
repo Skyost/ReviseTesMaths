@@ -1,5 +1,6 @@
+version: 2
 category: normal
 type: input
-text: Une fonction affine $h$ a pour coefficient directeur $3$ et vérifie $h(-2) = 1$. Calculer son ordonnée à l'origine.
-answer: '7'
-explanation: On écrit $h(x) = 3x+b$. On a $3\times (-2)+b = 1$, soit $-6+b = 1$. L'ordonnée à l'origine vaut donc $7$.
+text: Une fonction affine $h$ a pour coefficient directeur ${{randint(2, 6)}}$ et vérifie $h(-{{randint(1, 5)}}) = {{randint(1, 9)}}$. Calculer son ordonnée à l'origine.
+answer: '{{mustaches[2]+mustaches[0]*mustaches[1]}}'
+explanation: On écrit $h(x) = {{mustaches[0]}}x+b$. On a ${{mustaches[0]}}\times (-{{mustaches[1]}})+b = {{mustaches[2]}}$, soit $-{{mustaches[0]*mustaches[1]}}+b = {{mustaches[2]}}$. L'ordonnée à l'origine vaut donc ${{mustaches[2]+mustaches[0]*mustaches[1]}}$.

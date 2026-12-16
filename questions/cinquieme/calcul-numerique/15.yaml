@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer $36\div (3+6)$.
-answer: '4'
-explanation: Les parenthèses imposent de calculer $3+6 = 9$ avant d'effectuer la division. On obtient $36\div 9 = 4$.
+text: Calculer ${{randint(2, 9)}}\times ({{randint(2, 6)}}+{{randint(2, 6)}})$.
+answer: '{{mustaches[0]*(mustaches[1]+mustaches[2])}}'
+explanation: Les parenthèses imposent de calculer ${{mustaches[1]}}+{{mustaches[2]}} = {{mustaches[1]+mustaches[2]}}$ avant d'effectuer la multiplication. On obtient ${{mustaches[0]}}\times {{mustaches[1]+mustaches[2]}} = {{mustaches[0]*(mustaches[1]+mustaches[2])}}$.

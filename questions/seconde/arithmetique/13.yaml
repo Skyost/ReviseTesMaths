@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: On a $-13 = 2k+1$. Déterminer $k$.
-answer: '-7'
-explanation: On a $2k = -13-1 = -14$. On divise par $2$ et on obtient $k = -7$.
+text: On a $-{{2*randint(3, 20)+1}} = 2k+1$. Déterminer $k$.
+answer: '{{-(mustaches[0]+1)/2}}'
+explanation: On a $2k = -{{mustaches[0]}}-1 = -{{mustaches[0]+1}}$. On divise par $2$ et on obtient $k = -{{(mustaches[0]+1)/2}}$.

@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer $x^2$ pour $x = -7$.
-answer: '49'
-explanation: On a $x^2 = (-7)^2 = (-7)\times (-7) = 49$.
+text: Calculer $x^2$ pour $x = -{{randint(3, 12)}}$.
+answer: '{{mustaches[0]*mustaches[0]}}'
+explanation: On a $x^2 = (-{{mustaches[0]}})^2 = (-{{mustaches[0]}})\times (-{{mustaches[0]}}) = {{mustaches[0]*mustaches[0]}}$.

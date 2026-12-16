@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Quel nombre est solution de l'équation $2x+5 = 11$ ?
-answer: '3'
-explanation: On retranche $5$ à $11$, puis on divise le résultat par $2$. On trouve $3$. On vérifie que $2\times 3+5 = 11$.
+text: Quel nombre est solution de l'équation ${{randint(2, 5)}}x+{{randint(1, 9)}} = {{mustaches[0]*randint(2, 8)+mustaches[1]}}$ ?
+answer: '{{(mustaches[2]-mustaches[1])/mustaches[0]}}'
+explanation: On retranche ${{mustaches[1]}}$ à ${{mustaches[2]}}$, puis on divise le résultat par ${{mustaches[0]}}$. On trouve ${{(mustaches[2]-mustaches[1])/mustaches[0]}}$. On vérifie que ${{mustaches[0]}}\times {{(mustaches[2]-mustaches[1])/mustaches[0]}}+{{mustaches[1]}} = {{mustaches[2]}}$.

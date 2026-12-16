@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Résoudre dans $\mathbb{R}$ l'équation $7x-3 = 4x+9$.
-answer: '4'
-explanation: On retranche $4x$ puis on ajoute $3$ aux deux membres. On obtient $3x = 12$, soit $x = 4$.
+text: Résoudre dans $\mathbb{R}$ l'équation ${{randint(6, 9)}}x-{{randint(1, 5)}} = {{randint(2, 4)}}x+{{(mustaches[0]-mustaches[2])*randint(3, 8)-mustaches[1]}}$.
+answer: '{{(mustaches[3]+mustaches[1])/(mustaches[0]-mustaches[2])}}'
+explanation: On retranche ${{mustaches[2]}}x$ puis on ajoute ${{mustaches[1]}}$ aux deux membres. On obtient ${{mustaches[0]-mustaches[2]}}x = {{mustaches[3]+mustaches[1]}}$, soit $x = {{(mustaches[3]+mustaches[1])/(mustaches[0]-mustaches[2])}}$.

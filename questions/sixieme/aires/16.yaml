@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Un rectangle a pour aire $48$ m² et pour longueur $8$ m. Donner sa largeur en m.
-answer: '6'
-explanation: On cherche la longueur qui, multipliée par $8$, donne $48$. La largeur vaut donc $48\div 8 = 6$ m.
+text: Un rectangle a pour longueur ${{randint(6, 12)}}$ m et pour aire ${{mustaches[0]*randint(3, 5)}}$ m². Donner sa largeur en m.
+answer: '{{mustaches[1]/mustaches[0]}}'
+explanation: On cherche le nombre qui, multiplié par ${{mustaches[0]}}$, donne ${{mustaches[1]}}$. La largeur vaut donc ${{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$ m.

@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Trouver la solution de l'équation $x+7 = 15$.
-answer: '8'
-explanation: On calcule $15-7 = 8$. On vérifie que $8+7 = 15$.
+text: Trouver la solution de l'équation $x+{{randint(3, 12)}} = {{mustaches[0]+randint(2, 15)}}$.
+answer: '{{mustaches[1]-mustaches[0]}}'
+explanation: On calcule ${{mustaches[1]}}-{{mustaches[0]}} = {{mustaches[1]-mustaches[0]}}$. On vérifie que ${{mustaches[1]-mustaches[0]}}+{{mustaches[0]}} = {{mustaches[1]}}$.

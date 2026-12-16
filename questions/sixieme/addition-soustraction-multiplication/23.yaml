@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer $15-3\times 4$.
-answer: '3'
-explanation: La multiplication est prioritaire. On a donc $15-3\times 4 = 15-12 = 3$.
+text: Calculer ${{randint(26, 40)}}-{{randint(2, 5)}}\times {{randint(2, 5)}}$.
+answer: '{{mustaches[0]-mustaches[1]*mustaches[2]}}'
+explanation: La multiplication est prioritaire. On a donc ${{mustaches[0]}}-{{mustaches[1]}}\times {{mustaches[2]}} = {{mustaches[0]}}-{{mustaches[1]*mustaches[2]}} = {{mustaches[0]-mustaches[1]*mustaches[2]}}$.

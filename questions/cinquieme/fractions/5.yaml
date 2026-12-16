@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Compléter l'égalité $\frac{5}{7} = \frac{\dots}{21}$.
-answer: '15'
-explanation: Le dénominateur est multiplié par $3$. On multiplie donc également le numérateur par $3$ et on obtient $5\times 3 = 15$.
+text: Compléter l'égalité $\frac{ {{randint(1, 6)}} }{ {{mustaches[0]+randint(1, 5)}} } = \frac{\dots}{ {{mustaches[1]*randint(2, 5)}} }$.
+answer: '{{mustaches[0]*mustaches[2]/mustaches[1]}}'
+explanation: Le dénominateur est multiplié par ${{mustaches[2]/mustaches[1]}}$. On multiplie donc également le numérateur par ${{mustaches[2]/mustaches[1]}}$ et on obtient ${{mustaches[0]}}\times {{mustaches[2]/mustaches[1]}} = {{mustaches[0]*mustaches[2]/mustaches[1]}}$.

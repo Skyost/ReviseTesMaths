@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Sur une droite de coefficient directeur $4$, l'abscisse augmente de $3$. De combien l'ordonnée augmente-t-elle ?
-answer: '12'
-explanation: Quand l'abscisse augmente d'une unité, l'ordonnée augmente de $4$. Pour trois unités, l'augmentation est donc de $3\times 4 = 12$.
+text: Sur une droite de coefficient directeur ${{randint(2, 9)}}$, l'abscisse augmente de ${{randint(2, 9)}}$. De combien l'ordonnée augmente-t-elle ?
+answer: '{{mustaches[0]*mustaches[1]}}'
+explanation: Quand l'abscisse augmente d'une unité, l'ordonnée augmente de ${{mustaches[0]}}$. Pour ${{mustaches[1]}}$ unités, l'augmentation est donc de ${{mustaches[1]}}\times {{mustaches[0]}} = {{mustaches[0]*mustaches[1]}}$.

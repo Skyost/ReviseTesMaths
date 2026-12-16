@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer $(-9)-(-3)$.
-answer: '-6'
-explanation: L'opposé de $-3$ est $+3$. Donc $(-9)-(-3) = -9+3 = -6$.
+text: Calculer $(-{{randint(2, 12)}})-(-{{randint(2, 12, [mustaches[0]])}})$.
+answer: '{{mustaches[1]-mustaches[0]}}'
+explanation: L'opposé de $-{{mustaches[1]}}$ est $+{{mustaches[1]}}$. Donc $(-{{mustaches[0]}})-(-{{mustaches[1]}}) = -{{mustaches[0]}}+{{mustaches[1]}} = {{mustaches[1]-mustaches[0]}}$.

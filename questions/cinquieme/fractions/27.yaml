@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer les $\frac{7}{10}$ de $50$.
-answer: '35'
-explanation: Un dixième de $50$ vaut $5$. Sept dixièmes de $50$ valent donc $7\times 5 = 35$.
+text: Calculer les $\frac{ {{randint(1, 9)}} }{10}$ de ${{10*randint(2, 9)}}$.
+answer: '{{mustaches[0]*mustaches[1]/10}}'
+explanation: Un dixième de ${{mustaches[1]}}$ vaut ${{mustaches[1]/10}}$. Donc $\frac{ {{mustaches[0]}} }{10}$ de ${{mustaches[1]}}$ valent ${{mustaches[0]}}\times {{mustaches[1]/10}} = {{mustaches[0]*mustaches[1]/10}}$.

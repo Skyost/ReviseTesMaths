@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Donner le centre de l'intervalle $[2\,;10]$.
-answer: '6'
-explanation: Le centre est le milieu des deux bornes. Son abscisse vaut $\frac{2+10}{2} = 6$.
+text: Donner le centre de l'intervalle $[{{randint(1, 9)}}\,;{{mustaches[0]+2*randint(2, 8)}}]$.
+answer: '{{(mustaches[0]+mustaches[1])/2}}'
+explanation: Le centre est le milieu des deux bornes. Son abscisse vaut $\frac{ {{mustaches[0]}}+{{mustaches[1]}} }{2} = {{(mustaches[0]+mustaches[1])/2}}$.

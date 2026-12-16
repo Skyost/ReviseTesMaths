@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Donner la solution non nulle de $x(2x-6) = 0$.
-answer: '3'
-explanation: On a $x = 0$ ou $2x-6 = 0$. Le second facteur s'annule pour $x = 3$. C'est la seule solution non nulle.
+text: Donner la solution non nulle de $x({{randint(2, 5)}}x-{{mustaches[0]*randint(2, 6)}}) = 0$.
+answer: '{{mustaches[1]/mustaches[0]}}'
+explanation: On a $x = 0$ ou ${{mustaches[0]}}x-{{mustaches[1]}} = 0$. Le second facteur s'annule pour $x = {{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$. C'est la seule solution non nulle.

@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Compléter l'égalité $\dots-6 = 13$.
-answer: '19'
-explanation: Pour retrouver le nombre de départ, on ajoute $6$ au résultat. On obtient $13+6 = 19$.
+text: Compléter l'égalité $\dots-{{randint(4, 9)}} = {{randint(10, 19)}}$.
+answer: '{{mustaches[1]+mustaches[0]}}'
+explanation: Pour retrouver le nombre de départ, on ajoute ${{mustaches[0]}}$ au résultat. On obtient ${{mustaches[1]}}+{{mustaches[0]}} = {{mustaches[1]+mustaches[0]}}$.

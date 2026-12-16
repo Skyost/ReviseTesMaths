@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Pour $a = -2$ et $b = 5$, calculer $ab+b$.
-answer: '-5'
-explanation: On a $ab+b = (-2)\times 5+5 = -10+5 = -5$.
+text: Pour $a = -{{randint(2, 6)}}$ et $b = {{randint(2, 9)}}$, calculer $ab+b$.
+answer: '{{mustaches[1]-mustaches[0]*mustaches[1]}}'
+explanation: On a $ab+b = (-{{mustaches[0]}})\times {{mustaches[1]}}+{{mustaches[1]}} = -{{mustaches[0]*mustaches[1]}}+{{mustaches[1]}} = {{mustaches[1]-mustaches[0]*mustaches[1]}}$.

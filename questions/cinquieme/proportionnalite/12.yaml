@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Un robinet fournit $42$ L d'eau en $6$ min à débit constant. Combien de litres fournit-il par minute ?
-answer: '7'
-explanation: Le débit est constant. Pour revenir à une minute, on divise donc le volume par $6$. On a $42\div 6 = 7$ L.
+text: En ${{randint(3, 9)}}$ min, un robinet fournit ${{mustaches[0]*randint(4, 12)}}$ L d'eau à débit constant. Combien de litres fournit-il par minute ?
+answer: '{{mustaches[1]/mustaches[0]}}'
+explanation: Le débit est constant. Pour revenir à une minute, on divise donc le volume par ${{mustaches[0]}}$. On a ${{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$ L.

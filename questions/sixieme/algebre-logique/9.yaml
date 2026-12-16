@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Quel nombre complète l'égalité $4\times \dots = 36$ ?
-answer: '9'
-explanation: Le facteur manquant vaut $36\div 4 = 9$. On vérifie que $4\times 9 = 36$.
+text: Quel nombre complète l'égalité ${{randint(3, 9)}}\times \dots = {{mustaches[0]*randint(4, 9)}}$ ?
+answer: '{{mustaches[1]/mustaches[0]}}'
+explanation: Le facteur manquant vaut ${{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$. On vérifie que ${{mustaches[0]}}\times {{mustaches[1]/mustaches[0]}} = {{mustaches[1]}}$.

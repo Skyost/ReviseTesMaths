@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Soit $f:x\mapsto 2x-5$. Quelle est l'ordonnée du point d'abscisse $7$ de sa courbe ?
-answer: '9'
-explanation: L'ordonnée cherchée est l'image de $7$. On a $f(7) = 2\times 7-5 = 9$.
+text: Soit $f:x\mapsto {{randint(2, 6)}}x-{{randint(1, 9)}}$. Quelle est l'ordonnée du point d'abscisse ${{randint(2, 9)}}$ de sa courbe ?
+answer: '{{mustaches[0]*mustaches[2]-mustaches[1]}}'
+explanation: L'ordonnée cherchée est l'image de ${{mustaches[2]}}$. On a $f({{mustaches[2]}}) = {{mustaches[0]}}\times {{mustaches[2]}}-{{mustaches[1]}} = {{mustaches[0]*mustaches[2]-mustaches[1]}}$.

@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer la distance entre $-7$ et $4$ sur une droite graduée.
-answer: '11'
-explanation: La distance vaut $\vert-7-4\vert = \vert-11\vert = 11$.
+text: Calculer la distance entre $-{{randint(2, 12)}}$ et ${{randint(2, 12)}}$ sur une droite graduée.
+answer: '{{mustaches[0]+mustaches[1]}}'
+explanation: La distance vaut $\vert-{{mustaches[0]}}-{{mustaches[1]}}\vert = \vert-{{mustaches[0]+mustaches[1]}}\vert = {{mustaches[0]+mustaches[1]}}$.

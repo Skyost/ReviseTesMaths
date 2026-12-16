@@ -1,5 +1,6 @@
+version: 2
 category: normal
 type: input
-text: Je choisis un nombre, je le multiplie par $4$, puis j'ajoute $7$. J'obtiens $43$. Quel nombre ai-je choisi ?
-answer: '9'
-explanation: On effectue les opérations en sens inverse. On calcule $43-7 = 36$, puis $36\div 4 = 9$.
+text: Je choisis un nombre, je le multiplie par ${{randint(3, 6)}}$, puis j'ajoute ${{randint(2, 9)}}$. J'obtiens ${{mustaches[0]*randint(4, 12)+mustaches[1]}}$. Quel nombre ai-je choisi ?
+answer: '{{(mustaches[2]-mustaches[1])/mustaches[0]}}'
+explanation: On effectue les opérations en sens inverse. On calcule ${{mustaches[2]}}-{{mustaches[1]}} = {{mustaches[2]-mustaches[1]}}$, puis ${{mustaches[2]-mustaches[1]}}\div {{mustaches[0]}} = {{(mustaches[2]-mustaches[1])/mustaches[0]}}$.

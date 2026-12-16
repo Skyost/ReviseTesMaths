@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Calculer $2\times (7-3)+5$.
-answer: '13'
-explanation: On calcule $7-3 = 4$, puis $2\times 4 = 8$. Il reste à ajouter $5$ et on obtient $13$.
+text: Calculer ${{randint(2, 5)}}\times ({{randint(8, 12)}}-{{randint(2, 7)}})+{{randint(1, 9)}}$.
+answer: '{{mustaches[0]*(mustaches[1]-mustaches[2])+mustaches[3]}}'
+explanation: On calcule ${{mustaches[1]}}-{{mustaches[2]}} = {{mustaches[1]-mustaches[2]}}$, puis ${{mustaches[0]}}\times {{mustaches[1]-mustaches[2]}} = {{mustaches[0]*(mustaches[1]-mustaches[2])}}$. Il reste à ajouter ${{mustaches[3]}}$ et on obtient ${{mustaches[0]*(mustaches[1]-mustaches[2])+mustaches[3]}}$.

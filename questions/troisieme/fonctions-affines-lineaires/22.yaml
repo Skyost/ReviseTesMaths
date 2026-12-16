@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Une fonction linéaire $g$ vérifie $g(4) = 10$. Calculer $g(2)$.
-answer: '5'
-explanation: Comme $g$ est linéaire, les images sont proportionnelles aux antécédents. On divise $4$ par $2$ et on obtient $g(2) = 10\div 2 = 5$.
+text: Une fonction linéaire $g$ vérifie $g({{randint(2, 6)}}) = {{mustaches[0]*randint(2, 9)}}$. Calculer $g({{randint(2, 10, [mustaches[0]])}})$.
+answer: '{{mustaches[1]/mustaches[0]*mustaches[2]}}'
+explanation: Comme $g$ est linéaire, on a $g(x) = ax$ avec $a = {{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$. On obtient $g({{mustaches[2]}}) = {{mustaches[1]/mustaches[0]}}\times {{mustaches[2]}} = {{mustaches[1]/mustaches[0]*mustaches[2]}}$.

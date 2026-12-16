@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Compléter l'égalité $(-7)\times \dots = 42$.
-answer: '-6'
-explanation: Le facteur cherché vaut $42\div (-7) = -6$. On vérifie que $(-7)\times (-6) = 42$.
+text: Compléter l'égalité $(-{{randint(2, 9)}})\times \dots = {{mustaches[0]*randint(2, 9)}}$.
+answer: '{{-mustaches[1]/mustaches[0]}}'
+explanation: Le facteur cherché vaut ${{mustaches[1]}}\div (-{{mustaches[0]}}) = -{{mustaches[1]/mustaches[0]}}$. On vérifie que $(-{{mustaches[0]}})\times (-{{mustaches[1]/mustaches[0]}}) = {{mustaches[1]}}$.

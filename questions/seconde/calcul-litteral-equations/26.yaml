@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Résoudre $\frac{x-4}{x+2} = 0$.
-answer: '4'
-explanation: La valeur $-2$ est interdite. Le numérateur s'annule pour $x = 4$ et le dénominateur vaut alors $6$. L'unique solution est donc $4$.
+text: Résoudre $\frac{x-{{randint(1, 9)}} }{x+{{randint(1, 9)}} } = 0$.
+answer: '{{mustaches[0]}}'
+explanation: La valeur $-{{mustaches[1]}}$ est interdite. Le numérateur s'annule pour $x = {{mustaches[0]}}$ et le dénominateur vaut alors ${{mustaches[0]+mustaches[1]}}$. L'unique solution est donc ${{mustaches[0]}}$.

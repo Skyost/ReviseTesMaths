@@ -1,5 +1,6 @@
+version: 2
 category: quick
 type: input
-text: Quel nombre faut-il ajouter à $8$ pour obtenir $15$ ?
-answer: '7'
-explanation: On cherche l'écart entre $8$ et $15$. On calcule donc $15-8 = 7$.
+text: Quel nombre faut-il ajouter à ${{randint(3, 12)}}$ pour obtenir ${{mustaches[0]+randint(4, 9)}}$ ?
+answer: '{{mustaches[1]-mustaches[0]}}'
+explanation: On cherche l'écart entre ${{mustaches[0]}}$ et ${{mustaches[1]}}$. On calcule donc ${{mustaches[1]}}-{{mustaches[0]}} = {{mustaches[1]-mustaches[0]}}$.
