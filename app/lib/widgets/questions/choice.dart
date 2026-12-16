@@ -99,18 +99,20 @@ class ChoiceQuestionWidget extends StatelessWidget {
     ],
   );
 
+  /// Whether selecting a choice replaces the previous answer.
   bool get _single => questionContext.targetChoices?.length == 1;
 
+  /// Completes the prompt with the current choice, or the expected choice during the review.
   String get _prompt {
-    final text = questionContext.parsedText;
+    String text = questionContext.parsedText;
     if (!questionContext.question.fillBlank) {
       return text;
     }
-    final index = (displayFeedback ? questionContext.targetChoices : answer.object)?.singleOrNull;
+    int? index = (displayFeedback ? questionContext.targetChoices : answer.object)?.singleOrNull;
     if (index == null) {
       return text;
     }
-    final choice = questionContext.parsedChoices[index];
+    String choice = questionContext.parsedChoices[index];
     if (text.contains('…')) {
       return text.replaceFirst('…', choice);
     }

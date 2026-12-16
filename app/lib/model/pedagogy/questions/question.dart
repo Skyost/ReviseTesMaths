@@ -24,7 +24,7 @@ mixin HasVerifyScript on Question {
 /// A question attached to a chapter.
 sealed class ChapterQuestion extends Question with HasVerifyScript {
   /// The maximum question version.
-  static const int _kMaximumQuestionVersion = 1;
+  static const int _kMaximumQuestionVersion = 2;
 
   /// The chapter id.
   final String chapterId;

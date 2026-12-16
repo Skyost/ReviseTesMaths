@@ -94,7 +94,7 @@ class QuestionDatabase extends _$QuestionDatabase {
     return query.map((question) => question.asQuestion);
   }
 
-  /// Updates the questions.
+  /// Replaces the questions in a single batch so readers never see an empty pool during a refresh.
   Future<void> updateQuestions(List<ChapterQuestion> questions) async {
     await batch((batch) {
       batch.deleteAll(questionTable);
@@ -168,7 +168,7 @@ extension _ReviseTesMaths on DriftQuestion {
 
 /// Contains some useful methods to use [Question] with Drift.
 extension _Drift on ChapterQuestion {
-  /// Converts this instance to a Drift generated [Secret].
+  /// Converts this instance to a [DriftQuestion] with the type-specific fields stored in its JSON data.
   DriftQuestion get asDriftQuestion => DriftQuestion(
     chapterId: chapterId,
     type: questionType,

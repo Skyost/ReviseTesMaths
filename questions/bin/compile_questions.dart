@@ -4,12 +4,21 @@ import 'dart:io';
 import 'package:path/path.dart' as path;
 import 'package:yaml/yaml.dart';
 
+/// Compiles the YAML sources into the individual API documents and the grade bundles.
 void main() {
   final source = File.fromUri(Platform.script).parent.parent;
   final destination = Directory(
     path.join(source.parent.path, 'docs', 'api', 'v1'),
   );
   final documents = <String, String>{};
+  final order = <String, int>{};
+
+  /// Sorts grades and chapters by course order, then by path.
+  int compare(String a, String b) {
+    final result = (order[a] ?? 1000).compareTo(order[b] ?? 1000);
+    return result != 0 ? result : a.compareTo(b);
+  }
+
   final grades = <String>[];
   var questionCount = 0;
 
@@ -20,7 +29,7 @@ void main() {
     }
 
     final gradeId = path.basename(grade.path);
-    final chapters = <String>[];
+    final chapters = <String, Map<String, Object>>{};
     for (final chapter in _entries<Directory>(grade)) {
       final chapterFile = File(path.join(chapter.path, 'chapter.yaml'));
       if (!chapterFile.existsSync()) {
@@ -29,7 +38,8 @@ void main() {
 
       final chapterId = path.basename(chapter.path);
       final chapterPath = '$gradeId/$chapterId';
-      final questions = <String>[];
+      final questions = <String, YamlMap>{};
+      final prompts = <String>{};
       for (final file in _entries<File>(chapter)) {
         if (file.path == chapterFile.path || !file.path.endsWith('.yaml')) {
           continue;
@@ -40,13 +50,12 @@ void main() {
         }
         final questionPath = '$chapterPath/$name.json';
         final question = _readYaml(file);
-        if (question['type'] is! String || question['text'] is! String) {
-          throw FormatException(
-            'Expected a question type and text in ${file.path}',
-          );
+        _validateQuestion(question, file);
+        if (!prompts.add(question['text'])) {
+          throw FormatException('Duplicate prompt in ${file.path}');
         }
         documents[questionPath] = jsonEncode(question);
-        questions.add('/$questionPath');
+        questions['/$questionPath'] = question;
       }
 
       if (questions.isEmpty) {
@@ -58,13 +67,18 @@ void main() {
           'Expected a chapter name and icon in ${chapterFile.path}',
         );
       }
-      documents['$chapterPath/index.json'] = jsonEncode({
+      final chapterData = <String, Object>{
         'id': chapterId,
         'name': data['name'],
         'icon': data['icon'],
-        'questions': questions,
-      });
-      chapters.add('/$chapterPath');
+        'questions': questions.keys.toList(),
+      };
+      documents['$chapterPath/index.json'] = jsonEncode(chapterData);
+      order['/$chapterPath'] = data['order'] ?? 1000;
+      chapters['/$chapterPath'] = {
+        ...chapterData,
+        'content': questions.values.toList(),
+      };
       questionCount += questions.length;
     }
 
@@ -77,19 +91,28 @@ void main() {
         'Expected a grade name and short name in ${gradeFile.path}',
       );
     }
-    documents['$gradeId/index.json'] = jsonEncode({
+    final chapterPaths = chapters.keys.toList()..sort(compare);
+    final gradeData = {
       'id': gradeId,
       'name': data['name'],
       'short': data['short'],
-      'chapters': chapters,
+      'chapters': chapterPaths,
+    };
+    documents['$gradeId/index.json'] = jsonEncode(gradeData);
+    // Keep individual v1 documents for existing clients. The application can
+    // fetch a complete, consistent grade in a single request.
+    documents['$gradeId/bundle.json'] = jsonEncode({
+      ...gradeData,
+      'content': [for (final key in chapterPaths) chapters[key]],
     });
+    order['/$gradeId'] = data['order'] ?? 1000;
     grades.add('/$gradeId');
   }
 
   if (grades.isEmpty) {
     throw FormatException('No grades found in ${source.path}');
   }
-  documents['index.json'] = jsonEncode(grades);
+  documents['index.json'] = jsonEncode(grades..sort(compare));
 
   // Replace the generated API only after all YAML documents have compiled.
   if (destination.existsSync()) {
@@ -103,14 +126,88 @@ void main() {
   stdout.writeln('Compiled $questionCount questions to ${destination.path}.');
 }
 
+/// Lists the entries of type [T] in a stable order.
 List<T> _entries<T extends FileSystemEntity>(Directory directory) =>
     directory.listSync(followLinks: false).whereType<T>().toList()
       ..sort((a, b) => a.path.compareTo(b.path));
 
+/// Reads a YAML mapping and includes its file path in parsing errors.
 YamlMap _readYaml(File file) {
   final data = loadYaml(file.readAsStringSync(), sourceUrl: file.uri);
   if (data is! YamlMap) {
     throw FormatException('Expected a YAML map in ${file.path}');
   }
   return data;
+}
+
+/// Checks the fields used for display and grading before publishing a question.
+void _validateQuestion(YamlMap question, File file) {
+  /// Reports a malformed question with its source file.
+  Never invalid(String reason) =>
+      throw FormatException('$reason in ${file.path}');
+
+  /// Checks for visible content and paired math delimiters.
+  bool text(Object? value) =>
+      value is String &&
+      value.trim().isNotEmpty &&
+      r'$'.allMatches(value).length.isEven;
+
+  /// Ensures a shuffled set of options can be matched unambiguously.
+  bool distinctTexts(Iterable values) =>
+      values.length >= 2 &&
+      values.every(text) &&
+      values.toSet().length == values.length;
+
+  if (!text(question['text']) ||
+      (question.containsKey('explanation') && !text(question['explanation']))) {
+    invalid('Expected nonempty text with balanced math delimiters');
+  }
+  if (!const {'quick', 'normal'}.contains(question['category'] ?? 'normal')) {
+    invalid('Unknown category');
+  }
+  final scripted = question['verifyScript'] is String;
+  final answer = question['answer'];
+  switch (question['type']) {
+    case 'choice':
+      final choices = question['choices'];
+      final answers = question['answers'];
+      if (choices is! List || !distinctTexts(choices)) {
+        invalid('Expected distinct choices');
+      }
+      if ((!scripted || answers != null) &&
+          (answers is! List ||
+              answers.isEmpty ||
+              answers.toSet().length != answers.length ||
+              answers.any((i) => i is! int || i < 1 || i > choices.length))) {
+        invalid('Invalid choice indices (starting at 1)');
+      }
+      if (question['fillBlank'] == true &&
+          (answers is! List ||
+              answers.length != 1 ||
+              RegExp(r'…|\\dots').allMatches(question['text']).length != 1)) {
+        invalid('Expected a single gap and answer');
+      }
+    case 'association':
+      final pairs = question['associations'];
+      if (pairs is! Map ||
+          !distinctTexts(pairs.keys) ||
+          !distinctTexts(pairs.values)) {
+        invalid('Expected distinct pairs');
+      }
+    case 'input':
+      if (!scripted && answer is! num && !text(answer)) {
+        invalid('Missing answer');
+      }
+    case 'yesNo':
+      if (!scripted &&
+          answer is! bool &&
+          !(answer is String &&
+              (answer == 'true' ||
+                  answer == 'false' ||
+                  (answer.startsWith('{{') && answer.endsWith('}}'))))) {
+        invalid('Expected a boolean answer');
+      }
+    default:
+      invalid('Unknown question type');
+  }
 }

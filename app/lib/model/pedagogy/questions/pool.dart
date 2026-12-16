@@ -39,14 +39,16 @@ final questionPoolProvider = StreamProvider.autoDispose.family<List<ChapterQuest
 
 /// Allows to query for the questions of a given category.
 extension QuestionsOfCategory on List<ChapterQuestion> {
-  /// Draw from the full pool, balancing mixed series while both decks last.
+  /// Draws up to [count] questions from the full pool, without replacement.
+  /// Mixed series use equal shares while both categories have enough questions.
   List<ChapterQuestionContext> prepare({int? count, Random? random}) {
-    final size = min(count ?? length, length);
-    final quick = where((q) => q.category == QuestionCategory.quick).toList()..shuffle(random);
-    final normal = where((q) => q.category == QuestionCategory.normal).toList()..shuffle(random);
-    final extra = size.isOdd && (random ?? Random()).nextBool() ? 1 : 0;
-    final quickCount = (size ~/ 2 + extra).clamp(max(0, size - normal.length), min(size, quick.length)).toInt();
-    final questions = [...quick.take(quickCount), ...normal.take(size - quickCount)]..shuffle(random);
-    return [for (final question in questions) ChapterQuestionContext(question)];
+    int size = (count ?? length).clamp(0, length).toInt();
+    List<ChapterQuestion> quick = where((q) => q.category == QuestionCategory.quick).toList()..shuffle(random);
+    List<ChapterQuestion> normal = where((q) => q.category == QuestionCategory.normal).toList()..shuffle(random);
+    int extra = size.isOdd && (random ?? Random()).nextBool() ? 1 : 0;
+    // Fill any shortage in one category with questions from the other.
+    int quickCount = (size ~/ 2 + extra).clamp(max(0, size - normal.length), min(size, quick.length)).toInt();
+    List<ChapterQuestion> questions = [...quick.take(quickCount), ...normal.take(size - quickCount)]..shuffle(random);
+    return [for (ChapterQuestion question in questions) ChapterQuestionContext(question)];
   }
 }

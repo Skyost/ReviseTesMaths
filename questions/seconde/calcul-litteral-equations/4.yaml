@@ -1,3 +1,4 @@
+version: 2
 category: quick
 type: input
 text: Combien de solutions l'équation ${{randint(2,10)}}x = {{randint(1,10)}}$ possède-t-elle ?

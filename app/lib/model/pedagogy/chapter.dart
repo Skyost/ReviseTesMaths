@@ -4,11 +4,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
-import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 
 /// The chapters provider.
 final chapterListProvider = AsyncNotifierProvider<ChapterListNotifier, List<Chapter>>(ChapterListNotifier.new);
@@ -88,21 +85,8 @@ class Chapter {
     return identical(this, other) || (gradeId == other.gradeId && id == other.id && name == other.name && iconCodePoint == other.iconCodePoint && listEquals(_questions, other._questions));
   }
 
-  /// Queries the questions of the chapter.
-  Future<List<ChapterQuestion>> queryQuestions() async {
-    List<ChapterQuestion> questions = [];
-    for (String questionUrl in _questions) {
-      http.Response response = await http.get(Uri.parse(kApiUrl + questionUrl));
-      if (response.statusCode != 200) {
-        continue;
-      }
-      ChapterQuestion? question = ChapterQuestion.fromJson(this, jsonDecode(response.body));
-      if (question != null) {
-        questions.add(question);
-      }
-    }
-    return questions;
-  }
+  /// Returns the number of questions in this chapter.
+  int get questionCount => _questions.length;
 
   /// Returns the chapter list file.
   static Future<File> getChapterListFile() async {

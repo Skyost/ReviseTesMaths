@@ -255,31 +255,31 @@ class InputQuestionContext extends ChapterQuestionContext<String> {
     if (question.shouldVerifyWithScript) {
       return await _verifyWithScript(userAnswer);
     }
-    final expected = parsedAnswer;
+    String? expected = parsedAnswer;
     if (expected == null) {
       return false;
     }
     if (userAnswer.trim() == expected.trim()) {
       return true;
     }
-    final target = _number(expected);
+    num? target = _number(expected);
     if (target == null) {
       return false;
     }
-    final value = _number(userAnswer);
+    num? value = _number(userAnswer);
     return value != null && value == target;
   }
 
   /// Accept French decimal and thousands separators, fractions and arithmetic.
   /// Student input must never run a program or read the solution's variables.
   static num? _number(String text) {
-    final normalized = text.trim().replaceAll('−', '-').replaceAll('×', '*').replaceAll('÷', '/').replaceAll(',', '.');
-    final expression = normalized.replaceAll(RegExp(r'(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))'), '');
+    String normalized = text.trim().replaceAll('−', '-').replaceAll('×', '*').replaceAll('÷', '/').replaceAll(',', '.');
+    String expression = normalized.replaceAll(RegExp(r'(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))'), '');
     if (expression.length > 128 || !RegExp(r'^[0-9.()+*/\- ]+$').hasMatch(expression)) {
       return null;
     }
     try {
-      final result = num.tryParse(expression) ?? ScrinyParser.parseExpression(expression).evaluate(EvaluationContext());
+      Object? result = num.tryParse(expression) ?? ScrinyParser.parseExpression(expression).evaluate(EvaluationContext());
       return result is num && result.isFinite ? result : null;
     } catch (_) {
       return null;
@@ -333,6 +333,7 @@ class YesNoQuestionContext extends ChapterQuestionContext<bool> {
 
 /// Inclusive integer bounds, optionally excluding earlier draws (mustaches).
 class _RandomInteger extends EvaluableFunction {
+  /// Registers the randint function used by question templates.
   const _RandomInteger() : super(identifier: 'randint');
 
   @override
@@ -343,12 +344,13 @@ class _RandomInteger extends EvaluableFunction {
 
   @override
   int run(List<Object?> arguments) {
-    final min = arguments[0] as int;
-    final max = arguments[1] as int;
-    final skipped = arguments.length == 3 ? (arguments[2] as List).whereType<int>().where((n) => n >= min && n <= max).toSet().toList() : <int>[];
+    int min = arguments[0] as int;
+    int max = arguments[1] as int;
+    List<int> skipped = arguments.length == 3 ? (arguments[2] as List).whereType<int>().where((n) => n >= min && n <= max).toSet().toList() : <int>[];
     skipped.sort();
-    var value = min + Random().nextInt(max - min + 1 - skipped.length);
-    for (final n in skipped) {
+    // Draw once from the remaining values, then skip the excluded integers in order.
+    int value = min + Random().nextInt(max - min + 1 - skipped.length);
+    for (int n in skipped) {
       if (value < n) {
         break;
       }

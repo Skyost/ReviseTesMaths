@@ -29,18 +29,18 @@ class GradeListNotifier extends AsyncNotifier<List<Grade>> {
 
   /// Queries the grades.
   Future<List<Grade>> _getGrades() async {
-    http.Response response = await http.get(Uri.parse(kApiUrl));
+    http.Response response = await http.get(Uri.parse('$kApiUrl/index.json'));
     if (response.statusCode != 200) {
       return [];
     }
-    List gradesUrls = jsonDecode(response.body);
+    List gradesUrls = jsonDecode(utf8.decode(response.bodyBytes));
     List<Grade> grades = [];
     for (String gradeUrl in gradesUrls) {
-      response = await http.get(Uri.parse(kApiUrl + gradeUrl));
+      response = await http.get(Uri.parse('$kApiUrl$gradeUrl/index.json'));
       if (response.statusCode != 200) {
         continue;
       }
-      grades.add(Grade.fromJson(jsonDecode(response.body)));
+      grades.add(Grade.fromJson(jsonDecode(utf8.decode(response.bodyBytes))));
     }
     return grades;
   }
@@ -65,25 +65,29 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
   Future<void> refreshGrade() async {
     Grade? grade = await future;
     if (grade != null) {
-      changeGrade(grade);
+      await changeGrade(grade);
     }
   }
 
   /// Changes the current grade.
   Future<void> changeGrade(Grade grade) async {
-    List<Chapter> chapters = await grade.queryChapters();
-    File gradeFile = await Grade._getGradeFile();
-    gradeFile.writeAsStringSync(jsonEncode(grade.toJson()));
-    File chapterListFile = await Chapter.getChapterListFile();
-    chapterListFile.writeAsStringSync(jsonEncode(chapters));
-
-    List<ChapterQuestion> questions = [];
-    for (Chapter chapter in chapters) {
-      questions.addAll(await chapter.queryQuestions());
+    // Refresh the chapter list too, even when the previous selection was
+    // saved before new chapters were published.
+    http.Response response = await http.get(Uri.parse('$kApiUrl/${grade.id}/bundle.json'));
+    if (response.statusCode != 200) {
+      throw HttpException('Impossible de télécharger les questions (${response.statusCode}).');
     }
-    await ref.read(questionDatabaseProvider).updateQuestions(questions);
+    GradeBundle bundle = GradeBundle.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
+    if (grade.id != bundle.grade.id) {
+      throw const FormatException('Classe inattendue.');
+    }
+    File gradeFile = await Grade._getGradeFile();
+    File chapterListFile = await Chapter.getChapterListFile();
+    await ref.read(questionDatabaseProvider).updateQuestions(bundle.questions);
+    gradeFile.writeAsStringSync(jsonEncode(bundle.grade));
+    chapterListFile.writeAsStringSync(jsonEncode(bundle.chapters));
+    state = AsyncData(bundle.grade);
     await ref.read(statsProvider.notifier).onQuestionsSynchronized();
-    state = AsyncData(grade);
   }
 }
 
@@ -140,19 +144,6 @@ class Grade {
   /// Returns the number of chapters.
   int get chapterCount => _chapters.length;
 
-  /// Queries the chapters of the grade.
-  Future<List<Chapter>> queryChapters() async {
-    List<Chapter> chapters = [];
-    for (String chapterUrl in _chapters) {
-      http.Response response = await http.get(Uri.parse(kApiUrl + chapterUrl));
-      if (response.statusCode != 200) {
-        continue;
-      }
-      chapters.add(Chapter.fromJson(this, jsonDecode(response.body)));
-    }
-    return chapters;
-  }
-
   /// Returns the link to the grade on mes-cours-de-maths.fr.
   Uri get mesCoursDeMathsLink => Uri.https('mes-cours-de-maths.fr', '/cours/$id/');
 
@@ -170,5 +161,47 @@ class Grade {
   static Future<File> _getGradeFile() async {
     Directory directory = await getGradeDataFolder();
     return File(path.join(directory.path, 'grade.json'));
+  }
+}
+
+/// A complete download. Check the chapter and question lists before replacing
+/// the offline data, and keep the original URLs in the saved metadata.
+class GradeBundle {
+  /// The updated grade metadata.
+  final Grade grade;
+
+  /// The chapters in the order used in the course.
+  final List<Chapter> chapters;
+
+  /// The questions supported by this version of the application.
+  final List<ChapterQuestion> questions;
+
+  /// Creates a new grade bundle instance.
+  const GradeBundle._(this.grade, this.chapters, this.questions);
+
+  /// Reads a grade bundle and checks its contents against the chapter and question URLs.
+  factory GradeBundle.fromJson(Map<String, dynamic> json) {
+    Grade grade = Grade.fromJson(json);
+    List<Chapter> chapters = [];
+    List<ChapterQuestion> questions = [];
+    List content = json['content'];
+    if (content.isEmpty || content.length != grade.chapterCount) {
+      throw const FormatException('Liste de chapitres incomplète.');
+    }
+    for (Map<String, dynamic> data in content) {
+      Chapter chapter = Chapter.fromJson(grade, data);
+      List items = data['content'];
+      if (grade._chapters[chapters.length] != '/${grade.id}/${chapter.id}' || items.isEmpty || items.length != chapter.questionCount) {
+        throw FormatException('Chapitre incomplet ou inattendu (${chapter.id}).');
+      }
+      chapters.add(chapter);
+      for (Map<String, dynamic> item in items) {
+        ChapterQuestion? question = ChapterQuestion.fromJson(chapter, item);
+        if (question != null) {
+          questions.add(question);
+        }
+      }
+    }
+    return GradeBundle._(grade, chapters, questions);
   }
 }

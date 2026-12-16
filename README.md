@@ -65,6 +65,18 @@ Les commandes `flutter analyze` et `flutter test` s’exécutent aussi dans ce r
 
 [questions/](questions/) contient les fichiers YAML et leur compilateur Dart. Chaque classe possède un fichier `grade.yaml`. Chaque chapitre contient un fichier `chapter.yaml` et un fichier YAML par question. Le chapitre [Calcul littéral et équations](questions/seconde/calcul-litteral-equations/) sert d’exemple.
 
+Le champ facultatif `order` de `grade.yaml` et de `chapter.yaml` permet de reprendre la progression du cours. Les questions rapides (`category: quick`) portent sur le cours et ses applications immédiates. Les questions normales (`category: normal`) demandent davantage de raisonnement. Leur champ `explanation` détaille la démarche dans la correction.
+
+| Type | Réponse attendue |
+| --- | --- |
+| `choice` | `choices` contient les propositions. `answers` donne les numéros des bonnes réponses à partir de 1. Une seule bonne réponse entraîne un choix unique. |
+| `choice` avec `fillBlank: true` | La proposition choisie complète un trou marqué par `…` dans une phrase ou `\dots` dans une formule. |
+| `association` | `associations` relie chaque élément à une réponse distincte. |
+| `input` | `answer` contient la réponse à saisir. La virgule et le point sont acceptés comme séparateurs décimaux. |
+| `yesNo` | `answer` vaut `true` ou `false`. |
+
+On écrit les formules entre deux signes `$`. Pour faire varier les données, indiquer `version: 2` et utiliser par exemple `{{randint(2, 9)}}` dans l'énoncé. Les deux bornes sont incluses. On retrouve le premier tirage avec `{{mustaches[0]}}` dans les propositions, la réponse ou la correction. Un troisième argument `mustaches` exclut les valeurs déjà tirées.
+
 Pour générer l’API depuis la racine du dépôt, Dart 3.14 ou plus récent suffit.
 
 ```sh
@@ -73,7 +85,9 @@ dart pub get
 dart run bin/compile_questions.dart
 ```
 
-Le compilateur régénère `docs/api/v1/`. Seuls les fichiers sources sont à versionner. L’application continue à télécharger les questions depuis [l’API publiée](https://revise.mes-cours-de-maths.fr/api/v1/).
+Le compilateur régénère `docs/api/v1/`. Il conserve les fichiers individuels et regroupe également les chapitres et leurs questions dans un fichier `bundle.json` par classe. Seuls les fichiers sources sont à versionner. L’application continue à télécharger les questions depuis [l’API publiée](https://revise.mes-cours-de-maths.fr/api/v1/).
+
+Après compilation, la commande `flutter test test/question_bank_test.dart` depuis `app/` vérifie le chargement des questions, leur stockage, la correspondance des réponses après mélange et la lecture des formules LaTeX.
 
 ### Publication sur GitHub Pages
 
