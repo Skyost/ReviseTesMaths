@@ -18,4 +18,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: Le matin, $64$ des $80$ clients paient par carte. Il y a $200$ clients au total dont $160$ paient par carte. La fréquence du couple « matin et carte » est $64\div 200 = 0{,}32$.
+explanation: Le matin, $64$ des $80$ clients paient par carte, soit $80$ %. Sur les $200$ clients de la journée, $80$ viennent le matin, soit $40$ %, et $160$ paient par carte, soit $80$ %. Enfin, $64\div 200 = 0{,}32$. Seuls $32$ % des clients de la journée paient par carte le matin.

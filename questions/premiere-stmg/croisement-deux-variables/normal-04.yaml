@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Parmi les $180$ membres d'un club, les juniors sont deux fois plus nombreux que les seniors. Un tiers des juniors et la moitié des seniors participent aux compétitions. Combien de membres ne participent pas aux compétitions ?
+text: Un club compte $180$ membres répartis en deux catégories. Les juniors sont deux fois plus nombreux que les seniors. Un tiers des juniors et la moitié des seniors participent aux compétitions. Combien de membres ne participent pas aux compétitions ?
 answer: '110'
-explanation: Il y a $60$ seniors et $120$ juniors. On compte $120\div 3+60\div 2 = 70$ participants. Il y a donc $180-70 = 110$ non-participants.
+explanation: Pour un senior, on compte deux juniors. Il y a donc $180\div 3 = 60$ seniors et $2\times 60 = 120$ juniors. On compte $120\div 3+60\div 2 = 70$ participants. Ainsi, $180-70 = 110$ membres ne participent pas aux compétitions.

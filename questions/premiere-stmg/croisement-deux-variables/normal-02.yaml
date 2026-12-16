@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Dans un lycée, $180$ élèves de première ont choisi un atelier. Parmi les $105$ élèves de STMG, $63$ ont choisi le théâtre. En voie générale, $54$ élèves ont choisi le théâtre. Combien d'élèves n'ont pas choisi le théâtre ?
+text: Dans un lycée, $105$ élèves de première STMG et $75$ élèves de première générale ont choisi chacun un atelier. Parmi eux, $63$ élèves de première STMG et $54$ élèves de première générale ont choisi le théâtre. Combien d'élèves ont choisi un autre atelier ?
 answer: '63'
-explanation: Il y a $63+54 = 117$ élèves ayant choisi le théâtre. Les autres sont donc au nombre de $180-117 = 63$.
+explanation: En première STMG, $105-63 = 42$ élèves ont choisi un autre atelier. En première générale, il y en a $75-54 = 21$. Au total, $42+21 = 63$ élèves ont choisi un autre atelier.
