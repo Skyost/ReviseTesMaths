@@ -1,9 +1,14 @@
 category: quick
 type: choice
-text: Si la courbe de $f$ est au-dessus de l'axe des abscisses ou sur celui-ci, quelle condition vérifie $f(x)$ ?
+text: Sur la partie représentée, pour quelles valeurs de $x$ a-t-on $f(x)\le 0$ ?
+figure:
+  file: parabole.svg
+  description: La courbe est une parabole tournée vers le haut, de sommet (0 ; −2), qui passe par (−2 ; 0) et (2 ; 0).
 choices:
-  - $f(x)\ge 0$
-  - $f(x)\le 0$
-  - $x\ge 0$
+  - $[-2\,;2]$
+  - $]-2\,;2[$
+  - $[0\,;2]$
+  - $[-2\,;0]$
 answers:
   - 1
+explanation: La courbe est située sous l'axe des abscisses entre $-2$ et $2$. On inclut les bornes, car $f(-2) = f(2) = 0$.

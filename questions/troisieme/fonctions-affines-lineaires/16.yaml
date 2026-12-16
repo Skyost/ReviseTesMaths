@@ -1,4 +1,7 @@
 category: quick
 type: input
-text: La courbe représentative d'une fonction affine $f$ passe par $A(0\,;6)$. Que vaut $f(0)$ ?
-answer: '6'
+text: On a représenté une fonction affine $f$. Lire son ordonnée à l'origine.
+figure:
+  file: ordonnee-origine.svg
+  description: Dans le repère, la droite passe par les points (−1 ; 3), (0 ; 2) et (5 ; −3).
+answer: '2'

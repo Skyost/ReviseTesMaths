@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: Une droite passe par $A(1\,;4)$ et $B(3\,;10)$. Calculer son coefficient directeur.
-answer: '3'
+text: Déterminer graphiquement le coefficient directeur de la droite $(AB)$.
+figure:
+  file: coefficient-directeur.svg
+  description: La droite passe par les points A(−2 ; −2) et B(4 ; 1).
+answer: 0,5
+explanation: Pour passer de $A$ à $B$, on avance de $6$ unités vers la droite et on monte de $3$ unités. Le coefficient directeur est $\frac{3}{6} = 0{,}5$.
