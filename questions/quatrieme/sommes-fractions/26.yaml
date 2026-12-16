@@ -1,4 +1,5 @@
 category: quick
 type: input
 text: Donner l'écriture décimale de $-\frac{1}{2}+\frac{3}{4}$.
+decimalOnly: true
 answer: 0,25

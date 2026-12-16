@@ -1,4 +1,5 @@
 category: quick
 type: input
 text: On lance $500$ fois une pièce. On obtient $260$ fois face. Donner la fréquence de l'issue « face » sous forme décimale.
+decimalOnly: true
 answer: 0,52

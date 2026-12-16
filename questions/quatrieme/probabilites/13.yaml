@@ -1,4 +1,5 @@
 category: quick
 type: input
 text: On a $20$ issues équiprobables. Donner la probabilité d'une issue sous forme décimale.
+decimalOnly: true
 answer: 0,05

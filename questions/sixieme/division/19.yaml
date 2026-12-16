@@ -1,4 +1,5 @@
 category: quick
 type: input
-text: Calculer $14\div 4$.
+text: Donner l'écriture décimale du quotient $14\div 4$.
+decimalOnly: true
 answer: 3,5

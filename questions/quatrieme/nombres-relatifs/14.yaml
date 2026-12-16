@@ -1,4 +1,5 @@
 category: quick
 type: input
-text: Calculer $(-36)\div (-9)$.
+text: Donner l'écriture décimale du quotient $(-36)\div (-9)$.
+decimalOnly: true
 answer: '4'
