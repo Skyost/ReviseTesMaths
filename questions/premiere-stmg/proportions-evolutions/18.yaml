@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque évolution à son coefficient multiplicateur.
+associations:
+  Hausse de $8$ %: $1{,}08$
+  Baisse de $8$ %: $0{,}92$
+  Hausse de $80$ %: $1{,}8$

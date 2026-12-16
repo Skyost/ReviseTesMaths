@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces fonctions, lesquelles sont du second degré ?
+choices:
+  - $x\mapsto 3x^2-2$
+  - $x\mapsto (x-1)(2x+5)$
+  - $x\mapsto 4x+8$
+  - $x\mapsto x^3$
+answers:
+  - 1
+  - 2

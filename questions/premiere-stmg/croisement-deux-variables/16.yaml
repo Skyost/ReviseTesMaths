@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Dans une entreprise de $500$ employés, $125$ travaillent à temps partiel. Donner la fréquence marginale du temps partiel en %.
+answer: '25'

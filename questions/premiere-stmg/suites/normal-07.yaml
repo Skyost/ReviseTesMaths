@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un réservoir contient $1\,000$ L d'eau. Chaque jour, on prélève un quart du contenu. On note $u_n$ le volume restant après $n$ jours. Calculer $u_3$ en litres.
+answer: 421,875
+explanation: Chaque jour, il reste les trois quarts du volume précédent. On a $u_0 = 1\,000$, puis $u_1 = 750$, $u_2 = 562{,}5$ et $u_3 = 421{,}875$ L.

@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On clôture un terrain rectangulaire de périmètre $60$ m. On note $x$ la longueur d'un de ses côtés en mètres. Quelle est l'aire maximale possible en m² ?
+answer: '225'
+explanation: L'autre côté mesure $(30-x)$ m. L'aire est donnée par $A(x) = x(30-x) = -x(x-30)$. Le sommet de la parabole tournée vers le bas est atteint en $x = 15$. Le maximum vaut $15^2 = 225$ m².

@@ -1,0 +1,13 @@
+category: normal
+type: input
+text: |-
+  Une agence a interrogé ses clients à leur retour de voyage.
+
+  | Avis | Madrid | Berlin | Rome |
+  | :---: | :---: | :---: | :---: |
+  | Satisfaits | 120 | 96 | 72 |
+  | Déçus | 80 | 24 | 8 |
+
+  Donner la fréquence des clients satisfaits parmi ceux qui sont partis à Rome en %.
+answer: '90'
+explanation: Il y a $72+8 = 80$ clients partis à Rome. Parmi eux, $72$ sont satisfaits. La fréquence cherchée est donc $72\div 80 = 0{,}9$, soit $90$ %.

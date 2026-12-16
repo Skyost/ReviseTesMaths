@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles écritures représentent une proportion de $12$ % ?
+choices:
+  - $\frac{3}{25}$
+  - $0{,}12$
+  - $1{,}2$
+  - $\frac{12}{100}$
+answers:
+  - 1
+  - 2
+  - 4

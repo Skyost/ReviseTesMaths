@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: La fréquentation d'un site Internet a baissé de $30$ %. De quel pourcentage doit-elle augmenter pour retrouver son niveau initial ? Arrondir au dixième.
+answer: 42,9
+explanation: Le coefficient multiplicateur de la baisse est $0{,}7$. Le taux réciproque est $\frac{1}{0{,}7}-1\approx 0{,}429$. Il faut une augmentation d'environ $42{,}9$ %.

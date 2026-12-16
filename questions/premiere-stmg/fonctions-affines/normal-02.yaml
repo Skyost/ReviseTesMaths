@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Une droite passe par le point $A(-4\,;2)$ et a pour coefficient directeur $1{,}5$. Donner son équation réduite.
+choices:
+  - $y = 1{,}5x+8$
+  - $y = 1{,}5x-4$
+  - $y = 2x+1{,}5$
+answers:
+  - 1
+explanation: On sait que $y = 1{,}5x+b$. En remplaçant les coordonnées par celles de $A$, on obtient $2 = 1{,}5\times (-4)+b = -6+b$. Ainsi, $b = 8$.

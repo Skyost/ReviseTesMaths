@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Combien de solutions possède l'équation $f(x) = g(x)$ si les courbes de $f$ et $g$ ont exactement deux points communs ?
+answer: '2'

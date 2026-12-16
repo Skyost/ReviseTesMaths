@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Dans $f(x) = 5-3x-2x^2$, donner le coefficient de $x^2$.
+answer: '-2'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Lire $B(30)$ dans le tableau.
+
+  | $x$ | 10 | 20 | 30 | 40 |
+  | :---: | :---: | :---: | :---: | :---: |
+  | $B(x)$ | $-40$ | 0 | 25 | 35 |
+answer: '25'

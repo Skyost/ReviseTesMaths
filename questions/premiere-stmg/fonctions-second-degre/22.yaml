@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: La parabole représentant $f$ a pour axe de symétrie la droite d'équation $x = 3$. On a $f(1) = 7$. Calculer $f(5)$.
+answer: '7'

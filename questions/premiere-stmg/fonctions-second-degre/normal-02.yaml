@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Donner la forme factorisée de $g(x) = -3x^2+27$.
+choices:
+  - $-3(x-3)(x+3)$
+  - $-3(x-9)(x+9)$
+  - $3(x-3)(x+3)$
+answers:
+  - 1
+explanation: On met $-3$ en facteur. On a $g(x) = -3(x^2-9)$. On reconnaît une différence de deux carrés, donc $g(x) = -3(x-3)(x+3)$.

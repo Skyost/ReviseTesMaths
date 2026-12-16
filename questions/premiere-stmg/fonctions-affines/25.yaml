@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: La fonction linéaire $f$ vérifie $f(5) = 35$. Donner son coefficient directeur.
+answer: '7'

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un réel $x_1$ tel que $f(x_1) = 0$ est appelé une … de $f$.
+fillBlank: true
+choices:
+  - racine
+  - image de $0$
+  - ordonnée à l'origine
+answers:
+  - 1

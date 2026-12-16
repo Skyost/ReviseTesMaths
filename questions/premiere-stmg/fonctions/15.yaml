@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: La courbe de $f$ passe par $A(4\,;-6)$. Quelle égalité peut-on écrire ?
+choices:
+  - $f(4) = -6$
+  - $f(-6) = 4$
+  - $f(6) = -4$
+answers:
+  - 1

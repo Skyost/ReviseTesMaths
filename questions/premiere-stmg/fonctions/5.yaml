@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Un nombre peut n'avoir aucun antécédent par une fonction.
+answer: true

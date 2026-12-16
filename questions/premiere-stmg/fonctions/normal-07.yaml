@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Voici le tableau de variations du prix $P(t)$ d'un article en euros, $t$ désignant le nombre de mois écoulés.
+
+  | $t$ | 0 |   | 4 |   | 10 |
+  | :---: | :---: | :---: | :---: | :---: | :---: |
+  | $P(t)$ | 80 | $\searrow$ | 56 | $\nearrow$ | 70 |
+
+  De quel pourcentage le prix a-t-il baissé entre le début et le moment où il est minimal ?
+answer: '30'
+explanation: Le prix passe de $80$ € à $56$ €. La baisse est de $24$ € et représente $24\div 80 = 0{,}3$, soit $30$ % du prix initial.

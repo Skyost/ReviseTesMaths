@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une parabole coupe l'axe des abscisses en $A(-3\,;0)$ et $B(7\,;0)$. Donner l'équation de son axe de symétrie.
+choices:
+  - $x = 2$
+  - $x = 5$
+  - $y = 2$
+answers:
+  - 1

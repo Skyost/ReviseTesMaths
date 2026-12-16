@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le mot « parmi » permet souvent de repérer la population de référence d'une fréquence …
+fillBlank: true
+choices:
+  - conditionnelle
+  - nécessairement nulle
+  - toujours égale à $1$
+answers:
+  - 1

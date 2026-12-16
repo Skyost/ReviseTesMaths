@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque fonction à l'abscisse du sommet de sa parabole.
+associations:
+  $x\mapsto x^2+1$: $0$
+  $x\mapsto (x-1)(x-5)$: $3$
+  $x\mapsto (x+4)x$: $-2$

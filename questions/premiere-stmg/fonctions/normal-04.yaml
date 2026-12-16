@@ -1,0 +1,13 @@
+category: normal
+type: choice
+text: Soit $g:x\mapsto x^2-4x+5$. Parmi les points suivants, lesquels appartiennent à sa courbe représentative ?
+choices:
+  - $A(0\,;5)$
+  - $B(2\,;1)$
+  - $C(1\,;4)$
+  - $D(4\,;5)$
+answers:
+  - 1
+  - 2
+  - 4
+explanation: On a $g(0) = 5$, $g(2) = 1$, $g(1) = 2$ et $g(4) = 5$. Seul le point $C$ n'appartient pas à la courbe.

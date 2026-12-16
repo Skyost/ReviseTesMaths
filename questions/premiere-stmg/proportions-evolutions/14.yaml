@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un prix passe de $80$ € à $92$ €. Calculer le taux d'évolution en %.
+answer: '15'

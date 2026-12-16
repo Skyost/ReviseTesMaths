@@ -1,0 +1,10 @@
+category: quick
+type: input
+text: |-
+  Combien de femmes viennent en bus ?
+
+  | Transport | Bus | Vélo |
+  | :---: | :---: | :---: |
+  | Femmes | 62 | 48 |
+  | Hommes | 59 | 31 |
+answer: '62'

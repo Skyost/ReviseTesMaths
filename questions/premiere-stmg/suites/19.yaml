@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Dans une relation de récurrence, $u_{n+1}$ désigne le terme qui suit $u_n$.
+answer: true

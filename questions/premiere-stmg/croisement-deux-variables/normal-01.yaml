@@ -1,0 +1,14 @@
+category: normal
+type: input
+text: |-
+  On a interrogé $200$ personnes sur leur moyen de transport.
+
+  | Trajet | Bus | Vélo | Total |
+  | :---: | :---: | :---: | :---: |
+  | Femmes | 62 | ? | 110 |
+  | Hommes | ? | 31 | ? |
+  | Total | ? | ? | 200 |
+
+  Combien d'hommes viennent en bus ?
+answer: '59'
+explanation: Il y a $200-110 = 90$ hommes. Parmi eux, $31$ viennent à vélo. Il y a donc $90-31 = 59$ hommes qui viennent en bus.

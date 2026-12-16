@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que signifie graphiquement $f(x)<0$ ?
+choices:
+  - Le point d'abscisse $x$ de la courbe est sous l'axe des abscisses.
+  - Le point est à gauche de l'axe des ordonnées.
+  - La courbe descend nécessairement.
+answers:
+  - 1

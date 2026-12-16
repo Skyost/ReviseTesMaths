@@ -1,0 +1,13 @@
+category: normal
+type: choice
+text: Soit $f:x\mapsto 30-2{,}5x$. Quelles affirmations sont vraies ?
+choices:
+  - La fonction est strictement décroissante.
+  - $f$ s'annule en $12$.
+  - $f$ est négative sur $[0\,;10]$.
+  - La courbe coupe l'axe des ordonnées en $(0\,;30)$.
+answers:
+  - 1
+  - 2
+  - 4
+explanation: Le coefficient directeur vaut $-2{,}5$ et l'ordonnée à l'origine $30$. L'équation $30-2{,}5x = 0$ donne $x = 12$. La fonction est strictement positive pour $x<12$.

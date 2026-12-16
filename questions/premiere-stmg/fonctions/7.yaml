@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Soit $f$ définie sur $[0\,;20]$. Quelles images peut-on calculer ?
+choices:
+  - $f(20)$
+  - $f(0)$
+  - $f(-1)$
+  - $f(21)$
+answers:
+  - 1
+  - 2

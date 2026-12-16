@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soit $f:x\mapsto ax^2+bx+c$. À quelle condition $f$ est-elle une fonction polynômiale du second degré ?
+choices:
+  - $a\ne 0$
+  - $b\ne 0$
+  - $c\ne 0$
+answers:
+  - 1

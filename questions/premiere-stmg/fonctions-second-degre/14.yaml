@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La courbe représentative d'une fonction du second degré est une …
+fillBlank: true
+choices:
+  - parabole
+  - droite
+  - hyperbole
+answers:
+  - 1

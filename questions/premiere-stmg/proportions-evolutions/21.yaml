@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un article coûte $60$ € hors taxe. On applique une taxe de $20$ % du prix hors taxe. Donner le prix toutes taxes comprises en euros.
+answer: '72'

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La suite $(u_n)$ est croissante si, pour tout rang $n$, on a …
+fillBlank: true
+choices:
+  - $u_{n+1}\ge u_n$
+  - $u_{n+1}<u_n$
+  - $u_n\ge 0$
+answers:
+  - 1

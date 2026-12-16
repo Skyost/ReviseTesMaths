@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour obtenir les fréquences conditionnelles dans une colonne dont le total est non nul, par quoi divise-t-on chacun de ses effectifs ?
+choices:
+  - Le total de la colonne
+  - Le total de la ligne correspondante
+  - Toujours l'effectif total de la série
+answers:
+  - 1

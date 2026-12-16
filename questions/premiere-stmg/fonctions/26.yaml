@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $f$ est strictement décroissante sur $[0\,;10]$, comparer $f(3)$ et $f(7)$.
+choices:
+  - $f(3)>f(7)$
+  - $f(3)<f(7)$
+  - $f(3) = f(7)$
+answers:
+  - 1

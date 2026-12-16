@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Déterminer l'antécédent de $0$ par la fonction $x\mapsto 5x-40$.
+answer: '8'

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles données suffit-il de connaître pour déterminer la proportion d'élèves de première parmi les élèves inscrits au club de sport ?
+choices:
+  - Le nombre d'inscrits au club
+  - Le nombre d'élèves de première inscrits au club
+  - L'effectif du lycée
+  - Le nombre total d'élèves de première
+answers:
+  - 1
+  - 2

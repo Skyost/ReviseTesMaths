@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $(v_n)$ définie par $v_1 = 7$ et $v_{n+1} = v_n-3$. Calculer $v_3$.
+answer: '1'

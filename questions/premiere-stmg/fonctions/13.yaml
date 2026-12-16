@@ -1,0 +1,16 @@
+category: quick
+type: choice
+text: |-
+  Lesquelles de ces abscisses sont solutions de $g(x) = 0$ d'après le tableau ?
+
+  | $x$ | $-2$ | $-1$ | $0$ | $1$ |
+  | :---: | :---: | :---: | :---: | :---: |
+  | $g(x)$ | $0$ | $3$ | $2$ | $0$ |
+choices:
+  - $-2$
+  - $1$
+  - $-1$
+  - $0$
+answers:
+  - 1
+  - 2

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Pour quelle valeur de $x$ la fonction $x\mapsto 6x-42$ s'annule-t-elle ?
+answer: '7'

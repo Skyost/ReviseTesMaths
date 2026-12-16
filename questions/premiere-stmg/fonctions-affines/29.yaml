@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une recette est donnée par $R(x) = 35x$. Pour quelle quantité $x$ la recette vaut-elle $700$ € ?
+answer: '20'

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Déterminer l'expression de la fonction affine $f$ vérifiant $f(2) = 11$ et $f(6) = 3$.
+choices:
+  - $f(x) = -2x+15$
+  - $f(x) = 2x+7$
+  - $f(x) = -2x+11$
+answers:
+  - 1
+explanation: Le coefficient directeur vaut $\frac{3-11}{6-2} = -2$. On écrit $f(x) = -2x+b$. On a $11 = -4+b$, d'où $b = 15$.

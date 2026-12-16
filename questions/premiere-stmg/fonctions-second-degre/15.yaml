@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est l'orientation de la parabole représentant $f:x\mapsto -4x^2+7x-3$ ?
+choices:
+  - Tournée vers le bas
+  - Tournée vers le haut
+  - Parallèle à l'axe des abscisses
+answers:
+  - 1

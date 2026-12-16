@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi les fonctions suivantes, lesquelles sont linéaires ?
+choices:
+  - $x\mapsto 0{,}7x$
+  - $x\mapsto -x$
+  - $x\mapsto x+7$
+  - $x\mapsto 3$
+answers:
+  - 1
+  - 2

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On a $w_0 = 20$ et $w_{n+1} = 0{,}5w_n$. Donner $w_2$.
+answer: '5'

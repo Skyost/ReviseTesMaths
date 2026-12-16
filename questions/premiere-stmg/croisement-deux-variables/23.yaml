@@ -1,0 +1,10 @@
+category: quick
+type: input
+text: |-
+  Parmi les clients satisfaits, quelle est la fréquence des clients du magasin A en % ?
+
+  | Avis | A | B |
+  | :---: | :---: | :---: |
+  | Satisfaits | 30 | 20 |
+  | Déçus | 10 | 40 |
+answer: '60'

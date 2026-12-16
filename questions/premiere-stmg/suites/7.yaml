@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On pose $v_n = n^2-4$ pour tout $n\in\mathbb{N}$. Donner $v_0$.
+answer: '-4'

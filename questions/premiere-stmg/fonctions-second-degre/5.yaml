@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $f$ définie sur $\mathbb{R}$ par $f(x) = x^2-5x+6$. Calculer $f(2)$.
+answer: '0'

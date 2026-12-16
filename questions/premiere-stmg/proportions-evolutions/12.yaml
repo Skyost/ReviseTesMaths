@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un chiffre d'affaires qui passe de $V_0$ à $V_1$ a pour variation absolue …
+fillBlank: true
+choices:
+  - $V_1-V_0$
+  - $V_0-V_1$
+  - $\frac{V_1}{V_0}$
+answers:
+  - 1

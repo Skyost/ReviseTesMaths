@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: On peut obtenir l'effectif total en additionnant les effectifs marginaux correspondant aux différentes valeurs d'un même caractère.
+answer: true

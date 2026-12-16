@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour résoudre $f(x)>g(x)$ graphiquement, on cherche les abscisses pour lesquelles …
+choices:
+  - la courbe de $f$ est strictement au-dessus de celle de $g$
+  - la courbe de $f$ est strictement en dessous de celle de $g$
+  - les deux courbes se coupent
+answers:
+  - 1

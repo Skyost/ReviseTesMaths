@@ -1,0 +1,13 @@
+category: normal
+type: input
+text: |-
+  Voici les résultats d'une enquête auprès de salariés.
+
+  | Statut | Télétravail | Sur site |
+  | :---: | :---: | :---: |
+  | Cadres | 48 | 12 |
+  | Autres | 32 | 28 |
+
+  Quelle est la différence, en points de pourcentage, entre la fréquence du télétravail parmi les cadres et celle des cadres parmi les salariés en télétravail ?
+answer: '20'
+explanation: Parmi les cadres, $48\div 60 = 0{,}8$, soit $80$ %, télétravaillent. Parmi les salariés en télétravail, $48\div 80 = 0{,}6$, soit $60$ %, sont cadres. L'écart est de $20$ points.

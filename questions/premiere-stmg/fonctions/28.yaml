@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Lire le maximum de $f$ dans ce tableau de variations.
+
+  | $x$ | $0$ |   | $8$ |   | $12$ |
+  | :---: | :---: | :---: | :---: | :---: | :---: |
+  | $f(x)$ | $10$ | $\nearrow$ | $45$ | $\searrow$ | $30$ |
+answer: '45'

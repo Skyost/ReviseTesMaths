@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles évolutions successives ramènent une quantité à sa valeur initiale ?
+choices:
+  - Une hausse de $100$ % puis une baisse de $50$ %
+  - Une baisse de $20$ % puis une hausse de $25$ %
+  - Une baisse de $15$ % puis une hausse de $15$ %
+answers:
+  - 1
+  - 2

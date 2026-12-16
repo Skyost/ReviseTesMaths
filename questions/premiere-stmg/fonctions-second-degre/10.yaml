@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles sont les racines de $x\mapsto -2(x-3)(x+4)$ ?
+choices:
+  - $3$
+  - $-4$
+  - $-2$
+  - $-3$
+  - $4$
+answers:
+  - 1
+  - 2

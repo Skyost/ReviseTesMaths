@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Le bénéfice d'une entreprise est modélisé par une fonction $B$. Quelles situations correspondent à un bénéfice strictement positif ?
+choices:
+  - $B(x)>0$
+  - La courbe de $B$ est strictement au-dessus de l'axe des abscisses au point considéré.
+  - $B(x) = 0$
+  - La fonction $B$ est décroissante, sans autre information.
+answers:
+  - 1
+  - 2

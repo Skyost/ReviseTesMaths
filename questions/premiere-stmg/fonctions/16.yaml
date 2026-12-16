@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque point de la courbe de $f$ à l'égalité correspondante.
+associations:
+  $A(2\,;5)$: $f(2) = 5$
+  $B(5\,;0)$: $f(5) = 0$
+  $C(0\,;-2)$: $f(0) = -2$

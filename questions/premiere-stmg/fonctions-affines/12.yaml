@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $x_A\ne x_B$, quelle formule permet de calculer le coefficient directeur de la droite $(AB)$ ?
+choices:
+  - $\frac{y_B-y_A}{x_B-x_A}$
+  - $\frac{x_B-x_A}{y_B-y_A}$
+  - $\frac{y_B+y_A}{x_B+x_A}$
+answers:
+  - 1

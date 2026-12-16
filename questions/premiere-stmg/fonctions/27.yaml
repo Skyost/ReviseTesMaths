@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Dans un tableau de variations, une flèche montante traduit le fait que la fonction est … sur l'intervalle considéré.
+fillBlank: true
+choices:
+  - croissante
+  - positive
+  - paire
+answers:
+  - 1

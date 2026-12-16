@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La fréquence correspondant à une seule valeur d'un seul des deux caractères, sans condition sur l'autre, est appelée fréquence …
+fillBlank: true
+choices:
+  - marginale
+  - conditionnelle
+  - cumulée croissante
+answers:
+  - 1

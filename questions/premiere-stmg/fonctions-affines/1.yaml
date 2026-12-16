@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est la forme générale d'une fonction affine définie sur $\mathbb{R}$ ?
+choices:
+  - $x\mapsto ax+b$
+  - $x\mapsto ax^2+b\text{ avec } a\ne 0$
+  - $x\mapsto \frac{1}{x}$
+answers:
+  - 1

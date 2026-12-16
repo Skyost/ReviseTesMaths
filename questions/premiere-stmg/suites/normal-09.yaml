@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère la suite $(v_n)$ définie sur $\mathbb{N}$ par $v_n = (-1)^n$. Est-elle monotone ?
+choices:
+  - Non
+  - Oui, elle est croissante.
+  - Oui, elle est décroissante.
+answers:
+  - 1
+explanation: On a $v_0 = 1$, $v_1 = -1$ et $v_2 = 1$. La suite commence par décroître puis croît. Elle n'est donc pas monotone.

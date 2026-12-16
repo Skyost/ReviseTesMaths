@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: On donne $f(x) = 4x+15$. Calculer $f({{randint(2, 9)}})$.
+answer: '{{4*mustaches[0]+15}}'

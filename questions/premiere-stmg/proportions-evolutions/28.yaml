@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le taux d'évolution réciproque associé au coefficient multiplicateur $C\ne 0$ est …
+fillBlank: true
+choices:
+  - $\frac{1}{C}-1$
+  - $1-C$
+  - $\frac{1}{C}$
+answers:
+  - 1

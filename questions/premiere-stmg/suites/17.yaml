@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On sait que $u_5 = 8$ et $u_{n+1} = 3u_n-2$. Déterminer $u_6$.
+answer: '22'

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces égalités, lesquelles donnent une expression explicite du terme de rang $n$ ?
+choices:
+  - $u_n = 3n+1$
+  - $u_n = 2^n$
+  - $u_{n+1} = u_n+3$
+  - $u_0 = 1$
+answers:
+  - 1
+  - 2

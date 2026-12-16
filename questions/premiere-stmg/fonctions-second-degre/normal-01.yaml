@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: On considère $f(x) = 2x^2-10x+12$. Quelles sont les racines de $f$ parmi les valeurs proposées ?
+choices:
+  - $2$
+  - $3$
+  - $-2$
+  - $6$
+answers:
+  - 1
+  - 2
+explanation: On a $f(2) = 8-20+12 = 0$ et $f(3) = 18-30+12 = 0$. Une fonction du second degré n'a pas plus de deux racines distinctes. On les a donc toutes trouvées.

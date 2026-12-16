@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Donner un antécédent de $20$ à l'aide du tableau.
+
+  | $x$ | 0 | 2 | 4 | 6 |
+  | :---: | :---: | :---: | :---: | :---: |
+  | $f(x)$ | 10 | 15 | 20 | 25 |
+answer: '4'

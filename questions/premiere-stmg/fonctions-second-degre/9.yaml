@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le réel $-2$ est-il une racine de la fonction $x\mapsto x^2+3x+2$ ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1
+explanation: On a $(-2)^2+3\times (-2)+2 = 4-6+2 = 0$.

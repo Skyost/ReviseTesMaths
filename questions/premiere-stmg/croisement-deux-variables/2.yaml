@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un tableau qui donne les effectifs correspondant aux différentes valeurs de deux caractères est un tableau …
+fillBlank: true
+choices:
+  - croisé d'effectifs
+  - de variations
+  - de proportionnalité dans tous les cas
+answers:
+  - 1

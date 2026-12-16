@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: La représentation graphique de $(u_n)$ contient le point $A(5\,;12)$. Donner $u_5$.
+answer: '12'

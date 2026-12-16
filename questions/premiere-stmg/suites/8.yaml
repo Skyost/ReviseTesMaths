@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Pour tout entier naturel $n$, $w_n = 5-3n$. Calculer $w_4$.
+answer: '-7'

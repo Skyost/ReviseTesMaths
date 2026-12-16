@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une suite numérique est une fonction définie sur …
+choices:
+  - $\mathbb{N}$ ou une partie de $\mathbb{N}$
+  - nécessairement $\mathbb{R}$
+  - uniquement les nombres strictement négatifs
+answers:
+  - 1

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Si $f$ est impaire et si $f(3) = -7$, calculer $f(-3)$.
+answer: '7'

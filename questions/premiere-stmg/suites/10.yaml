@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On donne $u_n = 3n-2$. Exprimer $u_{n+1}$ en fonction de $n$.
+choices:
+  - $3n+1$
+  - $3n-1$
+  - $3n+3$
+answers:
+  - 1

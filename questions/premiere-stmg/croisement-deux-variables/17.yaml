@@ -1,0 +1,10 @@
+category: quick
+type: input
+text: |-
+  Déterminer la fréquence marginale de la réponse « Oui » en écriture décimale.
+
+  | Réponse | Oui | Non |
+  | :---: | :---: | :---: |
+  | A | 0,3 | 0,1 |
+  | B | 0,2 | 0,4 |
+answer: 0,5

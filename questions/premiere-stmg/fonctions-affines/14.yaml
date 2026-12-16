@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On a $f(1) = 5$ et $f(3) = 11$ pour une fonction affine $f$. De combien augmente $f(x)$ lorsque $x$ augmente de $1$ ?
+answer: '3'

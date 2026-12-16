@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Lorsque l'on peut calculer directement $u_n$ en fonction de $n$, la suite est définie …
+fillBlank: true
+choices:
+  - explicitement
+  - graphiquement uniquement
+  - par son seul premier terme
+answers:
+  - 1

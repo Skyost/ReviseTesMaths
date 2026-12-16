@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans un tableau croisé d'effectifs, que représente une case située à l'intersection d'une ligne et d'une colonne, hors totaux ?
+choices:
+  - L'effectif des individus présentant simultanément les deux valeurs
+  - L'effectif total de la série
+  - La somme des effectifs des deux marges
+answers:
+  - 1

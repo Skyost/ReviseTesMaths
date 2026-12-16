@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $f:x\mapsto -2(x-1)(x-9)$. Résoudre $f(x)\ge 0$ sur $\mathbb{R}$.
+choices:
+  - $[1\,;9]$
+  - $]1\,;9[$
+  - $]-\infty \,;1]\cup[9\,;+\infty [$
+answers:
+  - 1
+explanation: Le coefficient de $x^2$ est négatif. La fonction est donc positive entre ses racines $1$ et $9$ et s'annule en celles-ci. On inclut les deux bornes.

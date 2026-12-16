@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Une fonction du second degré ayant deux racines distinctes est du signe du coefficient de $x^2$ à l'extérieur des racines.
+answer: true

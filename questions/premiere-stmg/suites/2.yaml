@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On note généralement $u_n$ le terme de … $n$ de la suite $(u_n)$.
+fillBlank: true
+choices:
+  - rang
+  - valeur
+  - raison
+answers:
+  - 1

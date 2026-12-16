@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Les fréquences marginales d'un même caractère ont pour somme $1$.
+answer: true

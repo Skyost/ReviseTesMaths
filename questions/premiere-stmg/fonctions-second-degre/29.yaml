@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une parabole tournée vers le haut a pour sommet $S(4\,;-3)$. Sur quel intervalle la fonction est-elle décroissante ?
+choices:
+  - $]-\infty \,;4]$
+  - $[4\,;+\infty [$
+  - $]-\infty \,;-3]$
+answers:
+  - 1

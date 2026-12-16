@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On obtient la proportion des éléments d'une partie $A$ dans une population $E$ non vide en divisant …
+fillBlank: true
+choices:
+  - l'effectif de $A$ par celui de $E$
+  - l'effectif de $E$ par celui de $A$
+  - l'effectif de $A$ par $100$ dans tous les cas
+answers:
+  - 1

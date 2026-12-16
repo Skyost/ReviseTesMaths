@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Où lit-on les effectifs marginaux ?
+choices:
+  - Dans les cases « Total » des lignes et des colonnes
+  - Uniquement dans la première case
+  - Dans toutes les cases hors totaux
+answers:
+  - 1

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Pour représenter graphiquement les termes d'une suite définie sur $\mathbb{N}$, on doit relier les points obtenus.
+answer: false
+explanation: Les rangs sont des entiers naturels. On représente donc la suite par des points isolés.

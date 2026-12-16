@@ -1,0 +1,20 @@
+category: normal
+type: choice
+text: |-
+  Une entreprise a relevé ses recettes $R(x)$ et ses coûts $C(x)$ en euros.
+
+  | $x$ | 10 | 20 | 30 | 40 |
+  | :---: | :---: | :---: | :---: | :---: |
+  | $R(x)$ | 150 | 300 | 450 | 600 |
+  | $C(x)$ | 240 | 300 | 360 | 420 |
+
+  Pour quelles quantités proposées réalise-t-elle un bénéfice strictement positif ?
+choices:
+  - $30$
+  - $40$
+  - $10$
+  - $20$
+answers:
+  - 1
+  - 2
+explanation: Le bénéfice est strictement positif lorsque $R(x)>C(x)$. Pour $20$ objets, il est nul. Seules les quantités $30$ et $40$ conviennent dans ce tableau.

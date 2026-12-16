@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Sur $200$ personnes interrogées, ${{randint(10, 45)}}$ sont à la fois étudiantes et salariées. Donner la fréquence correspondante en %.
+answer: '{{mustaches[0]/2}}'

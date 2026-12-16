@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On définit une fonction $f$ sur un ensemble $\mathcal{D}$ en associant à chaque réel de $\mathcal{D}$ …
+fillBlank: true
+choices:
+  - un unique réel
+  - au moins deux réels
+  - un nombre nécessairement positif
+answers:
+  - 1

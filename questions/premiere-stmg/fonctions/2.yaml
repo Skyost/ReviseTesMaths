@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $f$ une fonction telle que $f(12) = 80$. Donner l'image de $12$ par $f$.
+answer: '80'

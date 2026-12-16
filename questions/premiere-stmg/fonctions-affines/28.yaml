@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Le coût d'un abonnement est de $15$ € par mois et $2$ € par film loué. Donner le coût mensuel en euros pour $x$ films.
+choices:
+  - $2x+15$
+  - $15x+2$
+  - $17x$
+answers:
+  - 1

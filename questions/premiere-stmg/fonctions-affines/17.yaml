@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner le sens de variation de $g:x\mapsto -8+0{,}2x$.
+choices:
+  - Strictement croissante
+  - Strictement décroissante
+  - Constante
+answers:
+  - 1

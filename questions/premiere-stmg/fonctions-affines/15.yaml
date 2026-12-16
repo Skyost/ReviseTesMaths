@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque équation de droite à son ordonnée à l'origine.
+associations:
+  $y = 2x+5$: $5$
+  $y = -x$: $0$
+  $y = 7x-3$: $-3$

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $g$ définie sur $\mathbb{R}$ par $g(x) = x^2-2x$. Donner l'image de $-3$ par $g$.
+answer: '15'

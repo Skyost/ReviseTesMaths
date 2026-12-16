@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une suite $(u_n)$ est définie pour tout entier $n\ge 3$. Quel est son premier terme ?
+choices:
+  - $u_3$
+  - $u_0$
+  - $u_1$
+answers:
+  - 1

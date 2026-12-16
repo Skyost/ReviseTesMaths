@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Quelle est la valeur du terme manquant si $u_{n+1} = u_n+6$ ?
+
+  | $n$ | 0 | 1 | 2 | 3 |
+  | :---: | :---: | :---: | :---: | :---: |
+  | $u_n$ | 2 | 8 | ? | 20 |
+answer: '14'

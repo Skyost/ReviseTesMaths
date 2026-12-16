@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Soit $g:x\mapsto 2x^2- {{randint(2, 9)}}$. Donner son minimum sur $\mathbb{R}$.
+answer: '{{0-mustaches[0]}}'

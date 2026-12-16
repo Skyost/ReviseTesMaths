@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles fonctions sont affines ?
+choices:
+  - $x\mapsto 6-2x$
+  - $x\mapsto 3(x+1)$
+  - $x\mapsto x(x+1)$
+  - $x\mapsto -4$
+answers:
+  - 1
+  - 2
+  - 4

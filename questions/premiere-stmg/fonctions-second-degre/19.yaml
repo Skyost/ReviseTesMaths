@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner les coordonnées du sommet de la parabole représentant $x\mapsto -2x^2+5$.
+choices:
+  - $(0\,;5)$
+  - $(5\,;0)$
+  - $(-2\,;5)$
+answers:
+  - 1

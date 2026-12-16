@@ -1,0 +1,14 @@
+category: quick
+type: choice
+text: |-
+  Quelle fonction peut avoir ce tableau de signes ?
+
+  | $x$ | $-\infty$ |   | $3$ |   | $+\infty$ |
+  | :---: | :---: | :---: | :---: | :---: | :---: |
+  | $f(x)$ |   | $\mathord{+}$ | $0$ | $\mathord{-}$ |   |
+choices:
+  - $x\mapsto 6-2x$
+  - $x\mapsto 2x-6$
+  - $x\mapsto -2x-6$
+answers:
+  - 1

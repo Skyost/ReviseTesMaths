@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $f$ définie sur $[-3\,;3]$ par $f(x) = x^2+2$. Étudier sa parité.
+choices:
+  - Paire
+  - Impaire
+  - Ni paire ni impaire
+answers:
+  - 1
+explanation: L'intervalle est symétrique par rapport à $0$. Pour tout $x$ de cet intervalle, on a $f(-x) = (-x)^2+2 = x^2+2 = f(x)$. Donc $f$ est paire.

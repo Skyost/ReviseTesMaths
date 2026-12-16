@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une quantité passe de $200$ à $170$. Donner le taux d'évolution en %, avec son signe.
+answer: '-15'

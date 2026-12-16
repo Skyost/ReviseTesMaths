@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Factoriser $x^2-25$.
+choices:
+  - $(x-5)(x+5)$
+  - $(x-5)^2$
+  - $(x-25)(x+25)$
+answers:
+  - 1

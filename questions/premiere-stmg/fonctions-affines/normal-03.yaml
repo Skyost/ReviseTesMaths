@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Voici un tableau de valeurs d'une fonction affine $f$.
+
+  | $x$ | $-2$ | $2$ | $5$ |
+  | :---: | :---: | :---: | :---: |
+  | $f(x)$ | $13$ | $5$ | ? |
+
+  Donner $f(5)$.
+answer: '-1'
+explanation: Le coefficient directeur vaut $\frac{5-13}{2-(-2)} = -2$. De $2$ à $5$, l'abscisse augmente de $3$. L'image diminue donc de $6$, d'où $f(5) = 5-6 = -1$.

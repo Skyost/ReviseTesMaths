@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une suite vérifie $u_{n+1}-u_n = -2$ pour tout entier naturel $n$. Donner son sens de variation.
+choices:
+  - Strictement décroissante
+  - Strictement croissante
+  - Constante
+answers:
+  - 1

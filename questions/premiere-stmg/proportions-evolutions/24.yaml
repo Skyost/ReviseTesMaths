@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux remises successives de $20$ % et de $10$ % sont équivalentes à une remise de $30$ %.
+answer: false
+explanation: Le coefficient multiplicateur global vaut $0{,}8\times 0{,}9 = 0{,}72$. La remise globale est donc de $28$ %.

@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Lorsque $a>0$, la fonction $x\mapsto ax^2+bx+c$ admet un minimum sur $\mathbb{R}$.
+answer: true

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une entreprise possède $320$ clients la première année. Chaque année, elle en gagne $25$ de plus qu'elle n'en perd. Si $u_n$ est le nombre de clients au bout de $n$ années, exprimer $u_{n+1}$ en fonction de $u_n$.
+choices:
+  - $u_{n+1} = u_n+25$
+  - $u_{n+1} = 25u_n$
+  - $u_{n+1} = u_n+320$
+answers:
+  - 1

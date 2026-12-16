@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est l'équation de l'axe de symétrie de la parabole d'équation $y = 3x^2+4$ ?
+choices:
+  - $x = 0$
+  - $y = 0$
+  - $x = 4$
+answers:
+  - 1

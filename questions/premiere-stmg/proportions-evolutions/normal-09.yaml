@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Dans un magasin, $40$ % des clients possèdent une carte de fidélité. Ils sont $65$ % à en posséder une dans un second magasin. Le premier reçoit $300$ clients et le second $200$ clients distincts des précédents. Quel pourcentage des $500$ clients possède une carte de fidélité ?
+answer: '50'
+explanation: Dans le premier magasin, $300\times 0{,}4 = 120$ clients ont une carte. Dans le second, ils sont $200\times 0{,}65 = 130$. La proportion cherchée est $\frac{120+130}{500} = 0{,}5$, soit $50$ %.

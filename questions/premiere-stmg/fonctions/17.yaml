@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour résoudre graphiquement $f(x) = 10$, quelle droite trace-t-on ?
+choices:
+  - La droite d'équation $y = 10$
+  - La droite d'équation $x = 10$
+  - L'axe des abscisses
+answers:
+  - 1

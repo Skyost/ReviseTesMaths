@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les suites strictement croissantes sur $\mathbb{N}$ parmi les suivantes ?
+choices:
+  - $u_n = n+3$
+  - $v_n = n^2$
+  - $w_n = 10-n$
+  - $t_n = 4$
+answers:
+  - 1
+  - 2

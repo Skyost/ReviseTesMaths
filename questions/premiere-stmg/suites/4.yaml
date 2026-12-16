@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le cinquième terme d'une suite dont le premier terme est $u_0$ ?
+choices:
+  - $u_4$
+  - $u_5$
+  - $u_6$
+answers:
+  - 1

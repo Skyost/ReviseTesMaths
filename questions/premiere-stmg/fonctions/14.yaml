@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La courbe représentative de $f$ a pour équation …
+fillBlank: true
+choices:
+  - $y = f(x)$
+  - $x = f(y)\text{ dans tous les cas}$
+  - $y = x$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: input
+text: |-
+  Donner l'effectif total de cette série.
+
+  | Atelier | Danse | Chant |
+  | :---: | :---: | :---: |
+  | Groupe A | 15 | 8 |
+  | Groupe B | 12 | 5 |
+answer: '40'

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On note $n_{i,j}$ l'effectif associé au couple $(x_i\,;y_j)$ et $N$ l'effectif total. Quelle est la fréquence de ce couple ?
+choices:
+  - $\frac{n_{i,j}}{N}$
+  - $\frac{N}{n_{i,j}}$
+  - $N-n_{i,j}$
+answers:
+  - 1

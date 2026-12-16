@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque suite à son terme de rang $3$.
+associations:
+  $u_n = n^2$: $9$
+  $v_n = 2n$: $6$
+  $w_n = 2^n$: $8$

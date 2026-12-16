@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si le coefficient directeur d'une fonction affine est strictement négatif, cette fonction est …
+fillBlank: true
+choices:
+  - strictement décroissante
+  - strictement croissante
+  - constante
+answers:
+  - 1

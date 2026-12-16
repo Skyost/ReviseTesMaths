@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si les racines d'une fonction du second degré sont $x_1$ et $x_2$, l'abscisse de son sommet est …
+fillBlank: true
+choices:
+  - $\frac{x_1+x_2}{2}$
+  - $\frac{x_2-x_1}{2}$
+  - $x_1x_2$
+answers:
+  - 1

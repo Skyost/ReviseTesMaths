@@ -1,0 +1,10 @@
+category: quick
+type: input
+text: |-
+  Déterminer l'effectif marginal des élèves ayant choisi le judo.
+
+  | Sport | Judo | Tennis |
+  | :---: | :---: | :---: |
+  | Seconde | 18 | 12 |
+  | Première | 14 | 16 |
+answer: '32'

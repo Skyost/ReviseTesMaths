@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Si $f(7) = 3$ et $f(-2) = 3$, quels sont les antécédents de $3$ que l'on connaît ?
+choices:
+  - $7$
+  - $-2$
+  - $3$
+  - $-7$
+answers:
+  - 1
+  - 2

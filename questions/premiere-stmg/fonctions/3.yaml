@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une fonction $C$ associe au nombre d'articles fabriqués le coût total de fabrication en euros. Comment interpréter $C(20) = 150$ ?
+choices:
+  - Fabriquer $20$ articles coûte $150$ €.
+  - Fabriquer $150$ articles coûte $20$ €.
+  - Un article coûte $150$ €.
+answers:
+  - 1

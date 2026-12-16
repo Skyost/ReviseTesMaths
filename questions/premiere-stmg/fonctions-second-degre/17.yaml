@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles fonctions ont une parabole tournée vers le haut ?
+choices:
+  - $x\mapsto 2x^2-8$
+  - $x\mapsto (x-4)(x+1)$
+  - $x\mapsto -x^2+4$
+  - $x\mapsto -3(x+2)^2$
+answers:
+  - 1
+  - 2

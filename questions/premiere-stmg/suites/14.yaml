@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: On donne $u_0={{randint(1, 8)}}$ et, pour tout entier naturel $n$, $u_{n+1} = 2u_n+1$. Calculer $u_1$.
+answer: '{{2*mustaches[0]+1}}'

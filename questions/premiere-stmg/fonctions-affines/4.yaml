@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'ordonnée à l'origine de la droite représentant une fonction affine $f$ est …
+fillBlank: true
+choices:
+  - $f(0)$
+  - $f(1)$
+  - $f(-1)$
+answers:
+  - 1

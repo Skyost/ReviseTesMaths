@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Une fonction linéaire $g$ vérifie $g(3) = 8$. Calculer $g(12)$.
+answer: '32'

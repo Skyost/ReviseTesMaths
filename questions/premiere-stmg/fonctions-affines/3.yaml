@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $f:x\mapsto 12-0{,}5x$. Donner le coefficient directeur de $f$.
+answer: -0,5

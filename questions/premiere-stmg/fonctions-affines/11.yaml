@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une droite verticale peut représenter une fonction affine définie sur $\mathbb{R}$.
+answer: false
+explanation: À une même abscisse correspondraient plusieurs ordonnées.

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: La fréquence des filles parmi les internes est nécessairement égale à la fréquence des internes parmi les filles.
+answer: false
+explanation: Le numérateur est le même mais les populations de référence peuvent avoir des effectifs différents.
