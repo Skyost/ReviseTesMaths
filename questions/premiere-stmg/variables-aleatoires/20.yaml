@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment note-t-on l'espérance d'une variable aléatoire $X$ ?
+choices:
+  - $E(X)$
+  - $P(X)$
+  - $X(E)$
+answers:
+  - 1

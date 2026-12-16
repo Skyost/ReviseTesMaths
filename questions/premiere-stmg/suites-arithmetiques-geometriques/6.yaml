@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $(u_n)$ une suite arithmétique de premier terme $u_1 = 5$ et de raison $2$. Calculer $u_6$.
+answer: '15'

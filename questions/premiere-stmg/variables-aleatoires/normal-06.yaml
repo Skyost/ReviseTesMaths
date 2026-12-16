@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On lance deux fois une pièce équilibrée de façon indépendante. On note $X$ le nombre de fois où l'on obtient pile. Donner $P(X = 1)$.
+answer: 0,5
+explanation: Les quatre issues sont équiprobables. On obtient une seule fois pile dans deux cas, pile puis face et face puis pile. Ainsi, $P(X = 1) = \frac{2}{4} = 0{,}5$.

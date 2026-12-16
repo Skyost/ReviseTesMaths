@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Si $f'(a) = 0$, alors $f$ admet nécessairement un extremum en $a$.
+answer: false
+explanation: Par exemple, la dérivée de la fonction cube s'annule en $0$ alors que cette fonction est strictement croissante sur $\mathbb{R}$.

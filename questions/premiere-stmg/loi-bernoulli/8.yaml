@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles sont les deux valeurs prises par une variable aléatoire qui suit une loi de Bernoulli de paramètre $0{,}3$ ?
+choices:
+  - $0$
+  - $1$
+  - $0{,}3$
+  - $0{,}7$
+answers:
+  - 1
+  - 2

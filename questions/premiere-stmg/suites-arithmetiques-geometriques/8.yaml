@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour montrer qu'une suite $(u_n)$ est arithmétique, quelle expression peut-on calculer pour vérifier qu'elle est constante ?
+choices:
+  - $u_{n+1}-u_n$
+  - $u_{n+1}+u_n$
+  - $u_{n+1}\times u_n$
+answers:
+  - 1

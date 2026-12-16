@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Soit $a$ un réel et $f:x\mapsto ax^2+3x-5$. On sait que la tangente à la courbe de $f$ au point d'abscisse $2$ a pour coefficient directeur $11$. Déterminer $a$.
+answer: '2'
+explanation: On a $f'(x) = 2ax+3$. Donc $f'(2) = 4a+3 = 11$, d'où $4a = 8$. On obtient $a = 2$.

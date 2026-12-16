@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Une suite est arithmétique si l'on passe d'un terme au suivant en … toujours le même nombre.
+fillBlank: true
+choices:
+  - ajoutant
+  - multipliant par
+  - divisant par
+answers:
+  - 1

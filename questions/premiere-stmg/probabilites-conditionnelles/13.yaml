@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Pour tous événements $A$ et $B$ de probabilités strictement positives, $P_A(B) = P_B(A)$.
+answer: false
+explanation: Les deux quotients ont le même numérateur, mais leurs dénominateurs peuvent être différents.

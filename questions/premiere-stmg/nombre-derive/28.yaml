@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces données, lesquelles permettent, à elles deux, d'écrire l'équation de la tangente à $\mathcal{C}_f$ en $2$ ?
+choices:
+  - $f(2)$
+  - $f'(2)$
+  - $f(0)$
+  - $f'(0)$
+answers:
+  - 1
+  - 2

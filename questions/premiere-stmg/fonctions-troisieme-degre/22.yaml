@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si un polynôme $f$ de degré $3$ a pour racines $-3$, $2$ et $5$ et pour coefficient de $x^3$ le nombre $-2$, quelle est sa forme factorisée ?
+choices:
+  - $-2(x+3)(x-2)(x-5)$
+  - $-2(x-3)(x+2)(x+5)$
+  - $2(x+3)(x-2)(x-5)$
+answers:
+  - 1

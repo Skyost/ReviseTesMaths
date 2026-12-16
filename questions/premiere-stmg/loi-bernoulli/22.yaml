@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: La probabilité d'un succès vaut $0{,}4$. Quelle est la probabilité d'obtenir deux succès lors de deux épreuves identiques et indépendantes ?
+answer: 0,16

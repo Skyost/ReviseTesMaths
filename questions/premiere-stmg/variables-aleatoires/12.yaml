@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Lire $P(X = 2)$ dans le tableau.
+
+  | $x_i$ | $-1$ | $2$ | $5$ |
+  | :---: | :---: | :---: | :---: |
+  | $\mathord{P(X = x_i)}$ | 0,5 | 0,3 | 0,2 |
+answer: 0,3

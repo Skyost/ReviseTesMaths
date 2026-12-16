@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un jeu permet de recevoir $12$ € avec une probabilité de $\frac{1}{4}$ et $4$ € avec une probabilité de $\frac{1}{2}$. On ne reçoit rien sinon. Quelle mise en euros rend le jeu équitable ?
+answer: '5'
+explanation: L'espérance de la somme reçue est $12\times \frac{1}{4}+4\times \frac{1}{2} = 3+2 = 5$ €. Pour que l'espérance du gain algébrique soit nulle, la mise doit être de $5$ €.

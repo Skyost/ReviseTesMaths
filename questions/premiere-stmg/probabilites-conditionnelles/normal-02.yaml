@@ -1,0 +1,13 @@
+category: normal
+type: input
+text: |-
+  Voici les résultats d'une enquête.
+
+  | Achat | Oui | Non |
+  | :---: | :---: | :---: |
+  | Abonné | 96 | 24 |
+  | Non abonné | 54 | 26 |
+
+  On choisit une personne au hasard. Sachant qu'elle a réalisé un achat, quelle est la probabilité qu'elle soit abonnée ?
+answer: 0,64
+explanation: Il y a $96+54 = 150$ personnes ayant réalisé un achat. Parmi elles, $96$ sont abonnées. La probabilité cherchée vaut donc $96\div 150 = 0{,}64$.

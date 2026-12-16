@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Soit $g:x\mapsto x^3-4x^2+2x+1$. Calculer le coefficient directeur de la tangente à sa courbe au point d'abscisse $3$.
+answer: '5'
+explanation: On a $g'(x) = 3x^2-8x+2$. Le coefficient directeur cherché est $g'(3) = 27-24+2 = 5$.

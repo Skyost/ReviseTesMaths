@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On sait que $P(A) = 0{,}8$ et $P_A(B) = 0{,}3$. Calculer $P(A\cap B)$.
+answer: 0,24

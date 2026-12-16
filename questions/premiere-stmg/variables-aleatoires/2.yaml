@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une variable aléatoire peut-elle prendre des valeurs strictement négatives ?
+choices:
+  - Oui, par exemple pour modéliser une perte.
+  - Non, car une probabilité est positive.
+  - Seulement si sa probabilité est négative.
+answers:
+  - 1

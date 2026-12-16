@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour étudier les variations de $f$ à l'aide de sa dérivée, quel tableau construit-on en premier ?
+choices:
+  - Le tableau de signes de $f'$
+  - Le tableau de signes de $f$
+  - Le tableau de variations de $f'$ uniquement
+answers:
+  - 1

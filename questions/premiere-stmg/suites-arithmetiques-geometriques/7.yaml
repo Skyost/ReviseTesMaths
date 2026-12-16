@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner la raison de la suite arithmétique définie par $u_n = 10-4n$.
+answer: '-4'

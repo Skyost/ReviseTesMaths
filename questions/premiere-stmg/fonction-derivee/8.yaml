@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soit $g:x\mapsto x^3$. Donner l'expression de $g'(x)$.
+choices:
+  - $3x^2$
+  - $3x$
+  - $x^2$
+answers:
+  - 1

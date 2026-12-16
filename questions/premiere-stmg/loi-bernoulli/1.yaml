@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le contraire du succès, dans une épreuve de Bernoulli, s'appelle …
+fillBlank: true
+choices:
+  - l'échec
+  - l'échantillon
+  - la fluctuation
+answers:
+  - 1

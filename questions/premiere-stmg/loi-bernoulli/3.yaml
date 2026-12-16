@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On lance un dé à six faces. Dans quel cas étudie-t-on une épreuve de Bernoulli ?
+choices:
+  - On regarde si le numéro obtenu est pair.
+  - On relève le numéro obtenu.
+  - On relève le reste de la division du numéro par $3$.
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Lorsqu'on répète une même épreuve de Bernoulli de manière indépendante, la probabilité du succès à la deuxième épreuve …
+fillBlank: true
+choices:
+  - ne dépend pas du résultat de la première
+  - est doublée
+  - est nulle si la première épreuve est un succès
+answers:
+  - 1

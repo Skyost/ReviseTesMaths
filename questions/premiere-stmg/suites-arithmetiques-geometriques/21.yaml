@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Toute suite géométrique de raison $2$ est strictement croissante.
+answer: false
+explanation: Si le premier terme est $-1$, les suivants sont $-2$, $-4$, $-8$ et la suite est strictement décroissante.

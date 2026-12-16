@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Le nombre $2$ est une racine du polynôme $x^3-3x-2$.
+answer: true

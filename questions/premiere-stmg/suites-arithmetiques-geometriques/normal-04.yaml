@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Une suite géométrique de raison strictement positive vérifie $v_2 = 12$ et $v_4 = 75$. Calculer sa raison.
+answer: 2,5
+explanation: On a $v_4 = v_2q^2$. Ainsi, $q^2 = 75\div 12 = 6{,}25$. Comme $q>0$, on obtient $q = \sqrt{6{,}25} = 2{,}5$.

@@ -1,0 +1,8 @@
+category: quick
+type: choice
+text: On donne $P(A) = 0{,}4$, $P(B) = 0{,}5$ et $P_A(B) = 0{,}5$. Les événements $A$ et $B$ sont-ils indépendants ?
+choices:
+  - Oui
+  - Non
+answers:
+  - 1

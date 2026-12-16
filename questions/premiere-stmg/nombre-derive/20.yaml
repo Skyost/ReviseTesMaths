@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le nombre dérivé de $f$ en $a$, lorsqu'il existe, est la limite du taux de variation entre $a$ et $b$ lorsque $b$ tend vers …
+fillBlank: true
+choices:
+  - $a$
+  - $0\text{ dans tous les cas}$
+  - $f(a)$
+answers:
+  - 1

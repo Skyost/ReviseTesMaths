@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $d(t)$ désigne la distance parcourue depuis le départ, que représente $d'(3)$ ?
+choices:
+  - La vitesse instantanée à l'instant $3$
+  - La distance parcourue en trois unités de temps
+  - La vitesse moyenne entre les instants $0$ et $3$
+answers:
+  - 1

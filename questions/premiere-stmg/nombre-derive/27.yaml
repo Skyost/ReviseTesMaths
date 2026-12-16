@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer l'équation de chaque tangente au nombre dérivé correspondant.
+associations:
+  $y = 4x-2$: $4$
+  $y = 3-x$: $-1$
+  $y = 7$: $0$

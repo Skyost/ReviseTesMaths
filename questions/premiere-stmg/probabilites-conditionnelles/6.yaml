@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On suppose $P(A)>0$. Comment lit-on $P_A(B)$ ?
+choices:
+  - La probabilité de $B$ sachant $A$
+  - La probabilité de $A$ sachant $B$
+  - La probabilité de $A$ et de $B$
+answers:
+  - 1

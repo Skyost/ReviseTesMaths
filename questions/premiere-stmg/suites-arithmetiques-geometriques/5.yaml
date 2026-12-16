@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle relation permet d'exprimer $u_n$ en fonction de $n$ pour une suite arithmétique de premier terme $u_0$ et de raison $r$ ?
+choices:
+  - $u_n = u_0+nr$
+  - $u_n = u_0\times r^n$
+  - $u_n = u_0+(n-1)r$
+answers:
+  - 1

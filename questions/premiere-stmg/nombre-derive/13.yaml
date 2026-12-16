@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que représente graphiquement $f'(a)$ ?
+choices:
+  - Le coefficient directeur de la tangente au point d'abscisse $a$
+  - L'ordonnée du point d'abscisse $a$ sur la courbe
+  - L'abscisse du sommet
+answers:
+  - 1

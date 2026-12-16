@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Un jeu rapporte $10$ € avec une probabilité de $0{,}3$ et $0$ € sinon. Calculer l'espérance du gain en euros.
+answer: '3'

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Pour donner la loi de probabilité de $X$, on associe à chaque valeur possible $x_i$ le nombre …
+fillBlank: true
+choices:
+  - $P(X = x_i)$
+  - $E(X)$
+  - $x_i^2$
+answers:
+  - 1

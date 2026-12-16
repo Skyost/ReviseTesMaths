@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi les situations suivantes, lesquelles correspondent à des épreuves de Bernoulli ?
+choices:
+  - On choisit un élève au hasard et on regarde s'il est demi-pensionnaire.
+  - On tire une carte au hasard et on regarde si c'est un as.
+  - On choisit un adulte au hasard et on mesure sa taille.
+  - On lance deux dés et on note la somme des numéros obtenus.
+answers:
+  - 1
+  - 2

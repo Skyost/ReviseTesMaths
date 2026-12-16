@@ -1,0 +1,11 @@
+category: quick
+type: input
+text: |-
+  On donne la loi de $X$.
+
+  | $x_i$ | $0$ | $1$ | $2$ |
+  | :---: | :---: | :---: | :---: |
+  | $\mathord{P(X = x_i)}$ | 0,2 | 0,5 | 0,3 |
+
+  Calculer $P(X\le 1)$.
+answer: 0,7

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Définir une variable aléatoire sur un univers $\Omega$, c'est associer à chaque issue …
+fillBlank: true
+choices:
+  - un nombre réel
+  - nécessairement un entier positif
+  - un événement contraire
+answers:
+  - 1

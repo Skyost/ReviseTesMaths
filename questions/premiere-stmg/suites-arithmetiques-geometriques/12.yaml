@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi ces suites, lesquelles sont arithmétiques ?
+choices:
+  - $u_n = 5n-3$
+  - $v_n = 7$
+  - $w_n = 3^n$
+  - $t_n = n^2$
+answers:
+  - 1
+  - 2

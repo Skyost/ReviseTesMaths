@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Déterminer la dérivée de $g:x\mapsto -2x^3+5x$.
+choices:
+  - $x\mapsto -6x^2+5$
+  - $x\mapsto -6x^2+5x$
+  - $x\mapsto -2x^2+5$
+answers:
+  - 1

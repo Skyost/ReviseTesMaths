@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que désigne l'écriture $\{X = 5\}$ ?
+choices:
+  - L'événement « la variable aléatoire $X$ prend la valeur $5$ »
+  - La probabilité que $X$ vaille $5$
+  - L'espérance de $X$
+answers:
+  - 1

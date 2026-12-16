@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si $P(A)>0$, les événements $A$ et $B$ sont indépendants lorsque …
+fillBlank: true
+choices:
+  - $P_A(B) = P(B)$
+  - $P_A(B) = 0\text{ uniquement}$
+  - $P_A(B) = P(A)\text{ uniquement}$
+answers:
+  - 1

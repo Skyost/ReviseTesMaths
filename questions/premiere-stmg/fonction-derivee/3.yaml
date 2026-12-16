@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: La valeur $f'(2)$ est le coefficient directeur de la tangente à la courbe de $f$ au point d'abscisse $2$ lorsque $f$ est dérivable en $2$.
+answer: true

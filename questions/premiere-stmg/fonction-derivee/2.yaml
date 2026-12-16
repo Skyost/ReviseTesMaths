@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $f$ est dérivable sur un intervalle $I$, comment appelle-t-on la fonction qui à tout réel $x$ de $I$ associe $f'(x)$ ?
+choices:
+  - La fonction dérivée de $f$
+  - La tangente en $x$
+  - La fonction inverse de $f$
+answers:
+  - 1

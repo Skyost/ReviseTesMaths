@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Calculer $f'(x)$ pour $f(x) = 4x^2-3$.
+choices:
+  - $8x$
+  - $8x-3$
+  - $4x$
+answers:
+  - 1

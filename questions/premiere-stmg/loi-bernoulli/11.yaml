@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Lire le paramètre de la loi de Bernoulli suivie par $X$.
+
+  | $x_i$ | $0$ | $1$ |
+  | :---: | :---: | :---: |
+  | $\mathord{P(X = x_i)}$ | 0,63 | 0,37 |
+answer: 0,37

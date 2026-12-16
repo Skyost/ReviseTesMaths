@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: On note $X$ le gain algébrique d'un joueur. Associer chaque événement à sa signification.
+associations:
+  $\{X\gt 0\}$: Gain
+  $\{X = 0\}$: Partie nulle
+  $\{X<0\}$: Perte

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un salaire augmente de $35$ € chaque année. Quelle suite modélise cette évolution ?
+choices:
+  - Arithmétique de raison $35$
+  - Géométrique de raison $35$
+  - Géométrique de raison $1{,}35$
+answers:
+  - 1

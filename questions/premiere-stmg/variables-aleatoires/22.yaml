@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Une variable aléatoire $X$ vaut toujours ${{randint(2, 20)}}$. Calculer $E(X)$.
+answer: '{{mustaches[0]}}'

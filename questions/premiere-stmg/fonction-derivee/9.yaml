@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $u$ et $v$ sont deux fonctions dérivables, quelle est la dérivée de $u+v$ ?
+choices:
+  - $u'+v'$
+  - $u'v'$
+  - $u+v'$
+answers:
+  - 1

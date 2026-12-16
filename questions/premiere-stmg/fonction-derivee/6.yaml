@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Soit $f(x)=-{{randint(2, 9)}} x+7$. Donner la valeur de $f'(0)$.
+answer: '{{0-mustaches[0]}}'

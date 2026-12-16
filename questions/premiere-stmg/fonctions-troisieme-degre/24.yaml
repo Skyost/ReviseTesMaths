@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le signe de $x(x-1)(x+1)$ lorsque $0<x<1$ ?
+choices:
+  - Strictement négatif
+  - Strictement positif
+  - Nul
+answers:
+  - 1

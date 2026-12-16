@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Lors de deux épreuves de Bernoulli indépendantes de même paramètre $p$, quelle est la probabilité d'obtenir un succès puis un échec, dans cet ordre ?
+choices:
+  - $p(1-p)$
+  - $2p(1-p)$
+  - $p^2$
+answers:
+  - 1

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: On lance une pièce. On gagne $3$ € si on obtient pile et on perd $2$ € sinon. Quelles valeurs peut prendre la variable aléatoire $X$ donnant le gain en euros ?
+choices:
+  - $3$
+  - $-2$
+  - $2$
+  - $0$
+answers:
+  - 1
+  - 2

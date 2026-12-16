@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On note $X$ le nombre de clients qui entrent dans une boutique en une heure. Comment noter l'événement « au moins dix clients entrent dans la boutique » ?
+choices:
+  - $\{X\ge 10\}$
+  - $\{X>10\}$
+  - $\{X\le 10\}$
+answers:
+  - 1

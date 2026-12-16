@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est la dérivée de la fonction $x\mapsto x$ ?
+choices:
+  - $x\mapsto 1$
+  - $x\mapsto 0$
+  - $x\mapsto x$
+answers:
+  - 1

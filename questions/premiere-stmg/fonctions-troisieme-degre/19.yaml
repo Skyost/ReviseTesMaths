@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Donner la plus petite racine de $f:x\mapsto x(x-1)(x+6)$.
+answer: '-6'

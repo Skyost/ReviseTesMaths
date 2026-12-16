@@ -1,0 +1,12 @@
+category: quick
+type: input
+text: |-
+  On choisit un élève au hasard.
+
+  | Option | Oui | Non |
+  | :---: | :---: | :---: |
+  | A | 15 | 5 |
+  | B | 12 | 18 |
+
+  Sachant qu'il est en classe A, quelle est la probabilité qu'il ait choisi l'option ?
+answer: 0,75

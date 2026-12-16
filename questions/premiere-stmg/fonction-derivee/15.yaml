@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: Associer chaque fonction à sa fonction dérivée.
+associations:
+  $x\mapsto 2x^3$: $x\mapsto 6x^2$
+  $x\mapsto 3x^2$: $x\mapsto 6x$
+  $x\mapsto 6x$: $x\mapsto 6$

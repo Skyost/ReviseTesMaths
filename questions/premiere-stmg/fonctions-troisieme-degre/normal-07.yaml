@@ -1,0 +1,12 @@
+category: normal
+type: choice
+text: Soit $f:x\mapsto -2x(x-3)(x+1)$. Sur quels intervalles a-t-on $f(x)\ge 0$ ?
+choices:
+  - $]-\infty \,;-1]$
+  - $[0\,;3]$
+  - $[-1\,;0]$
+  - $[3\,;+\infty [$
+answers:
+  - 1
+  - 2
+explanation: Le produit $x(x-3)(x+1)$ est négatif sur $]-\infty \,;-1]$ et sur $[0\,;3]$. En multipliant par $-2$, on change le sens de l'inégalité.

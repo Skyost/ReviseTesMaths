@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner le signe de $(x-1)(x-2)(x-3)$ pour $x>3$.
+choices:
+  - Strictement positif
+  - Strictement négatif
+  - Nul
+answers:
+  - 1

@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: La tangente en $A(3\,;-2)$ est parallèle à la droite d'équation $y = -5x+1$. Donner le nombre dérivé de $f$ en $3$.
+answer: '-5'

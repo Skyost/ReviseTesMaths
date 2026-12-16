@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour une suite géométrique à termes non nuls, quel quotient donne sa raison ?
+choices:
+  - $\frac{v_{n+1}}{v_n}$
+  - $\frac{v_n}{v_{n+1}}$
+  - $\frac{v_{n+1}}{n+1}$
+answers:
+  - 1

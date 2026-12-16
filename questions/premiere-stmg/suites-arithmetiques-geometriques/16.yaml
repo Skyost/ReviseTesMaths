@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Soit $(v_n)$ géométrique de premier terme $v_0= {{randint(2, 9)}}$ et de raison $2$. Calculer $v_3$.
+answer: '{{mustaches[0]*8}}'

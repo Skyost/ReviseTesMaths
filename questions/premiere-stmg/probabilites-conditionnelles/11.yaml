@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On a $P(B) = 0{,}5$ et $P(A\cap B) = 0{,}2$. Donner $P_B(A)$.
+answer: 0,4

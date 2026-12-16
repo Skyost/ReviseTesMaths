@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: À quel événement correspond $\{X<3\}$ si $X$ est le nombre de pannes d'une machine en une semaine ?
+choices:
+  - Il y a au plus deux pannes.
+  - Il y a au moins trois pannes.
+  - Il y a exactement trois pannes.
+answers:
+  - 1

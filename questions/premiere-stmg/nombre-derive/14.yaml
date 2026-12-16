@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: La tangente à la courbe de $f$ au point d'abscisse $2$ a pour équation $y = 3x-7$. Donner $f'(2)$.
+answer: '3'

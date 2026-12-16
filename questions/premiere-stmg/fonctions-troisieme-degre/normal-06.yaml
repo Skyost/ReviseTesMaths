@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère $f:x\mapsto (x+2)(x-1)(x-4)$. Résoudre l'inéquation $f(x)<0$.
+choices:
+  - $]-\infty \,;-2[\ \cup\ ]1\,;4[$
+  - $]-2\,;1[\ \cup\ ]4\,;+\infty [$
+  - $]-\infty \,;-2]\ \cup\ [1\,;4]$
+answers:
+  - 1
+explanation: Les trois facteurs sont strictement négatifs pour $x<-2$. Un seul l'est pour $1<x<4$. Ce sont les deux cas où le produit est strictement négatif.

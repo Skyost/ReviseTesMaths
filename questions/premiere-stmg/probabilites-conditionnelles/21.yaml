@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: On note $A$ l'événement « être abonné » et $J$ l'événement « être jeune ». Associer chaque probabilité à son interprétation.
+associations:
+  $P_A(J)$: Jeune sachant abonné
+  $P_J(A)$: Abonné sachant jeune
+  $P(A\cap J)$: Jeune et abonné

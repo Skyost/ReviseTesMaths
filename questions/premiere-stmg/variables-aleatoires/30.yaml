@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Quelles affirmations sont vraies si le gain algébrique d'un jeu a une espérance de $-0{,}5$ € ?
+choices:
+  - Le jeu est défavorable au joueur.
+  - Sur un grand nombre de parties, le joueur peut s'attendre à perdre en moyenne $0{,}50$ € par partie.
+  - Le joueur perd exactement $0{,}50$ € à chaque partie.
+answers:
+  - 1
+  - 2

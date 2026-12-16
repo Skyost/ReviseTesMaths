@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles suites sont géométriques ?
+choices:
+  - $u_n = 3\times 2^n$
+  - $v_n = 5\times 0{,}8^n$
+  - $w_n = 2n+1$
+  - $t_n = n^2$
+answers:
+  - 1
+  - 2

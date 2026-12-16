@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Une fonction affine a pour expression $f(x)= {{randint(2, 9)}} x-3$. Calculer son taux de variation entre $0$ et $2$.
+answer: '{{mustaches[0]}}'

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle est l'équation réduite de la tangente à $\mathcal{C}_f$ au point d'abscisse $a$ ?
+choices:
+  - $y = f'(a)(x-a)+f(a)$
+  - $y = f(a)(x-a)+f'(a)$
+  - $y = f'(a)x+f(a)\text{ dans tous les cas}$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Dans une urne contenant deux boules rouges et trois boules bleues, on effectue deux tirages au hasard. Comment procéder pour que les tirages soient identiques et indépendants ?
+choices:
+  - Remettre la première boule et mélanger avant de tirer la seconde.
+  - Garder la première boule de côté.
+  - Retirer toutes les boules de la couleur obtenue.
+answers:
+  - 1

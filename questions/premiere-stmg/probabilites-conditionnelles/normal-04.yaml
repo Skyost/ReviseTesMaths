@@ -1,0 +1,9 @@
+category: normal
+type: choice
+text: Une entreprise compte $250$ salariés. Parmi les $150$ salariés présents sur site le lundi, $90$ déjeunent au restaurant d'entreprise. Au total, $100$ salariés y déjeunent au cours de la semaine. On choisit un salarié au hasard. Les événements « être sur site le lundi » et « déjeuner au restaurant d'entreprise au cours de la semaine » sont-ils indépendants ?
+choices:
+  - Non
+  - Oui
+answers:
+  - 1
+explanation: La probabilité de déjeuner au restaurant est $100\div 250 = 0{,}4$. Sachant que le salarié est présent le lundi, elle vaut $90\div 150 = 0{,}6$. Les probabilités sont différentes.

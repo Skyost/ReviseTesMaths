@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Parmi ces écritures, laquelle est la forme factorisée de $x^3-4x$ en produit de facteurs du premier degré ?
+choices:
+  - $x(x-2)(x+2)$
+  - $x(x-4)(x+4)$
+  - $x(x-2)^2$
+answers:
+  - 1

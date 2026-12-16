@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La fonction dérivée de $x\mapsto x^2$ est …
+fillBlank: true
+choices:
+  - $x\mapsto 2x$
+  - $x\mapsto x$
+  - $x\mapsto 2$
+answers:
+  - 1

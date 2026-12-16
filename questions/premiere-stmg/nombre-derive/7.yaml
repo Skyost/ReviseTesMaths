@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Si $f(a) = f(b)$ avec $a\ne b$, que vaut le taux de variation de $f$ entre $a$ et $b$ ?
+answer: '0'

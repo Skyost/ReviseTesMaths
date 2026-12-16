@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Une suite est géométrique si l'on passe d'un terme au suivant en … toujours par le même nombre.
+fillBlank: true
+choices:
+  - multipliant
+  - ajoutant
+  - soustrayant
+answers:
+  - 1

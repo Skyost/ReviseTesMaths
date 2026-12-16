@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Si $f'(x)\le 0$ sur un intervalle $I$, la fonction $f$ est … sur $I$.
+fillBlank: true
+choices:
+  - décroissante
+  - strictement croissante
+  - strictement positive
+answers:
+  - 1

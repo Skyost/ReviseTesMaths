@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: La courbe de $f:x\mapsto 4x^3-7$ coupe l'axe des ordonnées en un point $A$. Donner l'ordonnée de $A$.
+answer: '-7'

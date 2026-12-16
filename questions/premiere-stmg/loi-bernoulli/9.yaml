@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Soit $X$ une variable aléatoire suivant la loi de Bernoulli de paramètre $p$. On a $P(X = 1) = \dots$
+fillBlank: true
+choices:
+  - $p$
+  - $1-p$
+  - $p^2$
+answers:
+  - 1

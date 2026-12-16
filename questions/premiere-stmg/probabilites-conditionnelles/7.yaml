@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On choisit un élève au hasard. On note $I$ l'événement « l'élève est interne » et $S$ l'événement « l'élève est sportif ». Comment note-t-on la probabilité qu'il soit sportif sachant qu'il est interne ?
+choices:
+  - $P_I(S)$
+  - $P_S(I)$
+  - $P(I\cap S)$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: À quelle condition sur $P(A)$ la probabilité $P_A(B)$ est-elle définie ?
+choices:
+  - $P(A)>0$
+  - $P(A) = 0$
+  - $P(A) = P(B)\text{ uniquement}$
+answers:
+  - 1

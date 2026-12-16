@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si la dérivée d'une fonction est nulle sur tout un intervalle, la fonction est constante sur cet intervalle.
+answer: true

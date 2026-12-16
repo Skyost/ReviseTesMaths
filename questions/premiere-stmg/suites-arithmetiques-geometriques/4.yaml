@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: Soit $(u_n)$ une suite arithmétique avec $u_0= {{randint(1, 8)}}$ et $r = 3$. Calculer $u_4$.
+answer: '{{mustaches[0]+12}}'

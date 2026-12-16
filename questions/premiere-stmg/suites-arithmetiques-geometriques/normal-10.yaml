@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: En janvier, un commerce vend $500$ articles. Il compare deux modèles pour les mois suivants. Le premier prévoit $40$ ventes supplémentaires par mois et le second une hausse de $8$ % par mois. Quel modèle prévoit le plus de ventes en mars ?
+choices:
+  - Le second
+  - Le premier
+  - Les deux prévoient le même nombre de ventes.
+answers:
+  - 1
+explanation: De janvier à mars, il y a deux évolutions. Le premier modèle donne $500+2\times 40 = 580$. Le second donne $500\times 1{,}08^2 = 583{,}2$. C'est donc le second modèle qui prévoit le plus de ventes.

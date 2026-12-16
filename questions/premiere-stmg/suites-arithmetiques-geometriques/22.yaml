@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une suite géométrique a pour premier terme $100$ et pour raison $0{,}75$. Quel est son sens de variation ?
+choices:
+  - Strictement décroissante
+  - Strictement croissante
+  - Constante
+answers:
+  - 1

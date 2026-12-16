@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $f:x\mapsto 5-2x+3x^3$. Donner le coefficient de $x^2$.
+answer: '0'

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Une distance $d(t)$ est exprimée en mètres et un temps $t$ en secondes. Dans quelle unité s'exprime $d'(t)$ ?
+choices:
+  - En m/s
+  - En m²
+  - En s/m
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: On dit qu'une fonction $f$ est dérivable en $a$ lorsque …
+fillBlank: true
+choices:
+  - le nombre dérivé $f'(a)$ existe
+  - $f(a) = 0$
+  - $f(a)$ est strictement positif
+answers:
+  - 1

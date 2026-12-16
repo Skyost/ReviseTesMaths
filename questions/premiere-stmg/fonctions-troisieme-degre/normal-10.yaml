@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On donne $x^3-8 = (x-2)(x^2+2x+4)$. Pourquoi l'équation $x^3-8 = 0$ n'admet-elle pas d'autre solution que $2$ dans $\mathbb{R}$ ?
+choices:
+  - Car $x^2+2x+4 = (x+1)^2+3$ est strictement positif.
+  - Car $x^2+2x+4 = (x+2)^2$.
+  - Car un polynôme du troisième degré n'a qu'une seule racine dans tous les cas.
+answers:
+  - 1
+explanation: Pour tout réel $x$, $(x+1)^2\ge 0$. Donc $x^2+2x+4\ge 3$. Le second facteur ne s'annule jamais et le premier s'annule uniquement pour $x = 2$.

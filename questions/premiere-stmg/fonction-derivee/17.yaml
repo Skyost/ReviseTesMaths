@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles fonctions ont pour dérivée $x\mapsto 4x-3$ ?
+choices:
+  - $x\mapsto 2x^2-3x$
+  - $x\mapsto 2x^2-3x+7$
+  - $x\mapsto 4x^2-3x$
+  - $x\mapsto 2x^2+3x$
+answers:
+  - 1
+  - 2

@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Quelles probabilités sont de somme $1$ pour $P(A)>0$ ?
+choices:
+  - $P_A(B)$
+  - $P_A(\overline{B})$
+  - $P_B(A)\text{ dans tous les cas}$
+  - $P(\overline{A})\text{ dans tous les cas}$
+answers:
+  - 1
+  - 2

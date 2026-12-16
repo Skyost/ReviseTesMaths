@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment appelle-t-on également le taux de variation de $f$ entre deux réels distincts ?
+choices:
+  - Le taux d'accroissement
+  - L'ordonnée à l'origine
+  - La variation absolue de $f$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: En Python, si `L` contient les $0$ et les $1$ d'un échantillon de taille $n>0$, quelle instruction donne la fréquence des $1$ ?
+choices:
+  - '`sum(L) / n`'
+  - '`sum(L)`'
+  - '`len(L) / n`'
+answers:
+  - 1

@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si $A\subset B$ et $P(A)>0$, alors $P_A(B) = 1$.
+answer: true

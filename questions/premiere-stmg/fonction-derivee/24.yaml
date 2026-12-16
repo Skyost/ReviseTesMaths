@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On donne $f'(x) = 2x-10$. En quelle valeur de $x$ la dérivée s'annule-t-elle ?
+answer: '5'

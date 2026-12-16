@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $f$ décroît strictement avant $a$ puis croît strictement après $a$, et si $f$ est dérivable en $a$, quel extremum atteint-elle en $a$ ?
+choices:
+  - Un minimum local
+  - Un maximum local
+  - Aucun
+answers:
+  - 1

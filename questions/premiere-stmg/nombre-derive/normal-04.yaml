@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On a $f(4) = 7$ et $f'(4) = 3$. Déterminer l'équation réduite de la tangente à $\mathcal{C}_f$ au point d'abscisse $4$.
+choices:
+  - $y = 3x-5$
+  - $y = 3x+7$
+  - $y = 7x-25$
+answers:
+  - 1
+explanation: On utilise $y = f'(4)(x-4)+f(4)$. On obtient $y = 3(x-4)+7 = 3x-5$.

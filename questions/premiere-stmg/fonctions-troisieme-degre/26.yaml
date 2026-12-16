@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Les racines de $f$ sont les abscisses des points d'intersection de $\mathcal{C}_f$ avec …
+fillBlank: true
+choices:
+  - l'axe des abscisses
+  - l'axe des ordonnées
+  - la droite d'équation $y = 1$
+answers:
+  - 1

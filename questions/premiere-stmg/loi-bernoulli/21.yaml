@@ -1,0 +1,13 @@
+category: quick
+type: choice
+text: On note $S$ le succès et $E$ l'échec. Quels chemins correspondent à deux succès en trois épreuves ?
+choices:
+  - $SSE$
+  - $SES$
+  - $ESS$
+  - $SEE$
+  - $SSS$
+answers:
+  - 1
+  - 2
+  - 3

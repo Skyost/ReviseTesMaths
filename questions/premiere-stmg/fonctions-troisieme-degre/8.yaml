@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Donner la valeur exacte de la solution de l'équation $x^3 = 12$.
+choices:
+  - $\sqrt[3]{12}$
+  - $\sqrt{12}$
+  - $4$
+  - $12^3$
+answers:
+  - 1

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un jeu dont le gain algébrique a une espérance nulle est dit …
+fillBlank: true
+choices:
+  - équitable
+  - nécessairement gagnant
+  - impossible
+answers:
+  - 1

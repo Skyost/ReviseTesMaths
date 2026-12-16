@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $f'(x)>0$ sur un intervalle $I$, quel est le sens de variation de $f$ sur $I$ ?
+choices:
+  - Strictement croissante
+  - Strictement décroissante
+  - Constante
+answers:
+  - 1

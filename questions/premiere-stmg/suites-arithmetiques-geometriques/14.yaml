@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Quelle est la raison de la suite géométrique définie par $v_{n+1} = 0{,}92v_n$ et $v_0 = 100$ ?
+answer: 0,92

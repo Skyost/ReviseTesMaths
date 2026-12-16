@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Une suite géométrique de premier terme strictement positif et de raison $q>1$ est strictement croissante.
+answer: true

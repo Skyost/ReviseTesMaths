@@ -1,0 +1,7 @@
+category: quick
+type: association
+text: On note $X$ la variable aléatoire qui vaut $1$ en cas de succès et $0$ sinon. Associer à chaque probabilité d'échec la valeur de $E(X)$.
+associations:
+  $0{,}1$: $0{,}9$
+  $0{,}32$: $0{,}68$
+  $0{,}75$: $0{,}25$

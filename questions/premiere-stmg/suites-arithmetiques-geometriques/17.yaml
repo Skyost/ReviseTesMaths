@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Donner l'expression de $v_n$ en fonction de $n$ pour une suite géométrique de premier terme $v_0$ et de raison $q>0$.
+choices:
+  - $v_n = v_0\times q^n$
+  - $v_n = v_0+nq$
+  - $v_n = v_0\times q^{n+1}$
+answers:
+  - 1

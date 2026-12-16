@@ -1,0 +1,9 @@
+category: quick
+type: input
+text: |-
+  Lire l'abscisse où $f$ atteint son minimum.
+
+  | $x$ | $-3$ |   | $1$ |   | $5$ |
+  | :---: | :---: | :---: | :---: | :---: | :---: |
+  | $f'(x)$ | $\mathord{-}$ | $\mathord{-}$ | $0$ | $\mathord{+}$ | $\mathord{+}$ |
+answer: '1'

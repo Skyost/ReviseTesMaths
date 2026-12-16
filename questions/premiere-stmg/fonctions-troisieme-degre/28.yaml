@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le sens de variation de la fonction $x\mapsto -3x^3+1$ sur $\mathbb{R}$ ?
+choices:
+  - Elle est strictement décroissante.
+  - Elle est strictement croissante.
+  - Elle est constante.
+answers:
+  - 1

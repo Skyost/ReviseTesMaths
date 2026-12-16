@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On simule $50$ échantillons de taille $200$. Combien de fréquences obtient-on si on calcule la fréquence du succès pour chacun des échantillons ?
+answer: '50'

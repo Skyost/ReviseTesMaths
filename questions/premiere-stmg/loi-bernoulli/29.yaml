@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Une simulation de cent lancers d'une pièce équilibrée donne nécessairement cinquante fois pile.
+answer: false
+explanation: La probabilité d'obtenir pile vaut $0{,}5$. La fréquence observée peut être différente de $0{,}5$.

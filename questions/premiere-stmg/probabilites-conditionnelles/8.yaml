@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Pour calculer $P_A(B)$, avec $P(A)>0$, on divise $P(A\cap B)$ par …
+fillBlank: true
+choices:
+  - $P(A)$
+  - $P(B)$
+  - $P(A\cup B)$
+answers:
+  - 1

@@ -1,0 +1,5 @@
+version: 2
+category: quick
+type: input
+text: On répète ${{randint(3, 9)}}$ fois une épreuve de Bernoulli de manière indépendante. Donner la taille de l'échantillon ainsi obtenu.
+answer: '{{mustaches[0]}}'

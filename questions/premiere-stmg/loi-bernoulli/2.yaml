@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si on note $S$ le succès et $E$ l'échec, quelle égalité a-t-on ?
+choices:
+  - $E = \overline{S}$
+  - $E = S$
+  - $P(E) = P(S)\text{ dans tous les cas}$
+answers:
+  - 1

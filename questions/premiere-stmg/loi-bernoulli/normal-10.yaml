@@ -1,0 +1,14 @@
+category: normal
+type: input
+text: |-
+  On a simulé $200$ échantillons de même taille. Voici la répartition des fréquences $f$ obtenues.
+
+  | Fréquence | Effectif |
+  | :---: | :---: |
+  | $\mathord{f<0{,}4}$ | $7$ |
+  | $\mathord{0{,}4\le f\le 0{,}6}$ | $184$ |
+  | $\mathord{f>0{,}6}$ | $9$ |
+
+  Quel pourcentage des fréquences est en dehors de $[0{,}4\,;0{,}6]$ ?
+answer: '8'
+explanation: On compte $7+9 = 16$ fréquences en dehors de l'intervalle. Cela représente $\frac{16}{200}\times 100 = 8$ % des fréquences.

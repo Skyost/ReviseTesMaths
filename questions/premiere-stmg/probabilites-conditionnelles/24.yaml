@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: $A$ et $B$ sont indépendants, $P(A) = 0{,}3$ et $P(B) = 0{,}6$. Donner $P(A\cap B)$.
+answer: 0,18

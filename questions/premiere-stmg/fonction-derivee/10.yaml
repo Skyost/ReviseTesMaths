@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soient $k$ un réel et $u$ une fonction dérivable. Donner la dérivée de $ku$.
+choices:
+  - $ku'$
+  - $k+u'$
+  - $u'$
+answers:
+  - 1

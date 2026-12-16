@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment obtient-on la courbe de $x\mapsto x^3+4$ à partir de celle de la fonction cube ?
+choices:
+  - Par une translation de quatre unités vers le haut
+  - Par une translation de quatre unités vers la droite
+  - Par une translation de quatre unités vers le bas
+answers:
+  - 1

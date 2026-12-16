@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: On peut calculer le taux de variation entre $a$ et $a$ avec la formule $\frac{f(b)-f(a)}{b-a}$ en remplaçant $b$ par $a$.
+answer: false
+explanation: Le dénominateur serait nul.

@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Soit $(v_n)$ la suite définie pour tout entier naturel $n$ par $v_n = \frac{40}{2^n}$. Quelle est sa nature ?
+choices:
+  - Géométrique de raison $0{,}5$
+  - Géométrique de raison $2$
+  - Arithmétique de raison $-2$
+answers:
+  - 1
+explanation: On a $v_{n+1} = \frac{40}{2^{n+1}} = \frac{1}{2}\times \frac{40}{2^n} = 0{,}5v_n$. La suite est donc géométrique de raison $0{,}5$.

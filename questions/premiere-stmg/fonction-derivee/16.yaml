@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux fonctions qui ont la même fonction dérivée sont nécessairement égales.
+answer: false
+explanation: Les fonctions $x\mapsto x^2$ et $x\mapsto x^2+1$ ont toutes les deux pour dérivée $x\mapsto 2x$.

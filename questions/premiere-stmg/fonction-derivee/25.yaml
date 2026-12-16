@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On a $f'(x) = 6-3x$. Sur quel intervalle $f$ est-elle croissante ?
+choices:
+  - $]-\infty \,;2]$
+  - $[2\,;+\infty [$
+  - $[-2\,;4]$
+answers:
+  - 1

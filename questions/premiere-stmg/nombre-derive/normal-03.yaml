@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: La tangente à $\mathcal{C}_f$ au point d'abscisse $3$ a pour équation $y = -2x+11$. Quelles sont les valeurs de $f(3)$ et de $f'(3)$ ?
+choices:
+  - $f(3) = 5$ et $f'(3) = -2$
+  - $f(3) = -2$ et $f'(3) = 5$
+  - $f(3) = 11$ et $f'(3) = -2$
+answers:
+  - 1
+explanation: Le point de tangence appartient à la droite. On a $f(3) = -2\times 3+11 = 5$. Son coefficient directeur est $-2$, donc $f'(3) = -2$.

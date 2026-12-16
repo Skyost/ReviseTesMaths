@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: Deux événements incompatibles de probabilités strictement positives sont indépendants.
+answer: false
+explanation: La probabilité de leur intersection est nulle alors que le produit de leurs probabilités est strictement positif.

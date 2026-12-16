@@ -1,0 +1,12 @@
+category: quick
+type: choice
+text: Quelles situations réalisent l'événement $A\cup B$ ?
+choices:
+  - $A$ seul est réalisé.
+  - $B$ seul est réalisé.
+  - $A$ et $B$ sont réalisés.
+  - Ni $A$ ni $B$ ne sont réalisés.
+answers:
+  - 1
+  - 2
+  - 3

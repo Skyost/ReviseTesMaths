@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On lance deux fois une pièce équilibrée de manière indépendante. Sachant que le premier lancer a donné pile, donner la probabilité d'obtenir face au deuxième lancer.
+answer: 0,5

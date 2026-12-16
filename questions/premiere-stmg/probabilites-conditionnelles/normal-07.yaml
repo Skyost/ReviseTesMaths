@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: Une urne contient quatre boules blanches et six boules rouges. On tire successivement deux boules au hasard sans remise. Sachant que la première est rouge, donner la probabilité que la seconde soit blanche sous forme irréductible.
+choices:
+  - $\frac{4}{9}$
+  - $\frac{4}{10}$
+  - $\frac{3}{9}$
+answers:
+  - 1
+explanation: Après le premier tirage, il reste neuf boules dont quatre blanches. La probabilité conditionnelle cherchée est donc $\frac{4}{9}$.

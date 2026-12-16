@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que vaut l'espérance d'une variable aléatoire qui suit la loi de Bernoulli de paramètre $p$ ?
+choices:
+  - $p$
+  - $1-p$
+  - $p(1-p)$
+answers:
+  - 1

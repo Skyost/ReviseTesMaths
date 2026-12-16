@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Dans un magasin, $40$ % des clients ont une carte de fidélité. Parmi ceux-ci, $75$ % utilisent un bon de réduction. Parmi les autres, $10$ % en utilisent un. On choisit un client au hasard. Calculer la probabilité qu'il utilise un bon de réduction.
+answer: 0,36
+explanation: On distingue les clients ayant une carte et ceux qui n'en ont pas. La probabilité cherchée vaut $0{,}4\times 0{,}75+0{,}6\times 0{,}1 = 0{,}3+0{,}06 = 0{,}36$.

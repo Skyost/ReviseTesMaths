@@ -1,0 +1,21 @@
+category: normal
+type: choice
+text: |-
+  On choisit un élève au hasard dans ce groupe.
+
+  | Activité | Sport | Musique |
+  | :---: | :---: | :---: |
+  | Seconde | 30 | 20 |
+  | Première | 18 | 12 |
+
+  On note $S$ l'événement « pratiquer le sport » et $P$ l'événement « être en première ». Quelles affirmations sont vraies ?
+choices:
+  - $P_P(S) = 0{,}6$
+  - $P(S) = 0{,}6$
+  - $S$ et $P$ sont indépendants.
+  - $P_S(P) = 0{,}6$
+answers:
+  - 1
+  - 2
+  - 3
+explanation: On a $P_P(S) = 18\div 30 = 0{,}6$ et $P(S) = 48\div 80 = 0{,}6$. Les événements sont donc indépendants. En revanche, $P_S(P) = 18\div 48 = 0{,}375$.

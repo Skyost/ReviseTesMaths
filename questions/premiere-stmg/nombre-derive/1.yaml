@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Une droite passant par deux points distincts d'une courbe $\mathcal{C}_f$ est appelée une … à $\mathcal{C}_f$.
+fillBlank: true
+choices:
+  - sécante
+  - normale dans tous les cas
+  - médiatrice
+answers:
+  - 1

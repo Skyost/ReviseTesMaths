@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: $X$ prend les valeurs $2$ et $8$ avec la même probabilité. Donner $E(X)$.
+answer: '5'

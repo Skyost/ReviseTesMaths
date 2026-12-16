@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: La fonction cube est une fonction …
+fillBlank: true
+choices:
+  - impaire
+  - paire
+  - constante
+answers:
+  - 1

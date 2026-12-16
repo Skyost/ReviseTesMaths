@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: On considère la tangente à $\mathcal{C}_f$ au point $A(5\,;12)$. On sait que $f'(5) = -3$. Quelle est l'abscisse du point d'intersection de cette tangente avec l'axe des abscisses ?
+answer: '9'
+explanation: Son équation est $y = -3(x-5)+12 = -3x+27$. Sur l'axe des abscisses, $y = 0$. On résout $-3x+27 = 0$, ce qui donne $x = 9$.

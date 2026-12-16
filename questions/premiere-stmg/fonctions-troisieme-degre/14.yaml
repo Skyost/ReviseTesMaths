@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Un nombre réel $r$ est une racine d'un polynôme $f$ si et seulement si …
+fillBlank: true
+choices:
+  - $f(r) = 0$
+  - $f(0) = r$
+  - $f(r) = r$
+answers:
+  - 1

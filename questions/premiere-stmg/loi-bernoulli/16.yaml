@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On lance un dé équilibré numéroté de $1$ à $6$. Le succès est « obtenir un multiple de trois ». Quel est le paramètre de la loi de Bernoulli associée ?
+choices:
+  - $\frac{1}{3}$
+  - $\frac{1}{6}$
+  - $\frac{1}{2}$
+answers:
+  - 1

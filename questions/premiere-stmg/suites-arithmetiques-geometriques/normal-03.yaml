@@ -1,0 +1,10 @@
+category: normal
+type: choice
+text: On considère la suite $(u_n)$ définie sur $\mathbb{N}$ par $u_n = 5-3n$. Démontrer qu'elle est arithmétique en choisissant le calcul correct.
+choices:
+  - $u_{n+1}-u_n = 5-3(n+1)-(5-3n) = -3$
+  - $u_{n+1}-u_n = 3$
+  - $u_{n+1}-u_n = 5$
+answers:
+  - 1
+explanation: La différence entre deux termes consécutifs est constante et vaut $-3$. La suite est donc arithmétique de raison $-3$.

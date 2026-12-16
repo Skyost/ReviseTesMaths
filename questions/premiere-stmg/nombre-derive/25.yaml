@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On sait que $f(0) = 4$ et $f'(0) = -2$. Donner l'équation de la tangente en $0$.
+choices:
+  - $y = -2x+4$
+  - $y = 4x-2$
+  - $y = -2x$
+answers:
+  - 1

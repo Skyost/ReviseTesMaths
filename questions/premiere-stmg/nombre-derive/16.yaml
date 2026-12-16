@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Si $f'(a)<0$, alors la tangente au point d'abscisse $a$ a une pente strictement négative.
+answer: true

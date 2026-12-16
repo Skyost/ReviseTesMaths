@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Les trois premiers termes d'une suite géométrique sont $3$, $6$ et $12$. Donner son quatrième terme.
+answer: '24'

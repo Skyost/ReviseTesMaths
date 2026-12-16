@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: La dérivée de $f$ passe du signe $\mathord{+}$ au signe $\mathord{-}$ en s'annulant en $a$. Que présente $f$ en $a$ ?
+choices:
+  - Un maximum local
+  - Un minimum local
+  - Une valeur interdite
+answers:
+  - 1

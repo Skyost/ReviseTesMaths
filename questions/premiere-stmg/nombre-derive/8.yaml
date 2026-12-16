@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Pour $f:x\mapsto x^2$, calculer le taux de variation de $f$ entre $1$ et $3$.
+answer: '4'

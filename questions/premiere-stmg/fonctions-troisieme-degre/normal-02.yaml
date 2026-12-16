@@ -1,0 +1,5 @@
+category: normal
+type: input
+text: Un réservoir cubique a un volume de $3\,375$ L. Calculer la longueur d'une arête de ce réservoir en dm.
+answer: '15'
+explanation: On a $3\,375$ L $= 3\,375$ dm³. En notant $x$ la longueur d'une arête en dm, on a $x^3 = 3\,375$. Donc $x = \sqrt[3]{3\,375} = 15$ dm.

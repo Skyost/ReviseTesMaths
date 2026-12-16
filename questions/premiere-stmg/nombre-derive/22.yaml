@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Pour $h\ne 0$, simplifier $\frac{(2+h)^2-4}{h}$.
+choices:
+  - $4+h$
+  - $2+h$
+  - $4h+h^2$
+answers:
+  - 1

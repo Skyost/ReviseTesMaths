@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Un arbre comporte une branche menant à $A$, puis une branche menant à $B$. Que lit-on sur cette deuxième branche ?
+choices:
+  - $P_A(B)$
+  - $P(B)\text{ dans tous les cas}$
+  - $P(A\cap B)$
+answers:
+  - 1

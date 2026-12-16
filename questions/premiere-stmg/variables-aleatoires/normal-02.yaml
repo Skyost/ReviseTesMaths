@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  Une variable aléatoire $X$ a pour loi le tableau suivant.
+
+  | $x_i$ | $-3$ | $1$ | $6$ |
+  | :---: | :---: | :---: | :---: |
+  | $\mathord{P(X = x_i)}$ | 0,4 | 0,35 | 0,25 |
+
+  Calculer son espérance.
+answer: 0,65
+explanation: On multiplie chaque valeur par sa probabilité. On obtient $E(X) = -3\times 0{,}4+1\times 0{,}35+6\times 0{,}25 = -1{,}2+0{,}35+1{,}5 = 0{,}65$.

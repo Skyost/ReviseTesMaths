@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Sur un arbre de probabilités, comment calcule-t-on la probabilité d'un chemin ?
+choices:
+  - On multiplie les probabilités des branches de ce chemin.
+  - On les additionne.
+  - On conserve la dernière probabilité.
+answers:
+  - 1

@@ -1,0 +1,12 @@
+category: normal
+type: input
+text: |-
+  On note $X$ le nombre d'articles achetés par un client.
+
+  | $x_i$ | 0 | 1 | 2 | 3 |
+  | :---: | :---: | :---: | :---: | :---: |
+  | $\mathord{P(X = x_i)}$ | 0,15 | 0,35 | 0,3 | ? |
+
+  Donner la probabilité qu'un client achète au moins deux articles.
+answer: 0,5
+explanation: On a $P(X = 3) = 1-0{,}15-0{,}35-0{,}3 = 0{,}2$. Donc $P(X\ge 2) = 0{,}3+0{,}2 = 0{,}5$.

@@ -1,0 +1,12 @@
+category: quick
+type: input
+text: |-
+  On choisit un client au hasard.
+
+  | Achat | Web | Boutique |
+  | :---: | :---: | :---: |
+  | Carte | 42 | 18 |
+  | Espèces | 0 | 15 |
+
+  Sachant qu'il a payé par carte, donner la probabilité qu'il ait acheté en ligne.
+answer: 0,7

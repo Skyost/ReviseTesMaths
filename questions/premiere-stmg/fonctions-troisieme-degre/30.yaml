@@ -1,0 +1,4 @@
+category: quick
+type: yesNo
+text: Les courbes représentatives de $x\mapsto 2x^3$ et de $x\mapsto -2x^3$ sont symétriques par rapport à l'axe des abscisses.
+answer: true

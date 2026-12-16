@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Que constate-t-on en général lorsqu'on augmente la taille des échantillons ?
+choices:
+  - Les fréquences des succès se resserrent autour de $p$.
+  - Les fréquences des succès se rapprochent toutes de $1$.
+  - Le paramètre $p$ augmente.
+answers:
+  - 1

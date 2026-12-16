@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Lorsque le point $B$ de la courbe se rapproche de $A$, la position limite de la sécante $(AB)$, lorsqu'elle existe, est la … en $A$.
+fillBlank: true
+choices:
+  - tangente
+  - parabole
+  - médiatrice
+answers:
+  - 1

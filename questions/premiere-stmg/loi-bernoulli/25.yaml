@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: On a obtenu la liste $[1, 0, 0, 1, 0]$ lors d'une simulation. Calculer la fréquence des $1$.
+answer: 0,4

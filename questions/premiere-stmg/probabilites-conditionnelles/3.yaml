@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Si $P(A) = 0{,}32$, donner $P(\overline{A})$.
+answer: 0,68

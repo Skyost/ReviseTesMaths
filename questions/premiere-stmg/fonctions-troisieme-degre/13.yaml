@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $f:x\mapsto -x^3+4x^2-2$. Calculer $f(1)$.
+answer: '1'

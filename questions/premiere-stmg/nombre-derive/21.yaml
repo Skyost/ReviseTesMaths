@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel quotient représente le taux de variation de $f$ entre $a$ et $a+h$ pour $h\ne 0$ ?
+choices:
+  - $\frac{f(a+h)-f(a)}{h}$
+  - $\frac{f(a)+h-f(a)}{h}$
+  - $\frac{f(a+h)}{a}$
+answers:
+  - 1

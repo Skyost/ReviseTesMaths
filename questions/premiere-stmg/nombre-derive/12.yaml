@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Comment note-t-on le nombre dérivé de $f$ en $a$ ?
+choices:
+  - $f'(a)$
+  - $f(a)$
+  - $f(a')$
+answers:
+  - 1

@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Soient $a$ et $b$ deux réels distincts de l'ensemble de définition de $f$. Quel quotient donne le taux de variation de $f$ entre $a$ et $b$ ?
+choices:
+  - $\frac{f(b)-f(a)}{b-a}$
+  - $\frac{f(b)-f(a)}{f(a)}$
+  - $\frac{b-a}{f(b)-f(a)}$
+answers:
+  - 1

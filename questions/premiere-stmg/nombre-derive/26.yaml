@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: On a $f(5) = -3$ et $f'(5) = 0$. Quelle est l'équation de la tangente en $5$ ?
+choices:
+  - $y = -3$
+  - $x = 5$
+  - $y = 0$
+answers:
+  - 1

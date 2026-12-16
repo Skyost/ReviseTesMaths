@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Si $A$ et $B$ sont indépendants, quelle égalité a-t-on ?
+choices:
+  - $P(A\cap B) = P(A)\times P(B)$
+  - $P(A\cap B) = P(A)+P(B)$
+  - $P(A\cup B) = 0$
+answers:
+  - 1

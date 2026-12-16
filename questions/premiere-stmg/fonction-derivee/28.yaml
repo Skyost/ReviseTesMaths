@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quel est le signe de $f'(0)$ si $f'(x) = 3(x-1)(x+2)$ ?
+choices:
+  - Strictement négatif
+  - Strictement positif
+  - Nul
+answers:
+  - 1

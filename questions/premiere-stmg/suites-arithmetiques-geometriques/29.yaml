@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: La suite définie par $u_0 = 1$ et $u_{n+1} = 2u_n+3$ est arithmétique.
+answer: false
+explanation: On obtient $1$, $5$ et $13$. Les différences successives valent $4$ et $8$.

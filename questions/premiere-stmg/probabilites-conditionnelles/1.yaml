@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: L'événement « $A$ est réalisé et $B$ est réalisé » se note …
+fillBlank: true
+choices:
+  - $A\cap B$
+  - $A\cup B$
+  - $\overline{A}$
+answers:
+  - 1

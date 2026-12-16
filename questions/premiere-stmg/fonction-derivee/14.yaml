@@ -1,0 +1,4 @@
+category: quick
+type: input
+text: Soit $g:x\mapsto x^3-2x$. Donner $g'(-2)$.
+answer: '10'

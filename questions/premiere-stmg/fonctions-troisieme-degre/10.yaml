@@ -1,0 +1,9 @@
+category: quick
+type: choice
+text: Quelle condition doit vérifier $a$ pour que $ax^3+bx^2+cx+d$ soit un polynôme de degré $3$ ?
+choices:
+  - $a\ne 0$
+  - $a = 0$
+  - $a>0\text{ obligatoirement}$
+answers:
+  - 1

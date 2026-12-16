@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: Parmi les fonctions suivantes, lesquelles sont des fonctions du troisième degré ?
+choices:
+  - $x\mapsto 2x^3-1$
+  - $x\mapsto x(x^2+5)$
+  - $x\mapsto 3x^2$
+  - $x\mapsto x^3-x^3+3x$
+answers:
+  - 1
+  - 2

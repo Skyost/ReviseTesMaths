@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: Le fait que les fréquences observées varient d'un échantillon à l'autre s'appelle …
+fillBlank: true
+choices:
+  - la fluctuation d'échantillonnage
+  - l'indépendance
+  - l'équiprobabilité
+answers:
+  - 1
