@@ -279,7 +279,15 @@ class _Header extends ConsumerWidget {
     ScoreData? flames = ref.watch(flameScoreProvider).value;
     ScoreData? claps = ref.watch(clapScoreProvider).value;
     return FHeader(
-      title: const Text('Révise tes maths !'),
+      // Leave room for both scores without cutting the title on narrow phones.
+      title: const Padding(
+        padding: EdgeInsetsDirectional.only(end: kSeparatorSize),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text('Révise tes maths !', maxLines: 1),
+        ),
+      ),
       suffixes: [
         if (enableScores && flames != null)
           ScoreBadgeWidget(

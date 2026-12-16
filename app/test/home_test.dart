@@ -16,8 +16,9 @@ import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 
+/// Checks the chapter list on small screens and the initial navigation.
 void main() {
-  testWidgets('The two polynomial chapters can be distinguished on a narrow phone', (tester) async {
+  testWidgets('The title and both polynomial chapters remain readable with scores on a narrow phone', (tester) async {
     tester.view.physicalSize = const Size(340, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -41,7 +42,8 @@ void main() {
           statsProvider.overrideWithBuild((_, _) => const Stats()),
           autoRefreshCurrentGradeSettingsEntryProvider.overrideWithBuild((_, _) => false),
           showIntroSettingsEntryProvider.overrideWithBuild((_, _) => false),
-          enableScoresSettingsEntryProvider.overrideWithBuild((_, _) => false),
+          enableScoresSettingsEntryProvider.overrideWithBuild((_, _) => true),
+          clapScoreProvider.overrideWithBuild((_, _) => const ClapScoreData(value: 980)),
           enableMemorizationChipsSettingsEntryProvider.overrideWithBuild((_, _) => false),
           flameScoreProvider.overrideWithBuild((_, _) => const FlameScoreData(value: 0)),
         ],
@@ -55,6 +57,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // The title shares its row with the two score badges.
+    final header = tester.renderObject<RenderParagraph>(find.text('Révise tes maths !'));
+    expect(header.didExceedMaxLines, isFalse);
     for (final chapter in chapters) {
       // Finding the Text widget alone would also match an ellipsized title.
       final title = tester.renderObject<RenderParagraph>(find.text(chapter.name));
