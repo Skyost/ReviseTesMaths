@@ -9,9 +9,13 @@ import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths/widgets/questions/figure.dart';
+import 'package:vector_graphics/vector_graphics.dart';
 
 /// Checks synchronization and the compiled question bank, when available.
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('An incomplete download cannot replace a saved grade', () {
     final json = {
       'id': 'test',
@@ -52,8 +56,20 @@ void main() {
           int minimum = category == QuestionCategory.quick ? 30 : 10;
           expect(questions.where((q) => q.category == category).length, greaterThanOrEqualTo(minimum), reason: '$path/${chapter.id} — ${category.name}');
         }
+        // A missing figure may leave a perfectly valid but unanswerable prompt.
+        final figures = bundle.questions.where((q) => q.chapterId == chapter.id && q.figure != null);
+        expect(questions.where((q) => q.figure != null), hasLength(figures.length), reason: chapter.id);
         for (final question in questions) {
           final id = '$path/${chapter.id} — ${question.text}';
+          if (question.figure case final figure?) {
+            expect(figure.description, isNotEmpty, reason: id);
+            final picture = await vg.loadPicture(QuestionFigureLoader(figure.data), null);
+            try {
+              expect(picture.size.isEmpty, isFalse, reason: id);
+            } finally {
+              picture.picture.dispose();
+            }
+          }
           if (question.category == QuestionCategory.normal) {
             expect(question.explanation, isNotEmpty, reason: id);
           }

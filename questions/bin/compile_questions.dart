@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as path;
+import 'package:vector_graphics_compiler/vector_graphics_compiler.dart' as vg;
 import 'package:yaml/yaml.dart';
 
 /// Compiles the YAML sources into the individual API documents and the grade bundles.
@@ -38,7 +39,7 @@ void main() {
 
       final chapterId = path.basename(chapter.path);
       final chapterPath = '$gradeId/$chapterId';
-      final questions = <String, YamlMap>{};
+      final questions = <String, Map<String, dynamic>>{};
       final prompts = <String>{};
       for (final file in _entries<File>(chapter)) {
         if (file.path == chapterFile.path || !file.path.endsWith('.yaml')) {
@@ -49,8 +50,14 @@ void main() {
           throw FormatException('Reserved question name: ${file.path}');
         }
         final questionPath = '$chapterPath/$name.json';
-        final question = _readYaml(file);
-        _validateQuestion(question, file);
+        final yaml = _readYaml(file);
+        _validateQuestion(yaml, file);
+        final question = Map<String, dynamic>.from(yaml);
+        if (yaml.containsKey('figure')) {
+          // Older versions cannot display the data needed to answer the question.
+          question['version'] = 3;
+          question['figure'] = _compileFigure(yaml['figure'], file);
+        }
         if (!prompts.add(question['text'])) {
           throw FormatException('Duplicate prompt in ${file.path}');
         }
@@ -138,6 +145,37 @@ YamlMap _readYaml(File file) {
     throw FormatException('Expected a YAML map in ${file.path}');
   }
   return data;
+}
+
+/// Embeds a chapter's local SVG in both the standalone question and its
+/// grade bundle. Compiling it here avoids parsing XML on the student's phone.
+Map<String, String> _compileFigure(Object? figure, File question) {
+  if (figure is! YamlMap) {
+    throw FormatException('Expected a figure in ${question.path}');
+  }
+  final file = figure['file'];
+  final description = figure['description'];
+  if (file is! String ||
+      !RegExp(r'^[a-z0-9_-]+\.svg$').hasMatch(file) ||
+      description is! String ||
+      description.trim().isEmpty) {
+    throw FormatException('Invalid figure or description in ${question.path}');
+  }
+  final svg = File(path.join(question.parent.path, file));
+  if (FileSystemEntity.typeSync(svg.path, followLinks: false) !=
+      FileSystemEntityType.file) {
+    throw FormatException('Missing local figure $file in ${question.path}');
+  }
+  final bytes = vg.encodeSvg(
+    xml: svg.readAsStringSync(),
+    debugName: svg.path,
+    warningsAsErrors: true,
+    // Basic paths and labels need no native path operations in the Dart CLI.
+    enableMaskingOptimizer: false,
+    enableClippingOptimizer: false,
+    enableOverdrawOptimizer: false,
+  );
+  return {'data': base64Encode(bytes), 'description': description};
 }
 
 /// Checks the fields used for display and grading before publishing a question.

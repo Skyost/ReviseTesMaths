@@ -77,6 +77,16 @@ Le champ facultatif `order` de `grade.yaml` et de `chapter.yaml` permet de repre
 
 On écrit les formules entre deux signes `$`. Pour faire varier les données, indiquer `version: 2` et utiliser par exemple `{{randint(2, 9)}}` dans l'énoncé. Les deux bornes sont incluses. On retrouve le premier tirage avec `{{mustaches[0]}}` dans les propositions, la réponse ou la correction. Un troisième argument `mustaches` exclut les valeurs déjà tirées.
 
+Pour ajouter une figure, placer un fichier SVG dans le dossier du chapitre et renseigner le champ `figure` comme dans [cet exercice de troisième](questions/troisieme/fonctions/29.yaml).
+
+```yaml
+figure:
+  file: antecedents.svg
+  description: Les points (−5 ; 2), (−3 ; 0), (−2 ; −2), (0 ; 2), (2 ; 2), (4 ; 0) et (5 ; −2) sont reliés par des segments.
+```
+
+Utiliser un nom de fichier en minuscules sans accents ni espaces, avec des chiffres, des tirets ou des tirets bas si nécessaire. Décrire les données utiles à l'élève dans `description` pour qu'il puisse aussi les retrouver avec un lecteur d'écran. Le compilateur intègre la figure au téléchargement de la classe et attribue automatiquement la version 3 à la question. Elle reste consultable et agrandissable hors ligne, y compris dans la correction.
+
 Pour générer l’API depuis la racine du dépôt, Dart 3.14 ou plus récent suffit.
 
 ```sh
@@ -87,7 +97,7 @@ dart run bin/compile_questions.dart
 
 Le compilateur régénère `docs/api/v1/`. Il conserve les fichiers individuels et regroupe également les chapitres et leurs questions dans un fichier `bundle.json` par classe. Seuls les fichiers sources sont à versionner. L’application continue à télécharger les questions depuis [l’API publiée](https://revise.mes-cours-de-maths.fr/api/v1/).
 
-Après compilation, la commande `flutter test test/question_bank_test.dart` depuis `app/` vérifie le chargement des questions, leur stockage, la correspondance des réponses après mélange et la lecture des formules LaTeX.
+Après compilation, la commande `flutter test test/question_bank_test.dart` depuis `app/` vérifie le chargement des questions, leur stockage, la correspondance des réponses après mélange, la lecture des formules LaTeX et le décodage des figures.
 
 ### Publication sur GitHub Pages
 

@@ -21,13 +21,45 @@ mixin HasVerifyScript on Question {
   bool get shouldVerifyWithScript => verifyScript != null;
 }
 
+/// A vector figure downloaded with the question and available offline.
+class QuestionFigure {
+  /// The compiled vector graphic encoded in Base64.
+  final String data;
+
+  /// A textual description of the information shown in the figure.
+  final String description;
+
+  /// Creates a new question figure instance.
+  const QuestionFigure({
+    required this.data,
+    required this.description,
+  });
+
+  /// Reads the optional figure from the API or local database.
+  static QuestionFigure? fromJson(Map<String, dynamic>? json) => json == null
+      ? null
+      : QuestionFigure(
+          data: json['data'],
+          description: json['description'],
+        );
+
+  /// Converts the figure to a JSON map.
+  Map<String, String> toJson() => {
+    'data': data,
+    'description': description,
+  };
+}
+
 /// A question attached to a chapter.
 sealed class ChapterQuestion extends Question with HasVerifyScript {
   /// The maximum question version.
-  static const int _kMaximumQuestionVersion = 2;
+  static const int _kMaximumQuestionVersion = 3;
 
   /// The chapter id.
   final String chapterId;
+
+  /// The optional figure accompanying the prompt.
+  final QuestionFigure? figure;
 
   /// A worked solution, shown only during the review.
   final String? explanation;
@@ -45,6 +77,7 @@ sealed class ChapterQuestion extends Question with HasVerifyScript {
     required super.text,
     this.verifyScript,
     this.explanation,
+    this.figure,
   }) : super();
 
   /// Creates a new chapter question instance from a given JSON map.
@@ -92,6 +125,7 @@ class ChoiceQuestion extends ChapterQuestion {
     required super.text,
     super.verifyScript,
     super.explanation,
+    super.figure,
     required this.choices,
     this.fillBlank = false,
     this.answers,
@@ -110,6 +144,7 @@ class ChoiceQuestion extends ChapterQuestion {
         text: json['text'],
         verifyScript: json['verifyScript'],
         explanation: json['explanation'],
+        figure: QuestionFigure.fromJson(json['figure']),
         choices: json['choices'].cast<String>(),
         fillBlank: json['fillBlank'] ?? false,
         answers: json['answers'] is List ? Set.from(json['answers'].cast<int>()) : null,
@@ -126,6 +161,7 @@ class ChoiceQuestion extends ChapterQuestion {
     'text': text,
     'verifyScript': verifyScript,
     if (explanation != null) 'explanation': explanation,
+    if (figure != null) 'figure': figure!.toJson(),
     'choices': choices,
     if (fillBlank) 'fillBlank': true,
     'answers': answers?.toList(),
@@ -147,6 +183,7 @@ class AssociationQuestion extends ChapterQuestion {
     required super.text,
     super.verifyScript,
     super.explanation,
+    super.figure,
     required this.associations,
   });
 
@@ -163,6 +200,7 @@ class AssociationQuestion extends ChapterQuestion {
         text: json['text'],
         verifyScript: json['verifyScript'],
         explanation: json['explanation'],
+        figure: QuestionFigure.fromJson(json['figure']),
         associations: json['associations'].cast<String, String>(),
       );
 
@@ -177,6 +215,7 @@ class AssociationQuestion extends ChapterQuestion {
     'text': text,
     'verifyScript': verifyScript,
     if (explanation != null) 'explanation': explanation,
+    if (figure != null) 'figure': figure!.toJson(),
     'associations': associations,
   };
 }
@@ -196,6 +235,7 @@ class InputQuestion extends ChapterQuestion {
     required super.text,
     super.verifyScript,
     super.explanation,
+    super.figure,
     this.answer,
   });
 
@@ -212,6 +252,7 @@ class InputQuestion extends ChapterQuestion {
         text: json['text'],
         verifyScript: json['verifyScript'],
         explanation: json['explanation'],
+        figure: QuestionFigure.fromJson(json['figure']),
         answer: json['answer']?.toString(),
       );
 
@@ -226,6 +267,7 @@ class InputQuestion extends ChapterQuestion {
     'text': text,
     'verifyScript': verifyScript,
     if (explanation != null) 'explanation': explanation,
+    if (figure != null) 'figure': figure!.toJson(),
     'answer': answer,
   };
 }
@@ -245,6 +287,7 @@ class YesNoQuestion extends ChapterQuestion {
     required super.text,
     super.verifyScript,
     super.explanation,
+    super.figure,
     this.answer,
   });
 
@@ -261,6 +304,7 @@ class YesNoQuestion extends ChapterQuestion {
         text: json['text'],
         verifyScript: json['verifyScript'],
         explanation: json['explanation'],
+        figure: QuestionFigure.fromJson(json['figure']),
         answer: json['answer']?.toString(),
       );
 
@@ -275,6 +319,7 @@ class YesNoQuestion extends ChapterQuestion {
     'text': text,
     'verifyScript': verifyScript,
     if (explanation != null) 'explanation': explanation,
+    if (figure != null) 'figure': figure!.toJson(),
     'answer': answer,
   };
 }

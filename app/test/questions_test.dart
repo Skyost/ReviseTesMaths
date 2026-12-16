@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
@@ -19,6 +21,7 @@ import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 import 'package:scriny/scriny.dart';
@@ -69,6 +72,25 @@ void main() {
     expect(tester.getSize(find.byType(Table)).width, lessThanOrEqualTo(308));
     expect(find.descendant(of: find.byType(Table), matching: find.byType(Math)), findsWidgets);
   });
+
+  // Use a real diagram compiled with the question bank when running integration tests.
+  final file = File('../docs/api/v1/troisieme/bundle.json');
+  testWidgets('Zooming in on a graph preserves the current answer', (tester) async {
+    final grade = GradeBundle.fromJson(jsonDecode(file.readAsStringSync()));
+    final graph = grade.questions.whereType<InputQuestion>().firstWhere((q) => q.chapterId == 'fonctions' && q.figure != null);
+    final question = ChapterQuestionContext(graph);
+    await tester.pumpWidget(_app(QuestionDisplay(questions: [question], answers: const [])));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText), '3');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(QuestionFigureWidget));
+    await tester.pumpAndSettle();
+    expect(find.byType(InteractiveViewer), findsOneWidget);
+    await tester.tap(find.byIcon(FLucideIcons.x));
+    await tester.pumpAndSettle();
+    expect(find.byType(InteractiveViewer), findsNothing);
+    expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, '3');
+  }, skip: !file.existsSync());
 
   testWidgets('A standalone comparison sign renders as math', (tester) async {
     await tester.pumpWidget(_app(const QuestionTextWidget(text: r'$<$')));

@@ -134,6 +134,7 @@ extension _ReviseTesMaths on DriftQuestion {
       text: questionText,
       verifyScript: verifyScript,
       explanation: data['explanation'],
+      figure: QuestionFigure.fromJson(data['figure']),
       choices: data['choices'].cast<String>(),
       fillBlank: data['fillBlank'] ?? false,
       answers: data['answers'] is List ? Set.from(data['answers'].cast<int>()) : null,
@@ -144,6 +145,7 @@ extension _ReviseTesMaths on DriftQuestion {
       text: questionText,
       verifyScript: verifyScript,
       explanation: data['explanation'],
+      figure: QuestionFigure.fromJson(data['figure']),
       associations: data['associations'].cast<String, String>(),
     ),
     InputQuestion.type => InputQuestion(
@@ -152,6 +154,7 @@ extension _ReviseTesMaths on DriftQuestion {
       text: questionText,
       verifyScript: verifyScript,
       explanation: data['explanation'],
+      figure: QuestionFigure.fromJson(data['figure']),
       answer: data['answer']?.toString(),
     ),
     YesNoQuestion.type => YesNoQuestion(
@@ -160,6 +163,7 @@ extension _ReviseTesMaths on DriftQuestion {
       text: questionText,
       verifyScript: verifyScript,
       explanation: data['explanation'],
+      figure: QuestionFigure.fromJson(data['figure']),
       answer: data['answer']?.toString(),
     ),
     _ => throw Exception('Unknown question type: $type.'),
@@ -177,6 +181,7 @@ extension _Drift on ChapterQuestion {
     verifyScript: verifyScript,
     data: {
       if (explanation != null) 'explanation': explanation,
+      if (figure != null) 'figure': figure!.toJson(),
       ...switch (this) {
         ChoiceQuestion(:final choices, :final answers, :final fillBlank) => {
           'choices': choices,

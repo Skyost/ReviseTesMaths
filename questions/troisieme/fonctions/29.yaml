@@ -1,4 +1,8 @@
 category: quick
 type: input
-text: La courbe représentative de $f$ coupe l'axe des abscisses en trois points et n'a pas d'autre point commun avec cet axe. Combien d'antécédents de $0$ y a-t-il par $f$ ?
+text: On a représenté ci-dessus une fonction $f$. Par lecture graphique, donner le nombre d'antécédents de $0$ par $f$.
+figure:
+  file: antecedents.svg
+  description: Sur la courbe, de gauche à droite, on relève les points de coordonnées (−5 ; 2), (−3 ; 0), (−2 ; −2), (0 ; 2), (2 ; 2), (4 ; 0) et (5 ; −2). Ils sont reliés par des segments.
 answer: '3'
+explanation: Les antécédents de $0$ sont les abscisses des points d'intersection de la courbe avec l'axe des abscisses. On en lit trois, $-3$, $-1$ et $4$.

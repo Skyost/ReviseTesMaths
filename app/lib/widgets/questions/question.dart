@@ -1,10 +1,13 @@
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/association.dart';
 import 'package:revise_tes_maths/widgets/questions/choice.dart';
+import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:revise_tes_maths/widgets/questions/string.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 import 'package:revise_tes_maths/widgets/questions/yes_no.dart';
@@ -33,7 +36,23 @@ class QuestionWidget<T> extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => switch (questionContext) {
+  Widget build(BuildContext context) {
+    Widget question = _buildQuestion();
+    if (questionContext case ChapterQuestionContext(question: ChapterQuestion(figure: final figure?))) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: kSeparatorSize,
+        children: [
+          QuestionFigureWidget(figure: figure),
+          question,
+        ],
+      );
+    }
+    return question;
+  }
+
+  /// Builds the answer controls shared by the exercise and its correction.
+  Widget _buildQuestion() => switch (questionContext) {
     ChoiceQuestionContext() => ChoiceQuestionWidget(
       questionContext: questionContext as ChoiceQuestionContext,
       onAnswerUpdated: onAnswerUpdated as Function(Set<int>)?,
