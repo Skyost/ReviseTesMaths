@@ -1,45 +1,58 @@
 name: Deploy questions
+
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
-      - bin/compile_questions.dart
-      - docs
+      - 'questions/**'
+      - 'docs/**'
+      - '.github/workflows/questions.yml'
   pull_request:
-    branches:
-      - main
+    branches: [main]
     paths:
-      - bin/compile_questions.dart
-      - docs
-  repository_dispatch:
-    types: [ questions-repository-updated ]
+      - 'questions/**'
+      - 'docs/**'
+      - '.github/workflows/questions.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: questions
     steps:
-      - name: Setup Flutter env 🐤
-        uses: subosito/flutter-action@v2
+      - uses: actions/checkout@v7
         with:
-          channel: 'stable'
-          cache: true
-      - name: Checkout 🛎
-        uses: actions/checkout@v4
-      - name: Checkout questions ❓
-        uses: actions/checkout@v4
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get --enforce-lockfile
+      - run: dart analyze --fatal-infos
+      - run: dart run bin/compile_questions.dart
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
         with:
-          repository: ${{ vars.QUESTIONS_REPOSITORY }}
-          path: questions
-          token: ${{ secrets.QUESTIONS_PERSONAL_ACCESS_TOKEN }}
-      - name: Compile questions ⚙️
-        run: dart run revise_tes_maths:compile_questions
-      - name: Remove .gitignore 🚮
-        run: rm -f .gitignore
-      - name: Deploy to Github Pages 🚀
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          folder: docs
-          branch: gh-pages
-          single-commit: true
+          path: docs
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

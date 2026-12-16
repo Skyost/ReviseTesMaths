@@ -75,6 +75,12 @@ dart run bin/compile_questions.dart
 
 Le compilateur régénère `docs/api/v1/`. Seuls les fichiers sources sont à versionner. L’application continue à télécharger les questions depuis [l’API publiée](https://revise.mes-cours-de-maths.fr/api/v1/).
 
+### Publication sur GitHub Pages
+
+Le [workflow de publication](.github/workflows/questions.yml) vérifie et compile les questions quand une modification touche `questions/`, `docs/` ou le workflow lui-même. Les pull requests vers `main` exécutent ces contrôles sans publier. Après un push sur `main` ou un lancement manuel depuis cette branche, GitHub Actions publie directement le contenu de `docs/` sur GitHub Pages.
+
+Dans les paramètres du dépôt, sélectionnez **GitHub Actions** sous **Settings → Pages → Build and deployment → Source** et conservez le domaine personnalisé `revise.mes-cours-de-maths.fr`.
+
 ## Contribuer
 
 ### Bugs et améliorations
