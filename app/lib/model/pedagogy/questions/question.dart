@@ -228,6 +228,9 @@ class InputQuestion extends ChapterQuestion {
   /// The answer.
   final String? answer;
 
+  /// Whether the exercise specifically requires decimal notation.
+  final bool decimalOnly;
+
   /// Creates a new input question instance.
   const InputQuestion({
     required super.chapterId,
@@ -237,6 +240,7 @@ class InputQuestion extends ChapterQuestion {
     super.explanation,
     super.figure,
     this.answer,
+    this.decimalOnly = false,
   });
 
   /// Creates a new input question instance from a given JSON map.
@@ -254,6 +258,7 @@ class InputQuestion extends ChapterQuestion {
         explanation: json['explanation'],
         figure: QuestionFigure.fromJson(json['figure']),
         answer: json['answer']?.toString(),
+        decimalOnly: json['decimalOnly'] ?? false,
       );
 
   @override
@@ -269,6 +274,7 @@ class InputQuestion extends ChapterQuestion {
     if (explanation != null) 'explanation': explanation,
     if (figure != null) 'figure': figure!.toJson(),
     'answer': answer,
+    if (decimalOnly) 'decimalOnly': true,
   };
 }
 

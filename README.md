@@ -72,7 +72,7 @@ Le champ facultatif `order` de `grade.yaml` et de `chapter.yaml` permet de repre
 | `choice` | `choices` contient les propositions. `answers` donne les numéros des bonnes réponses à partir de 1. Une seule bonne réponse entraîne un choix unique. |
 | `choice` avec `fillBlank: true` | La proposition choisie complète un trou marqué par `…` dans une phrase ou `\dots` dans une formule. |
 | `association` | `associations` relie chaque élément à une réponse distincte. |
-| `input` | `answer` contient la réponse à saisir. La virgule et le point sont acceptés comme séparateurs décimaux. |
+| `input` | `answer` contient la réponse à saisir. Pour un nombre, l’application accepte la virgule, le point et les fractions équivalentes. Utiliser `decimalOnly: true` si l’élève doit donner une écriture décimale. |
 | `yesNo` | `answer` vaut `true` ou `false`. |
 
 On écrit les formules entre deux signes `$`. Pour faire varier les données, indiquer `version: 2` et utiliser par exemple `{{randint(2, 9)}}` dans l'énoncé. Les deux bornes sont incluses. On retrouve le premier tirage avec `{{mustaches[0]}}` dans les propositions, la réponse ou la correction. Un troisième argument `mustaches` exclut les valeurs déjà tirées.

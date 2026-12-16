@@ -92,6 +92,9 @@ Future<void> _checkQuestion(ChapterQuestion question, String id) async {
       expect(expected, isNotEmpty, reason: id);
       expect(await context.verify(expected), isTrue, reason: id);
       expect(await context.verify(''), isFalse, reason: id);
+      if (context.question.decimalOnly) {
+        expect(expected, matches(RegExp(r'^[+-]?\d+([.,]\d+)?$')), reason: id);
+      }
       texts.add(expected);
     case YesNoQuestionContext():
       final expected = context.targetAnswer!;

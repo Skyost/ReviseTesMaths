@@ -156,6 +156,7 @@ extension _ReviseTesMaths on DriftQuestion {
       explanation: data['explanation'],
       figure: QuestionFigure.fromJson(data['figure']),
       answer: data['answer']?.toString(),
+      decimalOnly: data['decimalOnly'] ?? false,
     ),
     YesNoQuestion.type => YesNoQuestion(
       chapterId: chapterId,
@@ -189,7 +190,11 @@ extension _Drift on ChapterQuestion {
           if (fillBlank) 'fillBlank': true,
         },
         AssociationQuestion(:final associations) => {'associations': associations},
-        InputQuestion(:final answer) || YesNoQuestion(:final answer) => {'answer': answer},
+        InputQuestion(:final answer, :final decimalOnly) => {
+          'answer': answer,
+          if (decimalOnly) 'decimalOnly': true,
+        },
+        YesNoQuestion(:final answer) => {'answer': answer},
       },
     },
   );

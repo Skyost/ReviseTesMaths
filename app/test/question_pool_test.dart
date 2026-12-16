@@ -36,15 +36,29 @@ void main() {
 
   test('French decimals, equivalent fractions and thousands separators work without access to the solution', () async {
     final question = ChapterQuestionContext<String>(const InputQuestion(chapterId: 'test', text: 'Calculer.', answer: '0,75'));
-    for (final value in ['0,75', ' 0.750 ', '3/4', '6 ÷ 8']) {
+    for (final value in ['0,75', ' 0.750 ', '3/4', '6 ÷ 8', '+0,75', '3 000/4000', '−3/−4']) {
       expect(await question.verify(value), isTrue, reason: value);
     }
-    for (final value in ['', '0,075', '3/0', '1++', 'parsedAnswer', 'return parsedAnswer', '075']) {
+    for (final value in ['', '0,075', '3/0', '1++', 'parsedAnswer', 'return parsedAnswer', '075', '0,25 + 0,5', '0.75000000000000001', '3/2/2', '1,5/2', '0,7 500', '0.7.5', '3 × 0,25']) {
       expect(await question.verify(value), isFalse, reason: value);
     }
     final large = ChapterQuestionContext<String>(const InputQuestion(chapterId: 'test', text: 'Calculer.', answer: '2030000'));
     expect(await large.verify('2 030 000'), isTrue);
     expect(await large.verify('2 03 0000'), isFalse);
+  });
+
+  test('An exercise asking for decimal notation does not accept a copy of the fraction', () async {
+    final database = QuestionDatabase(executor: NativeDatabase.memory());
+    addTearDown(database.close);
+    const question = InputQuestion(chapterId: 'test', text: r"Donner l'écriture décimale de $-\frac{1}{2}$.", answer: '-0,5', decimalOnly: true);
+    await database.updateQuestions([question]);
+    final saved = (await database.listQuestions()).single;
+    expect(saved.toJson(), question.toJson());
+    final context = ChapterQuestionContext<String>(saved);
+    expect(await context.verify('−0.50'), isTrue);
+    expect(await context.verify('−1/2'), isFalse);
+    expect(await context.verify('-1 ÷ 2'), isFalse);
+    expect(await context.verify('0,5'), isFalse);
   });
 
   test('Templates reuse the same draws after shuffling and exclude previous values', () async {

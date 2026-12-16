@@ -259,31 +259,58 @@ class InputQuestionContext extends ChapterQuestionContext<String> {
     if (expected == null) {
       return false;
     }
-    if (userAnswer.trim() == expected.trim()) {
-      return true;
-    }
-    num? target = _number(expected);
+    final target = _number(expected, decimalOnly: question.decimalOnly);
     if (target == null) {
+      // Text answers still use the spelling given by the author.
+      return !question.decimalOnly && userAnswer.trim() == expected.trim();
+    }
+    final value = _number(userAnswer, decimalOnly: question.decimalOnly);
+    if (value == null) {
       return false;
     }
-    num? value = _number(userAnswer);
-    return value != null && value == target;
+    // Compare the cross products exactly, even for long decimal answers.
+    return target.numerator * value.denominator == value.numerator * target.denominator;
   }
 
-  /// Accept French decimal and thousands separators, fractions and arithmetic.
-  /// Student input must never run a program or read the solution's variables.
-  static num? _number(String text) {
-    String normalized = text.trim().replaceAll('−', '-').replaceAll('×', '*').replaceAll('÷', '/').replaceAll(',', '.');
-    String expression = normalized.replaceAll(RegExp(r'(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))'), '');
-    if (expression.length > 128 || !RegExp(r'^[0-9.()+*/\- ]+$').hasMatch(expression)) {
+  /// Matches an integer with optional groups of three digits.
+  static final RegExp _integer = RegExp(r'^[+-]?(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$');
+
+  /// Spaces used to group digits, including nonbreaking and narrow spaces.
+  static final RegExp _separators = RegExp(r'[ \u00a0\u202f]');
+
+  /// Reads a signed integer, accepting the usual French thousands separators.
+  static BigInt? _parseInteger(String text) => _integer.hasMatch(text) ? BigInt.tryParse(text.replaceAll(_separators, '')) : null;
+
+  /// Reads a decimal or a fraction of two integers without evaluating an expression.
+  /// In particular, copying an operation from the prompt must not solve it.
+  static ({BigInt numerator, BigInt denominator})? _number(String text, {bool decimalOnly = false}) {
+    String normalized = text.trim().replaceAll('−', '-').replaceAll('÷', '/').replaceAll(',', '.');
+    if (normalized.isEmpty || normalized.length > 128) {
       return null;
     }
-    try {
-      Object? result = num.tryParse(expression) ?? ScrinyParser.parseExpression(expression).evaluate(EvaluationContext());
-      return result is num && result.isFinite ? result : null;
-    } catch (_) {
+    if (!decimalOnly && normalized.contains('/')) {
+      List<String> fraction = normalized.split('/');
+      if (fraction.length != 2) {
+        return null;
+      }
+      BigInt? numerator = _parseInteger(fraction.first.trim());
+      BigInt? denominator = _parseInteger(fraction.last.trim());
+      if (numerator == null || denominator == null || denominator == BigInt.zero) {
+        return null;
+      }
+      return (numerator: numerator, denominator: denominator);
+    }
+    List<String> parts = normalized.split('.');
+    if (parts.length > 2 || !_integer.hasMatch(parts.first)) {
       return null;
     }
+    String decimals = parts.length == 1 ? '' : parts.last;
+    if (parts.length == 2 && !RegExp(r'^\d+$').hasMatch(decimals)) {
+      return null;
+    }
+    // Keep the sign of -0,5 when combining the integer and decimal parts.
+    String digits = parts.first.replaceAll(_separators, '') + decimals;
+    return (numerator: BigInt.parse(digits), denominator: BigInt.from(10).pow(decimals.length));
   }
 }
 

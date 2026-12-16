@@ -203,6 +203,14 @@ void _validateQuestion(YamlMap question, File file) {
   if (!const {'quick', 'normal'}.contains(question['category'] ?? 'normal')) {
     invalid('Unknown category');
   }
+  if (question.containsKey('decimalOnly') &&
+      (question['type'] != 'input' || question['decimalOnly'] is! bool)) {
+    invalid('Expected a boolean decimalOnly field on an input question');
+  }
+  if (question.containsKey('fillBlank') &&
+      (question['type'] != 'choice' || question['fillBlank'] is! bool)) {
+    invalid('Expected a boolean fillBlank field on a choice question');
+  }
   final scripted = question['verifyScript'] is String;
   final answer = question['answer'];
   switch (question['type']) {
@@ -235,6 +243,13 @@ void _validateQuestion(YamlMap question, File file) {
     case 'input':
       if (!scripted && answer is! num && !text(answer)) {
         invalid('Missing answer');
+      }
+      // A template's result is checked after substitution in the app tests.
+      if (question['decimalOnly'] == true &&
+          answer != null &&
+          !answer.toString().contains('{{') &&
+          !RegExp(r'^[+-]?\d+([.,]\d+)?$').hasMatch(answer.toString())) {
+        invalid('Expected a decimal answer');
       }
     case 'yesNo':
       if (!scripted &&
