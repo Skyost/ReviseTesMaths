@@ -121,7 +121,8 @@ class _HomePageState extends ConsumerState<HomePage> {
               for (Chapter chapter in chapters)
                 FTile(
                   prefix: _ChapterIcon(chapter.iconCodePoint),
-                  title: Text(chapter.name),
+                  // The degree may be the only difference between two chapter names.
+                  title: Text(chapter.name, softWrap: true, maxLines: 4),
                   details: MemorizationChipWidget.fromMemorizationLevel(
                     memorizationLevel: memorizationLevels?.of(chapter),
                   ),
@@ -194,7 +195,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             ),
             FTile(
               prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
-              title: const Text('Questions personnalisées'),
+              title: const Text('Questions personnalisées', softWrap: true, maxLines: 3),
               suffix: FBadge(
                 child: const Text('Bientôt !'),
               ),
@@ -321,7 +322,16 @@ class _CurrentGrade extends ConsumerWidget {
                 child: FButton(
                   prefix: const Icon(FLucideIcons.book),
                   onPress: asyncSnapshot.data == true ? () => launchUrl(grade.mesCoursDeMathsLink) : null,
-                  child: const Text('Voir sur mes-cours-de-maths.fr'),
+                  child: const Flexible(
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 4,
+                      children: [
+                        Text('Voir sur'),
+                        Text('mes-cours-de-maths.fr', textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

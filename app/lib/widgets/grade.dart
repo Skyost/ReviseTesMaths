@@ -33,6 +33,8 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
   Widget build(BuildContext context) {
     super.build(context);
     (String, String, String?) gradeParts = this.gradeParts;
+
+    /// Draws both layers of the grade on a single line, including the STMG suffix.
     Widget createText({Color? color, Paint? foreground, List<Shadow>? shadows}) {
       TextStyle textStyle = TextStyle(
         fontFamily: 'LuckiestGuy',
@@ -43,41 +45,48 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
         shadows: shadows,
         letterSpacing: 3,
       );
-      return Text.rich(
-        TextSpan(
-          text: gradeParts.$1,
-          children: [
-            WidgetSpan(
-              child: Transform.translate(
-                offset: const Offset(6, -60),
-                child: Text(
-                  gradeParts.$2,
-                  textScaler: const TextScaler.linear(0.4),
-                  style: textStyle.copyWith(
-                    shadows: shadows == null
-                        ? null
-                        : [
-                            for (Shadow shadow in shadows)
-                              Shadow(
-                                offset: shadow.offset * 0.6,
-                                color: shadow.color,
-                              ),
-                          ],
+      // Fit the whole label, including its outline and shadow, inside the card.
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text.rich(
+            TextSpan(
+              text: gradeParts.$1,
+              children: [
+                WidgetSpan(
+                  child: Transform.translate(
+                    offset: const Offset(6, -60),
+                    child: Text(
+                      gradeParts.$2,
+                      textScaler: const TextScaler.linear(0.4),
+                      style: textStyle.copyWith(
+                        shadows: shadows == null
+                            ? null
+                            : [
+                                for (Shadow shadow in shadows)
+                                  Shadow(
+                                    offset: shadow.offset * 0.6,
+                                    color: shadow.color,
+                                  ),
+                              ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                if (gradeParts.$3 != null)
+                  TextSpan(
+                    text: ' ${gradeParts.$3}',
+                    style: const TextStyle(
+                      fontSize: 80,
+                    ),
+                  ),
+              ],
             ),
-            if (gradeParts.$3 != null)
-              TextSpan(
-                text: ' ${gradeParts.$3}',
-                style: const TextStyle(
-                  fontSize: 80,
-                ),
-              ),
-          ],
+            textAlign: TextAlign.center,
+            style: textStyle,
+          ),
         ),
-        textAlign: TextAlign.center,
-        style: textStyle,
       );
     }
 

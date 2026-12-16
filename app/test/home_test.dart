@@ -1,18 +1,67 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
+import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
 import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
 import 'package:revise_tes_maths/model/settings/show_intro.dart';
+import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 
 void main() {
+  testWidgets('The two polynomial chapters can be distinguished on a narrow phone', (tester) async {
+    tester.view.physicalSize = const Size(340, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    const grade = Grade(id: 'premiere-stmg', name: 'Première STMG', short: '1ère STMG', chapters: ['/premiere-stmg/second', '/premiere-stmg/troisieme']);
+    final chapters = [
+      for (final degree in ['second', 'troisième'])
+        Chapter(
+          gradeId: grade.id,
+          id: degree,
+          name: 'Fonctions polynômiales du $degree degré',
+          iconCodePoint: 1,
+          questions: const [],
+        ),
+    ];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          currentGradeProvider.overrideWithBuild((_, _) => grade),
+          chapterListProvider.overrideWithBuild((_, _) => chapters),
+          statsProvider.overrideWithBuild((_, _) => const Stats()),
+          autoRefreshCurrentGradeSettingsEntryProvider.overrideWithBuild((_, _) => false),
+          showIntroSettingsEntryProvider.overrideWithBuild((_, _) => false),
+          enableScoresSettingsEntryProvider.overrideWithBuild((_, _) => false),
+          enableMemorizationChipsSettingsEntryProvider.overrideWithBuild((_, _) => false),
+          flameScoreProvider.overrideWithBuild((_, _) => const FlameScoreData(value: 0)),
+        ],
+        child: MaterialApp(
+          home: const HomePage(),
+          localizationsDelegates: FLocalizations.localizationsDelegates,
+          supportedLocales: FLocalizations.supportedLocales,
+          theme: appThemes.light.toApproximateMaterialTheme(),
+          builder: (context, child) => FTheme(data: appThemes.light, child: child!),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final chapter in chapters) {
+      // Finding the Text widget alone would also match an ellipsized title.
+      final title = tester.renderObject<RenderParagraph>(find.text(chapter.name));
+      expect(title.didExceedMaxLines, isFalse, reason: chapter.name);
+    }
+  });
+
   for (final firstLaunch in [true, false]) {
     testWidgets('Only one page opens when no grade is saved (first launch: $firstLaunch)', (tester) async {
       await tester.pumpWidget(
