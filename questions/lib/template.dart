@@ -151,6 +151,10 @@ class QuestionTemplate {
 
 /// The values drawn for one presentation of a question.
 class QuestionDraw {
+  /// Only the syntax tree is shared. Each draw uses its own values and random generator.
+  static final Map<String, Expression> _expressions = {};
+  static const int _maximumExpressions = 512;
+
   /// The evaluation context, with the functions and the variables of this draw.
   final EvaluationContext _context;
 
@@ -178,9 +182,14 @@ class QuestionDraw {
   /// Evaluates an [expression] with the values of this draw.
   Object? evaluate(String expression) {
     try {
-      return normalize(
-        ScrinyParser.parseExpression(expression).evaluate(_context),
+      final parsed = _expressions.putIfAbsent(
+        expression,
+        () => ScrinyParser.parseExpression(expression),
       );
+      if (_expressions.length > _maximumExpressions) {
+        _expressions.remove(_expressions.keys.first);
+      }
+      return normalize(parsed.evaluate(_context));
     } on QuestionTemplateException {
       rethrow;
     } catch (exception) {
