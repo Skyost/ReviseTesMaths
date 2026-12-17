@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +12,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
@@ -138,19 +141,19 @@ void main() {
   });
 
   testWidgets('Missing operations show a single dialog and leave training available', (tester) async {
-    final database = AppDatabase(executor: NativeDatabase.memory());
-    addTearDown(database.close);
-    await tester.runAsync(
-      () => database.questionDao.replaceContent(
-        questions: const [InputQuestion(chapterId: 'plus', text: '1 + 1 ?', answer: '2')],
+    final exercises = Completer<List<ChapterQuestion>>();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [mentalCalculationExercisesProvider.overrideWith((_) => exercises.future)],
+        child: _app(const HomePage()),
       ),
     );
-    await tester.pumpWidget(_app(const HomePage(), database: database));
     await tester.pumpAndSettle();
     final tile = find.text('Calcul mental');
     await tester.ensureVisible(tile);
     await tester.tap(tile);
     await tester.tap(tile);
+    exercises.complete(const [InputQuestion(chapterId: 'plus', text: '1 + 1 ?', answer: '2')]);
     await tester.pumpAndSettle();
     expect(find.text('Série indisponible'), findsOneWidget);
     await tester.tap(find.text('Fermer'));
