@@ -17,6 +17,9 @@ abstract final class QuestionVersion {
 
   /// A question with a figure.
   static const int figure = 3;
+
+  /// Parameters chosen by the app, such as the size of the numbers.
+  static const int parameters = 4;
 }
 
 /// The number of draws checked for each question with variable data.
@@ -167,10 +170,17 @@ Map<String, dynamic> readQuestion(File file) {
   _validateQuestion(yaml, file);
   final question = Map<String, dynamic>.from(jsonDecode(jsonEncode(yaml)));
   if (yaml.containsKey('figure')) {
-    question['version'] = QuestionVersion.figure;
     question['figure'] = _compileFigure(yaml['figure'], file);
-  } else if (yaml.containsKey('variables')) {
-    question['version'] = QuestionVersion.variables;
+  }
+  final version = yaml.containsKey('parameters')
+      ? QuestionVersion.parameters
+      : yaml.containsKey('figure')
+      ? QuestionVersion.figure
+      : yaml.containsKey('variables')
+      ? QuestionVersion.variables
+      : null;
+  if (version != null) {
+    question['version'] = version;
   }
   return question;
 }
@@ -298,18 +308,37 @@ void _validateQuestion(YamlMap question, File file) {
   } on QuestionTemplateException catch (exception) {
     invalid(exception.message);
   }
-  for (final name in template.variables.keys) {
+  for (final name in [
+    ...template.parameters.keys,
+    ...template.variables.keys,
+  ]) {
     if (!RegExp(r'^[A-Za-z_][A-Za-z0-9_]*$').hasMatch(name) ||
         const {'e', 'pi'}.contains(name)) {
       invalid('Invalid variable name $name');
     }
   }
+  for (final name in template.variables.keys) {
+    if (template.parameters.containsKey(name)) {
+      invalid('The variable $name hides a parameter');
+    }
+  }
+  // Every combination of parameters is checked, with fewer draws when there are many.
+  final combinations = template.parameterCombinations.toList();
+  final draws = template.isEmpty
+      ? 1
+      : max(20, kCheckedDraws ~/ combinations.length);
   final random = Random(0);
-  for (var i = 0; i < (template.isEmpty ? 1 : kCheckedDraws); i++) {
-    try {
-      _checkDraw(question, template.draw(random: random), invalid);
-    } on QuestionTemplateException catch (exception) {
-      invalid(exception.message);
+  for (final values in combinations) {
+    for (var i = 0; i < draws; i++) {
+      try {
+        _checkDraw(
+          question,
+          template.draw(random: random, values: values),
+          invalid,
+        );
+      } on QuestionTemplateException catch (exception) {
+        invalid('${exception.message} With $values.');
+      }
     }
   }
 }

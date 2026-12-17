@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 
 /// The mental calculation questions settings.
@@ -67,96 +65,29 @@ class MentalCalculationQuestionListSettings extends QuestionListSettings {
   );
 }
 
-/// The mental calculation allowed operations.
+/// The mental calculation allowed operations, in the order used by the `chains` exercises.
 enum Operation {
   /// The plus (+) operation.
-  plus(
-    jsSymbol: '+',
-    latexSymbol: '+',
-  ),
+  plus,
 
   /// The minus (-) operation.
-  minus(
-    jsSymbol: '-',
-    latexSymbol: '-',
-  ),
+  minus,
 
   /// The multiply (*) operation.
-  multiply(
-    jsSymbol: '*',
-    latexSymbol: '\\times',
-  ),
+  multiply,
 
   /// The divide (/) operation.
-  divide(
-    jsSymbol: '/',
-    latexSymbol: '\\div',
-  );
-
-  /// The JS operation symbol.
-  final String jsSymbol;
-
-  /// The LaTeX operation symbol.
-  final String latexSymbol;
-
-  /// Creates a new operation instance.
-  const Operation({
-    required this.jsSymbol,
-    required this.latexSymbol,
-  });
+  divide,
 }
 
-/// The size of the numbers in the mental calculation questions.
+/// The size of the numbers in the mental calculation questions, in the order used by the exercises.
 enum NumberSize {
   /// Small numbers (1-10).
-  small(
-    inf: 1,
-    sup: 10,
-  ),
+  small,
 
   /// Medium numbers (10-100).
-  medium(
-    inf: 10,
-    sup: 100,
-  ),
+  medium,
 
   /// Big numbers (100-1000).
-  big(
-    inf: 100,
-    sup: 1000,
-  );
-
-  /// The minimum value of the number size.
-  final int inf;
-
-  /// The maximum value of the number size.
-  final int sup;
-
-  /// Creates a new number size instance.
-  const NumberSize({
-    required this.inf,
-    required this.sup,
-  });
-
-  /// Gets the number size from a number.
-  static NumberSize? of(num? number) {
-    if (number == null) {
-      return null;
-    }
-    for (NumberSize size in NumberSize.values) {
-      if (size.accepts(number)) {
-        return size;
-      }
-    }
-    return null;
-  }
-
-  /// Checks if the number is in the range of the number size.
-  bool accepts(num number) => number >= inf && number <= sup;
-
-  /// Generates a random number between [inf] and [sup].
-  int generateRandomNumber([Random? random]) {
-    random ??= Random();
-    return random.nextInt(sup - inf + 1) + inf;
-  }
+  big,
 }

@@ -44,7 +44,7 @@ class QuestionFigure {
 /// A question attached to a chapter, written in the format of the question bank.
 sealed class ChapterQuestion extends Question {
   /// The maximum question version supported by the app.
-  static const int _kMaximumQuestionVersion = 3;
+  static const int _kMaximumQuestionVersion = 4;
 
   /// The chapter id.
   final String chapterId;

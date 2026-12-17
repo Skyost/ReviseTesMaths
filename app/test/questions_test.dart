@@ -9,8 +9,6 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
@@ -24,7 +22,6 @@ import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
-import 'package:scriny/scriny.dart';
 
 Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => ProviderScope(
   child: MaterialApp(
@@ -263,14 +260,9 @@ void main() {
   });
 
   testWidgets('A mental calculation renders as math and submits the entered answer', (tester) async {
-    final question = MentalCalculationQuestionContext(
-      MentalCalculationQuestion(
-        expression: const MultiplicationExpression(
-          left: AdditionExpression(left: NumberLiteral(value: 2), right: NumberLiteral(value: 3)),
-          right: NumberLiteral(value: 4),
-        ),
-      ),
-    );
+    final question = ChapterQuestionContext(
+      const InputQuestion(chapterId: 'chains', text: r'$(2 + 3) \times 4$', answer: '20', decimalOnly: true),
+    ) as InputQuestionContext;
     expect(question.parsedText, r'$(2 + 3) \times 4$');
     Answer? submitted;
     await tester.pumpWidget(

@@ -1,0 +1,16 @@
+category: quick
+type: input
+decimalOnly: true
+parameters:
+  # 1 : de 1 à 10, 2 : de 10 à 100, 3 : de 100 à 1 000.
+  size: [1, 2, 3]
+  negatives: [false, true]
+  decimals: [false, true]
+variables:
+  lo: '[1, 10, 100][size - 1]'
+  hi: '[10, 100, 1000][size - 1]'
+  a: '(negatives && randint(0, 3) == 0 ? -1 : 1) * (decimals ? (randint(lo, hi - 1) * 10 + randint(1, 9)) / 10 : randint(lo, hi))'
+  b: '(negatives && randint(0, 3) == 0 ? -1 : 1) * randint(lo, hi)'
+text: '${{paren(a)}} + {{paren(b)}}$'
+answer: '{{a + b}}'
+explanation: 'Vérifie par la soustraction. ${{a + b}} - {{paren(b)}} = {{a}}$.'

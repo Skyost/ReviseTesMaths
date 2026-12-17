@@ -9,6 +9,8 @@ import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
@@ -48,6 +50,11 @@ class Demo {
 
   /// The fluency levels.
   late final List<Chapter> fluencyLevels = _chapters(kFluencyGradeId);
+
+  /// The mental calculation exercises.
+  late final List<ChapterQuestion> mentalCalculation = [
+    for (String chapterId in [for (Operation operation in Operation.values) operation.name, 'chains']) _question('$kMentalCalculationGradeId/$chapterId/1'),
+  ];
 
   /// The real exercises used for the screenshots.
   late final InputQuestionContext figure = ChapterQuestionContext(_question('troisieme/fonctions/29')) as InputQuestionContext;
@@ -131,6 +138,7 @@ class Demo {
       currentGradeProvider.overrideWithBuild((_, _) => grade),
       chapterListProvider.overrideWith((_) => Stream.value(chapters)),
       fluencyLevelListProvider.overrideWith((_) => Stream.value(fluencyLevels)),
+      mentalCalculationExercisesProvider.overrideWith((_) => mentalCalculation),
       statsProvider.overrideWithBuild((_, _) => Stats(lastSynchronizationDate: DateTime(2026, 9, 14), lastRevisionDate: DateTime(2026, 9, 15))),
       autoRefreshCurrentGradeSettingsEntryProvider.overrideWithBuild((_, _) => false),
       showIntroSettingsEntryProvider.overrideWithBuild((_, _) => false),

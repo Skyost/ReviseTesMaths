@@ -9,6 +9,7 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/preferences.dart';
 import 'package:revise_tes_maths/model/stats.dart';
@@ -55,6 +56,9 @@ class GradeListNotifier extends AsyncNotifier<List<Grade>> {
   }
 }
 
+/// The exercises downloaded with every grade, so that they stay available offline.
+const List<String> kSharedGradeIds = [kFluencyGradeId, kMentalCalculationGradeId];
+
 /// The current grade provider.
 final currentGradeProvider = AsyncNotifierProvider<CurrentGradeNotifier, Grade?>(CurrentGradeNotifier.new);
 
@@ -79,14 +83,14 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
     return grade != null && await changeGrade(grade);
   }
 
-  /// Downloads and validates a complete grade, with the fluency exercises,
+  /// Downloads and validates a complete grade, with the [kSharedGradeIds] exercises,
   /// before replacing the local copy.
   /// Returns false if the user needs to retry or has since picked another grade.
   Future<bool> changeGrade(Grade grade) async {
     int request = ++_request;
     try {
       // The local list may predate the publication of some chapters.
-      var (bundle, fluency) = await (GradeBundle.download(grade.id), GradeBundle.download(kFluencyGradeId)).wait;
+      List<GradeBundle> bundles = await Future.wait([grade.id, ...kSharedGradeIds].map(GradeBundle.download));
       SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
       if (!ref.mounted || request != _request) {
         return false;
@@ -94,11 +98,11 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
       await ref
           .read(questionDaoProvider)
           .replaceContent(
-            chapters: [...bundle.chapters, ...fluency.chapters],
-            questions: [...bundle.questions, ...fluency.questions],
+            chapters: [for (GradeBundle bundle in bundles) ...bundle.chapters],
+            questions: [for (GradeBundle bundle in bundles) ...bundle.questions],
           );
-      await preferences.setJson(_key, bundle.grade.toJson());
-      state = AsyncData(bundle.grade);
+      await preferences.setJson(_key, bundles.first.grade.toJson());
+      state = AsyncData(bundles.first.grade);
       await ref.read(statsProvider.notifier).onQuestionsSynchronized();
       return true;
     } catch (error, stackTrace) {

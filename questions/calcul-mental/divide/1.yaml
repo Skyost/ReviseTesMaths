@@ -1,0 +1,18 @@
+category: quick
+type: input
+decimalOnly: true
+parameters:
+  # 1 : de 1 à 10, 2 : de 10 à 100, 3 : de 100 à 1 000.
+  size: [1, 2, 3]
+  negatives: [false, true]
+  decimals: [false, true]
+variables:
+  lo: '[1, 10, 100][size - 1]'
+  # Petits nombres décimaux ou entiers, moitiés comme 20,5 ou multiples ronds pour les grands nombres.
+  a: '(negatives && randint(0, 3) == 0 ? -1 : 1) * (decimals ? (size == 1 ? (randint(1, 9) * 10 + randint(1, 9)) / 10 : (randint(1, 9) * lo * 10 + 5) / 10) : (size == 1 ? randint(1, 10) : randint(1, 10) * lo))'
+  b: '(negatives && randint(0, 3) == 0 ? -1 : 1) * randint(2, 10)'
+  # Le quotient a est tiré en premier : la division tombe juste.
+  d: 'a * b'
+text: '${{paren(d)}} \div {{paren(b)}}$'
+answer: '{{a}}'
+explanation: 'Vérifie par la multiplication. ${{a}} \times {{paren(b)}} = {{d}}$.'

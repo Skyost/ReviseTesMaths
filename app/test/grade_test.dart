@@ -13,6 +13,7 @@ import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
 import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
@@ -56,8 +57,21 @@ http.Response _fluency() => _bundle(
   chapterId: 'sixieme',
 );
 
-/// Answers the requests for the fluency exercises, and the other ones with [response].
-MockClient _api(FutureOr<http.Response> Function(http.Request request) response) => MockClient((request) async => request.url.path.contains(kFluencyGradeId) ? _fluency() : await response(request));
+/// The mental calculation exercises, downloaded with every grade.
+http.Response _mentalCalculation() => _bundle(
+  const Grade(id: kMentalCalculationGradeId, name: 'Calcul mental', short: 'Calcul', chapters: []),
+  'Additions',
+  chapterId: 'plus',
+);
+
+/// Answers the requests for the exercises shared by all grades, and the other ones with [response].
+MockClient _api(FutureOr<http.Response> Function(http.Request request) response) => MockClient(
+  (request) async => request.url.path.contains(kFluencyGradeId)
+      ? _fluency()
+      : request.url.path.contains(kMentalCalculationGradeId)
+      ? _mentalCalculation()
+      : await response(request),
+);
 
 /// Stores preferences in memory and questions in an isolated database.
 Future<ProviderContainer> _storage() async {
@@ -105,6 +119,7 @@ void main() {
         expect(await notifier.changeGrade(_grade), isTrue);
         expect(requests, ['/api/v1/sixieme/bundle.json']);
         expect((await database.watchChapters(kFluencyGradeId).first).single.name, 'Sixième');
+        expect((await database.watchChapters(kMentalCalculationGradeId).first).single.name, 'Additions');
         expect((await container.read(currentGradeProvider.future))?.chapterCount, 1);
         expect((await _chapters(container)).single.name, 'Calcul');
 

@@ -94,14 +94,36 @@ explanation: On remplace $x$ par ${{x}}$. On obtient ${{x}}^2 = {{x}}\times {{x}
 | `shuffle([n - 2, n, n + 1])` | La liste dans un ordre aléatoire |
 | `sort(valeurs)` et `join(valeurs, " ; ")` | La liste triée, puis écrite avec un séparateur |
 | `a == 1 ? "" : a` | Une valeur ou une autre selon une condition |
+| `paren(b)` | Le nombre, entre parenthèses s’il est négatif, comme dans $5 + (-3)$ |
+| `[1, 10, 100][size - 1]` | L’élément d’une liste, compté à partir de 0 |
 
-Les fonctions mathématiques de [Scriny](https://pub.dev/packages/scriny), comme `floor`, `round`, `sqrt` ou `abs`, sont aussi disponibles, ainsi que la division entière `~/` et le reste `%`. Le [moteur](lib/template.dart) est partagé par le compilateur et l’application. Le compilateur effectue 200 tirages de chaque question pour vérifier que les valeurs restent affichables, que les propositions restent distinctes et que les réponses décimales attendues en sont bien.
+Les fonctions mathématiques de [Scriny](https://pub.dev/packages/scriny), comme `floor`, `round`, `sqrt` ou `abs`, sont aussi disponibles, ainsi que la division entière `~/` et le reste `%`. Le [moteur](lib/template.dart) est partagé par le compilateur et l’application. Le compilateur effectue au moins 200 tirages de chaque question pour vérifier que les valeurs restent affichables, que les propositions restent distinctes et que les réponses décimales attendues en sont bien.
 
 ## Écrire des automatismes
 
 Les [automatismes](automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. Ces exercices sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier numérique.
 
 Le fichier [`grade.yaml`](automatismes/grade.yaml) contient `listed: false`. Le dossier n’apparaît donc pas dans la liste des classes, mais l’application le télécharge avec chacune d’elles. Les identifiants de ses dossiers ne doivent pas reprendre ceux d’un chapitre.
+
+## Écrire le calcul mental
+
+Le [calcul mental](calcul-mental/) suit aussi ce format, avec un dossier par opération : `plus`, `minus`, `multiply` et `divide`, ainsi que `chains` pour les calculs en deux étapes. Comme les automatismes, il n’est pas listé et il est téléchargé avec chaque classe.
+
+Ses exercices déclarent des **paramètres** : l’application leur donne une valeur selon les réglages de la série. Chaque paramètre liste ses valeurs permises, et la première sert par défaut. Les variables les utilisent comme les autres.
+
+```yaml
+parameters:
+  # 1 : de 1 à 10, 2 : de 10 à 100, 3 : de 100 à 1 000.
+  size: [1, 2, 3]
+  negatives: [false, true]
+  decimals: [false, true]
+variables:
+  lo: '[1, 10, 100][size - 1]'
+  hi: '[10, 100, 1000][size - 1]'
+  a: '(negatives && randint(0, 3) == 0 ? -1 : 1) * randint(lo, hi)'
+```
+
+L’application transmet `size`, `negatives` et `decimals`, ou `inner` et `outer` pour les calculs enchaînés : l’indice de l’opération entre parenthèses et celui de l’opération suivante, dans l’ordre +, −, ×, ÷. Le compilateur vérifie les tirages pour chaque combinaison de valeurs.
 
 ## Ajouter une figure
 
@@ -156,6 +178,7 @@ Les chemins suivants sont relatifs à `/api/v1/` sur le [site de l’application
 | `seconde/index.json` | Nom de la classe et liste de ses chapitres |
 | `seconde/bundle.json` | Toute la classe en un téléchargement, figures et corrigés compris |
 | `automatismes/bundle.json` | Les automatismes de tous les niveaux, téléchargés avec chaque classe |
+| `calcul-mental/bundle.json` | Les exercices de calcul mental, téléchargés avec chaque classe |
 | `seconde/calcul-litteral-equations/index.json` | Métadonnées du chapitre et liste des questions |
 | `seconde/calcul-litteral-equations/1.json` | Un exercice individuel |
 

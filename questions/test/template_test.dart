@@ -48,4 +48,25 @@ void main() {
     expect(() => QuestionTemplate(variables: {'a': 'randint(1)'}).draw(), throwsA(isA<QuestionTemplateException>()));
     expect(() => QuestionDraw.fixed().render('{{inconnue + 1}}'), throwsA(isA<QuestionTemplateException>()));
   });
+
+  test('Parameters take their default value or the chosen one, among the allowed values', () {
+    final template = QuestionTemplate.fromJson({
+      'parameters': {
+        'size': [1, 2],
+        'negatives': [false, true],
+      },
+      'variables': {'a': 'negatives ? -size : size'},
+    });
+    expect(template.draw()['a'], 1);
+    expect(template.draw(values: {'size': 2, 'negatives': true})['a'], -2);
+    expect(template.parameterCombinations, hasLength(4));
+    expect(() => template.draw(values: {'size': 3}), throwsA(isA<QuestionTemplateException>()));
+    expect(() => template.draw(values: {'unknown': 1}), throwsA(isA<QuestionTemplateException>()));
+    expect(QuestionTemplate.fromJson(template.toJson()).parameters, template.parameters);
+  });
+
+  test('paren writes negative numbers between parentheses', () {
+    final draw = QuestionDraw.fixed();
+    expect(draw.render(r'${{paren(5)}} + {{paren(-3)}} + {{paren(-2.5)}}$'), r'$5 + (-3) + (-2{,}5)$');
+  });
 }

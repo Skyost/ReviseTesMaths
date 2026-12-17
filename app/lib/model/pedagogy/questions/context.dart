@@ -59,9 +59,9 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
   /// Creates a new chapter question context instance.
   ChapterQuestionContext._(ChapterQuestion question, this.draw) : super(question: question, parsedText: draw.render(question.text));
 
-  /// Draws the variables of a [question] and prepares it for display.
-  factory ChapterQuestionContext(ChapterQuestion question, {Random? random}) {
-    QuestionDraw draw = question.template.draw(random: random);
+  /// Draws the variables of a [question], with the given values of its [parameters], and prepares it for display.
+  factory ChapterQuestionContext(ChapterQuestion question, {Random? random, Map<String, Object?> parameters = const {}}) {
+    QuestionDraw draw = question.template.draw(random: random, values: parameters);
     return switch (question) {
       ChoiceQuestion() => ChoiceQuestionContext._(question, draw),
       AssociationQuestion() => AssociationQuestionContext._(question, draw),

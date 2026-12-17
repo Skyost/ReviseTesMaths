@@ -11,8 +11,8 @@ import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
@@ -140,14 +140,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               prefix: const Icon(FLucideIcons.calculator),
               title: const Text('Calcul mental'),
               suffix: const Icon(FLucideIcons.chevronRight),
-              onPress: isLoading
-                  ? null
-                  : () => startTraining(
-                      settings: const MentalCalculationQuestionListSettings(),
-                      generate: (settings) => [
-                        for (MentalCalculationQuestion question in generateMentalCalculationQuestions(settings)) MentalCalculationQuestionContext(question),
-                      ],
-                    ),
+              onPress: isLoading ? null : startMentalCalculation,
             ),
             FTile(
               prefix: const Icon(FLucideIcons.zap),
@@ -185,6 +178,16 @@ class _HomePageState extends ConsumerState<HomePage> {
         ),
       ),
     ];
+  }
+
+  /// Starts a mental calculation series.
+  Future<void> startMentalCalculation() async {
+    List<ChapterQuestion> exercises = await ref.readOnce(mentalCalculationExercisesProvider.future);
+    await startTraining(
+      settings: const MentalCalculationQuestionListSettings(),
+      maxQuestionCount: exercises.isEmpty ? 0 : 20,
+      generate: (settings) => generateMentalCalculationQuestions(exercises, settings),
+    );
   }
 
   /// Starts a fluency series, at the level of the current grade by default.

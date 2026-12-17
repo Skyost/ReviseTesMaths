@@ -17,9 +17,10 @@ class QuestionTemplateException implements Exception {
   String toString() => 'QuestionTemplateException: $message';
 }
 
-/// The variables of a question and the conditions they must satisfy.
+/// The parameters, the variables of a question and the conditions they must satisfy.
 ///
-/// Variables are evaluated in order, so each one can use the previous ones.
+/// Parameters are chosen by the app, such as the size of the numbers of a mental calculation.
+/// Variables are evaluated in order, so each one can use the parameters and the previous variables.
 /// The draw starts over until every condition holds.
 class QuestionTemplate {
   /// The maximum number of draws before giving up on the conditions.
@@ -31,6 +32,9 @@ class QuestionTemplate {
   /// A template without variable data.
   static const QuestionTemplate empty = QuestionTemplate();
 
+  /// The parameter names and their allowed values. The first value is the default one.
+  final Map<String, List<Object?>> parameters;
+
   /// The variable names and their expressions, in evaluation order.
   /// A value that is not a string is used as is.
   final Map<String, Object?> variables;
@@ -40,21 +44,33 @@ class QuestionTemplate {
 
   /// Creates a new question template instance.
   const QuestionTemplate({
+    this.parameters = const {},
     this.variables = const {},
     this.conditions = const [],
   });
 
   /// Reads the `variables` and `conditions` fields of a question.
   factory QuestionTemplate.fromJson(Map json) {
+    Object? parameters = json['parameters'];
     Object? variables = json['variables'];
     Object? conditions = json['conditions'];
-    if ((variables != null && variables is! Map) ||
+    if ((parameters != null && parameters is! Map) ||
+        (variables != null && variables is! Map) ||
         (conditions != null && conditions is! List)) {
       throw const QuestionTemplateException(
-        'Expected a map of variables and a list of conditions.',
+        'Expected maps of parameters and variables, and a list of conditions.',
       );
     }
     return QuestionTemplate(
+      parameters: {
+        for (MapEntry entry in (parameters as Map? ?? const {}).entries)
+          entry.key.toString(): switch (entry.value) {
+            List values when values.isNotEmpty => List.of(values),
+            _ => throw QuestionTemplateException(
+              'The parameter ${entry.key} needs a nonempty list of values.',
+            ),
+          },
+      },
       variables: {
         for (MapEntry entry in (variables as Map? ?? const {}).entries)
           entry.key.toString(): entry.value,
@@ -68,21 +84,57 @@ class QuestionTemplate {
 
   /// Converts the template to the fields of a question.
   Map<String, Object> toJson() => {
+    if (parameters.isNotEmpty) 'parameters': parameters,
     if (variables.isNotEmpty) 'variables': variables,
     if (conditions.isNotEmpty) 'conditions': conditions,
   };
 
   /// Whether the question has no variable data.
-  bool get isEmpty => variables.isEmpty && conditions.isEmpty;
+  bool get isEmpty =>
+      parameters.isEmpty && variables.isEmpty && conditions.isEmpty;
+
+  /// Every combination of parameter values, to check a template.
+  Iterable<Map<String, Object?>> get parameterCombinations sync* {
+    List<MapEntry<String, List<Object?>>> entries = parameters.entries.toList();
+    Iterable<Map<String, Object?>> combine(int index) sync* {
+      if (index == entries.length) {
+        yield {};
+        return;
+      }
+      for (Object? value in entries[index].value) {
+        for (Map<String, Object?> rest in combine(index + 1)) {
+          yield {entries[index].key: value, ...rest};
+        }
+      }
+    }
+
+    yield* combine(0);
+  }
 
   /// Whether a text contains values to insert.
   static bool hasMustaches(String text) => mustache.hasMatch(text);
 
-  /// Draws a value for each variable.
-  QuestionDraw draw({Random? random}) {
+  /// Draws a value for each variable, with the given [values] of the parameters.
+  /// A parameter without value takes its default value.
+  QuestionDraw draw({Random? random, Map<String, Object?> values = const {}}) {
     random ??= Random();
+    for (String name in values.keys) {
+      if (!(parameters[name]?.contains(values[name]) ?? false)) {
+        throw QuestionTemplateException(
+          'Unexpected value ${values[name]} for the parameter $name.',
+        );
+      }
+    }
     for (int attempt = 0; attempt < kMaximumAttempts; attempt++) {
       QuestionDraw draw = QuestionDraw._(random);
+      for (MapEntry<String, List<Object?>> parameter in parameters.entries) {
+        draw._set(
+          parameter.key,
+          values.containsKey(parameter.key)
+              ? values[parameter.key]
+              : parameter.value.first,
+        );
+      }
       for (MapEntry<String, Object?> variable in variables.entries) {
         Object? value = variable.value;
         draw._set(variable.key, value is String ? draw.evaluate(value) : value);
@@ -112,6 +164,7 @@ class QuestionDraw {
           _Shuffle(random),
           const _Sort(),
           const _Join(),
+          const _Parenthesize(),
         ],
       );
 
@@ -174,6 +227,10 @@ class QuestionDraw {
 
   /// Formats a value for the student, with a decimal comma.
   static String format(Object? value, {bool inFormula = false}) {
+    if (value is _Parenthesized) {
+      String text = format(value.value, inFormula: inFormula);
+      return value.value is num && (value.value as num) < 0 ? '($text)' : text;
+    }
     value = normalize(value);
     if (value is double && value.isFinite) {
       String digits = value
@@ -325,5 +382,35 @@ class _Join extends EvaluableFunction {
       return list.map(QuestionDraw.format).join(separator);
     }
     throw ArgumentError('join expects a list and a text.');
+  }
+}
+
+/// A number to write between parentheses when it is negative.
+class _Parenthesized {
+  /// The number.
+  final Object? value;
+
+  /// Creates a new parenthesized number instance.
+  const _Parenthesized(this.value);
+}
+
+/// `paren(x)` writes a number between parentheses when it is negative, such as in `5 + (-3)`.
+/// Use it only to display a number.
+class _Parenthesize extends EvaluableFunction {
+  /// Creates a new parenthesize function instance.
+  const _Parenthesize() : super(identifier: 'paren');
+
+  @override
+  int get minimumArguments => 1;
+
+  @override
+  int get maximumArguments => 1;
+
+  @override
+  Object run(List<Object?> arguments) {
+    if (arguments.first case num number) {
+      return _Parenthesized(QuestionDraw.normalize(number));
+    }
+    throw ArgumentError('paren expects a number.');
   }
 }

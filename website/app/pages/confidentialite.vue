@@ -39,7 +39,7 @@ import { site } from '~/site/meta'
 
     <h2>Quand tu télécharges des questions</h2>
     <p>
-      L’appli consulte la liste des classes et télécharge les exercices de la classe choisie, avec les automatismes, sur {{ site.url }}.
+      L’appli consulte la liste des classes et télécharge les exercices de la classe choisie, avec les automatismes et le calcul mental, sur {{ site.url }}.
       L’adresse du fichier demandé indique donc le niveau scolaire. Une connexion est nécessaire pour le premier téléchargement et les mises à jour.
       Tu peux désactiver le rafraîchissement automatique et lancer la synchronisation toi-même.
     </p>

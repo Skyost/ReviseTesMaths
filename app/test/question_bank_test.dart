@@ -10,6 +10,8 @@ import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
@@ -55,6 +57,32 @@ void main() {
       expect(series.map((context) => context.parsedText).toSet(), hasLength(20), reason: level.id);
       for (final context in series) {
         _checkQuestion(context, '${level.id} — ${context.parsedText}');
+      }
+    }
+  });
+
+  test('Mental calculation series are answerable with every option', () {
+    final bundle = read('/$kMentalCalculationGradeId');
+    expect(bundle.chapters.map((chapter) => chapter.id), [for (Operation operation in Operation.values) operation.name, 'chains']);
+    final random = Random(271);
+    for (final operations in [Operation.values.toSet(), {Operation.minus}, {Operation.divide}]) {
+      for (final size in NumberSize.values) {
+        for (final options in [false, true]) {
+          final series = generateMentalCalculationQuestions(
+            bundle.questions,
+            MentalCalculationQuestionListSettings(
+              count: 10,
+              operations: operations,
+              numberSizes: {size},
+              allowNegatives: options,
+              allowDecimals: options,
+            ),
+            random: random,
+          );
+          for (final context in series) {
+            _checkQuestion(context, '${context.question.chapterId} — ${context.parsedText}');
+          }
+        }
       }
     }
   });

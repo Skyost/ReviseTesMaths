@@ -1,0 +1,41 @@
+category: quick
+type: input
+decimalOnly: true
+parameters:
+  # Les opérations : 0 pour +, 1 pour −, 2 pour ×, 3 pour ÷.
+  # L'opération entre parenthèses, puis celle qui l'utilise.
+  inner: [0, 1, 2, 3]
+  outer: [0, 1, 2, 3]
+  # 1 : de 1 à 10, 2 : de 10 à 100, 3 : de 100 à 1 000.
+  size: [1, 2, 3]
+  negatives: [false, true]
+variables:
+  ops: '["+", "-", "\times", "\div"]'
+  lo: '[1, 10, 100][size - 1]'
+  hi: '[10, 100, 1000][size - 1]'
+  a: '(negatives && randint(0, 3) == 0 ? -1 : 1) * (inner >= 2 && size > 1 ? randint(1, 10) * lo : randint(lo, hi))'
+  b: '(negatives && randint(0, 3) == 0 ? -1 : 1) * (inner >= 2 ? randint(2, 10) : randint(lo, hi))'
+  # Pour une division, le quotient a est tiré en premier.
+  x: 'inner == 3 ? a * b : a'
+  i: '[x + b, x - b, x * b, a][inner]'
+  k: '(negatives && randint(0, 3) == 0 ? -1 : 1) * randint(2, 10)'
+  c: 'outer == 2 ? k : (negatives && randint(0, 3) == 0 ? -1 : 1) * randint(lo, hi)'
+  # Le calcul entre parenthèses vient-il en premier ?
+  first: 'randint(0, 1) == 0'
+  # Les nombres écrits, avec des parenthèses s'ils sont négatifs.
+  px: 'x < 0 ? "(" + x + ")" : "" + x'
+  pb: 'b < 0 ? "(" + b + ")" : "" + b'
+  pc: 'c < 0 ? "(" + c + ")" : "" + c'
+  pv: 'i < 0 ? "(" + i + ")" : "" + i'
+  inside: 'px + " " + ops[inner] + " " + pb'
+  calc: 'outer == 3 ? (i * k) + " \div (" + inside + ")" : (first ? "(" + inside + ") " + ops[outer] + " " + pc : pc + " " + ops[outer] + " (" + inside + ")")'
+  step: 'outer == 3 ? (i * k) + " \div " + pv : (first ? pv + " " + ops[outer] + " " + pc : pc + " " + ops[outer] + " " + pv)'
+  r: 'outer == 3 ? k : (first ? [i + c, i - c, i * c][outer] : [c + i, c - i, c * i][outer])'
+conditions:
+  # On ne divise pas par zéro.
+  - 'outer != 3 || i != 0'
+  # Sans nombres négatifs, les résultats restent positifs.
+  - 'negatives || (i >= 0 && r >= 0)'
+text: '${{calc}}$'
+answer: '{{r}}'
+explanation: 'On commence par les parenthèses. ${{inside}} = {{i}}$. Puis ${{step}} = {{r}}$.'

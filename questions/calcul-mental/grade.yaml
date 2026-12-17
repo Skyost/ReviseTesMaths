@@ -1,0 +1,5 @@
+name: Calcul mental
+short: Calcul
+# Calculs proposés à toutes les classes, téléchargés avec chacune d'elles.
+# L'appli choisit les paramètres selon les réglages de la série.
+listed: false
