@@ -2,11 +2,11 @@ category: quick
 type: choice
 text: Sur quels intervalles la fonction carré est-elle strictement décroissante ?
 choices:
-  - $]-\infty \,;0]$
-  - $[-5\,;-2]$
-  - $[0\,;3]$
-  - $[-2\,;2]$
+  - $]-\infty ;0]$
+  - $[-5;-2]$
+  - $[0;3]$
+  - $[-2;2]$
 answers:
   - 1
   - 2
-explanation: La fonction carré est strictement décroissante sur $]-\infty \,;0]$, donc aussi sur tout intervalle inclus dans celui-ci, comme $[-5\,;-2]$. Elle est strictement croissante sur $[0\,;+\infty [$.
+explanation: La fonction carré est strictement décroissante sur $]-\infty ;0]$, donc aussi sur tout intervalle inclus dans celui-ci, comme $[-5;-2]$. Elle est strictement croissante sur $[0;+\infty [$.

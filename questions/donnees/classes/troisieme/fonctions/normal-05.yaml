@@ -2,10 +2,10 @@ category: normal
 type: choice
 text: Soit $g:x\mapsto (x+2)(x-5)$. Quels sont les points d'intersection de sa courbe avec l'axe des abscisses ?
 choices:
-  - $(-2\,;0)$
-  - $(5\,;0)$
-  - $(0\,;-10)$
-  - $(2\,;0)$
+  - $(-2;0)$
+  - $(5;0)$
+  - $(0;-10)$
+  - $(2;0)$
 answers:
   - 1
   - 2

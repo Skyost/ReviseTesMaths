@@ -2,10 +2,10 @@ category: normal
 type: choice
 text: Une fonction affine $f$ vérifie $f(2) = 7$ et $f(6) = 15$. Quels points appartiennent à sa courbe représentative ?
 choices:
-  - $(0\,;3)$
-  - $(-1\,;1)$
-  - $(1\,;4)$
-  - $(4\,;11)$
+  - $(0;3)$
+  - $(-1;1)$
+  - $(1;4)$
+  - $(4;11)$
 answers:
   - 1
   - 2

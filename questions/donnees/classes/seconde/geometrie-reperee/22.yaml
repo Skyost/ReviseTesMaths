@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Dans un repère orthonormé, on donne $A(-1\,;2)$ et $B(2\,;4)$. Donner la valeur exacte de $AB$.
+text: Dans un repère orthonormé, on donne $A(-1;2)$ et $B(2;4)$. Donner la valeur exacte de $AB$.
 choices:
   - $\sqrt{13}$
   - $13$
   - $5$
 answers:
   - 1
-explanation: Le vecteur $\overrightarrow{AB}$ a pour coordonnées $(2-(-1)\,;4-2)$, soit $(3\,;2)$. Donc $AB = \sqrt{3^2+2^2} = \sqrt{13}$.
+explanation: Le vecteur $\overrightarrow{AB}$ a pour coordonnées $(2-(-1);4-2)$, soit $(3;2)$. Donc $AB = \sqrt{3^2+2^2} = \sqrt{13}$.

@@ -2,9 +2,9 @@ category: normal
 type: choice
 text: Résoudre l'inéquation $2x^3+1\le -15$ dans $\mathbb{R}$.
 choices:
-  - $]-\infty \,;-2]$
-  - $[-2\,;+\infty [$
-  - $]-\infty \,;-8]$
+  - $]-\infty ;-2]$
+  - $[-2;+\infty [$
+  - $]-\infty ;-8]$
 answers:
   - 1
 explanation: On obtient $2x^3\le -16$, puis $x^3\le -8$. Or $-8 = (-2)^3$ et la fonction cube conserve l'ordre. Donc $x\le -2$.

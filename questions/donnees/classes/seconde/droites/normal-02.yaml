@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Déterminer une équation cartésienne de la droite passant par $A(3\,;-1)$ et de vecteur directeur $\overrightarrow{u}(2\,;5)$.
+text: Déterminer une équation cartésienne de la droite passant par $A(3;-1)$ et de vecteur directeur $\overrightarrow{u}(2;5)$.
 choices:
   - $5x-2y-17 = 0$
   - $2x+5y-1 = 0$

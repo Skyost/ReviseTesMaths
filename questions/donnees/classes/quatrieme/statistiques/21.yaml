@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Donner l'étendue de la série $-5\,;2\,;4\,;8$.
+text: Donner l'étendue de la série $-5;2;4;8$.
 answer: '13'
 explanation: Le maximum est $8$ et le minimum $-5$. L'étendue vaut $8-(-5) = 13$.

@@ -1,6 +1,6 @@
 category: quick
 type: association
-text: Associer chaque indicateur à sa valeur pour la série $1\,;2\,;9$.
+text: Associer chaque indicateur à sa valeur pour la série $1;2;9$.
 associations:
   Moyenne: $4$
   Médiane: $2$

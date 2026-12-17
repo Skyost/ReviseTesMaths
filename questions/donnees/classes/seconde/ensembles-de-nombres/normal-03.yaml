@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Soient $I = ]-\infty \,;2[$ et $J = ]2\,;+\infty [$. Donner une autre écriture de $I\cup J$.
+text: Soient $I = ]-\infty ;2[$ et $J = ]2;+\infty [$. Donner une autre écriture de $I\cup J$.
 choices:
   - $\mathbb{R}\setminus\{2\}$
   - $\mathbb{R}$

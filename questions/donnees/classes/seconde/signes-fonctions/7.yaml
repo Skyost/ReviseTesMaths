@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Résoudre $5-2x>0$.
 choices:
-  - $]-\infty \,;2{,}5[$
-  - $]2{,}5\,;+\infty [$
-  - $]-\infty \,;2{,}5]$
+  - $]-\infty ;2{,}5[$
+  - $]2{,}5;+\infty [$
+  - $]-\infty ;2{,}5]$
 answers:
   - 1
 explanation: On a $5-2x>0$ si, et seulement si, $-2x>-5$. En divisant par $-2$, on change le sens de l'inégalité. D'où $x<2{,}5$.

@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: La droite $(d)$ passe par $A(-1\,;4)$ et est parallèle à la droite d'équation $3x+y-2 = 0$. Donner l'équation réduite de $(d)$.
+text: La droite $(d)$ passe par $A(-1;4)$ et est parallèle à la droite d'équation $3x+y-2 = 0$. Donner l'équation réduite de $(d)$.
 choices:
   - $y = -3x+1$
   - $y = 3x+7$

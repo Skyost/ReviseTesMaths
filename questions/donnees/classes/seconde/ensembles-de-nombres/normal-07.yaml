@@ -2,9 +2,9 @@ category: normal
 type: choice
 text: Traduire la condition $\vert x-3\vert\le 5$ par un intervalle.
 choices:
-  - $[-2\,;8]$
-  - $[-8\,;2]$
-  - $[3\,;5]$
+  - $[-2;8]$
+  - $[-8;2]$
+  - $[3;5]$
 answers:
   - 1
-explanation: La distance entre $x$ et $3$ est inférieure ou égale à $5$. On a donc $3-5\le x\le 3+5$, soit $x\in[-2\,;8]$.
+explanation: La distance entre $x$ et $3$ est inférieure ou égale à $5$. On a donc $3-5\le x\le 3+5$, soit $x\in[-2;8]$.

@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: La tangente à $\mathcal{C}_f$ au point $A(-2\,;5)$ passe par $B(4\,;-4)$. Calculer $f'(-2)$.
+text: La tangente à $\mathcal{C}_f$ au point $A(-2;5)$ passe par $B(4;-4)$. Calculer $f'(-2)$.
 answer: -1,5
 explanation: Le nombre dérivé est le coefficient directeur de $(AB)$. On obtient $f'(-2) = \frac{-4-5}{4-(-2)} = -\frac{9}{6} = -1{,}5$.

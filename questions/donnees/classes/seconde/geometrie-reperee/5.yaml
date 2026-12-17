@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Dans le repère $(O\,;\overrightarrow{i}\,;\overrightarrow{j})$, les coordonnées du point $M$ sont celles du vecteur …
+text: Dans le repère $(O;\overrightarrow{i};\overrightarrow{j})$, les coordonnées du point $M$ sont celles du vecteur …
 fillBlank: true
 choices:
   - $\overrightarrow{OM}$
@@ -8,4 +8,4 @@ choices:
   - $\overrightarrow{MM}$
 answers:
   - 1
-explanation: Si $M(x\,;y)$, on a, par définition, $\overrightarrow{OM} = x\overrightarrow{i}+y\overrightarrow{j}$.
+explanation: Si $M(x;y)$, on a, par définition, $\overrightarrow{OM} = x\overrightarrow{i}+y\overrightarrow{j}$.

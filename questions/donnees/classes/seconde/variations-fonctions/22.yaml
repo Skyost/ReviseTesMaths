@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Donner le maximum de la fonction cube sur $[-3\,;2]$.
+text: Donner le maximum de la fonction cube sur $[-3;2]$.
 answer: '8'
-explanation: La fonction cube est strictement croissante sur $[-3\,;2]$. Le maximum est atteint en $2$ et vaut $2^3 = 8$.
+explanation: La fonction cube est strictement croissante sur $[-3;2]$. Le maximum est atteint en $2$ et vaut $2^3 = 8$.

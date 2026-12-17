@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: On donne $\overrightarrow{AB}(4\,;-3)$ et $A(-2\,;1)$. Donner l'ordonnée de $B$.
+text: On donne $\overrightarrow{AB}(4;-3)$ et $A(-2;1)$. Donner l'ordonnée de $B$.
 answer: '-2'
 explanation: On a $y_B-y_A = -3$, donc $y_B-1 = -3$. On en déduit $y_B = -3+1 = -2$.

@@ -2,9 +2,9 @@ category: normal
 type: choice
 text: Résoudre dans $\mathbb{R}$ l'inéquation $(2x+1)(x+3)\ge 0$.
 choices:
-  - $]-\infty \,;-3]\cup[-\frac{1}{2}\,;+\infty [$
-  - $[-3\,;-\frac{1}{2}]$
-  - $]-\infty \,;-3[\cup]-\frac{1}{2}\,;+\infty [$
+  - $]-\infty ;-3]\cup[-\frac{1}{2};+\infty [$
+  - $[-3;-\frac{1}{2}]$
+  - $]-\infty ;-3[\cup]-\frac{1}{2};+\infty [$
 answers:
   - 1
 explanation: Les facteurs s'annulent en $-\frac{1}{2}$ et $-3$. Le produit est positif ou nul lorsque les deux facteurs sont négatifs ou nuls, ou lorsqu'ils sont positifs ou nuls. On obtient $x\le -3$ ou $x\ge -\frac{1}{2}$.

@@ -4,8 +4,8 @@ text: Dans un repère, les points représentant une situation de proportionnalit
 fillBlank: true
 choices:
   - l'origine du repère
-  - le point de coordonnées $(1\,;1)$
-  - le point de coordonnées $(0\,;1)$
+  - le point de coordonnées $(1;1)$
+  - le point de coordonnées $(0;1)$
 answers:
   - 1
-explanation: Quand la première grandeur vaut $0$, la seconde vaut aussi $0$. Le point de coordonnées $(0\,;0)$ appartient donc à la droite.
+explanation: Quand la première grandeur vaut $0$, la seconde vaut aussi $0$. Le point de coordonnées $(0;0)$ appartient donc à la droite.

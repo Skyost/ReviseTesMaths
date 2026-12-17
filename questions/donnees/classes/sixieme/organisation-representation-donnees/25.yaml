@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Donner l'ordonnée du point $B(8\,;2)$.
+text: Donner l'ordonnée du point $B(8;2)$.
 answer: '2'
 explanation: On lit d'abord l'abscisse $8$, puis l'ordonnée $2$.

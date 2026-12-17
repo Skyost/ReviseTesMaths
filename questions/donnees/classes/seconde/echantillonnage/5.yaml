@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: On code pile par $1$ et face par $0$. Combien de fois a-t-on obtenu pile dans l'échantillon $(0\,;1\,;1\,;0\,;1\,;0\,;0\,;1)$ ?
+text: On code pile par $1$ et face par $0$. Combien de fois a-t-on obtenu pile dans l'échantillon $(0;1;1;0;1;0;0;1)$ ?
 answer: '4'
 explanation: Chaque $1$ correspond à un lancer pour lequel on a obtenu pile. On compte quatre $1$ dans l'échantillon.

@@ -7,9 +7,9 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: | :---: |
   | $h(x)$ | $-1$ | $\nearrow$ | $4$ | $\searrow$ | $2$ |
 choices:
-  - $[3\,;7]$
-  - $[0\,;3]$
-  - $[0\,;7]$
+  - $[3;7]$
+  - $[0;3]$
+  - $[0;7]$
 answers:
   - 1
 explanation: La flèche descendante va de la colonne d'abscisse $3$ à celle d'abscisse $7$. La fonction passe alors de $4$ à $2$.

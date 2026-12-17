@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Une fonction $f$ est strictement croissante sur $[0\,;3]$ puis strictement décroissante sur $[3\,;6]$. Où atteint-elle son maximum sur $[0\,;6]$ ?
+text: Une fonction $f$ est strictement croissante sur $[0;3]$ puis strictement décroissante sur $[3;6]$. Où atteint-elle son maximum sur $[0;6]$ ?
 choices:
   - $x = 3$
   - $x = 0$
   - $x = 6$
 answers:
   - 1
-explanation: Sur $[0\,;3]$, la plus grande image est $f(3)$. Sur $[3\,;6]$, c'est aussi $f(3)$. Le maximum est donc atteint en $3$.
+explanation: Sur $[0;3]$, la plus grande image est $f(3)$. Sur $[3;6]$, c'est aussi $f(3)$. Le maximum est donc atteint en $3$.

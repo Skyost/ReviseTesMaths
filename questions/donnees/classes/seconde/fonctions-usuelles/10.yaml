@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Résoudre $x^2\le 4$ dans $\mathbb{R}$.
 choices:
-  - $[-2\,;2]$
-  - $]-\infty \,;2]$
-  - $[0\,;2]$
+  - $[-2;2]$
+  - $]-\infty ;2]$
+  - $[0;2]$
 answers:
   - 1
 explanation: On a $4 = 2^2$. Les réels dont le carré est inférieur ou égal à $4$ sont ceux compris entre $-2$ et $2$, bornes incluses.

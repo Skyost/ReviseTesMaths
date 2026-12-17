@@ -2,7 +2,7 @@ category: normal
 type: choice
 text: Déterminer l'ensemble de définition de $f:x\mapsto \frac{2x+1}{x^2-9}$.
 choices:
-  - $\mathbb{R}\setminus\{-3\,;3\}$
+  - $\mathbb{R}\setminus\{-3;3\}$
   - $\mathbb{R}\setminus\{3\}$
   - $\mathbb{R}\setminus\{-0{,}5\}$
 answers:

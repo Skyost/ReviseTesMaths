@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Soit $f:x\mapsto x^3-3x$. Déterminer le maximum de $f$ sur $[0\,;2]$.
+text: Soit $f:x\mapsto x^3-3x$. Déterminer le maximum de $f$ sur $[0;2]$.
 answer: '2'
-explanation: On a $f'(x) = 3(x-1)(x+1)$. La fonction décroît sur $[0\,;1]$ puis croît sur $[1\,;2]$. On compare les valeurs aux bornes. Comme $f(0) = 0$ et $f(2) = 2$, le maximum vaut $2$.
+explanation: On a $f'(x) = 3(x-1)(x+1)$. La fonction décroît sur $[0;1]$ puis croît sur $[1;2]$. On compare les valeurs aux bornes. Comme $f(0) = 0$ et $f(2) = 2$, le maximum vaut $2$.

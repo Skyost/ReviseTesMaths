@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Dans la série $4\,;6\,;7\,;9\,;10$, on remplace $10$ par $20$. Quels indicateurs augmentent ?
+text: Dans la série $4;6;7;9;10$, on remplace $10$ par $20$. Quels indicateurs augmentent ?
 choices:
   - La moyenne
   - L'étendue

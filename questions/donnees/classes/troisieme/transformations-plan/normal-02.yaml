@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Dans un repère, $I(2\,;1)$ est le milieu de $[AA']$ et $A(-1\,;4)$. Quelles sont les coordonnées du symétrique $A'$ de $A$ par rapport à $I$ ?
+text: Dans un repère, $I(2;1)$ est le milieu de $[AA']$ et $A(-1;4)$. Quelles sont les coordonnées du symétrique $A'$ de $A$ par rapport à $I$ ?
 choices:
-  - $(5\,;-2)$
-  - $(3\,;-3)$
-  - $(1\,;-4)$
+  - $(5;-2)$
+  - $(3;-3)$
+  - $(1;-4)$
 answers:
   - 1
-explanation: Pour aller de $A$ à $I$, on avance de $3$ unités vers la droite et de $3$ unités vers le bas. On reproduit ce déplacement depuis $I$ et on obtient $A'(5\,;-2)$.
+explanation: Pour aller de $A$ à $I$, on avance de $3$ unités vers la droite et de $3$ unités vers le bas. On reproduit ce déplacement depuis $I$ et on obtient $A'(5;-2)$.

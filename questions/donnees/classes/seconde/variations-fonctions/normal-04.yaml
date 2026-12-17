@@ -16,4 +16,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: La fonction est croissante sur $[-2\,;1]$ et décroissante sur $[1\,;4]$. On applique la définition sur chacun de ces deux intervalles.
+explanation: La fonction est croissante sur $[-2;1]$ et décroissante sur $[1;4]$. On applique la définition sur chacun de ces deux intervalles.

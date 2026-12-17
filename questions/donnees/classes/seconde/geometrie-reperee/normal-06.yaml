@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Dans un repère orthonormé, les points $A(0\,;1)$, $B(3\,;5)$ et $C(7\,;2)$ sont donnés. Quelle est la nature du triangle $ABC$ ?
+text: Dans un repère orthonormé, les points $A(0;1)$, $B(3;5)$ et $C(7;2)$ sont donnés. Quelle est la nature du triangle $ABC$ ?
 choices:
   - Rectangle isocèle en $B$
   - Équilatéral

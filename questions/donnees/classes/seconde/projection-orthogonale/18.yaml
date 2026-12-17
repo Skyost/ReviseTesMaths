@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Dans un repère orthonormé, associer chaque point à sa distance à l'axe des abscisses.
 associations:
-  $A(2\,;-5)$: $5$
-  $B(-4\,;1)$: $1$
-  $C(7\,;0)$: $0$
+  $A(2;-5)$: $5$
+  $B(-4;1)$: $1$
+  $C(7;0)$: $0$
 explanation: La distance à l'axe des abscisses est la valeur absolue de l'ordonnée. Pour $A$, elle vaut $\vert-5\vert = 5$. Pour $B$, elle vaut $1$ et $C$ est sur l'axe.

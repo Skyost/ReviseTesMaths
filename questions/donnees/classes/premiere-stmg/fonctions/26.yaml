@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Si $f$ est strictement décroissante sur $[0\,;10]$, comparer $f(3)$ et $f(7)$.
+text: Si $f$ est strictement décroissante sur $[0;10]$, comparer $f(3)$ et $f(7)$.
 choices:
   - $f(3)>f(7)$
   - $f(3)<f(7)$
   - $f(3) = f(7)$
 answers:
   - 1
-explanation: On a $3<7$. Comme $f$ est strictement décroissante sur $[0\,;10]$, les images de ces deux nombres sont rangées dans l'ordre contraire.
+explanation: On a $3<7$. Comme $f$ est strictement décroissante sur $[0;10]$, les images de ces deux nombres sont rangées dans l'ordre contraire.

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La fonction inverse est décroissante sur l'ensemble $\mathbb{R}\setminus\{0\}$.
 answer: false
-explanation: On a $-1<1$ mais $\frac{1}{-1}<\frac{1}{1}$. Elle est décroissante sur chacun des intervalles $]-\infty \,;0[$ et $]0\,;+\infty [$.
+explanation: On a $-1<1$ mais $\frac{1}{-1}<\frac{1}{1}$. Elle est décroissante sur chacun des intervalles $]-\infty ;0[$ et $]0;+\infty [$.

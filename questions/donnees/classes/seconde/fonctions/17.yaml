@@ -12,4 +12,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On lit les abscisses des deux points d'intersection des courbes. L'ensemble solution est $\mathcal{S} = \{-2\,;2\}$.
+explanation: On lit les abscisses des deux points d'intersection des courbes. L'ensemble solution est $\mathcal{S} = \{-2;2\}$.

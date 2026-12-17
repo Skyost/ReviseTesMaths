@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Déterminer $]-\infty \,;2]\cup[1\,;+\infty [$.
+text: Déterminer $]-\infty ;2]\cup[1;+\infty [$.
 choices:
   - $\mathbb{R}$
-  - $[1\,;2]$
+  - $[1;2]$
   - $\emptyset$
 answers:
   - 1
-explanation: Tout réel est inférieur ou égal à $2$ ou supérieur ou égal à $1$. Les deux intervalles se recouvrent même sur $[1\,;2]$.
+explanation: Tout réel est inférieur ou égal à $2$ ou supérieur ou égal à $1$. Les deux intervalles se recouvrent même sur $[1;2]$.

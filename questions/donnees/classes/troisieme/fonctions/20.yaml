@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Un point $B$ a pour abscisse $3$ et pour ordonnée $-5$. Quelles sont ses coordonnées ?
 choices:
-  - $(3\,;-5)$
-  - $(-5\,;3)$
-  - $(-3\,;5)$
+  - $(3;-5)$
+  - $(-5;3)$
+  - $(-3;5)$
 answers:
   - 1
-explanation: On écrit l'abscisse en premier et l'ordonnée en second. On obtient $B(3\,;-5)$.
+explanation: On écrit l'abscisse en premier et l'ordonnée en second. On obtient $B(3;-5)$.

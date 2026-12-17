@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Une fonction est strictement croissante sur $[-4\,;6]$. Pour quelle valeur de $x$ son minimum est-il atteint sur cet intervalle ?
+text: Une fonction est strictement croissante sur $[-4;6]$. Pour quelle valeur de $x$ son minimum est-il atteint sur cet intervalle ?
 answer: '-4'
 explanation: La fonction est strictement croissante. La plus petite image est donc celle du plus petit nombre de l'intervalle, à savoir $-4$.

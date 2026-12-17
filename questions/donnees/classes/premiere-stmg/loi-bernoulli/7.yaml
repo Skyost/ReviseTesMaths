@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: À quel intervalle appartient le paramètre $p$ d'une loi de Bernoulli ?
 choices:
-  - $[0\,;1]$
-  - $]-1\,;1[$
-  - $]0\,;1[$
+  - $[0;1]$
+  - $]-1;1[$
+  - $]0;1[$
 answers:
   - 1
 explanation: Le paramètre $p$ est la probabilité du succès. Comme toute probabilité, il vérifie $0\le p\le 1$.

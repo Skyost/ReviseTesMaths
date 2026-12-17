@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: La courbe d'une fonction affine passe par $A(0\,;-4)$. Si sa pente vaut $2$, quelle est son équation réduite ?
+text: La courbe d'une fonction affine passe par $A(0;-4)$. Si sa pente vaut $2$, quelle est son équation réduite ?
 choices:
   - $y = 2x-4$
   - $y = -4x+2$
   - $y = 2x+4$
 answers:
   - 1
-explanation: L'équation est de la forme $y = 2x+b$. La droite passe par $A(0\,;-4)$, donc son ordonnée à l'origine vaut $-4$. D'où $y = 2x-4$.
+explanation: L'équation est de la forme $y = 2x+b$. La droite passe par $A(0;-4)$, donc son ordonnée à l'origine vaut $-4$. D'où $y = 2x-4$.

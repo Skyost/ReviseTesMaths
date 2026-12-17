@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Déterminer le nombre d'entiers relatifs vérifiant simultanément $2x-1\ge -5$ et $3x+2<14$.
 answer: '6'
-explanation: La première inéquation donne $x\ge -2$ et la seconde $x<4$. Les entiers de $[-2\,;4[$ sont $-2$, $-1$, $0$, $1$, $2$ et $3$. Il y en a six.
+explanation: La première inéquation donne $x\ge -2$ et la seconde $x<4$. Les entiers de $[-2;4[$ sont $-2$, $-1$, $0$, $1$, $2$ et $3$. Il y en a six.

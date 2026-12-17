@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Quelles sont les coordonnées du point représentant le terme $u_n$ dans un repère ?
 choices:
-  - $(n\,;u_n)$
-  - $(u_n\,;n)$
-  - $(n\,;n+1)$
+  - $(n;u_n)$
+  - $(u_n;n)$
+  - $(n;n+1)$
 answers:
   - 1
 explanation: On place le rang $n$ en abscisse et la valeur du terme $u_n$ en ordonnée.

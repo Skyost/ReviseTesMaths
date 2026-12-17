@@ -5,4 +5,4 @@ figure:
   file: tangente.svg
   description: La courbe de f admet pour tangente en A(0 ; 1) la droite en pointillés qui passe également par B(1 ; 3).
 answer: '2'
-explanation: On lit $A(0\,;1)$ et $B(1\,;3)$. Le nombre dérivé $f'(0)$ est le coefficient directeur de $(AB)$. On a donc $f'(0) = \frac{3-1}{1-0} = 2$.
+explanation: On lit $A(0;1)$ et $B(1;3)$. Le nombre dérivé $f'(0)$ est le coefficient directeur de $(AB)$. On a donc $f'(0) = \frac{3-1}{1-0} = 2$.

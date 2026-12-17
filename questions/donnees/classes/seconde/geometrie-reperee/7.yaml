@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Dans une base du plan, quelles sont les coordonnées du vecteur nul ?
 choices:
-  - $(0\,;0)$
-  - $(1\,;1)$
-  - $(1\,;0)$
+  - $(0;0)$
+  - $(1;1)$
+  - $(1;0)$
 answers:
   - 1
-explanation: Le vecteur nul s'écrit $0\overrightarrow{i}+0\overrightarrow{j}$ dans toute base $(\overrightarrow{i}\,;\overrightarrow{j})$ du plan.
+explanation: Le vecteur nul s'écrit $0\overrightarrow{i}+0\overrightarrow{j}$ dans toute base $(\overrightarrow{i};\overrightarrow{j})$ du plan.

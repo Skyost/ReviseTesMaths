@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Soit $f$ définie sur $[-3\,;3]$ par $f(x) = x^2+2$. Étudier sa parité.
+text: Soit $f$ définie sur $[-3;3]$ par $f(x) = x^2+2$. Étudier sa parité.
 choices:
   - Paire
   - Impaire

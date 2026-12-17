@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Sur $[-4\,;3]$, quels sont, dans cet ordre, le minimum et le maximum de la fonction carré ?
+text: Sur $[-4;3]$, quels sont, dans cet ordre, le minimum et le maximum de la fonction carré ?
 choices:
   - $0$ et $16$
   - $9$ et $16$

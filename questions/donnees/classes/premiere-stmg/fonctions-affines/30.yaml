@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Une droite a pour pente $-2$ et passe par le point $(1\,;0)$. Quel est le signe de l'ordonnée d'un point de la droite d'abscisse strictement supérieure à $1$ ?
+text: Une droite a pour pente $-2$ et passe par le point $(1;0)$. Quel est le signe de l'ordonnée d'un point de la droite d'abscisse strictement supérieure à $1$ ?
 choices:
   - Strictement négatif
   - Strictement positif

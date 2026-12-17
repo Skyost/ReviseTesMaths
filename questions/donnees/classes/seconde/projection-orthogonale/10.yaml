@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 9)
-text: Dans un repère orthonormé, calculer la distance de $M(-{{a}}\,;5)$ à l'axe des ordonnées.
+text: Dans un repère orthonormé, calculer la distance de $M(-{{a}};5)$ à l'axe des ordonnées.
 answer: '{{a}}'
-explanation: Le projeté de $M$ a pour coordonnées $(0\,;5)$. La distance cherchée est la valeur absolue de l'abscisse de $M$, soit $\vert-{{a}}\vert = {{a}}$.
+explanation: Le projeté de $M$ a pour coordonnées $(0;5)$. La distance cherchée est la valeur absolue de l'abscisse de $M$, soit $\vert-{{a}}\vert = {{a}}$.

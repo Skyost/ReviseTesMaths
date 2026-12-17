@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Les points $A(3\,;7{,}5)$, $B(8\,;20)$ et $C(10\,;24)$ sont-ils alignés avec l'origine du repère ?
+text: Les points $A(3;7{,}5)$, $B(8;20)$ et $C(10;24)$ sont-ils alignés avec l'origine du repère ?
 choices:
   - Non
   - Oui

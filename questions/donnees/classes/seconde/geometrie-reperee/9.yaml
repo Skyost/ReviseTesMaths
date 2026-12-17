@@ -5,10 +5,10 @@ figure:
   file: coordonnees.svg
   description: Un vecteur a pour origine A(−2 ; −2) et pour extrémité B(3 ; 2).
 choices:
-  - $(5\,;4)$
-  - $(-5\,;-4)$
-  - $(1\,;0)$
-  - $(3\,;2)$
+  - $(5;4)$
+  - $(-5;-4)$
+  - $(1;0)$
+  - $(3;2)$
 answers:
   - 1
 explanation: Pour aller de $A$ à $B$, on se déplace de cinq unités vers la droite et de quatre unités vers le haut. On a $3-(-2) = 5$ et $2-(-2) = 4$.

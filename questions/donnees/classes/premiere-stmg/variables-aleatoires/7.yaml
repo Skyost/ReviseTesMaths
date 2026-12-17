@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Plusieurs issues d'une expérience aléatoire peuvent être associées à la même valeur de $X$.
 answer: true
-explanation: Par exemple, si $X$ est la somme des numéros obtenus en lançant deux dés, les issues $(1\,;3)$ et $(2\,;2)$ donnent toutes les deux $X = 4$.
+explanation: Par exemple, si $X$ est la somme des numéros obtenus en lançant deux dés, les issues $(1;3)$ et $(2;2)$ donnent toutes les deux $X = 4$.

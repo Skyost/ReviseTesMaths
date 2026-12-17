@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: La fonction $g$ est décroissante sur $[0\,;5]$ avec $g(0) = 8$ et $g(5) = -2$. Quel est son maximum sur cet intervalle ?
+text: La fonction $g$ est décroissante sur $[0;5]$ avec $g(0) = 8$ et $g(5) = -2$. Quel est son maximum sur cet intervalle ?
 answer: '8'
-explanation: Comme $g$ est décroissante, pour tout $x\in[0\,;5]$, on a $g(x)\le g(0)$. Le maximum vaut donc $g(0) = 8$.
+explanation: Comme $g$ est décroissante, pour tout $x\in[0;5]$, on a $g(x)\le g(0)$. Le maximum vaut donc $g(0) = 8$.

@@ -7,4 +7,4 @@ choices:
   - $(-5{,}1)^2 = (-5)^2$
 answers:
   - 1
-explanation: On a $-5{,}1<-5\le 0$. Sur $]-\infty \,;0]$, la fonction carré est strictement décroissante. Les carrés sont donc rangés dans l'ordre inverse.
+explanation: On a $-5{,}1<-5\le 0$. Sur $]-\infty ;0]$, la fonction carré est strictement décroissante. Les carrés sont donc rangés dans l'ordre inverse.

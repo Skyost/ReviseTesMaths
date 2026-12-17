@@ -2,8 +2,8 @@ category: normal
 type: choice
 text: Soit $h:x\mapsto \frac{1}{\sqrt{x+4}}$. Déterminer son ensemble de définition.
 choices:
-  - $]-4\,;+\infty [$
-  - $[-4\,;+\infty [$
+  - $]-4;+\infty [$
+  - $[-4;+\infty [$
   - $\mathbb{R}\setminus\{-4\}$
 answers:
   - 1

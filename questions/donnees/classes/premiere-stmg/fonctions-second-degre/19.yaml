@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Donner les coordonnées du sommet de la parabole représentant $x\mapsto -2x^2+5$.
 choices:
-  - $(0\,;5)$
-  - $(5\,;0)$
-  - $(-2\,;5)$
+  - $(0;5)$
+  - $(5;0)$
+  - $(-2;5)$
 answers:
   - 1
-explanation: On a $-2x^2\le 0$ pour tout réel $x$, avec égalité pour $x = 0$. La fonction atteint donc son maximum $5$ en $0$. Le sommet a pour coordonnées $(0\,;5)$.
+explanation: On a $-2x^2\le 0$ pour tout réel $x$, avec égalité pour $x = 0$. La fonction atteint donc son maximum $5$ en $0$. Le sommet a pour coordonnées $(0;5)$.

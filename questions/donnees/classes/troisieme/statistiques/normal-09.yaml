@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Voici une série ordonnée dont une valeur est manquante. $4\,;8\,;x\,;13\,;15\,;17$. La médiane, calculée comme la moyenne des deux valeurs centrales, est $11$. Déterminer $x$.
+text: Voici une série ordonnée dont une valeur est manquante. $4;8;x;13;15;17$. La médiane, calculée comme la moyenne des deux valeurs centrales, est $11$. Déterminer $x$.
 answer: '9'
 explanation: Les deux valeurs centrales sont $x$ et $13$. On a $\frac{x+13}{2} = 11$, donc $x+13 = 22$. On obtient $x = 9$.

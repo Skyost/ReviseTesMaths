@@ -7,9 +7,9 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ |   | $\mathord{-}$ | $0$ | $\mathord{+}$ |   |
 choices:
-  - $[4\,;+\infty [$
-  - $]4\,;+\infty [$
-  - $]-\infty \,;4]$
+  - $[4;+\infty [$
+  - $]4;+\infty [$
+  - $]-\infty ;4]$
 answers:
   - 1
 explanation: On lit que $f(4) = 0$ et que $f(x)>0$ pour $x>4$. Il faut donc retenir tous les réels supérieurs ou égaux à $4$.

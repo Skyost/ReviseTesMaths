@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Soit $f$ une fonction décroissante sur $[1\,;7]$. Quelle relation est nécessairement vérifiée ?
+text: Soit $f$ une fonction décroissante sur $[1;7]$. Quelle relation est nécessairement vérifiée ?
 choices:
   - $f(2)\ge f(5)$
   - $f(2)<f(5)$
   - $f(2) = f(5)$
 answers:
   - 1
-explanation: On a $2<5$ et ces deux nombres appartiennent à $[1\,;7]$. Comme $f$ est décroissante, leurs images sont rangées dans l'ordre inverse.
+explanation: On a $2<5$ et ces deux nombres appartiennent à $[1;7]$. Comme $f$ est décroissante, leurs images sont rangées dans l'ordre inverse.

@@ -1,7 +1,7 @@
 category: quick
 type: input
 text: |-
-  Lire le minimum de $g$ sur $[-1\,;4]$.
+  Lire le minimum de $g$ sur $[-1;4]$.
 
   | $x$ | $-1$ |   | $2$ |   | $4$ |
   | :---: | :---: | :---: | :---: | :---: | :---: |

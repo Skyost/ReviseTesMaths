@@ -2,9 +2,9 @@ category: normal
 type: choice
 text: Résoudre dans $\mathbb{R}$ l'inéquation $(x-1)(2-x)>0$.
 choices:
-  - $]1\,;2[$
-  - $[1\,;2]$
-  - $]-\infty \,;1[\cup]2\,;+\infty [$
+  - $]1;2[$
+  - $[1;2]$
+  - $]-\infty ;1[\cup]2;+\infty [$
 answers:
   - 1
 explanation: Les facteurs s'annulent en $1$ et $2$. Ils sont tous deux strictement positifs entre $1$ et $2$ et de signes contraires à l'extérieur de cet intervalle. Les bornes sont exclues.

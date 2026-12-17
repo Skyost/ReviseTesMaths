@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Une droite passe par le point $A(-4\,;2)$ et a pour coefficient directeur $1{,}5$. Donner son équation réduite.
+text: Une droite passe par le point $A(-4;2)$ et a pour coefficient directeur $1{,}5$. Donner son équation réduite.
 choices:
   - $y = 1{,}5x+8$
   - $y = 1{,}5x-4$

@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: On donne $A(-4\,;3)$ et $B(6\,;-2)$. Déterminer les coordonnées du milieu $I$ de $[AB]$.
+text: On donne $A(-4;3)$ et $B(6;-2)$. Déterminer les coordonnées du milieu $I$ de $[AB]$.
 choices:
-  - $(1\,;0{,}5)$
-  - $(2\,;1)$
-  - $(5\,;-2{,}5)$
+  - $(1;0{,}5)$
+  - $(2;1)$
+  - $(5;-2{,}5)$
 answers:
   - 1
-explanation: On a $x_I = \frac{-4+6}{2} = 1$ et $y_I = \frac{3-2}{2} = 0{,}5$. Donc $I(1\,;0{,}5)$.
+explanation: On a $x_I = \frac{-4+6}{2} = 1$ et $y_I = \frac{3-2}{2} = 0{,}5$. Donc $I(1;0{,}5)$.

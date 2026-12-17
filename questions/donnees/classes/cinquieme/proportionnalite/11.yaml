@@ -2,10 +2,10 @@ category: quick
 type: choice
 text: Quels points appartiennent à la droite représentant une situation de proportionnalité de coefficient $3$ ?
 choices:
-  - $(2\,;6)$
-  - $(5\,;15)$
-  - $(3\,;1)$
-  - $(4\,;7)$
+  - $(2;6)$
+  - $(5;15)$
+  - $(3;1)$
+  - $(4;7)$
 answers:
   - 1
   - 2

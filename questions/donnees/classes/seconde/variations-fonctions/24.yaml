@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Quel est le minimum de la fonction racine carrée sur $[9\,;25]$ ?
+text: Quel est le minimum de la fonction racine carrée sur $[9;25]$ ?
 answer: '3'
-explanation: La fonction racine carrée est croissante. Sur $[9\,;25]$, la plus petite image est donc celle de $9$, soit $\sqrt{9} = 3$.
+explanation: La fonction racine carrée est croissante. Sur $[9;25]$, la plus petite image est donc celle de $9$, soit $\sqrt{9} = 3$.

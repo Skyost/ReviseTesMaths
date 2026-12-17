@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Soit $g$ définie sur $[-2\,;5]$ par $g(x) = x^2$. Quels sont les antécédents de $9$ par $g$ ?
+text: Soit $g$ définie sur $[-2;5]$ par $g(x) = x^2$. Quels sont les antécédents de $9$ par $g$ ?
 choices:
   - $3$
   - $-3$

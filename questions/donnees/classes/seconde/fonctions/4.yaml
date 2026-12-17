@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Soit $f$ définie sur $[-3\,;2[$. Parmi ces images, lesquelles existent ?
+text: Soit $f$ définie sur $[-3;2[$. Parmi ces images, lesquelles existent ?
 choices:
   - $f(-3)$
   - $f(0)$
@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Les nombres $-3$ et $0$ appartiennent à $[-3\,;2[$. La borne $2$ est exclue et $-4$ est strictement inférieur à $-3$.
+explanation: Les nombres $-3$ et $0$ appartiennent à $[-3;2[$. La borne $2$ est exclue et $-4$ est strictement inférieur à $-3$.

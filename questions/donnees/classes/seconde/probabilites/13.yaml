@@ -10,4 +10,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $A = \{2\,;4\,;6\}$ et $B = \{3\,;4\,;5\,;6\}$. Les seuls éléments communs sont $4$ et $6$.
+explanation: On a $A = \{2;4;6\}$ et $B = \{3;4;5;6\}$. Les seuls éléments communs sont $4$ et $6$.

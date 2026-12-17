@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: La courbe représentative de $g$ passe par le point $M(-5\,;-3)$. Donner $g(-5)$.
+text: La courbe représentative de $g$ passe par le point $M(-5;-3)$. Donner $g(-5)$.
 answer: '-3'
 explanation: Pour tout point de la courbe, l'ordonnée est l'image de l'abscisse par $g$. Le point $M$ donne donc $g(-5) = -3$.

@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Dans un repère orthonormé, on considère $A(1\,;7)$ et la droite $(d)$ d'équation $y = x$. Son projeté orthogonal sur $(d)$ est $H(4\,;4)$. Donner la valeur exacte de la distance de $A$ à $(d)$.
+text: Dans un repère orthonormé, on considère $A(1;7)$ et la droite $(d)$ d'équation $y = x$. Son projeté orthogonal sur $(d)$ est $H(4;4)$. Donner la valeur exacte de la distance de $A$ à $(d)$.
 choices:
   - $3\sqrt{2}$
   - $6$

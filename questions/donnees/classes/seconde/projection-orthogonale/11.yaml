@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Dans un repère orthonormé, quelle est la distance du point $A(3\,;-2)$ à la droite d'équation $y = 4$ ?
+text: Dans un repère orthonormé, quelle est la distance du point $A(3;-2)$ à la droite d'équation $y = 4$ ?
 answer: '6'
-explanation: Le projeté orthogonal de $A$ sur cette droite est le point de coordonnées $(3\,;4)$. La distance vaut $\vert4-(-2)\vert = 6$.
+explanation: Le projeté orthogonal de $A$ sur cette droite est le point de coordonnées $(3;4)$. La distance vaut $\vert4-(-2)\vert = 6$.

@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Soient les points $A(-2\,;3)$ et $B(4\,;-9)$. Déterminer l'équation réduite de la droite $(AB)$.
+text: Soient les points $A(-2;3)$ et $B(4;-9)$. Déterminer l'équation réduite de la droite $(AB)$.
 choices:
   - $y = -2x-1$
   - $y = -2x+1$

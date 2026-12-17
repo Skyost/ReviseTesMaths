@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Dans un repère orthonormé, on considère les points $A(-3\,;4)$ et $B(5\,;-2)$. Calculer la distance $AB$.
+text: Dans un repère orthonormé, on considère les points $A(-3;4)$ et $B(5;-2)$. Calculer la distance $AB$.
 answer: '10'
-explanation: Le vecteur $\overrightarrow{AB}$ a pour coordonnées $(8\,;-6)$. On a donc $AB = \sqrt{8^2+(-6)^2} = \sqrt{100} = 10$.
+explanation: Le vecteur $\overrightarrow{AB}$ a pour coordonnées $(8;-6)$. On a donc $AB = \sqrt{8^2+(-6)^2} = \sqrt{100} = 10$.

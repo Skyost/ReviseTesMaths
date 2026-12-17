@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: On considère la droite $(d)$ d'équation $ax+by+c = 0$, avec $a$ et $b$ non tous les deux nuls. Lequel de ces vecteurs est toujours un vecteur directeur de $(d)$ ?
 choices:
-  - $(-b\,;a)$
-  - $(a\,;b)$
-  - $(b\,;a)$
+  - $(-b;a)$
+  - $(a;b)$
+  - $(b;a)$
 answers:
   - 1
-explanation: On vérifie que $a\times (-b)+b\times a = 0$. À partir d'un point de la droite, le déplacement de coordonnées $(-b\,;a)$ donne donc encore un point de cette droite.
+explanation: On vérifie que $a\times (-b)+b\times a = 0$. À partir d'un point de la droite, le déplacement de coordonnées $(-b;a)$ donne donc encore un point de cette droite.

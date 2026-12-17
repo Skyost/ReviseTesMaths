@@ -2,9 +2,9 @@ category: normal
 type: choice
 text: Une entreprise réalise un bénéfice $B(x)$ pour une production $x$ comprise entre $0$ et $100$ tonnes. La courbe de $B$ coupe l'axe des abscisses en $20$ et en $85$ et est strictement au-dessus de cet axe uniquement entre ces deux valeurs. Résoudre $B(x)\ge 0$.
 choices:
-  - $[20\,;85]$
-  - $]20\,;85[$
-  - $[0\,;20]\cup[85\,;100]$
+  - $[20;85]$
+  - $]20;85[$
+  - $[0;20]\cup[85;100]$
 answers:
   - 1
 explanation: L'inégalité est vérifiée lorsque la courbe est au-dessus de l'axe des abscisses ou sur celui-ci. Les deux valeurs pour lesquelles le bénéfice est nul sont donc incluses.

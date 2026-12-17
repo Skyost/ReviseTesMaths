@@ -7,4 +7,4 @@ choices:
   - $-5\le \frac{1}{x}\le -2$
 answers:
   - 1
-explanation: La fonction inverse est strictement décroissante sur $]0\,;+\infty [$. Les images des deux bornes sont donc rangées dans l'ordre inverse.
+explanation: La fonction inverse est strictement décroissante sur $]0;+\infty [$. Les images des deux bornes sont donc rangées dans l'ordre inverse.

@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Dans un repère orthonormé, quel est le projeté orthogonal de $B(-4\,;3)$ sur l'axe des ordonnées ?
+text: Dans un repère orthonormé, quel est le projeté orthogonal de $B(-4;3)$ sur l'axe des ordonnées ?
 choices:
-  - $(0\,;3)$
-  - $(-4\,;0)$
-  - $(0\,;-4)$
+  - $(0;3)$
+  - $(-4;0)$
+  - $(0;-4)$
 answers:
   - 1
 explanation: Sur l'axe des ordonnées, l'abscisse vaut $0$. En projetant orthogonalement $B$ sur cet axe, on conserve son ordonnée $3$.

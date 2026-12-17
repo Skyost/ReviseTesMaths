@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Quelles sont les coordonnées de l'origine d'un repère ?
 choices:
-  - $(0\,;0)$
-  - $(1\,;0)$
-  - $(0\,;1)$
+  - $(0;0)$
+  - $(1;0)$
+  - $(0;1)$
 answers:
   - 1
 explanation: L'origine est le point d'intersection des axes. Son abscisse et son ordonnée sont toutes les deux nulles.

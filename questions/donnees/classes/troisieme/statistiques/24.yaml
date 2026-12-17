@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Dans quelle classe se trouve une durée de $15$ min ?
 choices:
-  - $[15\,;20[$
-  - $[10\,;15[$
-  - $[20\,;25[$
+  - $[15;20[$
+  - $[10;15[$
+  - $[20;25[$
 answers:
   - 1
-explanation: La borne de gauche est incluse et celle de droite est exclue. Ainsi, $15$ appartient à $[15\,;20[$ et n'appartient pas à $[10\,;15[$.
+explanation: La borne de gauche est incluse et celle de droite est exclue. Ainsi, $15$ appartient à $[15;20[$ et n'appartient pas à $[10;15[$.

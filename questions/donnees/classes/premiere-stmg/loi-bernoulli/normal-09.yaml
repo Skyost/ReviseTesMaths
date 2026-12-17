@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: On simule des échantillons de taille $100$ d'une loi de Bernoulli de paramètre $0{,}5$. En utilisant l'approximation $s\approx \frac{1}{2\sqrt{n}}$, déterminer l'intervalle $[p-2s\,;p+2s]$ obtenu.
+text: On simule des échantillons de taille $100$ d'une loi de Bernoulli de paramètre $0{,}5$. En utilisant l'approximation $s\approx \frac{1}{2\sqrt{n}}$, déterminer l'intervalle $[p-2s;p+2s]$ obtenu.
 choices:
-  - $[0{,}4\,;0{,}6]$
-  - $[0{,}45\,;0{,}55]$
-  - $[0{,}3\,;0{,}7]$
+  - $[0{,}4;0{,}6]$
+  - $[0{,}45;0{,}55]$
+  - $[0{,}3;0{,}7]$
 answers:
   - 1
 explanation: Avec $n = 100$, on obtient $s\approx \frac{1}{2\times 10} = 0{,}05$. On retranche et on ajoute $2\times 0{,}05 = 0{,}1$ au paramètre $p = 0{,}5$.

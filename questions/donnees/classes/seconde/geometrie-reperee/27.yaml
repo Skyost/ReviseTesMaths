@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Les vecteurs $\overrightarrow{u}(3\,;-2)$ et $\overrightarrow{v}(-9\,;6)$ sont-ils colinéaires ?
+text: Les vecteurs $\overrightarrow{u}(3;-2)$ et $\overrightarrow{v}(-9;6)$ sont-ils colinéaires ?
 choices:
   - Oui
   - Non

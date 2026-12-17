@@ -7,4 +7,4 @@ choices:
   - $\sqrt{7} = \sqrt{11}$
 answers:
   - 1
-explanation: La fonction racine carrée est strictement croissante sur $[0\,;+\infty [$. Comme $7<11$, on a $\sqrt{7}<\sqrt{11}$.
+explanation: La fonction racine carrée est strictement croissante sur $[0;+\infty [$. Comme $7<11$, on a $\sqrt{7}<\sqrt{11}$.

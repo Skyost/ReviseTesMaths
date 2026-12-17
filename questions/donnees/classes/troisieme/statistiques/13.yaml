@@ -2,10 +2,10 @@ category: quick
 type: choice
 text: Parmi ces séries, lesquelles ont pour moyenne $10$ ?
 choices:
-  - $8\,;10\,;12$
-  - $5\,;15$
-  - $10\,;10\,;14$
-  - $7\,;9\,;13$
+  - $8;10;12$
+  - $5;15$
+  - $10;10;14$
+  - $7;9;13$
 answers:
   - 1
   - 2

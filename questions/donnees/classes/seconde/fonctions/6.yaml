@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Donner l'ensemble de définition de $h:x\mapsto \sqrt{x-3}$.
 choices:
-  - $[3\,;+\infty [$
-  - $]3\,;+\infty [$
-  - $]-\infty \,;3]$
+  - $[3;+\infty [$
+  - $]3;+\infty [$
+  - $]-\infty ;3]$
 answers:
   - 1
 explanation: Une racine carrée est définie lorsque le nombre sous le radical est positif ou nul. Il faut donc $x-3\ge 0$, c'est-à-dire $x\ge 3$.

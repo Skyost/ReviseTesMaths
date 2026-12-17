@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Que vaut l'écart type de la série $5\,;5\,;5\,;5$ ?
+text: Que vaut l'écart type de la série $5;5;5;5$ ?
 answer: '0'
 explanation: La moyenne vaut $5$. Toutes les valeurs sont égales à cette moyenne. Les écarts à la moyenne sont donc tous nuls.

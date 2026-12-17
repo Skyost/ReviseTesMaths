@@ -1,12 +1,12 @@
 category: quick
 type: choice
-text: Lesquels de ces vecteurs sont directeurs d'une droite de vecteur directeur $\overrightarrow{u}(2\,;-3)$ ?
+text: Lesquels de ces vecteurs sont directeurs d'une droite de vecteur directeur $\overrightarrow{u}(2;-3)$ ?
 choices:
-  - $(-2\,;3)$
-  - $(4\,;-6)$
-  - $(3\,;2)$
-  - $(0\,;0)$
+  - $(-2;3)$
+  - $(4;-6)$
+  - $(3;2)$
+  - $(0;0)$
 answers:
   - 1
   - 2
-explanation: Les deux vecteurs cherchés sont $-\overrightarrow{u}$ et $2\overrightarrow{u}$. Un vecteur directeur ne peut pas être nul et $(3\,;2)$ n'est pas proportionnel à $(2\,;-3)$.
+explanation: Les deux vecteurs cherchés sont $-\overrightarrow{u}$ et $2\overrightarrow{u}$. Un vecteur directeur ne peut pas être nul et $(3;2)$ n'est pas proportionnel à $(2;-3)$.

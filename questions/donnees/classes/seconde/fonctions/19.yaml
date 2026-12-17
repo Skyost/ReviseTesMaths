@@ -5,10 +5,10 @@ figure:
   file: parabole.svg
   description: La courbe est une parabole tournée vers le haut, de sommet (0 ; −2), qui passe par (−2 ; 0) et (2 ; 0).
 choices:
-  - $[-2\,;2]$
-  - $]-2\,;2[$
-  - $[0\,;2]$
-  - $[-2\,;0]$
+  - $[-2;2]$
+  - $]-2;2[$
+  - $[0;2]$
+  - $[-2;0]$
 answers:
   - 1
 explanation: La courbe est située sous l'axe des abscisses entre $-2$ et $2$. On inclut les bornes, car $f(-2) = f(2) = 0$.

@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Pour quelles valeurs de $x$ la fonction représentée atteint-elle son maximum sur $[-5\,;5]$ ?
+text: Pour quelles valeurs de $x$ la fonction représentée atteint-elle son maximum sur $[-5;5]$ ?
 figure:
   file: maximum.svg
   description: La courbe est formée des segments reliant dans l'ordre (−5 ; −2), (−3 ; 3), (0 ; −1), (3 ; 3) et (5 ; 2).

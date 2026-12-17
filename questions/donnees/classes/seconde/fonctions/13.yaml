@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Le point $M(a\,;b)$ appartient à la courbe représentative de $f$ si et seulement si …
+text: Le point $M(a;b)$ appartient à la courbe représentative de $f$ si et seulement si …
 fillBlank: true
 choices:
   - $f(a) = b$

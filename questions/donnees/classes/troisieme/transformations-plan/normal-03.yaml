@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Dans un repère, la translation qui transforme $A(2\,;-1)$ en $B(5\,;3)$ transforme $C(-4\,;2)$ en $D$. Donner les coordonnées de $D$.
+text: Dans un repère, la translation qui transforme $A(2;-1)$ en $B(5;3)$ transforme $C(-4;2)$ en $D$. Donner les coordonnées de $D$.
 choices:
-  - $(-1\,;6)$
-  - $(-7\,;-2)$
-  - $(1\,;5)$
+  - $(-1;6)$
+  - $(-7;-2)$
+  - $(1;5)$
 answers:
   - 1
-explanation: Pour aller de $A$ à $B$, on ajoute $3$ à l'abscisse et $4$ à l'ordonnée. On a donc $D(-4+3\,;2+4)$, soit $D(-1\,;6)$.
+explanation: Pour aller de $A$ à $B$, on ajoute $3$ à l'abscisse et $4$ à l'ordonnée. On a donc $D(-4+3;2+4)$, soit $D(-1;6)$.

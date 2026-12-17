@@ -2,9 +2,9 @@ category: normal
 type: choice
 text: Soit $f:x\mapsto \frac{x^2-9}{x-3}$. Résoudre $f(x)<0$ sur son ensemble de définition.
 choices:
-  - $]-\infty \,;-3[$
-  - $]-3\,;3[$
-  - $]-\infty \,;3[$
+  - $]-\infty ;-3[$
+  - $]-3;3[$
+  - $]-\infty ;3[$
 answers:
   - 1
 explanation: On exclut $3$. Pour $x\ne 3$, on a $f(x) = \frac{(x-3)(x+3)}{x-3} = x+3$. On résout donc $x+3<0$, soit $x<-3$.

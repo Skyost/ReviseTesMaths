@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Le point $A(2\,;-1)$ appartient-il à la droite d'équation $2x+y-3 = 0$ ?
+text: Le point $A(2;-1)$ appartient-il à la droite d'équation $2x+y-3 = 0$ ?
 choices:
   - Oui
   - Non

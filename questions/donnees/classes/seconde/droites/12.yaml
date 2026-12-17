@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner l'ordonnée à l'origine de la droite d'équation $y = 4x-9$.
 answer: '-9'
-explanation: Pour $x = 0$, on a $y = 4\times 0-9 = -9$. La droite coupe donc l'axe des ordonnées au point de coordonnées $(0\,;-9)$.
+explanation: Pour $x = 0$, on a $y = 4\times 0-9 = -9$. La droite coupe donc l'axe des ordonnées au point de coordonnées $(0;-9)$.

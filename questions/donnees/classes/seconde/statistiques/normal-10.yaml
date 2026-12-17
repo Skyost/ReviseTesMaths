@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: On considère la série $2\,;3\,;4\,;5\,;6\,;7\,;8\,;9$. On remplace $9$ par $89$. De combien la moyenne augmente-t-elle ?
+text: On considère la série $2;3;4;5;6;7;8;9$. On remplace $9$ par $89$. De combien la moyenne augmente-t-elle ?
 answer: '10'
 explanation: La somme des valeurs augmente de $89-9 = 80$ alors que l'effectif reste égal à $8$. La moyenne augmente donc de $80\div 8 = 10$. Les premier et troisième quartiles restent inchangés.

@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Soient $\overrightarrow{u}(-2\,;5)$ et $\overrightarrow{v}(3\,;-1)$. Calculer les coordonnées de $2\overrightarrow{u}-3\overrightarrow{v}$.
+text: Soient $\overrightarrow{u}(-2;5)$ et $\overrightarrow{v}(3;-1)$. Calculer les coordonnées de $2\overrightarrow{u}-3\overrightarrow{v}$.
 choices:
-  - $(-13\,;13)$
-  - $(5\,;7)$
-  - $(-13\,;7)$
+  - $(-13;13)$
+  - $(5;7)$
+  - $(-13;7)$
 answers:
   - 1
-explanation: On a $2\overrightarrow{u}(-4\,;10)$ et $3\overrightarrow{v}(9\,;-3)$. On soustrait les coordonnées. On obtient $(-4-9\,;10-(-3)) = (-13\,;13)$.
+explanation: On a $2\overrightarrow{u}(-4;10)$ et $3\overrightarrow{v}(9;-3)$. On soustrait les coordonnées. On obtient $(-4-9;10-(-3)) = (-13;13)$.

@@ -9,6 +9,6 @@ text: |-
   | $\mathord{0{,}4\le f\le 0{,}6}$ | $184$ |
   | $\mathord{f>0{,}6}$ | $9$ |
 
-  Quel pourcentage des fréquences est en dehors de $[0{,}4\,;0{,}6]$ ?
+  Quel pourcentage des fréquences est en dehors de $[0{,}4;0{,}6]$ ?
 answer: '8'
 explanation: On compte $7+9 = 16$ fréquences en dehors de l'intervalle. Cela représente $\frac{16}{200}\times 100 = 8$ % des fréquences.

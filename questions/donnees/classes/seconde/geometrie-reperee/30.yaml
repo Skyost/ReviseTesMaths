@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: On a $\det(\overrightarrow{AB}\,;\overrightarrow{AC}) = 0$. Que peut-on affirmer ?
+text: On a $\det(\overrightarrow{AB};\overrightarrow{AC}) = 0$. Que peut-on affirmer ?
 choices:
   - Les points $A$, $B$ et $C$ sont alignés.
   - Le triangle $ABC$ est rectangle en $A$.

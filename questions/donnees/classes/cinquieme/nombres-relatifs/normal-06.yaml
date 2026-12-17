@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Dans un repère orthogonal, on place le point $M(-2\,;7)$. Quelles sont les coordonnées de son symétrique par rapport à l'axe des abscisses ?
+text: Dans un repère orthogonal, on place le point $M(-2;7)$. Quelles sont les coordonnées de son symétrique par rapport à l'axe des abscisses ?
 choices:
-  - $(-2\,;-7)$
-  - $(2\,;7)$
-  - $(2\,;-7)$
+  - $(-2;-7)$
+  - $(2;7)$
+  - $(2;-7)$
 answers:
   - 1
 explanation: L'abscisse est conservée et l'ordonnée est remplacée par son opposé.

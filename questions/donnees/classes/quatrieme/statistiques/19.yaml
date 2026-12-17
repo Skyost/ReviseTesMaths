@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La médiane d'une série est toujours égale à sa moyenne.
 answer: false
-explanation: La série $1\,;2\,;9$ a pour médiane $2$ et pour moyenne $4$.
+explanation: La série $1;2;9$ a pour médiane $2$ et pour moyenne $4$.

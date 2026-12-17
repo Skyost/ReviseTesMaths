@@ -2,9 +2,9 @@ category: normal
 type: choice
 text: Résoudre dans $\mathbb{R}\setminus\{0\}$ l'inéquation $\frac{1}{x}>2$.
 choices:
-  - $]0\,;0{,}5[$
-  - $]-\infty \,;0{,}5[$
-  - $]0{,}5\,;+\infty [$
+  - $]0;0{,}5[$
+  - $]-\infty ;0{,}5[$
+  - $]0{,}5;+\infty [$
 answers:
   - 1
 explanation: Si $x<0$, son inverse est négatif. Si $x>0$, on peut multiplier l'inégalité par $x$ et on obtient $1>2x$. Finalement, $0<x<0{,}5$.

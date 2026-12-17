@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Donner le sens de variation de la fonction inverse sur $]0\,;+\infty [$.
+text: Donner le sens de variation de la fonction inverse sur $]0;+\infty [$.
 choices:
   - Strictement décroissante
   - Strictement croissante

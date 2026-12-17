@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque équation à un vecteur directeur de la droite correspondante.
 associations:
-  $y = 2x$: $(1\,;2)$
-  $x = 2$: $(0\,;1)$
-  $y = 2$: $(1\,;0)$
+  $y = 2x$: $(1;2)$
+  $x = 2$: $(0;1)$
+  $y = 2$: $(1;0)$
 explanation: La droite d'équation $y = 2x$ a pour pente $2$. La droite d'équation $x = 2$ est parallèle à l'axe des ordonnées et celle d'équation $y = 2$ à l'axe des abscisses.

@@ -2,8 +2,8 @@ category: quick
 type: choice
 text: Quel est l'ensemble de définition de la fonction racine carrée ?
 choices:
-  - $[0\,;+\infty [$
-  - $]0\,;+\infty [$
+  - $[0;+\infty [$
+  - $]0;+\infty [$
   - $\mathbb{R}$
 answers:
   - 1

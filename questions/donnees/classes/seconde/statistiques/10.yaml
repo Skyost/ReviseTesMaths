@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La moyenne d'une série est toujours égale à l'une de ses valeurs.
 answer: false
-explanation: La série $1\,;2$ a pour moyenne $1{,}5$.
+explanation: La série $1;2$ a pour moyenne $1{,}5$.

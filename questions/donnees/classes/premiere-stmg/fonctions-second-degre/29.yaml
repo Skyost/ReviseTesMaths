@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Une parabole tournée vers le haut a pour sommet $S(4\,;-3)$. Quel est le plus grand intervalle sur lequel cette fonction est décroissante ?
+text: Une parabole tournée vers le haut a pour sommet $S(4;-3)$. Quel est le plus grand intervalle sur lequel cette fonction est décroissante ?
 choices:
-  - $]-\infty \,;4]$
-  - $[4\,;+\infty [$
-  - $]-\infty \,;-3]$
+  - $]-\infty ;4]$
+  - $[4;+\infty [$
+  - $]-\infty ;-3]$
 answers:
   - 1
-explanation: La parabole est tournée vers le haut. La fonction décroît jusqu'à l'abscisse de son sommet, puis croît à partir de celle-ci. Elle est donc décroissante sur $]-\infty \,;4]$.
+explanation: La parabole est tournée vers le haut. La fonction décroît jusqu'à l'abscisse de son sommet, puis croît à partir de celle-ci. Elle est donc décroissante sur $]-\infty ;4]$.

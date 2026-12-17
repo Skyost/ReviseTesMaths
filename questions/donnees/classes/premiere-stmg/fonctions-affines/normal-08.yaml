@@ -4,8 +4,8 @@ text: Soit $f:x\mapsto 30-2{,}5x$. Quelles affirmations sont vraies ?
 choices:
   - La fonction est strictement décroissante.
   - $f$ s'annule en $12$.
-  - $f$ est négative sur $[0\,;10]$.
-  - La courbe coupe l'axe des ordonnées en $(0\,;30)$.
+  - $f$ est négative sur $[0;10]$.
+  - La courbe coupe l'axe des ordonnées en $(0;30)$.
 answers:
   - 1
   - 2

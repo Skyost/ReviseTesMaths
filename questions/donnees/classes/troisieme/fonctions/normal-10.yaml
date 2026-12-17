@@ -1,6 +1,6 @@
 category: normal
 type: input
-text: On donne la courbe représentative de $f$ sur $[-4\,;4]$. Par lecture graphique, calculer $f(f(-2))$.
+text: On donne la courbe représentative de $f$ sur $[-4;4]$. Par lecture graphique, calculer $f(f(-2))$.
 figure:
   file: images.svg
   description: La courbe relie successivement les points (−4 ; 1), A(−2 ; 3), B(0 ; −1), C(3 ; 5) et (4 ; 3).

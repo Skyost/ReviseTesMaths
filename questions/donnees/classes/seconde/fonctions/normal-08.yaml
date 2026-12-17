@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: On considère $g$ définie sur $[-2\,;3]$ par $g(x) = x^2$. Quelle est la parité de $g$ ?
+text: On considère $g$ définie sur $[-2;3]$ par $g(x) = x^2$. Quelle est la parité de $g$ ?
 choices:
   - Ni paire ni impaire
   - Paire

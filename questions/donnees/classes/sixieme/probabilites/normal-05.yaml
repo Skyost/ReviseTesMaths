@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On lance deux dés équilibrés, un rouge et un bleu, de manière indépendante. Chacun est numéroté de $1$ à $6$. Combien de résultats donnent une somme égale à $5$ ?
 answer: '4'
-explanation: Les couples possibles sont $(1\,;4)$, $(2\,;3)$, $(3\,;2)$ et $(4\,;1)$. La couleur des dés permet de les distinguer.
+explanation: Les couples possibles sont $(1;4)$, $(2;3)$, $(3;2)$ et $(4;1)$. La couleur des dés permet de les distinguer.

@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Déterminer $[1\,;6]\cap[4\,;8]$.
+text: Déterminer $[1;6]\cap[4;8]$.
 choices:
-  - $[4\,;6]$
-  - $[1\,;8]$
-  - $[1\,;4]$
+  - $[4;6]$
+  - $[1;8]$
+  - $[1;4]$
 answers:
   - 1
 explanation: On impose simultanément $1\le x\le 6$ et $4\le x\le 8$. Il reste $4\le x\le 6$.

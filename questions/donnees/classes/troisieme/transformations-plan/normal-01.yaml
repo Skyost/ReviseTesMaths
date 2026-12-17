@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Dans un repère orthonormé, on donne $A(-3\,;2)$. Quelles sont les coordonnées de son symétrique par rapport à l'axe des abscisses ?
+text: Dans un repère orthonormé, on donne $A(-3;2)$. Quelles sont les coordonnées de son symétrique par rapport à l'axe des abscisses ?
 choices:
-  - $(-3\,;-2)$
-  - $(3\,;2)$
-  - $(3\,;-2)$
+  - $(-3;-2)$
+  - $(3;2)$
+  - $(3;-2)$
 answers:
   - 1
 explanation: L'axe des abscisses est la médiatrice du segment joignant $A$ à son image. L'abscisse est conservée et l'ordonnée est remplacée par son opposé.

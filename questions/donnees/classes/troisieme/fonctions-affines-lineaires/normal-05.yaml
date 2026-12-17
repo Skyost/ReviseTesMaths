@@ -2,9 +2,9 @@ category: normal
 type: choice
 text: On considère les fonctions $f:x\mapsto 3x-1$ et $g:x\mapsto x+7$. Quelles sont les coordonnées du point d'intersection de leurs courbes représentatives ?
 choices:
-  - $(4\,;11)$
-  - $(11\,;4)$
-  - $(3\,;8)$
+  - $(4;11)$
+  - $(11;4)$
+  - $(3;8)$
 answers:
   - 1
-explanation: On résout $3x-1 = x+7$, soit $2x = 8$. On obtient $x = 4$, puis $f(4) = 3\times 4-1 = 11$. Le point cherché a pour coordonnées $(4\,;11)$.
+explanation: On résout $3x-1 = x+7$, soit $2x = 8$. On obtient $x = 4$, puis $f(4) = 3\times 4-1 = 11$. Le point cherché a pour coordonnées $(4;11)$.

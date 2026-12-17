@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: La série $2\,;6$ a pour moyenne $4$. Calculer son écart type.
+text: La série $2;6$ a pour moyenne $4$. Calculer son écart type.
 answer: '2'
 explanation: Les écarts à la moyenne sont $-2$ et $2$. Leurs carrés valent tous les deux $4$. L'écart type vaut donc $\sqrt{4} = 2$.

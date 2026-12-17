@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Dans quel intervalle le quotient $\frac{1}{x}$ est-il strictement négatif ?
 choices:
-  - $]-\infty \,;0[$
-  - $]0\,;+\infty [$
-  - $]-\infty \,;0]$
+  - $]-\infty ;0[$
+  - $]0;+\infty [$
+  - $]-\infty ;0]$
 answers:
   - 1
 explanation: Le numérateur est strictement positif. Le quotient est donc strictement négatif lorsque le dénominateur $x$ est strictement négatif.
