@@ -4,7 +4,7 @@
 
 # La banque de questions
 
-**3 242 questions corrigées · 81 chapitres · 6 classes**
+**Plus de 3 000 questions corrigées · environ 80 chapitres · 6 classes**
 
 Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliquer une étape de calcul, retrouvez le chapitre et modifiez ce fichier.
 
@@ -12,14 +12,14 @@ Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliqu
 
 ## Trouver un chapitre
 
-| Classe | Chapitres | Questions | Exemple |
-| --- | ---: | ---: | --- |
-| [Sixième](donnees/classes/sixieme/) | 16 | 640 | [Calculer une heure d’arrivée](donnees/classes/sixieme/espace-temps/27.yaml) |
-| [Cinquième](donnees/classes/cinquieme/) | 14 | 560 | [Évaluer une expression](donnees/classes/cinquieme/calcul-litteral/15.yaml) |
-| [Quatrième](donnees/classes/quatrieme/) | 10 | 400 | [Associer fractions et pourcentages](donnees/classes/quatrieme/probabilites/15.yaml) |
-| [Troisième](donnees/classes/troisieme/) | 11 | 440 | [Lire des antécédents sur un graphique](donnees/classes/troisieme/fonctions/29.yaml) |
-| [Seconde](donnees/classes/seconde/) | 17 | 682 | [Factoriser une expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) |
-| [Première STMG](donnees/classes/premiere-stmg/) | 13 | 528 | [Compenser une hausse de prix](donnees/classes/premiere-stmg/proportions-evolutions/27.yaml) |
+| Classe | Exemple |
+| --- | --- |
+| [Sixième](donnees/classes/sixieme/) | [Calculer une heure d’arrivée](donnees/classes/sixieme/espace-temps/27.yaml) |
+| [Cinquième](donnees/classes/cinquieme/) | [Évaluer une expression](donnees/classes/cinquieme/calcul-litteral/15.yaml) |
+| [Quatrième](donnees/classes/quatrieme/) | [Associer fractions et pourcentages](donnees/classes/quatrieme/probabilites/15.yaml) |
+| [Troisième](donnees/classes/troisieme/) | [Lire des antécédents sur un graphique](donnees/classes/troisieme/fonctions/29.yaml) |
+| [Seconde](donnees/classes/seconde/) | [Factoriser une expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) |
+| [Première STMG](donnees/classes/premiere-stmg/) | [Compenser une hausse de prix](donnees/classes/premiere-stmg/proportions-evolutions/27.yaml) |
 
 Les exercices sont rangés dans [`donnees/`](donnees/). Les chapitres sont dans [`classes/`](donnees/classes/), avec un dossier par classe. Les exercices proposés à toutes les classes, les [automatismes](donnees/entrainement/automatismes/) et le [calcul mental](donnees/entrainement/calcul-mental/), sont dans [`entrainement/`](donnees/entrainement/). Le reste de `questions/` contient le moteur et le compilateur.
 
@@ -55,7 +55,7 @@ answers:
 explanation: On peut regrouper quatre des facteurs négatifs deux par deux. Il reste alors un facteur négatif, donc le produit est négatif.
 ```
 
-- **Catégorie.** Une question `quick` vérifie le cours ou une application immédiate. Une question `normal` demande davantage de raisonnement. Chaque chapitre contient 30 rapides et 10 normales. Une série mixte de dix questions en tire cinq de chaque catégorie.
+- **Catégorie.** Une question `quick` vérifie le cours ou une application immédiate. Une question `normal` demande davantage de raisonnement. Un chapitre contient généralement une trentaine de questions rapides et une dizaine de questions normales. Une série mixte de dix questions en tire cinq de chaque catégorie.
 - **Énoncé.** Écrivez les formules en LaTeX entre deux signes `$`. En YAML, les guillemets simples préservent les barres obliques inverses de `\frac` ou `\times`. Pour un [tableau de valeurs](donnees/classes/premiere-stmg/fonctions-affines/normal-03.yaml), utilisez un bloc multiligne `|-`.
 - **Correction.** Dans `explanation`, donnez le raisonnement qui permet de retrouver la réponse. Les propositions sont mélangées à l’écran. Nommez donc la réponse (« négatif ») plutôt que sa position (« le premier choix »).
 
@@ -141,7 +141,7 @@ L’application transmet `size`, `negatives` et `decimals`, ou `inner` et `outer
 Dans [cet exercice de troisième](donnees/classes/troisieme/fonctions/29.yaml), l’élève cherche les antécédents de zéro par lecture graphique.
 
 <p align="center">
-  <img src="troisieme/fonctions/antecedents.svg" width="330" alt="La ligne brisée passe par les points (−5, 2), (−3, 0), (−2, −2), (0, 2), (2, 2), (4, 0) et (5, −2).">
+  <img src="donnees/classes/troisieme/fonctions/antecedents.svg" width="330" alt="La ligne brisée passe par les points (−5, 2), (−3, 0), (−2, −2), (0, 2), (2, 2), (4, 0) et (5, −2).">
 </p>
 
 Placez [le SVG](donnees/classes/troisieme/fonctions/antecedents.svg) dans le dossier du chapitre et ajoutez le bloc `figure` à la question.

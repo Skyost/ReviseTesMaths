@@ -1,6 +1,6 @@
 <h1 align="center">
   <a href="https://revise.mes-cours-de-maths.fr/">
-    <img src="website/public/images/social/open-graph.png" alt="Révise tes maths ! Du collège au lycée, 3 250 questions corrigées." width="780">
+    <img src="website/public/images/social/open-graph.png" alt="Révise tes maths ! Du collège au lycée, plus de 3 000 questions corrigées." width="780">
   </a>
 </h1>
 
@@ -31,11 +31,11 @@
 
 ## À vous de jouer
 
-**Révisez un chapitre.** Choisissez votre classe, puis lancez une série de questions rapides, de problèmes plus longs ou des deux. Les **3 200 questions corrigées** suivent les **81 chapitres** de [Mes cours de maths](https://mes-cours-de-maths.fr/), de la sixième à la première STMG. Une fois votre classe téléchargée, les énoncés, les figures et les corrigés restent disponibles hors ligne.
+**Révisez un chapitre.** Choisissez votre classe, puis lancez une série de questions rapides, de problèmes plus longs ou des deux. **Plus de 3 000 questions corrigées** couvrent **environ 80 chapitres** de [Mes cours de maths](https://mes-cours-de-maths.fr/), de la sixième à la première STMG. Une fois votre classe téléchargée, les énoncés, les figures et les corrigés restent disponibles hors ligne.
 
 **Travaillez vos automatismes.** Revoyez les fractions de sixième ou les logarithmes de terminale sans changer de classe. En calcul mental, choisissez vos opérations, ajoutez des décimaux ou des nombres négatifs et lancez le chrono si vous souhaitez gagner en vitesse.
 
-**Revenez sur vos erreurs.** À la fin de la série, comparez vos réponses au corrigé. Les pastilles indiquent les chapitres à revoir. Vous pouvez aussi programmer un rappel ou créer vos propres séries avec vos énoncés et vos corrections.
+**Revenez sur vos erreurs.** À la fin de la série, comparez vos réponses au corrigé. La **révision du jour** regroupe les chapitres dont la pastille est rouge. Vous pouvez aussi programmer un rappel, créer et partager vos propres séries ou [sauvegarder votre progression](app/README.md#sauvegarder-et-partager).
 
 ## Téléchargement
 

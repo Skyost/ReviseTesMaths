@@ -8,7 +8,7 @@ flutter pub get
 dart run tool/screenshots/screenshots.dart
 ```
 
-Ouvrez [la galerie locale](../../build/screenshots/index.html) pour comparer les visuels et accéder aux PNG bruts. Le générateur utilise les tests de widgets de Flutter. Il fonctionne sans émulateur, sans écran et sans compte. Une fois les dépendances installées, il lit directement les fichiers de [questions](../../../questions/) du dépôt. La compilation de l’API du site est indépendante.
+Ouvrez la galerie locale `app/build/screenshots/index.html` pour comparer les visuels et accéder aux PNG bruts. Le générateur utilise les tests de widgets de Flutter. Il fonctionne sans émulateur, sans écran et sans compte. Une fois les dépendances installées, il lit directement les fichiers de [questions](../../../questions/) du dépôt. La compilation de l’API du site est indépendante.
 
 ## Sélectionner des captures
 
@@ -60,6 +60,8 @@ app/build/screenshots/
 Les captures brutes montrent l’interface Flutter. Le cadre et les barres système sont dessinés lors de la composition. Les PNG du dossier `store/` sont en RVB sans canal alpha. Les visuels Google Play communs se régénèrent avec `--format play` ou lors d’une exécution complète.
 
 ## Modifier le contenu
+
+Après une modification de la banque, exécutez `flutter test test/screenshots_test.dart` depuis `app/`. Le test prépare chaque scène et vérifie que les réponses de démonstration correspondent toujours au corrigé. Pour renouveler la galerie publique, suivez les [instructions du site](../../../website/README.md#renouveler-les-captures).
 
 - [campaign.dart](campaign.dart) définit les formats, les identifiants et les deux lignes de chaque titre.
 - [demo.dart](demo.dart) prépare les classes, les exercices, les dates et les scores fictifs. L’ordre des réponses est fixé pour reproduire une même capture.
