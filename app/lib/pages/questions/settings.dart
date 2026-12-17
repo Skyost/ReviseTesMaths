@@ -8,6 +8,8 @@ import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
+import 'package:revise_tes_maths/widgets/sheet_title.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// The question list settings sheet.
@@ -80,17 +82,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
     shrinkWrap: true,
     children: widget.maxQuestionCount == 0
         ? [
-            Padding(
-              padding: const EdgeInsets.only(bottom: kSeparatorSize),
-              child: Text(
-                'Pas de questions disponibles',
-                style: context.theme.typography.display.xl2.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: context.theme.colors.foreground,
-                  height: 1.5,
-                ),
-              ),
-            ),
+            const SheetTitle('Pas de questions disponibles'),
             Padding(
               padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
               child: Text(
@@ -110,17 +102,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
             ),
           ]
         : [
-            Padding(
-              padding: const EdgeInsets.only(bottom: kSeparatorSize),
-              child: Text(
-                'Paramètres de la série',
-                style: context.theme.typography.display.xl2.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: context.theme.colors.foreground,
-                  height: 1.5,
-                ),
-              ),
-            ),
+            const SheetTitle('Paramètres de la série'),
             Padding(
               padding: const EdgeInsets.only(bottom: kSeparatorSize),
               child: _QuestionCountTile(
@@ -348,12 +330,10 @@ class _QuestionCountTile extends StatelessWidget {
           label: const Text('Nombre de questions'),
           description: Align(
             alignment: Alignment.centerRight,
-            child: Text(
+            child: HintText(
               'min. 1 & max. $max',
               textAlign: TextAlign.right,
-              style: context.theme.typography.body.xs.copyWith(
-                color: context.theme.colors.mutedForeground,
-              ),
+              small: true,
             ),
           ),
           control: .managed(

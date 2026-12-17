@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart';
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
@@ -7,25 +8,18 @@ import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
-import 'package:revise_tes_maths/pages/custom_questions/deck.dart';
+import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
+import 'package:revise_tes_maths/pages/custom_questions/question_type.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
 /// Allows the student to write or edit a question.
 class CustomQuestionEditorPage extends ConsumerStatefulWidget {
   /// The route name.
   static const String routeName = '/custom/question';
-
-  /// The deck id argument.
-  static const String deckIdArgument = 'deckId';
-
-  /// The edited question argument.
-  static const String questionArgument = 'question';
-
-  /// The maximum number of choices or associations.
-  static const int kMaxItems = 8;
 
   /// The deck id.
   final int deckId;
@@ -57,28 +51,21 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
   late CustomQuestionType type = widget.question == null ? CustomQuestionType.choice : CustomQuestionType.of(widget.question!.question);
 
   /// The statement.
-  late final TextEditingController text = TextEditingController(text: widget.question?.question.text);
+  late final TextEditingController text = TextEditingController(text: widget.question?.question.text)..addListener(onChanged);
 
   /// The optional worked solution.
-  late final TextEditingController explanation = TextEditingController(text: widget.question?.question.explanation);
+  late final TextEditingController explanation = TextEditingController(text: widget.question?.question.explanation)..addListener(onChanged);
 
-  /// The choices, with whether each one is correct.
-  final List<({TextEditingController controller, bool correct})> choices = [];
-
-  /// The expected typed answer.
-  final TextEditingController answer = TextEditingController();
-
-  /// The expected true or false answer.
-  bool yesNoAnswer = true;
-
-  /// The items to match with their answers.
-  final List<({TextEditingController item, TextEditingController answer})> associations = [];
+  /// The answer of each type. Switching types keeps what was written.
+  late final Map<CustomQuestionType, AnswerDraft> drafts = {
+    for (CustomQuestionType type in CustomQuestionType.values) type: type.createDraft(widget.question?.question)..addListener(onChanged),
+  };
 
   /// The last validation error.
   String? error;
 
   /// The JSON of the question when the page was opened, to detect unsaved changes.
-  Map<String, dynamic>? initialJson;
+  late final Map<String, dynamic> initialJson;
 
   /// Whether an operation is in progress.
   bool isLoading = false;
@@ -86,28 +73,6 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
   @override
   void initState() {
     super.initState();
-    switch (widget.question?.question) {
-      case ChoiceQuestion(choices: final questionChoices, :final answers):
-        for (int i = 0; i < questionChoices.length; i++) {
-          choices.add((controller: TextEditingController(text: questionChoices[i]), correct: answers.contains(i + 1)));
-        }
-      case InputQuestion(answer: final questionAnswer):
-        answer.text = questionAnswer;
-      case YesNoQuestion(answer: final questionAnswer):
-        yesNoAnswer = questionAnswer != 'false';
-      case AssociationQuestion(associations: final questionAssociations):
-        for (MapEntry<String, String> entry in questionAssociations.entries) {
-          associations.add((item: TextEditingController(text: entry.key), answer: TextEditingController(text: entry.value)));
-        }
-      case null:
-        break;
-    }
-    while (choices.length < 2) {
-      choices.add((controller: TextEditingController(), correct: choices.isEmpty));
-    }
-    while (associations.length < 2) {
-      associations.add((item: TextEditingController(), answer: TextEditingController()));
-    }
     initialJson = _currentJson;
   }
 
@@ -115,13 +80,8 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
   void dispose() {
     text.dispose();
     explanation.dispose();
-    answer.dispose();
-    for (final choice in choices) {
-      choice.controller.dispose();
-    }
-    for (final association in associations) {
-      association.item.dispose();
-      association.answer.dispose();
+    for (AnswerDraft draft in drafts.values) {
+      draft.dispose();
     }
     super.dispose();
   }
@@ -186,7 +146,7 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
         Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize),
           child: FTextField.multiline(
-            control: .managed(controller: text, onChange: (_) => onChanged()),
+            control: .managed(controller: text),
             label: Text(type == CustomQuestionType.yesNo ? 'Affirmation' : 'Énoncé'),
             hint: type == CustomQuestionType.yesNo ? r'Ex. : $\sqrt{2}$ est un nombre rationnel.' : r'Ex. : Combien vaut $3^2$ ?',
             description: const Text(r'Écris les formules entre deux signes $, par exemple $\frac{1}{2}$.'),
@@ -197,11 +157,11 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
           child: _Preview(text: text.text),
         ),
-        ...buildAnswerFields(),
+        drafts[type]!.buildFields(),
         Padding(
           padding: const EdgeInsets.only(top: kSeparatorSize, bottom: kSeparatorSize * 2),
           child: FTextField.multiline(
-            control: .managed(controller: explanation, onChange: (_) => onChanged()),
+            control: .managed(controller: explanation),
             label: const Text('Correction (facultative)'),
             hint: 'Elle sera affichée avec la correction de la série.',
             minLines: 2,
@@ -242,149 +202,6 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
     ),
   );
 
-  /// Builds the fields specific to the question type.
-  List<Widget> buildAnswerFields() => switch (type) {
-    CustomQuestionType.choice => [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: Text(
-          'Propositions',
-          style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w600, color: context.theme.colors.foreground),
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: Text(
-          'Coche la ou les bonnes réponses. Les propositions seront mélangées.',
-          style: context.theme.typography.body.sm.copyWith(color: context.theme.colors.mutedForeground),
-        ),
-      ),
-      for (int i = 0; i < choices.length; i++)
-        Padding(
-          key: ObjectKey(choices[i].controller),
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: Row(
-            spacing: kSeparatorSize,
-            children: [
-              FCheckbox(
-                value: choices[i].correct,
-                semanticsLabel: 'Bonne réponse',
-                onChange: (value) => setState(() {
-                  choices[i] = (controller: choices[i].controller, correct: value);
-                  onChanged();
-                }),
-              ),
-              Expanded(
-                child: FTextField(
-                  control: .managed(controller: choices[i].controller, onChange: (_) => onChanged()),
-                  hint: 'Proposition ${i + 1}',
-                ),
-              ),
-              _RemoveButton(
-                semanticsLabel: 'Retirer la proposition ${i + 1}',
-                onPress: choices.length <= 2
-                    ? null
-                    : () => setState(() {
-                        choices.removeAt(i).controller.dispose();
-                        onChanged();
-                      }),
-              ),
-            ],
-          ),
-        ),
-      if (choices.length < CustomQuestionEditorPage.kMaxItems)
-        _AddButton(
-          label: 'Ajouter une proposition',
-          onPress: () => setState(() => choices.add((controller: TextEditingController(), correct: false))),
-        ),
-    ],
-    CustomQuestionType.input => [
-      FTextField(
-        control: .managed(controller: answer, onChange: (_) => onChanged()),
-        label: const Text('Réponse attendue'),
-        hint: 'Ex. : 9',
-        description: const Text('Pour un nombre, les écritures équivalentes sont acceptées : 0,5 ; 0.5 ou 1/2. Sinon, la réponse doit être écrite exactement de la même façon.'),
-      ),
-    ],
-    CustomQuestionType.yesNo => [
-      FTileGroup(
-        label: const Text('Cette affirmation est…'),
-        children: [
-          for (bool value in [true, false])
-            FTile(
-              prefix: FRadio(
-                value: yesNoAnswer == value,
-                onChange: (_) => setState(() {
-                  yesNoAnswer = value;
-                  onChanged();
-                }),
-              ),
-              title: Text(value ? 'Vraie' : 'Fausse'),
-              onPress: () => setState(() {
-                yesNoAnswer = value;
-                onChanged();
-              }),
-            ),
-        ],
-      ),
-    ],
-    CustomQuestionType.association => [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: Text(
-          'Associations',
-          style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w600, color: context.theme.colors.foreground),
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: Text(
-          'Écris chaque élément et la réponse qui lui correspond. Les deux colonnes seront mélangées.',
-          style: context.theme.typography.body.sm.copyWith(color: context.theme.colors.mutedForeground),
-        ),
-      ),
-      for (int i = 0; i < associations.length; i++)
-        Padding(
-          key: ObjectKey(associations[i].item),
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: Row(
-            spacing: kSeparatorSize / 2,
-            children: [
-              Expanded(
-                child: FTextField(
-                  control: .managed(controller: associations[i].item, onChange: (_) => onChanged()),
-                  hint: 'Élément ${i + 1}',
-                ),
-              ),
-              const Icon(FLucideIcons.arrowRight),
-              Expanded(
-                child: FTextField(
-                  control: .managed(controller: associations[i].answer, onChange: (_) => onChanged()),
-                  hint: 'Réponse ${i + 1}',
-                ),
-              ),
-              _RemoveButton(
-                semanticsLabel: 'Retirer l\'association ${i + 1}',
-                onPress: associations.length <= 2
-                    ? null
-                    : () => setState(() {
-                        final removed = associations.removeAt(i);
-                        removed.item.dispose();
-                        removed.answer.dispose();
-                        onChanged();
-                      }),
-              ),
-            ],
-          ),
-        ),
-      if (associations.length < CustomQuestionEditorPage.kMaxItems)
-        _AddButton(
-          label: 'Ajouter une association',
-          onPress: () => setState(() => associations.add((item: TextEditingController(), answer: TextEditingController()))),
-        ),
-    ],
-  };
-
   /// Changes the question type. The fields of the other types are kept.
   void changeType(CustomQuestionType value) => setState(() {
     type = value;
@@ -399,113 +216,23 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
   }
 
   /// Whether the question differs from the saved one.
-  bool get hasUnsavedChanges => !isLoading && !mapEquals(_jsonEncodable(_currentJson), _jsonEncodable(initialJson));
+  bool get hasUnsavedChanges => !isLoading && jsonEncode(_currentJson) != jsonEncode(initialJson);
 
   /// The JSON of the question being written, valid or not.
-  Map<String, dynamic>? get _currentJson => buildQuestion(validate: false).question?.toJson();
+  Map<String, dynamic> get _currentJson => _toQuestion().toJson();
 
-  /// Flattens the nested lists and maps so that [mapEquals] can compare them.
-  Map<String, String>? _jsonEncodable(Map<String, dynamic>? json) => json?.map((key, value) => MapEntry(key, value.toString()));
-
-  /// Builds the question, or explains what is missing.
-  ({ChapterQuestion? question, String? error}) buildQuestion({bool validate = true}) {
-    String chapterId = CustomDeck.chapterIdOf(widget.deckId);
-    String statement = text.text.trim();
-    String? solution = explanation.text.trim().isEmpty ? null : explanation.text.trim();
-    if (validate && statement.isEmpty) {
-      return (question: null, error: type == CustomQuestionType.yesNo ? 'Écris l\'affirmation à juger.' : 'Écris l\'énoncé de la question.');
-    }
-    switch (type) {
-      case CustomQuestionType.choice:
-        List<({String text, bool correct})> filled = [
-          for (final choice in choices)
-            if (choice.controller.text.trim().isNotEmpty) (text: choice.controller.text.trim(), correct: choice.correct),
-        ];
-        if (validate) {
-          if (filled.length < 2) {
-            return (question: null, error: 'Écris au moins deux propositions.');
-          }
-          if (!filled.any((choice) => choice.correct)) {
-            return (question: null, error: 'Coche au moins une bonne réponse.');
-          }
-          if (filled.map((choice) => choice.text).toSet().length != filled.length) {
-            return (question: null, error: 'Deux propositions sont identiques.');
-          }
-        }
-        return (
-          question: ChoiceQuestion(
-            chapterId: chapterId,
-            text: statement,
-            explanation: solution,
-            choices: [for (final choice in filled) choice.text],
-            answers: {
-              for (int i = 0; i < filled.length; i++)
-                if (filled[i].correct) i + 1,
-            },
-          ),
-          error: null,
-        );
-      case CustomQuestionType.input:
-        if (validate && answer.text.trim().isEmpty) {
-          return (question: null, error: 'Écris la réponse attendue.');
-        }
-        return (
-          question: InputQuestion(
-            chapterId: chapterId,
-            text: statement,
-            explanation: solution,
-            answer: answer.text.trim(),
-          ),
-          error: null,
-        );
-      case CustomQuestionType.yesNo:
-        return (
-          question: YesNoQuestion(
-            chapterId: chapterId,
-            text: statement,
-            explanation: solution,
-            answer: yesNoAnswer.toString(),
-          ),
-          error: null,
-        );
-      case CustomQuestionType.association:
-        List<({String item, String answer})> filled = [
-          for (final association in associations)
-            if (association.item.text.trim().isNotEmpty || association.answer.text.trim().isNotEmpty) (item: association.item.text.trim(), answer: association.answer.text.trim()),
-        ];
-        if (validate) {
-          if (filled.any((association) => association.item.isEmpty || association.answer.isEmpty)) {
-            return (question: null, error: 'Chaque élément doit avoir sa réponse.');
-          }
-          if (filled.length < 2) {
-            return (question: null, error: 'Écris au moins deux associations.');
-          }
-          if (filled.map((association) => association.item).toSet().length != filled.length) {
-            return (question: null, error: 'Deux éléments sont identiques.');
-          }
-          if (filled.map((association) => association.answer).toSet().length != filled.length) {
-            return (question: null, error: 'Chaque élément doit avoir une réponse différente.');
-          }
-        }
-        return (
-          question: AssociationQuestion(
-            chapterId: chapterId,
-            text: statement,
-            explanation: solution,
-            associations: {
-              for (final association in filled) association.item: association.answer,
-            },
-          ),
-          error: null,
-        );
-    }
-  }
+  /// Builds the question being written, valid or not.
+  ChapterQuestion _toQuestion() => drafts[type]!.toQuestion(
+    chapterId: CustomDeck.chapterIdOf(widget.deckId),
+    text: text.text.trim(),
+    explanation: explanation.text.trim().isEmpty ? null : explanation.text.trim(),
+  );
 
   /// Validates the question and shows what is missing, if anything.
   ChapterQuestion? validate() {
-    final result = buildQuestion();
-    setState(() => error = result.error);
-    return result.question;
+    String? error = text.text.trim().isEmpty ? (type == CustomQuestionType.yesNo ? 'Écris l\'affirmation à juger.' : 'Écris l\'énoncé de la question.') : drafts[type]!.validate();
+    setState(() => this.error = error);
+    return error == null ? _toQuestion() : null;
   }
 
   /// Opens the question as in a real series, without saving it.
@@ -584,64 +311,13 @@ class _Preview extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: kSeparatorSize / 2,
               children: [
-                Text(
+                const HintText(
                   'Aperçu',
-                  style: context.theme.typography.body.xs.copyWith(color: context.theme.colors.mutedForeground),
+                  small: true,
                 ),
                 QuestionTextWidget(text: text.trim(), textAlign: TextAlign.center),
               ],
             ),
           ),
         );
-}
-
-/// A button that removes a row.
-class _RemoveButton extends StatelessWidget {
-  /// The accessibility label.
-  final String semanticsLabel;
-
-  /// Triggered when pressed, `null` to disable.
-  final VoidCallback? onPress;
-
-  /// Creates a new remove button instance.
-  const _RemoveButton({
-    required this.semanticsLabel,
-    required this.onPress,
-  });
-
-  @override
-  Widget build(BuildContext context) => FButton.icon(
-    variant: .ghost,
-    semanticsLabel: semanticsLabel,
-    onPress: onPress,
-    child: const Icon(FLucideIcons.x),
-  );
-}
-
-/// A button that adds a row.
-class _AddButton extends StatelessWidget {
-  /// The button label.
-  final String label;
-
-  /// Triggered when pressed.
-  final VoidCallback onPress;
-
-  /// Creates a new add button instance.
-  const _AddButton({
-    required this.label,
-    required this.onPress,
-  });
-
-  @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.centerLeft,
-    child: IntrinsicWidth(
-      child: FButton(
-        variant: .ghost,
-        prefix: const Icon(FLucideIcons.plus),
-        onPress: onPress,
-        child: Text(label),
-      ),
-    ),
-  );
 }

@@ -6,6 +6,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:revise_tes_maths/widgets/sheet_title.dart';
 
 /// The answers review sheet.
 class AnswersReview extends StatelessWidget {
@@ -31,17 +32,7 @@ class AnswersReview extends StatelessWidget {
     controller: scrollController,
     padding: kListPadding,
     children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: Text(
-          'Correction',
-          style: context.theme.typography.display.xl2.copyWith(
-            fontWeight: FontWeight.bold,
-            color: context.theme.colors.foreground,
-            height: 1.5,
-          ),
-        ),
-      ),
+      const SheetTitle('Correction'),
       FAccordion(
         children: [
           for (int i = 0; i < questions.length; i++)

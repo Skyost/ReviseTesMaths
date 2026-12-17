@@ -5,13 +5,14 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/pages/custom_questions/decks.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor.dart';
+import 'package:revise_tes_maths/pages/custom_questions/question_type.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
 /// Shows the questions of a deck and allows to train on them.
@@ -88,9 +89,8 @@ class CustomDeckPage extends ConsumerWidget {
             ),
           ),
           if (questions.isEmpty)
-            Text(
+            const HintText(
               'Cette série ne contient pas encore de question. Ajoutes-en une pour commencer : questions à choix, réponse à saisir, vrai ou faux et associations sont possibles.',
-              style: context.theme.typography.body.sm.copyWith(color: context.theme.colors.mutedForeground),
               textAlign: TextAlign.center,
             )
           else
@@ -151,59 +151,4 @@ class CustomDeckPage extends ConsumerWidget {
     Navigator.pop(context);
     await ref.read(customQuestionDaoProvider).deleteDeck(deck.id);
   }
-}
-
-/// The kinds of questions a student can write.
-enum CustomQuestionType {
-  /// One or more correct choices.
-  choice(
-    label: 'Choix',
-    description: 'Une ou plusieurs bonnes réponses parmi des propositions.',
-    icon: FLucideIcons.listChecks,
-  ),
-
-  /// A short answer to type.
-  input(
-    label: 'Réponse à saisir',
-    description: 'Un nombre, une fraction ou un mot à écrire.',
-    icon: FLucideIcons.textCursorInput,
-  ),
-
-  /// A statement that is true or false.
-  yesNo(
-    label: 'Vrai ou faux',
-    description: 'Une affirmation à juger.',
-    icon: FLucideIcons.toggleLeft,
-  ),
-
-  /// Items to match with their answers.
-  association(
-    label: 'Association',
-    description: 'Relier chaque élément à sa réponse.',
-    icon: FLucideIcons.link,
-  );
-
-  /// The type name.
-  final String label;
-
-  /// A short explanation.
-  final String description;
-
-  /// The type icon.
-  final IconData icon;
-
-  /// Creates a new custom question type instance.
-  const CustomQuestionType({
-    required this.label,
-    required this.description,
-    required this.icon,
-  });
-
-  /// Returns the type of a question.
-  static CustomQuestionType of(ChapterQuestion question) => switch (question) {
-    ChoiceQuestion() => choice,
-    InputQuestion() => input,
-    YesNoQuestion() => yesNo,
-    AssociationQuestion() => association,
-  };
 }

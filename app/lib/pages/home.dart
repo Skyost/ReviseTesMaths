@@ -34,6 +34,7 @@ import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/grade.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
 import 'package:revise_tes_maths/widgets/score_badge.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -102,11 +103,9 @@ class _HomePageState extends ConsumerState<HomePage> {
           alignment: Alignment.centerRight,
           child: GestureDetector(
             onTap: isLoading ? null : () => Navigator.pushNamed(context, kDebugMode ? IntroPage.routeName : GradePickerPage.routeName),
-            child: Text(
+            child: const HintText(
               'Pas la bonne classe ?',
-              style: context.theme.typography.body.xs.copyWith(
-                color: context.theme.colors.mutedForeground,
-              ),
+              small: true,
               textAlign: TextAlign.right,
             ),
           ),

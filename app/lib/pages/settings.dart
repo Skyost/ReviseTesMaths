@@ -13,6 +13,7 @@ import 'package:revise_tes_maths/model/settings/revision_reminders.dart';
 import 'package:revise_tes_maths/model/settings/theme.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
 
 /// The settings page.
@@ -117,11 +118,9 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ],
             ),
-            child: Text(
+            child: const HintText(
               'À quoi ça sert ?',
-              style: context.theme.typography.body.xs.copyWith(
-                color: context.theme.colors.mutedForeground,
-              ),
+              small: true,
               textAlign: TextAlign.right,
             ),
           ),

@@ -73,4 +73,74 @@ void main() {
     expect(questions.single.question, isA<InputQuestion>().having((question) => question.answer, 'answer', '9'));
     await tester.runAsync(app.close);
   });
+
+  testWidgets('Editing a choice question keeps the other types, and an association is checked before saving', (tester) async {
+    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    AppDatabase app = AppDatabase(executor: NativeDatabase.memory());
+    CustomQuestionDao database = app.customQuestionDao;
+    int deckId = (await tester.runAsync(() => database.createDeck('Fractions')))!;
+    String chapterId = CustomDeck.chapterIdOf(deckId);
+    int id = (await tester.runAsync(
+      () => database.addQuestion(deckId, ChoiceQuestion(chapterId: chapterId, text: 'Moitié de 1 ?', choices: const ['0,5', '2'], answers: const {1})),
+    ))!;
+    CustomQuestion question = (await tester.runAsync<CustomQuestion?>(() => database.getQuestion(id)))!;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [appDatabaseProvider.overrideWithValue(app)],
+        child: MaterialApp(
+          localizationsDelegates: FLocalizations.localizationsDelegates,
+          supportedLocales: FLocalizations.supportedLocales,
+          theme: appThemes.light.toApproximateMaterialTheme(),
+          builder: (context, child) => FTheme(data: appThemes.light, child: child!),
+          home: Builder(
+            builder: (context) => Center(
+              child: GestureDetector(
+                onTap: () => CustomQuestionEditorPage.push(context, deckId: deckId, question: question),
+                child: const Text('Ouvrir'),
+              ),
+            ),
+          ),
+          routes: {CustomQuestionEditorPage.routeName: (context) => ModalRoute.settingsOf(context)!.arguments as CustomQuestionEditorPage},
+        ),
+      ),
+    );
+    await tester.tap(find.text('Ouvrir'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(FTextField, 'Proposition 1'), findsOneWidget);
+    expect(find.text('0,5'), findsOneWidget);
+
+    // A third choice is kept when switching to another type and back.
+    await tester.tap(find.text('Ajouter une proposition'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(FTextField, 'Proposition 3'), '1/2');
+    await tester.tap(find.text('Association'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/2'), findsNothing);
+    await tester.tap(find.text('Choix'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/2'), findsOneWidget);
+
+    // An association needs an answer for each item.
+    await tester.tap(find.text('Association'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(FTextField, 'Élément 1'), '1/2');
+    await tester.enterText(find.widgetWithText(FTextField, 'Élément 2'), '1/4');
+    await tester.enterText(find.widgetWithText(FTextField, 'Réponse 1'), '0,5');
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chaque élément doit avoir sa réponse.'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(FTextField, 'Réponse 2'), '0,25');
+    await tester.tap(find.text('Enregistrer'));
+    await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 100)));
+    await tester.pumpAndSettle();
+    expect(find.text('Ouvrir'), findsOneWidget);
+
+    CustomQuestion saved = (await tester.runAsync<CustomQuestion?>(() => database.getQuestion(id)))!;
+    expect(saved.question, isA<AssociationQuestion>().having((question) => question.associations, 'associations', {'1/2': '0,5', '1/4': '0,25'}));
+    await tester.runAsync(app.close);
+  });
 }

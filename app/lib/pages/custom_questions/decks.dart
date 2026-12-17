@@ -7,6 +7,7 @@ import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths/pages/custom_questions/deck.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
 
 /// Lists the decks of questions written by the student.
 class CustomDecksPage extends ConsumerWidget {
@@ -35,11 +36,10 @@ class CustomDecksPage extends ConsumerWidget {
       builder: (context, decks) => [
         Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-          child: Text(
+          child: HintText(
             decks.isEmpty
                 ? 'Écris tes propres questions pour réviser ce que tu veux : une leçon, un contrôle à préparer, des formules à retenir… Commence par créer une série, puis ajoutes-y des questions.'
                 : 'Choisis une série pour t\'entraîner ou pour modifier ses questions. Elles restent enregistrées sur cet appareil.',
-            style: context.theme.typography.body.sm.copyWith(color: context.theme.colors.mutedForeground),
           ),
         ),
         if (decks.isNotEmpty)
