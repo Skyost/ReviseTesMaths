@@ -5,4 +5,4 @@ figure:
   file: patron-cube.svg
   description: Le patron se compose de quatre carrés alignés de gauche à droite, numérotés 1, 2, 3 et 4. Le carré 5 est au-dessus du 2 et le 6 en dessous.
 answer: '4'
-explanation: Les faces $1$, $3$, $5$ et $6$ ont toutes une arête commune avec la face $2$. Il ne reste que la face $4$.
+explanation: 'Les faces $1$, $3$, $5$ et $6$ ont toutes une arête commune avec la face $2$ : elles lui seront donc adjacentes. Il ne reste que la face $4$, qui sera opposée à la face $2$.'

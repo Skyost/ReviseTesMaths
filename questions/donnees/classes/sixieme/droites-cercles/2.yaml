@@ -7,4 +7,4 @@ choices:
   - $[AB)$
 answers:
   - 1
-explanation: Les deux parenthèses indiquent que l'on peut prolonger le tracé au-delà de $A$ et de $B$.
+explanation: 'La droite passant par $A$ et $B$ se note $(AB)$ : les parenthèses indiquent que le tracé se prolonge au-delà de $A$ et de $B$.'

@@ -5,4 +5,4 @@ variables:
   b: randint(10, 19)
 text: Compléter l'égalité $\dots-{{a}} = {{b}}$.
 answer: '{{b+a}}'
-explanation: Pour retrouver le nombre de départ, on ajoute ${{a}}$ au résultat. On obtient ${{b}}+{{a}} = {{b+a}}$.
+explanation: 'Le nombre cherché, diminué de ${{a}}$, donne ${{b}}$. Pour le retrouver, on effectue l''opération inverse : ${{b}} + {{a}} = {{b+a}}$. On vérifie : ${{b+a}} - {{a}} = {{b}}$.'

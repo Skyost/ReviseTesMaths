@@ -5,4 +5,4 @@ figure:
   file: emprunts.svg
   description: Du lundi au vendredi, les élèves ont emprunté respectivement 6, 10, 4, 8 et 2 livres.
 answer: '8'
-explanation: On repère le bâton correspondant au jeudi. Son sommet est à la hauteur de la graduation $8$ sur l'axe vertical.
+explanation: 'On repère le bâton du jeudi : son sommet est au niveau de la graduation $8$ de l''axe vertical. On a donc emprunté $8$ livres jeudi.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un triangle $DEF$ est isocèle en $D$. L'angle $\widehat{DEF}$ mesure $73^\circ$. Calculer la mesure de $\widehat{EDF}$ en degrés.
 answer: '34'
-explanation: Les angles en $E$ et en $F$ mesurent chacun $73^\circ$. Il reste donc $180^\circ -2\times 73^\circ  = 34^\circ$.
+explanation: 'Le triangle est isocèle en $D$ : les angles en $E$ et en $F$ mesurent donc tous deux $73^\circ$. Alors $\widehat{EDF} = 180^\circ - 2 \times 73^\circ = 180^\circ - 146^\circ = 34^\circ$.'

@@ -6,4 +6,4 @@ variables:
   c: randint(2, 9)
 text: Calculer ${{a}}+{{b}}\times {{c}}$.
 answer: '{{a+b*c}}'
-explanation: On effectue d'abord la multiplication. On obtient ${{a}}+{{b}}\times {{c}} = {{a}}+{{b*c}} = {{a+b*c}}$.
+explanation: 'La multiplication est prioritaire sur l''addition. Alors : ${{a}} + {{b}} \times {{c}} = {{a}} + {{b*c}} = {{a+b*c}}$.'

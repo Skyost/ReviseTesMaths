@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si on double le diamètre d'un cercle, alors son périmètre double.
 answer: true
-explanation: On a $P = \pi \times d$. Le périmètre d'un cercle est donc proportionnel à son diamètre.
+explanation: 'On a $P = \pi \times d$ : le périmètre est proportionnel au diamètre. Si on double le diamètre, le périmètre double aussi : l''affirmation est vraie.'

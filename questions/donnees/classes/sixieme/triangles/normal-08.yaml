@@ -7,4 +7,4 @@ choices:
   - $(AC)$
 answers:
   - 1
-explanation: La droite $(AB)$ passe par $B$ et est perpendiculaire à $(AC)$. C'est donc la hauteur issue de $B$.
+explanation: 'La hauteur issue de $B$ passe par $B$ et est perpendiculaire à $(AC)$. Comme le triangle est rectangle en $A$, la droite $(AB)$ convient : c''est la hauteur issue de $B$.'

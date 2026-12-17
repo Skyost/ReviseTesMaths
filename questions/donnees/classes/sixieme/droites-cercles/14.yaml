@@ -7,4 +7,4 @@ choices:
   - Les droites sont sécantes.
 answers:
   - 1
-explanation: Le symbole $\parallel$ se lit « est parallèle à ». Pour deux droites perpendiculaires, on utilise le symbole $\perp$.
+explanation: 'Le symbole $\parallel$ se lit « est parallèle à ». Donc $(d) \parallel (d'')$ signifie que les droites $(d)$ et $(d'')$ sont parallèles. (Pour des droites perpendiculaires, on utilise le symbole $\perp$.)'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans un triangle $ABC$, on a $\widehat{ABC} = 48^\circ$ et $\widehat{BAC} = 67^\circ$. Calculer la mesure de $\widehat{ACB}$ en degrés.
 answer: '65'
-explanation: La somme des mesures des angles d'un triangle vaut $180^\circ$. On a donc $\widehat{ACB} = 180^\circ -(48^\circ +67^\circ ) = 65^\circ$.
+explanation: 'La somme des mesures des angles d''un triangle vaut $180^\circ$. Donc $\widehat{ACB} = 180^\circ - (48^\circ + 67^\circ) = 180^\circ - 115^\circ = 65^\circ$.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de faces possède un cube ?
 answer: '6'
-explanation: On compte les faces du dessus et du dessous, puis les quatre faces latérales.
+explanation: 'On compte la face du dessus, celle du dessous et les quatre faces latérales : $1 + 1 + 4 = 6$. Un cube possède donc $6$ faces.'

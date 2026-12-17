@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Un carreau représente $3$ entrées. Quelle hauteur, en carreaux, représente $18$ entrées ?
-answer: '6'
-explanation: On cherche combien de fois il y a $3$ entrées dans $18$ entrées. Il faut donc $18\div 3 = 6$ carreaux.
+variables:
+  k: 'randint(2, 5)'
+  h: 'randint(3, 9)'
+text: 'Un carreau représente ${{k}}$ entrées. Quelle hauteur, en carreaux, représente ${{k * h}}$ entrées ?'
+answer: '{{h}}'
+explanation: 'On cherche combien de fois il y a ${{k}}$ entrées dans ${{k * h}}$ entrées : ${{k * h}} \div {{k}} = {{h}}$. Il faut donc ${{h}}$ carreaux.'

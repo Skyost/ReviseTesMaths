@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un robinet laisse couler $18{,}5$ L d'eau en $5$ minutes, à débit constant. Combien de litres d'eau s'écoulent en $8$ minutes ?
 answer: 29,6
-explanation: En une minute, il s'écoule $18{,}5\div 5 = 3{,}7$ L d'eau. En $8$ minutes, il s'écoule donc $3{,}7\times 8 = 29{,}6$ L.
+explanation: 'On calcule d''abord le volume écoulé en une minute : $18{,}5 \div 5 = 3{,}7$ L. En $8$ minutes, il s''écoule donc $3{,}7 \times 8 = 29{,}6$ L.'

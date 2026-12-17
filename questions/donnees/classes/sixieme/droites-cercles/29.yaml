@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un losange possède toujours quatre angles droits.
 answer: false
-explanation: Un losange possède quatre côtés de même longueur. Ses angles ne sont pas forcément droits.
+explanation: 'Un losange a quatre côtés de même longueur, mais ses angles ne sont pas forcément droits. L''affirmation est donc fausse (seul le carré est un losange à angles droits).'

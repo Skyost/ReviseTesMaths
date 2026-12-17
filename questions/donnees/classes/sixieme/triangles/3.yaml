@@ -7,4 +7,4 @@ choices:
   - $\widehat{DFE}$
 answers:
   - 1
-explanation: Le sommet opposé au côté $[EF]$ est $D$. On place donc la lettre $D$ au milieu dans la notation de l'angle.
+explanation: 'Le sommet opposé au côté $[EF]$ est $D$. L''angle opposé est donc celui de sommet $D$, que l''on note en plaçant $D$ au milieu : $\widehat{EDF}$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un graphique est toujours gradué de $1$ en $1$.
 answer: false
-explanation: On choisit les graduations en fonction des données.
+explanation: 'On choisit les graduations en fonction des données : pour représenter des nombres de l''ordre de $1\,000$, on graduera par exemple de $100$ en $100$. L''affirmation est donc fausse.'

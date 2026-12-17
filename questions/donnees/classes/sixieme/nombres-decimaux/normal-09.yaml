@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Les nombres $4{,}68$ et $4{,}74$ sont plus proches de $4{,}7$ que de $4{,}6$ ou $4{,}8$. Ils sont tous deux plus proches de $5$ que de $4$.
+explanation: 'Les nombres dont l''arrondi au dixième est $4{,}7$ sont compris entre $4{,}65$ et $4{,}75$ : c''est le cas de $4{,}68$ et de $4{,}74$, mais pas de $4{,}64$ ni de $4{,}76$. De plus, $4{,}68$ et $4{,}74$ sont plus proches de $5$ que de $4$. Les deux nombres qui conviennent sont donc $4{,}68$ et $4{,}74$.'

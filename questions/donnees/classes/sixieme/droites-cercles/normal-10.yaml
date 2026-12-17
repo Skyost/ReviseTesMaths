@@ -7,4 +7,4 @@ choices:
   - Celui de centre $A$ et de rayon $8$ cm
 answers:
   - 1
-explanation: On a $OB = 8-4 = 4$ cm. Les deux points sont donc à $4$ cm du point $O$.
+explanation: 'On a $OB = AB - AO = 8 - 4 = 4$ cm. Les points $A$ et $B$ sont donc tous deux à $4$ cm de $O$ : le cercle de centre $O$ et de rayon $4$ cm passe par $A$ et $B$.'

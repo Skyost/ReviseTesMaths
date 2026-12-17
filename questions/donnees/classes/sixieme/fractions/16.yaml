@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Compléter l'égalité $\frac{12}{18} = \frac{2}{\dots}$.
-answer: '3'
-explanation: Pour passer de $12$ à $2$, on divise par $6$. On divise donc aussi $18$ par $6$.
+variables:
+  a: 'randint(1, 4)'
+  b: 'randint(5, 9)'
+  k: 'randint(2, 6)'
+text: 'Compléter l''égalité $\frac{ {{a * k}} }{ {{b * k}} } = \frac{ {{a}} }{\dots}$.'
+answer: '{{b}}'
+explanation: 'Pour passer de ${{a * k}}$ à ${{a}}$, on divise par ${{k}}$. On divise donc aussi le dénominateur par ${{k}}$ : ${{b * k}} \div {{k}} = {{b}}$.'

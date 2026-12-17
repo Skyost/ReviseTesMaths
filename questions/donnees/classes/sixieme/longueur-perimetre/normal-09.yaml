@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un carré et un rectangle ont le même périmètre. Le rectangle mesure $11$ cm sur $7$ cm. Combien mesure un côté du carré, en cm ?
 answer: '9'
-explanation: Le périmètre du rectangle vaut $2\times (11+7) = 36$ cm. Un côté du carré mesure donc $36\div 4 = 9$ cm.
+explanation: 'Le périmètre du rectangle vaut $2 \times (11 + 7) = 36$ cm. Le carré a le même périmètre : un côté mesure donc $36 \div 4 = 9$ cm.'

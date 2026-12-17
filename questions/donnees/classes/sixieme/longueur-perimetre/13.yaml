@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Convertir $1{,}08$ km en m.
-answer: '1080'
-explanation: On a $1$ km $= 1\,000$ m. Donc $1{,}08$ km $= 1\,080$ m.
+variables:
+  n: 'randint(101, 999)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Convertir ${{n / 100}}$ km en m.'
+answer: '{{10 * n}}'
+explanation: 'On a $1$ km $= 1\,000$ m. On multiplie donc par $1\,000$ : ${{n / 100}} \times 1\,000 = {{10 * n}}$. Donc ${{n / 100}}$ km $= {{10 * n}}$ m.'

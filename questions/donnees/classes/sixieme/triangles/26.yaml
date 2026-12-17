@@ -7,4 +7,4 @@ choices:
   - Les droites portant ses côtés
 answers:
   - 1
-explanation: Le centre est à égale distance des trois sommets. Il se situe donc à l'intersection des médiatrices des côtés.
+explanation: 'Le centre du cercle circonscrit est à égale distance des trois sommets : il appartient donc aux médiatrices des côtés. On le construit à l''intersection de ces médiatrices.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Six œufs coûtent $2{,}40$ €. Combien coûtent trois œufs au même tarif, en euros ?
 answer: 1,2
-explanation: Trois œufs représentent la moitié de six œufs. On paie donc la moitié de $2{,}40$ €, soit $1{,}20$ €.
+explanation: 'Trois œufs, c''est la moitié de six œufs. On paie donc la moitié du prix : $2{,}40 \div 2 = 1{,}20$. Trois œufs coûtent donc $1{,}20$ €.'

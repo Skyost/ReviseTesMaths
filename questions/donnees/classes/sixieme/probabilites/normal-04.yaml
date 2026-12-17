@@ -7,4 +7,4 @@ choices:
   - $\frac{3}{4}$
 answers:
   - 1
-explanation: Les quatre résultats PP, PF, FP et FF sont équiprobables. Seul le résultat PP convient.
+explanation: 'Les quatre résultats PP, PF, FP et FF sont équiprobables, et seul PP convient. La probabilité vaut donc $\frac{1}{4}$.'

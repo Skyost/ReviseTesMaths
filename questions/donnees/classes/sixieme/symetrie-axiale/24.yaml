@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien d'axes de symétrie possède un carré ?
 answer: '4'
-explanation: Les deux diagonales du carré et les deux droites passant par les milieux des côtés opposés sont ses quatre axes de symétrie.
+explanation: 'Les deux diagonales du carré et les deux droites passant par les milieux de ses côtés opposés sont des axes de symétrie. Un carré possède donc $4$ axes de symétrie.'

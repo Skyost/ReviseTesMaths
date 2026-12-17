@@ -1,10 +1,14 @@
 category: quick
 type: input
+variables:
+  a: 'randint(3, 12)'
+  b: 'randint(3, 12)'
+  c: 'randint(3, 12)'
 text: |-
   Donner le nombre total de vélos.
 
   | Couleur | Bleu | Rouge | Vert |
   | :---: | :---: | :---: | :---: |
-  | Vélos | 7 | 8 | 5 |
-answer: '20'
-explanation: On ajoute les nombres de vélos de chaque couleur. On obtient $7+8+5 = 20$ vélos.
+  | Vélos | {{a}} | {{b}} | {{c}} |
+answer: '{{a + b + c}}'
+explanation: 'On additionne les nombres de vélos de chaque couleur : ${{a}} + {{b}} + {{c}} = {{a + b + c}}$. Il y a donc ${{a + b + c}}$ vélos.'

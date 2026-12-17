@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un triangle isocèle a pour périmètre $31$ cm. Sa base mesure $9$ cm. Calculer la longueur, en cm, de chacun des deux autres côtés.
 answer: '11'
-explanation: Les deux côtés de même longueur mesurent à eux deux $31-9 = 22$ cm. Chacun mesure donc $11$ cm.
+explanation: 'Les deux côtés de même longueur mesurent à eux deux $31 - 9 = 22$ cm. Chacun mesure donc $22 \div 2 = 11$ cm.'

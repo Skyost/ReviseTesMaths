@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner, en degrés, la somme des mesures des angles d'un triangle.
 answer: '180'
-explanation: Les trois angles d'un triangle, mis côte à côte autour d'un même sommet, forment un angle plat.
+explanation: 'La somme des mesures des angles d''un triangle vaut $180^\circ$ : mis côte à côte, les trois angles forment un angle plat.'

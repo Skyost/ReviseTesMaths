@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Calculer $8-2{,}45$.
-answer: 5,55
-explanation: On peut décomposer le calcul. On a $8-2 = 6$, puis $6-0{,}45 = 5{,}55$.
+variables:
+  a: 'randint(5, 15)'
+  b: 'randint(1, 4)'
+  c: 'randint(11, 95)'
+conditions:
+  - 'c % 10 != 0'
+text: 'Calculer ${{a}} - {{b + c / 100}}$.'
+answer: '{{a - b - c / 100}}'
+explanation: 'On décompose le nombre retranché : ${{a}} - {{b}} = {{a - b}}$, puis ${{a - b}} - {{c / 100}} = {{a - b - c / 100}}$. Donc ${{a}} - {{b + c / 100}} = {{a - b - c / 100}}$.'

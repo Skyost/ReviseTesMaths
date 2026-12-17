@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une hauteur peut être située en partie à l'extérieur du triangle.
 answer: true
-explanation: Dans un triangle obtusangle, on doit prolonger certains côtés pour tracer les hauteurs.
+explanation: 'Dans un triangle qui a un angle obtus, il faut prolonger certains côtés pour tracer les hauteurs : elles sont alors en partie à l''extérieur du triangle. L''affirmation est donc vraie.'

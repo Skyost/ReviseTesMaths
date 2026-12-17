@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Calculer $7{,}2-0{,}02$.
 answer: 7,18
-explanation: On écrit $7{,}2 = 7{,}20$. On enlève deux centièmes aux vingt centièmes.
+explanation: 'On écrit $7{,}2 = 7{,}20$, c''est-à-dire $720$ centièmes. En retirant $2$ centièmes, il en reste $718$. Donc $7{,}2 - 0{,}02 = 7{,}18$.'

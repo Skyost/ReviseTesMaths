@@ -3,4 +3,4 @@ type: input
 text: Une urne contient $5$ boules rouges, $3$ bleues et $2$ vertes, indiscernables au toucher. On tire une boule au hasard. Donner la probabilité de ne pas tirer une boule bleue en écriture décimale.
 decimalOnly: true
 answer: 0,7
-explanation: Il y a $10$ boules, dont $5+2 = 7$ qui ne sont pas bleues. La probabilité cherchée est $\frac{7}{10} = 0{,}7$.
+explanation: 'Il y a $5 + 3 + 2 = 10$ boules, dont $5 + 2 = 7$ ne sont pas bleues. La probabilité vaut donc $\frac{7}{10} = 0{,}7$.'

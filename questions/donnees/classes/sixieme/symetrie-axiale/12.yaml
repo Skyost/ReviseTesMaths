@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: On peut utiliser le compas pour reporter une distance de part et d'autre de l'axe.
 answer: true
-explanation: On conserve l'écartement du compas pour reporter la même distance de l'autre côté de l'axe, sur la perpendiculaire à celui-ci.
+explanation: 'Avec le compas, on reporte la distance entre le point et l''axe de l''autre côté de celui-ci, sur la perpendiculaire à l''axe. L''affirmation est donc vraie.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Les trois médiatrices des côtés d'un triangle sont concourantes.
 answer: true
-explanation: Leur point commun est le centre du cercle circonscrit au triangle.
+explanation: 'Les trois médiatrices se coupent en un même point : le centre du cercle circonscrit au triangle. L''affirmation est donc vraie.'

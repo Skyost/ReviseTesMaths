@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un triangle peut avoir deux angles droits.
 answer: false
-explanation: Ces deux angles auraient déjà pour somme $180^\circ$.
+explanation: 'Deux angles droits auraient déjà pour somme $90^\circ + 90^\circ = 180^\circ$, et il ne resterait rien pour le troisième angle. Un triangle ne peut donc pas avoir deux angles droits : l''affirmation est fausse.'

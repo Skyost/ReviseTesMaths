@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de paquets de $10$ cartes peut-on faire avec $86$ cartes ?
 answer: '8'
-explanation: On a $86 = 8\times 10+6$. Il reste $6$ cartes, ce qui ne suffit pas pour former un paquet de plus.
+explanation: 'On a $86 = 8 \times 10 + 6$. On peut donc faire $8$ paquets : les $6$ cartes restantes ne suffisent pas pour en former un de plus.'

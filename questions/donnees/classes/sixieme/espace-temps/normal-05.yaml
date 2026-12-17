@@ -7,4 +7,4 @@ choices:
   - $23$ h $05$
 answers:
   - 1
-explanation: La publicité et le film durent au total $2$ h car $12+48 = 60$. La séance se termine donc à $22$ h $35$.
+explanation: 'La publicité et le film durent $12$ min $+ 1$ h $48$ min $= 1$ h $60$ min $= 2$ h. La séance se termine donc à $20$ h $35 + 2$ h $= 22$ h $35$.'

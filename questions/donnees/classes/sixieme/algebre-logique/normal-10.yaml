@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un père a $30$ ans de plus que sa fille. À eux deux, ils ont $54$ ans. Quel âge aura la fille dans $5$ ans ?
 answer: '17'
-explanation: La fille a actuellement $(54-30)\div 2 = 12$ ans. Dans $5$ ans, elle aura donc $17$ ans.
+explanation: 'On retire les $30$ ans d''écart : il reste $54 - 30 = 24$ ans, que l''on partage en deux. La fille a donc $24 \div 2 = 12$ ans. Dans $5$ ans, elle aura $12 + 5 = 17$ ans.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Les faces d'un pavé droit sont toujours des carrés.
 answer: false
-explanation: Ce sont des rectangles, qui ne sont pas nécessairement des carrés.
+explanation: 'Les faces d''un pavé droit sont des rectangles, qui ne sont pas forcément des carrés (pensez à une boîte à chaussures). L''affirmation est donc fausse.'

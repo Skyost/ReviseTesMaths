@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On peut mesurer ces deux longueurs en mètres. Pour la durée d'une course, on utiliserait par exemple des secondes.
+explanation: 'La taille d''un élève et la longueur d''un saut sont des longueurs : on les mesure en mètres. En revanche, la couleur des yeux ne se mesure pas, et une durée s''exprime en secondes.'

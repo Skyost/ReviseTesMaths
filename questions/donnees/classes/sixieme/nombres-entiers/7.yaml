@@ -8,4 +8,4 @@ choices:
   - '6'
 answers:
   - 1
-explanation: On compte le chiffre $1$ et les quatre zéros qui le suivent.
+explanation: 'Le nombre $10\,000$ s''écrit avec le chiffre $1$ suivi de quatre zéros : il compte donc $5$ chiffres.'

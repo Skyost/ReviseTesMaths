@@ -6,4 +6,4 @@ figure:
   description: Dix secteurs de même taille portent, dans l'ordre, les lettres A, B, A, A, C, B, A, C, B et C.
 decimalOnly: true
 answer: 0,3
-explanation: Il y a $3$ secteurs portant la lettre B sur les $10$ secteurs de la roue. La probabilité est donc $\frac{3}{10} = 0{,}3$.
+explanation: 'La lettre B apparaît sur $3$ des $10$ secteurs, qui ont tous la même probabilité. La probabilité vaut donc $\frac{3}{10} = 0{,}3$.'

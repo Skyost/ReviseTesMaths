@@ -12,4 +12,4 @@ choices:
   - Mercredi
 answers:
   - 1
-explanation: On a $58<80<85$. Le plus grand nombre de billets vendus est $85$. Il correspond au lundi.
+explanation: 'On compare les nombres de billets : $58 < 80 < 85$. Le plus grand nombre, $85$, correspond au lundi. C''est donc lundi que l''on a vendu le plus de billets.'

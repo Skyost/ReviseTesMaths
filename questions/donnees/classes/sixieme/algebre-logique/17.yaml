@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Léa a $4$ billes de plus que Tom. Léa en a $13$. Combien Tom a-t-il de billes ?
 answer: '9'
-explanation: C'est Léa qui a le plus de billes. Tom en a donc $4$ de moins qu'elle, soit $13-4 = 9$ billes.
+explanation: 'C''est Léa qui a le plus de billes : Tom en a donc $4$ de moins qu''elle. Alors $13 - 4 = 9$ : Tom a $9$ billes.'

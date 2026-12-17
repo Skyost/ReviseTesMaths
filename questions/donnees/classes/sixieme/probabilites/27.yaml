@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On lance une pièce, puis un dé à six faces. Combien de résultats différents peut-on obtenir en tenant compte des deux lancers ?
 answer: '12'
-explanation: À chacune des deux issues du lancer de la pièce correspondent six issues du lancer du dé. On a donc $2\times 6 = 12$ résultats possibles.
+explanation: 'À chacune des $2$ issues de la pièce correspondent les $6$ issues du dé. Il y a donc $2 \times 6 = 12$ résultats possibles.'

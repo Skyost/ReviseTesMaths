@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: La demi-droite $[Ot)$ est la bissectrice de $\widehat{xOy}$. On a $\widehat{xOt} = 28^\circ$. Donner la mesure de $\widehat{xOy}$ en degrés.
-answer: '56'
-explanation: On a $\widehat{xOt} = \widehat{tOy} = 28^\circ$. Ainsi, $\widehat{xOy} = 28^\circ +28^\circ  = 56^\circ$.
+variables:
+  a: 'randint(15, 85)'
+text: 'La demi-droite $[Ot)$ est la bissectrice de $\widehat{xOy}$. On a $\widehat{xOt} = {{a}}^\circ$. Donner la mesure de $\widehat{xOy}$, en degrés.'
+answer: '{{2 * a}}'
+explanation: 'La bissectrice partage l''angle en deux angles de même mesure : $\widehat{xOt} = \widehat{tOy} = {{a}}^\circ$. Alors $\widehat{xOy} = {{a}}^\circ + {{a}}^\circ = {{2 * a}}^\circ$.'

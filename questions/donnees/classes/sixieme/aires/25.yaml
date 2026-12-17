@@ -5,4 +5,4 @@ variables:
   b: randint(3, 9)
 text: Quelle est l'aire d'un triangle de base ${{a}}$ cm et de hauteur correspondante ${{b}}$ cm, en cm² ?
 answer: '{{a*b/2}}'
-explanation: On multiplie la base par la hauteur correspondante, puis on divise par $2$. On obtient ${{a}}\times {{b}}\div 2 = {{a*b/2}}$ cm².
+explanation: 'L''aire d''un triangle est égale à $\frac{\text{base} \times \text{hauteur}}{2}$ : $\frac{ {{a}} \times {{b}} }{2} = \frac{ {{a*b}} }{2} = {{a*b/2}}$. Le triangle a donc une aire de ${{a*b/2}}$ cm².'

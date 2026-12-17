@@ -93,7 +93,7 @@ explanation: On remplace $x$ par ${{x}}$. On obtient ${{x}}^2 = {{x}}\times {{x}
 ```
 
 - **Variables.** Le bloc `variables` est évalué dans l’ordre, si bien que chaque variable peut utiliser les précédentes. Une variable n’apparaît que là où vous l’insérez. Vous pouvez donc tirer une valeur intermédiaire sans l’afficher. Évitez les noms `e` et `pi`, réservés aux constantes.
-- **Valeurs insérées.** Entre doubles accolades, écrivez un nom de variable ou un calcul, comme `{{2 * a + 1}}`. Les décimaux s’affichent avec une virgule, et avec `{,}` à l’intérieur d’une formule. Les erreurs d’arrondi sont corrigées, si bien que `0.1 + 0.2` donne 0,3.
+- **Valeurs insérées.** Entre doubles accolades, écrivez un nom de variable ou un calcul, comme `{{2 * a + 1}}`. Les décimaux s’affichent avec une virgule, et avec `{,}` à l’intérieur d’une formule, où les milliers sont aussi séparés, comme dans `1\,200`. Les erreurs d’arrondi sont corrigées, si bien que `0.1 + 0.2` donne 0,3.
 - **Conditions.** Ajoutez une liste `conditions` pour écarter certains tirages, par exemple `- a != b` ou `- (a * b) % 2 == 0`. L’application tire de nouvelles valeurs jusqu’à les respecter toutes.
 - **Formules LaTeX.** Une accolade LaTeX suivie d’une valeur s’écrit avec une espace, comme `\frac{ {{a}} }{2}`, pour ne pas former trois accolades.
 

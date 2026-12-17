@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le reste d'une division euclidienne peut être égal au diviseur.
 answer: false
-explanation: Le reste est strictement inférieur au diviseur.
+explanation: 'Le reste est toujours strictement inférieur au diviseur : sinon, on pourrait encore retirer une fois le diviseur. L''affirmation est donc fausse.'

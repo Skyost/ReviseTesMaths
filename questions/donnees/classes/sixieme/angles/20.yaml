@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux angles supplémentaires sont nécessairement adjacents.
 answer: false
-explanation: La somme de leurs mesures suffit. Ils peuvent avoir des sommets différents.
+explanation: 'Il suffit que la somme de leurs mesures vaille $180^\circ$ : ils peuvent très bien avoir des sommets différents. L''affirmation est donc fausse.'

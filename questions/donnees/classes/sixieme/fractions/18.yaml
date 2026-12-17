@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Donner la partie entière de $\frac{17}{5}$.
-answer: '3'
-explanation: On a $17 = 3\times 5+2$. Donc $\frac{17}{5} = 3+\frac{2}{5}$ avec $\frac{2}{5}<1$.
+variables:
+  d: 'randint(3, 9)'
+  q: 'randint(2, 9)'
+  r: 'randint(1, d - 1)'
+text: 'Donner la partie entière de $\frac{ {{d * q + r}} }{ {{d}} }$.'
+answer: '{{q}}'
+explanation: 'On a ${{d * q + r}} = {{q}} \times {{d}} + {{r}}$. Donc $\frac{ {{d * q + r}} }{ {{d}} } = {{q}} + \frac{ {{r}} }{ {{d}} }$, avec $\frac{ {{r}} }{ {{d}} } < 1$. La partie entière vaut donc ${{q}}$.'

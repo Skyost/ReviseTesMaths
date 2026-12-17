@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien d'arêtes possède un pavé droit ?
 answer: '12'
-explanation: On compte quatre arêtes sur la face du dessus, quatre sur celle du dessous et quatre qui les relient.
+explanation: 'On compte quatre arêtes sur la face du dessus, quatre sur celle du dessous et quatre qui les relient : $4 + 4 + 4 = 12$. Un pavé droit possède donc $12$ arêtes.'

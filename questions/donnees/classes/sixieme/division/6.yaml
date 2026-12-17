@@ -4,4 +4,4 @@ variables:
   a: randint(2, 20)
 text: Quel est le plus grand reste possible dans une division euclidienne par ${{a}}$ ?
 answer: '{{a-1}}'
-explanation: Le reste est un entier compris entre $0$ et le diviseur exclu. Sa plus grande valeur est donc ${{a}}-1 = {{a-1}}$.
+explanation: 'Le reste d''une division euclidienne est un entier compris entre $0$ et le diviseur (exclu). Le plus grand reste possible est donc ${{a}} - 1 = {{a-1}}$.'

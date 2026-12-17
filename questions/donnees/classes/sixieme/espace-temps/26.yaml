@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Quelle durée s'écoule entre $9$ h $45$ et $10$ h $10$ ? Donner le résultat en minutes.
-answer: '25'
-explanation: De $9$ h $45$ à $10$ h, il s'écoule $15$ min. On ajoute encore $10$ min, soit $25$ min en tout.
+variables:
+  h: 'randint(7, 20)'
+  a: '5 * randint(7, 11)'
+  b: '5 * randint(1, 6)'
+text: 'Quelle durée s''écoule entre ${{h}}$ h ${{a}}$ et ${{h + 1}}$ h {{b < 10 ? "0" : ""}}${{b}}$ ? Donner le résultat en minutes.'
+answer: '{{60 - a + b}}'
+explanation: 'De ${{h}}$ h ${{a}}$ à ${{h + 1}}$ h, il s''écoule $60 - {{a}} = {{60 - a}}$ min. On ajoute encore ${{b}}$ min : la durée vaut donc ${{60 - a}} + {{b}} = {{60 - a + b}}$ min.'

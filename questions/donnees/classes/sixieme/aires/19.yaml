@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si on double le côté d'un carré, son aire double.
 answer: false
-explanation: Le côté est multiplié deux fois par $2$. L'aire est donc multipliée par $4$.
+explanation: 'Si le côté vaut $c$, l''aire vaut $c \times c$. En doublant le côté, l''aire devient $2c \times 2c = 4 \times c \times c$ : elle est multipliée par $4$, et non par $2$. L''affirmation est donc fausse.'

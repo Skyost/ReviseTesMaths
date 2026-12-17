@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le symétrique d'un carré peut être un rectangle qui n'est pas un carré.
 answer: false
-explanation: Les quatre angles droits et les quatre côtés de même longueur sont conservés.
+explanation: 'La symétrie conserve les longueurs et les angles : le symétrique d''un carré a donc lui aussi quatre côtés de même longueur et quatre angles droits. C''est un carré : l''affirmation est fausse.'

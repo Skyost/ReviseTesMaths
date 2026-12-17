@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Donner le plus petit nombre ayant exactement deux chiffres après la virgule, strictement supérieur à $8{,}9$.
 answer: 8,91
-explanation: On écrit $8{,}9 = 8{,}90$. Il suffit d'ajouter un centième pour obtenir $8{,}91$.
+explanation: 'On écrit $8{,}9 = 8{,}90$. Le plus petit nombre à deux décimales qui lui est strictement supérieur s''obtient en ajoutant un centième : $8{,}90 + 0{,}01 = 8{,}91$.'

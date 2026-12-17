@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Pour obtenir $1$, il faut que le numérateur et le dénominateur soient égaux et non nuls.
+explanation: 'Une fraction est égale à $1$ lorsque son numérateur et son dénominateur sont égaux (et non nuls) : c''est le cas de $\frac{7}{7}$ et de $\frac{12}{12}$. En revanche, $\frac{1}{7} < 1$ et $\frac{0}{5} = 0$.'

@@ -7,4 +7,4 @@ choices:
   - À l'intérieur du disque, sans être sur le cercle
 answers:
   - 1
-explanation: Le rayon vaut $7{,}4\div 2 = 3{,}7$ cm, soit $37$ mm. Or $38>37$.
+explanation: 'Le rayon vaut $7{,}4 \div 2 = 3{,}7$ cm, soit $37$ mm. Or, $OM = 38$ mm $> 37$ mm. Le point $M$ est donc à l''extérieur du disque.'

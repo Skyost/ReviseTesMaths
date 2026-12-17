@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On retire un carré d'aire $4$ cm² d'une figure d'aire $13$ cm². Donner l'aire restante en cm².
 answer: '9'
-explanation: On soustrait l'aire du carré à l'aire de la figure initiale. Il reste $13-4 = 9$ cm².
+explanation: 'On soustrait l''aire du carré à celle de la figure initiale : $13 - 4 = 9$. L''aire restante vaut donc $9$ cm².'

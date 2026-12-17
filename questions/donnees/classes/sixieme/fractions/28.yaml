@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer les trois quarts de $20$.
-answer: '15'
-explanation: Un quart de $20$ vaut $20\div 4 = 5$. Les trois quarts de $20$ valent donc $3\times 5 = 15$.
+variables:
+  n: 'randint(2, 12)'
+text: 'Calculer les trois quarts de ${{4 * n}}$.'
+answer: '{{3 * n}}'
+explanation: 'Un quart de ${{4 * n}}$ vaut ${{4 * n}} \div 4 = {{n}}$. Les trois quarts valent donc $3 \times {{n}} = {{3 * n}}$.'

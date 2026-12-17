@@ -7,4 +7,4 @@ choices:
   - $\frac{10}{20}$
 answers:
   - 1
-explanation: Les nombres qui conviennent sont $6$, $12$ et $18$. Il y a donc $3$ issues favorables sur $20$.
+explanation: 'Les nombres pairs et multiples de $3$ compris entre $1$ et $20$ sont $6$, $12$ et $18$. Il y a donc $3$ issues favorables sur $20$, soit une probabilité de $\frac{3}{20}$.'

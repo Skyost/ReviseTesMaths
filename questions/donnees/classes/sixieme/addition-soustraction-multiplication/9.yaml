@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Compléter l'égalité $3{,}7+\dots = 5$.
-answer: 1,3
-explanation: On cherche le terme manquant de la somme. On calcule donc $5-3{,}7 = 1{,}3$.
+variables:
+  p: 'randint(11, 49)'
+  n: 'randint(5, 9)'
+conditions:
+  - 'p % 10 != 0'
+  - 'p < 10 * n'
+text: 'Compléter l''égalité ${{p / 10}} + \dots = {{n}}$.'
+answer: '{{n - p / 10}}'
+explanation: 'On cherche le terme manquant d''une somme : on le calcule par une soustraction. Donc ${{n}} - {{p / 10}} = {{n - p / 10}}$.'

@@ -8,4 +8,4 @@ choices:
   - Aucune
 answers:
   - 1
-explanation: On a $5>4$ et $2<3$. Seule l'antenne située en $B$ couvre cette maison.
+explanation: 'On compare les distances aux rayons de couverture : $5 > 4$, donc l''antenne $A$ ne couvre pas la maison ; $2 < 3$, donc l''antenne $B$ la couvre. Seule l''antenne située en $B$ couvre donc la maison.'

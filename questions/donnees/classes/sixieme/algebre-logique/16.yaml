@@ -5,4 +5,4 @@ variables:
   b: randint(10, 25)
 text: Léa a ${{a}}$ billes de plus que Tom. Tom en a ${{b}}$. Combien Léa a-t-elle de billes ?
 answer: '{{b+a}}'
-explanation: On connaît le nombre de billes de Tom. Pour obtenir celui de Léa, on ajoute ${{a}}$. On a ${{b}}+{{a}} = {{b+a}}$.
+explanation: 'Léa a ${{a}}$ billes de plus que Tom. On ajoute donc ${{a}}$ au nombre de billes de Tom : ${{b}} + {{a}} = {{b+a}}$. Léa a ${{b+a}}$ billes.'

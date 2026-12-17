@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Le premier motif comporte $5$ points. On ajoute $2$ points pour passer au motif suivant. Combien le troisième comporte-t-il de points ?
-answer: '9'
-explanation: Du premier au troisième motif, on ajoute deux fois $2$ points. On obtient $5+2+2 = 9$ points.
+variables:
+  a: 'randint(2, 9)'
+  k: 'randint(2, 5)'
+text: 'Le premier motif comporte ${{a}}$ points. On ajoute ${{k}}$ points pour passer au motif suivant. Combien le troisième motif comporte-t-il de points ?'
+answer: '{{a + 2 * k}}'
+explanation: 'Du premier au troisième motif, on ajoute deux fois ${{k}}$ points. Alors ${{a}} + {{k}} + {{k}} = {{a + 2 * k}}$ : le troisième motif comporte ${{a + 2 * k}}$ points.'

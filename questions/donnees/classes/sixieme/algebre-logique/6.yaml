@@ -8,4 +8,4 @@ choices:
   - $12\times 5$
 answers:
   - 1
-explanation: Pour retrouver le nombre de départ, on effectue l'opération inverse. On retranche donc $5$ à $12$.
+explanation: 'Pour retrouver le nombre de départ, on effectue l''opération inverse de « augmenter de $5$ » : on retranche $5$. Il faut donc calculer $12 - 5$.'

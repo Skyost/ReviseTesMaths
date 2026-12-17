@@ -9,4 +9,4 @@ text: |-
 
   Combien viennent à vélo ?
 answer: '15'
-explanation: Il y a $18+27 = 45$ élèves à pied ou en bus. Il reste donc $60-45 = 15$ élèves à vélo.
+explanation: 'Il y a $18 + 27 = 45$ élèves qui viennent à pied ou en bus. Il reste donc $60 - 45 = 15$ élèves qui viennent à vélo.'

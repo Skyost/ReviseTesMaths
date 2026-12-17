@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si on ajoute la même masse sur chacun des plateaux d'une balance en équilibre, elle reste en équilibre.
 answer: true
-explanation: Les deux plateaux portent la même masse au départ. En ajoutant autant de chaque côté, les deux masses restent égales.
+explanation: 'Au départ, les deux plateaux portent la même masse. Si on ajoute autant de chaque côté, les deux masses restent égales : la balance reste en équilibre. L''affirmation est donc vraie.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $25$ % de $80$.
-answer: '20'
-explanation: Prendre $25$ % d'une quantité revient à en prendre le quart. On obtient $80\div 4 = 20$.
+variables:
+  n: '4 * randint(5, 30)'
+text: 'Calculer $25$ % de ${{n}}$.'
+answer: '{{n / 4}}'
+explanation: 'On a $25$ % $= \frac{25}{100} = \frac{1}{4}$. Prendre $25$ % revient donc à prendre le quart : ${{n}} \div 4 = {{n / 4}}$.'

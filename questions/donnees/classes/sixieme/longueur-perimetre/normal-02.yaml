@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un rectangle a pour périmètre $54$ cm et pour longueur $17$ cm. Calculer sa largeur en cm.
 answer: '10'
-explanation: Le demi-périmètre vaut $54\div 2 = 27$ cm. La largeur vaut donc $27-17 = 10$ cm.
+explanation: 'Le demi-périmètre (longueur + largeur) vaut $54 \div 2 = 27$ cm. La largeur vaut donc $27 - 17 = 10$ cm.'

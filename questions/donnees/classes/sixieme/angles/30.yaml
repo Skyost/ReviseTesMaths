@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: La moitié d'un angle droit mesure combien de degrés ?
-answer: '45'
-explanation: Un angle droit mesure $90^\circ$. Or, $90^\circ \div 2 = 45^\circ$.
+variables:
+  t: 'choice([["d''un angle droit", 90, 2], ["d''un angle plat", 180, 2], ["d''un angle droit", 90, 3], ["d''un angle plat", 180, 3], ["d''un tour complet", 360, 4]])'
+text: '{{t[2] == 2 ? "La moitié" : t[2] == 3 ? "Le tiers" : "Le quart"}} {{t[0]}} mesure combien de degrés ?'
+answer: '{{t[1] / t[2]}}'
+explanation: 'L''angle de départ mesure ${{t[1]}}^\circ$. On le divise par ${{t[2]}}$ : ${{t[1]}}^\circ \div {{t[2]}} = {{t[1] / t[2]}}^\circ$.'

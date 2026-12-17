@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Pour préparer une boisson, on mélange $2$ verres de sirop et $5$ verres d'eau. On souhaite obtenir $28$ verres de cette même boisson. Combien faut-il de verres d'eau ?
 answer: '20'
-explanation: On obtient $7$ verres avec la recette initiale. Comme $28 = 4\times 7$, il faut $4\times 5 = 20$ verres d'eau.
+explanation: 'La recette donne $2 + 5 = 7$ verres de boisson. Or, $28 = 4 \times 7$ : il faut donc multiplier la recette par $4$, soit $4 \times 5 = 20$ verres d''eau.'

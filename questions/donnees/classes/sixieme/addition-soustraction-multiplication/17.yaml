@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Multiplier un nombre par $0{,}1$ revient à le diviser par $10$.
 answer: true
-explanation: En effet, $0{,}1 = \frac{1}{10}$. Par exemple, $46\times 0{,}1 = 46\div 10 = 4{,}6$.
+explanation: 'On a $0{,}1 = \frac{1}{10}$ : multiplier par $0{,}1$, c''est prendre le dixième d''un nombre, donc le diviser par $10$. Par exemple, $46 \times 0{,}1 = 46 \div 10 = 4{,}6$. L''affirmation est donc vraie.'

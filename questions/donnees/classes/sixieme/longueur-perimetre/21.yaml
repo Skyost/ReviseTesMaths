@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $L+l+L+l = 2(L+l) = 2L+2l$. Le produit $L\times l$ donne l'aire du rectangle.
+explanation: 'Le périmètre d''un rectangle vaut $L + l + L + l$, c''est-à-dire $2(L + l)$ ou $2L + 2l$. En revanche, $L \times l$ donne l''aire du rectangle, et $L + l$ son demi-périmètre.'

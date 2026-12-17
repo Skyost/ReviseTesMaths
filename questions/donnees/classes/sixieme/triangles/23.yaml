@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une hauteur passe toujours par le milieu du côté opposé.
 answer: false
-explanation: Elle est perpendiculaire à ce côté mais ne le coupe pas nécessairement en son milieu.
+explanation: 'Une hauteur est perpendiculaire au côté opposé, mais elle ne le coupe pas forcément en son milieu (c''est la médiatrice qui passe par le milieu). L''affirmation est donc fausse.'

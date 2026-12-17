@@ -7,4 +7,4 @@ choices:
   - La parallèle à $(d)$ passant par $A$
 answers:
   - 1
-explanation: Les points $A$ et $A'$ se superposent par pliage suivant $(d)$. Le pli coupe donc $[AA']$ perpendiculairement en son milieu.
+explanation: 'Les points $A$ et $A''$ se superposent par pliage le long de $(d)$ : le pli coupe donc $[AA'']$ perpendiculairement en son milieu. La médiatrice de $[AA'']$ est donc $(d)$.'

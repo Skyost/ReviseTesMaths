@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Deux boules identiques équilibrent une masse de $90$ g. Donner la masse d'une boule en g.
-answer: '45'
-explanation: Les deux boules ont la même masse. On divise donc la masse totale par $2$. On obtient $90\div 2 = 45$ g.
+variables:
+  n: '5 * randint(5, 30)'
+text: 'Deux boules identiques équilibrent une masse de ${{2 * n}}$ g. Donner la masse d''une boule, en g.'
+answer: '{{n}}'
+explanation: 'Les deux boules ont la même masse : on partage donc la masse totale en deux. Alors ${{2 * n}} \div 2 = {{n}}$ : une boule pèse ${{n}}$ g.'

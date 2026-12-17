@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Deux cases identiques représentent le même nombre. Leur somme vaut $34$. Quelle est la valeur d'une case ?
-answer: '17'
-explanation: On partage $34$ en deux parts égales. Chaque case vaut donc $34\div 2 = 17$.
+variables:
+  n: 'randint(11, 45)'
+text: 'Deux cases identiques représentent le même nombre. Leur somme vaut ${{2 * n}}$. Quelle est la valeur d''une case ?'
+answer: '{{n}}'
+explanation: 'On partage ${{2 * n}}$ en deux parts égales : ${{2 * n}} \div 2 = {{n}}$. Chaque case vaut donc ${{n}}$.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Diviser par $100$ revient à multiplier par $0{,}01$ ou à diviser deux fois par $10$. Dans les deux cas, on obtient $0{,}84$.
+explanation: 'On a $84 \div 100 = 0{,}84$. Or, diviser par $100$ revient à multiplier par $0{,}01$ ou à diviser deux fois par $10$ : $84 \times 0{,}01 = 0{,}84$ et $8{,}4 \div 10 = 0{,}84$. Les deux autres calculs donnent $8{,}4$ et $8\,400$.'

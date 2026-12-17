@@ -7,4 +7,4 @@ choices:
   - $200$
 answers:
   - 1
-explanation: On a vendu environ $9\,000+9\,000 = 18\,000$ billets. Il reste donc environ $2\,000$ places.
+explanation: 'On a vendu environ $9\,000 + 9\,000 = 18\,000$ billets. Il reste donc environ $20\,000 - 18\,000 = 2\,000$ places.'

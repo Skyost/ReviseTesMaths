@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien le nombre $45\,602$ possède-t-il de centaines ?
 answer: '456'
-explanation: On a $45\,602 = 456\times 100+2$. Il y a donc $456$ centaines entières.
+explanation: 'On a $45\,602 = 456 \times 100 + 2$. Le nombre possède donc $456$ centaines.'

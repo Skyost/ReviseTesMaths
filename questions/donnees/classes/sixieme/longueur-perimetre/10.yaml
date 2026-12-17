@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: Un point $P$ appartient à la médiatrice de $[CD]$. On a $PC={{a}}$ cm. Combien vaut $PD$ en cm ?
 answer: '{{a}}'
-explanation: Tout point de la médiatrice de $[CD]$ est à égale distance de $C$ et de $D$. On a donc $PD = PC = {{a}}$ cm.
+explanation: 'Tout point de la médiatrice de $[CD]$ est à égale distance de $C$ et de $D$. Donc $PD = PC = {{a}}$ cm.'

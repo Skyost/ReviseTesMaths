@@ -10,4 +10,4 @@ text: |-
 
   Combien d'élèves pratiquent la danse en tout ?
 answer: '16'
-explanation: On additionne les deux nombres de la colonne « Danse ». On obtient $7+9 = 16$ élèves.
+explanation: 'On additionne les deux nombres de la colonne « Danse » : $7 + 9 = 16$. Il y a donc $16$ élèves qui pratiquent la danse.'

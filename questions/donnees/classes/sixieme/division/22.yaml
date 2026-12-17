@@ -3,4 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $45{,}6\div 10$.
 decimalOnly: true
 answer: 4,56
-explanation: Le chiffre des unités devient le chiffre des dixièmes. Le $5$ de $45{,}6$ est donc le chiffre des dixièmes du quotient.
+explanation: 'Diviser par $10$ revient à décaler la virgule d''un rang vers la gauche : chaque chiffre prend une valeur dix fois plus petite. Donc $45{,}6 \div 10 = 4{,}56$.'

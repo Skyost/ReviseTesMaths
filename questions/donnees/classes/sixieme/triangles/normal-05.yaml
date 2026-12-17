@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Le triangle $ABC$ est équilatéral. On trace la bissectrice de $\widehat{BAC}$. Elle coupe $[BC]$ en $I$. Calculer la mesure de $\widehat{BAI}$ en degrés.
 answer: '30'
-explanation: L'angle en $A$ mesure $60^\circ$. Sa bissectrice le partage en deux angles de $30^\circ$.
+explanation: 'Le triangle est équilatéral, donc $\widehat{BAC} = 60^\circ$. Sa bissectrice le partage en deux angles égaux : $\widehat{BAI} = 60^\circ \div 2 = 30^\circ$.'

@@ -1,6 +1,11 @@
 category: quick
 type: input
-text: Donner l'écriture décimale du quotient $7{,}2\div 3$.
 decimalOnly: true
-answer: 2,4
-explanation: On partage $72$ dixièmes en trois parts égales. Chaque part vaut $24$ dixièmes, soit $2{,}4$.
+variables:
+  a: 'randint(2, 5)'
+  q: 'randint(11, 29)'
+conditions:
+  - 'q % 10 != 0'
+text: 'Donner l''écriture décimale du quotient ${{a * q / 10}} \div {{a}}$.'
+answer: '{{q / 10}}'
+explanation: 'On a ${{a * q / 10}} = {{a * q}}$ dixièmes. On partage ces dixièmes en ${{a}}$ parts égales : ${{a * q}} \div {{a}} = {{q}}$. Donc ${{a * q / 10}} \div {{a}} = {{q}}$ dixièmes $= {{q / 10}}$.'

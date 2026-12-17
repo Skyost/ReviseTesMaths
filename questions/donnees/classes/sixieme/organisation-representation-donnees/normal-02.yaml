@@ -16,4 +16,4 @@ choices:
   - Jules
 answers:
   - 1
-explanation: Lisa a lu $10$ livres, Mehdi $9$ et Jules $8$. C'est donc Lisa qui a lu le plus de livres.
+explanation: 'On calcule le total de chaque élève : Lisa a lu $4 + 6 = 10$ livres, Mehdi $7 + 2 = 9$ et Jules $5 + 3 = 8$. C''est donc Lisa qui a lu le plus de livres.'

@@ -7,4 +7,4 @@ choices:
   - Les deux couleurs ont la même probabilité.
 answers:
   - 1
-explanation: On a $6$ chances sur $10$ de tirer une bille jaune et $4$ chances sur $10$ de tirer une bille rouge.
+explanation: 'On a $6$ chances sur $10$ de tirer une bille jaune, contre $4$ chances sur $10$ pour une rouge. On a donc plus de chances d''obtenir une bille jaune.'

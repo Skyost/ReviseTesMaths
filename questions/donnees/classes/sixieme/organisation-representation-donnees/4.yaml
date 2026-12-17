@@ -12,4 +12,4 @@ choices:
   - Le nombre total d'élèves
 answers:
   - 1
-explanation: Le nombre $9$ est situé dans la colonne « Foot » et sur la ligne « Élèves ».
+explanation: 'Le nombre $9$ se trouve dans la colonne « Foot » et sur la ligne « Élèves ». Il représente donc le nombre d''élèves qui préfèrent le foot.'

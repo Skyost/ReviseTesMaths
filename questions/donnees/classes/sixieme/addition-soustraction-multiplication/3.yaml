@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Dans le calcul $15{,}6-4{,}2 = 11{,}4$, quelle est la différence ?
 answer: 11,4
-explanation: La différence est le résultat de la soustraction. Les nombres $15{,}6$ et $4{,}2$ en sont les termes.
+explanation: 'La différence est le résultat d''une soustraction. Ici, $15{,}6$ et $4{,}2$ sont les termes, et la différence vaut donc $11{,}4$.'

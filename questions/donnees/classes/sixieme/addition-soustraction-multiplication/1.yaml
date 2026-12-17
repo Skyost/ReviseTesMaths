@@ -8,4 +8,4 @@ choices:
   - multiplication
 answers:
   - 1
-explanation: Par exemple, dans $4+6 = 10$, les termes sont $4$ et $6$ et la somme est $10$.
+explanation: 'Dans l''égalité $4 + 6 = 10$, les nombres $4$ et $6$ sont les termes de l''addition, et $10$ en est le résultat : c''est la somme de $4$ et de $6$.'

@@ -1,5 +1,11 @@
 category: quick
-type: input
-text: On paie $5$ € pour $2$ kg de poires. Combien coûtent $4$ kg de ces poires en euros ?
-answer: '10'
-explanation: On achète deux fois plus de poires. On paie donc deux fois plus cher, soit $2\times 5 = 10$ €.
+type: fields
+variables:
+  p: 'randint(2, 6)'
+  a: 'randint(2, 4)'
+  b: 'randint(2, 4)'
+text: 'Le prix des poires est proportionnel à leur masse. Compléter le tableau.'
+fields:
+  - ['Masse (kg)', '$1$', '${{a}}$', '${{a * b}}$']
+  - ['Prix (€)', '${{p}}$', '[[{{a * p}}]]', '[[{{a * b * p}}]]']
+explanation: 'On multiplie chaque masse par le prix d''un kilogramme, ${{p}}$ € : ${{a}} \times {{p}} = {{a * p}}$ et ${{a * b}} \times {{p}} = {{a * b * p}}$. Les prix sont donc ${{a * p}}$ € et ${{a * b * p}}$ €.'

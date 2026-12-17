@@ -5,4 +5,4 @@ variables:
   b: randint(4, 10)
 text: On empile ${{a}}$ couches de ${{b}}$ petits cubes de $1$ cm³ chacun. Donner le volume obtenu en cm³.
 answer: '{{a*b}}'
-explanation: Chaque couche a un volume de ${{b}}$ cm³. Le volume total vaut donc ${{a}}\times {{b}} = {{a*b}}$ cm³.
+explanation: 'Chaque couche contient ${{b}}$ cubes de $1$ cm³, soit ${{b}}$ cm³. Le volume total vaut donc ${{a}} \times {{b}} = {{a*b}}$ cm³.'

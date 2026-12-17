@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Donner le reste de la division euclidienne de $38$ par $5$.
-answer: '3'
-explanation: On a $38 = 5\times 7+3$ et $3<5$. Le reste est donc $3$.
+variables:
+  b: 'randint(3, 9)'
+  q: 'randint(4, 12)'
+  r: 'randint(1, b - 1)'
+text: 'Donner le reste de la division euclidienne de ${{b * q + r}}$ par ${{b}}$.'
+answer: '{{r}}'
+explanation: 'On a ${{b * q + r}} = {{b}} \times {{q}} + {{r}}$, avec ${{r}} < {{b}}$. Le reste vaut donc ${{r}}$.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Convertir $2$ min $30$ s en secondes.
-answer: '150'
-explanation: Deux minutes correspondent à $2\times 60 = 120$ secondes. On ajoute $30$ secondes et on obtient $150$ secondes.
+variables:
+  m: 'randint(2, 9)'
+  s: '5 * randint(1, 11)'
+text: 'Convertir ${{m}}$ min ${{s}}$ s en secondes.'
+answer: '{{60 * m + s}}'
+explanation: 'Une minute dure $60$ s, donc ${{m}}$ min $= {{m}} \times 60 = {{60 * m}}$ s. Alors ${{m}}$ min ${{s}}$ s $= {{60 * m}} + {{s}} = {{60 * m + s}}$ s.'

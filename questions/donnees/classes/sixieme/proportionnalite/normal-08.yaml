@@ -2,4 +2,4 @@ category: normal
 type: input
 text: La longueur d'une pièce est de $4{,}5$ m. On souhaite la représenter sur un plan à l'échelle $\frac{1}{50}$. Quelle longueur doit-on tracer, en cm ?
 answer: '9'
-explanation: On a $4{,}5$ m $= 450$ cm. La longueur sur le plan est donc $450\div 50 = 9$ cm.
+explanation: 'On convertit : $4{,}5$ m $= 450$ cm. À l''échelle $\frac{1}{50}$, la longueur sur le plan est $50$ fois plus petite : $450 \div 50 = 9$ cm.'

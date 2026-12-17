@@ -7,4 +7,4 @@ choices:
   - Une issue défavorable
 answers:
   - 1
-explanation: Toutes les issues réalisent cet événement. Par exemple, on est certain d'obtenir moins de $7$ avec un dé classique.
+explanation: 'Un événement qui se réalise à chaque fois est un événement certain : toutes les issues le réalisent. Par exemple, on est certain d''obtenir moins de $7$ avec un dé classique.'

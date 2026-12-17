@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un jardin de $15$ m sur $10$ m est partagé en deux parcelles de même aire. On réserve $12$ m² de la première aux fleurs. Quelle aire reste-t-il dans cette parcelle, en m² ?
 answer: '63'
-explanation: Chaque parcelle a pour aire $15\times 10\div 2 = 75$ m². Il reste donc $75-12 = 63$ m².
+explanation: 'Le jardin a pour aire $15 \times 10 = 150$ m², donc chaque parcelle mesure $150 \div 2 = 75$ m². Il reste alors $75 - 12 = 63$ m² dans la première parcelle.'

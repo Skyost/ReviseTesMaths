@@ -5,4 +5,4 @@ associations:
   $1$ dm: $10$ cm
   $1$ m: $100$ cm
   $1$ cm: $10$ mm
-explanation: Le décimètre est le dixième du mètre, le centimètre en est le centième et le millimètre le millième.
+explanation: 'On a $1$ m $= 10$ dm $= 100$ cm $= 1\,000$ mm. Ainsi : $1$ dm $= 10$ cm, $1$ m $= 100$ cm et $1$ cm $= 10$ mm.'

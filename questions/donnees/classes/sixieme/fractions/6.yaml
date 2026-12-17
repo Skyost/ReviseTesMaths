@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le dénominateur d'une fraction peut être nul.
 answer: false
-explanation: On ne peut pas diviser par zéro.
+explanation: 'Le dénominateur indique le diviseur. Or, on ne peut pas diviser par zéro : le dénominateur ne peut donc pas être nul. L''affirmation est fausse.'

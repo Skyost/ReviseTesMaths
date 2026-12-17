@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un artisan travaille $2{,}75$ h le matin et $3$ h $20$ min l'après-midi. Donner sa durée de travail en minutes.
 answer: '365'
-explanation: Le matin, il travaille $2{,}75\times 60 = 165$ min. L'après-midi, il travaille $200$ min. On obtient $365$ min au total.
+explanation: 'Le matin, il travaille $2{,}75 \times 60 = 165$ min. L''après-midi, il travaille $3 \times 60 + 20 = 200$ min. Sa durée de travail vaut donc $165 + 200 = 365$ min.'

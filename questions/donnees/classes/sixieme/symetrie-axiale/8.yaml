@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Le point $A$ est à $3$ cm de l'axe. On note $A'$ son symétrique. Calculer $AA'$ en cm.
-answer: '6'
-explanation: L'axe coupe le segment $[AA']$ en son milieu. On a donc $AA' = 3+3 = 6$ cm.
+variables:
+  n: 'randint(11, 59)'
+text: 'Le point $A$ est à ${{n / 10}}$ cm de l''axe. On note $A''$ son symétrique. Calculer $AA''$, en cm.'
+answer: '{{n / 5}}'
+explanation: 'L''axe coupe le segment $[AA'']$ en son milieu. Donc $AA'' = 2 \times {{n / 10}} = {{n / 5}}$ cm.'

@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Calculer $2{,}5+3{,}7$.
-answer: 6,2
-explanation: On additionne $5$ dixièmes et $7$ dixièmes. On obtient une unité et deux dixièmes. Ainsi, $2{,}5+3{,}7 = 6{,}2$.
+variables:
+  p: 'randint(11, 49)'
+  q: 'randint(11, 49)'
+conditions:
+  - 'p % 10 + q % 10 >= 10'
+text: 'Calculer ${{p / 10}} + {{q / 10}}$.'
+answer: '{{(p + q) / 10}}'
+explanation: 'On additionne les unités, puis les dixièmes : ${{floor(p / 10)}} + {{floor(q / 10)}} = {{floor(p / 10) + floor(q / 10)}}$ et ${{p % 10}}$ dixièmes $+ {{q % 10}}$ dixièmes $= {{p % 10 + q % 10}}$ dixièmes, soit ${{(p % 10 + q % 10) / 10}}$. Donc ${{p / 10}} + {{q / 10}} = {{(p + q) / 10}}$.'

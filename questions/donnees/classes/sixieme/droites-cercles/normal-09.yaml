@@ -7,4 +7,4 @@ choices:
   - Ses diagonales sont nécessairement perpendiculaires.
 answers:
   - 1
-explanation: Comme les côtés opposés sont parallèles, on obtient trois autres angles droits. Le quadrilatère est donc un rectangle.
+explanation: 'Les côtés opposés d''un parallélogramme sont parallèles. Comme $(AB) \perp (BC)$, on obtient par parallélisme trois autres angles droits. Le parallélogramme $ABCD$ est donc un rectangle.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Deux angles sont supplémentaires. Donner la somme de leurs mesures en degrés.
 answer: '180'
-explanation: Deux angles supplémentaires ont pour somme un angle plat.
+explanation: 'Par définition, deux angles supplémentaires ont des mesures dont la somme vaut $180^\circ$, c''est-à-dire un angle plat.'

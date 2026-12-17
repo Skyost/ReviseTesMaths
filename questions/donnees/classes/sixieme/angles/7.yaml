@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner, en degrés, la mesure d'un angle droit.
 answer: '90'
-explanation: Un angle droit correspond à un quart de tour. Or, $360\div 4 = 90$.
+explanation: 'Un angle droit correspond à un quart de tour. Or, un tour complet mesure $360^\circ$, et $360 \div 4 = 90$. Un angle droit mesure donc $90^\circ$.'

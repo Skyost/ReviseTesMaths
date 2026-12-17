@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Livres | 12 | 18 | 15 |
 answer: '18'
-explanation: On repère la colonne « Mar. » puis on lit le nombre situé sur la ligne « Livres ».
+explanation: 'On repère la colonne « Mar. », puis on lit le nombre situé sur la ligne « Livres ». On a donc emprunté $18$ livres mardi.'

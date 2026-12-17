@@ -7,4 +7,4 @@ choices:
   - On ne peut pas savoir.
 answers:
   - 1
-explanation: Si deux droites sont parallèles, alors toute droite perpendiculaire à l'une est perpendiculaire à l'autre.
+explanation: 'On sait que $(d'') \parallel (d'''')$. Or, si deux droites sont parallèles, toute droite perpendiculaire à l''une est perpendiculaire à l''autre. Comme $(d) \perp (d'')$, on a donc $(d) \perp (d'''')$.'

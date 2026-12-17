@@ -8,4 +8,4 @@ choices:
   - fréquence
 answers:
   - 1
-explanation: Par exemple, lors du lancer d'une pièce, « obtenir pile » est l'une des deux issues.
+explanation: 'Chaque résultat possible d''une expérience aléatoire est une issue. Par exemple, lors du lancer d''une pièce, « obtenir pile » est l''une des deux issues.'

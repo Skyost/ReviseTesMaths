@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: On ne change pas une fraction en ajoutant $2$ à son numérateur et à son dénominateur.
 answer: false
-explanation: Par exemple, $\frac{1}{2}\ne \frac{3}{4}$.
+explanation: 'Un contre-exemple suffit : en ajoutant $2$ au numérateur et au dénominateur de $\frac{1}{2}$, on obtient $\frac{3}{4}$. Or, $\frac{1}{2} \neq \frac{3}{4}$. L''affirmation est donc fausse.'

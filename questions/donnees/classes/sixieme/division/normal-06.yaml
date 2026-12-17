@@ -7,4 +7,4 @@ choices:
   - Les deux reviennent au même prix.
 answers:
   - 1
-explanation: Un yaourt coûte $3{,}60\div 8 = 0{,}45$ € dans le premier paquet et $2{,}82\div 6 = 0{,}47$ € dans le second.
+explanation: 'On calcule le prix d''un yaourt dans chaque paquet : $3{,}60 \div 8 = 0{,}45$ € et $2{,}82 \div 6 = 0{,}47$ €. Le paquet de $8$ yaourts est donc le plus avantageux.'

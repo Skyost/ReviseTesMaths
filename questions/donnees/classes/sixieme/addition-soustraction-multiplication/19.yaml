@@ -5,4 +5,4 @@ variables:
   b: randint(11, 15)
 text: Donner le produit de ${{a}}$ par ${{b}}$.
 answer: '{{a*b}}'
-explanation: Le produit est le résultat d'une multiplication. On a ${{a}}\times {{b}} = {{a*b}}$.
+explanation: 'Le produit est le résultat d''une multiplication : ${{a}} \times {{b}} = {{a*b}}$.'

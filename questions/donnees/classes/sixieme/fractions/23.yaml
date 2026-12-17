@@ -1,10 +1,11 @@
 category: quick
-type: choice
-text: Calculer $\frac{7}{9}-\frac{5}{9}$.
-choices:
-  - $\frac{2}{9}$
-  - $\frac{2}{18}$
-  - $\frac{12}{9}$
-answers:
-  - 1
-explanation: Les deux fractions ont le même dénominateur. On soustrait leurs numérateurs et on conserve le dénominateur $9$.
+type: expression
+variables:
+  d: 'choice([7, 11, 13])'
+  a: 'randint(5, 10)'
+  b: 'randint(1, 4)'
+conditions:
+  - 'a < d'
+text: 'Calculer $\frac{ {{a}} }{ {{d}} } - \frac{ {{b}} }{ {{d}} }$.'
+answer: '{{a - b}}/{{d}}'
+explanation: 'Les deux fractions ont le même dénominateur : on soustrait les numérateurs et on conserve le dénominateur. Alors $\frac{ {{a}} }{ {{d}} } - \frac{ {{b}} }{ {{d}} } = \frac{ {{a - b}} }{ {{d}} }$.'

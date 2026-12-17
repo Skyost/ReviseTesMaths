@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $5{,}08 = 5{,}8$.
 answer: false
-explanation: On a $5{,}08<5{,}80$.
+explanation: 'Dans $5{,}08$, le chiffre des dixièmes est $0$, alors que dans $5{,}8$, il vaut $8$. Donc $5{,}08 < 5{,}8$ : l''affirmation est fausse.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Trois boîtes identiques et une masse de $50$ g équilibrent une masse de $410$ g. Quelle est la masse d'une boîte en g ?
 answer: '120'
-explanation: Les trois boîtes pèsent $410-50 = 360$ g. Une boîte pèse donc $360\div 3 = 120$ g.
+explanation: 'On retire $50$ g sur chaque plateau : les trois boîtes pèsent alors $410 - 50 = 360$ g. Une boîte pèse donc $360 \div 3 = 120$ g.'

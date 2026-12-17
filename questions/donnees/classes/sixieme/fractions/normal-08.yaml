@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Yanis a parcouru $12$ km, soit les trois quarts de son trajet. Quelle est la longueur totale de son trajet, en km ?
 answer: '16'
-explanation: Trois quarts correspondent à $12$ km. Un quart correspond donc à $12\div 3 = 4$ km. Le trajet mesure $4\times 4 = 16$ km.
+explanation: 'Les trois quarts du trajet valent $12$ km : un quart vaut donc $12 \div 3 = 4$ km. Le trajet entier mesure $4 \times 4 = 16$ km.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une figure possède toujours au moins un axe de symétrie.
 answer: false
-explanation: Un triangle dont les trois côtés sont de longueurs différentes n'en possède pas.
+explanation: 'Un triangle dont les trois côtés ont des longueurs différentes ne possède aucun axe de symétrie. L''affirmation est donc fausse.'

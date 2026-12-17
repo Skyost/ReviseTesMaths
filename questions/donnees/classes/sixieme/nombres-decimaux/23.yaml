@@ -7,4 +7,4 @@ choices:
   - $7{,}02$
 answers:
   - 1
-explanation: On peut écrire $7{,}200<7{,}205<7{,}210$.
+explanation: 'On écrit les nombres avec trois chiffres après la virgule : $7{,}200 < 7{,}205 < 7{,}210$. On peut donc intercaler $7{,}205$.'

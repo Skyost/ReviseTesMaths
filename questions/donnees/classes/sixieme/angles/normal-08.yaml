@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une horloge indique $4$ h exactement. Quelle est, en degrés, la mesure du plus petit angle formé par les deux aiguilles ?
 answer: '120'
-explanation: Un tour complet est partagé en $12$ angles de $360^\circ \div 12 = 30^\circ$. Entre les graduations $12$ et $4$, il y a quatre intervalles, soit $120^\circ$.
+explanation: 'Le cadran est partagé en $12$ intervalles égaux de $360^\circ \div 12 = 30^\circ$. À $4$ h, il y a quatre intervalles entre les aiguilles : l''angle mesure donc $4 \times 30^\circ = 120^\circ$.'

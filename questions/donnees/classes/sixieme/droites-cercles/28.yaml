@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un carré est à la fois un rectangle et un losange.
 answer: true
-explanation: Un carré a quatre angles droits comme un rectangle et quatre côtés de même longueur comme un losange.
+explanation: 'Un carré a quatre angles droits, comme un rectangle, et quatre côtés de même longueur, comme un losange. L''affirmation est donc vraie.'

@@ -5,4 +5,4 @@ variables:
   b: randint(3, 9)
 text: Un ticket coûte ${{a}}$ €. Quel est le prix de ${{b}}$ tickets en euros ?
 answer: '{{a*b}}'
-explanation: On multiplie le prix d'un ticket par le nombre de tickets. On obtient ${{a}}\times {{b}} = {{a*b}}$ €.
+explanation: 'On multiplie le prix d''un ticket par le nombre de tickets : ${{a}} \times {{b}} = {{a*b}}$. Les ${{b}}$ tickets coûtent donc ${{a*b}}$ €.'

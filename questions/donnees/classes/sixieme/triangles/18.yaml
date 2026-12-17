@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Un triangle est rectangle et isocèle. Donner la mesure d'un de ses angles aigus en degrés.
 answer: '45'
-explanation: Les deux angles aigus ont la même mesure et la somme de leurs mesures vaut $90^\circ$. Chacun mesure donc $45^\circ$.
+explanation: 'Les deux angles aigus ont la même mesure (le triangle est isocèle) et leur somme vaut $90^\circ$ (il est rectangle). Chacun mesure donc $90^\circ \div 2 = 45^\circ$.'

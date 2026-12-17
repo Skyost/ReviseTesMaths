@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quelle est l'aire, en cm², d'un carré de côté $1$ cm ?
 answer: '1'
-explanation: Le cm² est, par définition, l'aire d'un carré de côté $1$ cm.
+explanation: 'Par définition, $1$ cm² est l''aire d''un carré de $1$ cm de côté. L''aire vaut donc $1$ cm².'

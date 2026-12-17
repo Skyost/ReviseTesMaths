@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Je suis un nombre décimal compris entre $4$ et $5$. Ma partie décimale vaut $\frac{3}{10}+\frac{8}{1000}$. Qui suis-je ?
 answer: 4,308
-explanation: On a $\frac{3}{10} = 0{,}3$ et $\frac{8}{1000} = 0{,}008$. Le nombre cherché est $4+0{,}3+0{,}008 = 4{,}308$.
+explanation: 'On a $\frac{3}{10} = 0{,}3$ et $\frac{8}{1000} = 0{,}008$, donc la partie décimale vaut $0{,}308$. Comme le nombre est compris entre $4$ et $5$, sa partie entière vaut $4$. Il s''agit donc de $4{,}308$.'

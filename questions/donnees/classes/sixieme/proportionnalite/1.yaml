@@ -7,4 +7,4 @@ choices:
   - Elle est divisée par $3$.
 answers:
   - 1
-explanation: Dans un tableau de proportionnalité, on peut multiplier les deux nombres d'une même colonne par un même nombre pour obtenir une nouvelle colonne.
+explanation: 'Si deux grandeurs sont proportionnelles, on obtient l''une en multipliant l''autre par un même nombre. Si l''une est multipliée par $3$, l''autre est donc aussi multipliée par $3$.'

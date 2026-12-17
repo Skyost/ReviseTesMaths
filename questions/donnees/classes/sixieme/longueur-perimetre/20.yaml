@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer le périmètre, en m, d'un rectangle de longueur $8$ m et de largeur $3$ m.
-answer: '22'
-explanation: On additionne deux longueurs et deux largeurs. On obtient $8+3+8+3 = 22$ m.
+variables:
+  a: 'randint(6, 15)'
+  b: 'randint(2, 5)'
+text: 'Calculer le périmètre, en m, d''un rectangle de longueur ${{a}}$ m et de largeur ${{b}}$ m.'
+answer: '{{2 * (a + b)}}'
+explanation: 'On additionne deux longueurs et deux largeurs : $2 \times ({{a}} + {{b}}) = 2 \times {{a + b}} = {{2 * (a + b)}}$. Le périmètre vaut donc ${{2 * (a + b)}}$ m.'

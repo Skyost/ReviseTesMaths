@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Le triangle $RST$ est isocèle en $R$. On a $\widehat{SRT} = 38^\circ$. Donner la mesure de $\widehat{RST}$ en degrés.
 answer: '71'
-explanation: Les angles à la base ont la même mesure. On obtient $(180^\circ -38^\circ )\div 2 = 71^\circ$.
+explanation: 'Le triangle est isocèle en $R$ : ses angles à la base, en $S$ et en $T$, ont la même mesure. Alors $\widehat{RST} = (180^\circ - 38^\circ) \div 2 = 142^\circ \div 2 = 71^\circ$.'

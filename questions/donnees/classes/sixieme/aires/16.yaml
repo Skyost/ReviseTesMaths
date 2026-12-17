@@ -5,4 +5,4 @@ variables:
   b: a*randint(3, 5)
 text: Un rectangle a pour longueur ${{a}}$ m et pour aire ${{b}}$ m². Donner sa largeur en m.
 answer: '{{b/a}}'
-explanation: On cherche le nombre qui, multiplié par ${{a}}$, donne ${{b}}$. La largeur vaut donc ${{b}}\div {{a}} = {{b/a}}$ m.
+explanation: 'On a $\text{aire} = \text{longueur} \times \text{largeur}$, donc la largeur s''obtient par une division : ${{b}} \div {{a}} = {{b/a}}$. Le rectangle a donc une largeur de ${{b/a}}$ m.'

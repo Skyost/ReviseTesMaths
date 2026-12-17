@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une boîte contient $12$ crayons. Jules en achète $8$ boîtes et distribue $3$ crayons à chacun de ses $27$ camarades. Combien lui en reste-t-il ?
 answer: '15'
-explanation: Jules a acheté $8\times 12 = 96$ crayons. Il en distribue $27\times 3 = 81$. Il lui en reste $96-81 = 15$.
+explanation: 'Jules achète $8 \times 12 = 96$ crayons et en distribue $27 \times 3 = 81$. Il lui en reste donc $96 - 81 = 15$.'

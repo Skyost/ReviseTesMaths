@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Dans un triangle rectangle, quelle est la somme des mesures des deux angles aigus, en degrés ?
 answer: '90'
-explanation: L'angle droit mesure $90^\circ$. Il reste donc $180^\circ -90^\circ  = 90^\circ$ pour les deux autres angles.
+explanation: 'L''angle droit mesure $90^\circ$. Les deux angles aigus ont donc pour somme $180^\circ - 90^\circ = 90^\circ$.'

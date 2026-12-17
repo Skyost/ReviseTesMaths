@@ -5,4 +5,4 @@ figure:
   file: trapeze.svg
   description: Les deux côtés horizontaux du trapèze mesurent sept carreaux et trois carreaux. Ils sont distants de quatre carreaux. La petite base est centrée sous la grande.
 answer: '80'
-explanation: Au centre, le rectangle recouvre $3\times 4 = 12$ carreaux. En réunissant les deux triangles des côtés, on obtient un rectangle de $2\times 4 = 8$ carreaux. On a donc $20$ carreaux de $2\times 2 = 4$ cm² chacun, soit $80$ cm².
+explanation: 'On découpe la figure : au centre, un rectangle de $3 \times 4 = 12$ carreaux ; sur les côtés, deux triangles qui, réunis, forment un rectangle de $2 \times 4 = 8$ carreaux. La figure recouvre donc $20$ carreaux. Or, chaque carreau a une aire de $2 \times 2 = 4$ cm². L''aire vaut donc $20 \times 4 = 80$ cm².'

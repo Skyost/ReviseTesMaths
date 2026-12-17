@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est, en cm, le rayon d'un cercle de diamètre $7$ cm ?
-answer: 3,5
-explanation: Le rayon est égal à la moitié du diamètre. Or, $7\div 2 = 3{,}5$.
+variables:
+  d: 'randint(5, 25)'
+text: 'Quel est, en cm, le rayon d''un cercle de diamètre ${{d}}$ cm ?'
+answer: '{{d / 2}}'
+explanation: 'Le rayon est la moitié du diamètre : ${{d}} \div 2 = {{d / 2}}$. Le rayon vaut donc ${{d / 2}}$ cm.'

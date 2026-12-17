@@ -7,4 +7,4 @@ choices:
   - $0{,}090<0{,}125$
 answers:
   - 1
-explanation: On ne change pas la valeur du nombre en ajoutant des zéros à droite de sa partie décimale. On compare donc $900$ millièmes et $125$ millièmes.
+explanation: 'On ne compare pas les parties décimales comme des entiers. On écrit les deux nombres avec le même nombre de décimales : $0{,}9 = 0{,}900$. Alors $900$ millièmes $> 125$ millièmes, donc $0{,}900 > 0{,}125$.'

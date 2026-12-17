@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de hauteurs possède un triangle ?
 answer: '3'
-explanation: On peut tracer une hauteur issue de chacun des trois sommets du triangle.
+explanation: 'On peut tracer une hauteur issue de chacun des trois sommets. Un triangle possède donc $3$ hauteurs.'

@@ -6,4 +6,4 @@ choices:
   - Les abscisses
 answers:
   - 1
-explanation: L'ordonnée donne la position du point en hauteur. On la lit en se déplaçant horizontalement jusqu'à l'axe vertical.
+explanation: 'Sur l''axe vertical, on lit les ordonnées : l''ordonnée donne la position du point en hauteur.'

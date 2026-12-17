@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On replie une feuille suivant une droite $(d)$. Les points $A$ et $B$ se superposent, de même que les points $C$ et $D$. On a $AC = 42$ mm. Calculer $BD$ en cm.
 answer: 4,2
-explanation: Le segment $[BD]$ est le symétrique de $[AC]$. On a $BD = AC = 42$ mm, soit $4{,}2$ cm.
+explanation: 'Le segment $[BD]$ est le symétrique de $[AC]$, et la symétrie conserve les longueurs. Donc $BD = AC = 42$ mm, soit $4{,}2$ cm.'

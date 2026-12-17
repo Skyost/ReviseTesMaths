@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Quel nombre doit-on ajouter à $875$ pour obtenir $1\,000$ ?
-answer: '125'
-explanation: De $875$ à $900$, il manque $25$. De $900$ à $1\,000$, il manque $100$. On ajoute donc $25+100 = 125$.
+variables:
+  n: '5 * randint(101, 195)'
+conditions:
+  - 'n % 100 != 0'
+text: 'Quel nombre doit-on ajouter à ${{n}}$ pour obtenir $1\,000$ ?'
+answer: '{{1000 - n}}'
+explanation: 'On complète jusqu''à la centaine suivante, puis jusqu''à $1\,000$ : de ${{n}}$ à ${{100 * ceil(n / 100)}}$, il manque ${{100 * ceil(n / 100) - n}}$ ; de ${{100 * ceil(n / 100)}}$ à $1\,000$, il manque ${{1000 - 100 * ceil(n / 100)}}$. Il faut donc ajouter ${{100 * ceil(n / 100) - n}} + {{1000 - 100 * ceil(n / 100)}} = {{1000 - n}}$.'

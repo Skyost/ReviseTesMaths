@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est le reste de la division euclidienne d'un multiple de $9$ par $9$ ?
 answer: '0'
-explanation: Un multiple de $9$ s'écrit comme le produit de $9$ par un entier. La division tombe donc juste.
+explanation: 'Un multiple de $9$ s''écrit $9 \times k$, où $k$ est un entier : la division tombe juste. Le reste vaut donc $0$.'

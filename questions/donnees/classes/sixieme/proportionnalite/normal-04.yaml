@@ -7,4 +7,4 @@ choices:
   - Le prix augmente à chaque séance.
 answers:
   - 1
-explanation: Si le prix était proportionnel, deux séances reviendraient à $2\times 14 = 28$ €. Or elles reviennent à $10+2\times 4 = 18$ €.
+explanation: 'Une séance revient à $10 + 4 = 14$ € et deux séances à $10 + 2 \times 4 = 18$ €. Si le prix était proportionnel, deux séances coûteraient $2 \times 14 = 28$ €. Le prix n''est donc pas proportionnel au nombre de séances.'

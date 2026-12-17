@@ -12,4 +12,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a colorié $5$ carrés sur $10$. C'est la moitié du rectangle, donc $\frac{5}{10} = \frac{1}{2}$.
+explanation: 'On a colorié $4 + 1 = 5$ carrés sur $10$, soit $\frac{5}{10}$ du rectangle. C''est la moitié du rectangle, donc $\frac{5}{10} = \frac{1}{2}$.'

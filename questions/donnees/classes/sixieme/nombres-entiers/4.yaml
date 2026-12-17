@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Écrire en chiffres le nombre deux-millions-trente-mille.
 answer: '2030000'
-explanation: On a $2\,000\,000+30\,000 = 2\,030\,000$.
+explanation: 'On a $2\,000\,000 + 30\,000 = 2\,030\,000$. Le nombre s''écrit donc $2\,030\,000$.'

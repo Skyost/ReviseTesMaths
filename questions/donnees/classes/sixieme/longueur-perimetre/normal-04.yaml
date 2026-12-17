@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On juxtapose deux carrés de côté $5$ cm de façon à obtenir un rectangle. Calculer le périmètre du rectangle en cm.
 answer: '30'
-explanation: Le côté commun aux deux carrés ne fait pas partie du contour. Le rectangle mesure $10$ cm sur $5$ cm, d'où un périmètre de $30$ cm.
+explanation: 'En juxtaposant les deux carrés, on obtient un rectangle de $10$ cm sur $5$ cm (le côté commun ne fait plus partie du contour). Son périmètre vaut donc $2 \times (10 + 5) = 30$ cm.'

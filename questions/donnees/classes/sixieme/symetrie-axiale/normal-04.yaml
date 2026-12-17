@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un point $A$ est situé à $3$ carreaux au-dessus d'un axe horizontal. En partant de $A$, on descend de $3$ carreaux pour placer $A'$. Combien de carreaux faut-il encore descendre pour obtenir le symétrique de $A$ ?
 answer: '3'
-explanation: On est arrivé sur l'axe. Il faut reporter la même distance de l'autre côté, soit encore $3$ carreaux.
+explanation: 'Après avoir descendu $3$ carreaux, on est sur l''axe. Il faut reporter la même distance de l''autre côté : il faut donc encore descendre de $3$ carreaux.'

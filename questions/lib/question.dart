@@ -560,7 +560,7 @@ class FieldsQuestion extends ChapterQuestion {
       String before = cell.substring(start, match.start);
       math ^= RegExp(r'(?<!\\)\$').allMatches(before).length.isOdd;
       addText(reopen + before + (math ? r'$' : ''));
-      segments.add((text: '', answer: match[1]!.trim()));
+      segments.add((text: '', answer: match[1]!.replaceAll(r'\,', '').trim()));
       reopen = math ? r'$' : '';
       start = match.end;
     }

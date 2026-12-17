@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un livre est numéroté de la page $1$ à la page $120$. Combien de chiffres a-t-on utilisés pour numéroter toutes les pages ?
 answer: '252'
-explanation: Il y a $9$ numéros à un chiffre, $90$ à deux chiffres et $21$ à trois chiffres. On a donc utilisé $9+90\times 2+21\times 3 = 252$ chiffres.
+explanation: 'Les pages $1$ à $9$ utilisent $9$ chiffres, les pages $10$ à $99$ en utilisent $90 \times 2 = 180$, et les pages $100$ à $120$ en utilisent $21 \times 3 = 63$. On a donc utilisé $9 + 180 + 63 = 252$ chiffres.'

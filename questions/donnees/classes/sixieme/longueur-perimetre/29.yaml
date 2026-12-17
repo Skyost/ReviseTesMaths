@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est, en cm, le diamètre d'un cercle de périmètre $8\pi$ cm ?
 answer: '8'
-explanation: On a $P = \pi \times d$. Ici, $P = \pi \times 8$ cm. On en déduit que $d = 8$ cm.
+explanation: 'On a $P = \pi \times d$ et $P = 8\pi = \pi \times 8$. Donc $d = 8$ cm.'

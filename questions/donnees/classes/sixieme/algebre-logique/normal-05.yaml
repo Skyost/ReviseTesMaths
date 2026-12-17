@@ -6,4 +6,4 @@ variables:
   c: a*randint(4, 12)+b
 text: Je choisis un nombre, je le multiplie par ${{a}}$, puis j'ajoute ${{b}}$. J'obtiens ${{c}}$. Quel nombre ai-je choisi ?
 answer: '{{(c-b)/a}}'
-explanation: On effectue les opérations en sens inverse. On calcule ${{c}}-{{b}} = {{c-b}}$, puis ${{c-b}}\div {{a}} = {{(c-b)/a}}$.
+explanation: 'On effectue les opérations inverses, dans l''ordre inverse : ${{c}} - {{b}} = {{c-b}}$, puis ${{c-b}} \div {{a}} = {{(c-b)/a}}$. Le nombre choisi est donc ${{(c-b)/a}}$.'

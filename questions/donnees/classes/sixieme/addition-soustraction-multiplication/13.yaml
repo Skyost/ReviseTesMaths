@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Calculer $2{,}5\times 4$.
 answer: '10'
-explanation: On peut doubler deux fois $2{,}5$. Son double est $5$ et le double de $5$ est $10$.
+explanation: 'On peut doubler deux fois le nombre $2{,}5$, car $4 = 2 \times 2$ : le double de $2{,}5$ est $5$, et le double de $5$ est $10$. Donc $2{,}5 \times 4 = 10$.'

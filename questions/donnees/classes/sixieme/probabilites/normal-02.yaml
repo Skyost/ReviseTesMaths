@@ -7,4 +7,4 @@ choices:
   - $\frac{4}{6}$
 answers:
   - 1
-explanation: Il y a deux A et un E. On a donc trois issues favorables sur six, soit une probabilité de $\frac{3}{6} = \frac{1}{2}$.
+explanation: 'Le mot BANANE contient trois voyelles : deux A et un E. Il y a donc $3$ issues favorables sur $6$, soit une probabilité de $\frac{3}{6} = \frac{1}{2}$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Dans un diagramme circulaire, deux secteurs de même angle représentent des effectifs égaux.
 answer: true
-explanation: L'angle de chaque secteur est proportionnel à l'effectif qu'il représente. À des angles égaux correspondent donc des effectifs égaux.
+explanation: 'L''angle de chaque secteur est proportionnel à l''effectif qu''il représente. Deux secteurs de même angle représentent donc des effectifs égaux : l''affirmation est vraie.'

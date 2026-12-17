@@ -4,4 +4,4 @@ variables:
   a: randint(20, 150)
 text: Donner la mesure, en degrés, de l'angle supplémentaire d'un angle de ${{a}}^\circ$.
 answer: '{{180-a}}'
-explanation: La somme doit être égale à $180^\circ$. On calcule donc $180^\circ -{{a}}^\circ  = {{180-a}}^\circ$.
+explanation: 'Les deux mesures doivent avoir pour somme $180^\circ$. Alors : $180^\circ - {{a}}^\circ = {{180-a}}^\circ$.'

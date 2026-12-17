@@ -7,4 +7,4 @@ choices:
   - $7$ h $48$
 answers:
   - 1
-explanation: Emma souhaite arriver à $8$ h. Elle doit donc partir $22$ minutes plus tôt, soit à $7$ h $38$.
+explanation: 'Avec $5$ min d''avance, Emma veut arriver à $8$ h. Elle doit donc partir $22$ min plus tôt : $8$ h $- 22$ min $= 7$ h $38$.'

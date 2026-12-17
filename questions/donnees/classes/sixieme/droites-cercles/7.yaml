@@ -12,4 +12,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le point $B$ est situé entre $A$ et $C$. La demi-droite $[AB)$ se prolonge au-delà de $B$ et passe donc par $C$.
+explanation: 'Le point $B$ est situé entre $A$ et $C$, donc $B \in [AC]$. La demi-droite $[AB)$ se prolonge au-delà de $B$, donc $C \in [AB)$. En revanche, $A$ n''est pas entre $B$ et $C$, et $D$ n''est pas sur la droite $(AB)$.'

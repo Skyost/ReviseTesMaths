@@ -4,4 +4,4 @@ variables:
   a: randint(15, 95)
 text: Calculer $100$ % de ${{a}}$.
 answer: '{{a}}'
-explanation: Prendre $100$ % d'une quantité, c'est en prendre la totalité. On retrouve donc ${{a}}$.
+explanation: 'Prendre $100$ % d''une quantité, c''est la prendre en totalité. On obtient donc ${{a}}$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si on prolonge les côtés d'un angle, alors sa mesure augmente.
 answer: false
-explanation: L'ouverture de l'angle ne change pas.
+explanation: 'La mesure d''un angle correspond à son ouverture, qui ne dépend pas de la longueur des côtés tracés. Prolonger les côtés ne change donc pas sa mesure : l''affirmation est fausse.'

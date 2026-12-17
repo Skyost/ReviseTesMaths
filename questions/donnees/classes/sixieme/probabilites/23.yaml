@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On choisit au hasard un entier de $1$ à $10$ inclus. Combien d'issues sont favorables à l'événement « obtenir un multiple de $3$ » ?
 answer: '3'
-explanation: Les multiples de $3$ compris entre $1$ et $10$ sont $3$, $6$ et $9$.
+explanation: 'Les multiples de $3$ compris entre $1$ et $10$ sont $3$, $6$ et $9$. Il y a donc $3$ issues favorables.'

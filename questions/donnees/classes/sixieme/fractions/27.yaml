@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer le tiers de $27$.
-answer: '9'
-explanation: Pour prendre le tiers d'une quantité, on la divise par $3$. Or, $27\div 3 = 9$.
+variables:
+  n: 'randint(4, 15)'
+text: 'Calculer le tiers de ${{3 * n}}$.'
+answer: '{{n}}'
+explanation: 'Pour prendre le tiers d''une quantité, on la divise par $3$ : ${{3 * n}} \div 3 = {{n}}$. Le tiers de ${{3 * n}}$ vaut donc ${{n}}$.'

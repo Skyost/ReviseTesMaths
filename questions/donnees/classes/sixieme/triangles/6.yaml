@@ -10,4 +10,4 @@ choices:
   - $G$
 answers:
   - 1
-explanation: Le même codage sur $[EF]$ et $[EG]$ indique que $EF = EG$. Le sommet principal est donc $E$.
+explanation: 'Le même codage sur $[EF]$ et $[EG]$ indique que $EF = EG$. Ces deux côtés se rejoignent en $E$ : le triangle est donc isocèle en $E$.'

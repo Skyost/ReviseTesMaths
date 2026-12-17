@@ -9,4 +9,4 @@ text: |-
 
   Quelle distance, en m, a été parcourue entre la cinquième et la quinzième minute ?
 answer: '1300'
-explanation: On soustrait la distance déjà parcourue au bout de $5$ minutes. On obtient $2\,100-800 = 1\,300$ m.
+explanation: 'Au bout de $5$ min, on a parcouru $800$ m ; au bout de $15$ min, $2\,100$ m. Entre les deux, on a donc parcouru $2\,100 - 800 = 1\,300$ m.'

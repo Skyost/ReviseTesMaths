@@ -8,4 +8,4 @@ choices:
   - rayon $6$ cm
 answers:
   - 1
-explanation: La distance entre le centre et chaque point du cercle est conservée. Le rayon reste donc égal à $3$ cm.
+explanation: 'La symétrie conserve les longueurs, donc la distance entre le centre et chaque point du cercle. Le symétrique est donc un cercle de rayon $3$ cm.'

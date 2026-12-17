@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une voiture roule à vitesse constante. Elle parcourt $30$ km en $20$ minutes. Combien de km parcourt-elle en $50$ minutes ?
 answer: '75'
-explanation: En $10$ minutes, elle parcourt $15$ km. En $50$ minutes, elle parcourt donc $5\times 15 = 75$ km.
+explanation: 'En $10$ minutes (la moitié de $20$), la voiture parcourt $30 \div 2 = 15$ km. En $50$ minutes, elle parcourt donc $5 \times 15 = 75$ km.'

@@ -7,4 +7,4 @@ choices:
   - gauche à droite
 answers:
   - 1
-explanation: Une colonne est verticale. Son titre indique à quoi correspondent les nombres inscrits en dessous.
+explanation: 'Une colonne est verticale : elle se lit de haut en bas. Son titre indique à quoi correspondent les nombres inscrits en dessous.'

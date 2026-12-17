@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est l'entier qui suit $999\,999$ ?
 answer: '1000000'
-explanation: On ajoute une unité et on obtient un million.
+explanation: 'L''entier qui suit s''obtient en ajoutant une unité : $999\,999 + 1 = 1\,000\,000$ (un million).'

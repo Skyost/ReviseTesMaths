@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien d'heures y a-t-il dans deux jours ?
 answer: '48'
-explanation: Une journée dure $24$ h. Deux journées durent donc $2\times 24 = 48$ h.
+explanation: 'Une journée dure $24$ h. Deux journées durent donc $2 \times 24 = 48$ h.'

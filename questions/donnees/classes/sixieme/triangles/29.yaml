@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: $O$ est le centre du cercle circonscrit à $ABC$. On a $OA = 5$ cm. Donner $OB$ en cm.
-answer: '5'
-explanation: Les segments $[OA]$ et $[OB]$ sont deux rayons d'un même cercle. On a donc $OB = OA = 5$ cm.
+variables:
+  n: 'randint(11, 79)'
+conditions:
+  - 'n % 10 != 0'
+text: '$O$ est le centre du cercle circonscrit à $ABC$. On a $OA = {{n / 10}}$ cm. Donner $OB$, en cm.'
+answer: '{{n / 10}}'
+explanation: 'Les segments $[OA]$ et $[OB]$ sont deux rayons du cercle circonscrit. Donc $OB = OA = {{n / 10}}$ cm.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux points distincts à égale distance d'une droite sont toujours symétriques par rapport à cette droite.
 answer: false
-explanation: Ils peuvent être du même côté de la droite.
+explanation: 'Deux points à égale distance d''une droite peuvent se trouver du même côté de celle-ci : ils ne sont alors pas symétriques. L''affirmation est donc fausse.'

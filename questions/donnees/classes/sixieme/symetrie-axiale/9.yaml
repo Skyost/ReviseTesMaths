@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Deux points symétriques sont distants de $14$ cm. À quelle distance de l'axe se trouvent-ils, en cm ?
-answer: '7'
-explanation: L'axe est la médiatrice du segment joignant ces deux points. Chacun se trouve donc à $14\div 2 = 7$ cm de l'axe.
+variables:
+  n: 'randint(3, 15)'
+text: 'Deux points symétriques sont distants de ${{2 * n}}$ cm. À quelle distance de l''axe se trouvent-ils, en cm ?'
+answer: '{{n}}'
+explanation: 'L''axe est la médiatrice du segment qui joint les deux points. Chacun se trouve donc à ${{2 * n}} \div 2 = {{n}}$ cm de l''axe.'

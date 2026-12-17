@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si $AM = MB$, alors $M$ est nécessairement le milieu de $[AB]$.
 answer: false
-explanation: Il faut également que $M$ appartienne à $[AB]$.
+explanation: 'Il faut aussi que $M$ appartienne au segment $[AB]$ : un point de la médiatrice de $[AB]$ vérifie $AM = MB$ sans en être le milieu. L''affirmation est donc fausse.'

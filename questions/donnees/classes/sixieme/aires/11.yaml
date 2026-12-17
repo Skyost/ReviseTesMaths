@@ -7,4 +7,4 @@ choices:
   - $2\times c$
 answers:
   - 1
-explanation: Un carré est un rectangle dont la longueur et la largeur sont égales à $c$. Son aire vaut donc $c\times c$.
+explanation: 'Un carré est un rectangle dont la longueur et la largeur sont toutes deux égales à $c$. Son aire vaut donc $c \times c$.'

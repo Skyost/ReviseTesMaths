@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans une division euclidienne, le diviseur vaut $13$, le quotient vaut $24$ et le reste vaut $6$. Retrouver le dividende.
 answer: '318'
-explanation: Le dividende est égal au produit du diviseur par le quotient auquel on ajoute le reste. On obtient $13\times 24+6 = 318$.
+explanation: 'D''après l''égalité de la division euclidienne, $\text{dividende} = \text{diviseur} \times \text{quotient} + \text{reste}$. Donc le dividende vaut $13 \times 24 + 6 = 312 + 6 = 318$.'

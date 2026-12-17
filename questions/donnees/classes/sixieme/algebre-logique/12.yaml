@@ -5,4 +5,4 @@ variables:
   b: a+randint(2, 9)
 text: Une boîte et une masse de ${{a}}$ kg équilibrent une masse de ${{b}}$ kg. Quelle est la masse de la boîte en kg ?
 answer: '{{b-a}}'
-explanation: On retire ${{a}}$ kg sur chacun des deux plateaux. Il reste la boîte d'un côté et ${{b}}-{{a}} = {{b-a}}$ kg de l'autre.
+explanation: 'On retire ${{a}}$ kg sur chaque plateau, ce qui conserve l''équilibre. Il reste alors la boîte d''un côté et ${{b}} - {{a}} = {{b-a}}$ kg de l''autre. La boîte pèse donc ${{b-a}}$ kg.'

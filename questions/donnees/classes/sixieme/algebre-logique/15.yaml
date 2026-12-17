@@ -5,4 +5,4 @@ associations:
   Son double vaut $18$.: $9$
   Son triple vaut $18$.: $6$
   Sa moitié vaut $18$.: $36$
-explanation: Si le double vaut $18$, on calcule $18\div 2 = 9$. Si le triple vaut $18$, on calcule $18\div 3 = 6$. Si la moitié vaut $18$, on calcule $18\times 2 = 36$.
+explanation: 'On effectue à chaque fois l''opération inverse : si le double vaut $18$, le nombre vaut $18 \div 2 = 9$ ; si le triple vaut $18$, il vaut $18 \div 3 = 6$ ; si la moitié vaut $18$, il vaut $18 \times 2 = 36$.'

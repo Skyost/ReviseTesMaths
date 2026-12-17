@@ -7,4 +7,4 @@ choices:
   - $70{,}405$
 answers:
   - 1
-explanation: On peut supprimer le zéro placé avant le $7$ et les deux derniers zéros. Le zéro des unités est indispensable.
+explanation: 'On peut supprimer le zéro placé avant le $7$ et les deux derniers zéros de la partie décimale. En revanche, le zéro des unités est indispensable. On obtient donc $70{,}45$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Calculer astucieusement $A = 3{,}7\times 24+3{,}7\times 76$.
 answer: '370'
-explanation: On utilise la distributivité. On a $A = 3{,}7\times (24+76) = 3{,}7\times 100 = 370$.
+explanation: 'On reconnaît le facteur commun $3{,}7$. D''après la distributivité : $A = 3{,}7 \times (24 + 76) = 3{,}7 \times 100 = 370$.'

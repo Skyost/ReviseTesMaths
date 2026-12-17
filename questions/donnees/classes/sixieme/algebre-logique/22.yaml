@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On double le nombre de points à chaque étape. Le premier motif comporte $3$ points. Combien le deuxième en comporte-t-il ?
-answer: '6'
-explanation: Le deuxième motif comporte deux fois autant de points que le premier, soit $2\times 3 = 6$ points.
+variables:
+  n: 'randint(3, 12)'
+text: 'On double le nombre de points à chaque étape. Le premier motif comporte ${{n}}$ points. Combien le deuxième en comporte-t-il ?'
+answer: '{{2 * n}}'
+explanation: 'Le deuxième motif comporte deux fois plus de points que le premier : $2 \times {{n}} = {{2 * n}}$ points.'

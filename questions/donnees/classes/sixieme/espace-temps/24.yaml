@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Exprimer $0{,}25$ h en minutes.
 answer: '15'
-explanation: On a $0{,}25 = \frac{1}{4}$. Un quart d'heure dure donc $60\div 4 = 15$ min.
+explanation: 'On a $0{,}25 = \frac{1}{4}$ : il s''agit d''un quart d''heure. Donc $0{,}25$ h $= 60 \div 4 = 15$ min.'

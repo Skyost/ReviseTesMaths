@@ -1,10 +1,11 @@
 category: quick
-type: choice
-text: Quel est le double de $\frac{3}{5}$ ?
-choices:
-  - $\frac{6}{5}$
-  - $\frac{6}{10}$
-  - $\frac{3}{10}$
-answers:
-  - 1
-explanation: On additionne la fraction à elle-même. On a $\frac{3}{5}+\frac{3}{5} = \frac{6}{5}$.
+type: expression
+variables:
+  d: 'choice([5, 7, 11])'
+  a: 'randint(1, 4)'
+conditions:
+  - '2 * a % d != 0'
+  - 'a < d'
+text: 'Quel est le double de $\frac{ {{a}} }{ {{d}} }$ ?'
+answer: '{{2 * a}}/{{d}}'
+explanation: 'On additionne la fraction à elle-même : $\frac{ {{a}} }{ {{d}} } + \frac{ {{a}} }{ {{d}} } = \frac{ {{2 * a}} }{ {{d}} }$. Attention : on ne double pas le dénominateur.'

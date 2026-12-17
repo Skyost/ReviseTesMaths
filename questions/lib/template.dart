@@ -245,7 +245,13 @@ class QuestionDraw {
       String digits = value
           .toStringAsFixed(10)
           .replaceFirst(RegExp(r'\.?0+$'), '');
-      return digits.replaceFirst('.', inFormula ? '{,}' : ',');
+      return _group(
+        digits,
+        inFormula,
+      ).replaceFirst('.', inFormula ? '{,}' : ',');
+    }
+    if (value is int) {
+      return _group(value.toString(), inFormula);
     }
     if (value is List) {
       return value
@@ -254,6 +260,18 @@ class QuestionDraw {
     }
     return value.toString();
   }
+
+  /// Separates the thousands of the integer part of [digits] with a thin
+  /// space inside formulas, as in `1\,200`.
+  static String _group(String digits, bool inFormula) => inFormula
+      ? digits.replaceAllMapped(
+          RegExp(r'^(-?\d+)'),
+          (match) => match[1]!.replaceAllMapped(
+            RegExp(r'(\d)(?=(\d{3})+$)'),
+            (digit) => '${digit[1]}\\,',
+          ),
+        )
+      : digits;
 
   /// Counts the unescaped `$` signs of a [text].
   static int _countFormulaDelimiters(String text) =>

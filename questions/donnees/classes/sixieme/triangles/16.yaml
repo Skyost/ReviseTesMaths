@@ -4,4 +4,4 @@ variables:
   a: randint(15, 75)
 text: L'un des angles aigus d'un triangle rectangle mesure ${{a}}^\circ$. Donner la mesure de l'autre en degrés.
 answer: '{{90-a}}'
-explanation: Les mesures des deux angles aigus ont pour somme $90^\circ$. L'autre angle mesure donc $90^\circ -{{a}}^\circ  = {{90-a}}^\circ$.
+explanation: 'Les deux angles aigus d''un triangle rectangle ont pour somme $90^\circ$. L''autre angle mesure donc $90^\circ - {{a}}^\circ = {{90-a}}^\circ$.'

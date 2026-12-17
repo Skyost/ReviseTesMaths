@@ -7,4 +7,4 @@ choices:
   - On trace sa médiatrice.
 answers:
   - 1
-explanation: La symétrie conserve l'alignement et les longueurs. Il suffit donc de construire les images des deux extrémités, puis de les relier.
+explanation: 'La symétrie axiale conserve l''alignement et les longueurs. Pour construire le symétrique d''un segment, il suffit donc de construire les symétriques de ses extrémités, puis de les relier.'

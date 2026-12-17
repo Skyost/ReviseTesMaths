@@ -8,4 +8,4 @@ choices:
   - le même prix total
 answers:
   - 1
-explanation: Le prix est proportionnel au nombre de cahiers. Si on divise la quantité par $2$, on divise aussi le prix par $2$.
+explanation: 'Le prix total est proportionnel au nombre de cahiers. Si on divise la quantité par $2$, on divise aussi le prix par $2$ : on paie la moitié du prix total initial.'

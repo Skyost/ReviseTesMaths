@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un point $O$ est à l'intersection des médiatrices de $[AB]$ et $[AC]$. On a $OB = 3{,}5$ cm. Donner le diamètre du cercle circonscrit à $ABC$ en cm.
 answer: '7'
-explanation: On a $OA = OB = OC$. Le cercle de centre $O$ passant par les trois sommets a donc pour diamètre $2\times 3{,}5 = 7$ cm.
+explanation: 'Le point $O$ est sur les médiatrices de $[AB]$ et de $[AC]$, donc $OA = OB = OC = 3{,}5$ cm : c''est le centre du cercle circonscrit, de rayon $3{,}5$ cm. Son diamètre vaut donc $2 \times 3{,}5 = 7$ cm.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une recette pour $4$ personnes nécessite $300$ g de farine. Quelle masse de farine faut-il pour $8$ personnes, en g ?
 answer: '600'
-explanation: On passe de $4$ à $8$ personnes en multipliant par $2$. Il faut donc $2\times 300 = 600$ g de farine.
+explanation: 'On passe de $4$ à $8$ personnes en multipliant par $2$. Il faut donc $2 \times 300 = 600$ g de farine.'

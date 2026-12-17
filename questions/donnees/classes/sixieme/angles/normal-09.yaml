@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un angle de $136^\circ$ est partagé en deux par sa bissectrice. On trace ensuite la bissectrice de l'un des deux angles obtenus. Donner la mesure d'un des deux nouveaux angles en degrés.
 answer: '34'
-explanation: On divise deux fois la mesure de l'angle par $2$. On obtient $68^\circ$, puis $34^\circ$.
+explanation: 'La première bissectrice donne deux angles de $136^\circ \div 2 = 68^\circ$. La seconde partage l''un d''eux en deux angles de $68^\circ \div 2 = 34^\circ$.'

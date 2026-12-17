@@ -10,4 +10,4 @@ text: |-
 
   De combien de kg la masse totale collectée par la $6$e B dépasse-t-elle celle de la $6$e A ?
 answer: '5'
-explanation: La $6$e A a collecté $32+18 = 50$ kg et la $6$e B $26+29 = 55$ kg, soit $5$ kg de plus.
+explanation: 'La $6$e A a collecté $32 + 18 = 50$ kg et la $6$e B $26 + 29 = 55$ kg. La $6$e B a donc collecté $55 - 50 = 5$ kg de plus.'

@@ -10,4 +10,4 @@ choices:
   - $C$
 answers:
   - 1
-explanation: On se déplace perpendiculairement à l'axe et on reporte les deux carreaux de l'autre côté. On arrive au point $A$.
+explanation: 'Le point $M$ est à deux carreaux à gauche de l''axe. On se déplace perpendiculairement à l''axe et on reporte ces deux carreaux de l''autre côté : on arrive en $A$. Le symétrique de $M$ est donc $A$.'

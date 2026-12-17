@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Les demi-droites $[AB)$ et $[BA)$ sont confondues.
 answer: false
-explanation: Elles n'ont pas la même origine.
+explanation: 'La demi-droite $[AB)$ a pour origine $A$, alors que $[BA)$ a pour origine $B$ : elles partent dans des sens opposés. L''affirmation est donc fausse.'

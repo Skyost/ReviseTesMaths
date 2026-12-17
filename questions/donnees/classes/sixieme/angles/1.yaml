@@ -7,4 +7,4 @@ choices:
   - $C$
 answers:
   - 1
-explanation: Dans la notation d'un angle à l'aide de trois lettres, celle du milieu désigne son sommet.
+explanation: 'Lorsqu''on nomme un angle avec trois lettres, la lettre du milieu désigne son sommet. Le sommet de $\widehat{ABC}$ est donc le point $B$.'

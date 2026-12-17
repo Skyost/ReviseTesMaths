@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On réalise un pavé droit en empilant $4$ couches de petits cubes de $1$ cm d'arête. Chaque couche comporte $3$ rangées de $5$ cubes. Quel est le volume du pavé en cm³ ?
 answer: '60'
-explanation: Chaque couche contient $3\times 5 = 15$ cubes. Il y a donc $4\times 15 = 60$ cubes de $1$ cm³ chacun.
+explanation: 'Chaque couche contient $3 \times 5 = 15$ cubes. Avec $4$ couches, on obtient $4 \times 15 = 60$ cubes de $1$ cm³. Le volume du pavé vaut donc $60$ cm³.'

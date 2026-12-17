@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si on double la longueur d'un rectangle sans modifier sa largeur, son aire double.
 answer: true
-explanation: On peut juxtaposer deux exemplaires du rectangle initial pour obtenir le nouveau rectangle.
+explanation: 'Le nouveau rectangle est formé de deux exemplaires du rectangle initial placés côte à côte. Son aire est donc le double de l''aire initiale : l''affirmation est vraie.'

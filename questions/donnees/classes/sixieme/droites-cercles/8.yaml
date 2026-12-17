@@ -7,4 +7,4 @@ choices:
   - Des droites confondues
 answers:
   - 1
-explanation: Le point qu'elles ont en commun est appelé leur point d'intersection.
+explanation: 'Deux droites qui se coupent en un seul point sont dites sécantes. Ce point est leur point d''intersection.'

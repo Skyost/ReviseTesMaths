@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Deux angles d'un triangle mesurent $50^\circ$ et $70^\circ$. Donner la mesure du troisième en degrés.
-answer: '60'
-explanation: La somme des mesures des angles d'un triangle vaut $180^\circ$. Il reste donc $180^\circ -(50^\circ +70^\circ ) = 60^\circ$.
+variables:
+  a: 'randint(25, 80)'
+  b: 'randint(25, 80)'
+text: 'Deux angles d''un triangle mesurent ${{a}}^\circ$ et ${{b}}^\circ$. Donner la mesure du troisième, en degrés.'
+answer: '{{180 - a - b}}'
+explanation: 'La somme des mesures des angles d''un triangle vaut $180^\circ$. Le troisième angle mesure donc $180^\circ - ({{a}}^\circ + {{b}}^\circ) = 180^\circ - {{a + b}}^\circ = {{180 - a - b}}^\circ$.'

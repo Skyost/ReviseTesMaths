@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une demi-droite est graduée de dixième en dixième. Quelle graduation suit $3{,}9$ ?
 answer: '4'
-explanation: Il suffit d'ajouter un dixième. On obtient $3{,}9+0{,}1 = 4$.
+explanation: 'On ajoute un dixième : $3{,}9 + 0{,}1 = 4$. La graduation suivante est donc $4$.'

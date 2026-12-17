@@ -4,4 +4,4 @@ variables:
   a: randint(12, 89)
 text: Calculer ${{a}}\times 100$.
 answer: '{{a*100}}'
-explanation: En multipliant par $100$, le chiffre des unités de ${{a}}$ devient le chiffre des centaines de ${{a*100}}$.
+explanation: 'En multipliant par $100$, chaque chiffre prend une valeur cent fois plus grande : on ajoute deux zéros à droite. Donc ${{a}} \times 100 = {{a*100}}$.'

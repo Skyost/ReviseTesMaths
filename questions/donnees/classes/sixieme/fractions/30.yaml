@@ -7,4 +7,4 @@ choices:
   - $\frac{8}{5}$
 answers:
   - 1
-explanation: Il reste $8-3 = 5$ parts sur les huit parts de départ, soit $\frac{5}{8}$ de la pizza.
+explanation: 'La pizza compte $8$ parts. On en mange $3$ : il en reste $8 - 3 = 5$. Il reste donc $\frac{5}{8}$ de la pizza.'

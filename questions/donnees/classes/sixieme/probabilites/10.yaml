@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une chance sur deux correspond à une probabilité de $0{,}5$.
 answer: true
-explanation: On a $\frac{1}{2} = \frac{5}{10} = 0{,}5$. Cela correspond également à $50$ % de chances.
+explanation: 'Une chance sur deux correspond à $\frac{1}{2} = \frac{5}{10} = 0{,}5$ (soit $50$ %). L''affirmation est donc vraie.'

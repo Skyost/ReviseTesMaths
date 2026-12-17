@@ -12,4 +12,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Une corde est un segment dont les deux extrémités appartiennent au cercle. Le diamètre $[AB]$ est donc aussi une corde.
+explanation: 'Une corde est un segment dont les deux extrémités sont sur le cercle : c''est le cas de $[CD]$ et de $[AB]$ (qui est aussi un diamètre). En revanche, $O$ n''est pas sur le cercle, donc $[AO]$ et $[OB]$ ne sont pas des cordes.'

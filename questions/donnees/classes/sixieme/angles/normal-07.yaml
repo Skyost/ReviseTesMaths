@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On partage un angle plat en trois angles adjacents de mesures $38^\circ$, $57^\circ$ et $x^\circ$. Déterminer $x$.
 answer: '85'
-explanation: On a $38+57 = 95$. Il reste donc $180-95 = 85$ degrés.
+explanation: 'Les trois angles forment un angle plat, donc leurs mesures ont pour somme $180^\circ$. Or, $38 + 57 = 95$. Alors $x = 180 - 95 = 85$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une probabilité peut être supérieure à $1$.
 answer: false
-explanation: Elle est comprise entre $0$ et $1$.
+explanation: 'Une probabilité est toujours comprise entre $0$ et $1$. Elle ne peut donc pas être supérieure à $1$ : l''affirmation est fausse.'

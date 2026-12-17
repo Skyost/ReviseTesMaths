@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un élève écrit $157 = 12\times 12+13$. Quel est le reste de la division euclidienne de $157$ par $12$ ?
 answer: '1'
-explanation: L'égalité est juste, mais $13$ est supérieur à $12$. On écrit $157 = 12\times 13+1$. Le reste est donc $1$.
+explanation: 'L''égalité est juste, mais $13 > 12$ : ce n''est pas la division euclidienne. On peut encore retirer une fois $12$ : $157 = 12 \times 13 + 1$, avec $1 < 12$. Le reste vaut donc $1$.'

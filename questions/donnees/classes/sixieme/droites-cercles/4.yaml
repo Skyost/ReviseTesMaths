@@ -7,4 +7,4 @@ choices:
   - $B$
 answers:
   - 1
-explanation: Le crochet est placé du côté de l'origine. La demi-droite part de $A$ et passe par $B$.
+explanation: 'Le crochet est placé du côté de l''origine. La demi-droite $[AB)$ part donc de $A$ et passe par $B$ : son origine est $A$.'

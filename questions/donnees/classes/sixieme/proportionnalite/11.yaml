@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: À prix constant, $3$ m de tissu coûtent $12$ €. Combien coûtent $5$ m en euros ?
-answer: '20'
-explanation: Un mètre de tissu coûte $12\div 3 = 4$ €. Cinq mètres coûtent donc $5\times 4 = 20$ €.
+variables:
+  n: 'randint(2, 4)'
+  p: 'randint(3, 8)'
+  m: 'randint(5, 9)'
+text: 'À prix constant, ${{n}}$ m de tissu coûtent ${{n * p}}$ €. Combien coûtent ${{m}}$ m, en euros ?'
+answer: '{{m * p}}'
+explanation: 'Un mètre de tissu coûte ${{n * p}} \div {{n}} = {{p}}$ €. Donc ${{m}}$ m coûtent ${{m}} \times {{p}} = {{m * p}}$ €.'

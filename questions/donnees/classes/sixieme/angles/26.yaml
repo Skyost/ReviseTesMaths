@@ -8,4 +8,4 @@ choices:
   - hauteur
 answers:
   - 1
-explanation: La bissectrice d'un angle est issue de son sommet. Par exemple, la bissectrice d'un angle de $70^\circ$ le partage en deux angles de $35^\circ$.
+explanation: 'Il s''agit de la bissectrice de l''angle. Elle est issue de son sommet : par exemple, la bissectrice d''un angle de $70^\circ$ le partage en deux angles de $35^\circ$.'

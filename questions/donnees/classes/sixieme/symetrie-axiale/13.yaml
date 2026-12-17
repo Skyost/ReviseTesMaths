@@ -7,4 +7,4 @@ choices:
   - Le milieu de $[AB]$
 answers:
   - 1
-explanation: Les points $A$ et $B$ se superposent par pliage. Les rôles des deux points sont donc interchangeables.
+explanation: 'Les points $A$ et $B$ se superposent par pliage : leurs rôles sont interchangeables. Le symétrique de $B$ est donc $A$.'

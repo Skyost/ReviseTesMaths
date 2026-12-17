@@ -7,4 +7,4 @@ choices:
   - Un tableau à une seule case
 answers:
   - 1
-explanation: Dans un tableau à double entrée, on lit une information en début de ligne et l'autre en haut de colonne.
+explanation: 'Un tableau à double entrée permet de croiser deux informations : on lit l''une en début de ligne et l''autre en haut de colonne.'

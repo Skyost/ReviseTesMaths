@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $AB = BA$.
 answer: true
-explanation: Il s'agit, dans les deux cas, de la distance entre les points $A$ et $B$.
+explanation: '$AB$ et $BA$ désignent tous les deux la distance entre les points $A$ et $B$. On a donc bien $AB = BA$ : l''affirmation est vraie.'

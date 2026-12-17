@@ -7,4 +7,4 @@ choices:
   - Un pentagone
 answers:
   - 1
-explanation: Par exemple, pour le parallélogramme $ABCD$, on a $(AB)\parallel(CD)$ et $(AD)\parallel(BC)$.
+explanation: 'Un quadrilatère dont les côtés opposés sont parallèles deux à deux est un parallélogramme. Par exemple, pour le parallélogramme $ABCD$, on a $(AB) \parallel (CD)$ et $(AD) \parallel (BC)$.'

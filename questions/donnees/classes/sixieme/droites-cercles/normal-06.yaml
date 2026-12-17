@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On a $AB = 7$ cm. On trace le cercle de centre $A$ et de rayon $3$ cm, puis celui de centre $B$ et de rayon $4$ cm. Combien ont-ils de points communs ?
 answer: '1'
-explanation: Comme $3+4 = 7$, les deux cercles se touchent en un seul point du segment $[AB]$.
+explanation: 'On a $3 + 4 = 7 = AB$ : les deux cercles se touchent en un seul point, situé sur le segment $[AB]$. Ils ont donc $1$ point commun.'

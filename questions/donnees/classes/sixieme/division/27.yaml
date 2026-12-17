@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Compléter l'égalité $6\times \dots = 7{,}2$.
-answer: 1,2
-explanation: Le facteur manquant est le quotient de $7{,}2$ par $6$. On a $7{,}2\div 6 = 1{,}2$.
+variables:
+  a: 'randint(3, 9)'
+  q: 'randint(11, 19)'
+conditions:
+  - 'q % 10 != 0'
+text: 'Compléter l''égalité ${{a}} \times \dots = {{a * q / 10}}$.'
+answer: '{{q / 10}}'
+explanation: 'Le facteur manquant est le quotient de ${{a * q / 10}}$ par ${{a}}$ : ${{a * q / 10}} \div {{a}} = {{q / 10}}$. On vérifie : ${{a}} \times {{q / 10}} = {{a * q / 10}}$.'

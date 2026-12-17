@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Donner le quotient de la division euclidienne de $38$ par $5$.
-answer: '7'
-explanation: On a $5\times 7\le 38<5\times 8$. On peut donc retirer $7$ fois $5$ à $38$.
+variables:
+  b: 'randint(3, 9)'
+  q: 'randint(4, 12)'
+  r: 'randint(1, b - 1)'
+text: 'Donner le quotient de la division euclidienne de ${{b * q + r}}$ par ${{b}}$.'
+answer: '{{q}}'
+explanation: 'On encadre ${{b * q + r}}$ par deux multiples consécutifs de ${{b}}$ : ${{b}} \times {{q}} = {{b * q}} \leq {{b * q + r}} < {{b * q + b}} = {{b}} \times {{q + 1}}$. Le quotient vaut donc ${{q}}$.'

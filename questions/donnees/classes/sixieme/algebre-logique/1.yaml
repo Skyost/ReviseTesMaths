@@ -5,4 +5,4 @@ variables:
   b: a+randint(4, 9)
 text: Quel nombre faut-il ajouter à ${{a}}$ pour obtenir ${{b}}$ ?
 answer: '{{b-a}}'
-explanation: On cherche l'écart entre ${{a}}$ et ${{b}}$. On calcule donc ${{b}}-{{a}} = {{b-a}}$.
+explanation: 'On cherche l''écart entre ${{a}}$ et ${{b}}$ : il s''agit de la différence ${{b}} - {{a}} = {{b-a}}$. Il faut donc ajouter ${{b-a}}$.'

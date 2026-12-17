@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une balance en équilibre porte nécessairement le même nombre d'objets sur chacun des deux plateaux.
 answer: false
-explanation: Ce sont les masses totales qui sont égales.
+explanation: 'Ce sont les masses totales des deux plateaux qui sont égales, et non le nombre d''objets : un objet de $2$ kg peut équilibrer deux objets de $1$ kg. L''affirmation est donc fausse.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On divise $6$ par $9$. Quel est le quotient entier de cette division euclidienne ?
 answer: '0'
-explanation: On a $6 = 9\times 0+6$ et $6<9$. Le quotient est $0$ et le reste est $6$.
+explanation: 'On ne peut pas retirer $9$ de $6$ : on a $6 = 9 \times 0 + 6$, avec $6 < 9$. Le quotient vaut donc $0$ (et le reste vaut $6$).'

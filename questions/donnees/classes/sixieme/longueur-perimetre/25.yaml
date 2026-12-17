@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner une valeur approchée de $\pi$ au centième près.
 answer: 3,14
-explanation: Les premières décimales de $\pi$ sont $1$, $4$, $1$, $5$… Le chiffre des millièmes est $1$, donc $\pi\approx 3{,}14$.
+explanation: 'On a $\pi = 3{,}14159\ldots$ Le chiffre des millièmes est $1$, qui est inférieur à $5$ : on arrondit donc à $\pi \approx 3{,}14$.'

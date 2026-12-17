@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le point $C$ est à $4$ cm de $A$ et à $5$ cm de $B$. Il se trouve donc à l'intersection des deux arcs correspondants.
+explanation: 'Le point $C$ est à $4$ cm de $A$ et à $5$ cm de $B$. Il faut donc tracer l''arc de centre $A$ et de rayon $4$ cm, et celui de centre $B$ et de rayon $5$ cm : $C$ est à leur intersection.'

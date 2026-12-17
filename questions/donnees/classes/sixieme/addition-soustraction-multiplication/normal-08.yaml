@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une bouteille vide pèse $35$ g. On la remplit de $1{,}5$ kg d'eau. Quelle est la masse de six bouteilles pleines, en kg ?
 answer: 9,21
-explanation: On a $35$ g $= 0{,}035$ kg. Les six bouteilles pèsent donc $6\times (1{,}5+0{,}035) = 9{,}21$ kg.
+explanation: 'On convertit la masse de la bouteille vide : $35$ g $= 0{,}035$ kg. Une bouteille pleine pèse $1{,}5 + 0{,}035 = 1{,}535$ kg. Les six bouteilles pèsent donc $6 \times 1{,}535 = 9{,}21$ kg.'

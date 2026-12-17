@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{5}$
 answers:
   - 1
-explanation: Une seule des six faces porte le numéro $5$. Comme le dé est équilibré, on a une chance sur six de l'obtenir.
+explanation: 'Le dé est équilibré : ses six faces ont la même probabilité, et une seule porte le numéro $5$. La probabilité vaut donc $\frac{1}{6}$.'

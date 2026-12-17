@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Compléter l'égalité $\frac{3}{5} = \frac{\dots}{20}$.
-answer: '12'
-explanation: On a $5\times 4 = 20$. Il faut donc également multiplier le numérateur par $4$. On obtient $3\times 4 = 12$.
+variables:
+  a: 'randint(1, 6)'
+  b: 'choice([5, 7, 9])'
+  k: 'randint(2, 6)'
+conditions:
+  - 'a < b'
+text: 'Compléter l''égalité $\frac{ {{a}} }{ {{b}} } = \frac{\dots}{ {{b * k}} }$.'
+answer: '{{a * k}}'
+explanation: 'On a ${{b}} \times {{k}} = {{b * k}}$ : on multiplie le dénominateur par ${{k}}$. Il faut donc aussi multiplier le numérateur par ${{k}}$ : ${{a}} \times {{k}} = {{a * k}}$.'

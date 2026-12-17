@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: On a $18 = 6\times 3$, $42 = 6\times 7$ et $0 = 6\times 0$. Le nombre $16$ est compris strictement entre $6\times 2$ et $6\times 3$.
+explanation: 'On a $18 = 6 \times 3$, $42 = 6 \times 7$ et $0 = 6 \times 0$ : ce sont des multiples de $6$. En revanche, $6 \times 2 = 12 < 16 < 18 = 6 \times 3$, donc $16$ n''en est pas un.'

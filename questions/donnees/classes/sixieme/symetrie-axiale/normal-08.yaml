@@ -7,4 +7,4 @@ choices:
   - Que $M$ appartient à $(d)$.
 answers:
   - 1
-explanation: Pour que $M$ et $N$ soient symétriques, il faut que $(d)$ soit la médiatrice du segment $[MN]$.
+explanation: 'Pour que $M$ et $N$ soient symétriques par rapport à $(d)$, il faut que $(d)$ soit la médiatrice de $[MN]$. Il faut donc encore vérifier que $(d)$ est perpendiculaire à $(MN)$.'

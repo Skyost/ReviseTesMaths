@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un point $B$ appartient à l'axe de symétrie. Les points $A$ et $A'$ sont symétriques par rapport à cet axe. On a $\widehat{ABA'} = 80^\circ$. Donner la mesure de $\widehat{BAA'}$ en degrés.
 answer: '50'
-explanation: On a $BA = BA'$. Le triangle $ABA'$ est donc isocèle en $B$. Chacun des angles à la base mesure $(180^\circ -80^\circ )\div 2 = 50^\circ$.
+explanation: 'Le point $B$ est sur l''axe, qui est la médiatrice de $[AA'']$ : on a donc $BA = BA''$, et le triangle $ABA''$ est isocèle en $B$. Ses deux angles à la base mesurent donc $(180^\circ - 80^\circ) \div 2 = 50^\circ$. Donc $\widehat{BAA''} = 50^\circ$.'

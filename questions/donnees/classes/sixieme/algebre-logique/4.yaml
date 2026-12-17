@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Le triple d'un nombre vaut $27$. Quel est ce nombre ?
-answer: '9'
-explanation: On cherche le nombre qui, multiplié par $3$, donne $27$. Or, $3\times 9 = 27$.
+variables:
+  n: 'randint(4, 15)'
+text: 'Le triple d''un nombre vaut ${{3 * n}}$. Quel est ce nombre ?'
+answer: '{{n}}'
+explanation: 'On cherche le nombre qui, multiplié par $3$, donne ${{3 * n}}$. On effectue donc une division : ${{3 * n}} \div 3 = {{n}}$. Le nombre est ${{n}}$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $6{,}40 = 6{,}4$.
 answer: true
-explanation: On a $40$ centièmes, c'est-à-dire $4$ dixièmes.
+explanation: 'On a $6{,}40 = 6 + \frac{40}{100} = 6 + \frac{4}{10} = 6{,}4$ : $40$ centièmes valent $4$ dixièmes. L''affirmation est donc vraie.'

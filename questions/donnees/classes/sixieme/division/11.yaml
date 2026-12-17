@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: On peut diviser un nombre par $0$.
 answer: false
-explanation: Une division par zéro est impossible.
+explanation: 'La division par zéro est impossible : aucun nombre multiplié par $0$ ne redonne un nombre non nul. L''affirmation est donc fausse.'

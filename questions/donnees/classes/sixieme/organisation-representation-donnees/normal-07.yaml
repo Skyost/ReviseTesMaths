@@ -16,4 +16,4 @@ choices:
   - C
 answers:
   - 1
-explanation: Le train A est déjà parti. Le train C arrive trop tard. Le train B part après $8$ h $20$ et arrive avant $9$ h $10$.
+explanation: 'Le train A part à $8$ h $10$ : il est déjà parti. Le train C arrive à $9$ h $15$ : c''est trop tard. Le train B part à $8$ h $25$ et arrive à $9$ h $02$ : Inès peut donc prendre le train B.'

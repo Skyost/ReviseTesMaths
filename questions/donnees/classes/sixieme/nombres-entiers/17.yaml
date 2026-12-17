@@ -1,10 +1,13 @@
 category: quick
-type: choice
-text: Dans quelle liste les nombres sont-ils rangés dans l'ordre décroissant ?
-choices:
-  - $540>504>450$
-  - $450<504<540$
-  - $504>540>450$
-answers:
-  - 1
-explanation: On range les nombres du plus grand au plus petit. Parmi ceux dont le chiffre des centaines est $5$, on compare les chiffres des dizaines.
+type: order
+variables:
+  a: 'randint(5, 9)'
+  b: 'randint(1, 4)'
+text: 'Ranger les nombres suivants dans l''ordre décroissant.'
+items:
+  - '${{10 * a + b}}0$'
+  - '${{a}}0{{b}}$'
+  - '${{10 * b + a}}0$'
+  - '${{b}}0{{a}}$'
+separator: '$>$'
+explanation: 'On compare d''abord les chiffres des centaines : ${{a}} > {{b}}$. Puis, à chiffre des centaines égal, on compare les chiffres des dizaines. Donc ${{10 * a + b}}0 > {{a}}0{{b}} > {{10 * b + a}}0 > {{b}}0{{a}}$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un robinet remplit un seau de $9$ L en $3$ minutes. On souhaite remplir une cuve de $75$ L contenant déjà $15$ L d'eau. Combien de minutes faut-il à débit constant ?
 answer: '20'
-explanation: Il manque $75-15 = 60$ L. Le robinet fournit $9\div 3 = 3$ L par minute. Il faut donc $60\div 3 = 20$ minutes.
+explanation: 'Il manque $75 - 15 = 60$ L dans la cuve. Le robinet débite $9 \div 3 = 3$ L par minute. Il faut donc $60 \div 3 = 20$ minutes.'

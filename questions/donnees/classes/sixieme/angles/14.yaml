@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un angle de $89^\circ$ est un angle droit.
 answer: false
-explanation: Un angle droit mesure exactement $90^\circ$.
+explanation: 'Un angle droit mesure exactement $90^\circ$. Un angle de $89^\circ$ est donc aigu : l''affirmation est fausse.'

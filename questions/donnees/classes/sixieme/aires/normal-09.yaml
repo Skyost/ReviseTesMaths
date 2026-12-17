@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On pave une terrasse rectangulaire de $4$ m sur $3$ m avec des dalles carrées de $50$ cm de côté, sans les découper. Combien faut-il de dalles ?
 answer: '48'
-explanation: On place $8$ dalles dans la longueur et $6$ dans la largeur. Il faut donc $8\times 6 = 48$ dalles.
+explanation: 'On a $4$ m $= 400$ cm et $3$ m $= 300$ cm. On place donc $400 \div 50 = 8$ dalles dans la longueur et $300 \div 50 = 6$ dalles dans la largeur. Il faut donc $8 \times 6 = 48$ dalles.'

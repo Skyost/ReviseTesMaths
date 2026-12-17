@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un triangle peut avoir deux angles obtus.
 answer: false
-explanation: La somme de leurs mesures dépasserait $180^\circ$.
+explanation: 'Deux angles obtus mesurent chacun plus de $90^\circ$ : leur somme dépasserait $180^\circ$. Un triangle ne peut donc pas avoir deux angles obtus : l''affirmation est fausse.'

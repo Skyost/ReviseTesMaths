@@ -9,4 +9,4 @@ text: |-
 
   Combien y a-t-il eu d'entrées de plus mercredi que mardi ?
 answer: '73'
-explanation: On calcule la différence entre les nombres d'entrées des deux jours. On a $201-128 = 73$.
+explanation: 'On calcule la différence entre les entrées du mercredi et celles du mardi : $201 - 128 = 73$. Il y a donc eu $73$ entrées de plus mercredi.'

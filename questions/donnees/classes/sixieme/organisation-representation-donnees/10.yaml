@@ -1,16 +1,13 @@
 category: quick
-type: choice
-text: |-
-  Trouver le nombre manquant dans la colonne « Total ».
-
-  | Rouge | Bleu | Total |
-  | :---: | :---: | :---: |
-  | 17 | 8 | … |
-fillBlank: true
-choices:
-  - '25'
-  - '9'
-  - '24'
-answers:
-  - 1
-explanation: On additionne les deux effectifs de la ligne. On obtient $17+8 = 25$.
+type: fields
+variables:
+  a: 'randint(5, 25)'
+  b: 'randint(5, 25)'
+  c: 'randint(5, 25)'
+  d: 'randint(5, 25)'
+text: 'Compléter la colonne « Total » du tableau.'
+fields:
+  - ['', 'Rouge', 'Bleu', 'Total']
+  - ['Filles', '${{a}}$', '${{b}}$', '[[{{a + b}}]]']
+  - ['Garçons', '${{c}}$', '${{d}}$', '[[{{c + d}}]]']
+explanation: 'On additionne les deux effectifs de chaque ligne : ${{a}} + {{b}} = {{a + b}}$ pour les filles et ${{c}} + {{d}} = {{c + d}}$ pour les garçons.'

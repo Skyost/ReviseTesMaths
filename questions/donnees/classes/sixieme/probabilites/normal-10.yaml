@@ -7,4 +7,4 @@ choices:
   - $\frac{3}{4}$
 answers:
   - 1
-explanation: Il reste $2$ billes rouges et $2$ billes bleues. La probabilité de tirer une bille rouge vaut donc $\frac{2}{4} = \frac{1}{2}$.
+explanation: 'Après le premier tirage, il reste $2$ billes rouges et $3 - 1 = 2$ billes bleues. La probabilité de tirer une bille rouge vaut donc $\frac{2}{4} = \frac{1}{2}$.'

@@ -7,4 +7,4 @@ choices:
   - $12-2\times (3+1)$
 answers:
   - 1
-explanation: On a $(12-2)\times (3+1) = 10\times 4 = 40$.
+explanation: 'On teste chaque proposition : $(12 - 2) \times (3 + 1) = 10 \times 4 = 40$, alors que $(12 - 2) \times 3 + 1 = 31$ et $12 - 2 \times (3 + 1) = 4$. Il faut donc écrire $(12 - 2) \times (3 + 1)$.'

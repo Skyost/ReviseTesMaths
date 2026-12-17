@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{4}$
 answers:
   - 1
-explanation: La pièce est équilibrée. Les deux issues ont donc la même probabilité et une seule est favorable.
+explanation: 'La pièce est équilibrée : les deux issues ont la même probabilité, et une seule est favorable. La probabilité d''obtenir « pile » vaut donc $\frac{1}{2}$.'

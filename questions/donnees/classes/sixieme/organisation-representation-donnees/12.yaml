@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Un bâton de $1$ cm représente $4$ élèves. Combien d'élèves représente un bâton de $5$ cm ?
-answer: '20'
-explanation: La hauteur est multipliée par $5$. Le nombre d'élèves correspondant est donc $5\times 4 = 20$.
+variables:
+  k: 'randint(2, 6)'
+  h: 'randint(3, 9)'
+text: 'Un bâton de $1$ cm représente ${{k}}$ élèves. Combien d''élèves représente un bâton de ${{h}}$ cm ?'
+answer: '{{k * h}}'
+explanation: 'La hauteur est multipliée par ${{h}}$, donc le nombre d''élèves aussi : ${{h}} \times {{k}} = {{k * h}}$. Le bâton représente donc ${{k * h}}$ élèves.'

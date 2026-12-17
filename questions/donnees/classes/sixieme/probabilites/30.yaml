@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si toutes les issues ont la même probabilité, on est en situation d'équiprobabilité.
 answer: true
-explanation: C'est le cas, par exemple, pour un dé équilibré. Chacune des six faces a pour probabilité $\frac{1}{6}$ d'apparaître.
+explanation: 'C''est la définition de l''équiprobabilité : par exemple, chaque face d''un dé équilibré a pour probabilité $\frac{1}{6}$. L''affirmation est donc vraie.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux figures superposables ont la même aire.
 answer: true
-explanation: Si on les superpose, elles occupent exactement la même surface.
+explanation: 'Deux figures superposables occupent exactement la même surface une fois placées l''une sur l''autre. Elles ont donc la même aire : l''affirmation est vraie.'

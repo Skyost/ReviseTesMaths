@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{6}$
 answers:
   - 1
-explanation: Trois issues sur les six sont favorables, à savoir $1$, $3$ et $5$. La probabilité cherchée vaut donc $\frac{3}{6} = \frac{1}{2}$.
+explanation: 'Les issues favorables sont $1$, $3$ et $5$ : il y en a $3$ sur $6$. La probabilité vaut donc $\frac{3}{6}$ (soit $\frac{1}{2}$).'

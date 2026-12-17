@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On écrit $3{,}150<3{,}152<3{,}159<3{,}160$. Attention, $3{,}150$ est égal à $3{,}15$.
+explanation: 'On écrit les nombres avec trois chiffres après la virgule : $3{,}150 < 3{,}152 < 3{,}159 < 3{,}160$. On peut donc intercaler $3{,}152$ et $3{,}159$. Attention : $3{,}150 = 3{,}15$, et $3{,}61 > 3{,}16$.'

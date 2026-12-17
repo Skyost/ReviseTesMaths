@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Toutes les cordes d'un cercle passent par son centre.
 answer: false
-explanation: Seuls les diamètres passent par le centre.
+explanation: 'Seuls les diamètres passent par le centre : une corde qui joint deux points proches du cercle n''y passe pas. L''affirmation est donc fausse.'

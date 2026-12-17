@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une boîte contient $4$ jetons blancs et $6$ jetons noirs. Combien de jetons blancs faut-il ajouter pour avoir une chance sur deux de tirer au hasard un jeton blanc ?
 answer: '2'
-explanation: Il faut autant de jetons blancs que de jetons noirs. Il faut donc ajouter $6-4 = 2$ jetons blancs.
+explanation: 'Pour avoir une chance sur deux, il faut autant de jetons blancs que de jetons noirs, c''est-à-dire $6$. Il faut donc ajouter $6 - 4 = 2$ jetons blancs.'

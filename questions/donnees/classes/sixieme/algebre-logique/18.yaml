@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Paul a deux fois plus de cartes que Julie. Julie en a $7$. Combien Paul en a-t-il ?
 answer: '14'
-explanation: Le nombre de cartes de Paul est le double de celui de Julie. Paul a donc $2\times 7 = 14$ cartes.
+explanation: 'Paul a deux fois plus de cartes que Julie : on calcule le double de $7$, soit $2 \times 7 = 14$. Paul a donc $14$ cartes.'

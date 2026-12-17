@@ -7,4 +7,4 @@ choices:
   - $17$ h $05$
 answers:
   - 1
-explanation: Dix minutes plus tard, il sera $17$ h. Il restera $25-10 = 15$ min à ajouter.
+explanation: 'Dans $10$ minutes, il sera $17$ h. Il restera alors $25 - 10 = 15$ min à ajouter : il sera donc $17$ h $15$.'

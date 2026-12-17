@@ -7,4 +7,4 @@ choices:
   - Ne rien faire
 answers:
   - 1
-explanation: Pour conserver l'égalité des deux masses, il faut retrancher la même masse sur chaque plateau.
+explanation: 'Pour que les deux plateaux portent encore la même masse, il faut effectuer la même opération de chaque côté. Il faut donc aussi retirer $10$ g à droite.'

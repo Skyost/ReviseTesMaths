@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: Un sac contient $3$ boules rouges et $2$ boules bleues indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité de tirer une boule bleue ?
-choices:
-  - $\frac{2}{5}$
-  - $\frac{2}{3}$
-  - $\frac{3}{5}$
-answers:
-  - 1
-explanation: Il y a $3+2 = 5$ boules en tout, dont deux bleues. Chaque boule a la même chance d'être tirée.
+type: expression
+variables:
+  n: 'choice([5, 7, 11])'
+  b: 'randint(1, n - 1)'
+text: 'Un sac contient ${{n - b}}$ boules rouges et ${{b}}$ boules bleues, indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité de tirer une boule bleue ?'
+answer: '{{b}}/{{n}}'
+explanation: 'Il y a ${{n - b}} + {{b}} = {{n}}$ boules, qui ont toutes la même chance d''être tirées, dont ${{b}}$ bleues. La probabilité vaut donc $\frac{ {{b}} }{ {{n}} }$.'

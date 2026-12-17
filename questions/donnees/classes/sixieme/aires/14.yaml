@@ -8,4 +8,4 @@ choices:
   - $L+l$
 answers:
   - 1
-explanation: On multiplie les deux dimensions du rectangle après les avoir exprimées dans la même unité.
+explanation: 'L''aire d''un rectangle est le produit de sa longueur par sa largeur, exprimées dans la même unité : $\mathcal{A} = L \times l$.'

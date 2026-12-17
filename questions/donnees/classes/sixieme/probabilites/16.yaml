@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Un sac contient uniquement des billes vertes. On en tire une au hasard. Quelle est la probabilité de tirer une bille verte ?
 answer: '1'
-explanation: Quelle que soit la bille tirée, elle est verte. L'événement est donc certain.
+explanation: 'Quelle que soit la bille tirée, elle est verte : l''événement est certain. Sa probabilité vaut donc $1$.'

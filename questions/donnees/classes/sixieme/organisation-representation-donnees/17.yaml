@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel pourcentage du total représente la moitié d'un diagramme circulaire ?
 answer: '50'
-explanation: Le disque entier représente $100$ % du total. Un demi-disque en représente donc la moitié, soit $50$ %.
+explanation: 'Le disque entier représente $100$ % du total. La moitié du disque en représente donc $100 \div 2 = 50$ %.'

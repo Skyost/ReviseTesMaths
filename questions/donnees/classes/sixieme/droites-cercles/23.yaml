@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le disque contient les points du cercle et ceux situés à l'intérieur de celui-ci. Il faut donc que $OM\le 5$ cm.
+explanation: 'Le disque contient le cercle et tous les points situés à l''intérieur : il faut donc $OM \leq 5$ cm. Les valeurs $3$ cm et $5$ cm conviennent, mais pas $6$ cm.'

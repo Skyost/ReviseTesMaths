@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un collège organise une sortie pour $158$ élèves et $12$ accompagnateurs. Un car peut transporter $53$ passagers. Combien de cars faut-il réserver au minimum ?
 answer: '4'
-explanation: Il y a $170$ personnes. Or $170 = 53\times 3+11$. Il faut donc un quatrième car pour les $11$ personnes restantes.
+explanation: 'Il y a $158 + 12 = 170$ passagers. Or, $170 = 53 \times 3 + 11$ : trois cars ne suffisent pas, il en faut un quatrième pour les $11$ personnes restantes. Il faut donc réserver $4$ cars.'

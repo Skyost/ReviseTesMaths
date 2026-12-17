@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Deux angles adjacents ont le même sommet, un côté commun et sont situés de part et d'autre de ce côté.
+explanation: 'Deux angles adjacents ont le même sommet et un côté commun, et ils sont situés de part et d''autre de ce côté. Ils ont donc toujours en commun leur sommet et un côté.'

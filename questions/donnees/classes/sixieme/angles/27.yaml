@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On trace la bissectrice d'un angle de $74^\circ$. Quelle est la mesure, en degrés, de chacun des angles obtenus ?
-answer: '37'
-explanation: La bissectrice partage l'angle en deux angles de même mesure. Or, $74^\circ \div 2 = 37^\circ$.
+variables:
+  a: '2 * randint(20, 85)'
+text: 'On trace la bissectrice d''un angle de ${{a}}^\circ$. Quelle est la mesure, en degrés, de chacun des angles obtenus ?'
+answer: '{{a / 2}}'
+explanation: 'La bissectrice partage l''angle en deux angles de même mesure : ${{a}}^\circ \div 2 = {{a / 2}}^\circ$.'

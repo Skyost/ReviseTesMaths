@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Comme $A$ et $A'$ sont distincts et symétriques par rapport à $(d)$, la droite $(d)$ est la médiatrice de $[AA']$.
+explanation: 'Comme $A$ et $A''$ sont distincts et symétriques par rapport à $(d)$, la droite $(d)$ est la médiatrice de $[AA'']$ : elle coupe $[AA'']$ en son milieu et elle est perpendiculaire à $(AA'')$. En revanche, $A$ n''appartient pas à $(d)$, sinon on aurait $A = A''$.'

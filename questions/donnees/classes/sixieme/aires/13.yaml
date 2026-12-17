@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un carré a pour aire $49$ cm². Donner la longueur de son côté en cm.
-answer: '7'
-explanation: On cherche le nombre positif qui, multiplié par lui-même, donne $49$. Or, $7\times 7 = 49$.
+variables:
+  a: 'randint(4, 12)'
+text: 'Un carré a pour aire ${{a * a}}$ cm². Donner la longueur de son côté, en cm.'
+answer: '{{a}}'
+explanation: 'On cherche le nombre qui, multiplié par lui-même, donne ${{a * a}}$. Or, ${{a}} \times {{a}} = {{a * a}}$. Le côté mesure donc ${{a}}$ cm.'

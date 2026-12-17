@@ -8,4 +8,4 @@ choices:
   - $(AC)$
 answers:
   - 1
-explanation: La hauteur issue d'un sommet est la droite passant par ce sommet et perpendiculaire au côté opposé.
+explanation: 'La hauteur issue de $A$ est la droite qui passe par $A$ et qui est perpendiculaire au côté opposé. Elle est donc perpendiculaire à $(BC)$.'

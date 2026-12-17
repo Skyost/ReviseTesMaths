@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Dans l'égalité $53 = 7\times 7+4$, quel est le reste de la division euclidienne de $53$ par $7$ ?
-answer: '4'
-explanation: On retranche au dividende le produit du diviseur par le quotient. Il reste $53-7\times 7 = 4$.
+variables:
+  b: 'randint(5, 9)'
+  q: 'randint(4, 12)'
+  r: 'randint(1, b - 1)'
+text: 'Dans l''égalité ${{b * q + r}} = {{b}} \times {{q}} + {{r}}$, quel est le reste de la division euclidienne de ${{b * q + r}}$ par ${{b}}$ ?'
+answer: '{{r}}'
+explanation: 'L''égalité est de la forme $\text{dividende} = \text{diviseur} \times \text{quotient} + \text{reste}$, avec ${{r}} < {{b}}$. Le reste vaut donc ${{r}}$.'

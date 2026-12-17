@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux droites perpendiculaires à une même droite sont parallèles.
 answer: true
-explanation: C'est la propriété que l'on utilise pour tracer deux parallèles à l'aide de la règle et de l'équerre.
+explanation: 'C''est une propriété du cours : si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles. L''affirmation est donc vraie.'

@@ -4,4 +4,4 @@ variables:
   a: randint(2, 15)
 text: Donner la moitié de ${{a}}$ dizaines, en unités.
 answer: '{{a*5}}'
-explanation: Une dizaine vaut $10$ unités. La moitié d'une dizaine vaut donc $5$ unités. On obtient ${{a}}\times 5 = {{a*5}}$ unités.
+explanation: 'Une dizaine vaut $10$ unités, donc ${{a}}$ dizaines valent ${{10*a}}$ unités. Leur moitié vaut ${{10*a}} \div 2 = {{a*5}}$ unités.'

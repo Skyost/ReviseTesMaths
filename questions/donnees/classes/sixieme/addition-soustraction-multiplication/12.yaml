@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Calculer $1{,}2\times 0{,}3$.
-answer: 0,36
-explanation: On a $12\times 3 = 36$. Les deux facteurs possèdent chacun un chiffre après la virgule. On obtient donc $36$ centièmes.
+variables:
+  a: 'randint(11, 19)'
+  b: 'randint(2, 9)'
+conditions:
+  - 'a % 10 != 0'
+text: 'Calculer ${{a / 10}} \times {{b / 10}}$.'
+answer: '{{a * b / 100}}'
+explanation: 'On calcule d''abord ${{a}} \times {{b}} = {{a * b}}$. Les deux facteurs ont chacun un chiffre après la virgule, donc le produit en a deux : ${{a / 10}} \times {{b / 10}} = {{a * b / 100}}$.'

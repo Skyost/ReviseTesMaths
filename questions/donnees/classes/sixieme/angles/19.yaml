@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux angles droits sont supplémentaires.
 answer: true
-explanation: On a $90^\circ +90^\circ  = 180^\circ$. C'est bien la mesure d'un angle plat.
+explanation: 'On a $90^\circ + 90^\circ = 180^\circ$ : la somme des mesures est bien celle d''un angle plat. L''affirmation est donc vraie.'

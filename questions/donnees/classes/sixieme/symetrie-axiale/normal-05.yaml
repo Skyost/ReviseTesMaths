@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un triangle rectangle a pour côtés de l'angle droit $3$ cm et $8$ cm. On construit son symétrique par rapport à l'un de ces côtés. Calculer l'aire de la figure obtenue en réunissant les deux triangles, en cm².
 answer: '24'
-explanation: Le triangle a pour aire $3\times 8\div 2 = 12$ cm². Son symétrique a la même aire, d'où une aire totale de $24$ cm².
+explanation: 'Le triangle a pour aire $\frac{3 \times 8}{2} = 12$ cm², et son symétrique a la même aire. La figure obtenue a donc une aire de $12 + 12 = 24$ cm².'

@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: Le cercle circonscrit passe par les trois sommets du triangle. Le milieu de $[AB]$ est à l'intérieur de ce cercle.
+explanation: 'Le cercle circonscrit à $ABC$ passe par ses trois sommets : $A$, $B$ et $C$. Le milieu de $[AB]$, lui, est à l''intérieur du cercle.'

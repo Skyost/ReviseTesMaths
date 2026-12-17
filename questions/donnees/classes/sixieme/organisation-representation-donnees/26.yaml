@@ -12,4 +12,4 @@ choices:
   - $11$ °C
 answers:
   - 1
-explanation: À l'intersection de la colonne « 14 h » et de la ligne « Température », on lit $16$ °C.
+explanation: 'On lit la case située à l''intersection de la colonne « 14 h » et de la ligne « Température ». On a donc relevé $16$ °C à $14$ h.'

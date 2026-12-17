@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est, en cm³, le volume d'un cube de $1$ cm d'arête ?
 answer: '1'
-explanation: Le cm³ est, par définition, le volume d'un cube dont les arêtes mesurent $1$ cm.
+explanation: 'Par définition, $1$ cm³ est le volume d''un cube de $1$ cm d''arête. Le volume vaut donc $1$ cm³.'

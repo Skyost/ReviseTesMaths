@@ -7,4 +7,4 @@ choices:
   - $[AC]$
 answers:
   - 1
-explanation: Le côté opposé au sommet $A$ est le seul côté qui n'a pas $A$ pour extrémité.
+explanation: 'Le côté opposé au sommet $A$ est le seul côté qui n''a pas $A$ pour extrémité : il s''agit donc de $[BC]$.'

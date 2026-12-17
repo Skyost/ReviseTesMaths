@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une suite de motifs comporte successivement $4$, $7$, $10$ et $13$ carreaux. Combien ajoute-t-on de carreaux à chaque étape ?
 answer: '3'
-explanation: On calcule les écarts entre deux nombres successifs. On a $7-4 = 10-7 = 13-10 = 3$.
+explanation: 'On calcule l''écart entre deux nombres consécutifs : $7 - 4 = 3$, $10 - 7 = 3$ et $13 - 10 = 3$. On ajoute donc $3$ carreaux à chaque étape.'

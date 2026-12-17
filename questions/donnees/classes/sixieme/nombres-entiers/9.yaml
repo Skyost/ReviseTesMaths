@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le chiffre des dizaines de $4\,281$ est $428$.
 answer: false
-explanation: Le nombre de dizaines est $428$. Le chiffre des dizaines est $8$.
+explanation: 'Il ne faut pas confondre le nombre de dizaines et le chiffre des dizaines. Le nombre $4\,281$ possède $428$ dizaines, mais son chiffre des dizaines est $8$. L''affirmation est donc fausse.'

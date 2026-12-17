@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien d'issues possède le lancer d'une pièce à deux faces ?
 answer: '2'
-explanation: On peut obtenir « pile » ou « face ». Ces deux résultats sont les deux issues de l'expérience.
+explanation: 'On peut obtenir « pile » ou « face » : l''expérience possède donc $2$ issues.'

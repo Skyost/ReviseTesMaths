@@ -7,4 +7,4 @@ choices:
   - Ils sont obtus.
 answers:
   - 1
-explanation: La somme de leurs mesures vaut $180^\circ$. Comme ils ont la même mesure, chacun mesure $180^\circ \div 2 = 90^\circ$.
+explanation: 'La somme de leurs mesures vaut $180^\circ$ et ces mesures sont égales : chaque angle mesure donc $180^\circ \div 2 = 90^\circ$. Ce sont deux angles droits.'

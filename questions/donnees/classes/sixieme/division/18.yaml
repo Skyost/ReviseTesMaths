@@ -1,6 +1,9 @@
 category: quick
 type: input
-text: Donner l'écriture décimale du quotient $63\div 7$.
 decimalOnly: true
-answer: '9'
-explanation: On cherche le nombre qui, multiplié par $7$, donne $63$. Or, $7\times 9 = 63$.
+variables:
+  a: 'randint(3, 9)'
+  q: 'randint(4, 12)'
+text: 'Donner l''écriture décimale du quotient ${{a * q}} \div {{a}}$.'
+answer: '{{q}}'
+explanation: 'On cherche le nombre qui, multiplié par ${{a}}$, donne ${{a * q}}$. Or, ${{a}} \times {{q}} = {{a * q}}$. Donc ${{a * q}} \div {{a}} = {{q}}$.'

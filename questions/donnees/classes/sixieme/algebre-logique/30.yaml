@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On partage $42$ jetons en deux parts égales. Combien de jetons contient chaque part ?
 answer: '21'
-explanation: On a $42 = 40+2$. Chaque part contient donc $20+1 = 21$ jetons.
+explanation: 'On décompose $42 = 40 + 2$. La moitié de $40$ est $20$ et celle de $2$ est $1$. Chaque part contient donc $20 + 1 = 21$ jetons.'

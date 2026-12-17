@@ -28,6 +28,11 @@ void main() {
     expect(draw.render(r'\$ {{x}} ${{x}}$'), r'\$ 0,3 $0{,}3$');
   });
 
+  test('Thousands are separated inside formulas only', () {
+    final draw = QuestionTemplate().draw();
+    expect(draw.render(r'{{1200}} ${{1200}}$ ${{-12345.5}}$ ${{999}}$'), r'1200 $1\,200$ $-12\,345{,}5$ $999$');
+  });
+
   test('Lists can be drawn, shuffled, sorted and joined', () {
     final template = QuestionTemplate(variables: {'t': 'choice([[3, 4, 5], [5, 12, 13]])', 'l': 'shuffle([3, 1, 2])'});
     final draw = template.draw(random: Random(3));

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le produit de $49$ par $21$ est proche de $100$.
 answer: false
-explanation: On a $50\times 20 = 1\,000$.
+explanation: 'On remplace $49$ par $50$ et $21$ par $20$ : $50 \times 20 = 1\,000$. Le produit est donc proche de $1\,000$, et non de $100$ : l''affirmation est fausse.'

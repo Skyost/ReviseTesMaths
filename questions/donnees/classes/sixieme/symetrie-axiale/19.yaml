@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Un segment mesure $4{,}7$ cm. Donner la longueur de son symétrique en cm.
-answer: 4,7
-explanation: Un segment et son symétrique se superposent par pliage. Ils ont donc la même longueur, ici $4{,}7$ cm.
+variables:
+  n: 'randint(11, 99)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Un segment mesure ${{n / 10}}$ cm. Donner la longueur de son symétrique, en cm.'
+answer: '{{n / 10}}'
+explanation: 'Un segment et son symétrique se superposent par pliage : la symétrie conserve les longueurs. Le symétrique mesure donc lui aussi ${{n / 10}}$ cm.'

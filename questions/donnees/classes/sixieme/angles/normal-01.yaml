@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Les angles $\widehat{AOB}$ et $\widehat{BOC}$ sont adjacents et forment un angle plat. On a $\widehat{AOB} = 63^\circ$. Calculer la mesure de $\widehat{BOC}$ en degrés.
 answer: '117'
-explanation: Ces angles sont supplémentaires. On a donc $\widehat{BOC} = 180^\circ -63^\circ  = 117^\circ$.
+explanation: 'Les angles $\widehat{AOB}$ et $\widehat{BOC}$ forment un angle plat : ils sont donc supplémentaires. Alors $\widehat{BOC} = 180^\circ - 63^\circ = 117^\circ$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AC = 12$ cm et $AB = 35$ mm. Calculer $BC$ en cm.
 answer: 8,5
-explanation: On a $AB = 3{,}5$ cm. Comme $B$ appartient à $[AC]$, on a $BC = AC-AB = 12-3{,}5 = 8{,}5$ cm.
+explanation: 'On convertit : $AB = 35$ mm $= 3{,}5$ cm. Comme $B$ appartient à $[AC]$, on a $BC = AC - AB = 12 - 3{,}5 = 8{,}5$ cm.'

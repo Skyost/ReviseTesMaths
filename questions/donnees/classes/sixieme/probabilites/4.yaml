@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: Parmi les entiers de $1$ à $6$, seuls $2$, $4$ et $6$ sont divisibles par $2$.
+explanation: 'Parmi les entiers de $1$ à $6$, seuls $2$, $4$ et $6$ sont pairs. Ce sont donc les issues qui réalisent l''événement.'

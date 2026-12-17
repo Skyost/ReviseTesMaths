@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux rectangles de même périmètre ont forcément la même aire.
 answer: false
-explanation: Un rectangle de $1$ m sur $5$ m et un autre de $2$ m sur $4$ m ont des aires respectives de $5$ m² et $8$ m².
+explanation: 'Voici un contre-exemple : un rectangle de $1$ m sur $5$ m et un rectangle de $2$ m sur $4$ m ont tous deux un périmètre de $12$ m, mais leurs aires valent $5$ m² et $8$ m². L''affirmation est donc fausse.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Un milliard, c'est combien de millions ?
 answer: '1000'
-explanation: On a $1\,000\times 1\,000\,000 = 1\,000\,000\,000$.
+explanation: 'On a $1\,000 \times 1\,000\,000 = 1\,000\,000\,000$. Un milliard vaut donc $1\,000$ millions.'

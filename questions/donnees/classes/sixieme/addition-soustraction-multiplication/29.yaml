@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $6\times 99 = 6\times 100-6$.
 answer: true
-explanation: On écrit $99 = 100-1$. En distribuant, on obtient $6\times (100-1) = 6\times 100-6\times 1$.
+explanation: 'On écrit $99 = 100 - 1$. Par distributivité : $6 \times 99 = 6 \times (100 - 1) = 6 \times 100 - 6 \times 1 = 600 - 6$. L''affirmation est donc vraie.'

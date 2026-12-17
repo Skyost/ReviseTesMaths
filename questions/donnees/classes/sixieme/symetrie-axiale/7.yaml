@@ -4,4 +4,4 @@ variables:
   a: randint(2, 8)
 text: Le point $M$ est à ${{a}}$ cm de l'axe. À quelle distance de cet axe se situe son symétrique, en cm ?
 answer: '{{a}}'
-explanation: Les deux points sont de part et d'autre de l'axe, à la même distance de celui-ci. Cette distance vaut donc ${{a}}$ cm.
+explanation: 'Un point et son symétrique sont de part et d''autre de l''axe, à la même distance de celui-ci. Le symétrique de $M$ est donc à ${{a}}$ cm de l''axe.'

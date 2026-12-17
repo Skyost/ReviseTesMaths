@@ -5,4 +5,4 @@ variables:
   b: randint(6, 20)
 text: Je retranche ${{a}}$ à un nombre et j'obtiens ${{b}}$. Quel était le nombre de départ ?
 answer: '{{b+a}}'
-explanation: On ajoute à ${{b}}$ les ${{a}}$ unités qui ont été retranchées. On obtient ${{b}}+{{a}} = {{b+a}}$.
+explanation: 'On effectue l''opération inverse : on rajoute les ${{a}}$ unités retranchées. Alors ${{b}} + {{a}} = {{b+a}}$ : le nombre de départ était ${{b+a}}$.'

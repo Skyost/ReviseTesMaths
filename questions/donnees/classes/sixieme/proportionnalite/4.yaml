@@ -6,4 +6,4 @@ choices:
   - Non
 answers:
   - 1
-explanation: Le périmètre s'obtient en multipliant le côté par $4$.
+explanation: 'Le périmètre d''un carré s''obtient en multipliant son côté par $4$, toujours le même nombre. Le côté et le périmètre sont donc proportionnels.'

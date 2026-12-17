@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On considère le nombre $4\,803$. On échange le chiffre des milliers et celui des dizaines. De combien le nombre a-t-il diminué ?
 answer: '3960'
-explanation: On obtient $843$. La différence vaut $4\,803-843 = 3\,960$.
+explanation: 'En échangeant le $4$ (milliers) et le $0$ (dizaines), on obtient $0\,843$, c''est-à-dire $843$. Le nombre a donc diminué de $4\,803 - 843 = 3\,960$.'

@@ -4,4 +4,4 @@ variables:
   a: randint(2, 15)
 text: Convertir ${{a}}$ dm² en cm².
 answer: '{{100*a}}'
-explanation: Un décimètre carré vaut $100$ cm². Il suffit donc de calculer ${{a}}\times 100 = {{100*a}}$.
+explanation: 'Comme $1$ dm² $= 100$ cm², on multiplie par $100$ : ${{a}} \times 100 = {{100*a}}$. Donc ${{a}}$ dm² $= {{100*a}}$ cm².'

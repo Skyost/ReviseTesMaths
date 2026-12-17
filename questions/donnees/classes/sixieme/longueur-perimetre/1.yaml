@@ -7,4 +7,4 @@ choices:
   - $(AB)$
 answers:
   - 1
-explanation: Les crochets indiquent que le segment est limité par ses deux extrémités $A$ et $B$.
+explanation: 'Le segment d''extrémités $A$ et $B$ se note $[AB]$ : les crochets indiquent qu''il est limité par ses deux extrémités.'

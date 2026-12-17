@@ -3,4 +3,4 @@ type: input
 text: Écrire $\frac{47}{100}$ sous forme décimale.
 decimalOnly: true
 answer: 0,47
-explanation: On a $47$ centièmes, soit $4$ dixièmes et $7$ centièmes.
+explanation: 'On a $\frac{47}{100}$, c''est-à-dire $47$ centièmes, soit $4$ dixièmes et $7$ centièmes. Donc $\frac{47}{100} = 0{,}47$.'

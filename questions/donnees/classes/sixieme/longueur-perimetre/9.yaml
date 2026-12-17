@@ -7,4 +7,4 @@ choices:
   - La parallèle à $(AB)$ passant par $A$
 answers:
   - 1
-explanation: Le point $M$ est à égale distance des extrémités du segment $[AB]$. Il appartient donc à sa médiatrice.
+explanation: 'Le point $M$ est à égale distance des extrémités $A$ et $B$. Il appartient donc à la médiatrice de $[AB]$.'

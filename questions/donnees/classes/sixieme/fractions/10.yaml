@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une fraction dont le numérateur est supérieur au dénominateur est supérieure à $1$ (pour des entiers strictement positifs).
 answer: true
-explanation: Il faut autant de parts que l'indique le dénominateur pour reconstituer une unité. Ici, on en a davantage.
+explanation: 'Pour reconstituer une unité, il faut autant de parts que l''indique le dénominateur. Si le numérateur est plus grand, on a plus de parts que nécessaire : la fraction est donc supérieure à $1$. L''affirmation est vraie.'

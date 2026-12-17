@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $10$ % de $70$.
-answer: '7'
-explanation: On a $\frac{10}{100} = \frac{1}{10}$. Il suffit donc de diviser $70$ par $10$.
+variables:
+  n: '10 * randint(3, 25)'
+text: 'Calculer $10$ % de ${{n}}$.'
+answer: '{{n / 10}}'
+explanation: 'On a $10$ % $= \frac{10}{100} = \frac{1}{10}$. Prendre $10$ % revient donc à diviser par $10$ : ${{n}} \div 10 = {{n / 10}}$.'

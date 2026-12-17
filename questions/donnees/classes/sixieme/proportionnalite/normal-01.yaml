@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Pour faire $12$ crêpes, il faut $250$ g de farine. Quelle masse de farine faut-il pour faire $18$ crêpes, en g ?
 answer: '375'
-explanation: Pour $6$ crêpes, il faut $125$ g de farine. Pour $18$ crêpes, il en faut donc $250+125 = 375$ g.
+explanation: 'Pour $6$ crêpes (la moitié de $12$), il faut $250 \div 2 = 125$ g de farine. Or, $18 = 12 + 6$. Il faut donc $250 + 125 = 375$ g de farine.'

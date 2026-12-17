@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une ficelle de $6{,}3$ m est découpée en $7$ morceaux de même longueur. Combien mesure chaque morceau, en cm ?
 answer: '90'
-explanation: On a $6{,}3$ m $= 630$ cm. Chaque morceau mesure donc $630\div 7 = 90$ cm.
+explanation: 'On convertit : $6{,}3$ m $= 630$ cm. Chaque morceau mesure donc $630 \div 7 = 90$ cm.'

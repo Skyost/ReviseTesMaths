@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux droites sécantes sont toujours perpendiculaires.
 answer: false
-explanation: Elles ne forment pas nécessairement un angle droit.
+explanation: 'Deux droites sécantes ne forment pas toujours un angle droit : elles peuvent former un angle de $30^\circ$, par exemple. L''affirmation est donc fausse.'

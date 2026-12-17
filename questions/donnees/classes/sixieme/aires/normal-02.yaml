@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On découpe dans un rectangle de $12$ cm sur $8$ cm un carré de côté $3$ cm. Calculer l'aire restante en cm².
 answer: '87'
-explanation: L'aire du rectangle est $96$ cm² et celle du carré $9$ cm². Il reste $96-9 = 87$ cm².
+explanation: 'Le rectangle a pour aire $12 \times 8 = 96$ cm² et le carré $3 \times 3 = 9$ cm². L''aire restante vaut donc $96 - 9 = 87$ cm².'

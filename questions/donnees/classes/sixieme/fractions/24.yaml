@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Calculer $\frac{3}{8}+\frac{5}{8}$.
 answer: '1'
-explanation: La somme est égale à $\frac{8}{8}$, c'est-à-dire à une unité.
+explanation: 'Les fractions ont le même dénominateur : on additionne les numérateurs. Alors $\frac{3}{8} + \frac{5}{8} = \frac{8}{8} = 1$.'

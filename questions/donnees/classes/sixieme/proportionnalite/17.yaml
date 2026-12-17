@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: Le double de $5$ est $10$.
+explanation: 'On achète deux fois plus de melons, mais le prix n''est pas doublé : $2 \times 5 = 10 \neq 9$. Le prix n''est donc pas proportionnel au nombre de melons.'

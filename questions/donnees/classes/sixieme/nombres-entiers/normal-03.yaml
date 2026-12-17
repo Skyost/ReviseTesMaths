@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une école a reçu $17$ cartons de $25$ livres. On range les livres sur des étagères pouvant en contenir $30$ chacune. Combien d'étagères faut-il au minimum ?
 answer: '15'
-explanation: On a $17\times 25 = 425$ et $425 = 14\times 30+5$. Il faut une quinzième étagère pour les $5$ livres restants.
+explanation: 'L''école a reçu $17 \times 25 = 425$ livres. Or, $425 = 14 \times 30 + 5$ : $14$ étagères ne suffisent pas, il en faut une quinzième pour les $5$ livres restants. Il faut donc $15$ étagères.'

@@ -7,4 +7,4 @@ choices:
   - Les deux sacs donnent les mêmes chances.
 answers:
   - 1
-explanation: On a $\frac{3}{5} = \frac{6}{10}$. Comme $\frac{6}{10}>\frac{5}{10}$, on a plus de chances de gagner avec le sac A.
+explanation: 'On compare les deux probabilités : $\frac{3}{5} = \frac{6}{10}$ et $\frac{6}{10} > \frac{5}{10}$. Il vaut donc mieux tirer dans le sac A.'

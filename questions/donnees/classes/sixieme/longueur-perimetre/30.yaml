@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Un hexagone régulier a pour côté $2$ cm. Calculer son périmètre en cm.
 answer: '12'
-explanation: Un hexagone régulier a six côtés de même longueur. Son périmètre vaut $6\times 2 = 12$ cm.
+explanation: 'Un hexagone régulier a six côtés de même longueur. Son périmètre vaut donc $6 \times 2 = 12$ cm.'

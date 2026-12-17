@@ -8,4 +8,4 @@ choices:
   - $60$
 answers:
   - 1
-explanation: Les seuls multiples de $8$ dans cet intervalle sont $56$ et $64$. Aucun n'est divisible par $3$.
+explanation: 'Les multiples de $8$ compris entre $50$ et $70$ sont $56$ et $64$. Or, $56 = 3 \times 18 + 2$ et $64 = 3 \times 21 + 1$ : aucun n''est un multiple de $3$. Il n''y a donc aucun entier qui convient.'

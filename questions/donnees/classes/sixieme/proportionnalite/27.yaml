@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Sur un plan à l'échelle $\frac{1}{100}$, à combien de cm dans la réalité correspond $1$ cm sur le plan ?
 answer: '100'
-explanation: L'échelle est le quotient d'une longueur sur le plan par la longueur réelle, exprimées dans la même unité. Ici, $1$ cm sur le plan représente $100$ cm en réalité.
+explanation: 'À l''échelle $\frac{1}{100}$, les longueurs réelles sont $100$ fois plus grandes que sur le plan. Donc $1$ cm sur le plan correspond à $100$ cm dans la réalité.'

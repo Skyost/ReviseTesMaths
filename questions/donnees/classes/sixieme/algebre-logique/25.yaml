@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On forme un carré avec des allumettes, à raison d'une allumette par côté. Combien d'allumettes utilise-t-on ?
 answer: '4'
-explanation: Un carré a quatre côtés. Il faut donc quatre allumettes pour le construire.
+explanation: 'Un carré a quatre côtés, et chaque côté est formé d''une allumette. Il faut donc $4$ allumettes.'

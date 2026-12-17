@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La symétrie axiale conserve l'alignement des points.
 answer: true
-explanation: Les symétriques de points d'une même droite appartiennent tous à la droite symétrique de celle-ci.
+explanation: 'Les symétriques de points alignés sur une droite sont alignés sur la droite symétrique de celle-ci. La symétrie conserve donc l''alignement : l''affirmation est vraie.'

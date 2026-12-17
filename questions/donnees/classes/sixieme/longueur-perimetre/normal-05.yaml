@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une roue de vélo a pour diamètre $70$ cm. Quelle distance parcourt-elle en $10$ tours, en m ? Arrondir au dixième.
 answer: '22'
-explanation: En un tour, la roue parcourt $70\pi$ cm. En $10$ tours, elle parcourt $700\pi$ cm, soit $7\pi$ m. On a $7\pi \approx 22{,}0$.
+explanation: 'En un tour, la roue parcourt son périmètre : $\pi \times 70 = 70\pi$ cm. En $10$ tours, elle parcourt $700\pi$ cm, soit $7\pi$ m. Or, $7\pi \approx 21{,}99$. Elle parcourt donc environ $22{,}0$ m.'

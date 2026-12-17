@@ -5,4 +5,4 @@ variables:
   b: randint(25, 70)
 text: Quel est le plus petit multiple de ${{a}}$ strictement supérieur à ${{b}}$ ?
 answer: '{{a*(floor(b/a)+1)}}'
-explanation: On a ${{a}}\times {{floor(b/a)}} = {{a*floor(b/a)}}$ et ${{a}}\times {{floor(b/a)+1}} = {{a*(floor(b/a)+1)}}$. Le premier multiple de ${{a}}$ qui dépasse ${{b}}$ est donc ${{a*(floor(b/a)+1)}}$.
+explanation: 'On encadre ${{b}}$ par deux multiples consécutifs de ${{a}}$ : ${{a}} \times {{floor(b/a)}} = {{a*floor(b/a)}}$ et ${{a}} \times {{floor(b/a)+1}} = {{a*(floor(b/a)+1)}}$. Le plus petit multiple de ${{a}}$ strictement supérieur à ${{b}}$ est donc ${{a*(floor(b/a)+1)}}$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un point situé sur l'axe de symétrie a pour symétrique lui-même.
 answer: true
-explanation: Lorsqu'on plie la feuille suivant l'axe, les points situés sur le pli ne se déplacent pas.
+explanation: 'Lorsqu''on plie la feuille le long de l''axe, les points situés sur le pli ne bougent pas. Un point de l''axe est donc son propre symétrique : l''affirmation est vraie.'

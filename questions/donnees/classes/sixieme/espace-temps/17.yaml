@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Convertir $1$ h $15$ min en minutes.
-answer: '75'
-explanation: On remplace une heure par $60$ minutes. On obtient $60+15 = 75$ min.
+variables:
+  h: 'randint(1, 4)'
+  m: '5 * randint(1, 11)'
+text: 'Convertir ${{h}}$ h ${{m}}$ min en minutes.'
+answer: '{{60 * h + m}}'
+explanation: 'Une heure dure $60$ min, donc ${{h}}$ h $= {{h}} \times 60 = {{60 * h}}$ min. Alors ${{h}}$ h ${{m}}$ min $= {{60 * h}} + {{m}} = {{60 * h + m}}$ min.'

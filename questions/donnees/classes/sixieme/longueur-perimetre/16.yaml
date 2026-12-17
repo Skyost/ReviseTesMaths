@@ -8,4 +8,4 @@ choices:
   - côté
 answers:
   - 1
-explanation: Pour un polygone, on obtient cette longueur en ajoutant les longueurs de tous ses côtés.
+explanation: 'Le périmètre d''une figure est la longueur de son contour. Pour un polygone, on l''obtient en additionnant les longueurs de tous ses côtés.'

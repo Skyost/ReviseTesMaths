@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de minutes séparent $23$ h $40$ de minuit ?
 answer: '20'
-explanation: De $23$ h $40$ à minuit, il reste $60-40 = 20$ min.
+explanation: 'Minuit correspond à $24$ h. De $23$ h $40$ à $24$ h, il s''écoule $60 - 40 = 20$ min.'

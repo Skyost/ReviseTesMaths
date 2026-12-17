@@ -5,4 +5,4 @@ associations:
   $36\div 10$: $3{,}6$
   $36\div 100$: $0{,}36$
   $36\div 1\,000$: $0{,}036$
-explanation: En divisant $36$ par $10$, on obtient $36$ dixièmes. En divisant $36$ par $100$, on obtient $36$ centièmes et en le divisant par $1\,000$, on obtient $36$ millièmes.
+explanation: 'Diviser par $10$, $100$ ou $1\,000$ revient à décaler la virgule de un, deux ou trois rangs vers la gauche. Donc $36 \div 10 = 3{,}6$, $36 \div 100 = 0{,}36$ et $36 \div 1\,000 = 0{,}036$.'

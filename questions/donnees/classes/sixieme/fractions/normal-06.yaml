@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une bouteille contient $1{,}5$ L d'eau. On en boit les deux tiers. Combien de cL d'eau reste-t-il ?
 answer: '50'
-explanation: La bouteille contient $150$ cL. Il en reste un tiers, soit $150\div 3 = 50$ cL.
+explanation: 'On convertit : $1{,}5$ L $= 150$ cL. Si on en boit les deux tiers, il en reste un tiers : $150 \div 3 = 50$. Il reste donc $50$ cL d''eau.'

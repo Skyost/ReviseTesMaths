@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Tom et Inès ont à eux deux $35$ billes. Inès en a $7$ de plus que Tom. Combien Tom a-t-il de billes ?
 answer: '14'
-explanation: On retire les $7$ billes supplémentaires d'Inès. Il reste $35-7 = 28$ billes à partager en deux parts égales. Tom en a donc $14$.
+explanation: 'Si on retire les $7$ billes en plus d''Inès, il reste $35 - 7 = 28$ billes, que l''on peut partager en deux parts égales : $28 \div 2 = 14$. Tom a donc $14$ billes (et Inès en a $21$).'

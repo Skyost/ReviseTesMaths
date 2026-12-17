@@ -3,4 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $350\div 1\,000$.
 decimalOnly: true
 answer: 0,35
-explanation: On a $350\div 1\,000 = 0{,}350 = 0{,}35$.
+explanation: 'Diviser par $1\,000$ revient à décaler la virgule de trois rangs vers la gauche : $350 \div 1\,000 = 0{,}350 = 0{,}35$.'

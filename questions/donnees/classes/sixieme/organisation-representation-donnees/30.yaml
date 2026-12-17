@@ -5,4 +5,4 @@ associations:
   $\frac{1}{2}$: $50$ %
   $\frac{1}{4}$: $25$ %
   $\frac{3}{4}$: $75$ %
-explanation: Un demi-disque représente la moitié de $100$ %, soit $50$ %. Un quart en représente $25$ % et trois quarts en représentent $3\times 25$ %, soit $75$ %.
+explanation: 'Le disque entier représente $100$ %. Un demi-disque en représente donc $50$ %, un quart $100 \div 4 = 25$ %, et trois quarts $3 \times 25 = 75$ %.'

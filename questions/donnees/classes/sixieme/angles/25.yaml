@@ -4,4 +4,4 @@ variables:
   a: randint(15, 165)
 text: Deux angles sont opposés par le sommet. L'un mesure ${{a}}^\circ$. Donner la mesure de l'autre en degrés.
 answer: '{{a}}'
-explanation: Deux angles opposés par le sommet ont la même mesure. Le second mesure donc également ${{a}}^\circ$.
+explanation: 'Deux angles opposés par le sommet ont la même mesure. Le second angle mesure donc lui aussi ${{a}}^\circ$.'

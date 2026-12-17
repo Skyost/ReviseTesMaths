@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un produit est toujours supérieur à chacun de ses facteurs.
 answer: false
-explanation: Par exemple, $4\times 0{,}5 = 2$ et $2<4$.
+explanation: 'Un contre-exemple suffit : $4 \times 0{,}5 = 2$, et $2 < 4$. Multiplier par un nombre inférieur à $1$ diminue le nombre de départ. L''affirmation est donc fausse.'

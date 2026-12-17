@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Les deux côtés de même longueur ont pour extrémité commune le sommet principal $A$. Ainsi, $AB = AC$.
+explanation: 'Les deux côtés de même longueur ont pour extrémité commune le sommet principal $A$ : on a donc $AB = AC$. Les côtés $[AB]$ et $[AC]$ ont la même longueur.'

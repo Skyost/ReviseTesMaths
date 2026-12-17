@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une pièce mesure $5$ m de long et $350$ cm de large. Calculer son aire en m².
 answer: 17,5
-explanation: On a $350$ cm $= 3{,}5$ m. L'aire de la pièce est donc $5\times 3{,}5 = 17{,}5$ m².
+explanation: 'Il faut exprimer les deux dimensions dans la même unité : $350$ cm $= 3{,}5$ m. L''aire de la pièce vaut alors $5 \times 3{,}5 = 17{,}5$ m².'

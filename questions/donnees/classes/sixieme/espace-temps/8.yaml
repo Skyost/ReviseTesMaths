@@ -7,4 +7,4 @@ choices:
   - traits pleins
 answers:
   - 1
-explanation: Les pointillés permettent de distinguer les arêtes cachées des arêtes visibles, tracées en traits pleins.
+explanation: 'En perspective cavalière, les arêtes cachées sont représentées en pointillés, pour les distinguer des arêtes visibles, tracées en traits pleins.'

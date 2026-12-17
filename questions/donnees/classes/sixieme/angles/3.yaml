@@ -12,4 +12,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: La lettre désignant le sommet de l'angle doit être au milieu. Ici, c'est la lettre $B$.
+explanation: 'La lettre du sommet doit être placée au milieu : ici, c''est $B$. Les deux autres lettres peuvent être écrites dans n''importe quel ordre. L''angle se note donc $\widehat{ABC}$ ou $\widehat{CBA}$.'

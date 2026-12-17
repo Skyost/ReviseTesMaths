@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Toute droite passant par le centre d'un cercle est un axe de symétrie de ce cercle.
 answer: true
-explanation: Le centre a pour symétrique lui-même et le rayon est conservé. Le cercle a donc pour symétrique lui-même.
+explanation: 'Le centre est sur l''axe : il est donc son propre symétrique. Comme le rayon est conservé, le cercle a pour symétrique lui-même. L''affirmation est donc vraie.'

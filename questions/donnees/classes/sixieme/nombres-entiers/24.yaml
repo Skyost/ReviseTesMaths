@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Donner la moitié de $1\,200$.
-answer: '600'
-explanation: On a $2\times 600 = 1\,200$. La moitié de $1\,200$ est donc $600$.
+variables:
+  n: '100 * randint(6, 49)'
+conditions:
+  - 'n % 200 != 0'
+text: 'Donner la moitié de ${{n}}$.'
+answer: '{{n / 2}}'
+explanation: 'La moitié d''un nombre s''obtient en le divisant par $2$ : ${{n}} \div 2 = {{n / 2}}$. On vérifie : $2 \times {{n / 2}} = {{n}}$.'

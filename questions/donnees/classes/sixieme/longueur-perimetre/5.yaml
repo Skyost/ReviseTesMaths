@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Le point $I$ est le milieu de $[EF]$. On a $EI = 3{,}5$ cm. Calculer $EF$ en cm.
-answer: '7'
-explanation: On a $EI = IF = 3{,}5$ cm. Donc $EF = 3{,}5+3{,}5 = 7$ cm.
+variables:
+  n: 'randint(11, 99)'
+text: 'Le point $I$ est le milieu de $[EF]$. On a $EI = {{n / 10}}$ cm. Calculer $EF$, en cm.'
+answer: '{{n / 5}}'
+explanation: 'Comme $I$ est le milieu de $[EF]$, on a $EI = IF = {{n / 10}}$ cm. Donc $EF = 2 \times {{n / 10}} = {{n / 5}}$ cm.'

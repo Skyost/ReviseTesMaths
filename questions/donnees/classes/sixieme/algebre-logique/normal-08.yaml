@@ -2,4 +2,4 @@ category: normal
 type: input
 text: La somme de trois nombres entiers consécutifs vaut $72$. Donner le plus grand de ces nombres.
 answer: '25'
-explanation: On retire $1$ au plus grand nombre et on ajoute $1$ au plus petit. Les trois nombres sont alors égaux à $72\div 3 = 24$. Le plus grand était donc $25$.
+explanation: 'Trois entiers consécutifs s''écrivent « le nombre du milieu moins $1$ », « le nombre du milieu » et « le nombre du milieu plus $1$ ». Leur somme vaut donc trois fois le nombre du milieu : $72 \div 3 = 24$. Les nombres sont $23$, $24$ et $25$ : le plus grand est $25$.'

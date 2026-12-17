@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Calculer $12{,}08+0{,}9$.
-answer: 12,98
-explanation: On a $0{,}9 = 0{,}90$. D'où $12{,}08+0{,}90 = 12{,}98$.
+variables:
+  a: 'randint(5, 19)'
+  p: 'randint(1, 9)'
+  q: 'randint(1, 9)'
+conditions:
+  - 'p != 0'
+text: 'Calculer ${{a + p / 100}} + {{q / 10}}$.'
+answer: '{{a + p / 100 + q / 10}}'
+explanation: 'On écrit les deux nombres avec le même nombre de décimales : ${{q / 10}} = {{q / 10}}0$. Alors ${{a + p / 100}} + {{q / 10}} = {{a + p / 100 + q / 10}}$.'

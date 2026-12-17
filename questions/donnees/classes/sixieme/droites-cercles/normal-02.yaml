@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: Les droites $(d)$ et $(f)$ sont perpendiculaires à $(e)$ d'après l'énoncé. Comme $(g)$ est parallèle à $(d)$, elle est également perpendiculaire à $(e)$.
+explanation: 'D''après l''énoncé, $(d)$ et $(f)$ sont perpendiculaires à $(e)$. De plus, $(g) \parallel (d)$ et $(d) \perp (e)$, donc $(g) \perp (e)$. Les droites perpendiculaires à $(e)$ sont donc $(d)$, $(f)$ et $(g)$.'

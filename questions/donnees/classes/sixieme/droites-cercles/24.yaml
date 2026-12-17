@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le centre d'un cercle appartient à ce cercle.
 answer: false
-explanation: Sa distance au centre est nulle.
+explanation: 'La distance du centre à lui-même est nulle, alors que les points du cercle sont à une distance égale au rayon. Le centre n''appartient donc pas au cercle : l''affirmation est fausse.'

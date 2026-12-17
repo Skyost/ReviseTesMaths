@@ -7,4 +7,4 @@ choices:
   - $\frac{2}{8}$
 answers:
   - 1
-explanation: Il y a $8-3-2 = 3$ secteurs verts. Chaque secteur a la même probabilité d'être désigné.
+explanation: 'Il y a $8 - 3 - 2 = 3$ secteurs verts sur $8$ secteurs identiques. La probabilité vaut donc $\frac{3}{8}$.'

@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: On a $24 = 3\times 8 = 2\times 12$. En revanche, la division euclidienne de $24$ par $9$ a pour reste $6$.
+explanation: 'On a $24 = 3 \times 8 = 2 \times 12$ : $3$, $8$ et $12$ sont donc des diviseurs de $24$. En revanche, $24 = 9 \times 2 + 6$ : le reste n''est pas nul, donc $9$ n''en est pas un.'

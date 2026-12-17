@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Convertir $450$ mm en cm.
-answer: '45'
-explanation: Un centimètre vaut $10$ mm. On obtient donc $450\div 10 = 45$ cm.
+variables:
+  n: 'randint(11, 99)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Convertir ${{10 * n}}$ mm en cm.'
+answer: '{{n}}'
+explanation: 'On a $1$ cm $= 10$ mm. On divise donc par $10$ : ${{10 * n}} \div 10 = {{n}}$. Donc ${{10 * n}}$ mm $= {{n}}$ cm.'

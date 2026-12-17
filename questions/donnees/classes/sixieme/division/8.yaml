@@ -7,4 +7,4 @@ choices:
   - $29 = 4\times 8-3$
 answers:
   - 1
-explanation: Les trois égalités sont vraies, mais le reste doit être positif ou nul et strictement inférieur à $4$. Seul $1$ convient.
+explanation: 'Les trois égalités sont vraies, mais dans une division euclidienne, le reste doit être positif et strictement inférieur au diviseur $4$. Seule l''égalité $29 = 4 \times 7 + 1$ convient donc.'

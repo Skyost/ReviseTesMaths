@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le bâton le plus large d'un diagramme en bâtons correspond nécessairement au plus grand effectif.
 answer: false
-explanation: C'est la hauteur des bâtons qui donne l'effectif.
+explanation: 'C''est la hauteur des bâtons qui donne l''effectif, et non leur largeur (les bâtons ont d''ailleurs tous la même largeur). L''affirmation est donc fausse.'

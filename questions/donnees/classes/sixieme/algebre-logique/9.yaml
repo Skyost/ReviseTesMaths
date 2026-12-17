@@ -5,4 +5,4 @@ variables:
   b: a*randint(4, 9)
 text: Quel nombre complète l'égalité ${{a}}\times \dots = {{b}}$ ?
 answer: '{{b/a}}'
-explanation: Le facteur manquant vaut ${{b}}\div {{a}} = {{b/a}}$. On vérifie que ${{a}}\times {{b/a}} = {{b}}$.
+explanation: 'Le facteur manquant s''obtient par une division : ${{b}} \div {{a}} = {{b/a}}$. On vérifie : ${{a}} \times {{b/a}} = {{b}}$.'

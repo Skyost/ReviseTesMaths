@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Calculer $1{,}75+6{,}3+0{,}25$.
 answer: 8,3
-explanation: On regroupe $1{,}75$ et $0{,}25$ dont la somme est $2$. Il reste à calculer $2+6{,}3 = 8{,}3$.
+explanation: 'On regroupe les termes dont la somme est un nombre entier : $1{,}75 + 0{,}25 = 2$. Il reste alors à calculer $2 + 6{,}3 = 8{,}3$.'

@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: On multiplie le numérateur et le dénominateur de $\frac{1}{2}$ par un même nombre. Ici, on peut choisir $4$, $3$ ou $5$.
+explanation: 'On multiplie le numérateur et le dénominateur de $\frac{1}{2}$ par un même nombre : $\frac{1 \times 4}{2 \times 4} = \frac{4}{8}$, $\frac{1 \times 3}{2 \times 3} = \frac{3}{6}$ et $\frac{1 \times 5}{2 \times 5} = \frac{5}{10}$. En revanche, $\frac{2}{5} < \frac{1}{2}$, car $2 \times 2 < 5$.'

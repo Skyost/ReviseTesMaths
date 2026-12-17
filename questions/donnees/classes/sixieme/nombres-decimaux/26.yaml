@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner l'arrondi au centième de $5{,}678$.
 answer: 5,68
-explanation: Le chiffre des millièmes est $8$. On augmente donc de $1$ le chiffre des centièmes.
+explanation: 'Le chiffre des millièmes est $8$. Comme $8 \geq 5$, on augmente de $1$ le chiffre des centièmes. L''arrondi au centième est donc $5{,}68$.'

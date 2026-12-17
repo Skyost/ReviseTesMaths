@@ -8,4 +8,4 @@ choices:
   - possible
 answers:
   - 1
-explanation: Aucune des faces du dé ne porte le numéro $7$. La probabilité de cet événement vaut donc $0$.
+explanation: 'Aucune face du dé ne porte le numéro $7$ : l''événement est donc impossible (sa probabilité vaut $0$).'

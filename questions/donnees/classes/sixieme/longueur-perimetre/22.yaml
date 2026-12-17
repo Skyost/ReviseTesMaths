@@ -1,5 +1,13 @@
 category: quick
 type: input
-text: Un triangle a pour côtés $5$ cm, $6$ cm et $8$ cm. Quel est son périmètre en cm ?
-answer: '19'
-explanation: Il suffit d'ajouter les longueurs des trois côtés. On obtient $5+6+8 = 19$ cm.
+variables:
+  a: 'randint(3, 7)'
+  b: 'randint(4, 8)'
+  c: 'randint(5, 10)'
+conditions:
+  - 'c < a + b'
+  - 'a < b'
+  - 'b < c'
+text: 'Un triangle a pour côtés ${{a}}$ cm, ${{b}}$ cm et ${{c}}$ cm. Quel est son périmètre, en cm ?'
+answer: '{{a + b + c}}'
+explanation: 'On additionne les longueurs des trois côtés : ${{a}} + {{b}} + {{c}} = {{a + b + c}}$. Le périmètre vaut donc ${{a + b + c}}$ cm.'
