@@ -125,6 +125,45 @@ void main() {
     expect(find.text('Question 3'), findsOneWidget);
   });
 
+  testWidgets('System back asks before leaving a series and exits the results directly', (tester) async {
+    final question = ChapterQuestionContext(const InputQuestion(chapterId: 'maths', text: '1 + 1 ?', answer: '2'));
+    await tester.pumpWidget(
+      _app(
+        Builder(
+          builder: (context) => FButton(
+            onPress: () => QuestionsPage.push(context, questions: [question], preview: true),
+            child: const Text('Commencer'),
+          ),
+        ),
+      ),
+    );
+    for (final finish in [false, true]) {
+      await tester.tap(find.text('Commencer'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(EditableText), '2');
+      await tester.pumpAndSettle();
+      if (finish) {
+        await tester.tap(find.text('Terminer'));
+        await tester.pumpAndSettle();
+        expect(find.byType(EndOfQuestions), findsOneWidget);
+        await tester.binding.handlePopRoute();
+      } else {
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.text('Série en cours'), findsOneWidget);
+        await tester.tap(find.text('Non'));
+        await tester.pumpAndSettle();
+        expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, '2');
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Oui'));
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('Commencer'), findsOneWidget);
+      expect(find.text('Série en cours'), findsNothing);
+    }
+  });
+
   testWidgets('Trying an unsaved question does not affect scores or revision dates', (tester) async {
     final question = ChapterQuestionContext.custom(const InputQuestion(chapterId: 'custom-1', text: '1 + 1 ?', answer: '2'));
     await tester.pumpWidget(_app(QuestionsPage(questions: [question], preview: true)));

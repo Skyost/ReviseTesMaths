@@ -20,6 +20,7 @@ import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
+import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
@@ -34,23 +35,64 @@ Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => Pro
   ),
 );
 
-void main() {
-  testWidgets('An eight-column variation table fits in a narrow question', (tester) async {
-    // Use the bundled math fonts. Flutter's test font gives every symbol the same width.
-    await tester.runAsync(() async {
-      final fonts = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
-      for (final font in fonts) {
-        String family = font['family'];
-        if (!family.startsWith('packages/flutter_math_fork/')) {
-          continue;
-        }
-        FontLoader loader = FontLoader(family);
-        for (final face in font['fonts']) {
-          loader.addFont(rootBundle.load(face['asset']));
-        }
-        await loader.load();
+Future<void> _loadMathFonts(WidgetTester tester) async {
+  // Use the bundled math fonts. Flutter's test font gives every symbol the same width.
+  await tester.runAsync(() async {
+    final fonts = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
+    for (final font in fonts) {
+      String family = font['family'];
+      if (!family.startsWith('packages/flutter_math_fork/')) {
+        continue;
       }
-    });
+      FontLoader loader = FontLoader(family);
+      for (final face in font['fonts']) {
+        loader.addFont(rootBundle.load(face['asset']));
+      }
+      await loader.load();
+    }
+  });
+}
+
+void main() {
+  testWidgets('Every active table cell stays visible while typing on a narrow phone', (tester) async {
+    await _loadMathFonts(tester);
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(320, 568);
+    addTearDown(tester.view.reset);
+    final question = ChapterQuestionContext(
+      const FieldsQuestion(
+        chapterId: 'maths',
+        text: 'Compléter le tableau.',
+        isTable: true,
+        rows: [
+          ['x', '1', '2', '3', '4', '5'],
+          ['f(x)', '[[1]]', '[[2]]', '[[3]]', '[[4]]', '[[5]]'],
+        ],
+      ),
+    );
+    Answer? submitted;
+    await tester.pumpWidget(_app(QuestionDisplay(questions: [question], answers: const [], onAnswerSubmitted: (answer) => submitted = answer)));
+    await tester.pumpAndSettle();
+    for (int i = 1; i <= 5; i++) {
+      if (i > 1) {
+        await tester.tap(find.bySemanticsLabel('Vers la droite'));
+        await tester.pump();
+      }
+      await tester.tap(find.bySemanticsLabel('$i').last);
+      await tester.pump();
+      final active = find.byWidgetPredicate((widget) => widget is MathField && widget.focused);
+      expect(tester.widget<MathField>(active).controller.text, '$i');
+      expect(tester.getTopLeft(active).dx, greaterThanOrEqualTo(0));
+      expect(tester.getTopRight(active).dx, lessThanOrEqualTo(320));
+    }
+    await tester.tap(find.text('Terminer'));
+    await tester.pumpAndSettle();
+    expect(submitted!.object, ['1', '2', '3', '4', '5']);
+  });
+
+  testWidgets('An eight-column variation table fits in a narrow question', (tester) async {
+    await _loadMathFonts(tester);
     const table = r'''Lire les variations de $f$.
 
 | $x$ | $-3$ |   | $-1$ |   | $2$ |   | $5$ |
@@ -184,11 +226,20 @@ void main() {
       _app(QuestionDisplay(questions: [question], answers: const [], onAnswerSubmitted: (answer) => submitted = answer)),
     );
     await tester.pumpAndSettle();
-    for (final index in [0, 0, 0, 1]) {
+    Future<void> togglePair(int index) async {
       final label = question.parsedAnswers[question.targetAssociations[index]!];
       await tester.tap(find.descendant(of: find.byType(FButton), matching: find.text(label, findRichText: true)).first);
       await tester.pumpAndSettle();
     }
+
+    await tester.tap(find.text('Terminer'));
+    expect(submitted, isNull);
+    await togglePair(0);
+    await togglePair(1);
+    await togglePair(0); // Undo the first pair.
+    await tester.tap(find.text('Terminer'));
+    expect(submitted, isNull);
+    await togglePair(0);
     await tester.tap(find.text('Terminer'));
     await tester.pumpAndSettle();
     expect(question.verify(submitted!.object), isTrue);
@@ -219,6 +270,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(FRadio), fillBlank ? findsNothing : findsNWidgets(2));
+      await tester.tap(find.text('Terminer'));
+      expect(submitted, isNull);
       await tester.tap(find.text('triangle', findRichText: true).first);
       await tester.pumpAndSettle();
       await tester.tap(find.text('rectangle', findRichText: true).first);
@@ -236,6 +289,27 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('angles droits', findRichText: true), findsWidgets);
     }
+  });
+
+  testWidgets('A multiple choice accepts any non-empty selection, including an incorrect one', (tester) async {
+    final question = ChapterQuestionContext(
+      const ChoiceQuestion(chapterId: 'maths', text: 'Nombres pairs ?', choices: ['deux', 'trois', 'quatre'], answers: {1, 3}),
+    );
+    Answer? submitted;
+    await tester.pumpWidget(_app(QuestionDisplay(questions: [question, question], answers: const [], onAnswerSubmitted: (answer) => submitted = answer)));
+    await tester.pumpAndSettle();
+    final option = find.text('trois', findRichText: true);
+    await tester.tap(option);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Suivant'));
+    await tester.pumpAndSettle();
+    expect(question.verify(submitted!.object), isFalse);
+    submitted = null;
+    await tester.tap(option);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Suivant'));
+    await tester.pumpAndSettle();
+    expect(submitted, isNull);
   });
 
   testWidgets('A chapter can start a series even when its questions arrive after several frames', (tester) async {

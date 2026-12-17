@@ -149,19 +149,16 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
   late final Chronometer? chronometer = widget.enableCounter ? Chronometer() : null;
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    onPopInvokedWithResult: (didPop, result) async {
-      if (didPop) {
-        return;
-      }
-      bool shouldPop = await onCancel();
-      if (context.mounted && shouldPop) {
-        Navigator.pop(context, result);
-      }
-    },
-    child: ListenableBuilder(
-      listenable: answersController,
-      builder: (context, _) => AnimatedSwitcher(
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: answersController,
+    builder: (context, _) => PopScope<void>(
+      canPop: answersController.isFinished,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !answersController.isFinished) {
+          onCancel();
+        }
+      },
+      child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 200),
         child: buildChild(),
       ),
@@ -198,33 +195,32 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
           answersController.verifyAndAddAnswer(answer, widget.questions[answers.length]);
         }
       },
-      onCancel: () async {
-        if (await onCancel() && mounted) {
-          Navigator.pop(context);
-        }
-      },
+      onCancel: onCancel,
     );
   }
 
-  /// Shows the back dialog.
-  Future<bool> onCancel() async =>
-      (await showAppDialog<bool>(
-        context: context,
-        title: const Text('Série en cours'),
-        body: const Text('Veux-tu arrêter maintenant ?'),
-        actions: [
-          FButton(
-            variant: .outline,
-            onPress: () => Navigator.pop(context, false),
-            child: const Text('Non'),
-          ),
-          FButton(
-            onPress: () => Navigator.pop(context, true),
-            child: const Text('Oui'),
-          ),
-        ],
-      )) ==
-      true;
+  /// Confirms both the close button and system back during a series.
+  Future<void> onCancel() async {
+    final confirmed = await showAppDialog<bool>(
+      context: context,
+      title: const Text('Série en cours'),
+      body: const Text('Veux-tu arrêter maintenant ?'),
+      actions: [
+        FButton(
+          variant: .outline,
+          onPress: () => Navigator.pop(context, false),
+          child: const Text('Non'),
+        ),
+        FButton(
+          onPress: () => Navigator.pop(context, true),
+          child: const Text('Oui'),
+        ),
+      ],
+    );
+    if (confirmed == true && mounted) {
+      Navigator.pop(context);
+    }
+  }
 
   /// Called when the answers change.
   Future<void> onAnswersChanged() async {

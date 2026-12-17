@@ -113,6 +113,9 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
   ChoiceQuestion get question => super.question as ChoiceQuestion;
 
   @override
+  bool canSubmit(Set<int> answer) => answer.isNotEmpty;
+
+  @override
   bool verify(Set<int> userAnswer) => setEquals(targetChoices, SplayTreeSet.of(userAnswer));
 }
 
@@ -148,6 +151,9 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
 
   @override
   AssociationQuestion get question => super.question as AssociationQuestion;
+
+  @override
+  bool canSubmit(Map<int, int> answer) => answer.length == parsedQuestions.length;
 
   @override
   bool verify(Map<int, int> userAnswer) => mapEquals(targetAssociations, SplayTreeMap.of(userAnswer));
