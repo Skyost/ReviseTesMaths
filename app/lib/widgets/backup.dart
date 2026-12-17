@@ -64,7 +64,7 @@ class _BackupActionsState extends ConsumerState<BackupActions> {
       message = await action();
       success = true;
     } on FormatException {
-      message = 'Le fichier doit être au format de Révise tes maths ! et ne pas dépasser 16 Mo.';
+      message = 'Utilise un fichier JSON de 16 Mo maximum exporté depuis Révise tes maths !';
     } catch (_) {
       message = 'Vérifie le fichier et les autorisations de ton appareil, puis réessaie.';
     }
@@ -120,14 +120,17 @@ class _BackupActionsState extends ConsumerState<BackupActions> {
     if (!mounted) {
       return null;
     }
-    int count = backup.decks.length;
-    String series = count == 1 ? '1 série' : '$count séries';
+    String series = switch (backup.decks.length) {
+      0 => 'Cette sauvegarde ne contient aucune série. Tes séries actuelles seront supprimées.',
+      1 => 'La série de cette sauvegarde remplacera toutes tes séries actuelles.',
+      int count => 'Les $count séries de cette sauvegarde remplaceront toutes tes séries actuelles.',
+    };
     bool confirmed = await showConfirmationDialog(
       context: context,
       title: Text(backup.isFull ? 'Restaurer la sauvegarde ?' : 'Ajouter une série ?'),
       body: Text(
         backup.isFull
-            ? 'Ce fichier contient $series. Il remplacera toutes tes séries, tes scores, tes dates de révision et tes réglages. Ta classe téléchargée et l’activation des notifications ne changent pas.'
+            ? '$series Tes scores, tes dates de révision et tes réglages seront remplacés. Ta classe téléchargée et l’activation des notifications ne changent pas.'
             : 'La série « ${backup.decks.single.name} » sera ajoutée à tes questions personnalisées. Tes autres séries seront conservées.',
       ),
       confirmLabel: backup.isFull ? 'Remplacer' : 'Ajouter',
