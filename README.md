@@ -56,10 +56,3 @@ Le [compilateur](questions/bin/compile_questions.dart) transforme les exercices 
 Une erreur dans un exercice ? [Signalez-la](https://github.com/Skyost/ReviseTesMaths/issues/new?template=bug_report.md) en indiquant la classe, le chapitre et l’énoncé. Si les nombres changent d’une série à l’autre, joignez les valeurs qui ont posé problème.
 
 Pour proposer une modification, suivez le guide du dossier concerné et ouvrez une pull request vers `main`. Vous pouvez aussi [suggérer une fonctionnalité](https://github.com/Skyost/ReviseTesMaths/issues/new?template=feature_request.md).
-
----
-
-<p align="center">
-  Un projet libre de <a href="https://skyost.eu/">Hugo Delaunay</a>, professeur de mathématiques · <a href="LICENSE">GNU GPL v3</a><br>
-  Soutenir le projet sur <a href="https://github.com/sponsors/Skyost">GitHub Sponsors</a>, <a href="https://ko-fi.com/Skyost">Ko-fi</a> ou <a href="https://paypal.me/Skyost">PayPal</a>
-</p>
