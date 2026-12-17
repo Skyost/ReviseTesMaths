@@ -14,19 +14,21 @@ Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliqu
 
 | Classe | Chapitres | Questions | Exemple |
 | --- | ---: | ---: | --- |
-| [Sixième](sixieme/) | 16 | 640 | [Calculer une heure d’arrivée](sixieme/espace-temps/27.yaml) |
-| [Cinquième](cinquieme/) | 14 | 560 | [Évaluer une expression](cinquieme/calcul-litteral/15.yaml) |
-| [Quatrième](quatrieme/) | 10 | 400 | [Associer fractions et pourcentages](quatrieme/probabilites/15.yaml) |
-| [Troisième](troisieme/) | 11 | 440 | [Lire des antécédents sur un graphique](troisieme/fonctions/29.yaml) |
-| [Seconde](seconde/) | 16 | 640 | [Factoriser une expression](seconde/calcul-litteral-equations/1.yaml) |
-| [Première STMG](premiere-stmg/) | 13 | 520 | [Compenser une hausse de prix](premiere-stmg/proportions-evolutions/27.yaml) |
+| [Sixième](donnees/classes/sixieme/) | 16 | 640 | [Calculer une heure d’arrivée](donnees/classes/sixieme/espace-temps/27.yaml) |
+| [Cinquième](donnees/classes/cinquieme/) | 14 | 560 | [Évaluer une expression](donnees/classes/cinquieme/calcul-litteral/15.yaml) |
+| [Quatrième](donnees/classes/quatrieme/) | 10 | 400 | [Associer fractions et pourcentages](donnees/classes/quatrieme/probabilites/15.yaml) |
+| [Troisième](donnees/classes/troisieme/) | 11 | 440 | [Lire des antécédents sur un graphique](donnees/classes/troisieme/fonctions/29.yaml) |
+| [Seconde](donnees/classes/seconde/) | 16 | 640 | [Factoriser une expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) |
+| [Première STMG](donnees/classes/premiere-stmg/) | 13 | 520 | [Compenser une hausse de prix](donnees/classes/premiere-stmg/proportions-evolutions/27.yaml) |
+
+Les exercices sont rangés dans [`donnees/`](donnees/). Les chapitres sont dans [`classes/`](donnees/classes/), avec un dossier par classe. Les exercices proposés à toutes les classes, les [automatismes](donnees/entrainement/automatismes/) et le [calcul mental](donnees/entrainement/calcul-mental/), sont dans [`entrainement/`](donnees/entrainement/). Le reste de `questions/` contient le moteur et le compilateur.
 
 Pour retrouver une question à partir d’une capture, cherche quelques mots de l’énoncé dans le dossier de la classe. Si les nombres changent, choisis un extrait sans valeur numérique.
 
-Le chapitre [Calcul littéral et équations](seconde/calcul-litteral-equations/) illustre l’organisation des sources.
+Le chapitre [Calcul littéral et équations](donnees/classes/seconde/calcul-litteral-equations/) illustre l’organisation des sources.
 
 ```text
-seconde/
+donnees/classes/seconde/
 ├── grade.yaml                       Classe, nom abrégé et ordre
 └── calcul-litteral-equations/
     ├── chapter.yaml                 Chapitre, icône et ordre
@@ -34,11 +36,11 @@ seconde/
     └── normal-01.yaml               Question normale
 ```
 
-Les noms des dossiers et des fichiers servent d’identifiants dans l’API. Conserve-les quand tu corriges un exercice. Pour une nouvelle question, choisis un nom libre et évite `index.yaml`, réservé au compilateur. Le champ facultatif `order` de [`grade.yaml`](seconde/grade.yaml) et de [`chapter.yaml`](seconde/calcul-litteral-equations/chapter.yaml) fixe l’ordre d’affichage.
+Les noms des dossiers et des fichiers servent d’identifiants dans l’API. Conserve-les quand tu corriges un exercice. Pour une nouvelle question, choisis un nom libre et évite `index.yaml`, réservé au compilateur. Le champ facultatif `order` de [`grade.yaml`](donnees/classes/seconde/grade.yaml) et de [`chapter.yaml`](donnees/classes/seconde/calcul-litteral-equations/chapter.yaml) fixe l’ordre d’affichage.
 
 ## Écrire une question
 
-Voici [une question de quatrième](quatrieme/nombres-relatifs/10.yaml) sur le signe d’un produit.
+Voici [une question de quatrième](donnees/classes/quatrieme/nombres-relatifs/10.yaml) sur le signe d’un produit.
 
 ```yaml
 category: quick
@@ -54,22 +56,22 @@ explanation: On peut regrouper quatre des facteurs négatifs deux par deux. Il r
 ```
 
 - **Catégorie.** Une question `quick` vérifie le cours ou une application immédiate. Une question `normal` demande davantage de raisonnement. Chaque chapitre contient 30 rapides et 10 normales. Une série mixte de dix questions en tire cinq de chaque catégorie.
-- **Énoncé.** Écris les formules en LaTeX entre deux signes `$`. En YAML, les guillemets simples préservent les barres obliques inverses de `\frac` ou `\times`. Pour un [tableau de valeurs](premiere-stmg/fonctions-affines/normal-03.yaml), utilise un bloc multiligne `|-`.
+- **Énoncé.** Écris les formules en LaTeX entre deux signes `$`. En YAML, les guillemets simples préservent les barres obliques inverses de `\frac` ou `\times`. Pour un [tableau de valeurs](donnees/classes/premiere-stmg/fonctions-affines/normal-03.yaml), utilise un bloc multiligne `|-`.
 - **Correction.** Dans `explanation`, donne le raisonnement qui permet de retrouver la réponse. Les propositions sont mélangées à l’écran. Nomme donc la réponse (« négatif ») plutôt que sa position (« le premier choix »).
 
 ### Choisir le type de réponse
 
 | Exemple | Champs à renseigner |
 | --- | --- |
-| [Choix unique ou multiple](premiere-stmg/proportions-evolutions/30.yaml) | `type: choice`, au moins deux propositions distinctes dans `choices` et les indices des bonnes réponses dans `answers`. La numérotation commence à **1**. |
-| [Phrase à compléter](seconde/echantillonnage/25.yaml) | `type: choice` et `fillBlank: true`. Marque un seul trou avec `…` ou `\dots` dans une formule et indique une seule bonne réponse. |
-| [Associations](quatrieme/probabilites/15.yaml) | `type: association`. Dans `associations`, relie chaque élément à une réponse distincte. Prévois au moins deux paires. |
-| [Réponse à saisir](quatrieme/probabilites/20.yaml) | `type: input` et `answer`. Pour les nombres, `0,3`, `0.3` et `3/10` sont équivalents. Ajoute `decimalOnly: true` pour exclure les fractions. |
-| [Vrai ou faux](premiere-stmg/loi-bernoulli/29.yaml) | `type: yesNo` avec `answer: true` ou `answer: false`. |
+| [Choix unique ou multiple](donnees/classes/premiere-stmg/proportions-evolutions/30.yaml) | `type: choice`, au moins deux propositions distinctes dans `choices` et les indices des bonnes réponses dans `answers`. La numérotation commence à **1**. |
+| [Phrase à compléter](donnees/classes/seconde/echantillonnage/25.yaml) | `type: choice` et `fillBlank: true`. Marque un seul trou avec `…` ou `\dots` dans une formule et indique une seule bonne réponse. |
+| [Associations](donnees/classes/quatrieme/probabilites/15.yaml) | `type: association`. Dans `associations`, relie chaque élément à une réponse distincte. Prévois au moins deux paires. |
+| [Réponse à saisir](donnees/classes/quatrieme/probabilites/20.yaml) | `type: input` et `answer`. Pour les nombres, `0,3`, `0.3` et `3/10` sont équivalents. Ajoute `decimalOnly: true` pour exclure les fractions. |
+| [Vrai ou faux](donnees/classes/premiere-stmg/loi-bernoulli/29.yaml) | `type: yesNo` avec `answer: true` ou `answer: false`. |
 
 ## Faire varier les nombres
 
-Dans [cet exercice de cinquième](cinquieme/calcul-litteral/15.yaml), l’application tire une valeur de *x* à chaque présentation. Si elle tire 7, l’élève doit saisir 49 et le corrigé reprend le même 7.
+Dans [cet exercice de cinquième](donnees/classes/cinquieme/calcul-litteral/15.yaml), l’application tire une valeur de *x* à chaque présentation. Si elle tire 7, l’élève doit saisir 49 et le corrigé reprend le même 7.
 
 ```yaml
 category: quick
@@ -101,13 +103,13 @@ Les fonctions mathématiques de [Scriny](https://pub.dev/packages/scriny), comme
 
 ## Écrire des automatismes
 
-Les [automatismes](automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. Ces exercices sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier numérique.
+Les [automatismes](donnees/entrainement/automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. Ces exercices sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier numérique.
 
-Le fichier [`grade.yaml`](automatismes/grade.yaml) contient `listed: false`. Le dossier n’apparaît donc pas dans la liste des classes, mais l’application le télécharge avec chacune d’elles. Les identifiants de ses dossiers ne doivent pas reprendre ceux d’un chapitre.
+Le fichier [`grade.yaml`](donnees/entrainement/automatismes/grade.yaml) contient `listed: false`. Le dossier n’apparaît donc pas dans la liste des classes, mais l’application le télécharge avec chacune d’elles. Les identifiants de ses dossiers ne doivent pas reprendre ceux d’un chapitre.
 
 ## Écrire le calcul mental
 
-Le [calcul mental](calcul-mental/) suit aussi ce format, avec un dossier par opération : `plus`, `minus`, `multiply` et `divide`, ainsi que `chains` pour les calculs en deux étapes. Comme les automatismes, il n’est pas listé et il est téléchargé avec chaque classe.
+Le [calcul mental](donnees/entrainement/calcul-mental/) suit aussi ce format, avec un dossier par opération : `plus`, `minus`, `multiply` et `divide`, ainsi que `chains` pour les calculs en deux étapes. Comme les automatismes, il n’est pas listé et il est téléchargé avec chaque classe.
 
 Ses exercices déclarent des **paramètres** : l’application leur donne une valeur selon les réglages de la série. Chaque paramètre liste ses valeurs permises, et la première sert par défaut. Les variables les utilisent comme les autres.
 
@@ -127,13 +129,13 @@ L’application transmet `size`, `negatives` et `decimals`, ou `inner` et `outer
 
 ## Ajouter une figure
 
-Dans [cet exercice de troisième](troisieme/fonctions/29.yaml), l’élève cherche les antécédents de zéro par lecture graphique.
+Dans [cet exercice de troisième](donnees/classes/troisieme/fonctions/29.yaml), l’élève cherche les antécédents de zéro par lecture graphique.
 
 <p align="center">
   <img src="troisieme/fonctions/antecedents.svg" width="330" alt="La ligne brisée passe par les points (−5, 2), (−3, 0), (−2, −2), (0, 2), (2, 2), (4, 0) et (5, −2).">
 </p>
 
-Place [le SVG](troisieme/fonctions/antecedents.svg) dans le dossier du chapitre et ajoute le bloc `figure` à la question.
+Place [le SVG](donnees/classes/troisieme/fonctions/antecedents.svg) dans le dossier du chapitre et ajoute le bloc `figure` à la question.
 
 ```yaml
 figure:

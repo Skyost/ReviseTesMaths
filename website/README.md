@@ -28,15 +28,15 @@ Ouvre l’adresse affichée par Nuxt, généralement [localhost:3000](http://loc
 
 | | Mini-quiz du site | Banque de l’application |
 | --- | --- | --- |
-| Source | Trois exercices sélectionnés dans [`data/quiz.ts`](data/quiz.ts) | Tous les exercices du dossier [`questions/`](../questions/) |
+| Source | Trois exercices sélectionnés dans [`data/quiz.ts`](data/quiz.ts) | Tous les exercices des dossiers [`questions/donnees/classes/`](../questions/donnees/classes/) et [`questions/donnees/entrainement/`](../questions/donnees/entrainement/) |
 | Lecture | Nuxt lit les YAML au chargement de sa configuration | Le [compilateur Dart](../questions/bin/compile_questions.dart) génère les fichiers JSON |
 | Résultat | [Quiz interactif](app/components/MiniQuiz.vue) intégré à la page d’accueil | `public/api/v1/`, copié dans le site statique |
 | Après modification | Relance `pnpm dev` ou `pnpm generate` | Recompile les questions avant de générer le site |
 
 ### Changer un exercice du mini-quiz
 
-1. Choisis une question `choice` avec **une seule bonne réponse**, comme [cet exercice sur les durées](../questions/sixieme/espace-temps/27.yaml). L’énoncé, les propositions et le corrigé doivent se lire sans figure ni moteur de formules. Le site retire les délimiteurs `$` autour des nombres.
-2. Dans [`data/quiz.ts`](data/quiz.ts), remplace une entrée de `examples` par son chemin relatif à `questions/`, sans extension. Par exemple, `sixieme/espace-temps/27`.
+1. Choisis une question `choice` avec **une seule bonne réponse**, comme [cet exercice sur les durées](../questions/donnees/classes/sixieme/espace-temps/27.yaml). L’énoncé, les propositions et le corrigé doivent se lire sans figure ni moteur de formules. Le site retire les délimiteurs `$` autour des nombres.
+2. Dans [`data/quiz.ts`](data/quiz.ts), remplace une entrée de `examples` par son chemin relatif à `questions/donnees/classes/`, sans extension. Par exemple, `sixieme/espace-temps/27`.
 3. Vérifie la correction, le score et le bouton pour recommencer. Adapte les [tests du quiz](tests/website.spec.ts) si les réponses attendues ont changé.
 
 ### Servir aussi l’API en local

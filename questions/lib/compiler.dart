@@ -28,12 +28,12 @@ const int kCheckedDraws = 200;
 /// Matches a number written with a decimal point or comma.
 final RegExp _decimal = RegExp(r'^[+-]?\d+([.,]\d+)?$');
 
-/// Compiles the questions of [source] into the API documents, keyed by path.
+/// Compiles the grades found in the [sources] folders into the API documents, keyed by path.
 ///
 /// Each grade gives an `index.json` and a complete `bundle.json`. The grades
 /// whose `grade.yaml` sets `listed: false`, such as the fluency exercises,
 /// are not listed in the main `index.json`.
-Map<String, String> compileQuestionBank(Directory source) {
+Map<String, String> compileQuestionBank(List<Directory> sources) {
   final documents = <String, String>{};
   final order = <String, int>{};
 
@@ -44,16 +44,22 @@ Map<String, String> compileQuestionBank(Directory source) {
   }
 
   final grades = <String>[];
+  final gradeIds = <String>{};
   // The app stores the questions of a grade and the unlisted exercises together.
   final listedChapters = <String>{};
   final unlistedChapters = <String>{};
-  for (final grade in _entries<Directory>(source)) {
+  for (final grade in [
+    for (final source in sources) ..._entries<Directory>(source),
+  ]) {
     final gradeFile = File(path.join(grade.path, 'grade.yaml'));
     if (!gradeFile.existsSync()) {
       continue;
     }
 
     final gradeId = path.basename(grade.path);
+    if (!gradeIds.add(gradeId)) {
+      throw FormatException('The grade $gradeId appears twice.');
+    }
     final chapters = <String, Map<String, Object>>{};
     for (final chapter in _entries<Directory>(grade)) {
       final chapterFile = File(path.join(chapter.path, 'chapter.yaml'));
@@ -148,7 +154,9 @@ Map<String, String> compileQuestionBank(Directory source) {
   }
 
   if (grades.isEmpty) {
-    throw FormatException('No grades found in ${source.path}');
+    throw FormatException(
+      'No grades found in ${sources.map((source) => source.path).join(', ')}',
+    );
   }
   final shared = listedChapters.intersection(unlistedChapters);
   if (shared.isNotEmpty) {

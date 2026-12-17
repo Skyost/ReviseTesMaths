@@ -32,13 +32,13 @@ import 'campaign.dart';
 class Demo {
   /// The available classes.
   late final List<Grade> grades = [
-    for (final item in _metadata('../questions', 'grade.yaml'))
+    for (final item in _metadata('../questions/donnees/classes', 'grade.yaml'))
       if (item.data['listed'] != false)
         Grade(
           id: item.id,
           name: item.data['name'],
           short: item.data['short'],
-          chapters: [for (final chapter in _metadata('../questions/${item.id}', 'chapter.yaml')) chapter.id],
+          chapters: [for (final chapter in _metadata(_folder(item.id), 'chapter.yaml')) chapter.id],
         ),
   ];
 
@@ -65,8 +65,8 @@ class Demo {
     _choice(),
     ...generateFluencyQuestions(
       [
-        for (File file in Directory('../questions/$kFluencyGradeId/seconde').listSync().whereType<File>().toList()..sort((a, b) => a.path.compareTo(b.path)))
-          if (path.basename(file.path) != 'chapter.yaml') _question(path.withoutExtension(path.relative(file.path, from: '../questions'))),
+        for (File file in Directory('${_folder(kFluencyGradeId)}/seconde').listSync().whereType<File>().toList()..sort((a, b) => a.path.compareTo(b.path)))
+          if (path.basename(file.path) != 'chapter.yaml') _question('$kFluencyGradeId/seconde/${path.basenameWithoutExtension(file.path)}'),
       ],
       count: 9,
       random: Random(17),
@@ -94,7 +94,7 @@ class Demo {
 
   /// Reads the chapters of a grade in course order.
   static List<Chapter> _chapters(String gradeId) => [
-    for (final item in _metadata('../questions/$gradeId', 'chapter.yaml'))
+    for (final item in _metadata(_folder(gradeId), 'chapter.yaml'))
       Chapter(
         gradeId: gradeId,
         id: item.id,
@@ -104,9 +104,14 @@ class Demo {
       ),
   ];
 
+  /// Returns the folder of a grade, or of the exercises shared by all grades.
+  static String _folder(String gradeId) => Directory('../questions/donnees/classes/$gradeId').existsSync() ? '../questions/donnees/classes/$gradeId' : '../questions/donnees/entrainement/$gradeId';
+
   /// Reads a question with the compiler of the question bank, figure included.
+  /// The [id] starts with the grade, such as `troisieme/fonctions/29`.
   static ChapterQuestion _question(String id) {
-    File file = File('../questions/$id.yaml');
+    int separator = id.indexOf('/');
+    File file = File('${_folder(id.substring(0, separator))}${id.substring(separator)}.yaml');
     return ChapterQuestion.fromJson(path.basename(file.parent.path), readQuestion(file))!;
   }
 

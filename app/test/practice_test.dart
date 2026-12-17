@@ -23,7 +23,7 @@ void _expectValidFormulas(String text) {
 
 /// Reads the mental calculation exercises from the question bank.
 List<ChapterQuestion> _mentalCalculation() => [
-  for (Directory chapter in Directory('../questions/$kMentalCalculationGradeId').listSync().whereType<Directory>())
+  for (Directory chapter in Directory('../questions/donnees/entrainement/$kMentalCalculationGradeId').listSync().whereType<Directory>())
     for (File file in chapter.listSync().whereType<File>())
       if (!file.path.endsWith('chapter.yaml')) ChapterQuestion.fromJson(chapter.uri.pathSegments.lastWhere((segment) => segment.isNotEmpty), readQuestion(file))!,
 ];

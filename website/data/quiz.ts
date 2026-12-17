@@ -32,7 +32,7 @@ function plain(text: string) {
  * without changing how the component checks the answer.
  */
 export const quiz = examples.map((id, index) => {
-  const file = new URL(`../../questions/${id}.yaml`, import.meta.url)
+  const file = new URL(`../../questions/donnees/classes/${id}.yaml`, import.meta.url)
   const question: ChoiceQuestion = parse(readFileSync(file, 'utf8'))
   if (question.type !== 'choice' || question.answers.length !== 1) {
     throw new Error(`Expected a single-choice question in ${id}`)

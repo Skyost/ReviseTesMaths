@@ -25,7 +25,7 @@
 
 **Il doit baisser de 20 %.** Un article à 80 € passe à 100 € après la hausse. Pour revenir à 80 €, on retire 20 € sur les **100 €** du nouveau prix. C’est le changement de prix de référence qui fait toute la différence.
 
-[Retrouver la question de première STMG](questions/premiere-stmg/proportions-evolutions/27.yaml) · [Explorer le chapitre](questions/premiere-stmg/proportions-evolutions/)
+[Retrouver la question de première STMG](questions/donnees/classes/premiere-stmg/proportions-evolutions/27.yaml) · [Explorer le chapitre](questions/donnees/classes/premiere-stmg/proportions-evolutions/)
 
 </details>
 
