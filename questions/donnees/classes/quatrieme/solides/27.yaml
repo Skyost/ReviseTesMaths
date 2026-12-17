@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: En doublant l'arête d'un cube, on double son volume.
 answer: false
-explanation: Le volume est multiplié par $2\times 2\times 2 = 8$.
+explanation: 'Si l''arête est doublée, le volume est multiplié par $2 \times 2 \times 2 = 8$, et non par $2$. L''affirmation est donc fausse.'

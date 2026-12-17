@@ -9,4 +9,4 @@ text: |-
 
   Combien de suffrages a-t-on exprimés ?
 answer: '25'
-explanation: On additionne les voix obtenues par les trois candidats. On a $12+9+4 = 25$ suffrages exprimés.
+explanation: 'On additionne les voix des trois candidats : $12 + 9 + 4 = 25$ suffrages exprimés.'

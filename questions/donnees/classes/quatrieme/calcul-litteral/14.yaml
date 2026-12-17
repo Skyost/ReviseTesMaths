@@ -5,4 +5,4 @@ variables:
   b: randint(2, 9)
 text: Pour $a = -{{a}}$ et $b = {{b}}$, calculer $ab+b$.
 answer: '{{b-a*b}}'
-explanation: On a $ab+b = (-{{a}})\times {{b}}+{{b}} = -{{a*b}}+{{b}} = {{b-a*b}}$.
+explanation: 'On remplace les lettres : $ab + b = (-{{a}}) \times {{b}} + {{b}} = -{{a*b}} + {{b}} = {{b-a*b}}$.'

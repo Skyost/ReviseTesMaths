@@ -10,4 +10,4 @@ choices:
   - $AC = AB+BC$
 answers:
   - 1
-explanation: Le triangle $ABC$ est rectangle en $B$. Le carré de la longueur de l'hypoténuse $[AC]$ est donc égal à la somme des carrés des longueurs des deux autres côtés.
+explanation: 'Le triangle $ABC$ est rectangle en $B$. D''après le théorème de Pythagore : $AC^2 = AB^2 + BC^2$.'

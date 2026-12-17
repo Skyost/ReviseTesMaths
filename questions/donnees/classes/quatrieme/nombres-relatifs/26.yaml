@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $(-4)^2 = -4^2$.
 answer: false
-explanation: On a $(-4)^2 = 16$ et $-4^2 = -16$.
+explanation: 'On a $(-4)^2 = (-4) \times (-4) = 16$, alors que $-4^2 = -(4 \times 4) = -16$. L''affirmation est donc fausse.'

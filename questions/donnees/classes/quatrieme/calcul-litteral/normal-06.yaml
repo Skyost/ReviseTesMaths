@@ -7,4 +7,4 @@ choices:
   - $x(x+5)$
 answers:
   - 1
-explanation: La longueur mesure $(x+5)$ cm. Le périmètre vaut donc $2x+2(x+5) = 4x+10$ en cm.
+explanation: 'La longueur mesure $(x + 5)$ cm. Le périmètre vaut donc $2x + 2(x + 5) = 2x + 2x + 10 = 4x + 10$ cm.'

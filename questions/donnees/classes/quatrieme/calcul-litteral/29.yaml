@@ -1,10 +1,9 @@
 category: quick
-type: choice
-text: Factoriser $3x+12$ par $3$.
-choices:
-  - $3(x+4)$
-  - $3(x+12)$
-  - $3(3x+4)$
-answers:
-  - 1
-explanation: On écrit $12 = 3\times 4$. On a donc $3x+12 = 3\times x+3\times 4 = 3(x+4)$.
+type: expression
+form: factored
+variables:
+  k: 'randint(2, 9)'
+  m: 'randint(2, 9)'
+text: 'Factoriser ${{k}}x + {{k * m}}$.'
+answer: '{{k}}(x + {{m}})'
+explanation: 'On écrit ${{k * m}} = {{k}} \times {{m}}$ pour faire apparaître le facteur commun ${{k}}$ : ${{k}}x + {{k * m}} = {{k}} \times x + {{k}} \times {{m}} = {{k}}(x + {{m}})$.'

@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Convertir $2{,}3$ dm³ en cm³.
-answer: '2300'
-explanation: On a $1$ dm³ $= 1\,000$ cm³. On obtient donc $2{,}3\times 1\,000 = 2\,300$ cm³.
+variables:
+  n: 'randint(11, 99)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Convertir ${{n / 10}}$ dm³ en cm³.'
+answer: '{{100 * n}}'
+explanation: 'On a $1$ dm³ $= 1\,000$ cm³. Donc ${{n / 10}}$ dm³ $= {{n / 10}} \times 1\,000 = {{100 * n}}$ cm³.'

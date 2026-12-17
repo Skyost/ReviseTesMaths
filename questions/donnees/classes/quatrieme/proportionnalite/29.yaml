@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le périmètre et l'aire d'un carré sont proportionnels.
 answer: false
-explanation: Si le côté double, le périmètre double et l'aire est multipliée par $4$.
+explanation: 'Si le côté double, le périmètre double, mais l''aire est multipliée par $4$. Le périmètre et l''aire ne sont donc pas proportionnels : l''affirmation est fausse.'

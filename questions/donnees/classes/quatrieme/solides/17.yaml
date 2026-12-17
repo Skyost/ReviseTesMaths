@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: L'aire de la base d'un prisme droit vaut $12$ cm² et sa hauteur mesure $7$ cm. Calculer son volume en cm³.
-answer: '84'
-explanation: On a $\mathcal{V} = \mathcal{B}\times h = 12\times 7 = 84$ cm³.
+variables:
+  b: 'randint(5, 30)'
+  h: 'randint(3, 12)'
+text: 'L''aire de la base d''un prisme droit vaut ${{b}}$ cm² et sa hauteur mesure ${{h}}$ cm. Calculer son volume, en cm³.'
+answer: '{{b * h}}'
+explanation: 'On a $\mathcal{V} = \mathcal{B} \times h = {{b}} \times {{h}} = {{b * h}}$ cm³.'

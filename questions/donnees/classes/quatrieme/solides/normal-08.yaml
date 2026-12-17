@@ -7,4 +7,4 @@ choices:
   - $126\pi$
 answers:
   - 1
-explanation: Le cône contient $\pi \times 3^2\times 12\div 3 = 36\pi$ cm³ de glace. La demi-boule en contient $\frac{1}{2}\times \frac{4}{3}\times \pi \times 3^3 = 18\pi$ cm³. Le volume total vaut $54\pi$ cm³.
+explanation: 'Le cône contient $\frac{\pi \times 3^2 \times 12}{3} = 36\pi$ cm³, et la demi-boule $\frac{1}{2} \times \frac{4}{3} \times \pi \times 3^3 = 18\pi$ cm³. Le volume de glace vaut donc $36\pi + 18\pi = 54\pi$ cm³.'

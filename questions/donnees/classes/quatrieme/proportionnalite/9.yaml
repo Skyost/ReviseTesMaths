@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: À vitesse constante, un cycliste parcourt $18$ km en $1$ h. Combien de kilomètres parcourt-il en $20$ min ?
-answer: '6'
-explanation: On a $20$ min $= \frac{1}{3}$ h. À vitesse constante, le cycliste parcourt donc $18\div 3 = 6$ km.
+variables:
+  v: '3 * randint(4, 10)'
+text: 'À vitesse constante, un cycliste parcourt ${{v}}$ km en $1$ h. Combien de kilomètres parcourt-il en $20$ min ?'
+answer: '{{v / 3}}'
+explanation: 'On a $20$ min $= \frac{1}{3}$ h. Le cycliste parcourt donc ${{v}} \div 3 = {{v / 3}}$ km.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Calculer $C = \frac{-15+3}{2-5}$.
 answer: '4'
-explanation: Le numérateur vaut $-12$ et le dénominateur $-3$. Le quotient de deux nombres négatifs est positif. Donc $C = 4$.
+explanation: 'Le numérateur vaut $-15 + 3 = -12$ et le dénominateur $2 - 5 = -3$. Les deux sont négatifs : le quotient est positif. Donc $C = 12 \div 3 = 4$.'

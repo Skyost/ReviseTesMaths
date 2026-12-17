@@ -9,4 +9,4 @@ choices:
   - ${{a}}+2$
 answers:
   - 1
-explanation: Le rapport vaut $\frac{1}{2}$. La longueur $MN$ est donc égale à la moitié de $BC$. Il faut diviser ${{a}}$ par $2$.
+explanation: 'Le rapport vaut $\frac{1}{2}$ : $MN$ est la moitié de $BC$. On calcule donc ${{a}} \div 2$.'

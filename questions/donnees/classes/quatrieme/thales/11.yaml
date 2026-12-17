@@ -7,4 +7,4 @@ choices:
   - $AM\times AB = AN\times AC$
 answers:
   - 1
-explanation: Les produits en croix sont égaux. On multiplie $AM$ par $AC$ d'une part, $AB$ par $AN$ d'autre part.
+explanation: 'Les produits en croix sont égaux : $AM \times AC = AB \times AN$.'

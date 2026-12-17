@@ -5,4 +5,4 @@ associations:
   $\frac{18}{30}$: $\frac{3}{5}$
   $\frac{24}{36}$: $\frac{2}{3}$
   $\frac{14}{35}$: $\frac{2}{5}$
-explanation: On divise le numérateur et le dénominateur par leur plus grand diviseur commun. On simplifie donc $\frac{18}{30}$ par $6$, $\frac{24}{36}$ par $12$ et $\frac{14}{35}$ par $7$.
+explanation: 'On divise le numérateur et le dénominateur par leur plus grand diviseur commun : $\frac{18}{30} = \frac{3}{5}$ (par $6$), $\frac{24}{36} = \frac{2}{3}$ (par $12$) et $\frac{14}{35} = \frac{2}{5}$ (par $7$).'

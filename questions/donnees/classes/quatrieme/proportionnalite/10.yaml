@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On sait que $3$ m de ruban coûtent $4{,}50$ €. Quel est le prix d'un mètre en euros ?
-answer: 1,5
-explanation: Le prix d'un mètre est le quotient du prix payé par la longueur achetée. On a $4{,}50\div 3 = 1{,}50$ €.
+variables:
+  n: 'randint(2, 5)'
+  p: 'choice([1.5, 2.5, 1.2, 0.8, 3.5])'
+text: 'On sait que ${{n}}$ m de ruban coûtent ${{n * p}}$ €. Quel est le prix d''un mètre, en euros ?'
+answer: '{{p}}'
+explanation: 'On revient à l''unité : ${{n * p}} \div {{n}} = {{p}}$. Un mètre coûte donc ${{p}}$ €.'

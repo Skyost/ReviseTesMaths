@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une série est répartie en trois catégories de fréquences respectives $25$ %, $32$ % et $x$ %. Déterminer $x$.
-answer: '43'
-explanation: La somme des fréquences vaut $100$ %. On a donc $x = 100-25-32 = 43$.
+variables:
+  a: 'randint(10, 40)'
+  b: 'randint(10, 40)'
+text: 'Une série est répartie en trois catégories de fréquences respectives ${{a}}$ %, ${{b}}$ % et $x$ %. Déterminer $x$.'
+answer: '{{100 - a - b}}'
+explanation: 'La somme des fréquences vaut $100$ %. Donc $x = 100 - {{a}} - {{b}} = {{100 - a - b}}$.'

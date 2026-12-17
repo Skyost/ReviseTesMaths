@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On garde les longueurs du triangle $OAB$ au numérateur et celles du triangle $OMN$ au dénominateur. On obtient $\frac{OA}{OM} = \frac{OB}{ON} = \frac{AB}{MN}$.
+explanation: 'On place les longueurs du triangle $OAB$ au numérateur et celles du triangle $OMN$ au dénominateur. D''après le théorème de Thalès : $\frac{OA}{OM} = \frac{OB}{ON} = \frac{AB}{MN}$.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: La somme augmente de $10$ et l'effectif reste égal à $5$. La moyenne augmente donc de $2$. L'étendue passe de $6$ à $16$ et la médiane reste égale à $7$.
+explanation: 'La somme augmente de $10$ pour $5$ valeurs : la moyenne augmente de $2$. L''étendue passe de $10 - 4 = 6$ à $20 - 4 = 16$. En revanche, la médiane reste égale à $7$.'

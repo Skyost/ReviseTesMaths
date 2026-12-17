@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un cinéma propose deux tarifs. Avec le premier, on paie $8$ € la séance. Avec le deuxième, on achète une carte à $18$ € puis on paie $5$ € la séance. Pour combien de séances les deux tarifs sont-ils égaux ?
 answer: '6'
-explanation: Soit $x$ le nombre de séances. Les deux tarifs sont égaux si $8x = 18+5x$. On obtient $3x = 18$, d'où $x = 6$.
+explanation: 'On note $x$ le nombre de séances. Les tarifs sont égaux si $8x = 18 + 5x$. Donc $3x = 18$ et $x = 6$. Les deux tarifs sont égaux pour $6$ séances.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un carré construit sur un côté de longueur $7$ cm a pour aire combien de cm² ?
-answer: '49'
-explanation: L'aire d'un carré est le carré de la longueur de son côté. On obtient donc $7^2 = 49$ cm².
+variables:
+  c: 'randint(3, 15)'
+text: 'Quelle est l''aire, en cm², d''un carré de côté ${{c}}$ cm ?'
+answer: '{{c * c}}'
+explanation: 'L''aire d''un carré est le carré de son côté : ${{c}}^2 = {{c * c}}$ cm².'

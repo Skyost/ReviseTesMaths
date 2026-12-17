@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Donner l'écriture décimale du quotient $(-36)\div (-9)$.
-decimalOnly: true
-answer: '4'
-explanation: Les deux nombres sont de même signe. On obtient un quotient positif égal à $36\div 9 = 4$.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+text: 'Calculer $(-{{a * b}}) \div (-{{a}})$.'
+answer: '{{b}}'
+explanation: 'Les deux nombres sont négatifs : le quotient est positif. Donc $(-{{a * b}}) \div (-{{a}}) = {{a * b}} \div {{a}} = {{b}}$.'

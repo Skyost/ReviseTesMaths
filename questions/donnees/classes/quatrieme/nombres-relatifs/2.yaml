@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $(-12)+(+7)$.
-answer: '-5'
-explanation: Les deux termes sont de signes contraires. On garde le signe de $-12$ car $12>7$. On obtient $-(12-7) = -5$.
+variables:
+  a: 'randint(8, 20)'
+  b: 'randint(2, 7)'
+text: 'Calculer $(-{{a}}) + (+{{b}})$.'
+answer: '{{b - a}}'
+explanation: 'Les deux nombres sont de signes contraires, et ${{a}} > {{b}}$ : la somme a le signe de $-{{a}}$. Sa distance à zéro vaut ${{a}} - {{b}} = {{a - b}}$. Donc $(-{{a}}) + (+{{b}}) = {{b - a}}$.'

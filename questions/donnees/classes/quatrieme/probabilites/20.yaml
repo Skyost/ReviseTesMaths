@@ -1,6 +1,10 @@
 category: quick
 type: input
-text: Une urne contient $7$ boules rouges et $3$ boules vertes. On tire une boule au hasard. Donner la probabilité de tirer une boule verte sous forme décimale.
-decimalOnly: true
-answer: 0,3
-explanation: L'urne contient $7+3 = 10$ boules. Les trois boules vertes représentent donc $\frac{3}{10} = 0{,}3$ des boules.
+variables:
+  r: 'randint(2, 9)'
+  v: 'randint(1, 8)'
+conditions:
+  - 'r + v == 10'
+text: 'Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard. Donner la probabilité de tirer une boule verte sous forme décimale.'
+answer: '{{v / 10}}'
+explanation: 'L''urne contient ${{r}} + {{v}} = 10$ boules, dont ${{v}}$ vertes. La probabilité vaut donc $\frac{ {{v}} }{10} = {{v / 10}}$.'

@@ -7,4 +7,4 @@ choices:
   - Elles sont sécantes.
 answers:
   - 1
-explanation: Les points sont alignés dans le même ordre et $\frac{AM}{AB} = \frac{AN}{AC} = \frac{1}{2}$. D'après la réciproque du théorème de Thalès, $(MN)\parallel(BC)$.
+explanation: 'Les points sont alignés dans le même ordre, et $\frac{AM}{AB} = \frac{AN}{AC} = \frac{1}{2}$. D''après la réciproque du théorème de Thalès, $(MN) \parallel (BC)$.'

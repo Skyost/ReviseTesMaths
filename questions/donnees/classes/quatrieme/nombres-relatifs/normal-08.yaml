@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Simplifier $G = \frac{(3^2)^4}{3^5}$, puis donner sa valeur.
 answer: '27'
-explanation: On a $(3^2)^4 = 3^8$. Ainsi, $G = 3^{8-5} = 3^3 = 27$.
+explanation: 'On a $(3^2)^4 = 3^{2 \times 4} = 3^8$. Alors : $G = \frac{3^8}{3^5} = 3^{8 - 5} = 3^3 = 27$.'

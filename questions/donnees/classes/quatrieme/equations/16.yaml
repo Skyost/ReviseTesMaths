@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Résoudre $5x = -12$.
 answer: -2,4
-explanation: On divise les deux membres par $5$. On obtient $x = \frac{-12}{5} = -2{,}4$.
+explanation: 'On divise les deux membres par $5$ : $x = \frac{-12}{5} = -2{,}4$. La solution de l''équation est donc $-2{,}4$.'

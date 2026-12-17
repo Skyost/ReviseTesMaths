@@ -10,4 +10,4 @@ choices:
   - $\frac{AB}{CD}$
 answers:
   - 1
-explanation: Les points $A$, $C$, $E$ d'une part, $B$, $C$, $D$ d'autre part, sont alignés et $(AB)\parallel(DE)$. On a donc $\frac{CA}{CE} = \frac{CB}{CD} = \frac{AB}{DE}$.
+explanation: 'Les points $A$, $C$, $E$ d''une part et $B$, $C$, $D$ d''autre part sont alignés, et $(AB) \parallel (DE)$. D''après le théorème de Thalès : $\frac{CA}{CE} = \frac{CB}{CD} = \frac{AB}{DE}$.'

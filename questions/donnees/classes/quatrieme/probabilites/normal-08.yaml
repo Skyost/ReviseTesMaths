@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une urne contient $4$ boules vertes et $8$ boules rouges. Combien de boules vertes faut-il ajouter pour que les deux couleurs soient équiprobables lors d'un tirage au hasard ?
 answer: '4'
-explanation: Il faut autant de boules vertes que de boules rouges, soit $8$ de chaque couleur. Il faut donc ajouter $8-4 = 4$ boules vertes.
+explanation: 'Il faut autant de boules vertes que de boules rouges, c''est-à-dire $8$. Il faut donc ajouter $8 - 4 = 4$ boules vertes.'

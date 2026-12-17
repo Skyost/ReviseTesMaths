@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quelle est la valeur de $3(x-2)$ pour $x = 2$ ?
 answer: '0'
-explanation: Pour $x = 2$, le facteur $x-2$ est nul. Le produit est donc nul.
+explanation: 'Pour $x = 2$, le facteur $x - 2$ vaut $0$. Or, un produit dont un facteur est nul est nul : $3(x - 2) = 3 \times 0 = 0$.'

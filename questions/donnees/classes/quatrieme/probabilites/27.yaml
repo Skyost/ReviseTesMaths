@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On lance $50$ fois une pièce. On obtient $28$ fois pile. Donner la fréquence de l'issue « face » en %.
-answer: '44'
-explanation: On a obtenu $50-28 = 22$ fois face. La fréquence cherchée vaut $\frac{22}{50} = \frac{44}{100}$, soit $44$ %.
+variables:
+  p: 'randint(20, 30)'
+text: 'On lance $50$ fois une pièce. On obtient ${{p}}$ fois pile. Donner la fréquence de l''issue « face », en %.'
+answer: '{{2 * (50 - p)}}'
+explanation: 'On a obtenu $50 - {{p}} = {{50 - p}}$ fois face. La fréquence vaut donc $\frac{ {{50 - p}} }{50} = \frac{ {{2 * (50 - p)}} }{100}$, soit ${{2 * (50 - p)}}$ %.'

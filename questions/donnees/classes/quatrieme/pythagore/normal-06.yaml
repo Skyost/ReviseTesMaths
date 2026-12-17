@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: On a $NP^2 = 256$ et $MN^2+MP^2 = 81+144 = 225$. L'égalité de Pythagore n'est pas vérifiée. Le triangle n'est donc pas rectangle en $M$.
+explanation: 'D''une part, $NP^2 = 16^2 = 256$. D''autre part, $MN^2 + MP^2 = 81 + 144 = 225$. Or, $256 \neq 225$ : le triangle n''est pas rectangle en $M$. Les droites ne sont donc pas perpendiculaires.'

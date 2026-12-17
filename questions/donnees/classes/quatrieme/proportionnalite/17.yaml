@@ -6,4 +6,4 @@ variables:
   c: b*randint(2, 5)
 text: Déterminer $x$ sachant que $\frac{ {{a}} }{ {{b}} } = \frac{x}{ {{c}} }$.
 answer: '{{a*c/b}}'
-explanation: L'égalité des produits en croix donne ${{b}}x = {{a}}\times {{c}}$. D'où $x = {{a*c}}\div {{b}} = {{a*c/b}}$.
+explanation: 'L''égalité des produits en croix donne ${{b}} \times x = {{a}} \times {{c}}$. Donc $x = \frac{ {{a*c}} }{ {{b}} } = {{a*c/b}}$.'

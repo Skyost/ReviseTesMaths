@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La médiane d'une série est toujours égale à sa moyenne.
 answer: false
-explanation: La série $1;2;9$ a pour médiane $2$ et pour moyenne $4$.
+explanation: 'Un contre-exemple suffit : la série $1;2;9$ a pour médiane $2$ et pour moyenne $\frac{1 + 2 + 9}{3} = 4$. L''affirmation est donc fausse.'

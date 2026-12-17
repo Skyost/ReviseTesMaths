@@ -4,4 +4,4 @@ variables:
   a: randint(3, 13)
 text: Calculer le carré de ${{a}}$.
 answer: '{{a*a}}'
-explanation: Le carré d'un nombre s'obtient en le multipliant par lui-même. On a ${{a}}^2 = {{a}}\times {{a}} = {{a*a}}$.
+explanation: 'Le carré d''un nombre est ce nombre multiplié par lui-même : ${{a}}^2 = {{a}} \times {{a}} = {{a*a}}$.'

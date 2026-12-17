@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans un sac, il y a $6$ jetons bleus et des jetons blancs. La probabilité de tirer au hasard un jeton bleu est $\frac{3}{8}$. Combien y a-t-il de jetons blancs ?
 answer: '10'
-explanation: Comme $\frac{3}{8} = \frac{6}{16}$, il y a $16$ jetons au total. Il y a donc $16-6 = 10$ jetons blancs.
+explanation: 'On a $\frac{3}{8} = \frac{6}{16}$ : les $6$ jetons bleus représentent $6$ jetons sur $16$. Il y a donc $16 - 6 = 10$ jetons blancs.'

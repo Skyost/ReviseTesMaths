@@ -7,4 +7,4 @@ choices:
   - $AM = AN$
 answers:
   - 1
-explanation: On dispose déjà des deux alignements de points. Il reste à s'assurer du parallélisme des droites portant les côtés opposés au sommet $A$.
+explanation: 'On sait déjà que $M \in [AB]$ et $N \in [AC]$. Il manque le parallélisme : $(MN) \parallel (BC)$.'

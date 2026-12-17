@@ -1,5 +1,12 @@
 category: quick
 type: input
-text: Calculer la moyenne de la série $-2;3;5;6$.
-answer: '3'
-explanation: La somme des valeurs est $-2+3+5+6 = 12$. Il y a quatre valeurs, donc la moyenne est $12\div 4 = 3$.
+variables:
+  a: 'randint(1, 6)'
+  b: 'randint(1, 5)'
+  c: 'randint(6, 10)'
+  d: 'randint(10, 15)'
+conditions:
+  - '(b + c + d - a) % 4 == 0'
+text: 'Calculer la moyenne de la série $-{{a}};{{b}};{{c}};{{d}}$.'
+answer: '{{(b + c + d - a) / 4}}'
+explanation: 'La somme des valeurs vaut $-{{a}} + {{b}} + {{c}} + {{d}} = {{b + c + d - a}}$, et il y a $4$ valeurs. La moyenne vaut donc ${{b + c + d - a}} \div 4 = {{(b + c + d - a) / 4}}$.'

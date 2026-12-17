@@ -1,6 +1,7 @@
 category: quick
 type: input
-text: On a $20$ issues équiprobables. Donner la probabilité d'une issue sous forme décimale.
-decimalOnly: true
-answer: 0,05
-explanation: On partage la probabilité totale $1$ en vingt parts égales. On a $1\div 20 = 0{,}05$.
+variables:
+  n: 'choice([2, 4, 5, 8, 10, 20, 25, 50])'
+text: 'Une expérience a ${{n}}$ issues équiprobables. Donner la probabilité d''une issue sous forme décimale.'
+answer: '{{1 / n}}'
+explanation: 'On partage la probabilité totale $1$ en ${{n}}$ parts égales : $1 \div {{n}} = {{1 / n}}$.'

@@ -8,4 +8,4 @@ choices:
   - hauteur
 answers:
   - 1
-explanation: L'intersection de deux faces voisines est un segment. Les extrémités de ce segment sont deux sommets du polyèdre.
+explanation: 'Deux faces voisines d''un polyèdre se coupent suivant un segment : c''est une arête.'

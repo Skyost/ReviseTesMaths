@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: L'âge et la taille d'un enfant sont deux grandeurs proportionnelles.
 answer: false
-explanation: En passant de $5$ ans à $10$ ans, un enfant ne double pas nécessairement de taille.
+explanation: 'En passant de $5$ ans à $10$ ans, un enfant ne double pas de taille : ces grandeurs ne sont pas proportionnelles. L''affirmation est donc fausse.'

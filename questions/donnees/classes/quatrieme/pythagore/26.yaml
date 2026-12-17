@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un triangle de côtés $4$ cm, $5$ cm et $6$ cm est rectangle.
 answer: false
-explanation: On a $4^2+5^2 = 41$ et $6^2 = 36$.
+explanation: 'Le plus grand côté mesure $6$ cm. D''une part, $6^2 = 36$. D''autre part, $4^2 + 5^2 = 41$. Or, $36 \neq 41$ : le triangle n''est pas rectangle. L''affirmation est donc fausse.'

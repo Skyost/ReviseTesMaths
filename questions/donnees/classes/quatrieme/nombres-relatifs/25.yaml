@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $(-1)^{101} = -1$.
 answer: true
-explanation: On peut regrouper $100$ facteurs en $50$ paires de produit $1$. Il reste un facteur égal à $-1$.
+explanation: 'On regroupe $100$ des facteurs en $50$ paires, de produit $1$ : il reste un facteur égal à $-1$. Donc $(-1)^{101} = -1$ : l''affirmation est vraie.'

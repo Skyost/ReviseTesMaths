@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: En ajoutant un même nombre aux deux membres d'une équation, on obtient une équation qui a les mêmes solutions.
 answer: true
-explanation: On peut revenir à l'équation de départ en retranchant le nombre ajouté. Les deux équations sont donc équivalentes.
+explanation: 'On peut revenir à l''équation de départ en retranchant le nombre ajouté : les deux équations ont donc les mêmes solutions. L''affirmation est vraie.'

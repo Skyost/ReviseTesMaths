@@ -4,4 +4,4 @@ variables:
   a: randint(5, 45)
 text: Sur $50$ personnes interrogées, ${{a}}$ ont un chat. Donner la fréquence des personnes ayant un chat en %.
 answer: '{{2*a}}'
-explanation: On multiplie par $2$ l'effectif et l'effectif total pour ramener ce dernier à $100$. On obtient ${{2*a}}$ %.
+explanation: 'La fréquence vaut $\frac{ {{a}} }{50} = \frac{ {{2*a}} }{100}$, soit ${{2*a}}$ %.'

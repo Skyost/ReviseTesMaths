@@ -8,4 +8,4 @@ choices:
   - nul
 answers:
   - 1
-explanation: Le produit est strictement positif, que les deux facteurs soient tous deux strictement positifs ou tous deux strictement négatifs.
+explanation: 'D''après la règle des signes, le produit de deux nombres de même signe est positif.'

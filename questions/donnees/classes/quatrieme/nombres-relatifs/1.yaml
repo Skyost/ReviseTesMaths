@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner l'opposé de $-8{,}3$.
 answer: 8,3
-explanation: Deux nombres opposés ont pour somme $0$. Or, $-8{,}3+8{,}3 = 0$.
+explanation: 'Deux nombres opposés ont pour somme $0$. Or, $-8{,}3 + 8{,}3 = 0$ : l''opposé de $-8{,}3$ est donc $8{,}3$.'

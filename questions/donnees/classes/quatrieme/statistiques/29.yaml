@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Dans un diagramme circulaire, si un effectif double à effectif total constant, l'angle correspondant double aussi.
 answer: true
-explanation: À effectif total constant, la fréquence double. Or, l'angle du secteur est proportionnel à cette fréquence.
+explanation: 'L''angle d''un secteur est proportionnel à l''effectif. À effectif total constant, si l''effectif double, l''angle double aussi : l''affirmation est vraie.'

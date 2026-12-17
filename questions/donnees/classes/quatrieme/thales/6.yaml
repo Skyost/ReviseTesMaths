@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour appliquer le théorème de Thalès, il faut nécessairement un triangle rectangle.
 answer: false
-explanation: On utilise des alignements de points et un parallélisme. Il n'est pas nécessaire d'avoir un angle droit.
+explanation: 'Le théorème de Thalès utilise des alignements de points et un parallélisme, mais aucun angle droit. L''affirmation est donc fausse.'

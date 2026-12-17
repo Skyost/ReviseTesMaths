@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: La plus grande valeur d'une série est $72$. Son étendue est $19$. Quelle est la plus petite valeur ?
-answer: '53'
-explanation: On retranche l'étendue au maximum pour retrouver le minimum. On obtient $72-19 = 53$.
+variables:
+  m: 'randint(40, 99)'
+  w: 'randint(10, 30)'
+text: 'La plus grande valeur d''une série vaut ${{m}}$ et son étendue ${{w}}$. Quelle est la plus petite valeur ?'
+answer: '{{m - w}}'
+explanation: 'L''étendue vaut maximum moins minimum. Le minimum vaut donc ${{m}} - {{w}} = {{m - w}}$.'

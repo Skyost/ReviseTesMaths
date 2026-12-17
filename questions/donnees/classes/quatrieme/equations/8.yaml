@@ -5,4 +5,4 @@ variables:
   b: randint(10, 20)
 text: Résoudre $x+{{a}}={{b}}$.
 answer: '{{b-a}}'
-explanation: On retranche ${{a}}$ aux deux membres de l'équation. On obtient $x = {{b}}-{{a}} = {{b-a}}$.
+explanation: 'On retranche ${{a}}$ aux deux membres : $x = {{b}} - {{a}} = {{b-a}}$. La solution de l''équation est donc ${{b-a}}$.'

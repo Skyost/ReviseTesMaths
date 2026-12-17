@@ -8,4 +8,4 @@ choices:
   - $12$
 answers:
   - 1
-explanation: Les nombres $3$, $7$ et $12$ sont donnés. On cherche la valeur à attribuer à la lettre $t$ pour que l'égalité soit vraie.
+explanation: 'Les nombres $3$, $7$ et $12$ sont donnés : on cherche la valeur de $t$ qui rend l''égalité vraie. L''inconnue est donc $t$.'

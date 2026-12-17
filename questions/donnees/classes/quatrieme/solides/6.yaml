@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un prisme droit à base triangulaire possède deux faces triangulaires et trois faces rectangulaires.
 answer: true
-explanation: Les deux triangles sont les bases du prisme. À chacun des trois côtés d'une base correspond une face latérale rectangulaire.
+explanation: 'Les deux triangles sont les bases du prisme, et chacun des trois côtés d''une base correspond à une face latérale rectangulaire. L''affirmation est donc vraie.'

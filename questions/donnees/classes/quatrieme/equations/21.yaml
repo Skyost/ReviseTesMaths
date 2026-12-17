@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Résoudre $4x-7 = 1$.
-answer: '2'
-explanation: On ajoute $7$ aux deux membres. On a $4x = 8$, puis $x = 8\div 4 = 2$.
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(2, 9)'
+  s: 'randint(1, 8)'
+text: 'Résoudre ${{a}}x - {{b}} = {{a * s - b}}$.'
+answer: '{{s}}'
+explanation: 'On ajoute ${{b}}$ aux deux membres : ${{a}}x = {{a * s}}$. On divise ensuite par ${{a}}$ : $x = {{a * s}} \div {{a}} = {{s}}$. La solution de l''équation est donc ${{s}}$.'

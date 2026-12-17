@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 4 | 5 | 8 | 4 |
 answer: '12'
-explanation: L'effectif total vaut $21$. La médiane est la onzième note de la série ordonnée. Les notes de rangs $10$ à $17$ sont égales à $12$.
+explanation: 'L''effectif total vaut $4 + 5 + 8 + 4 = 21$ : la médiane est la $11^\text{e}$ valeur. Or, les $9$ premières valeurs valent $7$ ou $9$, et les valeurs de rangs $10$ à $17$ valent $12$. La médiane vaut donc $12$.'

@@ -5,4 +5,4 @@ variables:
   x: a*a+2*a
 text: Résoudre ${{a}} x={{x}}$.
 answer: '{{a+2}}'
-explanation: On divise les deux membres de l'équation par ${{a}}$. On a $x = {{x}}\div {{a}} = {{a+2}}$.
+explanation: 'On divise les deux membres par ${{a}}$ : $x = {{x}} \div {{a}} = {{a+2}}$. La solution de l''équation est donc ${{a+2}}$.'

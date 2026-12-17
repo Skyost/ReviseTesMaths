@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On partage les trente-deux valeurs en deux groupes de seize. On retient la dernière valeur du premier groupe et la première du second groupe.
+explanation: 'On partage les $32$ valeurs en deux groupes de $16$. Les valeurs centrales sont donc celles des rangs $16$ et $17$.'

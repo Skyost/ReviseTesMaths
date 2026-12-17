@@ -7,4 +7,4 @@ choices:
   - $d = 4^2+4^2$
 answers:
   - 1
-explanation: La diagonale est l'hypoténuse d'un triangle rectangle dont les deux autres côtés mesurent $4$ cm chacun. On applique le théorème de Pythagore dans ce triangle.
+explanation: 'La diagonale est l''hypoténuse d''un triangle rectangle dont les deux autres côtés mesurent $4$ cm. D''après le théorème de Pythagore : $d^2 = 4^2 + 4^2$.'

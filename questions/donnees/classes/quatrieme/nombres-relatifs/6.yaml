@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le produit de deux nombres strictement négatifs est négatif.
 answer: false
-explanation: Deux facteurs négatifs donnent un produit positif.
+explanation: 'D''après la règle des signes, le produit de deux nombres négatifs est positif. L''affirmation est donc fausse.'

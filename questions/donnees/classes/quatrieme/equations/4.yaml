@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $-2$ est solution de l'équation $3x+7 = 1$.
 answer: true
-explanation: On remplace $x$ par $-2$ dans le membre de gauche. On obtient $3\times (-2)+7 = -6+7 = 1$, ce qui est bien le membre de droite.
+explanation: 'Pour $x = -2$, le membre de gauche vaut $3 \times (-2) + 7 = -6 + 7 = 1$, qui est bien le membre de droite. Donc $-2$ est solution : l''affirmation est vraie.'

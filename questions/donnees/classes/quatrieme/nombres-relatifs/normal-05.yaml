@@ -6,4 +6,4 @@ choices:
   - Positif
 answers:
   - 1
-explanation: Il comporte $17-8 = 9$ facteurs négatifs. Comme $9$ est impair, le produit est négatif.
+explanation: 'Le produit comporte $17 - 8 = 9$ facteurs négatifs. Or, $9$ est impair : le produit est donc négatif.'

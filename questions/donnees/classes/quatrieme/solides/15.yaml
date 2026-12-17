@@ -4,4 +4,4 @@ variables:
   a: randint(2, 6)
 text: Un cube a pour arête ${{a}}$ dm. Calculer sa contenance en litres.
 answer: '{{a*a*a}}'
-explanation: Le volume du cube vaut ${{a}}^3 = {{a*a*a}}$ dm³. Or, $1$ dm³ correspond à $1$ L.
+explanation: 'Le volume du cube vaut ${{a}}^3 = {{a*a*a}}$ dm³. Or, $1$ dm³ $= 1$ L : sa contenance vaut donc ${{a*a*a}}$ L.'

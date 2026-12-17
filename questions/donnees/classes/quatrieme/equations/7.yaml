@@ -8,4 +8,4 @@ choices:
   - retranche $12$
 answers:
   - 1
-explanation: Pour isoler $x$, on retranche $7$ à gauche et à droite. On obtient $x = 12-7 = 5$.
+explanation: 'Pour isoler $x$, on retranche $7$ aux deux membres : $x = 12 - 7 = 5$.'

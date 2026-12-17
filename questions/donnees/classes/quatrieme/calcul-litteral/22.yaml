@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $3x+2 = 5x$ pour tout nombre $x$.
 answer: false
-explanation: Pour $x = 0$, on a $3x+2 = 2$ alors que $5x = 0$.
+explanation: 'Un contre-exemple suffit : pour $x = 0$, $3x + 2 = 2$ alors que $5x = 0$. L''affirmation est donc fausse.'

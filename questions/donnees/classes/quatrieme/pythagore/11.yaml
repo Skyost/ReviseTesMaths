@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $\sqrt{144}$.
-answer: '12'
-explanation: La racine carrée de $144$ est le nombre positif dont le carré vaut $144$. Or, $12\times 12 = 144$.
+variables:
+  a: 'randint(4, 20)'
+text: 'Calculer $\sqrt{ {{a * a}} }$.'
+answer: '{{a}}'
+explanation: 'La racine carrée de ${{a * a}}$ est le nombre positif dont le carré vaut ${{a * a}}$. Or, ${{a}} \times {{a}} = {{a * a}}$. Donc $\sqrt{ {{a * a}} } = {{a}}$.'

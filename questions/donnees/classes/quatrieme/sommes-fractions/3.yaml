@@ -3,4 +3,4 @@ type: input
 text: Donner l'écriture décimale de $-\frac{7}{4}$.
 decimalOnly: true
 answer: -1,75
-explanation: Le quotient de $7$ par $4$ vaut $1{,}75$. On en prend l'opposé et on obtient $-1{,}75$.
+explanation: 'On a $7 \div 4 = 1{,}75$. Donc $-\frac{7}{4} = -1{,}75$.'

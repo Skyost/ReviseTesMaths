@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Si $A$ est un événement impossible, que vaut $P(A)$ ?
 answer: '0'
-explanation: Aucune issue ne permet de réaliser $A$. La probabilité de cet événement est donc nulle.
+explanation: 'Aucune issue ne réalise un événement impossible : sa probabilité vaut donc $0$.'

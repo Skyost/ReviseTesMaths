@@ -1,5 +1,12 @@
 category: normal
 type: input
-text: Déterminer la solution de l'équation $3(2x-5) = 21$.
-answer: '6'
-explanation: On divise les deux membres par $3$. On a $2x-5 = 7$, puis $2x = 12$, d'où $x = 6$.
+variables:
+  k: 'randint(2, 5)'
+  a: 'randint(2, 4)'
+  b: 'randint(1, 9)'
+  s: 'randint(2, 9)'
+conditions:
+  - 'a * s > b'
+text: 'Déterminer la solution de l''équation ${{k}}({{a}}x - {{b}}) = {{k * (a * s - b)}}$.'
+answer: '{{s}}'
+explanation: 'On divise les deux membres par ${{k}}$ : ${{a}}x - {{b}} = {{a * s - b}}$. Donc ${{a}}x = {{a * s}}$ et $x = {{s}}$. La solution de l''équation est donc ${{s}}$.'

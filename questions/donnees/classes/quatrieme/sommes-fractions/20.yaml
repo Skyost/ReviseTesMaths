@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $\frac{2}{3}+\frac{1}{4} = \frac{3}{7}$.
 answer: false
-explanation: On réduit au même dénominateur. On a $\frac{8}{12}+\frac{3}{12} = \frac{11}{12}$.
+explanation: 'On réduit au même dénominateur : $\frac{2}{3} + \frac{1}{4} = \frac{8}{12} + \frac{3}{12} = \frac{11}{12}$, et non $\frac{3}{7}$. L''affirmation est donc fausse.'

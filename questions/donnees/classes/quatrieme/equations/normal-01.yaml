@@ -1,5 +1,12 @@
 category: normal
 type: input
-text: Résoudre l'équation $7x-4 = 3x+20$.
-answer: '6'
-explanation: On retranche $3x$ aux deux membres. On obtient $4x-4 = 20$, puis $4x = 24$. La solution est $x = 6$.
+variables:
+  a: 'randint(5, 9)'
+  c: 'randint(2, 4)'
+  b: 'randint(1, 9)'
+  s: 'randint(2, 9)'
+conditions:
+  - '(a - c) * s - b > 0'
+text: 'Résoudre l''équation ${{a}}x - {{b}} = {{c}}x + {{(a - c) * s - b}}$.'
+answer: '{{s}}'
+explanation: 'On retranche ${{c}}x$ aux deux membres : ${{a - c}}x - {{b}} = {{(a - c) * s - b}}$. On ajoute ${{b}}$ : ${{a - c}}x = {{(a - c) * s}}$. Donc $x = {{(a - c) * s}} \div {{a - c}} = {{s}}$. La solution de l''équation est donc ${{s}}$.'

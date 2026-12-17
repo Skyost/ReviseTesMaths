@@ -6,4 +6,4 @@ choices:
   - Non
 answers:
   - 1
-explanation: On effectue les produits en croix. On a $1{,}2\times 5{,}50 = 6{,}60$ et $2\times 3{,}30 = 6{,}60$. Les deux produits sont égaux.
+explanation: 'On calcule les produits en croix : $1{,}2 \times 5{,}50 = 6{,}60$ et $2 \times 3{,}30 = 6{,}60$. Ils sont égaux : les prix sont donc proportionnels aux masses.'

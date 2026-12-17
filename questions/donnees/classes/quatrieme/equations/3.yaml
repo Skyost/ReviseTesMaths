@@ -7,4 +7,4 @@ choices:
   - Choisir une valeur de l'inconnue
 answers:
   - 1
-explanation: Une solution est une valeur de l'inconnue qui rend l'égalité vraie. Résoudre l'équation, c'est déterminer toutes ces valeurs, s'il en existe.
+explanation: 'Une solution est une valeur de l''inconnue qui rend l''égalité vraie. Résoudre une équation, c''est trouver toutes ses solutions.'

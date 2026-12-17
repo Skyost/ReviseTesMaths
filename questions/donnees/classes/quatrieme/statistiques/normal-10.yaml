@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un élève a une moyenne de $12$ après cinq devoirs de coefficient $1$. Il obtient $19$ à un devoir de coefficient $2$. Calculer sa nouvelle moyenne.
 answer: '14'
-explanation: La somme pondérée vaut $5\times 12+2\times 19 = 98$. La somme des coefficients est $5+2 = 7$. Sa nouvelle moyenne est donc $98\div 7 = 14$.
+explanation: 'La somme pondérée vaut $5 \times 12 + 2 \times 19 = 60 + 38 = 98$, et la somme des coefficients $5 + 2 = 7$. Sa nouvelle moyenne vaut donc $98 \div 7 = 14$.'

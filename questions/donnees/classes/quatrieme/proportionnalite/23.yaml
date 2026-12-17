@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $15$ % de $80$.
-answer: '12'
-explanation: On calcule $\frac{15}{100}\times 80 = 0{,}15\times 80 = 12$.
+variables:
+  p: 'choice([5, 15, 25, 35, 45])'
+  n: '20 * randint(2, 9)'
+text: 'Calculer ${{p}}$ % de ${{n}}$.'
+answer: '{{p * n / 100}}'
+explanation: 'On calcule $\frac{ {{p}} }{100} \times {{n}} = {{p / 100}} \times {{n}} = {{p * n / 100}}$.'

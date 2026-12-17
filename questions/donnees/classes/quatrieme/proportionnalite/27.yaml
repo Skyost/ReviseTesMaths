@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Un pull coûte $40$ €. Quel est le montant, en euros, d'une réduction de $20$ % sur ce pull ?
-answer: '8'
-explanation: La réduction est de $\frac{20}{100}\times 40 = 8$ €. La question porte sur la réduction et non sur le nouveau prix de $32$ €.
+variables:
+  p: 'choice([10, 20, 25, 30, 40])'
+  n: '20 * randint(2, 6)'
+text: 'Un pull coûte ${{n}}$ €. Quel est le montant, en euros, d''une réduction de ${{p}}$ % sur ce pull ?'
+answer: '{{p * n / 100}}'
+explanation: 'La réduction vaut $\frac{ {{p}} }{100} \times {{n}} = {{p * n / 100}}$ €. (Le nouveau prix vaut alors ${{n - p * n / 100}}$ €.)'

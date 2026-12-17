@@ -6,4 +6,4 @@ variables:
   c: randint(4, 10)
 text: Calculer le volume, en cm³, d'un pavé droit de dimensions ${{a}}$ cm, ${{b}}$ cm et ${{c}}$ cm.
 answer: '{{a*b*c}}'
-explanation: Les dimensions sont toutes en cm. On obtient $\mathcal{V} = {{a}}\times {{b}}\times {{c}} = {{a*b*c}}$ cm³.
+explanation: 'On multiplie les trois dimensions : $\mathcal{V} = {{a}} \times {{b}} \times {{c}} = {{a*b*c}}$ cm³.'

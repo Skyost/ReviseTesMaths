@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: |
   | B | 6 | 15 |
 answer: true
-explanation: Les deux produits valent $4\times 15 = 60$ et $6\times 10 = 60$. Ils sont donc égaux.
+explanation: 'On a $4 \times 15 = 60$ et $6 \times 10 = 60$ : les produits en croix sont égaux. L''affirmation est donc vraie.'

@@ -1,10 +1,5 @@
 category: quick
-type: choice
-text: Simplifier le plus possible la fraction $\frac{24}{42}$.
-choices:
-  - $\frac{4}{7}$
-  - $\frac{12}{21}$
-  - $\frac{3}{7}$
-answers:
-  - 1
-explanation: On divise le numérateur et le dénominateur par $6$. On obtient $\frac{4}{7}$. La fraction $\frac{12}{21}$ est encore simplifiable par $3$.
+type: expression
+text: 'Simplifier le plus possible la fraction $\frac{24}{42}$. Donner le résultat sous forme irréductible.'
+answer: '4/7'
+explanation: 'Le plus grand diviseur commun à $24$ et $42$ est $6$ : $\frac{24}{42} = \frac{24 \div 6}{42 \div 6} = \frac{4}{7}$.'

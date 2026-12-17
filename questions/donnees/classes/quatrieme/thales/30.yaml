@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: On a $0{,}8\ne 0{,}75$. Les deux rapports sont différents. D'après la contraposée du théorème de Thalès, $(MN)$ et $(BC)$ ne sont pas parallèles.
+explanation: 'On a $\frac{AM}{AB} = 0{,}8$ et $\frac{AN}{AC} = 0{,}75$. Or, $0{,}8 \neq 0{,}75$. D''après la contraposée du théorème de Thalès, les droites $(MN)$ et $(BC)$ ne sont pas parallèles.'

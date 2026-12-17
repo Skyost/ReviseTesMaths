@@ -5,4 +5,4 @@ variables:
   b: a*randint(2, 9)
 text: Compléter l'égalité $(-{{a}})\times \dots = {{b}}$.
 answer: '{{-b/a}}'
-explanation: Le facteur cherché vaut ${{b}}\div (-{{a}}) = -{{b/a}}$. On vérifie que $(-{{a}})\times (-{{b/a}}) = {{b}}$.
+explanation: 'Le facteur cherché vaut ${{b}} \div (-{{a}}) = -{{b/a}}$. On vérifie : $(-{{a}}) \times (-{{b/a}}) = {{b}}$.'

@@ -8,4 +8,4 @@ choices:
   - $AT^2$
 answers:
   - 1
-explanation: L'hypoténuse est $[AT]$. Les deux côtés de l'angle droit sont $[AM]$ et $[MT]$. On a donc $AT^2 = AM^2+MT^2$.
+explanation: 'Le triangle $MAT$ est rectangle en $M$ : l''hypoténuse est $[AT]$. D''après le théorème de Pythagore : $AT^2 = AM^2 + MT^2$.'

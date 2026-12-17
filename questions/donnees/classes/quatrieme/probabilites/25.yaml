@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une expérience comporte trois issues de probabilités $0{,}2$, $0{,}45$ et $p$. Déterminer $p$.
-answer: 0,35
-explanation: La somme des probabilités des trois issues est égale à $1$. Ainsi, $p = 1-(0{,}2+0{,}45) = 0{,}35$.
+variables:
+  a: 'randint(1, 4)'
+  b: 'randint(1, 9)'
+text: 'Une expérience comporte trois issues de probabilités ${{a / 10}}$, ${{b / 20}}$ et $p$. Déterminer $p$.'
+answer: '{{1 - a / 10 - b / 20}}'
+explanation: 'La somme des probabilités des trois issues vaut $1$. Donc $p = 1 - ({{a / 10}} + {{b / 20}}) = 1 - {{a / 10 + b / 20}} = {{1 - a / 10 - b / 20}}$.'

@@ -7,4 +7,4 @@ choices:
   - $(-4)^3$
 answers:
   - 1
-explanation: On compte quatre facteurs égaux à $-3$. On place donc $-3$ entre parenthèses et on prend $4$ pour exposant.
+explanation: 'On compte quatre facteurs égaux à $-3$ : on obtient donc $(-3)^4$. Les parenthèses sont indispensables.'

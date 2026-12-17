@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: On peut écrire $4\times 5$ sous la forme $45$.
 answer: false
-explanation: Le produit de $4$ par $5$ est égal à $20$.
+explanation: 'On ne peut supprimer le signe $\times$ qu''entre un nombre et une lettre, ou entre deux lettres. Or, $4 \times 5 = 20 \neq 45$ : l''affirmation est donc fausse.'

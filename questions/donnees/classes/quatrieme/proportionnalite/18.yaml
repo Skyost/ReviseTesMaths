@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: On a $\frac{5}{8} = \frac{15}{x}$. Déterminer $x$.
-answer: '24'
-explanation: On multiplie le numérateur par $3$ pour passer de $5$ à $15$. On a donc aussi $x = 8\times 3 = 24$.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(3, 11)'
+  k: 'randint(2, 5)'
+conditions:
+  - 'a != b'
+text: 'On a $\frac{ {{a}} }{ {{b}} } = \frac{ {{a * k}} }{x}$. Déterminer $x$.'
+answer: '{{b * k}}'
+explanation: 'On passe de ${{a}}$ à ${{a * k}}$ en multipliant par ${{k}}$. On multiplie donc aussi le dénominateur : $x = {{b}} \times {{k}} = {{b * k}}$.'

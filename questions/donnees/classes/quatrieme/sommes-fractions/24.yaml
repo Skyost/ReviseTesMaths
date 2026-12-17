@@ -1,10 +1,5 @@
 category: quick
-type: choice
-text: Calculer $\frac{4}{5}-\frac{3}{10}$.
-choices:
-  - $\frac{1}{2}$
-  - $\frac{1}{5}$
-  - $\frac{1}{10}$
-answers:
-  - 1
-explanation: On a $\frac{4}{5} = \frac{8}{10}$. D'où $\frac{8}{10}-\frac{3}{10} = \frac{5}{10} = \frac{1}{2}$.
+type: expression
+text: 'Calculer $\frac{4}{5} - \frac{3}{10}$. Donner le résultat sous forme irréductible.'
+answer: '1/2'
+explanation: 'On a $\frac{4}{5} = \frac{8}{10}$. Alors : $\frac{8}{10} - \frac{3}{10} = \frac{5}{10} = \frac{1}{2}$.'

@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Une citerne est remplie aux $\frac{7}{12}$ de sa capacité. Après la pluie, elle est remplie aux $\frac{5}{6}$ de sa capacité. Quelle fraction de la capacité de la citerne l'eau de pluie représente-t-elle ?
-choices:
-  - $\frac{1}{4}$
-  - $\frac{1}{6}$
-  - $\frac{1}{3}$
-answers:
-  - 1
-explanation: La quantité ajoutée représente $\frac{5}{6}-\frac{7}{12} = \frac{10}{12}-\frac{7}{12} = \frac{3}{12} = \frac{1}{4}$ de la capacité de la citerne.
+type: expression
+text: 'Une citerne est remplie aux $\frac{7}{12}$ de sa capacité. Après la pluie, elle est remplie aux $\frac{5}{6}$. Quelle fraction de la capacité l''eau de pluie représente-t-elle ? Donner le résultat sous forme irréductible.'
+answer: '1/4'
+explanation: 'L''eau de pluie représente $\frac{5}{6} - \frac{7}{12} = \frac{10}{12} - \frac{7}{12} = \frac{3}{12} = \frac{1}{4}$ de la capacité.'

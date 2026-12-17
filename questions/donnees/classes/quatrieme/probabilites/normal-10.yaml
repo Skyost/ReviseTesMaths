@@ -7,4 +7,4 @@ choices:
   - On a autant de chances dans les deux boîtes.
 answers:
   - 1
-explanation: Pour la boîte A, la probabilité vaut $\frac{18}{60} = 0{,}3$. Pour la boîte B, elle vaut $\frac{14}{40} = 0{,}35$. Comme $0{,}35>0{,}3$, il vaut mieux choisir la boîte B.
+explanation: 'Pour la boîte A : $\frac{18}{60} = 0{,}3$. Pour la boîte B : $\frac{14}{40} = 0{,}35$. Or, $0{,}35 > 0{,}3$ : on a donc plus de chances de gagner avec la boîte B.'

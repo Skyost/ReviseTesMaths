@@ -6,4 +6,4 @@ choices:
   - Non
 answers:
   - 1
-explanation: Les points $E$, $I$, $F$ et $E$, $J$, $G$ sont alignés dans le même ordre. On a $3{,}6\div 6 = 4{,}5\div 7{,}5 = 0{,}6$. D'après la réciproque du théorème de Thalès, les droites sont parallèles.
+explanation: 'Les points $E$, $I$, $F$ et $E$, $J$, $G$ sont alignés dans le même ordre. D''une part, $\frac{EI}{EF} = \frac{3{,}6}{6} = 0{,}6$. D''autre part, $\frac{EJ}{EG} = \frac{4{,}5}{7{,}5} = 0{,}6$. D''après la réciproque du théorème de Thalès, $(IJ) \parallel (FG)$.'

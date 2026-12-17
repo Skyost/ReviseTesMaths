@@ -7,4 +7,4 @@ choices:
   - $y$
 answers:
   - 1
-explanation: On a $7x = 7\times x$ et $7y = 7\times y$. On retrouve le facteur $7$ dans les deux produits.
+explanation: 'On a $7x = 7 \times x$ et $7y = 7 \times y$ : le facteur commun est $7$.'

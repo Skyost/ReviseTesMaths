@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: Compléter l'égalité $\frac{ {{a}} }{7}=\frac{\dots}{35}$.
 answer: '{{5*a}}'
-explanation: On a $7\times 5 = 35$. On multiplie également le numérateur par $5$, ce qui donne ${{a}}\times 5 = {{5*a}}$.
+explanation: 'On a $7 \times 5 = 35$ : on multiplie donc aussi le numérateur par $5$. Alors : $\frac{ {{a}} }{7} = \frac{ {{a}} \times 5}{7 \times 5} = \frac{ {{5*a}} }{35}$.'

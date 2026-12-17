@@ -7,4 +7,4 @@ choices:
   - $8$ cm et $9\pi$ cm
 answers:
   - 1
-explanation: L'un des côtés correspond à la hauteur du cylindre. L'autre a la même longueur que le périmètre d'une base, soit $2\times \pi \times 3 = 6\pi$ cm.
+explanation: 'Une dimension du rectangle est la hauteur du cylindre, $8$ cm. L''autre est le périmètre d''une base : $2 \times \pi \times 3 = 6\pi$ cm.'

@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Une note de $8$ a pour coefficient $1$ et une note de $14$ a pour coefficient $2$. Calculer la moyenne pondérée.
-answer: '12'
-explanation: La note $14$ compte deux fois. La moyenne est donc $\frac{8+2\times 14}{1+2} = \frac{36}{3} = 12$.
+variables:
+  a: 'randint(5, 12)'
+  b: 'randint(8, 18)'
+conditions:
+  - '(a + 2 * b) % 3 == 0'
+  - 'a != b'
+text: 'Une note de ${{a}}$ a pour coefficient $1$ et une note de ${{b}}$ a pour coefficient $2$. Calculer la moyenne pondérée.'
+answer: '{{(a + 2 * b) / 3}}'
+explanation: 'La note ${{b}}$ compte deux fois. Alors : $\frac{ {{a}} + 2 \times {{b}} }{1 + 2} = \frac{ {{a + 2 * b}} }{3} = {{(a + 2 * b) / 3}}$.'

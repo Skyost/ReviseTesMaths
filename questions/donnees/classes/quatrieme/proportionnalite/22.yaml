@@ -10,4 +10,4 @@ choices:
   - $\frac{100}{ {{a}} }$
 answers:
   - 1
-explanation: Appliquer $t$ % à une quantité revient à la multiplier par $\frac{t}{100}$. Ici, on prend $t = {{a}}$.
+explanation: 'Appliquer $t$ % à une quantité revient à la multiplier par $\frac{t}{100}$. Ici, on multiplie donc par $\frac{ {{a}} }{100}$.'

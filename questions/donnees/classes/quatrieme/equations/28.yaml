@@ -7,4 +7,4 @@ choices:
   - $2x-3 = 17$
 answers:
   - 1
-explanation: On note $x$ le nombre choisi. Son double est $2x$. La somme de ce double et de $3$ est égale à $17$.
+explanation: 'On note $x$ le nombre choisi. Son double vaut $2x$, auquel on ajoute $3$ : on obtient l''équation $2x + 3 = 17$.'

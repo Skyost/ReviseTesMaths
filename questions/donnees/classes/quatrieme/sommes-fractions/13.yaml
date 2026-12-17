@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: En ajoutant $2$ au numérateur et au dénominateur d'une fraction, on obtient une fraction qui lui est égale.
 answer: false
-explanation: Par exemple, $\frac{1}{2}\ne \frac{3}{4}$.
+explanation: 'Un contre-exemple suffit : $\frac{1}{2} = 0{,}5$ alors que $\frac{1 + 2}{2 + 2} = \frac{3}{4} = 0{,}75$. L''affirmation est donc fausse.'

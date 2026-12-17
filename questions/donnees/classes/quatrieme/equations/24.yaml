@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Résoudre $2x+3 = x-4$.
-answer: '-7'
-explanation: On retranche $x$ aux deux membres. Il vient $x+3 = -4$. On retranche ensuite $3$ et on obtient $x = -7$.
+variables:
+  a: 'randint(3, 5)'
+  b: 'randint(1, 9)'
+  c: 'randint(1, 9)'
+text: 'Résoudre ${{a}}x + {{b}} = {{a - 1}}x - {{c}}$.'
+answer: '{{-(b + c)}}'
+explanation: 'On retranche ${{a - 1}}x$ aux deux membres : $x + {{b}} = -{{c}}$. On retranche ensuite ${{b}}$ : $x = -{{c}} - {{b}} = -{{b + c}}$. La solution de l''équation est donc $-{{b + c}}$.'

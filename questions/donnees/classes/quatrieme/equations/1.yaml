@@ -8,4 +8,4 @@ choices:
   - opération
 answers:
   - 1
-explanation: La valeur que l'on cherche est l'inconnue. Par exemple, $2x+1 = 5$ est une équation d'inconnue $x$.
+explanation: 'Une égalité qui comporte un nombre inconnu est une équation : ce nombre est l''inconnue. Par exemple, $2x + 1 = 5$ est une équation d''inconnue $x$.'

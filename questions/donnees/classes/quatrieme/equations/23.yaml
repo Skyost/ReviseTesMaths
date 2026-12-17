@@ -7,4 +7,4 @@ choices:
   - $3x+1 = 2x+10$
 answers:
   - 1
-explanation: On a $5x+1-2x = 2x+10-2x$. À gauche, on réduit $5x-2x$ en $3x$. À droite, il reste $10$.
+explanation: 'On a $5x + 1 - 2x = 2x + 10 - 2x$. En réduisant, on obtient $3x + 1 = 10$.'

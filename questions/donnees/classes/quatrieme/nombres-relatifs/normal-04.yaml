@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Calculer astucieusement $D = (-2{,}5)\times 13\times (-4)$.
 answer: '130'
-explanation: On regroupe les deux facteurs négatifs. On obtient $D = (-2{,}5)\times (-4)\times 13 = 10\times 13 = 130$.
+explanation: 'On regroupe les deux facteurs négatifs : $D = (-2{,}5) \times (-4) \times 13 = 10 \times 13 = 130$.'

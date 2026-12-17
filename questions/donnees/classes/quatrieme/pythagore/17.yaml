@@ -7,4 +7,4 @@ choices:
   - $13-5$
 answers:
   - 1
-explanation: On connaît l'hypoténuse. Pour obtenir le carré de la longueur cherchée, on calcule $13^2-5^2$. Il reste ensuite à prendre la racine carrée.
+explanation: 'On connaît l''hypoténuse : le carré du troisième côté vaut $13^2 - 5^2$. Sa longueur vaut donc $\sqrt{13^2 - 5^2}$ cm.'

@@ -5,4 +5,4 @@ variables:
   b: randint(8, 14)
 text: Résoudre $x-{{a}}=-{{b}}$.
 answer: '{{a-b}}'
-explanation: On ajoute ${{a}}$ aux deux membres de l'équation. On obtient $x = -{{b}}+{{a}} = {{a-b}}$.
+explanation: 'On ajoute ${{a}}$ aux deux membres : $x = -{{b}} + {{a}} = {{a-b}}$. La solution de l''équation est donc ${{a-b}}$.'

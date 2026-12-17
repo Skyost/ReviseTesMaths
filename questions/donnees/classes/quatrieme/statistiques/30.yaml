@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: L'étendue est la différence entre le maximum et le minimum de la série. Les autres données n'interviennent pas dans ce calcul.
+explanation: 'L''étendue est la différence entre la plus grande et la plus petite valeur : il suffit donc de connaître ces deux valeurs.'

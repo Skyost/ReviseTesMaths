@@ -7,4 +7,4 @@ choices:
   - $\frac{2}{6}$
 answers:
   - 1
-explanation: Les diviseurs positifs de $6$ sont $1$, $2$, $3$ et $6$. Quatre des six issues équiprobables sont favorables.
+explanation: 'Les diviseurs de $6$ sont $1$, $2$, $3$ et $6$ : il y a $4$ issues favorables sur $6$. La probabilité vaut donc $\frac{4}{6}$.'

@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{5}$
 answers:
   - 1
-explanation: Parmi les huit secteurs, $8-3 = 5$ ne sont pas jaunes. Les secteurs étant équiprobables, on obtient $\frac{5}{8}$.
+explanation: 'Parmi les $8$ secteurs équiprobables, $8 - 3 = 5$ ne sont pas jaunes. La probabilité vaut donc $\frac{5}{8}$.'

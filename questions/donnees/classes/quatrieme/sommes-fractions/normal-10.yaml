@@ -7,4 +7,4 @@ choices:
   - $-\frac{3}{20}$
 answers:
   - 1
-explanation: La somme de départ vaut $-\frac{7}{10}+\frac{4}{10} = -\frac{3}{10}$. Pour obtenir $0$, on doit donc ajouter deux fois la moitié de $\frac{3}{10}$, soit deux fois $\frac{3}{20}$.
+explanation: 'La somme de départ vaut $-\frac{7}{10} + \frac{4}{10} = -\frac{3}{10}$. On ajoute deux fois le nombre cherché pour obtenir $0$ : il vaut donc $\frac{3}{10} \div 2 = \frac{3}{20}$.'

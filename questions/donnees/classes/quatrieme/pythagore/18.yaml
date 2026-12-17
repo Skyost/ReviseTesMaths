@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On a $AB^2 = 64$ cm². Donner $AB$ en cm.
-answer: '8'
-explanation: Une longueur est positive. On a donc $AB = \sqrt{64} = 8$ cm.
+variables:
+  a: 'randint(3, 15)'
+text: 'On a $AB^2 = {{a * a}}$. Donner $AB$, en cm.'
+answer: '{{a}}'
+explanation: 'Une longueur est positive : $AB = \sqrt{ {{a * a}} } = {{a}}$ cm.'

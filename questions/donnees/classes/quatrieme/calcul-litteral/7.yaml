@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour tout nombre $x$, on a $x\times (-1) = -x$.
 answer: true
-explanation: Si on ajoute $x$ au produit $x\times (-1)$, on obtient $x\times (-1+1) = 0$. Ce produit est donc l'opposé de $x$.
+explanation: 'On a $x \times (-1) + x = x \times (-1 + 1) = 0$ : le produit $x \times (-1)$ est donc l''opposé de $x$, c''est-à-dire $-x$. L''affirmation est vraie.'

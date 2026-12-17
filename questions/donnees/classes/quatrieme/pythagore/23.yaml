@@ -7,4 +7,4 @@ choices:
   - La définition d'une médiane
 answers:
   - 1
-explanation: On vérifie que le carré de la plus grande longueur est égal à la somme des carrés des deux autres. La réciproque permet alors de conclure.
+explanation: 'On compare le carré du plus grand côté à la somme des carrés des deux autres. En cas d''égalité, la réciproque du théorème de Pythagore permet de conclure que le triangle est rectangle.'

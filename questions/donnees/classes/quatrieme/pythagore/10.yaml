@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner le nombre positif dont le carré vaut $81$.
-answer: '9'
-explanation: On a $9^2 = 81$ et $(-9)^2 = 81$. Parmi ces deux nombres, seul $9$ est positif.
+variables:
+  a: 'randint(4, 15)'
+text: 'Donner le nombre positif dont le carré vaut ${{a * a}}$.'
+answer: '{{a}}'
+explanation: 'On a ${{a}}^2 = {{a * a}}$ et $(-{{a}})^2 = {{a * a}}$. Parmi ces deux nombres, seul ${{a}}$ est positif.'

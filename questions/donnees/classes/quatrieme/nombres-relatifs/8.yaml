@@ -5,4 +5,4 @@ variables:
   b: randint(2, 9)
 text: Calculer $(-{{a}})\times (-{{b}})$.
 answer: '{{a*b}}'
-explanation: Les deux facteurs sont négatifs. Leur produit est donc positif et vaut ${{a}}\times {{b}} = {{a*b}}$.
+explanation: 'Les deux facteurs sont négatifs : le produit est positif. Donc $(-{{a}}) \times (-{{b}}) = {{a*b}}$.'

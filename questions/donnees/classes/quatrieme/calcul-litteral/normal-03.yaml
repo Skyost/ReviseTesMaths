@@ -6,4 +6,4 @@ choices:
   - Elle est fausse.
 answers:
   - 1
-explanation: Le membre de gauche vaut $3\times (-1-2) = -9$. Le membre de droite vaut $(-1)^2-10 = -9$. Les deux membres sont égaux.
+explanation: 'Pour $x = -1$, le membre de gauche vaut $3 \times (-1 - 2) = 3 \times (-3) = -9$, et celui de droite $(-1)^2 - 10 = 1 - 10 = -9$. Les deux membres sont égaux : l''égalité est donc vraie.'

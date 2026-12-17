@@ -9,4 +9,4 @@ text: |-
 
   Déterminer le volume manquant en L.
 answer: '12'
-explanation: Pour passer du volume à la masse, on multiplie par $3{,}2\div 4 = 0{,}8$. Le volume manquant est donc $9{,}6\div 0{,}8 = 12$ L.
+explanation: 'Le coefficient vaut $3{,}2 \div 4 = 0{,}8$. Pour retrouver le volume, on divise la masse par $0{,}8$ : $9{,}6 \div 0{,}8 = 12$ L.'

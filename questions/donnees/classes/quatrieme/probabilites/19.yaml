@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{32}$
 answers:
   - 1
-explanation: Il y a quatre as parmi les trente-deux cartes. On obtient $\frac{4}{32} = \frac{1}{8}$.
+explanation: 'Il y a $4$ as parmi $32$ cartes. La probabilité vaut donc $\frac{4}{32} = \frac{1}{8}$.'

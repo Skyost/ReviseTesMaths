@@ -7,4 +7,4 @@ choices:
   - $6\pi$
 answers:
   - 1
-explanation: On convertit $15$ dm en $1{,}5$ m. Le volume en m³ est donc $\frac{\pi \times 2^2\times 1{,}5}{3} = 2\pi$.
+explanation: 'On convertit : $15$ dm $= 1{,}5$ m. Alors : $\mathcal{V} = \frac{\pi \times 2^2 \times 1{,}5}{3} = \frac{6\pi}{3} = 2\pi$ m³.'

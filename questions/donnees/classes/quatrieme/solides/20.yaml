@@ -5,4 +5,4 @@ variables:
   b: 3*randint(1, 4)
 text: Une pyramide a une base d'aire ${{a}}$ cm² et une hauteur de ${{b}}$ cm. Donner son volume en cm³.
 answer: '{{a*b/3}}'
-explanation: On applique la formule du volume d'une pyramide. On obtient $\mathcal{V} = \frac{ {{a}}\times {{b}} }{3} = {{a*b/3}}$ cm³.
+explanation: 'On a $\mathcal{V} = \frac{\mathcal{B} \times h}{3} = \frac{ {{a}} \times {{b}} }{3} = {{a*b/3}}$ cm³.'

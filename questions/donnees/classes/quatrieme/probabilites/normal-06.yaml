@@ -7,4 +7,4 @@ choices:
   - $\frac{6}{12}$
 answers:
   - 1
-explanation: Le mot contient $13$ lettres. Les six voyelles sont A, É, A, I, U et E. La probabilité cherchée est donc $\frac{6}{13}$.
+explanation: 'Le mot contient $13$ lettres, dont $6$ voyelles : A, É, A, I, U et E. La probabilité vaut donc $\frac{6}{13}$.'

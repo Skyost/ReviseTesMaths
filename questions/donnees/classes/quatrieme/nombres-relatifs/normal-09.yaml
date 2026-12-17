@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Au cours d'un jeu, une bonne réponse rapporte $4$ points et une mauvaise en fait perdre $3$. Une question sans réponse ne rapporte rien. Quel est le score d'un joueur ayant donné $6$ bonnes et $9$ mauvaises réponses ?
 answer: '-3'
-explanation: Le score du joueur vaut $6\times 4+9\times (-3) = 24-27 = -3$ points.
+explanation: 'Le score vaut $6 \times 4 + 9 \times (-3) = 24 - 27 = -3$ points.'

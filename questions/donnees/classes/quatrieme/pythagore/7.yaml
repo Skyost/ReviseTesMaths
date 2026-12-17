@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le triangle $RST$ est rectangle en $T$. D'après le théorème de Pythagore, $RS^2 = RT^2+ST^2$. En retranchant $ST^2$ aux deux membres, on obtient $RT^2 = RS^2-ST^2$.
+explanation: 'Le triangle $RST$ est rectangle en $T$. D''après le théorème de Pythagore : $RS^2 = RT^2 + ST^2$. En retranchant $ST^2$ aux deux membres : $RT^2 = RS^2 - ST^2$.'

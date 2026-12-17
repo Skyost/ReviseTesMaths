@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: On a $7{,}5\div 3 = 20\div 8 = 2{,}5$ tandis que $24\div 10 = 2{,}4$. Les ordonnées ne sont donc pas proportionnelles aux abscisses.
+explanation: 'On a $7{,}5 \div 3 = 20 \div 8 = 2{,}5$, alors que $24 \div 10 = 2{,}4$. Les ordonnées ne sont pas proportionnelles aux abscisses : les points ne sont donc pas alignés avec l''origine.'

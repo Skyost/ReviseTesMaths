@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $\sqrt{9+16} = \sqrt{9}+\sqrt{16}$.
 answer: false
-explanation: On a $\sqrt{25} = 5$ alors que $3+4 = 7$.
+explanation: 'On a $\sqrt{9 + 16} = \sqrt{25} = 5$, alors que $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$. L''affirmation est donc fausse.'

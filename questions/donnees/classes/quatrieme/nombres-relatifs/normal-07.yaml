@@ -7,4 +7,4 @@ choices:
   - $(-2)^{14}$
 answers:
   - 1
-explanation: On additionne les exposants au numérateur, puis on soustrait celui du dénominateur. On obtient $3+5-6 = 2$.
+explanation: 'On additionne les exposants au numérateur, puis on soustrait celui du dénominateur : $F = (-2)^{3 + 5 - 6} = (-2)^2$.'

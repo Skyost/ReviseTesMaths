@@ -7,4 +7,4 @@ choices:
   - $-\frac{13}{9}$
 answers:
   - 1
-explanation: On écrit $-4 = \frac{-4}{1}$, puis on multiplie le numérateur et le dénominateur par $9$. On obtient $\frac{-36}{9}$.
+explanation: 'On a $-4 = \frac{-4}{1} = \frac{-4 \times 9}{1 \times 9} = \frac{-36}{9}$.'

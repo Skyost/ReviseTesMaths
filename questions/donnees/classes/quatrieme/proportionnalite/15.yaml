@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le coefficient de proportionnalité vaut $6\div 2 = 3$. Il faut que l'ordonnée soit égale au triple de l'abscisse. On a bien $3 = 3\times 1$ et $15 = 3\times 5$.
+explanation: 'Le coefficient vaut $6 \div 2 = 3$ : l''ordonnée doit être le triple de l''abscisse. C''est le cas de $B(1;3)$ et de $C(5;15)$, mais pas de $D$ ni de $E$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: On peut toujours diviser les deux membres d'une équation par le même nombre.
 answer: false
-explanation: Le nombre par lequel on divise doit être différent de $0$.
+explanation: 'On ne peut pas diviser par $0$ : le nombre doit être non nul. L''affirmation est donc fausse.'

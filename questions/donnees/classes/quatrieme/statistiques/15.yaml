@@ -1,5 +1,12 @@
 category: quick
 type: input
-text: Donner la médiane de la série $18;5;10;15;9$.
-answer: '10'
-explanation: On ordonne la série. On obtient $5;9;10;15;18$. La troisième valeur est donc $10$.
+variables:
+  lo: 'randint(2, 6)'
+  m1: 'randint(7, 9)'
+  me: 'randint(10, 12)'
+  m2: 'randint(13, 15)'
+  hi: 'randint(16, 20)'
+  l: 'shuffle([lo, m1, me, m2, hi])'
+text: 'Donner la médiane de la série ${{join(l, ";")}}$.'
+answer: '{{me}}'
+explanation: 'On ordonne la série : ${{lo}};{{m1}};{{me}};{{m2}};{{hi}}$. Il y a $5$ valeurs : la médiane est la troisième, c''est-à-dire ${{me}}$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans un triangle $ABC$, $M\in[AB]$ et $N\in[AC]$. On a $(MN)\parallel(BC)$, $AN = 6$ cm, $NC = 4$ cm et $MN = 4{,}2$ cm. Calculer $BC$ en cm.
 answer: '7'
-explanation: On a $AC = 6+4 = 10$ cm. D'après le théorème de Thalès, $\frac{MN}{BC} = \frac{AN}{AC} = \frac{6}{10}$. On obtient $BC = 4{,}2\times 10\div 6 = 7$ cm.
+explanation: 'On a $AC = 6 + 4 = 10$ cm. On a $M \in [AB]$, $N \in [AC]$ et $(MN) \parallel (BC)$. D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$. Donc $\frac{6}{10} = \frac{4{,}2}{BC}$, et $BC = \frac{4{,}2 \times 10}{6} = 7$ cm.'

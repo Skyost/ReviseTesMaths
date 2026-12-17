@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Donner l'étendue de la série $-5;2;4;8$.
-answer: '13'
-explanation: Le maximum est $8$ et le minimum $-5$. L'étendue vaut $8-(-5) = 13$.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(0, 4)'
+  c: 'randint(5, 8)'
+  d: 'randint(9, 15)'
+text: 'Donner l''étendue de la série $-{{a}};{{b}};{{c}};{{d}}$.'
+answer: '{{d + a}}'
+explanation: 'Le maximum vaut ${{d}}$ et le minimum $-{{a}}$. L''étendue vaut donc ${{d}} - (-{{a}}) = {{d}} + {{a}} = {{d + a}}$.'

@@ -9,4 +9,4 @@ text: |-
 
   Combien d'élèves ont choisi le tennis ?
 answer: '10'
-explanation: Le judo et la danse représentent $60$ % de l'effectif, soit $9+6 = 15$ élèves. L'effectif total est $15\div 0{,}6 = 25$. Il y a donc $25-15 = 10$ élèves au tennis.
+explanation: 'Le judo et la danse représentent $100 - 40 = 60$ % des élèves, soit $9 + 6 = 15$ élèves. L''effectif total vaut donc $15 \div 0{,}6 = 25$. Il y a donc $25 - 15 = 10$ élèves au tennis.'

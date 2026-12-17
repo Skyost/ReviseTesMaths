@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Résoudre $x-6 = 0$.
-answer: '6'
-explanation: On ajoute $6$ aux deux membres de l'équation. Il vient $x = 0+6 = 6$.
+variables:
+  a: 'randint(2, 15)'
+text: 'Résoudre $x - {{a}} = 0$.'
+answer: '{{a}}'
+explanation: 'On ajoute ${{a}}$ aux deux membres : $x = 0 + {{a}} = {{a}}$. La solution de l''équation est donc ${{a}}$.'

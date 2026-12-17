@@ -3,4 +3,4 @@ type: input
 text: Donner l'écriture décimale du quotient $15\div (-6)$.
 decimalOnly: true
 answer: -2,5
-explanation: Le quotient est négatif et sa valeur absolue vaut $15\div 6 = 2{,}5$.
+explanation: 'Les deux nombres sont de signes contraires : le quotient est négatif. Donc $15 \div (-6) = -(15 \div 6) = -2{,}5$.'

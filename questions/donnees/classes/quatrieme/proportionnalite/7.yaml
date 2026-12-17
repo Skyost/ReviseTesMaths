@@ -1,10 +1,10 @@
 category: quick
-type: input
-text: |-
-  Compléter le tableau de proportionnalité suivant.
-
-  | Masse (g) | 100 | 250 |
-  | :---: | :---: | :---: |
-  | Prix (€) | 4 | ? |
-answer: '10'
-explanation: La masse est multipliée par $250\div 100 = 2{,}5$. Le prix vaut donc $4\times 2{,}5 = 10$ €.
+type: fields
+variables:
+  p: 'randint(2, 9)'
+  r: 'choice([2.5, 1.5, 3.5])'
+text: 'Compléter le tableau de proportionnalité suivant.'
+fields:
+  - ['Masse (g)', '$100$', '${{100 * r}}$', '$50$']
+  - ['Prix (€)', '${{p}}$', '[[{{p * r}}]]', '[[{{p / 2}}]]']
+explanation: 'La masse est multipliée par ${{100 * r}} \div 100 = {{r}}$ : le prix vaut donc ${{p}} \times {{r}} = {{p * r}}$ €. Pour $50$ g, on divise par $2$ : ${{p}} \div 2 = {{p / 2}}$ €.'

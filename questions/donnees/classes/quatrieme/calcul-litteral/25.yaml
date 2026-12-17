@@ -1,10 +1,9 @@
 category: quick
-type: choice
-text: Développer $4(x+3)$.
-choices:
-  - $4x+12$
-  - $4x+3$
-  - $7x$
-answers:
-  - 1
-explanation: On distribue $4$ sur les deux termes de la somme. On a $4(x+3) = 4\times x+4\times 3 = 4x+12$.
+type: expression
+form: developed
+variables:
+  k: 'randint(2, 9)'
+  m: 'randint(1, 9)'
+text: 'Développer ${{k}}(x + {{m}})$.'
+answer: '{{k}}x + {{k * m}}'
+explanation: 'On distribue ${{k}}$ sur chacun des deux termes : ${{k}}(x + {{m}}) = {{k}} \times x + {{k}} \times {{m}} = {{k}}x + {{k * m}}$.'

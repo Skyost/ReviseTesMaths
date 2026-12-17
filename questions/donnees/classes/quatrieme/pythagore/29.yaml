@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $8^2+15^2 = 289 = 17^2$ et $9^2+12^2 = 225 = 15^2$. En revanche, $5^2+6^2 = 61$ alors que $7^2 = 49$.
+explanation: 'On a $8^2 + 15^2 = 289 = 17^2$ et $9^2 + 12^2 = 225 = 15^2$ : ces triangles sont rectangles. En revanche, $5^2 + 6^2 = 61 \neq 49 = 7^2$.'

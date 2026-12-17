@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une boule de pétanque mesure $72$ mm de diamètre. Calculer son volume en cm³. Arrondir à l'unité.
 answer: '195'
-explanation: Le rayon mesure $36$ mm, soit $3{,}6$ cm. Le volume en cm³ vaut $\frac{4}{3}\times \pi \times 3{,}6^3\approx 195{,}4$. On obtient donc $195$ cm³ à l'unité près.
+explanation: 'Le rayon mesure $36$ mm, soit $3{,}6$ cm. Alors : $\mathcal{V} = \frac{4}{3} \times \pi \times 3{,}6^3 \approx 195{,}4$ cm³, soit environ $195$ cm³.'

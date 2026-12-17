@@ -7,4 +7,4 @@ choices:
   - Le point de coordonnées $(0;3)$
 answers:
   - 1
-explanation: On a $6\div 2 = 9\div 3 = 3$. Les ordonnées des points $A$ et $B$ sont proportionnelles à leurs abscisses. Ces deux points sont donc alignés avec l'origine.
+explanation: 'On a $6 \div 2 = 9 \div 3 = 3$ : les ordonnées sont proportionnelles aux abscisses. Les points $A$ et $B$ sont donc alignés avec l''origine du repère.'

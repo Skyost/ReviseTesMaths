@@ -7,4 +7,4 @@ choices:
   - Compter les faces d'un cube
 answers:
   - 1
-explanation: On connaît les cartes présentes dans le jeu, mais on ne peut pas prévoir avec certitude celle qui sera tirée.
+explanation: 'On connaît les cartes du jeu, mais on ne peut pas prévoir avec certitude celle qui sera tirée : c''est donc une expérience aléatoire. Les deux autres ont un résultat connu à l''avance.'

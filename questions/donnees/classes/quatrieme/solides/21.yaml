@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: À base et hauteur identiques, le volume d'un cône est le tiers du volume d'un cylindre.
 answer: true
-explanation: Pour le cylindre, on obtient $\mathcal{B}\times h$. Pour le cône, on obtient $\frac{\mathcal{B}\times h}{3}$ avec les mêmes valeurs de $\mathcal{B}$ et de $h$.
+explanation: 'Le volume d''un cylindre vaut $\mathcal{B} \times h$ et celui d''un cône $\frac{\mathcal{B} \times h}{3}$. À base et hauteur identiques, le cône a donc le tiers du volume du cylindre : l''affirmation est vraie.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $4$ est solution de $2x+3 = 5x-8$.
 answer: false
-explanation: Pour $x = 4$, le membre de gauche vaut $11$ et celui de droite $12$.
+explanation: 'Pour $x = 4$, le membre de gauche vaut $2 \times 4 + 3 = 11$ et celui de droite $5 \times 4 - 8 = 12$. Or, $11 \neq 12$ : l''affirmation est donc fausse.'

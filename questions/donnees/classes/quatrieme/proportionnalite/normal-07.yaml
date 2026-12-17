@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: Une heure coûte $5+3 = 8$ € et deux heures coûtent $5+6 = 11$ €. En doublant la durée, on ne double pas le prix.
+explanation: 'Une heure coûte $5 + 3 = 8$ € et deux heures $5 + 6 = 11$ €. En doublant la durée, on ne double pas le prix : il n''est donc pas proportionnel.'

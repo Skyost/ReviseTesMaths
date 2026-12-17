@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une série comporte $25$ valeurs rangées dans l'ordre croissant. Quel est le rang de la médiane ?
 answer: '13'
-explanation: On a $25 = 12+1+12$. Il y a douze valeurs avant la médiane et douze valeurs après. Elle est au treizième rang.
+explanation: 'On a $25 = 12 + 1 + 12$ : il y a $12$ valeurs avant la médiane et $12$ après. La médiane est donc au rang $13$.'

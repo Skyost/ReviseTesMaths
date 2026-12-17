@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Dans une configuration de Thalès, on a $\frac{CA}{CE} = \frac{CB}{CD} = 2$. Si $CD = 3{,}5$ cm, calculer $CB$ en cm.
-answer: '7'
-explanation: On a $\frac{CB}{CD} = 2$. On en déduit $CB = 2\times CD = 2\times 3{,}5 = 7$ cm.
+variables:
+  k: 'randint(2, 4)'
+  d: 'randint(11, 49)'
+conditions:
+  - 'd % 10 != 0'
+text: 'Dans une configuration de Thalès, $\frac{CA}{CE} = \frac{CB}{CD} = {{k}}$. Sachant que $CD = {{d / 10}}$ cm, calculer $CB$, en cm.'
+answer: '{{k * d / 10}}'
+explanation: 'On a $\frac{CB}{CD} = {{k}}$. Donc $CB = {{k}} \times CD = {{k}} \times {{d / 10}} = {{k * d / 10}}$ cm.'

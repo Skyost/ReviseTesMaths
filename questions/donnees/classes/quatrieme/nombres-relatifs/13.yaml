@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Donner l'écriture décimale du quotient $(-56)\div 7$.
-decimalOnly: true
-answer: '-8'
-explanation: Le quotient est négatif car le dividende et le diviseur sont de signes contraires. Or, $56\div 7 = 8$.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+text: 'Calculer $(-{{a * b}}) \div {{a}}$.'
+answer: '-{{b}}'
+explanation: 'Les deux nombres sont de signes contraires : le quotient est négatif. Or, ${{a * b}} \div {{a}} = {{b}}$. Donc $(-{{a * b}}) \div {{a}} = -{{b}}$.'

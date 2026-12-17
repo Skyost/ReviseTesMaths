@@ -5,4 +5,4 @@ variables:
   b: a*a+9*a
 text: La somme de ${{a}}$ notes est égale à ${{b}}$. Calculer la moyenne de ces notes.
 answer: '{{a+9}}'
-explanation: On divise la somme des notes par le nombre de notes. On obtient ${{b}}\div {{a}} = {{a+9}}$.
+explanation: 'On divise la somme des notes par le nombre de notes : ${{b}} \div {{a}} = {{a+9}}$.'

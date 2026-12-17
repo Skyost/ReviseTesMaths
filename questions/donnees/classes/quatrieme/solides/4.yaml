@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de faces possède un pavé droit ?
 answer: '6'
-explanation: Les faces opposées vont par paires. On compte trois paires de faces rectangulaires, soit six faces.
+explanation: 'Les faces d''un pavé droit vont par paires de faces opposées : on en compte $3$ paires, soit $6$ faces.'

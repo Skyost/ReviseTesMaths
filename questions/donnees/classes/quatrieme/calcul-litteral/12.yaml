@@ -4,4 +4,4 @@ variables:
   a: randint(1, 6)
 text: Calculer $5-3a$ pour $a=-{{a}}$.
 answer: '{{5+3*a}}'
-explanation: On remplace $a$ par $-{{a}}$, sans oublier les parenthèses. On obtient $5-3\times (-{{a}}) = 5+{{3*a}} = {{5+3*a}}$.
+explanation: 'On remplace $a$ par $-{{a}}$, sans oublier les parenthèses : $5 - 3 \times (-{{a}}) = 5 + {{3*a}} = {{5+3*a}}$.'

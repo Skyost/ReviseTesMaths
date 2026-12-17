@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Un sac contient $5$ boules rouges, $8$ boules noires et $3$ boules blanches. On tire une boule au hasard. Quelle est la probabilité qu'elle soit rouge ou blanche ?
-choices:
-  - $\frac{1}{2}$
-  - $\frac{5}{8}$
-  - $\frac{3}{8}$
-answers:
-  - 1
-explanation: Il y a $5+8+3 = 16$ boules dont $5+3 = 8$ sont rouges ou blanches. La probabilité est donc $\frac{8}{16} = \frac{1}{2}$.
+type: expression
+text: 'Un sac contient $5$ boules rouges, $8$ boules noires et $3$ boules blanches. On tire une boule au hasard. Quelle est la probabilité qu''elle soit rouge ou blanche ? Donner le résultat sous forme irréductible.'
+answer: '1/2'
+explanation: 'Il y a $5 + 8 + 3 = 16$ boules, dont $5 + 3 = 8$ rouges ou blanches. La probabilité vaut donc $\frac{8}{16} = \frac{1}{2}$.'

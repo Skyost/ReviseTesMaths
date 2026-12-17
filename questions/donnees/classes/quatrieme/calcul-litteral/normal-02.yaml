@@ -1,10 +1,13 @@
 category: normal
-type: choice
-text: Soit $B = 4(x-3)-2(x+5)$. Développer et réduire $B$.
-choices:
-  - $2x-22$
-  - $2x-2$
-  - $6x-22$
-answers:
-  - 1
-explanation: On a $B = 4x-12-2x-10$. En regroupant les termes de même nature, on obtient $B = 2x-22$.
+type: expression
+form: developed
+variables:
+  a: 'randint(3, 6)'
+  b: 'randint(1, 6)'
+  c: 'randint(2, 3)'
+  d: 'randint(1, 6)'
+conditions:
+  - 'a - c > 1'
+text: 'Soit $B = {{a}}(x - {{b}}) - {{c}}(x + {{d}})$. Développer et réduire $B$.'
+answer: '{{a - c}}x - {{a * b + c * d}}'
+explanation: 'On développe : $B = {{a}}x - {{a * b}} - {{c}}x - {{c * d}}$. On regroupe ensuite les termes de même nature : $B = ({{a}} - {{c}})x - {{a * b}} - {{c * d}} = {{a - c}}x - {{a * b + c * d}}$.'

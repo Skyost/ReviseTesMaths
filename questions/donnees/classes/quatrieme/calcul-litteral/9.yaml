@@ -7,4 +7,4 @@ choices:
   - $7\times a\times 7\times a$
 answers:
   - 1
-explanation: Le carré porte uniquement sur $a$. On a donc $7a^2 = 7\times (a\times a) = 7\times a\times a$.
+explanation: 'Le carré porte uniquement sur $a$ : $7a^2 = 7 \times a \times a$.'

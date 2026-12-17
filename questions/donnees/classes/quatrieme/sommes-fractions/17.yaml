@@ -1,10 +1,10 @@
 category: quick
-type: choice
-text: Calculer $\frac{7}{11}-\frac{9}{11}$.
-choices:
-  - $-\frac{2}{11}$
-  - $\frac{2}{11}$
-  - $-\frac{2}{22}$
-answers:
-  - 1
-explanation: On conserve le dénominateur et on soustrait les numérateurs. On obtient $\frac{7-9}{11} = -\frac{2}{11}$.
+type: expression
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(2, 10)'
+conditions:
+  - 'a < b'
+text: 'Calculer $\frac{ {{a}} }{11} - \frac{ {{b}} }{11}$. Donner le résultat sous forme irréductible.'
+answer: '-{{b - a}}/11'
+explanation: 'Les dénominateurs sont égaux : on soustrait les numérateurs. Alors : $\frac{ {{a}} }{11} - \frac{ {{b}} }{11} = \frac{ {{a}} - {{b}} }{11} = -\frac{ {{b - a}} }{11}$.'

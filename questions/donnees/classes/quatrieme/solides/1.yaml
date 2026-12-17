@@ -7,4 +7,4 @@ choices:
   - On ne les représente jamais.
 answers:
   - 1
-explanation: Les arêtes cachées sont tracées en pointillés pour les distinguer des arêtes visibles que l'on représente en traits pleins.
+explanation: 'En perspective cavalière, les arêtes cachées sont tracées en pointillés, pour les distinguer des arêtes visibles, en traits pleins.'

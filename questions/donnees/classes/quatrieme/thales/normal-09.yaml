@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans le triangle $ABC$, $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$. Le périmètre de $AMN$ vaut $18$ cm. On sait que $AM = 4$ cm et $AB = 6$ cm. Calculer le périmètre de $ABC$ en cm.
 answer: '27'
-explanation: D'après le théorème de Thalès, on passe de chaque côté de $AMN$ au côté correspondant de $ABC$ en multipliant par $6\div 4 = 1{,}5$. Le périmètre est aussi multiplié par $1{,}5$. On obtient $27$ cm.
+explanation: 'D''après le théorème de Thalès, les longueurs de $ABC$ s''obtiennent en multipliant celles de $AMN$ par $\frac{AB}{AM} = \frac{6}{4} = 1{,}5$. Le périmètre est donc aussi multiplié par $1{,}5$ : $18 \times 1{,}5 = 27$ cm.'

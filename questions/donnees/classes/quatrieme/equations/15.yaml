@@ -5,4 +5,4 @@ variables:
   x: a*randint(2, 9)
 text: Résoudre $-{{a}}x = {{x}}$.
 answer: '{{-x/a}}'
-explanation: On divise les deux membres par $-{{a}}$. On a $x = {{x}}\div (-{{a}}) = -{{x/a}}$.
+explanation: 'On divise les deux membres par $-{{a}}$ : $x = {{x}} \div (-{{a}}) = -{{x/a}}$. La solution de l''équation est donc $-{{x/a}}$.'

@@ -5,4 +5,4 @@ variables:
   b: randint(2, 9)
 text: Calculer $(-{{a}})\times (+{{b}})$.
 answer: '{{0-a*b}}'
-explanation: Les facteurs sont de signes contraires. Le produit est donc négatif et sa valeur absolue est ${{a}}\times {{b}} = {{a*b}}$.
+explanation: 'Les facteurs sont de signes contraires : le produit est négatif. Donc $(-{{a}}) \times (+{{b}}) = -{{a*b}}$.'

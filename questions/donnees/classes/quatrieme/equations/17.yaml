@@ -5,4 +5,4 @@ variables:
   b: randint(2, 12)
 text: Résoudre $\frac{x}{ {{a}} } = {{b}}$.
 answer: '{{a*b}}'
-explanation: On multiplie les deux membres par ${{a}}$. On obtient $x = {{b}}\times {{a}} = {{a*b}}$.
+explanation: 'On multiplie les deux membres par ${{a}}$ : $x = {{b}} \times {{a}} = {{a*b}}$. La solution de l''équation est donc ${{a*b}}$.'

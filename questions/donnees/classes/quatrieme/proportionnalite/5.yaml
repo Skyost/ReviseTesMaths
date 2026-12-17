@@ -1,10 +1,14 @@
 category: quick
 type: input
+variables:
+  k: 'randint(3, 12)'
+  a: 'randint(2, 4)'
+  m: 'randint(2, 3)'
 text: |-
   Quel est le coefficient de proportionnalité permettant de passer de la première ligne à la deuxième ?
 
-  | Durée (h) | 2 | 4 |
+  | Durée (h) | {{a}} | {{m * a}} |
   | :---: | :---: | :---: |
-  | Distance (km) | 12 | 24 |
-answer: '6'
-explanation: On passe de la durée à la distance en multipliant par $6$. En effet, $12\div 2 = 24\div 4 = 6$.
+  | Distance (km) | {{k * a}} | {{k * m * a}} |
+answer: '{{k}}'
+explanation: 'On a ${{k * a}} \div {{a}} = {{k * m * a}} \div {{m * a}} = {{k}}$. Le coefficient vaut donc ${{k}}$.'

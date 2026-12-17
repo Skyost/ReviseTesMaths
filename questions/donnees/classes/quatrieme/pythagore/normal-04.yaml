@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un terrain rectangulaire mesure $45$ m sur $60$ m. De combien de mètres raccourcit-on le trajet entre deux sommets opposés en suivant la diagonale plutôt que deux côtés ?
 answer: '30'
-explanation: La diagonale mesure $\sqrt{45^2+60^2} = 75$ m. En suivant les côtés, on parcourt $105$ m. On gagne donc $30$ m.
+explanation: 'D''après le théorème de Pythagore, la diagonale mesure $\sqrt{45^2 + 60^2} = \sqrt{5\,625} = 75$ m. En suivant les côtés, on parcourt $45 + 60 = 105$ m. On gagne donc $105 - 75 = 30$ m.'

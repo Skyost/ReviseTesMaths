@@ -1,10 +1,7 @@
 category: quick
-type: choice
-text: Quelle est la somme de $2$ et de $-\frac{5}{3}$ ?
-choices:
-  - $\frac{1}{3}$
-  - $-\frac{3}{3}$
-  - $\frac{11}{3}$
-answers:
-  - 1
-explanation: On écrit $2 = \frac{6}{3}$. La somme vaut $\frac{6}{3}-\frac{5}{3} = \frac{1}{3}$.
+type: expression
+variables:
+  a: 'choice([1, 4, 5])'
+text: 'Calculer $2 - \frac{ {{a}} }{3}$. Donner le résultat sous forme irréductible.'
+answer: '{{6 - a}}/3'
+explanation: 'On écrit $2 = \frac{6}{3}$. Alors : $2 - \frac{ {{a}} }{3} = \frac{6}{3} - \frac{ {{a}} }{3} = \frac{ {{6 - a}} }{3}$.'

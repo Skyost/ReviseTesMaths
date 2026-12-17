@@ -7,4 +7,4 @@ choices:
   - $6x = 3\times 5$
 answers:
   - 1
-explanation: On multiplie le numérateur de chaque fraction par le dénominateur de l'autre. On obtient $3\times x = 5\times 6$.
+explanation: 'Les produits en croix sont égaux : $3 \times x = 5 \times 6$.'

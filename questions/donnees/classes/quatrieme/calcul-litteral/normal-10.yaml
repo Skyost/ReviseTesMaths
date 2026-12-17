@@ -7,4 +7,4 @@ choices:
   - Oui, pour $x = 3$.
 answers:
   - 1
-explanation: Le périmètre du carré est $4x$ cm. Celui du rectangle est $(4x+6)$ cm. La différence vaut toujours $6$ cm.
+explanation: 'Le périmètre du carré vaut $4x$ cm et celui du rectangle $2 \times 2x + 2 \times 3 = 4x + 6$ cm. Le rectangle a donc toujours un périmètre de $6$ cm de plus.'

@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: $N$ est un point de $[AC]$. On a $AC = 9$ cm et $AN = 5{,}4$ cm. Calculer $NC$ en cm.
-answer: 3,6
-explanation: On a $AC = AN+NC$. D'où $NC = AC-AN = 9-5{,}4 = 3{,}6$ cm.
+variables:
+  c: 'randint(6, 15)'
+  n: 'randint(11, 59)'
+conditions:
+  - 'n < 10 * c'
+  - 'n % 10 != 0'
+text: '$N$ est un point de $[AC]$. On a $AC = {{c}}$ cm et $AN = {{n / 10}}$ cm. Calculer $NC$, en cm.'
+answer: '{{c - n / 10}}'
+explanation: 'Comme $N \in [AC]$, $AC = AN + NC$. Donc $NC = AC - AN = {{c}} - {{n / 10}} = {{c - n / 10}}$ cm.'

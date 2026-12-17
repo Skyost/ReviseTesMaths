@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Effectuer le calcul $-\frac{5}{6}-\frac{1}{6}$.
 answer: '-1'
-explanation: On a $-\frac{5}{6}-\frac{1}{6} = \frac{-5-1}{6} = \frac{-6}{6} = -1$.
+explanation: 'Les dénominateurs sont égaux : $-\frac{5}{6} - \frac{1}{6} = \frac{-5 - 1}{6} = \frac{-6}{6} = -1$.'

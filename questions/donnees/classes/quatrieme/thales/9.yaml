@@ -1,6 +1,7 @@
 category: quick
 type: input
-text: Sachant que $AM = 3$ cm et $AB = 12$ cm, donner l'écriture décimale du rapport $\frac{AM}{AB}$.
-decimalOnly: true
-answer: 0,25
-explanation: On a $\frac{AM}{AB} = \frac{3}{12} = \frac{1}{4} = 0{,}25$.
+variables:
+  t: 'choice([[3, 12], [2, 5], [3, 4], [1, 8], [6, 15], [9, 12], [7, 20]])'
+text: 'Sachant que $AM = {{t[0]}}$ cm et $AB = {{t[1]}}$ cm, donner l''écriture décimale du rapport $\frac{AM}{AB}$.'
+answer: '{{t[0] / t[1]}}'
+explanation: 'On a $\frac{AM}{AB} = \frac{ {{t[0]}} }{ {{t[1]}} } = {{t[0] / t[1]}}$.'

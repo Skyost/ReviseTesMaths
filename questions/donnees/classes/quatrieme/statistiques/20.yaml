@@ -7,4 +7,4 @@ choices:
   - La moyenne est $158$ cm.
 answers:
   - 1
-explanation: La médiane partage la série ordonnée en deux groupes. Au moins la moitié des tailles sont inférieures ou égales à $158$ cm et au moins la moitié sont supérieures ou égales à $158$ cm.
+explanation: 'La médiane partage la série ordonnée en deux groupes de même effectif : au moins la moitié des élèves mesurent donc $158$ cm ou moins.'

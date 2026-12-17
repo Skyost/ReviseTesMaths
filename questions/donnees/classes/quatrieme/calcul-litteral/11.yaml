@@ -4,4 +4,4 @@ variables:
   x: randint(2, 9)
 text: Calculer $2x^2-3x$ pour $x={{x}}$.
 answer: '{{2*x*x-3*x}}'
-explanation: On remplace $x$ par ${{x}}$. On obtient $2\times {{x}}^2-3\times {{x}} = {{2*x*x}}-{{3*x}} = {{2*x*x-3*x}}$.
+explanation: 'On remplace $x$ par ${{x}}$ : $2 \times {{x}}^2 - 3 \times {{x}} = {{2*x*x}} - {{3*x}} = {{2*x*x-3*x}}$.'

@@ -6,4 +6,4 @@ variables:
   x: a+b*randint(1, 6)
 text: Résoudre ${{a}}-{{b}}x = {{x}}$.
 answer: '{{-(x-a)/b}}'
-explanation: On retranche ${{a}}$ aux deux membres. On obtient $-{{b}}x = {{x-a}}$. On divise ensuite par $-{{b}}$, d'où $x = -{{(x-a)/b}}$.
+explanation: 'On retranche ${{a}}$ aux deux membres : $-{{b}}x = {{x-a}}$. On divise ensuite par $-{{b}}$ : $x = -{{(x-a)/b}}$. La solution de l''équation est donc $-{{(x-a)/b}}$.'

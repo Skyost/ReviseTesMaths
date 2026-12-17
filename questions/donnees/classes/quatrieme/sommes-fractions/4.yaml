@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La fraction $\frac{5}{3}$ est égale à $1{,}67$.
 answer: false
-explanation: $1{,}67$ est l'arrondi au centième de $\frac{5}{3}$.
+explanation: 'On a $5 \div 3 = 1{,}666\ldots$ : $1{,}67$ n''en est qu''un arrondi au centième. L''affirmation est donc fausse.'

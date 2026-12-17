@@ -7,4 +7,4 @@ choices:
   - $3(x+y)$
 answers:
   - 1
-explanation: On peut omettre le signe $\times$ devant une lettre. On conserve les trois facteurs $3$, $x$ et $y$.
+explanation: 'On peut supprimer le signe $\times$ devant une lettre : $3 \times x \times y = 3xy$.'

@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: On a $AB = 10$ cm et $AC = 12$ cm. Or $\frac{4}{10}\ne \frac{5}{12}$ car $4\times 12\ne 5\times 10$. D'après la contraposée du théorème de Thalès, ces droites ne sont pas parallèles.
+explanation: 'On a $AB = 4 + 6 = 10$ cm et $AC = 5 + 7 = 12$ cm. D''une part, $\frac{AM}{AB} = \frac{4}{10}$. D''autre part, $\frac{AN}{AC} = \frac{5}{12}$. Or, $4 \times 12 = 48 \neq 50 = 5 \times 10$. D''après la contraposée du théorème de Thalès, les droites ne sont pas parallèles.'

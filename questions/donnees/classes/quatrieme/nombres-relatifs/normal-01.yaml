@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Calculer $A = -8+3\times (-5)-(-6)$.
 answer: '-17'
-explanation: On effectue d'abord la multiplication. On a $A = -8-15+6 = -17$.
+explanation: 'On effectue d''abord la multiplication : $A = -8 + 3 \times (-5) - (-6) = -8 - 15 + 6 = -17$.'

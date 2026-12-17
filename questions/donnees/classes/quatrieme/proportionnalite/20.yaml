@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Pour $4$ personnes, il faut $300$ g de riz. Quelle masse de riz faut-il pour $6$ personnes, en g, à raison de la même quantité par personne ?
-answer: '450'
-explanation: Pour une personne, il faut $300\div 4 = 75$ g de riz. Pour six personnes, il en faut donc $75\times 6 = 450$ g.
+variables:
+  q: 'choice([60, 75, 80, 90])'
+  a: 'randint(2, 5)'
+  b: 'randint(3, 8)'
+conditions:
+  - 'a != b'
+text: 'Pour ${{a}}$ personnes, il faut ${{q * a}}$ g de riz. Quelle masse de riz faut-il pour ${{b}}$ personnes, en g, à raison de la même quantité par personne ?'
+answer: '{{q * b}}'
+explanation: 'Pour une personne, il faut ${{q * a}} \div {{a}} = {{q}}$ g de riz. Pour ${{b}}$ personnes, il en faut donc ${{q}} \times {{b}} = {{q * b}}$ g.'

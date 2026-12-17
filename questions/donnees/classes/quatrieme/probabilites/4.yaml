@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On lance un dé numéroté de $1$ à $6$. Combien d'issues réalisent l'événement « obtenir un nombre inférieur ou égal à $4$ » ?
 answer: '4'
-explanation: La valeur $4$ est comprise dans l'événement. Les issues favorables sont donc $1$, $2$, $3$ et $4$.
+explanation: '« Inférieur ou égal à $4$ » inclut $4$ : les issues favorables sont $1$, $2$, $3$ et $4$. Il y en a donc $4$.'

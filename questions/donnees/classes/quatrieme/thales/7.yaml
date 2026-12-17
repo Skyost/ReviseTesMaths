@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On a $M\in[AB]$, $AM = 4$ cm et $MB = 7$ cm. Calculer $AB$ en cm.
-answer: '11'
-explanation: Comme $M$ appartient au segment $[AB]$, on a $AB = AM+MB = 4+7 = 11$ cm.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+text: 'On a $M \in [AB]$, $AM = {{a}}$ cm et $MB = {{b}}$ cm. Calculer $AB$, en cm.'
+answer: '{{a + b}}'
+explanation: 'Comme $M \in [AB]$, $AB = AM + MB = {{a}} + {{b}} = {{a + b}}$ cm.'

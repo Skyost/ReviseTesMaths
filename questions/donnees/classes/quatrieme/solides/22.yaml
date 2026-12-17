@@ -7,4 +7,4 @@ choices:
   - $4\pi$
 answers:
   - 1
-explanation: La base est un disque de rayon $4$ cm. On a donc $\mathcal{B} = \pi \times 4^2 = 16\pi$ cm².
+explanation: 'La base est un disque de rayon $4$ cm : $\mathcal{B} = \pi \times 4^2 = 16\pi$ cm².'

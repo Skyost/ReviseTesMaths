@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Pour $x = 5$, on a $5-2 = 3$ et $2\times 5+1 = 11$. En revanche, $x+5 = 0$ a pour solution $-5$ et $5x = 1$ a pour solution $\frac{1}{5}$.
+explanation: 'Pour $x = 5$ : $5 - 2 = 3$ et $2 \times 5 + 1 = 11$ conviennent. En revanche, $x + 5 = 0$ a pour solution $-5$, et $5x = 1$ a pour solution $\frac{1}{5}$.'

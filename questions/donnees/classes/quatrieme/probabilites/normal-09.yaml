@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Une roue équilibrée est partagée en trois secteurs. Les secteurs rouge et bleu mesurent respectivement $90^\circ$ et $150^\circ$. Quelle est la probabilité d'obtenir la troisième couleur ?
-choices:
-  - $\frac{1}{3}$
-  - $\frac{1}{4}$
-  - $\frac{2}{3}$
-answers:
-  - 1
-explanation: L'angle du troisième secteur mesure $360^\circ -90^\circ -150^\circ  = 120^\circ$. La probabilité est $\frac{120}{360} = \frac{1}{3}$.
+type: expression
+text: 'Une roue équilibrée est partagée en trois secteurs. Les secteurs rouge et bleu mesurent respectivement $90^\circ$ et $150^\circ$. Quelle est la probabilité d''obtenir la troisième couleur ? Donner le résultat sous forme irréductible.'
+answer: '1/3'
+explanation: 'Le troisième secteur mesure $360^\circ - 90^\circ - 150^\circ = 120^\circ$. La probabilité vaut donc $\frac{120}{360} = \frac{1}{3}$.'

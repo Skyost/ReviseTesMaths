@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Dans un triangle $ABC$, $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$. On a $MN = 4{,}5$ cm. Calculer $BC$ en cm.
-answer: '9'
-explanation: Le segment qui joint les milieux de deux côtés d'un triangle mesure la moitié du troisième côté. D'où $BC = 2\times MN = 9$ cm.
+variables:
+  m: 'randint(15, 69)'
+conditions:
+  - 'm % 5 == 0'
+text: 'Dans un triangle $ABC$, $M$ et $N$ sont les milieux de $[AB]$ et de $[AC]$. On a $MN = {{m / 10}}$ cm. Calculer $BC$, en cm.'
+answer: '{{m / 5}}'
+explanation: 'D''après le théorème de Thalès, $\frac{MN}{BC} = \frac{AM}{AB} = \frac{1}{2}$. Donc $BC = 2 \times MN = 2 \times {{m / 10}} = {{m / 5}}$ cm.'

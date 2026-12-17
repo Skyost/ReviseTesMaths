@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Des points alignés représentent toujours une situation de proportionnalité.
 answer: false
-explanation: La droite qui les porte doit aussi passer par l'origine du repère.
+explanation: 'Des points alignés représentent une situation de proportionnalité seulement si la droite passe par l''origine du repère. L''affirmation est donc fausse.'

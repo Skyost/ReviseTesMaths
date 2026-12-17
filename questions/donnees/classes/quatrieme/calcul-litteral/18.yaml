@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $3^2 = 9$ et $(-3)^2 = 9$. Les nombres proposés $9$ et $-9$ ont quant à eux pour carré $81$.
+explanation: 'On a $3^2 = 9$ et $(-3)^2 = 9$ : l''égalité est vraie pour $3$ et $-3$. En revanche, $9^2 = (-9)^2 = 81$.'

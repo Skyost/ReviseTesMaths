@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On remplace $x$ par $3$. On a $2\times 3 = 6$ et $5-3 = 2$. En revanche, $3+1 = 4$ et $3\times 3 = 9$.
+explanation: 'On remplace $x$ par $3$ : $2 \times 3 = 6$ et $5 - 3 = 2$ conviennent. En revanche, $3 + 1 = 4 \neq 5$ et $3 \times 3 = 9 \neq -9$.'

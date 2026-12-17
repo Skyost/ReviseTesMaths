@@ -7,4 +7,4 @@ choices:
   - Des disques
 answers:
   - 1
-explanation: Chaque face latérale est obtenue en joignant les extrémités d'un côté de la base au sommet principal de la pyramide.
+explanation: 'Chaque face latérale relie un côté de la base au sommet principal : ce sont donc des triangles.'

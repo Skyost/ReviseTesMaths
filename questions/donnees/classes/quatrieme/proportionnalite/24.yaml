@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Parmi $25$ élèves, $7$ viennent à vélo. Quel pourcentage des élèves cela représente-t-il ?
-answer: '28'
-explanation: La proportion d'élèves venant à vélo vaut $\frac{7}{25} = \frac{28}{100}$, soit $28$ %.
+variables:
+  n: 'choice([20, 25, 50])'
+  k: 'randint(3, 19)'
+conditions:
+  - 'k < n'
+text: 'Parmi ${{n}}$ élèves, ${{k}}$ viennent à vélo. Quel pourcentage des élèves cela représente-t-il ?'
+answer: '{{100 * k / n}}'
+explanation: 'La proportion vaut $\frac{ {{k}} }{ {{n}} } = \frac{ {{100 * k / n}} }{100}$, soit ${{100 * k / n}}$ %.'

@@ -8,4 +8,4 @@ choices:
   - $AC$
 answers:
   - 1
-explanation: Les côtés $[MN]$ et $[BC]$ sont portés par les deux droites parallèles. Ils se correspondent donc dans l'égalité de Thalès.
+explanation: 'Les côtés $[MN]$ et $[BC]$ sont portés par les deux droites parallèles : ils se correspondent. Donc $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.'

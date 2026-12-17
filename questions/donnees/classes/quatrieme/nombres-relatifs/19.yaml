@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Dans $(-6)^5$, donner la base.
 answer: '-6'
-explanation: Les parenthèses indiquent que le signe $-$ fait partie du facteur répété cinq fois.
+explanation: 'Les parenthèses indiquent que le signe $-$ fait partie du facteur répété : la base de $(-6)^5$ est donc $-6$.'

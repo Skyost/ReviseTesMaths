@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Soit $ABC$ un triangle. On place $M$ sur $[AB]$ à $2$ cm de $A$. On donne $AB = 5$ cm et $AC = 9$ cm. À quelle distance de $A$, en cm, doit-on placer $N$ sur $[AC]$ pour que $(MN)$ et $(BC)$ soient parallèles ?
 answer: 3,6
-explanation: On veut $\frac{AN}{AC} = \frac{AM}{AB}$. On obtient $AN = 9\times 2\div 5 = 3{,}6$ cm. Les points étant alignés dans le même ordre, la réciproque du théorème de Thalès permet de conclure.
+explanation: 'On veut $\frac{AN}{AC} = \frac{AM}{AB}$, soit $\frac{AN}{9} = \frac{2}{5}$. Donc $AN = \frac{9 \times 2}{5} = 3{,}6$ cm. Les points étant alignés dans le même ordre, la réciproque du théorème de Thalès assure alors que $(MN) \parallel (BC)$.'

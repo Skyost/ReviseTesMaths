@@ -1,10 +1,7 @@
 category: quick
-type: choice
-text: Calculer $1-\frac{7}{15}$.
-choices:
-  - $\frac{8}{15}$
-  - $-\frac{6}{15}$
-  - $\frac{7}{15}$
-answers:
-  - 1
-explanation: On écrit $1 = \frac{15}{15}$. On a donc $1-\frac{7}{15} = \frac{15}{15}-\frac{7}{15} = \frac{8}{15}$.
+type: expression
+variables:
+  a: 'choice([2, 4, 7, 8, 11, 13])'
+text: 'Calculer $1 - \frac{ {{a}} }{15}$. Donner le résultat sous forme irréductible.'
+answer: '{{15 - a}}/15'
+explanation: 'On écrit $1 = \frac{15}{15}$. Alors : $1 - \frac{ {{a}} }{15} = \frac{15}{15} - \frac{ {{a}} }{15} = \frac{ {{15 - a}} }{15}$.'

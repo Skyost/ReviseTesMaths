@@ -5,4 +5,4 @@ figure:
   file: triangles.svg
   description: Dans le triangle ABC, M appartient au segment AB et N au segment AC. Les droites MN et BC sont parallèles.
 answer: 7,5
-explanation: D'après le théorème de Thalès, $\frac{AM}{AB} = \frac{AN}{AC}$. Ainsi, $AN = \frac{4{,}5\times 10}{6} = 7{,}5$ cm.
+explanation: 'On a $M \in [AB]$, $N \in [AC]$ et $(MN) \parallel (BC)$. D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$. Donc $\frac{4{,}5}{6} = \frac{AN}{10}$, et $AN = \frac{4{,}5 \times 10}{6} = 7{,}5$ cm.'

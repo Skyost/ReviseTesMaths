@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une association a vendu $84$ billets, ce qui représente $70$ % des billets mis en vente. Combien de billets reste-t-il à vendre ?
 answer: '36'
-explanation: Si on note $x$ le nombre de billets mis en vente, on a $\frac{84}{x} = \frac{70}{100}$. Ainsi, $x = 84\times 100\div 70 = 120$. Il reste $120-84 = 36$ billets.
+explanation: 'On note $x$ le nombre de billets mis en vente : $\frac{84}{x} = \frac{70}{100}$. Donc $x = \frac{84 \times 100}{70} = 120$. Il reste donc $120 - 84 = 36$ billets à vendre.'

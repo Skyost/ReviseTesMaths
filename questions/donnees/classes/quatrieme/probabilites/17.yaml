@@ -3,4 +3,4 @@ type: input
 text: Une pièce équilibrée est lancée une fois. Donner la probabilité d'obtenir face sous forme décimale.
 decimalOnly: true
 answer: 0,5
-explanation: La pièce est équilibrée. Les deux issues sont donc équiprobables. On obtient $\frac{1}{2} = 0{,}5$.
+explanation: 'La pièce est équilibrée : les deux issues sont équiprobables. La probabilité d''obtenir face vaut donc $\frac{1}{2} = 0{,}5$.'

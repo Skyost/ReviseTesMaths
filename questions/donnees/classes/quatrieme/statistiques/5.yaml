@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une donnée a pour fréquence $0{,}15$ dans une série de $80$ valeurs. Quel est son effectif ?
-answer: '12'
-explanation: Pour retrouver l'effectif, on multiplie la fréquence par l'effectif total. On a $0{,}15\times 80 = 12$.
+variables:
+  f: 'choice([5, 15, 25, 35, 45])'
+  n: '20 * randint(2, 6)'
+text: 'Une donnée a pour fréquence ${{f / 100}}$ dans une série de ${{n}}$ valeurs. Quel est son effectif ?'
+answer: '{{f * n / 100}}'
+explanation: 'On multiplie la fréquence par l''effectif total : ${{f / 100}} \times {{n}} = {{f * n / 100}}$.'

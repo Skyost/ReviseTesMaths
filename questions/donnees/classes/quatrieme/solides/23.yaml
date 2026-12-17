@@ -8,4 +8,4 @@ choices:
   - $6\pi$
 answers:
   - 1
-explanation: Le rayon de la base vaut $3\div 2 = 1{,}5$ cm. On a donc $\mathcal{V} = \pi \times 1{,}5^2\times 8 = \pi \times 2{,}25\times 8 = 18\pi$ cm³.
+explanation: 'Le rayon vaut $3 \div 2 = 1{,}5$ cm. Alors : $\mathcal{V} = \pi \times 1{,}5^2 \times 8 = \pi \times 2{,}25 \times 8 = 18\pi$ cm³.'

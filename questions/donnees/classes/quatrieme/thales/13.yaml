@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Sachant que $\frac{6}{AB} = \frac{2}{3}$, calculer $AB$.
-answer: '9'
-explanation: On obtient $2\times AB = 6\times 3$, soit $2\times AB = 18$. On en déduit que $AB = 9$.
+variables:
+  a: 'randint(2, 5)'
+  b: 'randint(3, 7)'
+  k: 'randint(2, 4)'
+conditions:
+  - 'a < b'
+text: 'Sachant que $\frac{ {{a * k}} }{AB} = \frac{ {{a}} }{ {{b}} }$, calculer $AB$.'
+answer: '{{b * k}}'
+explanation: 'L''égalité des produits en croix donne ${{a}} \times AB = {{a * k}} \times {{b}}$. Donc $AB = \frac{ {{a * b * k}} }{ {{a}} } = {{b * k}}$.'

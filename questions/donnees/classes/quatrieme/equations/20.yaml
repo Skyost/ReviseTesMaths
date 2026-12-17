@@ -6,4 +6,4 @@ variables:
   c: a*randint(2, 9)+b
 text: Résoudre ${{a}}x+{{b}} = {{c}}$.
 answer: '{{(c-b)/a}}'
-explanation: On retranche ${{b}}$ aux deux membres. On obtient ${{a}}x = {{c-b}}$. On divise ensuite par ${{a}}$ et on obtient $x = {{(c-b)/a}}$.
+explanation: 'On retranche ${{b}}$ aux deux membres : ${{a}}x = {{c-b}}$. On divise ensuite par ${{a}}$ : $x = {{c-b}} \div {{a}} = {{(c-b)/a}}$. La solution de l''équation est donc ${{(c-b)/a}}$.'

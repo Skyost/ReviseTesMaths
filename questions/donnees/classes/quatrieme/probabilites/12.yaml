@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner la somme des probabilités de toutes les issues d'une expérience aléatoire.
 answer: '1'
-explanation: L'une des issues de l'expérience se réalise nécessairement et une seule se réalise à la fois. La somme vaut donc $1$.
+explanation: 'Une et une seule issue se réalise : la somme des probabilités de toutes les issues vaut donc $1$.'

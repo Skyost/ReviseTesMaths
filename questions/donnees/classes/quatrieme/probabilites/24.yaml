@@ -7,4 +7,4 @@ choices:
   - $\frac{7}{2}$
 answers:
   - 1
-explanation: La probabilité cherchée vaut $1-\frac{2}{7} = \frac{7}{7}-\frac{2}{7} = \frac{5}{7}$.
+explanation: 'On a $P(B) = 1 - P(\overline{B}) = \frac{7}{7} - \frac{2}{7} = \frac{5}{7}$.'

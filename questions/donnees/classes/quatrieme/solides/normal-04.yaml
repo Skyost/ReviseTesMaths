@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une boîte de conserve cylindrique a pour diamètre intérieur $8$ cm et pour hauteur intérieure $10$ cm. Calculer sa contenance en cL, arrondie à l'unité.
 answer: '50'
-explanation: Le rayon mesure $4$ cm. La contenance est de $\pi \times 4^2\times 10 = 160\pi$ cm³, soit $16\pi$ cL. On obtient environ $50$ cL.
+explanation: 'Le rayon mesure $4$ cm. La contenance vaut $\pi \times 4^2 \times 10 = 160\pi \approx 502{,}7$ cm³, soit environ $50$ cL (car $10$ cm³ $= 1$ cL).'

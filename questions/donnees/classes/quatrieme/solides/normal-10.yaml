@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un grand cube d'arête $12$ cm est découpé en petits cubes d'arête $3$ cm. Combien de petits cubes obtient-on ?
 answer: '64'
-explanation: On peut placer $12\div 3 = 4$ petites arêtes sur chaque grande arête. On obtient donc $4\times 4\times 4 = 64$ petits cubes.
+explanation: 'On place $12 \div 3 = 4$ petits cubes le long de chaque grande arête. On obtient donc $4 \times 4 \times 4 = 64$ petits cubes.'

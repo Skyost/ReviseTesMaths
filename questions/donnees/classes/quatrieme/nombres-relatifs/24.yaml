@@ -6,4 +6,4 @@ choices:
   - Négatif
 answers:
   - 1
-explanation: La base est négative et l'exposant $42$ est pair. Le produit des $42$ facteurs est donc positif.
+explanation: 'La base est négative et l''exposant $42$ est pair : on peut regrouper les $42$ facteurs deux par deux. Le résultat est donc positif.'

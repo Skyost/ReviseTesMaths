@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Ajouter à une série une valeur égale à sa moyenne ne modifie pas cette moyenne.
 answer: true
-explanation: Si l'on remplace toutes les valeurs par la moyenne, leur somme reste la même. En ajoutant une valeur égale à cette moyenne, on obtient encore une série de valeurs toutes égales.
+explanation: 'Si une série de $n$ valeurs a pour moyenne $m$, sa somme vaut $n \times m$. En ajoutant $m$, on obtient une somme de $(n + 1) \times m$ pour $n + 1$ valeurs : la moyenne vaut toujours $m$. L''affirmation est donc vraie.'

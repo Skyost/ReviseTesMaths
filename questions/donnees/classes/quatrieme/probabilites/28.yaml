@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Lors d'un grand nombre de répétitions indépendantes d'une même expérience, la fréquence d'un événement tend à se rapprocher de sa probabilité.
 answer: true
-explanation: Par exemple, lorsqu'on lance un grand nombre de fois une pièce équilibrée, la fréquence d'apparition de pile se stabilise autour de $0{,}5$. Elle n'est pas nécessairement égale à $0{,}5$.
+explanation: 'Lorsqu''on répète un grand nombre de fois une expérience, la fréquence d''un événement se stabilise autour de sa probabilité. L''affirmation est donc vraie. Par exemple, la fréquence de pile se rapproche de $0{,}5$, sans lui être forcément égale.'

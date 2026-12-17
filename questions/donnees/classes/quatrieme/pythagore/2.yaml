@@ -10,4 +10,4 @@ choices:
   - $[AC]$
 answers:
   - 1
-explanation: Le triangle $ABC$ est rectangle en $A$. L'hypoténuse est donc le côté opposé à l'angle droit, c'est-à-dire $[BC]$.
+explanation: 'Le triangle $ABC$ est rectangle en $A$. L''hypoténuse est le côté opposé à l''angle droit : c''est donc $[BC]$.'

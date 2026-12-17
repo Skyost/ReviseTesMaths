@@ -7,4 +7,4 @@ choices:
   - Le nombre d'élèves interrogés
 answers:
   - 1
-explanation: La valeur $3$ correspond à trois livres lus. Son effectif compte les élèves ayant donné cette réponse.
+explanation: 'L''effectif de la valeur $3$ est le nombre de fois où elle apparaît : c''est le nombre d''élèves ayant lu trois livres.'

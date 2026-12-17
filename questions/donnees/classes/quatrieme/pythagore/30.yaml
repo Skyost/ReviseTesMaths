@@ -5,4 +5,4 @@ associations:
   $36$ cm²: $6$ cm
   $100$ cm²: $10$ cm
   $121$ cm²: $11$ cm
-explanation: On prend la racine carrée de chaque aire. On a $6^2 = 36$, $10^2 = 100$ et $11^2 = 121$.
+explanation: 'On prend la racine carrée de chaque aire : $\sqrt{36} = 6$, $\sqrt{100} = 10$ et $\sqrt{121} = 11$.'

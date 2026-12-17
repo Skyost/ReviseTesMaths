@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 3 | 6 | 8 | 2 |
 answer: '9'
-explanation: Le plus grand nombre de la ligne des effectifs est $8$. La valeur située dans la même colonne est $9$.
+explanation: 'Le plus grand effectif vaut $8$ : la valeur correspondante est $9$.'

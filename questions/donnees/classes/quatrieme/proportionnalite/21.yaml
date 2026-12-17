@@ -1,6 +1,9 @@
 category: quick
 type: input
-text: Écrire $35$ % sous forme décimale.
-decimalOnly: true
-answer: 0,35
-explanation: On a $35$ % $= \frac{35}{100} = 0{,}35$.
+variables:
+  p: 'randint(1, 99)'
+conditions:
+  - 'p % 10 != 0'
+text: 'Écrire ${{p}}$ % sous forme décimale.'
+answer: '{{p / 100}}'
+explanation: 'On a ${{p}}$ % $= \frac{ {{p}} }{100} = {{p / 100}}$.'

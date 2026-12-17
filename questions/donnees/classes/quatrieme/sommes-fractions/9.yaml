@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est le plus grand diviseur commun à $18$ et $35$ ?
 answer: '1'
-explanation: Les diviseurs positifs de $35$ sont $1$, $5$, $7$ et $35$. Parmi eux, seul $1$ divise $18$.
+explanation: 'Les diviseurs de $35$ sont $1$, $5$, $7$ et $35$. Parmi eux, seul $1$ divise $18$ : le plus grand diviseur commun vaut donc $1$.'
