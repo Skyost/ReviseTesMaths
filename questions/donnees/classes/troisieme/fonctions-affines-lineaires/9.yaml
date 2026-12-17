@@ -8,4 +8,4 @@ choices:
   - demi-droite verticale
 answers:
   - 1
-explanation: Si $f(x) = ax+b$, les points de sa courbe vérifient l'équation $y = ax+b$. C'est une équation de droite.
+explanation: 'La courbe représentative d''une fonction affine $x \mapsto ax + b$ est la droite d''équation $y = ax + b$.'

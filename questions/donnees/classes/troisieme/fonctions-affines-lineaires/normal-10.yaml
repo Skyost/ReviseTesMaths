@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: Son coefficient directeur est $(15-7)\div (6-2) = 2$. Comme $f(2) = 7$, son ordonnée à l'origine est $7-2\times 2 = 3$. On a donc $f(x) = 2x+3$.
+explanation: 'Le coefficient directeur vaut $\frac{15 - 7}{6 - 2} = 2$, et l''ordonnée à l''origine $7 - 2 \times 2 = 3$ : $f(x) = 2x + 3$. Alors $f(0) = 3$, $f(-1) = 1$ et $f(4) = 11$ conviennent. En revanche, $f(1) = 5 \neq 4$.'

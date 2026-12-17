@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Effectif | 5 | 6 | 9 |
 answer: '20'
-explanation: On divise la somme pondérée par la somme des effectifs, à savoir $5+6+9 = 20$.
+explanation: 'On divise la somme pondérée par l''effectif total : $5 + 6 + 9 = 20$.'

@@ -7,4 +7,4 @@ choices:
   - $IJ = IK+JK$
 answers:
   - 1
-explanation: L'hypoténuse est le côté opposé à l'angle droit en $K$. Il s'agit de $[IJ]$. On applique le théorème de Pythagore.
+explanation: 'Le triangle $IJK$ est rectangle en $K$ : son hypoténuse est $[IJ]$. D''après le théorème de Pythagore : $IJ^2 = IK^2 + JK^2$.'

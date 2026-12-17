@@ -7,4 +7,4 @@ choices:
   - Un rayon
 answers:
   - 1
-explanation: Par exemple, la flèche d'origine $A$ et d'extrémité $B$ représente le vecteur $\overrightarrow{AB}$.
+explanation: 'On représente une translation par un vecteur, par exemple $\overrightarrow{AB}$, d''origine $A$ et d''extrémité $B$.'

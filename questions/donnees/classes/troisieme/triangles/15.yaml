@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Deux côtés d'un triangle non aplati mesurent $3$ cm et $8$ cm. Quel est le plus petit nombre entier de centimètres possible pour le troisième côté ?
 answer: '6'
-explanation: Il faut que le troisième côté mesure strictement plus de $8-3 = 5$ cm et strictement moins de $8+3 = 11$ cm. Le plus petit entier possible est $6$.
+explanation: 'Le troisième côté doit mesurer strictement entre $8 - 3 = 5$ cm et $8 + 3 = 11$ cm. Le plus petit entier possible est donc $6$.'

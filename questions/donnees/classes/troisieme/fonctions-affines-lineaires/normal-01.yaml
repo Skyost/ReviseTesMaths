@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Soit $f$ une fonction linéaire telle que $f(-3) = 12$. Calculer $f(5)$.
 answer: '-20'
-explanation: On a $f(x) = ax$ et $-3a = 12$. Ainsi, $a = -4$ et $f(5) = -4\times 5 = -20$.
+explanation: 'On a $f(x) = ax$ et $f(-3) = 12$ : $-3a = 12$, donc $a = -4$. Alors : $f(5) = -4 \times 5 = -20$.'

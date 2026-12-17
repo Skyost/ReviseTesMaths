@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: Pour reproduire le glissement, on a besoin de savoir suivant quelle direction, dans quel sens et sur quelle distance on se déplace.
+explanation: 'Une translation est caractérisée par une direction, un sens et une longueur. Elle n''a pas de centre.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On sait que $P(\overline{B}) = \frac{7}{10}$. Donner $P(B)$ en %.
-answer: '30'
-explanation: On a $P(B) = 1-\frac{7}{10} = \frac{3}{10}$, soit $30$ %.
+variables:
+  a: 'randint(1, 9)'
+text: 'On sait que $P(\overline{B}) = \frac{ {{a}} }{10}$. Donner $P(B)$, en %.'
+answer: '{{100 - 10 * a}}'
+explanation: 'On a $P(B) = 1 - P(\overline{B}) = 1 - \frac{ {{a}} }{10} = \frac{ {{10 - a}} }{10}$, soit ${{100 - 10 * a}}$ %.'

@@ -9,4 +9,4 @@ text: |-
 
   Calculer $f(8)$.
 answer: '-3'
-explanation: Quand $x$ passe de $2$ à $5$, il augmente de $3$ et son image diminue de $6$. De $5$ à $8$, l'abscisse augmente à nouveau de $3$. On a donc $f(8) = 3-6 = -3$.
+explanation: 'Quand $x$ passe de $2$ à $5$, il augmente de $3$ et l''image diminue de $6$. De $5$ à $8$, $x$ augmente encore de $3$ : l''image diminue encore de $6$. Donc $f(8) = 3 - 6 = -3$.'

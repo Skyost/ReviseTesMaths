@@ -7,4 +7,4 @@ choices:
   - $x\mapsto \frac{x}{2{,}8}$
 answers:
   - 1
-explanation: Le prix est proportionnel à la masse. On multiplie le prix d'un kilogramme par le nombre de kilogrammes achetés, soit $2{,}8\times x$.
+explanation: 'Le prix est proportionnel à la masse : on multiplie la masse par le prix d''un kilogramme. La fonction est donc $x \mapsto 2{,}8x$.'

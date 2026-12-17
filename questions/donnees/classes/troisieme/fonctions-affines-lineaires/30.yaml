@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quelle est l'abscisse du point d'intersection de la courbe de $x\mapsto 2x-8$ et de l'axe des abscisses ?
 answer: '4'
-explanation: Sur l'axe des abscisses, l'ordonnée vaut $0$. On résout donc $2x-8 = 0$. On obtient $2x = 8$, puis $x = 4$.
+explanation: 'Sur l''axe des abscisses, l''ordonnée vaut $0$ : on résout $2x - 8 = 0$. Donc $2x = 8$ et $x = 4$.'

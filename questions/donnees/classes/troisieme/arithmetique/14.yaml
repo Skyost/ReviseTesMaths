@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: L'égalité $51 = 6\times 7+9$ traduit la division euclidienne de $51$ par $6$.
 answer: false
-explanation: Le reste doit être strictement inférieur à $6$. On a $51 = 6\times 8+3$.
+explanation: 'Le reste doit être strictement inférieur au diviseur $6$ : or, $9 \geq 6$. La division euclidienne de $51$ par $6$ s''écrit $51 = 6 \times 8 + 3$. L''affirmation est donc fausse.'

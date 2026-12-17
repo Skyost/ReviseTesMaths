@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 3
-explanation: Une expression factorisée est écrite sous la forme d'un produit. Ainsi, $x^2+x-2$ est égal à $(x+2)(x-1)$, mais c'est sa forme développée.
+explanation: 'Une expression factorisée s''écrit comme un produit : c''est le cas de $(x + 2)(x - 1)$ et de $5x(x + 3)$. Les deux autres sont des sommes.'

@@ -1,10 +1,11 @@
 category: normal
-type: choice
-text: Factoriser $D = 25x^2-36$.
-choices:
-  - $(5x-6)(5x+6)$
-  - $(25x-6)(25x+6)$
-  - $(5x-6)^2$
-answers:
-  - 1
-explanation: On écrit $D = (5x)^2-6^2$ puis on utilise l'identité remarquable $a^2-b^2 = (a-b)(a+b)$.
+type: expression
+form: factored
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+conditions:
+  - 'a != b'
+text: 'Factoriser $D = {{a * a}}x^2 - {{b * b}}$.'
+answer: '({{a}}x - {{b}})({{a}}x + {{b}})'
+explanation: 'On écrit $D = ({{a}}x)^2 - {{b}}^2$. D''après l''identité remarquable $a^2 - b^2 = (a - b)(a + b)$ : $D = ({{a}}x - {{b}})({{a}}x + {{b}})$.'

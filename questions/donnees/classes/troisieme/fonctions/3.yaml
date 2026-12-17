@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On sait que $g(-2) = 5$. Donner un antécédent de $5$ par $g$.
 answer: '-2'
-explanation: On cherche un nombre dont l'image est $5$. Or, $g(-2) = 5$. Le nombre $-2$ convient donc.
+explanation: 'On a $g(-2) = 5$ : le nombre $-2$ est donc un antécédent de $5$ par $g$.'

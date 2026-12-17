@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: L'aire d'un triangle est $24$ cm². Sa base mesure $8$ cm. Calculer la hauteur correspondante en cm.
-answer: '6'
-explanation: On a $\frac{8\times h}{2} = 24$, soit $4h = 24$. La hauteur mesure donc $24\div 4 = 6$ cm.
+variables:
+  b: 'randint(3, 12)'
+  h: 'randint(2, 10)'
+conditions:
+  - '(b * h) % 2 == 0'
+text: 'L''aire d''un triangle vaut ${{b * h / 2}}$ cm². Sa base mesure ${{b}}$ cm. Calculer la hauteur correspondante, en cm.'
+answer: '{{h}}'
+explanation: 'On a $\frac{ {{b}} \times h}{2} = {{b * h / 2}}$, donc ${{b}} \times h = {{b * h}}$ et $h = {{b * h}} \div {{b}} = {{h}}$ cm.'

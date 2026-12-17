@@ -1,10 +1,5 @@
 category: quick
-type: choice
-text: Un nombre entier est choisi au hasard entre $1$ et $12$ inclus. Quelle est la probabilité qu'il soit un diviseur de $12$ ?
-choices:
-  - $\frac{1}{2}$
-  - $\frac{1}{3}$
-  - $\frac{1}{4}$
-answers:
-  - 1
-explanation: Les diviseurs positifs de $12$ sont $1$, $2$, $3$, $4$, $6$ et $12$. La probabilité cherchée vaut $\frac{6}{12} = \frac{1}{2}$.
+type: expression
+text: 'Un nombre entier est choisi au hasard entre $1$ et $12$ inclus. Quelle est la probabilité qu''il soit un diviseur de $12$ ? Donner le résultat sous forme irréductible.'
+answer: '1/2'
+explanation: 'Les diviseurs de $12$ sont $1$, $2$, $3$, $4$, $6$ et $12$ : il y a $6$ issues favorables sur $12$. La probabilité vaut donc $\frac{6}{12} = \frac{1}{2}$.'

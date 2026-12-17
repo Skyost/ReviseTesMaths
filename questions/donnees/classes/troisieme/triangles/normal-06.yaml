@@ -6,4 +6,4 @@ choices:
   - Non
 answers:
   - 1
-explanation: Le dernier angle de $DEF$ mesure $180^\circ -77^\circ -38^\circ  = 65^\circ$. Les trois angles des deux triangles sont deux à deux de même mesure.
+explanation: 'Le troisième angle de $DEF$ mesure $180^\circ - 77^\circ - 38^\circ = 65^\circ$. Les angles des deux triangles sont deux à deux de même mesure : ils sont donc semblables.'

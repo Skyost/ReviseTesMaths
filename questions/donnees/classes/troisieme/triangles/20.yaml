@@ -8,4 +8,4 @@ choices:
   - aplatis
 answers:
   - 1
-explanation: Les longueurs des côtés peuvent être différentes. Par exemple, un triangle et un agrandissement de ce triangle sont semblables.
+explanation: 'Deux triangles dont les angles sont deux à deux de même mesure sont semblables. (Leurs côtés peuvent être de longueurs différentes.)'

@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: On peut écrire $7 = 0\times x+7$ et $-3x = -3x+0$. Ces deux expressions sont donc bien de la forme $ax+b$, tout comme $2x-5$. Ce n'est pas le cas de $x^2+1$.
+explanation: 'On a $7 = 0 \times x + 7$ et $-3x = -3x + 0$ : comme $2x - 5$, ces expressions sont de la forme $ax + b$. En revanche, $x^2 + 1$ ne l''est pas.'

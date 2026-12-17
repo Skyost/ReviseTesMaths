@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Soit $RST$ un triangle rectangle en $T$. On a $ST = 7{,}4$ cm et $\widehat{SRT} = 41^\circ$. Calculer $RS$ en cm. Arrondir au dixième.
 answer: 11,3
-explanation: On utilise le sinus de l'angle $\widehat{SRT}$. On a $\sin(41^\circ ) = \frac{7{,}4}{RS}$, donc $RS = \frac{7{,}4}{\sin(41^\circ )}\approx 11{,}3$ cm.
+explanation: 'Dans le triangle $RST$ rectangle en $T$ : $\sin(\widehat{SRT}) = \frac{ST}{RS}$, soit $\sin(41^\circ) = \frac{7{,}4}{RS}$. Donc $RS = \frac{7{,}4}{\sin(41^\circ)} \approx 11{,}3$ cm.'

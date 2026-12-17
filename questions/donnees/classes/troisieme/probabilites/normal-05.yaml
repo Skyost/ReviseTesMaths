@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: On lance trois fois une pièce équilibrée de façon indépendante. Quelle est la probabilité d'obtenir exactement deux fois face ?
-choices:
-  - $\frac{3}{8}$
-  - $\frac{1}{4}$
-  - $\frac{1}{2}$
-answers:
-  - 1
-explanation: Il y a $2\times 2\times 2 = 8$ issues équiprobables. En notant F pour face et P pour pile, trois issues conviennent, FFP, FPF et PFF. La probabilité est donc $\frac{3}{8}$.
+type: expression
+text: 'On lance trois fois une pièce équilibrée. Quelle est la probabilité d''obtenir exactement deux fois face ? Donner le résultat sous forme irréductible.'
+answer: '3/8'
+explanation: 'Il y a $2 \times 2 \times 2 = 8$ issues équiprobables. En notant F pour face et P pour pile, trois conviennent : FFP, FPF et PFF. La probabilité vaut donc $\frac{3}{8}$.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Un triangle équilatéral a trois angles de $60^\circ$. Un triangle rectangle isocèle a un angle de $90^\circ$ et deux de $45^\circ$. Dans chacun de ces deux cas, les trois mesures sont imposées.
+explanation: 'Les angles d''un triangle équilatéral valent tous $60^\circ$, et ceux d''un triangle rectangle isocèle $90^\circ$, $45^\circ$ et $45^\circ$ : ils sont imposés. Ces triangles sont donc toujours semblables entre eux.'

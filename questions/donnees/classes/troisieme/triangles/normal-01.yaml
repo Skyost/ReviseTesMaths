@@ -7,4 +7,4 @@ choices:
   - Rectangle en $C$
 answers:
   - 1
-explanation: On a $\widehat{BAC} = 180^\circ -52^\circ -64^\circ  = 64^\circ$. Les angles en $A$ et en $C$ sont de même mesure. Le triangle est donc isocèle en $B$.
+explanation: 'On a $\widehat{BAC} = 180^\circ - 52^\circ - 64^\circ = 64^\circ$. Les angles en $A$ et en $C$ ont la même mesure : le triangle est donc isocèle en $B$.'

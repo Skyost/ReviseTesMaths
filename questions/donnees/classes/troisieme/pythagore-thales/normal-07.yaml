@@ -6,4 +6,4 @@ choices:
   - Non
 answers:
   - 1
-explanation: On calcule $IJ = 7$ cm et $IK = 9$ cm. Or $\frac{IM}{IJ} = 4{,}2\div 7 = 0{,}6$ et $\frac{IN}{IK} = 5{,}4\div 9 = 0{,}6$. Les points sont alignés dans le même ordre. On conclut à l'aide de la réciproque du théorème de Thalès.
+explanation: 'On a $IJ = 4{,}2 + 2{,}8 = 7$ cm et $IK = 5{,}4 + 3{,}6 = 9$ cm. D''une part, $\frac{IM}{IJ} = \frac{4{,}2}{7} = 0{,}6$. D''autre part, $\frac{IN}{IK} = \frac{5{,}4}{9} = 0{,}6$. Les points sont alignés dans le même ordre : d''après la réciproque du théorème de Thalès, $(MN) \parallel (JK)$.'

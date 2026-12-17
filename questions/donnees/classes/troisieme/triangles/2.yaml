@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le sommet principal est $B$. Les deux côtés de même longueur ont ce sommet pour extrémité commune. On a donc $BA = BC$.
+explanation: 'Le triangle est isocèle en $B$ : les deux côtés de même longueur ont $B$ pour extrémité commune. Donc $BA = BC$.'

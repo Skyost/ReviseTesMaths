@@ -7,4 +7,4 @@ variables:
   d: b+(a-c)*randint(2, 6)
 text: Résoudre l'équation ${{a}}x+{{b}} = {{c}}x+{{d}}$.
 answer: '{{(d-b)/(a-c)}}'
-explanation: On retranche ${{c}}x$ aux deux membres. On obtient ${{a-c}}x+{{b}} = {{d}}$, puis ${{a-c}}x = {{d-b}}$ et enfin $x = {{(d-b)/(a-c)}}$.
+explanation: 'On retranche ${{c}}x$ aux deux membres : ${{a-c}}x + {{b}} = {{d}}$. On retranche ${{b}}$ : ${{a-c}}x = {{d-b}}$. Donc $x = {{(d-b)/(a-c)}}$. La solution de l''équation est donc ${{(d-b)/(a-c)}}$.'

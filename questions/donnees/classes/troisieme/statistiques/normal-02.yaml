@@ -9,4 +9,4 @@ text: |-
 
   Donner la distance médiane en km.
 answer: '7'
-explanation: La médiane est la dix-huitième distance de la série ordonnée. Il y a $4+13 = 17$ distances inférieures ou égales à $5$ km. La dix-huitième est donc $7$ km.
+explanation: 'L''effectif vaut $35$ : la médiane est la $18^\text{e}$ valeur. Or, $4 + 13 = 17$ distances valent au plus $5$ km. La $18^\text{e}$ vaut donc $7$ km : c''est la médiane.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si un nombre est divisible par $3$, alors il est divisible par $9$.
 answer: false
-explanation: Par exemple, $12$ est divisible par $3$ mais pas par $9$.
+explanation: 'Un contre-exemple suffit : $12$ est divisible par $3$, mais pas par $9$. L''affirmation est donc fausse.'

@@ -5,4 +5,4 @@ figure:
   file: homothetie.svg
   description: Les points A, O et A prime sont alignés dans cet ordre. Le segment AO et les deux moitiés du segment OA prime portent le même codage.
 answer: '-2'
-explanation: On lit $OA' = 2\times OA$. De plus, $A$ et $A'$ sont de part et d'autre du centre $O$. Le rapport est donc égal à $-2$.
+explanation: 'On lit $OA'' = 2 \times OA$, et $A$ et $A''$ sont de part et d''autre de $O$ : le rapport est négatif. Il vaut donc $-2$.'

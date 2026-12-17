@@ -8,4 +8,4 @@ choices:
   - $BT$
 answers:
   - 1
-explanation: Les deux premiers numérateurs sont des longueurs du triangle $RAB$. Le côté qui correspond à $[ST]$ dans ce triangle est $[AB]$.
+explanation: 'On a $A \in [RS]$, $B \in [RT]$ et $(AB) \parallel (ST)$. D''après le théorème de Thalès : $\frac{RA}{RS} = \frac{RB}{RT} = \frac{AB}{ST}$.'

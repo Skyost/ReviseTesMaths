@@ -8,4 +8,4 @@ choices:
   - petit disque
 answers:
   - 1
-explanation: Le cercle de section a alors le même centre et le même rayon que la sphère. C'est le plus grand rayon possible pour une section de la sphère.
+explanation: 'Lorsque le plan passe par le centre, la section a le même centre et le même rayon que la sphère : c''est un grand cercle.'

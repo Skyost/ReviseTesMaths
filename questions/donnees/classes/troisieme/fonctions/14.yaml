@@ -7,4 +7,4 @@ choices:
   - $x\mapsto 5-x^2$
 answers:
   - 1
-explanation: Une fois $5$ retranché au nombre choisi, on obtient $x-5$. C'est cette différence tout entière que l'on élève au carré.
+explanation: 'On retranche $5$ au nombre choisi : $x - 5$. Puis on élève toute cette différence au carré : on obtient $x \mapsto (x - 5)^2$.'

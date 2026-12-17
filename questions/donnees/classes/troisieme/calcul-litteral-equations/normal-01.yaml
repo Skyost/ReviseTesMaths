@@ -1,10 +1,15 @@
 category: normal
-type: choice
-text: Développer et réduire $A = (3x-2)(2x+5)$.
-choices:
-  - $6x^2+11x-10$
-  - $6x^2+19x-10$
-  - $6x^2-10$
-answers:
-  - 1
-explanation: On applique la double distributivité. On a $A = 6x^2+15x-4x-10 = 6x^2+11x-10$.
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 4)'
+  b: 'randint(1, 5)'
+  c: 'randint(2, 4)'
+  d: 'randint(1, 6)'
+conditions:
+  - 'a * d != b * c'
+  - 'a * d - b * c != 1'
+  - 'a * d - b * c != -1'
+text: 'Développer et réduire $A = ({{a}}x - {{b}})({{c}}x + {{d}})$.'
+answer: '{{a * c}}x^2 {{a * d > b * c ? "+" : "-"}} {{abs(a * d - b * c)}}x - {{b * d}}'
+explanation: 'D''après la double distributivité : $A = {{a * c}}x^2 + {{a * d}}x - {{b * c}}x - {{b * d}} = {{a * c}}x^2 {{a * d > b * c ? "+" : "-"}} {{abs(a * d - b * c)}}x - {{b * d}}$.'

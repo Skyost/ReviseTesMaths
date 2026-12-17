@@ -8,4 +8,4 @@ choices:
   - l'opposé
 answers:
   - 1
-explanation: Dans $f(a) = b$, le nombre entre parenthèses est un antécédent et le résultat est son image.
+explanation: 'Si $f(a) = b$, alors $b$ est l''image de $a$, et $a$ est un antécédent de $b$ par $f$.'

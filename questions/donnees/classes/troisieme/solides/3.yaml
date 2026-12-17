@@ -8,4 +8,4 @@ choices:
   - surface
 answers:
   - 1
-explanation: La boule contient tous les points $M$ tels que $OM\le r$. La sphère est constituée des seuls points pour lesquels $OM = r$.
+explanation: 'Les points $M$ tels que $OM \leq r$ forment la boule de centre $O$ et de rayon $r$. (La sphère ne contient que les points tels que $OM = r$.)'

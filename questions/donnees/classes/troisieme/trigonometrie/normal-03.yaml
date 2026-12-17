@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On considère un triangle $IJK$ rectangle en $J$. On donne $IJ = 4{,}5$ cm et $\widehat{JIK} = 52^\circ$. Calculer $IK$ en cm. Arrondir au dixième.
 answer: 7,3
-explanation: On a $\cos(52^\circ ) = \frac{IJ}{IK} = \frac{4{,}5}{IK}$. Ainsi, $IK = \frac{4{,}5}{\cos(52^\circ )}\approx 7{,}3$ cm.
+explanation: 'Dans le triangle $IJK$ rectangle en $J$ : $\cos(\widehat{JIK}) = \frac{IJ}{IK}$, soit $\cos(52^\circ) = \frac{4{,}5}{IK}$. Donc $IK = \frac{4{,}5}{\cos(52^\circ)} \approx 7{,}3$ cm.'

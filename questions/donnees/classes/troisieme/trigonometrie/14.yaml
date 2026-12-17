@@ -8,4 +8,4 @@ choices:
   - $\tan(\alpha)$
 answers:
   - 1
-explanation: On divise les deux membres de l'égalité de Pythagore par le carré de la longueur de l'hypoténuse. On obtient $\cos(\alpha)^2+\sin(\alpha)^2 = 1$.
+explanation: 'En divisant l''égalité de Pythagore par le carré de l''hypoténuse, on obtient $\cos(\alpha)^2 + \sin(\alpha)^2 = 1$.'

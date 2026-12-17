@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans un triangle isocèle, l'angle au sommet principal mesure le double d'un angle à la base. Calculer la mesure de l'angle au sommet principal en degrés.
 answer: '90'
-explanation: On note $x$ la mesure en degrés d'un angle à la base. On a $x+x+2x = 180$, donc $x = 45$. L'angle au sommet principal mesure $90^\circ$.
+explanation: 'On note $x$ un angle à la base. Alors : $x + x + 2x = 180$, donc $4x = 180$ et $x = 45$. L''angle au sommet principal mesure donc $2 \times 45^\circ = 90^\circ$.'

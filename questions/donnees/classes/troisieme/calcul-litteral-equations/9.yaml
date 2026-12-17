@@ -1,10 +1,9 @@
 category: quick
-type: choice
-text: Développer et réduire $(x+2)(x+5)$.
-choices:
-  - $x^2+7x+10$
-  - $x^2+10$
-  - $x^2+7x+7$
-answers:
-  - 1
-explanation: On a $(x+2)(x+5) = x^2+5x+2x+10 = x^2+7x+10$.
+type: expression
+form: developed
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+text: 'Développer et réduire $(x + {{a}})(x + {{b}})$.'
+answer: 'x^2 + {{a + b}}x + {{a * b}}'
+explanation: 'D''après la double distributivité : $(x + {{a}})(x + {{b}}) = x^2 + {{b}}x + {{a}}x + {{a * b}} = x^2 + {{a + b}}x + {{a * b}}$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Je suis un entier compris entre $100$ et $150$. Je suis divisible par $9$ et par $5$, mais pas par $2$. Qui suis-je ?
 answer: '135'
-explanation: Les multiples positifs communs à $9$ et $5$ sont les multiples positifs de $45$. Entre $100$ et $150$, il n'y a que $135$. Il est bien impair.
+explanation: 'Un nombre divisible par $9$ et par $5$ est un multiple de $45$. Entre $100$ et $150$, seul $135$ convient, et il est bien impair. Je suis donc $135$.'

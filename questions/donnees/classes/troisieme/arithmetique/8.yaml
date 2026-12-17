@@ -5,4 +5,4 @@ variables:
   b: randint(60, 130)
 text: Donner le plus grand multiple de ${{a}}$ strictement inférieur à ${{b}}$.
 answer: '{{a*floor((b-1)/a)}}'
-explanation: On a ${{a}}\times {{floor((b-1)/a)}} = {{a*floor((b-1)/a)}}$ et ${{a}}\times {{floor((b-1)/a)+1}} = {{a*(floor((b-1)/a)+1)}}$. Ce dernier multiple n'est plus strictement inférieur à ${{b}}$.
+explanation: 'On a ${{a}} \times {{floor((b-1)/a)}} = {{a*floor((b-1)/a)}} < {{b}}$, et ${{a}} \times {{floor((b-1)/a)+1}} = {{a*(floor((b-1)/a)+1)}} \geq {{b}}$. Le plus grand multiple cherché est donc ${{a*floor((b-1)/a)}}$.'

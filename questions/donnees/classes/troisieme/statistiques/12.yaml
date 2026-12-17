@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La moyenne de deux groupes est toujours égale à la moyenne des moyennes des deux groupes.
 answer: false
-explanation: Si les groupes n'ont pas le même effectif, il faut tenir compte de leurs effectifs respectifs.
+explanation: 'Si les groupes n''ont pas le même effectif, il faut pondérer chaque moyenne par l''effectif du groupe. L''affirmation est donc fausse.'

@@ -9,4 +9,4 @@ text: |-
 
   Quel pourcentage des trajets durent au moins $10$ min ?
 answer: '80'
-explanation: Il y a $22+10 = 32$ trajets qui durent au moins $10$ min. La fréquence cherchée est $\frac{32}{40} = 0{,}8$, soit $80$ %.
+explanation: 'Il y a $22 + 10 = 32$ trajets d''au moins $10$ min. La fréquence vaut donc $\frac{32}{40} = 0{,}8$, soit $80$ %.'

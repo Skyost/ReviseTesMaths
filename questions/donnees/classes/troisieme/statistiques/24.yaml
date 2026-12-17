@@ -7,4 +7,4 @@ choices:
   - $[20;25[$
 answers:
   - 1
-explanation: La borne de gauche est incluse et celle de droite est exclue. Ainsi, $15$ appartient à $[15;20[$ et n'appartient pas à $[10;15[$.
+explanation: 'Dans $[15;20[$, la borne $15$ est incluse. Une durée de $15$ min appartient donc à la classe $[15;20[$.'

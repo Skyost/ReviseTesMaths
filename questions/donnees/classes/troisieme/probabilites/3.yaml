@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: Le nombre $1$ a un seul diviseur positif. Les nombres $4$ et $6$ en ont plus de deux. Seuls $2$, $3$ et $5$ en ont exactement deux.
+explanation: 'Les nombres premiers ont exactement deux diviseurs : entre $1$ et $6$, ce sont $2$, $3$ et $5$. (Le nombre $1$ n''a qu''un seul diviseur.)'

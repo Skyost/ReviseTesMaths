@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Dans une série ordonnée de $101$ valeurs, à quel rang se trouve la médiane ?
 answer: '51'
-explanation: On a $101 = 50+1+50$. Il y a donc cinquante valeurs de part et d'autre de la valeur de rang $51$.
+explanation: 'On a $101 = 50 + 1 + 50$ : il y a $50$ valeurs de part et d''autre de la médiane. Elle est donc au rang $51$.'

@@ -7,4 +7,4 @@ choices:
   - Le cosinus
 answers:
   - 1
-explanation: La tangente est le quotient de la longueur du côté opposé par celle du côté adjacent. L'hypoténuse n'intervient pas.
+explanation: 'La tangente vaut $\frac{\text{côté opposé}}{\text{côté adjacent}}$ : elle utilise les deux côtés de l''angle droit, mais pas l''hypoténuse.'

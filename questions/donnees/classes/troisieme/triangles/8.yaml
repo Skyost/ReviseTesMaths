@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Dans un triangle isocèle, l'angle au sommet principal mesure $52^\circ$. Calculer la mesure d'un angle à la base en degrés.
-answer: '64'
-explanation: La somme des mesures des deux angles à la base vaut $180^\circ -52^\circ  = 128^\circ$. Chacun mesure donc $128^\circ \div 2 = 64^\circ$.
+variables:
+  s: '2 * randint(10, 70)'
+text: 'Dans un triangle isocèle, l''angle au sommet principal mesure ${{s}}^\circ$. Calculer la mesure d''un angle à la base, en degrés.'
+answer: '{{(180 - s) / 2}}'
+explanation: 'Les deux angles à la base sont égaux, et leur somme vaut $180^\circ - {{s}}^\circ = {{180 - s}}^\circ$. Chacun mesure donc ${{180 - s}}^\circ \div 2 = {{(180 - s) / 2}}^\circ$.'

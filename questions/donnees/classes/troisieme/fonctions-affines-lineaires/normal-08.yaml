@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une veste coûte $68$ € après une réduction de $15$ %. Quel était son prix en euros avant la réduction ?
 answer: '80'
-explanation: La fonction linéaire $x\mapsto 0{,}85x$ associe au prix de départ le prix soldé. On résout $0{,}85x = 68$. Le prix de départ vaut $68\div 0{,}85 = 80$ €.
+explanation: 'Une réduction de $15$ % correspond à la fonction $x \mapsto 0{,}85x$. On résout $0{,}85x = 68$ : $x = 68 \div 0{,}85 = 80$. La veste coûtait donc $80$ €.'

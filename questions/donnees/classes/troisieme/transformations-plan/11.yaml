@@ -10,4 +10,4 @@ choices:
   - $F$
 answers:
   - 1
-explanation: Pour passer de $A$ à $B$, on se déplace de trois carreaux vers la droite et de deux carreaux vers le haut. En partant de $C$, on arrive donc en $D$.
+explanation: 'De $A$ à $B$, on se déplace de trois carreaux vers la droite et de deux vers le haut. En partant de $C$, on arrive donc en $D$.'

@@ -5,4 +5,4 @@ variables:
   b: randint(3, 9)
 text: Dans un agrandissement de rapport ${{a}}$, que devient une longueur de ${{b}}$ cm, en cm ?
 answer: '{{a*b}}'
-explanation: Chaque longueur est multipliée par le rapport de l'agrandissement. On obtient ${{a}}\times {{b}} = {{a*b}}$ cm.
+explanation: 'Dans un agrandissement, chaque longueur est multipliée par le rapport : ${{a}} \times {{b}} = {{a*b}}$ cm.'

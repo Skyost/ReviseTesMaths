@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Par combien une homothétie de rapport $5$ multiplie-t-elle les aires ?
-answer: '25'
-explanation: Une homothétie de rapport $k$ multiplie les aires par $k^2$. Ici, on a $5^2 = 25$.
+variables:
+  k: 'randint(2, 9)'
+text: 'Par combien une homothétie de rapport ${{k}}$ multiplie-t-elle les aires ?'
+answer: '{{k * k}}'
+explanation: 'Une homothétie de rapport $k$ multiplie les aires par $k^2$. Ici, ${{k}}^2 = {{k * k}}$.'

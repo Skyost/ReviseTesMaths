@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Le périmètre d'un triangle isocèle est de $31$ cm. Sa base mesure $5$ cm de moins que chacun de ses deux côtés égaux. Calculer la longueur de sa base en cm.
 answer: '7'
-explanation: On note $x$ la longueur de la base en cm. On a $x+2(x+5) = 31$, soit $3x = 21$. La base mesure donc $7$ cm.
+explanation: 'On note $x$ la base, en cm : les côtés égaux mesurent $x + 5$. Alors : $x + 2(x + 5) = 31$, soit $3x + 10 = 31$, donc $x = 7$. La base mesure donc $7$ cm.'

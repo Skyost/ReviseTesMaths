@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un tableau de valeurs d'une fonction linéaire est un tableau de proportionnalité.
 answer: true
-explanation: La même multiplication permet de passer de chaque nombre à son image. Le coefficient de proportionnalité est le coefficient de la fonction linéaire.
+explanation: 'On passe de chaque nombre à son image en multipliant par le même coefficient $a$ : c''est un tableau de proportionnalité. L''affirmation est donc vraie.'

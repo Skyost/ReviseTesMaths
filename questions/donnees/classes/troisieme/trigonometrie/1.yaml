@@ -10,4 +10,4 @@ choices:
   - $[BC]$
 answers:
   - 1
-explanation: L'angle marqué a pour sommet $B$. Le côté opposé à cet angle est le seul qui n'a pas $B$ pour extrémité. C'est donc $[AC]$.
+explanation: 'L''angle marqué a pour sommet $B$. Le côté opposé est celui qui ne passe pas par $B$ : c''est $[AC]$.'

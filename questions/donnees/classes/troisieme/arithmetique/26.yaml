@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Les décompositions de $8$ et de $15$ n'ont aucun facteur premier commun. Il en est de même pour $14$ et $25$. En revanche, $5$ divise $10$ et $35$, et $3$ divise $12$ et $21$.
+explanation: 'On a $8 = 2^3$ et $15 = 3 \times 5$, puis $14 = 2 \times 7$ et $25 = 5^2$ : aucun facteur premier commun. En revanche, $5$ divise $10$ et $35$, et $3$ divise $12$ et $21$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour tout nombre $x$, $(x-4)^2 = x^2-16$.
 answer: false
-explanation: Pour $x = 0$, on obtient $16$ à gauche et $-16$ à droite.
+explanation: 'Un contre-exemple suffit : pour $x = 0$, on obtient $(0 - 4)^2 = 16$ à gauche et $-16$ à droite. L''affirmation est donc fausse.'

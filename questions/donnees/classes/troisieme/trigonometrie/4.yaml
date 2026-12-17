@@ -7,4 +7,4 @@ choices:
   - Côté opposé sur côté adjacent
 answers:
   - 1
-explanation: Dans un triangle $ABC$ rectangle en $A$, par exemple, le côté opposé à l'angle en $B$ est $[AC]$. On a donc $\sin(\widehat{ABC}) = \frac{AC}{BC}$.
+explanation: 'Le sinus d''un angle aigu vaut $\frac{\text{côté opposé}}{\text{hypoténuse}}$.'

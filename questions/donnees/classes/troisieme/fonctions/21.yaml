@@ -8,4 +8,4 @@ choices:
   - antécédents de $0$
 answers:
   - 1
-explanation: C'est sur cet axe qu'on lit la première coordonnée d'un point. Sur l'axe vertical, on lit la seconde.
+explanation: 'L''axe horizontal est l''axe des abscisses : on y lit la première coordonnée d''un point. L''axe vertical est celui des ordonnées.'

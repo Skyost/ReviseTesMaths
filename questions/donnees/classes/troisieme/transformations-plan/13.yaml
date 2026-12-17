@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de degrés mesure l'angle d'un quart de tour ?
 answer: '90'
-explanation: Un tour complet mesure $360^\circ$. Un quart de tour correspond donc à $360^\circ \div 4 = 90^\circ$.
+explanation: 'Un tour complet mesure $360^\circ$ : un quart de tour mesure donc $360^\circ \div 4 = 90^\circ$.'

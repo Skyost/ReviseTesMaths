@@ -7,4 +7,4 @@ choices:
   - Elles sont confondues.
 answers:
   - 1
-explanation: On a $5\div 8 = 0{,}625$ et $6\div 10 = 0{,}6$. Ces deux rapports sont différents. D'après la contraposée du théorème de Thalès, les droites ne sont pas parallèles. Elles sont donc sécantes.
+explanation: 'D''une part, $\frac{AM}{AB} = \frac{5}{8} = 0{,}625$. D''autre part, $\frac{AN}{AC} = \frac{6}{10} = 0{,}6$. Les rapports sont différents : d''après la contraposée du théorème de Thalès, les droites ne sont pas parallèles. Elles sont donc sécantes.'

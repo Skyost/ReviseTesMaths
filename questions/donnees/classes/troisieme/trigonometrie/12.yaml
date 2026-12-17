@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La tangente d'un angle aigu peut être supérieure à $1$.
 answer: true
-explanation: Dans un triangle rectangle, le côté opposé peut être plus long que le côté adjacent. Par exemple, avec des longueurs de $4$ cm et $3$ cm, la tangente vaut $\frac{4}{3}>1$.
+explanation: 'Le côté opposé peut être plus long que le côté adjacent : par exemple, avec $4$ cm et $3$ cm, $\tan = \frac{4}{3} > 1$. L''affirmation est donc vraie.'

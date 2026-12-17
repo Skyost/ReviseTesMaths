@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Dans un triangle, le segment qui joint les milieux de deux côtés mesure la moitié de la longueur du troisième côté.
 answer: true
-explanation: D'après la propriété des milieux, le segment est parallèle au troisième côté. Le théorème de Thalès donne alors le rapport $\frac{1}{2}$.
+explanation: 'Le segment qui joint les milieux est parallèle au troisième côté. D''après le théorème de Thalès, le rapport vaut $\frac{1}{2}$ : il mesure la moitié du troisième côté. L''affirmation est donc vraie.'

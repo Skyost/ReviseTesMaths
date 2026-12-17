@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un triangle isocèle possède nécessairement un angle droit.
 answer: false
-explanation: Un triangle dont les angles mesurent $40^\circ$, $70^\circ$ et $70^\circ$ est isocèle sans être rectangle.
+explanation: 'Un contre-exemple suffit : un triangle d''angles $40^\circ$, $70^\circ$ et $70^\circ$ est isocèle, sans angle droit. L''affirmation est donc fausse.'

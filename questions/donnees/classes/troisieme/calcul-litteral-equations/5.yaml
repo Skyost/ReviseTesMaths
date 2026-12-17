@@ -8,4 +8,4 @@ choices:
   - terme
 answers:
   - 1
-explanation: On utilise la distributivité pour écrire, par exemple, $a(b+c) = ab+ac$.
+explanation: 'Développer, c''est transformer un produit en somme (ou en différence) à l''aide de la distributivité : par exemple, $k(a + b) = ka + kb$.'

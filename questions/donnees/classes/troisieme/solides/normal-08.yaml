@@ -7,4 +7,4 @@ choices:
   - $160\pi$
 answers:
   - 1
-explanation: Le cylindre a pour volume $\pi \times 4^2\times 9 = 144\pi$ cm³. Le cône a pour volume $\pi \times 4^2\times 6\div 3 = 32\pi$ cm³. Le volume total est donc $176\pi$ cm³.
+explanation: 'Le cylindre a pour volume $\pi \times 4^2 \times 9 = 144\pi$ cm³, et le cône $\frac{\pi \times 4^2 \times 6}{3} = 32\pi$ cm³. Le volume total vaut donc $144\pi + 32\pi = 176\pi$ cm³.'

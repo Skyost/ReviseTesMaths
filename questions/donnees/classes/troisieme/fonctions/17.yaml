@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | $g(x)$ | $1$ | $6$ | $3$ | $4$ |
 answer: '-1'
-explanation: On cherche $6$ dans la ligne des images. Au-dessus, on lit $-1$. On a donc $g(-1) = 6$.
+explanation: 'On repère $6$ sur la ligne des images : au-dessus, on lit $-1$. Donc $g(-1) = 6$ : $-1$ est un antécédent de $6$.'

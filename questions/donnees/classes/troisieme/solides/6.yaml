@@ -1,8 +1,8 @@
 category: quick
 type: input
 variables:
-  a: randint(3, 9)
-  b: a*randint(5, 30)
-text: Un prisme droit a pour hauteur ${{a}}$ cm et pour volume ${{b}}$ cm³. Calculer l'aire de sa base en cm².
+  a: 'randint(3, 9)'
+  b: 'a*randint(5, 30)'
+text: 'Un prisme droit a pour hauteur ${{a}}$ cm et pour volume ${{b}}$ cm³. Calculer l''aire de sa base, en cm².'
 answer: '{{b/a}}'
-explanation: Le volume est le produit de l'aire d'une base par la hauteur. On calcule donc ${{b}}\div {{a}} = {{b/a}}$ cm².
+explanation: 'On a $\mathcal{V} = \mathcal{B} \times h$. Donc $\mathcal{B} = {{b}} \div {{a}} = {{b/a}}$ cm².'

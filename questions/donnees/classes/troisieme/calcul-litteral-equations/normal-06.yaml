@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On factorise par $x$. L'équation s'écrit $x(7x+2) = 0$. Ainsi, $x = 0$ ou $7x+2 = 0$, d'où les solutions $0$ et $-\frac{2}{7}$.
+explanation: 'On factorise par $x$ : $x(7x + 2) = 0$. Donc $x = 0$ ou $7x + 2 = 0$, soit $x = -\frac{2}{7}$. Les solutions sont donc $0$ et $-\frac{2}{7}$.'

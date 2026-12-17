@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Le triangle $ABC$ est rectangle en $C$. On donne $BC = 5{,}6$ cm et $AC = 3{,}2$ cm. Calculer la mesure en degrés de $\widehat{ABC}$. Arrondir au degré près.
 answer: '30'
-explanation: On a $\tan(\widehat{ABC}) = \frac{AC}{BC} = \frac{3{,}2}{5{,}6}$. Ainsi, $\widehat{ABC} = \arctan(\frac{3{,}2}{5{,}6})\approx 30^\circ$.
+explanation: 'Dans le triangle $ABC$ rectangle en $C$ : $\tan(\widehat{ABC}) = \frac{AC}{BC} = \frac{3{,}2}{5{,}6}$. Donc $\widehat{ABC} = \arctan\left(\frac{3{,}2}{5{,}6}\right) \approx 30^\circ$.'

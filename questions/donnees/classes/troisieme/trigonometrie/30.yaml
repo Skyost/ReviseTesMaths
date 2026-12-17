@@ -7,4 +7,4 @@ choices:
   - Grades
 answers:
   - 1
-explanation: Le symbole $^\circ$ indique que la mesure est donnée en degrés. Sur certaines calculatrices, ce mode est noté « DEG ».
+explanation: 'Le symbole $^\circ$ indique des degrés : la calculatrice doit être réglée en mode degrés.'

@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Donner la médiane de $9;5;7;9;6;9;4$.
-answer: '7'
-explanation: On obtient, dans l'ordre croissant, $4;5;6;7;9;9;9$. La quatrième valeur est $7$.
+variables:
+  lo: 'randint(1, 4)'
+  a: 'randint(5, 6)'
+  me: 'randint(7, 8)'
+  hi: 'randint(9, 12)'
+  l: 'shuffle([lo, a, a + 1, me, hi, hi, hi])'
+text: 'Donner la médiane de la série ${{join(l, ";")}}$.'
+answer: '{{me}}'
+explanation: 'On ordonne la série : ${{lo}};{{a}};{{a + 1}};{{me}};{{hi}};{{hi}};{{hi}}$. Il y a $7$ valeurs : la médiane est la quatrième, c''est-à-dire ${{me}}$.'

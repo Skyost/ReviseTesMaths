@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quelle est la latitude du pôle Nord, en degrés nord ?
 answer: '90'
-explanation: Du plan de l'équateur au pôle Nord, on parcourt un quart de tour le long d'un méridien, soit $90^\circ$.
+explanation: 'De l''équateur au pôle Nord, on parcourt un quart de tour le long d''un méridien. La latitude du pôle Nord vaut donc $90^\circ$ N.'

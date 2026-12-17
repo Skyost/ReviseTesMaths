@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel angle de rotation correspond à une symétrie centrale, en degrés ?
 answer: '180'
-explanation: Une symétrie centrale correspond à un demi-tour. On a $360^\circ \div 2 = 180^\circ$.
+explanation: 'Une symétrie centrale est un demi-tour, c''est-à-dire une rotation d''angle $360^\circ \div 2 = 180^\circ$.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est le coefficient directeur de la fonction constante $x\mapsto 12$ ?
 answer: '0'
-explanation: On peut écrire $12 = 0\times x+12$. La droite représentative est horizontale.
+explanation: 'On écrit $12 = 0 \times x + 12$ : le coefficient directeur vaut donc $0$. (La droite est horizontale.)'

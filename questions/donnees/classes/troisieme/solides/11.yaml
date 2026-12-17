@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Convertir $0{,}035$ m³ en litres.
-answer: '35'
-explanation: Comme $1$ m³ vaut $1\,000$ L, on a $0{,}035\times 1\,000 = 35$ L.
+variables:
+  n: 'randint(1, 99)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Convertir ${{n / 1000}}$ m³ en litres.'
+answer: '{{n}}'
+explanation: 'On a $1$ m³ $= 1\,000$ L. Donc ${{n / 1000}}$ m³ $= {{n / 1000}} \times 1\,000 = {{n}}$ L.'

@@ -10,4 +10,4 @@ choices:
   - $D$
 answers:
   - 1
-explanation: En effectuant un quart de tour dans le sens des aiguilles d'une montre autour de $O$, on arrive un carreau à gauche de $O$ et deux carreaux au-dessus. C'est le point $B$.
+explanation: 'En effectuant un quart de tour dans le sens des aiguilles d''une montre autour de $O$, on arrive un carreau à gauche et deux au-dessus de $O$ : c''est le point $B$.'

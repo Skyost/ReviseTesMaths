@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On peut écrire l'égalité des produits en croix ou prendre les inverses des deux rapports, puisqu'ils sont non nuls.
+explanation: 'L''égalité des produits en croix donne $AM \times AC = AN \times AB$. Et comme les rapports sont non nuls, leurs inverses sont égaux : $\frac{AB}{AM} = \frac{AC}{AN}$.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Deux points sont sur le même méridien aux latitudes $15^\circ$ N et $35^\circ$ N. Quel écart de latitude les sépare, en degrés ?
-answer: '20'
-explanation: Les deux points sont au nord de l'équateur. On soustrait donc les deux mesures. On obtient $35^\circ -15^\circ  = 20^\circ$.
+variables:
+  a: 'randint(5, 40)'
+  b: 'randint(41, 80)'
+text: 'Deux points sont sur le même méridien, aux latitudes ${{a}}^\circ$ N et ${{b}}^\circ$ N. Quel écart de latitude les sépare, en degrés ?'
+answer: '{{b - a}}'
+explanation: 'Les deux points sont au nord de l''équateur : on soustrait leurs latitudes. Donc ${{b}}^\circ - {{a}}^\circ = {{b - a}}^\circ$.'

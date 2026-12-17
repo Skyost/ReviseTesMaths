@@ -5,4 +5,4 @@ variables:
   b: a*randint(2, 6)
 text: Donner la solution non nulle de $x({{a}}x-{{b}}) = 0$.
 answer: '{{b/a}}'
-explanation: On a $x = 0$ ou ${{a}}x-{{b}} = 0$. Le second facteur s'annule pour $x = {{b}}\div {{a}} = {{b/a}}$. C'est la seule solution non nulle.
+explanation: 'Un produit est nul si et seulement si l''un au moins de ses facteurs est nul : $x = 0$ ou ${{a}}x - {{b}} = 0$, soit $x = {{b}} \div {{a}} = {{b/a}}$. La solution non nulle est donc ${{b/a}}$.'

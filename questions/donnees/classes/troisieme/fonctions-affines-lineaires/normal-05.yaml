@@ -7,4 +7,4 @@ choices:
   - $(3;8)$
 answers:
   - 1
-explanation: On résout $3x-1 = x+7$, soit $2x = 8$. On obtient $x = 4$, puis $f(4) = 3\times 4-1 = 11$. Le point cherché a pour coordonnées $(4;11)$.
+explanation: 'On résout $3x - 1 = x + 7$ : $2x = 8$, donc $x = 4$. Alors : $f(4) = 3 \times 4 - 1 = 11$. Le point d''intersection a donc pour coordonnées $(4;11)$.'

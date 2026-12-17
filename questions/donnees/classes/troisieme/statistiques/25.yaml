@@ -7,4 +7,4 @@ choices:
   - La moyenne est deux fois plus grande.
 answers:
   - 1
-explanation: Les deux rectangles ont la même largeur. Si la hauteur double, l'aire double. Or, l'aire est proportionnelle à l'effectif.
+explanation: 'Les rectangles ont la même largeur. Si la hauteur double, l''aire double, et donc l''effectif aussi.'

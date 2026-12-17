@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La section d'une pyramide à base carrée par un plan parallèle à sa base et situé entre sa base et son sommet est un carré.
 answer: true
-explanation: La petite pyramide qui a pour base la section est une réduction de la pyramide initiale. La section est donc un carré, comme la base.
+explanation: 'La section est la base d''une petite pyramide, réduction de la pyramide initiale. C''est donc un carré, comme la base : l''affirmation est vraie.'

@@ -1,10 +1,15 @@
 category: normal
-type: choice
-text: Dans un repère, la translation qui transforme $A(2;-1)$ en $B(5;3)$ transforme $C(-4;2)$ en $D$. Donner les coordonnées de $D$.
-choices:
-  - $(-1;6)$
-  - $(-7;-2)$
-  - $(1;5)$
-answers:
-  - 1
-explanation: Pour aller de $A$ à $B$, on ajoute $3$ à l'abscisse et $4$ à l'ordonnée. On a donc $D(-4+3;2+4)$, soit $D(-1;6)$.
+type: fields
+variables:
+  a: 'randint(-3, 3)'
+  b: 'randint(-3, 3)'
+  u: 'randint(-4, 4)'
+  v: 'randint(-4, 4)'
+  c: 'randint(-5, 5)'
+  d: 'randint(-5, 5)'
+conditions:
+  - 'u != 0'
+  - 'v != 0'
+text: 'Dans un repère, la translation qui transforme $A({{a}};{{b}})$ en $B({{a + u}};{{b + v}})$ transforme $C({{c}};{{d}})$ en $D$. Donner les coordonnées de $D$.'
+fields: '$D([[{{c + u}}]];[[{{d + v}}]])$'
+explanation: 'Pour aller de $A$ à $B$, on ajoute ${{paren(u)}}$ à l''abscisse et ${{paren(v)}}$ à l''ordonnée. On fait de même à partir de $C$ : $D({{c}} + {{paren(u)}};{{d}} + {{paren(v)}})$, soit $D({{c + u}};{{d + v}})$.'

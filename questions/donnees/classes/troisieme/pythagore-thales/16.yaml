@@ -7,4 +7,4 @@ choices:
   - $\frac{OA}{OB} = \frac{OD}{OC}$
 answers:
   - 1
-explanation: On compare les côtés des triangles $OAB$ et $OCD$ en partant du sommet $O$. On a $\frac{OA}{OC} = \frac{OB}{OD} = \frac{AB}{CD}$.
+explanation: 'Les points $A$, $O$, $C$ et $B$, $O$, $D$ sont alignés, et $(AB) \parallel (CD)$. D''après le théorème de Thalès : $\frac{OA}{OC} = \frac{OB}{OD} = \frac{AB}{CD}$.'

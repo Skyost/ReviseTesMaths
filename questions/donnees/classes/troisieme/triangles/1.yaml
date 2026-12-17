@@ -8,4 +8,4 @@ choices:
   - $[AC]$
 answers:
   - 1
-explanation: Le côté qui ne passe pas par le sommet $A$ a pour extrémités les deux autres sommets $B$ et $C$.
+explanation: 'Le côté opposé au sommet $A$ est celui qui ne passe pas par $A$ : c''est $[BC]$.'

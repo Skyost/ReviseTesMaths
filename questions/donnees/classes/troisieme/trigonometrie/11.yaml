@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le cosinus d'un angle aigu peut être égal à $1{,}2$.
 answer: false
-explanation: L'hypoténuse est plus longue que le côté adjacent. Le rapport est donc inférieur à $1$.
+explanation: 'L''hypoténuse est plus longue que le côté adjacent : le cosinus est donc inférieur à $1$. L''affirmation est fausse.'

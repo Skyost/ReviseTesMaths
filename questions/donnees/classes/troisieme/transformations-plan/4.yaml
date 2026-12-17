@@ -7,4 +7,4 @@ choices:
   - Un point toujours extérieur au segment
 answers:
   - 1
-explanation: Un demi-tour autour de $O$ envoie $M$ sur $M'$. Les points $M$, $O$ et $M'$ sont alignés et $OM = OM'$ avec $O\in[MM']$.
+explanation: 'Les points $M$, $O$ et $M''$ sont alignés, avec $OM = OM''$ et $O \in [MM'']$ : le point $O$ est donc le milieu de $[MM'']$.'

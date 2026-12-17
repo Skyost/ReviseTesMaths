@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un point situé sur l'axe d'une symétrie axiale est son propre symétrique.
 answer: true
-explanation: Par pliage suivant l'axe, tous les points de l'axe restent à leur place.
+explanation: 'Par pliage suivant l''axe, les points de l''axe ne bougent pas : chacun est son propre symétrique. L''affirmation est donc vraie.'

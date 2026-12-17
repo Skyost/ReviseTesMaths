@@ -8,4 +8,4 @@ choices:
   - produits en croix
 answers:
   - 1
-explanation: La fréquence observée peut fluctuer autour de la probabilité. La loi des grands nombres ne garantit pas l'égalité des deux nombres après un nombre fixé d'essais.
+explanation: 'Lorsqu''on répète une expérience un très grand nombre de fois, la fréquence d''un événement se stabilise autour de sa probabilité : c''est la loi des grands nombres.'

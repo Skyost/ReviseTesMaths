@@ -9,4 +9,4 @@ text: |-
 
   Quel est l'effectif des durées strictement supérieures à $10$ min ?
 answer: '18'
-explanation: On retient les durées de $15$ et $20$ min. La durée de $10$ min est exclue. On obtient $11+7 = 18$.
+explanation: 'On retient les durées de $15$ et de $20$ min ($10$ min est exclue) : $11 + 7 = 18$.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Un produit est nul si et seulement si l'un au moins de ses facteurs est nul. On a donc $3x+4 = 0$ ou $2x-3 = 0$. Les solutions sont $-\frac{4}{3}$ et $\frac{3}{2}$.
+explanation: 'Un produit est nul si et seulement si l''un au moins de ses facteurs est nul : $3x + 4 = 0$ ou $2x - 3 = 0$, soit $x = -\frac{4}{3}$ ou $x = \frac{3}{2}$. Les solutions sont donc $-\frac{4}{3}$ et $\frac{3}{2}$.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est le coefficient de la fonction linéaire qui modélise une diminution de $25$ % ?
 answer: 0,75
-explanation: Il reste $75$ % de la quantité initiale. On multiplie donc celle-ci par $1-0{,}25 = 0{,}75$.
+explanation: 'Diminuer de $25$ %, c''est multiplier par $1 - \frac{25}{100} = 0{,}75$. Le coefficient vaut donc $0{,}75$.'

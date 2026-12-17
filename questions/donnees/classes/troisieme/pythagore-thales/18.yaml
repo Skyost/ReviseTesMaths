@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Si $\frac{RA}{RS} = \frac{3}{4}$ et $RS = 12$ cm, donner $RA$ en cm.
-answer: '9'
-explanation: On a $RA = \frac{3}{4}\times RS = \frac{3}{4}\times 12 = 9$ cm.
+variables:
+  p: 'randint(1, 4)'
+  q: 'randint(2, 5)'
+  k: 'randint(2, 4)'
+conditions:
+  - 'p < q'
+text: 'Sachant que $\frac{RA}{RS} = \frac{ {{p}} }{ {{q}} }$ et $RS = {{q * k}}$ cm, donner $RA$, en cm.'
+answer: '{{p * k}}'
+explanation: 'On a $RA = \frac{ {{p}} }{ {{q}} } \times RS = \frac{ {{p}} }{ {{q}} } \times {{q * k}} = {{p * k}}$ cm.'

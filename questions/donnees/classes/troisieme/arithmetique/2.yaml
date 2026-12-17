@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: On a $36 = 12\times 3$, $84 = 12\times 7$ et $0 = 12\times 0$. En revanche, la division euclidienne de $62$ par $12$ a pour reste $2$.
+explanation: 'On a $36 = 12 \times 3$, $84 = 12 \times 7$ et $0 = 12 \times 0$ : ce sont des multiples de $12$. En revanche, $62 = 12 \times 5 + 2$ n''en est pas un.'

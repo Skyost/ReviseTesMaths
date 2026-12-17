@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Dans une série ordonnée de $16$ valeurs, la huitième vaut $11$ et la neuvième vaut $14$. Calculer la médiane en prenant la moyenne de ces deux valeurs.
 answer: 12,5
-explanation: Les deux valeurs centrales sont $11$ et $14$. On calcule $(11+14)\div 2 = 25\div 2 = 12{,}5$.
+explanation: 'La médiane vaut la moyenne des deux valeurs centrales : $\frac{11 + 14}{2} = 12{,}5$.'

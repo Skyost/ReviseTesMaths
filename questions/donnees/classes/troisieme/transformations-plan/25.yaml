@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une figure a pour aire $7$ cm². Quelle est l'aire de son image par une translation, en cm² ?
-answer: '7'
-explanation: Une translation fait glisser la figure sans la déformer. Les deux figures sont superposables et ont donc la même aire.
+variables:
+  a: 'randint(3, 40)'
+text: 'Une figure a pour aire ${{a}}$ cm². Quelle est l''aire de son image par une translation, en cm² ?'
+answer: '{{a}}'
+explanation: 'Une translation fait glisser la figure sans la déformer : les deux figures sont superposables. L''aire de l''image vaut donc ${{a}}$ cm².'

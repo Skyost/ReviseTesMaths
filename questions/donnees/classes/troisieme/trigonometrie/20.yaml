@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner l'arrondi au centième de $\cos(40^\circ )$.
 answer: 0,77
-explanation: En mode degrés, la calculatrice donne $\cos(40^\circ )\approx 0{,}7660$. Le chiffre des millièmes est $6$. On arrondit donc à $0{,}77$.
+explanation: 'La calculatrice donne $\cos(40^\circ) \approx 0{,}7660$. Le chiffre des millièmes est $6$ : l''arrondi au centième vaut donc $0{,}77$.'

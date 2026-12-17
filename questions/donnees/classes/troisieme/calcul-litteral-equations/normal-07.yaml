@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On divise les deux membres par $4$. On obtient $x^2 = 4{,}5$. Comme $4{,}5$ est strictement positif, il y a deux solutions opposées.
+explanation: 'On divise les deux membres par $4$ : $x^2 = 4{,}5$. Comme $4{,}5 > 0$, l''équation admet deux solutions : $\sqrt{4{,}5}$ et $-\sqrt{4{,}5}$.'

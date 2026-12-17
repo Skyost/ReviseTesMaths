@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est le terme constant dans le développement de $(2x-3)(x+4)$ ?
 answer: '-12'
-explanation: Le seul produit ne contenant pas $x$ est celui de $-3$ par $4$. Il vaut $-12$.
+explanation: 'Le seul produit qui ne contient pas $x$ est $(-3) \times 4 = -12$ : c''est le terme constant.'

@@ -7,4 +7,4 @@ choices:
   - Un disque
 answers:
   - 1
-explanation: La section est superposable à la face du cube à laquelle le plan est parallèle. Cette face est un carré.
+explanation: 'La section d''un cube par un plan parallèle à une face est superposable à cette face : c''est donc un carré.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux triangles qui ont leurs trois côtés deux à deux de même longueur sont égaux.
 answer: true
-explanation: C'est l'un des cas d'égalité des triangles. Les trois longueurs imposent la position du troisième sommet, à une symétrie près, une fois un côté tracé.
+explanation: 'C''est un cas d''égalité des triangles : trois côtés deux à deux de même longueur suffisent. L''affirmation est donc vraie.'

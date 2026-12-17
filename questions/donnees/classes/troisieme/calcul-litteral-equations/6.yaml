@@ -1,10 +1,10 @@
 category: quick
-type: choice
-text: Développer $-3(2x-5)$.
-choices:
-  - $-6x+15$
-  - $-6x-15$
-  - $-6x+5$
-answers:
-  - 1
-explanation: On a $-3(2x-5) = (-3)\times 2x+(-3)\times (-5) = -6x+15$.
+type: expression
+form: developed
+variables:
+  k: 'randint(2, 7)'
+  a: 'randint(2, 5)'
+  b: 'randint(1, 9)'
+text: 'Développer $-{{k}}({{a}}x - {{b}})$.'
+answer: '-{{k * a}}x + {{k * b}}'
+explanation: 'On distribue $-{{k}}$ : $-{{k}}({{a}}x - {{b}}) = (-{{k}}) \times {{a}}x + (-{{k}}) \times (-{{b}}) = -{{k * a}}x + {{k * b}}$.'

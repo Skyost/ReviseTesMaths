@@ -1,10 +1,13 @@
 category: normal
-type: choice
-text: Dans un repère, $I(2;1)$ est le milieu de $[AA']$ et $A(-1;4)$. Quelles sont les coordonnées du symétrique $A'$ de $A$ par rapport à $I$ ?
-choices:
-  - $(5;-2)$
-  - $(3;-3)$
-  - $(1;-4)$
-answers:
-  - 1
-explanation: Pour aller de $A$ à $I$, on avance de $3$ unités vers la droite et de $3$ unités vers le bas. On reproduit ce déplacement depuis $I$ et on obtient $A'(5;-2)$.
+type: fields
+variables:
+  a: 'randint(-4, 4)'
+  b: 'randint(-4, 4)'
+  i: 'randint(-3, 3)'
+  j: 'randint(-3, 3)'
+conditions:
+  - 'a != i'
+  - 'b != j'
+text: 'Dans un repère, on donne $A({{a}};{{b}})$ et $I({{i}};{{j}})$. Donner les coordonnées du symétrique $A''$ de $A$ par rapport à $I$.'
+fields: '$A''([[{{2 * i - a}}]];[[{{2 * j - b}}]])$'
+explanation: 'Le point $I$ est le milieu de $[AA'']$ : pour aller de $A$ à $I$, on ajoute ${{paren(i - a)}}$ à l''abscisse et ${{paren(j - b)}}$ à l''ordonnée. On reproduit ce déplacement depuis $I$ : $A''({{2 * i - a}};{{2 * j - b}})$.'

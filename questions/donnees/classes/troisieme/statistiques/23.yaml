@@ -8,4 +8,4 @@ choices:
   - repère sans graduation
 answers:
   - 1
-explanation: Chaque classe est représentée par un rectangle dont la base correspond à l'intervalle de la classe et dont l'aire est proportionnelle à son effectif.
+explanation: 'Des données regroupées en classes de même amplitude se représentent par un histogramme.'

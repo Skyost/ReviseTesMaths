@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Une urne contient quatre boules jaunes et six boules rouges. On tire deux boules au hasard successivement, sans remise. Quelle est la probabilité d'obtenir une boule de chaque couleur ?
-choices:
-  - $\frac{8}{15}$
-  - $\frac{4}{15}$
-  - $\frac{12}{25}$
-answers:
-  - 1
-explanation: On peut tirer une jaune puis une rouge, ou une rouge puis une jaune. La probabilité est $\frac{4}{10}\times \frac{6}{9}+\frac{6}{10}\times \frac{4}{9} = \frac{48}{90} = \frac{8}{15}$.
+type: expression
+text: 'Une urne contient quatre boules jaunes et six boules rouges. On tire deux boules au hasard, successivement et sans remise. Quelle est la probabilité d''obtenir une boule de chaque couleur ? Donner le résultat sous forme irréductible.'
+answer: '8/15'
+explanation: 'Deux chemins conviennent : jaune puis rouge, et rouge puis jaune. Alors : $\frac{4}{10} \times \frac{6}{9} + \frac{6}{10} \times \frac{4}{9} = \frac{24}{90} + \frac{24}{90} = \frac{48}{90} = \frac{8}{15}$.'

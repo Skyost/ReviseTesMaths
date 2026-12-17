@@ -1,5 +1,10 @@
 category: normal
 type: input
-text: Soit $f:x\mapsto 2x^2-3x+1$. Calculer l'image de $-3$ par $f$.
-answer: '28'
-explanation: On a $f(-3) = 2\times (-3)^2-3\times (-3)+1 = 18+9+1 = 28$.
+variables:
+  a: 'randint(2, 3)'
+  b: 'randint(2, 5)'
+  c: 'randint(1, 9)'
+  x: 'randint(2, 4)'
+text: 'Soit $f : x \mapsto {{a}}x^2 - {{b}}x + {{c}}$. Calculer l''image de $-{{x}}$ par $f$.'
+answer: '{{a * x * x + b * x + c}}'
+explanation: 'On remplace $x$ par $-{{x}}$, sans oublier les parenthèses : $f(-{{x}}) = {{a}} \times (-{{x}})^2 - {{b}} \times (-{{x}}) + {{c}} = {{a * x * x}} + {{b * x}} + {{c}} = {{a * x * x + b * x + c}}$.'

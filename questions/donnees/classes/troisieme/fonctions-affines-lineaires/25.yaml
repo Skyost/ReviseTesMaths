@@ -11,4 +11,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: Les quotients $4\div 1$ et $7\div 2$ sont différents.
+explanation: 'On calcule les quotients : $4 \div 1 = 4$ et $7 \div 2 = 3{,}5$. Ils sont différents : ce n''est donc pas un tableau de valeurs d''une fonction linéaire.'

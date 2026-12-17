@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: On a $3-0 = 3$, $3-2 = 1$ et $3-(-1) = 4$. Pour $x = 3$, l'image vaut $0$. Le point de coordonnées $(3;1)$ ne convient donc pas.
+explanation: 'On calcule les images : $3 - 0 = 3$, $3 - 2 = 1$ et $3 - (-1) = 4$ conviennent. En revanche, l''image de $3$ vaut $3 - 3 = 0 \neq 1$.'

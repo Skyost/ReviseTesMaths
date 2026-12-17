@@ -1,5 +1,13 @@
 category: quick
 type: input
-text: Quel nombre a pour décomposition en produit de facteurs premiers $2^3\times 3\times 7$ ?
-answer: '168'
-explanation: On calcule $2^3 = 8$, puis $8\times 3\times 7 = 24\times 7 = 168$.
+variables:
+  a: 'randint(1, 4)'
+  b: 'randint(1, 2)'
+  p: 'choice([5, 7, 11])'
+  pa: '[2, 4, 8, 16][a - 1]'
+  pb: '[3, 9][b - 1]'
+  tb: '["3", "3^2"][b - 1]'
+  ta: '["2", "2^2", "2^3", "2^4"][a - 1]'
+text: 'Quel nombre a pour décomposition en produit de facteurs premiers ${{ta}} \times {{tb}} \times {{p}}$ ?'
+answer: '{{pa * pb * p}}'
+explanation: 'On calcule : ${{ta}} \times {{tb}} \times {{p}} = {{pa}} \times {{pb}} \times {{p}} = {{pa * pb * p}}$.'

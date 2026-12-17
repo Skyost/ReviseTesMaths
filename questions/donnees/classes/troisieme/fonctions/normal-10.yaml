@@ -5,4 +5,4 @@ figure:
   file: images.svg
   description: La courbe relie successivement les points (−4 ; 1), A(−2 ; 3), B(0 ; −1), C(3 ; 5) et (4 ; 3).
 answer: '5'
-explanation: On lit d'abord l'ordonnée du point $A$ d'abscisse $-2$. On a $f(-2) = 3$. On cherche donc $f(3)$. Le point $C$ permet de lire $f(3) = 5$.
+explanation: 'On lit d''abord $f(-2) = 3$ (point $A$). Alors : $f(f(-2)) = f(3) = 5$ (point $C$).'

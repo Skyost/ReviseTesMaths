@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une cuve cylindrique de diamètre intérieur $2$ m et de hauteur intérieure $1{,}5$ m est remplie à moitié. Quel volume d'eau contient-elle en litres ? Arrondir à l'unité.
 answer: '2356'
-explanation: Le rayon mesure $1$ m. Le volume d'eau vaut $\pi \times 1^2\times 1{,}5\div 2 = 0{,}75\pi$ m³, soit $750\pi$ L. On obtient environ $2\,356$ L.
+explanation: 'Le rayon vaut $1$ m. Le volume d''eau vaut $\frac{\pi \times 1^2 \times 1{,}5}{2} = 0{,}75\pi$ m³, soit $750\pi \approx 2\,356$ L.'

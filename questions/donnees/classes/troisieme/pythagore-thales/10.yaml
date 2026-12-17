@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Si le triangle est rectangle en $A$, alors $[BC]$ est son hypoténuse. Il faut donc comparer $BC^2$ à la somme $AB^2+AC^2$.
+explanation: 'Si le triangle est rectangle en $A$, son hypoténuse est $[BC]$. On compare donc $BC^2$ et $AB^2 + AC^2$.'

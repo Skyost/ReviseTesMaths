@@ -8,4 +8,4 @@ choices:
   - certaines
 answers:
   - 1
-explanation: Si les $n$ issues d'une expérience sont équiprobables, chacune a pour probabilité $\frac{1}{n}$.
+explanation: 'Des issues qui ont toutes la même probabilité sont équiprobables. S''il y en a $n$, chacune a pour probabilité $\frac{1}{n}$.'

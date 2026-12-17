@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Les côtés d'un triangle mesurent $4$ cm, $6$ cm et $7$ cm. Un triangle semblable a pour plus grand côté $10{,}5$ cm. Calculer son plus petit côté en cm.
 answer: '6'
-explanation: Le rapport des longueurs est $10{,}5\div 7 = 1{,}5$. Le plus petit côté du second triangle mesure donc $4\times 1{,}5 = 6$ cm.
+explanation: 'Le rapport vaut $10{,}5 \div 7 = 1{,}5$. Le plus petit côté mesure donc $4 \times 1{,}5 = 6$ cm.'

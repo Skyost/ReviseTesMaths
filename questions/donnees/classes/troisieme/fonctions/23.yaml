@@ -7,4 +7,4 @@ choices:
   - $(-2;6)$
 answers:
   - 1
-explanation: Les points de la courbe sont de la forme $(x;f(x))$. Pour $x = 2$, on a $f(x) = -6$.
+explanation: 'Les points de la courbe de $f$ sont de la forme $(x;f(x))$. Comme $f(2) = -6$, le point $(2;-6)$ appartient à la courbe.'

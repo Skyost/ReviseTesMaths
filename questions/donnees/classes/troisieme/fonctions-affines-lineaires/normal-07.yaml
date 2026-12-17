@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un taxi facture $4{,}50$ € de prise en charge puis $1{,}80$ € par kilomètre. La course a coûté $26{,}10$ €. Combien de kilomètres a-t-on parcourus ?
 answer: '12'
-explanation: Le prix en euros est donné par $f(x) = 1{,}8x+4{,}5$. On cherche l'antécédent de $26{,}1$. On a $1{,}8x = 21{,}6$, donc $x = 12$.
+explanation: 'Le prix vaut $f(x) = 1{,}8x + 4{,}5$. On cherche l''antécédent de $26{,}1$ : $1{,}8x + 4{,}5 = 26{,}1$, donc $1{,}8x = 21{,}6$ et $x = 12$. On a donc parcouru $12$ km.'

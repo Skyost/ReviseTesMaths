@@ -5,4 +5,4 @@ figure:
   file: cosinus.svg
   description: Le triangle EDF est rectangle en E. Son hypoténuse DF mesure 7 cm et l'angle EDF mesure 28 degrés.
 answer: 6,18
-explanation: Le triangle $EDF$ est rectangle en $E$. On a $\cos(\widehat{EDF}) = \frac{DE}{DF}$. Ainsi, $DE = 7\times \cos(28^\circ )\approx 6{,}18$ cm.
+explanation: 'Dans le triangle $EDF$ rectangle en $E$ : $\cos(\widehat{EDF}) = \frac{DE}{DF}$, soit $\cos(28^\circ) = \frac{DE}{7}$. Donc $DE = 7 \times \cos(28^\circ) \approx 6{,}18$ cm.'

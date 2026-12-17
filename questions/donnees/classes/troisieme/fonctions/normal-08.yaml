@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On cherche $x$ tel que $x^2 = 4x$, c'est-à-dire $x(x-4) = 0$. On trouve $x = 0$ ou $x = 4$.
+explanation: 'Les courbes se coupent lorsque $x^2 = 4x$, c''est-à-dire $x^2 - 4x = 0$, soit $x(x - 4) = 0$. Donc $x = 0$ ou $x = 4$.'

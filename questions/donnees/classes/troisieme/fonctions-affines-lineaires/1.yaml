@@ -8,4 +8,4 @@ choices:
   - inverse
 answers:
   - 1
-explanation: Dans l'expression $ax+b$, on appelle $a$ le coefficient directeur et $b$ l'ordonnée à l'origine de la droite représentative.
+explanation: 'Une fonction de la forme $x \mapsto ax + b$ est une fonction affine. Le nombre $a$ est son coefficient directeur et $b$ son ordonnée à l''origine.'

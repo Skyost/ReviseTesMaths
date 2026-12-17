@@ -7,4 +7,4 @@ choices:
   - La tangente
 answers:
   - 1
-explanation: Le cosinus fait intervenir les deux longueurs qui nous intéressent. On divise la longueur du côté adjacent par le cosinus de l'angle pour obtenir celle de l'hypoténuse.
+explanation: 'Le cosinus relie le côté adjacent et l''hypoténuse : $\text{hypoténuse} = \frac{\text{adjacent}}{\cos(\text{angle})}$. On utilise donc le cosinus.'

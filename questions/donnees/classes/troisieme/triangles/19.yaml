@@ -7,4 +7,4 @@ choices:
   - Ils sont tous deux équilatéraux.
 answers:
   - 1
-explanation: On peut superposer les côtés de même longueur. Les deux angles aux extrémités de ces côtés déterminent alors le troisième sommet.
+explanation: 'C''est un cas d''égalité des triangles : un côté de même longueur compris entre deux angles de mêmes mesures. Les triangles sont donc égaux.'

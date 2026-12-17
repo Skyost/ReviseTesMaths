@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AB = 2$ cm et $AC = 7$ cm. Donner $BC$ en cm.
-answer: '5'
-explanation: Le point $B$ appartient à $[AC]$. Ainsi, $BC = AC-AB = 7-2 = 5$ cm.
+variables:
+  a: 'randint(1, 6)'
+  c: 'randint(7, 15)'
+text: 'Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AB = {{a}}$ cm et $AC = {{c}}$ cm. Donner $BC$, en cm.'
+answer: '{{c - a}}'
+explanation: 'Le point $B$ appartient à $[AC]$ : $BC = AC - AB = {{c}} - {{a}} = {{c - a}}$ cm.'

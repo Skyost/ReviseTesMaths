@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une homothétie de rapport $-2$ transforme un segment de $5$ cm en un segment de quelle longueur, en cm ?
-answer: '10'
-explanation: Les longueurs sont multipliées par la valeur absolue du rapport. On obtient $2\times 5 = 10$ cm. Le signe du rapport indique la position de l'image par rapport au centre.
+variables:
+  k: 'randint(2, 4)'
+  l: 'randint(2, 9)'
+text: 'Une homothétie de rapport $-{{k}}$ transforme un segment de ${{l}}$ cm en un segment de quelle longueur, en cm ?'
+answer: '{{k * l}}'
+explanation: 'Les longueurs sont multipliées par la valeur absolue du rapport, ${{k}}$ : ${{k}} \times {{l}} = {{k * l}}$ cm. (Le signe indique seulement la position de l''image par rapport au centre.)'

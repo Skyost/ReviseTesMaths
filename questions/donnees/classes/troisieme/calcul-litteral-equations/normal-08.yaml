@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On factorise par $x+5$. On a $E = (x+5)(x-2-2x+1) = (x+5)(-x-1)$. Le produit est nul pour $x = -5$ ou $x = -1$.
+explanation: 'On factorise par $x + 5$ : $E = (x + 5)[(x - 2) - (2x - 1)] = (x + 5)(-x - 1)$. Un produit est nul si et seulement si l''un au moins de ses facteurs est nul : $x = -5$ ou $x = -1$.'

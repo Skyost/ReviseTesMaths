@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un cercle a pour rayon $6$ cm. Quel est le rayon de son image par une homothétie de rapport $-1{,}5$, en cm ?
-answer: '9'
-explanation: Le rayon est une longueur. Il est donc multiplié par $1{,}5$ et vaut $6\times 1{,}5 = 9$ cm.
+variables:
+  r: '2 * randint(2, 8)'
+text: 'Un cercle a pour rayon ${{r}}$ cm. Quel est le rayon de son image par une homothétie de rapport $-1{,}5$, en cm ?'
+answer: '{{r * 1.5}}'
+explanation: 'Les longueurs sont multipliées par $1{,}5$ : le rayon vaut ${{r}} \times 1{,}5 = {{r * 1.5}}$ cm.'

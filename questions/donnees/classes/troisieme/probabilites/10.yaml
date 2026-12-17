@@ -1,10 +1,5 @@
 category: quick
-type: choice
-text: On tire une carte au hasard dans un jeu de $52$ cartes contenant quatre rois. Quelle est la probabilité de tirer un roi ?
-choices:
-  - $\frac{1}{13}$
-  - $\frac{4}{13}$
-  - $\frac{1}{52}$
-answers:
-  - 1
-explanation: Les $52$ cartes sont équiprobables. On obtient $\frac{4}{52} = \frac{1}{13}$ en simplifiant par $4$.
+type: expression
+text: 'On tire une carte au hasard dans un jeu de $52$ cartes contenant quatre rois. Quelle est la probabilité de tirer un roi ? Donner le résultat sous forme irréductible.'
+answer: '1/13'
+explanation: 'Les $52$ cartes sont équiprobables, et $4$ sont des rois. La probabilité vaut donc $\frac{4}{52} = \frac{1}{13}$.'

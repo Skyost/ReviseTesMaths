@@ -6,4 +6,4 @@ variables:
   c: a*randint(3, 9)-b
 text: Par la fonction $x\mapsto {{a}}x-{{b}}$, déterminer l'antécédent de ${{c}}$.
 answer: '{{(c+b)/a}}'
-explanation: On résout ${{a}}x-{{b}} = {{c}}$. On a ${{a}}x = {{c+b}}$, puis $x = {{(c+b)/a}}$. On vérifie que ${{a}}\times {{(c+b)/a}}-{{b}} = {{c}}$.
+explanation: 'On résout ${{a}}x - {{b}} = {{c}}$ : ${{a}}x = {{c+b}}$, donc $x = {{(c+b)/a}}$. L''antécédent de ${{c}}$ est donc ${{(c+b)/a}}$.'

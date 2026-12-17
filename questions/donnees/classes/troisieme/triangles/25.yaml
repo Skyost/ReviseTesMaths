@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Les côtés de deux triangles mesurent, en cm, $3$, $4$, $5$ pour le premier et $9$, $12$, $15$ pour le second. Donner le rapport d'agrandissement.
-answer: '3'
-explanation: On a $9\div 3 = 12\div 4 = 15\div 5 = 3$. Les trois longueurs ont donc été multipliées par $3$.
+variables:
+  k: 'randint(2, 5)'
+  t: 'choice([[3, 4, 5], [2, 3, 4], [5, 12, 13], [4, 5, 6]])'
+text: 'Les côtés de deux triangles mesurent, en cm, ${{t[0]}}$, ${{t[1]}}$ et ${{t[2]}}$ pour le premier, et ${{k * t[0]}}$, ${{k * t[1]}}$ et ${{k * t[2]}}$ pour le second. Donner le rapport d''agrandissement.'
+answer: '{{k}}'
+explanation: 'On a ${{k * t[0]}} \div {{t[0]}} = {{k * t[1]}} \div {{t[1]}} = {{k * t[2]}} \div {{t[2]}} = {{k}}$. Le rapport d''agrandissement vaut donc ${{k}}$.'

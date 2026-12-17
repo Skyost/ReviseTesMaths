@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On range $428$ livres dans des cartons pouvant contenir $18$ livres chacun. Combien de cartons faut-il prévoir au minimum ?
 answer: '24'
-explanation: On a $428 = 18\times 23+14$. On remplit $23$ cartons et il reste $14$ livres à ranger. Il faut donc prévoir $24$ cartons.
+explanation: 'On a $428 = 18 \times 23 + 14$ : on remplit $23$ cartons, et il reste $14$ livres. Il faut donc prévoir $23 + 1 = 24$ cartons.'

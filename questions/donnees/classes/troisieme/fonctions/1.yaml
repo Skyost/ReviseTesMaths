@@ -8,4 +8,4 @@ choices:
   - une infinité de nombres
 answers:
   - 1
-explanation: Un nombre pour lequel la fonction est définie a une seule image. Plusieurs nombres différents peuvent en revanche avoir la même image.
+explanation: 'Une fonction associe à chaque nombre pour lequel elle est définie un nombre unique, son image. En revanche, plusieurs nombres peuvent avoir la même image.'

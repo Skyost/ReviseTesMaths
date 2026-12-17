@@ -1,10 +1,12 @@
 category: quick
-type: choice
-text: Développer et réduire $2x(3x+1)-x$.
-choices:
-  - $6x^2+x$
-  - $6x^2+1$
-  - $6x+x$
-answers:
-  - 1
-explanation: On développe le produit, puis on réduit. On obtient $6x^2+2x-x = 6x^2+x$.
+type: expression
+form: developed
+variables:
+  k: 'randint(2, 5)'
+  a: 'randint(2, 5)'
+  b: 'randint(2, 6)'
+conditions:
+  - 'k * b > 1'
+text: 'Développer et réduire ${{k}}x({{a}}x + {{b}}) - x$.'
+answer: '{{k * a}}x^2 + {{k * b - 1}}x'
+explanation: 'On développe, puis on réduit : ${{k}}x({{a}}x + {{b}}) - x = {{k * a}}x^2 + {{k * b}}x - x = {{k * a}}x^2 + {{k * b - 1}}x$.'

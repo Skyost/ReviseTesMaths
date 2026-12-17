@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 3
-explanation: On a $39 = 3\times 13$ et $51 = 3\times 17$. Les nombres $29$ et $43$ ne sont divisibles ni par $2$, ni par $3$, ni par $5$. Comme ils sont inférieurs à $7^2$, cela suffit pour conclure.
+explanation: 'On a $39 = 3 \times 13$ et $51 = 3 \times 17$ : ils ne sont pas premiers. En revanche, $29$ et $43$ ne sont divisibles ni par $2$, ni par $3$, ni par $5$ ; comme ils sont inférieurs à $7^2 = 49$, ils sont premiers.'

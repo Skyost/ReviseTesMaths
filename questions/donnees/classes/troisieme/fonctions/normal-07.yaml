@@ -2,4 +2,4 @@ category: normal
 type: input
 text: La température en °C au bout de $t$ minutes est donnée par $T(t) = 80-3t$ pendant les vingt premières minutes. Au bout de combien de minutes atteint-elle $35$ °C ?
 answer: '15'
-explanation: On cherche un antécédent de $35$ par $T$. On a $80-3t = 35$, donc $-3t = -45$ et $t = 15$. Cette valeur appartient bien à la période étudiée.
+explanation: 'On cherche l''antécédent de $35$ par $T$ : $80 - 3t = 35$, donc $-3t = -45$ et $t = 15$. La température atteint donc $35$ °C au bout de $15$ minutes.'

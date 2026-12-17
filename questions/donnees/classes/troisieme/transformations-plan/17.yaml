@@ -5,4 +5,4 @@ associations:
   Symétrie axiale: Effet miroir
   Symétrie centrale: Demi-tour
   Translation: Glissement
-explanation: On peut réaliser la symétrie axiale par un pliage et la symétrie centrale par un demi-tour. Pour une translation, on fait glisser la figure sans la faire tourner.
+explanation: 'La symétrie axiale est un effet miroir (pliage), la symétrie centrale un demi-tour et la translation un glissement.'

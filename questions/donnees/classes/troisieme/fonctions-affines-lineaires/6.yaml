@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Quelle est l'ordonnée à l'origine de la droite représentant $g:x\mapsto 3x-7$ ?
-answer: '-7'
-explanation: On calcule l'image de $0$. On a $g(0) = 3\times 0-7 = -7$.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+text: 'Quelle est l''ordonnée à l''origine de la droite représentant $g : x \mapsto {{a}}x - {{b}}$ ?'
+answer: '-{{b}}'
+explanation: 'L''ordonnée à l''origine est l''image de $0$ : $g(0) = {{a}} \times 0 - {{b}} = -{{b}}$.'

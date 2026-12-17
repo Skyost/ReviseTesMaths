@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: On a $157 = 11\times 14+3$. Donner le quotient de la division euclidienne de $157$ par $11$.
-answer: '14'
-explanation: On a $157 = 11\times 14+3$ avec $0\le 3<11$. Le quotient est $14$ et le reste est $3$.
+variables:
+  d: 'randint(7, 15)'
+  q: 'randint(8, 20)'
+  r: 'randint(1, 6)'
+text: 'On a ${{d * q + r}} = {{d}} \times {{q}} + {{r}}$. Donner le quotient de la division euclidienne de ${{d * q + r}}$ par ${{d}}$.'
+answer: '{{q}}'
+explanation: 'On a ${{d * q + r}} = {{d}} \times {{q}} + {{r}}$, avec $0 \leq {{r}} < {{d}}$ : c''est la division euclidienne. Le quotient vaut donc ${{q}}$ (et le reste ${{r}}$).'

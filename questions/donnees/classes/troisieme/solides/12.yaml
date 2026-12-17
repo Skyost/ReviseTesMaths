@@ -8,4 +8,4 @@ choices:
   - base
 answers:
   - 1
-explanation: La section est la figure plane formée par les points qui appartiennent à la fois au solide et au plan.
+explanation: 'L''intersection d''un solide et d''un plan est une section : c''est une figure plane.'

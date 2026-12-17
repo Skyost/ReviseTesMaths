@@ -5,4 +5,4 @@ figure:
   file: antecedents.svg
   description: Sur la courbe, de gauche à droite, on relève les points de coordonnées (−5 ; 2), (−3 ; 0), (−2 ; −2), (0 ; 2), (2 ; 2), (4 ; 0) et (5 ; −2). Ils sont reliés par des segments.
 answer: '3'
-explanation: Les antécédents de $0$ sont les abscisses des points d'intersection de la courbe avec l'axe des abscisses. On en lit trois, $-3$, $-1$ et $4$.
+explanation: 'Les antécédents de $0$ sont les abscisses des points où la courbe coupe l''axe des abscisses. On en lit trois : $-3$, $-1$ et $4$.'

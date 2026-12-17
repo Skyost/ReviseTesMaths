@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: L'étendue des températures relevées est de $18$ °C et la température maximale est de $12$ °C. Quelle est la température minimale en °C ?
-answer: '-6'
-explanation: L'étendue est la différence entre le maximum et le minimum. Le minimum est donc égal à $12-18 = -6$ °C.
+variables:
+  m: 'randint(5, 20)'
+  w: 'randint(15, 30)'
+text: 'L''étendue des températures relevées vaut ${{w}}$ °C et la température maximale ${{m}}$ °C. Quelle est la température minimale, en °C ?'
+answer: '{{m - w}}'
+explanation: 'L''étendue vaut maximum moins minimum. Le minimum vaut donc ${{m}} - {{w}} = {{m - w}}$ °C.'

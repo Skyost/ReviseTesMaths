@@ -7,4 +7,4 @@ choices:
   - $30\pi$
 answers:
   - 1
-explanation: Le rayon vaut $6\div 2 = 3$ cm. Le volume est donc $\mathcal{V} = \pi \times 3^2\times 5 = 45\pi$ cm³.
+explanation: 'Le rayon vaut $6 \div 2 = 3$ cm. Alors : $\mathcal{V} = \pi \times 3^2 \times 5 = 45\pi$ cm³.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de produits obtient-on en appliquant la double distributivité à $(a+b)(c+d)$ avant réduction ?
 answer: '4'
-explanation: Chaque terme du premier facteur multiplie les deux termes du second. On obtient $ac+ad+bc+bd$.
+explanation: 'Chaque terme du premier facteur multiplie chaque terme du second : $(a + b)(c + d) = ac + ad + bc + bd$. On obtient donc $4$ produits.'

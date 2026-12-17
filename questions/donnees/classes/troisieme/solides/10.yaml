@@ -4,4 +4,4 @@ variables:
   a: randint(2, 5)
 text: Par combien le volume d'un cube est-il multiplié si on multiplie son arête par ${{a}}$ ?
 answer: '{{a*a*a}}'
-explanation: Le volume d'un cube est le cube de la longueur d'une arête. Il est donc multiplié par ${{a}}^3 = {{a*a*a}}$.
+explanation: 'Si l''arête est multipliée par ${{a}}$, le volume est multiplié par ${{a}} \times {{a}} \times {{a}} = {{a*a*a}}$.'

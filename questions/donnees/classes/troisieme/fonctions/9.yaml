@@ -4,4 +4,4 @@ variables:
   a: randint(2, 8)
 text: Soit $g:x\mapsto x^2-1$. Calculer $g(-{{a}})$.
 answer: '{{a*a-1}}'
-explanation: On remplace $x$ par $-{{a}}$. On obtient $g(-{{a}}) = (-{{a}})^2-1 = {{a*a}}-1 = {{a*a-1}}$.
+explanation: 'On remplace $x$ par $-{{a}}$, sans oublier les parenthèses : $g(-{{a}}) = (-{{a}})^2 - 1 = {{a*a}} - 1 = {{a*a-1}}$.'

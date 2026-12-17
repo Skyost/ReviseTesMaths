@@ -7,4 +7,4 @@ choices:
   - Par des arcs de cercle
 answers:
   - 1
-explanation: On utilise des pointillés pour les arêtes masquées par les faces visibles du solide. On trace les autres en traits pleins.
+explanation: 'En perspective cavalière, les arêtes cachées sont tracées en pointillés, et les arêtes visibles en traits pleins.'

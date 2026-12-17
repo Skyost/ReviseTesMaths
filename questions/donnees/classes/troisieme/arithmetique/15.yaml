@@ -8,4 +8,4 @@ choices:
   - quatre
 answers:
   - 1
-explanation: Ces diviseurs sont $1$ et le nombre lui-même. Le nombre $1$ n'est donc pas premier car il n'a qu'un seul diviseur positif.
+explanation: 'Un nombre premier admet exactement deux diviseurs positifs : $1$ et lui-même. (Le nombre $1$ n''est donc pas premier.)'

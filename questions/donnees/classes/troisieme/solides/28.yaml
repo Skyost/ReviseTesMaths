@@ -7,4 +7,4 @@ choices:
   - Sur l'équateur
 answers:
   - 1
-explanation: L'indication $20^\circ$ S est la latitude. La lettre S signifie que le point se trouve au sud de l'équateur.
+explanation: 'La latitude $20^\circ$ S indique que le point est au sud de l''équateur : il est donc dans l''hémisphère Sud.'

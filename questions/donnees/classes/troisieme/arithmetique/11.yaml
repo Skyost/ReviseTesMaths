@@ -4,4 +4,4 @@ variables:
   a: randint(42, 48)
 text: Quel est le reste de la division euclidienne de ${{a}}$ par $10$ ?
 answer: '{{a-40}}'
-explanation: On a ${{a}} = 10\times 4+{{a-40}}$. Le reste de la division par $10$ est le chiffre des unités du dividende.
+explanation: 'On a ${{a}} = 10 \times 4 + {{a-40}}$, avec $0 \leq {{a-40}} < 10$. Le reste vaut donc ${{a-40}}$ : c''est le chiffre des unités.'

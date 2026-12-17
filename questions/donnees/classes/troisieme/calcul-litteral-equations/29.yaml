@@ -1,10 +1,7 @@
 category: quick
-type: choice
-text: Donner la solution positive de $x^2 = 7$.
-choices:
-  - $\sqrt{7}$
-  - $\frac{7}{2}$
-  - $49$
-answers:
-  - 1
-explanation: L'équation admet les deux solutions $-\sqrt{7}$ et $\sqrt{7}$. On demande la solution positive.
+type: expression
+variables:
+  a: 'choice([2, 3, 5, 6, 7, 10, 11, 13])'
+text: 'Donner la solution positive de $x^2 = {{a}}$.'
+answer: '√{{a}}'
+explanation: 'Comme ${{a}} > 0$, l''équation admet deux solutions : $\sqrt{ {{a}} }$ et $-\sqrt{ {{a}} }$. La solution positive est donc $\sqrt{ {{a}} }$.'

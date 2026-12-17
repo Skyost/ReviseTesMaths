@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une homothétie de rapport $-3$ réduit les longueurs.
 answer: false
-explanation: Le signe donne la position de l'image par rapport au centre. Les longueurs sont multipliées par $3$.
+explanation: 'Une homothétie de rapport $-3$ multiplie les longueurs par $3$ : c''est un agrandissement. L''affirmation est donc fausse.'

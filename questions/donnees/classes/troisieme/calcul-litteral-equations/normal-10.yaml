@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On note $x$ le nombre choisi. On cherche à résoudre $x^2 = 3x$, soit $x^2-3x = 0$. On a $x(x-3) = 0$. Les solutions sont donc $0$ et $3$.
+explanation: 'On note $x$ le nombre choisi : $x^2 = 3x$, soit $x^2 - 3x = 0$, c''est-à-dire $x(x - 3) = 0$. Donc $x = 0$ ou $x = 3$ : les nombres cherchés sont $0$ et $3$.'

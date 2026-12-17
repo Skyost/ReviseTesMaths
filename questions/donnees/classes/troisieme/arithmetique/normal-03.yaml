@@ -7,4 +7,4 @@ choices:
   - $2^2\times 3\times 5^2\times 7$
 answers:
   - 1
-explanation: On a $1\,260 = 126\times 10$. Or $126 = 2\times 3^2\times 7$ et $10 = 2\times 5$. Donc $1\,260 = 2^2\times 3^2\times 5\times 7$.
+explanation: 'On a $1\,260 = 126 \times 10$, avec $126 = 2 \times 3^2 \times 7$ et $10 = 2 \times 5$. Donc $1\,260 = 2^2 \times 3^2 \times 5 \times 7$.'

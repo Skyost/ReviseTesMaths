@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si une somme de deux nombres est nulle, alors l'un de ces nombres est nul.
 answer: false
-explanation: Par exemple, $2+(-2) = 0$.
+explanation: 'Un contre-exemple suffit : $2 + (-2) = 0$, alors qu''aucun des deux nombres n''est nul. L''affirmation est donc fausse.'

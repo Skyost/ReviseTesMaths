@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $3+4>6$ et $5+5>8$. En revanche, $2+4 = 6$ donnerait un triangle aplati et $3+7<11$ ne permet pas de construire un triangle.
+explanation: 'On compare le plus grand côté à la somme des deux autres : $6 < 3 + 4$ et $8 < 5 + 5$ conviennent. En revanche, $6 = 2 + 4$ donne un triangle aplati, et $11 > 3 + 7$.'

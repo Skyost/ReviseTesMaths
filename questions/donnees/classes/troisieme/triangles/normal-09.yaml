@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un triangle de base $12$ cm et de hauteur correspondante $5$ cm est réduit dans le rapport $0{,}6$. Calculer l'aire du triangle obtenu en cm².
 answer: 10,8
-explanation: L'aire initiale vaut $12\times 5\div 2 = 30$ cm². La base et la hauteur sont multipliées par $0{,}6$. L'aire devient donc $30\times 0{,}6^2 = 10{,}8$ cm².
+explanation: 'L''aire initiale vaut $\frac{12 \times 5}{2} = 30$ cm². Les aires sont multipliées par $0{,}6^2 = 0{,}36$ : $30 \times 0{,}36 = 10{,}8$ cm².'

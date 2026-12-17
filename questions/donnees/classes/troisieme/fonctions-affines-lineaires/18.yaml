@@ -5,4 +5,4 @@ variables:
   b: randint(2, 9)
 text: Sur une droite de coefficient directeur ${{a}}$, l'abscisse augmente de ${{b}}$. De combien l'ordonnée augmente-t-elle ?
 answer: '{{a*b}}'
-explanation: Quand l'abscisse augmente d'une unité, l'ordonnée augmente de ${{a}}$. Pour ${{b}}$ unités, l'augmentation est donc de ${{b}}\times {{a}} = {{a*b}}$.
+explanation: 'Quand l''abscisse augmente de $1$, l''ordonnée augmente de ${{a}}$. Pour ${{b}}$ unités, elle augmente donc de ${{b}} \times {{a}} = {{a*b}}$.'

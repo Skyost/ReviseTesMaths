@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Tout nombre entier non nul est un diviseur de $0$.
 answer: true
-explanation: Pour tout entier non nul $n$, on a $0 = n\times 0$. Le quotient de $0$ par $n$ est donc entier.
+explanation: 'Pour tout entier non nul $n$, $0 = n \times 0$ : le quotient de $0$ par $n$ est entier. Donc $n$ divise $0$ : l''affirmation est vraie.'

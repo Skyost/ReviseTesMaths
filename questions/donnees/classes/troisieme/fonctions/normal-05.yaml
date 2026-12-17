@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: L'ordonnée d'un point de l'axe des abscisses vaut $0$. On résout $(x+2)(x-5) = 0$. Les solutions sont $-2$ et $5$.
+explanation: 'Les points de l''axe des abscisses ont pour ordonnée $0$ : on résout $(x + 2)(x - 5) = 0$. Un produit est nul si et seulement si l''un de ses facteurs est nul : $x = -2$ ou $x = 5$. Les points sont donc $(-2;0)$ et $(5;0)$.'

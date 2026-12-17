@@ -7,4 +7,4 @@ choices:
   - $[AB]$
 answers:
   - 1
-explanation: Les côtés de l'angle en $C$ sont portés par $(CA)$ et $(CB)$. Comme $[CB]$ est l'hypoténuse, il reste $[AC]$.
+explanation: 'Les côtés de l''angle en $C$ sont $[CA]$ et $[CB]$. Or, $[CB]$ est l''hypoténuse : le côté adjacent est donc $[AC]$.'

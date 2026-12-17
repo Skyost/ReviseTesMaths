@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Un sac contient trois jetons verts et deux jetons rouges. On tire deux jetons au hasard, successivement et sans remise. Quelle est la probabilité d'obtenir deux jetons verts ?
-choices:
-  - $\frac{3}{10}$
-  - $\frac{9}{25}$
-  - $\frac{2}{5}$
-answers:
-  - 1
-explanation: La probabilité d'obtenir un premier jeton vert vaut $\frac{3}{5}$. Il reste alors deux jetons verts parmi quatre jetons. La probabilité cherchée est $\frac{3}{5}\times \frac{2}{4} = \frac{3}{10}$.
+type: expression
+text: 'Un sac contient trois jetons verts et deux jetons rouges. On tire deux jetons au hasard, successivement et sans remise. Quelle est la probabilité d''obtenir deux jetons verts ? Donner le résultat sous forme irréductible.'
+answer: '3/10'
+explanation: 'La probabilité de tirer d''abord un jeton vert vaut $\frac{3}{5}$. Il reste alors $2$ jetons verts sur $4$. Alors : $\frac{3}{5} \times \frac{2}{4} = \frac{6}{20} = \frac{3}{10}$.'

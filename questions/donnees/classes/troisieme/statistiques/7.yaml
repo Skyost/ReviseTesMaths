@@ -1,5 +1,12 @@
 category: quick
 type: input
-text: Calculer la moyenne de $-4$, $-2$, $3$ et $7$.
-answer: '1'
-explanation: On a $-4-2+3+7 = 4$. En divisant par l'effectif total, on obtient $4\div 4 = 1$.
+variables:
+  a: 'randint(1, 6)'
+  b: 'randint(1, 4)'
+  c: 'randint(2, 6)'
+  d: 'randint(6, 12)'
+conditions:
+  - '(c + d - a - b) % 4 == 0'
+text: 'Calculer la moyenne de $-{{a}}$, $-{{b}}$, ${{c}}$ et ${{d}}$.'
+answer: '{{(c + d - a - b) / 4}}'
+explanation: 'La somme vaut $-{{a}} - {{b}} + {{c}} + {{d}} = {{c + d - a - b}}$, et il y a $4$ valeurs. La moyenne vaut donc ${{c + d - a - b}} \div 4 = {{(c + d - a - b) / 4}}$.'

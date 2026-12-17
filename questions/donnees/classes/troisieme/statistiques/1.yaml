@@ -7,4 +7,4 @@ choices:
   - La somme des temps de trajet
 answers:
   - 1
-explanation: Chaque collégien fournit une durée. L'effectif total compte l'ensemble des collégiens ayant répondu à l'enquête.
+explanation: 'Chaque collégien interrogé fournit une durée : l''effectif total est donc le nombre de collégiens interrogés.'

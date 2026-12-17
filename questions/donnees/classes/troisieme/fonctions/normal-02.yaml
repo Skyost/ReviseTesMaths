@@ -6,4 +6,4 @@ variables:
   c: a+b*randint(2, 5)
 text: Soit $g:x\mapsto {{a}}-{{b}}x$. Déterminer l'antécédent de ${{c}}$ par $g$.
 answer: '{{-(c-a)/b}}'
-explanation: On cherche $x$ tel que ${{a}}-{{b}}x = {{c}}$. On obtient $-{{b}}x = {{c-a}}$, donc $x = -{{(c-a)/b}}$. On vérifie que $g(-{{(c-a)/b}}) = {{c}}$.
+explanation: 'On résout ${{a}} - {{b}}x = {{c}}$ : $-{{b}}x = {{c-a}}$, donc $x = -{{(c-a)/b}}$. L''antécédent de ${{c}}$ est donc $-{{(c-a)/b}}$.'

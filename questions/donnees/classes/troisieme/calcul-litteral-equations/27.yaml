@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de solutions l'équation $x^2 = -4$ admet-elle ?
 answer: '0'
-explanation: Le carré d'un nombre réel est toujours positif ou nul. Il ne peut donc pas valoir $-4$.
+explanation: 'Un carré est toujours positif ou nul : il ne peut pas valoir $-4$. L''équation n''admet donc aucune solution.'

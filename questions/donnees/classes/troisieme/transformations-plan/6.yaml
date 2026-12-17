@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La symétrie centrale de centre $O$ transforme toujours une droite en une droite perpendiculaire.
 answer: false
-explanation: L'image d'une droite est une droite parallèle à celle-ci, éventuellement confondue avec elle.
+explanation: 'Par une symétrie centrale, l''image d''une droite lui est parallèle (ou confondue avec elle). L''affirmation est donc fausse.'

@@ -9,4 +9,4 @@ choices:
   - ${{a}}\div 4$
 answers:
   - 1
-explanation: Le carré de la longueur du côté est égal à ${{a}}$. On cherche la valeur positive de cette longueur. On obtient donc $\sqrt{ {{a}} }$ cm.
+explanation: 'Le carré du côté vaut ${{a}}$, et une longueur est positive : le côté mesure donc $\sqrt{ {{a}} }$ cm.'

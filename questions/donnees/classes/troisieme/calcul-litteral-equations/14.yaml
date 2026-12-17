@@ -1,10 +1,10 @@
 category: quick
-type: choice
-text: Factoriser $12x+18$ par $6$.
-choices:
-  - $6(2x+3)$
-  - $6(2x+18)$
-  - $6(12x+3)$
-answers:
-  - 1
-explanation: On écrit $12x = 6\times 2x$ et $18 = 6\times 3$. On peut donc mettre $6$ en facteur.
+type: expression
+form: factored
+variables:
+  k: 'randint(2, 9)'
+  a: 'randint(2, 5)'
+  b: 'randint(1, 7)'
+text: 'Factoriser ${{k * a}}x + {{k * b}}$ par ${{k}}$.'
+answer: '{{k}}({{a}}x + {{b}})'
+explanation: 'On écrit ${{k * a}}x = {{k}} \times {{a}}x$ et ${{k * b}} = {{k}} \times {{b}}$. Donc ${{k * a}}x + {{k * b}} = {{k}}({{a}}x + {{b}})$.'

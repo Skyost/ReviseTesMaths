@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Dans un arbre de probabilités, que vaut la somme des probabilités inscrites sur les branches issues d'un même nœud ?
 answer: '1'
-explanation: À partir d'un même nœud, on envisage toutes les possibilités pour l'étape suivante. Une seule d'entre elles se réalise.
+explanation: 'Les branches issues d''un même nœud décrivent toutes les possibilités de l''étape suivante : la somme de leurs probabilités vaut donc $1$.'

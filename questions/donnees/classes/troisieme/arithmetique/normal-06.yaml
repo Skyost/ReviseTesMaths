@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un fleuriste dispose de $84$ roses et de $126$ tulipes. Il veut confectionner le plus grand nombre possible de bouquets identiques en utilisant toutes ses fleurs. Combien de bouquets peut-il réaliser ?
 answer: '42'
-explanation: Le nombre de bouquets doit diviser $84$ et $126$. On a $84 = 2^2\times 3\times 7$ et $126 = 2\times 3^2\times 7$. Leur plus grand diviseur commun vaut $2\times 3\times 7 = 42$.
+explanation: 'Le nombre de bouquets doit diviser $84$ et $126$. Or, $84 = 2^2 \times 3 \times 7$ et $126 = 2 \times 3^2 \times 7$ : leur plus grand diviseur commun vaut $2 \times 3 \times 7 = 42$. Il peut donc réaliser $42$ bouquets.'

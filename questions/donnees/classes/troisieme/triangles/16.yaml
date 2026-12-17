@@ -7,4 +7,4 @@ choices:
   - Nécessairement rectangles
 answers:
   - 1
-explanation: En superposant les triangles, les sommets, les côtés et les angles correspondants coïncident. On parle de triangles égaux.
+explanation: 'Deux triangles superposables (éventuellement après retournement) sont des triangles égaux.'

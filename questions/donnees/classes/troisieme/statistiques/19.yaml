@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Effectif | 3 | 12 | 1 |
 answer: '11'
-explanation: On lit les valeurs extrêmes sur la première ligne du tableau. On calcule $25-14 = 11$.
+explanation: 'Les valeurs extrêmes sont $14$ et $25$. L''étendue vaut donc $25 - 14 = 11$.'

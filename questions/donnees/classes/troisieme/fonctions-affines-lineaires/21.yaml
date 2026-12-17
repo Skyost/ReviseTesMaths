@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Soit $f$ une fonction linéaire telle que $f(1) = -8$. Donner son coefficient directeur.
 answer: '-8'
-explanation: Si $f(x) = ax$, alors $f(1) = a\times 1 = a$. On en déduit que $a = -8$.
+explanation: 'Si $f(x) = ax$, alors $f(1) = a$. Le coefficient vaut donc $-8$.'

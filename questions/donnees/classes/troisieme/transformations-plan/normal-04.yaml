@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une rosace comporte $12$ pétales identiques régulièrement répartis autour de son centre. Quel est le plus petit angle strictement positif, en degrés, d'une rotation qui envoie un pétale sur le suivant ?
 answer: '30'
-explanation: Le tour complet correspond à $360^\circ$. Les douze angles sont égaux, donc chaque angle mesure $360^\circ \div 12 = 30^\circ$.
+explanation: 'Le tour complet mesure $360^\circ$, partagé en $12$ angles égaux : $360^\circ \div 12 = 30^\circ$.'

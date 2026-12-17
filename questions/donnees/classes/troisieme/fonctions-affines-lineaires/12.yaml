@@ -4,4 +4,4 @@ variables:
   a: randint(1, 7)
 text: Soit $g:x\mapsto -2x+5$. Calculer $g(-{{a}})$.
 answer: '{{2*a+5}}'
-explanation: On calcule $g(-{{a}}) = -2\times (-{{a}})+5 = {{2*a}}+5 = {{2*a+5}}$.
+explanation: 'On remplace $x$ par $-{{a}}$ : $g(-{{a}}) = -2 \times (-{{a}}) + 5 = {{2*a}} + 5 = {{2*a+5}}$.'

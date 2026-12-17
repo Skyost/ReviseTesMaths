@@ -7,4 +7,4 @@ choices:
   - $\frac{ST}{RS}$
 answers:
   - 1
-explanation: L'angle considéré a pour sommet $R$. Le côté opposé est $[ST]$ et l'hypoténuse est $[RT]$.
+explanation: 'Dans le triangle $RST$ rectangle en $S$, le côté opposé à l''angle en $R$ est $[ST]$ et l''hypoténuse est $[RT]$. Donc $\sin(\widehat{SRT}) = \frac{ST}{RT}$.'

@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Les deux séries ont pour somme $50$ et pour effectif $5$. Leur moyenne est donc $10$. La valeur centrale est $10$ dans les deux séries. Les étendues valent $4$ pour Léa et $16$ pour Noé.
+explanation: 'Les deux séries ont pour somme $50$ et pour effectif $5$ : leur moyenne vaut $10$. Leur valeur centrale vaut aussi $10$. En revanche, les étendues valent $4$ et $16$.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On coupe un cône de révolution à mi-hauteur, parallèlement à sa base de rayon $8$ cm. Quel est le rayon de la section en cm ?
-answer: '4'
-explanation: La distance du sommet au plan de section vaut la moitié de la hauteur. Le rapport de réduction est $\frac{1}{2}$. Le rayon du disque obtenu vaut donc $8\div 2 = 4$ cm.
+variables:
+  r: 'randint(3, 15)'
+text: 'On coupe un cône de révolution à mi-hauteur, parallèlement à sa base de rayon ${{r}}$ cm. Quel est le rayon de la section, en cm ?'
+answer: '{{r / 2}}'
+explanation: 'La section est une réduction de la base de rapport $\frac{1}{2}$. Son rayon vaut donc ${{r}} \div 2 = {{r / 2}}$ cm.'

@@ -7,4 +7,4 @@ choices:
   - Oui, car il n'est divisible ni par $3$, ni par $5$.
 answers:
   - 1
-explanation: On a $13\times 17 = 221$. Le nombre $221$ possède donc d'autres diviseurs que $1$ et lui-même.
+explanation: 'On a $221 = 13 \times 17$ : il admet d''autres diviseurs que $1$ et lui-même. Il n''est donc pas premier.'

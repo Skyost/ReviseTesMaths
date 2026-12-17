@@ -4,4 +4,4 @@ variables:
   a: randint(25, 55)
 text: Deux angles d'un triangle mesurent ${{a}}^\circ$ et $65^\circ$. Calculer la mesure du troisième angle en degrés.
 answer: '{{115-a}}'
-explanation: La somme des mesures des trois angles vaut $180^\circ$. On calcule $180^\circ -65^\circ -{{a}}^\circ  = 115^\circ -{{a}}^\circ  = {{115-a}}^\circ$.
+explanation: 'La somme des angles vaut $180^\circ$ : le troisième angle mesure $180^\circ - 65^\circ - {{a}}^\circ = {{115-a}}^\circ$.'

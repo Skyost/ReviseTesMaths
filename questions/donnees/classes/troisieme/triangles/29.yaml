@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On agrandit un triangle de périmètre $18$ cm dans le rapport $1{,}5$. Donner le nouveau périmètre en cm.
-answer: '27'
-explanation: Le périmètre est multiplié par le même nombre que les longueurs des côtés. On obtient $18\times 1{,}5 = 27$ cm.
+variables:
+  p: '2 * randint(5, 20)'
+  r: 'choice([1.5, 2, 2.5, 3])'
+text: 'On agrandit un triangle de périmètre ${{p}}$ cm dans le rapport ${{r}}$. Donner le nouveau périmètre, en cm.'
+answer: '{{p * r}}'
+explanation: 'Le périmètre est multiplié par le rapport, comme toutes les longueurs : ${{p}} \times {{r}} = {{p * r}}$ cm.'

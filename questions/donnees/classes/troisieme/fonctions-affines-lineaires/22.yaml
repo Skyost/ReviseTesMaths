@@ -6,4 +6,4 @@ variables:
   c: randint(2, 10, [a])
 text: Une fonction linéaire $g$ vérifie $g({{a}}) = {{b}}$. Calculer $g({{c}})$.
 answer: '{{b/a*c}}'
-explanation: Comme $g$ est linéaire, on a $g(x) = ax$ avec $a = {{b}}\div {{a}} = {{b/a}}$. On obtient $g({{c}}) = {{b/a}}\times {{c}} = {{b/a*c}}$.
+explanation: 'Comme $g$ est linéaire, $g(x) = ax$ avec $a = {{b}} \div {{a}} = {{b/a}}$. Alors : $g({{c}}) = {{b/a}} \times {{c}} = {{b/a*c}}$.'

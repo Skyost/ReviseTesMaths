@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Toute fonction affine est une fonction linéaire.
 answer: false
-explanation: La fonction $x\mapsto x+1$ est affine. L'image de $0$ est $1$, donc elle n'est pas linéaire.
+explanation: 'Un contre-exemple suffit : $x \mapsto x + 1$ est affine, mais l''image de $0$ vaut $1$ : elle n''est pas linéaire. L''affirmation est donc fausse.'

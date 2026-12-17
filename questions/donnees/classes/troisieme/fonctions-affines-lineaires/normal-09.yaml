@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Le volume d'eau en litres restant dans une cuve après $t$ minutes est donné par $V(t) = 450-15t$ jusqu'à ce qu'elle soit vide. Au bout de combien de minutes restera-t-il un tiers du volume initial ?
 answer: '20'
-explanation: Le volume initial est $V(0) = 450$ L. Son tiers vaut $150$ L. On résout $450-15t = 150$, d'où $t = 300\div 15 = 20$ min.
+explanation: 'Le volume initial vaut $V(0) = 450$ L, dont le tiers vaut $150$ L. On résout $450 - 15t = 150$ : $15t = 300$, donc $t = 20$. Il restera un tiers du volume au bout de $20$ minutes.'

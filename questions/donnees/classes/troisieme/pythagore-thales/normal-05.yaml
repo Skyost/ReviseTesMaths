@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans le triangle $ABC$ rectangle en $A$, on a $AB = 9$ cm et $AC = 12$ cm. On place $M$ sur $[AB]$ tel que $AM = 6$ cm. La parallèle à $(BC)$ passant par $M$ coupe $[AC]$ en $N$. Calculer $MN$ en cm.
 answer: '10'
-explanation: D'après le théorème de Pythagore, $BC = \sqrt{9^2+12^2} = 15$ cm. D'après le théorème de Thalès, $\frac{MN}{BC} = \frac{AM}{AB} = \frac{6}{9}$. On obtient $MN = 10$ cm.
+explanation: 'D''après le théorème de Pythagore, $BC = \sqrt{9^2 + 12^2} = \sqrt{225} = 15$ cm. D''après le théorème de Thalès : $\frac{MN}{BC} = \frac{AM}{AB} = \frac{6}{9}$. Donc $MN = \frac{6 \times 15}{9} = 10$ cm.'

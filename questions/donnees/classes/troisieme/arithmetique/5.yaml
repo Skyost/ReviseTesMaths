@@ -7,4 +7,4 @@ choices:
   - Il se termine par $0$ ou $9$.
 answers:
   - 1
-explanation: Par exemple, pour $2\,367$, on a $2+3+6+7 = 18$. Comme $18$ est divisible par $9$, $2\,367$ l'est également.
+explanation: 'Un entier est divisible par $9$ si la somme de ses chiffres l''est. Par exemple, pour $2\,367$ : $2 + 3 + 6 + 7 = 18$, qui est divisible par $9$. Donc $2\,367$ l''est aussi.'

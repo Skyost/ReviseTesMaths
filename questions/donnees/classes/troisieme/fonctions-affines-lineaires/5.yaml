@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Donner le coefficient directeur de la fonction $f:x\mapsto -4x+8$.
-answer: '-4'
-explanation: Dans $-4x+8$, le nombre qui multiplie $x$ est $-4$. Le nombre $8$ est l'ordonnée à l'origine.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+text: 'Donner le coefficient directeur de la fonction $f : x \mapsto -{{a}}x + {{b}}$.'
+answer: '-{{a}}'
+explanation: 'Dans $-{{a}}x + {{b}}$, le nombre qui multiplie $x$ est $-{{a}}$ : c''est le coefficient directeur. (Le nombre ${{b}}$ est l''ordonnée à l''origine.)'

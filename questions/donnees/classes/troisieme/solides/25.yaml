@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Une latitude se mesure de $0^\circ$ à $90^\circ$ vers le nord ou le sud. La mesure $120^\circ$ est trop grande et la lettre E caractérise une longitude.
+explanation: 'Une latitude se mesure de $0^\circ$ à $90^\circ$, vers le nord ou le sud : $45^\circ$ N et $80^\circ$ S conviennent. En revanche, $120^\circ > 90^\circ$, et E indique une longitude.'

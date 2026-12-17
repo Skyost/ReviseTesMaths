@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{5}$
 answers:
   - 1
-explanation: La boule a été remise dans l'urne. Il y a donc de nouveau deux boules rouges parmi les cinq boules avant le deuxième tirage.
+explanation: 'La boule a été remise : l''urne contient de nouveau $2$ boules rouges sur $5$. La probabilité vaut donc $\frac{2}{5}$.'

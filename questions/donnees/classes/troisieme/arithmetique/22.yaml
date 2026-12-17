@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On a $60 = 2^2\times 3\times 5$. Quel est l'exposant de $2$ dans la décomposition de $120$ en produit de facteurs premiers ?
 answer: '3'
-explanation: On a $120 = 2\times 60 = 2\times 2^2\times 3\times 5 = 2^3\times 3\times 5$. L'exposant de $2$ augmente donc d'une unité.
+explanation: 'On a $120 = 2 \times 60 = 2 \times 2^2 \times 3 \times 5 = 2^3 \times 3 \times 5$. L''exposant de $2$ vaut donc $3$.'

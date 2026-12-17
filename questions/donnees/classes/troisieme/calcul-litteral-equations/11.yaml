@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour tout nombre $x$, $(x+7)(x-7) = x^2-49$.
 answer: true
-explanation: On reconnaît une identité remarquable. On a $(x+7)(x-7) = x^2-7^2 = x^2-49$.
+explanation: 'On reconnaît l''identité remarquable $(a + b)(a - b) = a^2 - b^2$ : $(x + 7)(x - 7) = x^2 - 7^2 = x^2 - 49$. L''affirmation est donc vraie.'

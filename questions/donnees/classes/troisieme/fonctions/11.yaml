@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On cherche les solutions de $x^2 = 16$. On a $4^2 = 16$ et $(-4)^2 = 16$. Les antécédents de $16$ sont donc $4$ et $-4$.
+explanation: 'On résout $x^2 = 16$ : on a $4^2 = 16$ et $(-4)^2 = 16$. Les antécédents de $16$ sont donc $4$ et $-4$.'

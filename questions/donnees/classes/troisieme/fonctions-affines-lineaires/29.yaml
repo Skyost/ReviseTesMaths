@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La droite représentant la fonction $x\mapsto -2x+4$ passe par l'origine du repère.
 answer: false
-explanation: L'image de $0$ est $4$. La droite passe donc par le point de coordonnées $(0;4)$.
+explanation: 'L''image de $0$ vaut $-2 \times 0 + 4 = 4 \neq 0$ : la droite passe par $(0;4)$, et non par l''origine. L''affirmation est donc fausse.'

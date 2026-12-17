@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un nombre peut avoir plusieurs antécédents par une fonction.
 answer: true
-explanation: Par exemple, pour la fonction qui à $x$ associe $x^2$, le nombre $9$ a deux antécédents, $3$ et $-3$.
+explanation: 'Par exemple, pour la fonction $x \mapsto x^2$, le nombre $9$ a deux antécédents : $3$ et $-3$. L''affirmation est donc vraie.'

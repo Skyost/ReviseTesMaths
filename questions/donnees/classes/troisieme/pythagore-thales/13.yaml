@@ -7,4 +7,4 @@ choices:
   - $2a$
 answers:
   - 1
-explanation: D'après le théorème de Pythagore, on obtient la somme des carrés des deux longueurs, soit $a^2+a^2 = 2a^2$.
+explanation: 'D''après le théorème de Pythagore, le carré de l''hypoténuse vaut $a^2 + a^2 = 2a^2$.'

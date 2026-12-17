@@ -8,4 +8,4 @@ choices:
   - une boule
 answers:
   - 1
-explanation: La sphère est une surface. Ses points situés dans le plan forment un cercle. La section de la boule correspondante serait un disque.
+explanation: 'La sphère est une surface : sa section par un plan est un cercle. (Celle de la boule serait un disque.)'

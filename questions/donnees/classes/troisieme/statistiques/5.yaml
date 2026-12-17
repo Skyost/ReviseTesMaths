@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une valeur qui a le plus grand effectif a nécessairement une fréquence supérieure à $50$ %.
 answer: false
-explanation: Avec les effectifs $4$, $3$ et $3$, la fréquence la plus élevée est de $40$ %.
+explanation: 'Un contre-exemple suffit : avec les effectifs $4$, $3$ et $3$, la fréquence la plus élevée vaut $\frac{4}{10} = 40$ %. L''affirmation est donc fausse.'

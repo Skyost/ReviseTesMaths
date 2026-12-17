@@ -7,4 +7,4 @@ choices:
   - La distance au méridien de Greenwich
 answers:
   - 1
-explanation: Un parallèle rassemble les points qui ont la même latitude. La longitude peut varier lorsqu'on se déplace le long de ce parallèle.
+explanation: 'Un parallèle rassemble les points de même latitude : c''est donc la latitude qui est commune.'

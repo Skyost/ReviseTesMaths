@@ -8,4 +8,4 @@ choices:
   - fréquence
 answers:
   - 1
-explanation: Multiplier une valeur par son effectif revient à la compter autant de fois qu'elle apparaît. On retrouve ainsi la somme de toutes les valeurs avant de diviser.
+explanation: 'Multiplier chaque valeur par son effectif revient à la compter autant de fois qu''elle apparaît. En divisant par l''effectif total, on obtient la moyenne pondérée.'

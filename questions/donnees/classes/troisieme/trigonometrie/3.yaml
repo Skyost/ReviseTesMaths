@@ -8,4 +8,4 @@ choices:
   - carré
 answers:
   - 1
-explanation: Pour le cosinus, on utilise le côté adjacent et l'hypoténuse. Pour le sinus, on remplace le côté adjacent par le côté opposé.
+explanation: 'Le rapport $\frac{\text{côté adjacent}}{\text{hypoténuse}}$ est le cosinus de l''angle.'

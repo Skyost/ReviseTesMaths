@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une échelle de $4$ m est posée contre un mur vertical. Son pied est à $1{,}2$ m du mur. Quel angle en degrés fait-elle avec le sol horizontal ? Arrondir au degré près.
 answer: '73'
-explanation: Si $\alpha$ est l'angle cherché, on a $\cos(\alpha) = \frac{1{,}2}{4} = 0{,}3$. Donc $\alpha = \arccos(0{,}3)\approx 73^\circ$.
+explanation: 'On note $\alpha$ l''angle cherché. L''échelle est l''hypoténuse, et la distance au mur le côté adjacent : $\cos(\alpha) = \frac{1{,}2}{4} = 0{,}3$. Donc $\alpha = \arccos(0{,}3) \approx 73^\circ$.'

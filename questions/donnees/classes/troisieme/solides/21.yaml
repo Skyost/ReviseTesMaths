@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Tous les cercles tracés sur une sphère ont le même rayon.
 answer: false
-explanation: Un plan passant par le centre donne un cercle de rayon maximal.
+explanation: 'Un plan passant par le centre donne un grand cercle, de rayon maximal ; les autres plans donnent des cercles plus petits. L''affirmation est donc fausse.'

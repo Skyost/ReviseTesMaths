@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On considère le point $A(-4;7)$ dans un repère. Donner son abscisse.
 answer: '-4'
-explanation: Dans les coordonnées d'un point, on donne d'abord l'abscisse, puis l'ordonnée. Ici, $7$ est l'ordonnée de $A$.
+explanation: 'Dans les coordonnées d''un point, on écrit d''abord l''abscisse, puis l''ordonnée. L''abscisse de $A$ est donc $-4$.'

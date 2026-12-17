@@ -7,4 +7,4 @@ choices:
   - Les droites $(AB)$ et $(MN)$ sont sécantes.
 answers:
   - 1
-explanation: On a $\frac{4}{5} = \frac{8}{10}$. Les points sont alignés dans le même ordre. D'après la réciproque du théorème de Thalès, $(AB)\parallel(MN)$.
+explanation: 'On a $\frac{8}{10} = \frac{4}{5}$, et les points sont alignés dans le même ordre. D''après la réciproque du théorème de Thalès, $(AB) \parallel (MN)$.'

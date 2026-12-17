@@ -7,4 +7,4 @@ choices:
   - Un triangle
 answers:
   - 1
-explanation: Le plan coupe les deux bases suivant des diamètres. Le rectangle obtenu a pour dimensions le diamètre d'une base et la hauteur du cylindre.
+explanation: 'Le plan coupe les deux bases suivant des diamètres : la section est un rectangle, de dimensions le diamètre et la hauteur.'

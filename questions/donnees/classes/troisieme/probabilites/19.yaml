@@ -8,4 +8,4 @@ choices:
   - soustrait
 answers:
   - 1
-explanation: Par exemple, si un chemin est formé de deux branches de probabilités $0{,}5$ et $0{,}3$, il a pour probabilité $0{,}5\times 0{,}3 = 0{,}15$.
+explanation: 'La probabilité d''un chemin est le produit des probabilités portées par ses branches. Par exemple, $0{,}5 \times 0{,}3 = 0{,}15$.'

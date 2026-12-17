@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: On a $1{,}2^2+1{,}6^2 = 4$ et $2{,}01^2 = 4{,}0401$. L'égalité de Pythagore n'est pas vérifiée. L'angle formé par les deux murs n'est donc pas droit.
+explanation: 'D''une part, $2{,}01^2 = 4{,}0401$. D''autre part, $1{,}2^2 + 1{,}6^2 = 1{,}44 + 2{,}56 = 4$. Or, $4{,}0401 \neq 4$ : d''après la contraposée du théorème de Pythagore, l''angle n''est pas droit. Les murs ne sont donc pas perpendiculaires.'

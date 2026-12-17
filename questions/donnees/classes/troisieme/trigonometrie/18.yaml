@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner la valeur de $\sin(30^\circ )$.
 answer: 0,5
-explanation: Les angles de $30^\circ$ et de $60^\circ$ sont complémentaires. On a donc $\sin(30^\circ ) = \cos(60^\circ ) = 0{,}5$.
+explanation: 'Les angles de $30^\circ$ et de $60^\circ$ sont complémentaires : $\sin(30^\circ) = \cos(60^\circ) = 0{,}5$.'

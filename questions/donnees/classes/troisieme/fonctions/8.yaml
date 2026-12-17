@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: On considère $f:x\mapsto 3x+2$. Calculer $f({{a}})$.
 answer: '{{3*a+2}}'
-explanation: On remplace $x$ par ${{a}}$. On a $f({{a}}) = 3\times {{a}}+2 = {{3*a+2}}$.
+explanation: 'On remplace $x$ par ${{a}}$ : $f({{a}}) = 3 \times {{a}} + 2 = {{3*a}} + 2 = {{3*a+2}}$.'

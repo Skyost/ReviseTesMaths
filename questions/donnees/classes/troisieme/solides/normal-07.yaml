@@ -7,4 +7,4 @@ choices:
   - $1\,728-36\pi$
 answers:
   - 1
-explanation: Le cube a pour volume $12^3 = 1\,728$ cm³. Le volume de la boule est $\frac{4}{3}\times \pi \times 6^3 = 288\pi$ cm³. Il reste donc $(1\,728-288\pi )$ cm³.
+explanation: 'Le cube a pour volume $12^3 = 1\,728$ cm³, et la boule $\frac{4}{3} \times \pi \times 6^3 = 288\pi$ cm³. Le volume libre vaut donc $(1\,728 - 288\pi)$ cm³.'

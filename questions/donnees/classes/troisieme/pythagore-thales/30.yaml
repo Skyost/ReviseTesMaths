@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Dans un triangle $ABC$, $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$. On a $AM = MB$ et $AC = 13$ cm. Donner $AN$ en cm.
 answer: 6,5
-explanation: Le point $M$ est le milieu de $[AB]$. D'après le théorème de Thalès, $\frac{AN}{AC} = \frac{AM}{AB} = \frac{1}{2}$. On a donc $AN = 13\div 2 = 6{,}5$ cm.
+explanation: 'Le point $M$ est le milieu de $[AB]$. D''après le théorème de Thalès : $\frac{AN}{AC} = \frac{AM}{AB} = \frac{1}{2}$. Donc $AN = 13 \div 2 = 6{,}5$ cm.'

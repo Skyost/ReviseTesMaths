@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux événements qui ne peuvent pas se réaliser en même temps sont toujours contraires.
 answer: false
-explanation: Avec un dé, « obtenir $1$ » et « obtenir $2$ » ne peuvent pas se réaliser en même temps. On peut pourtant n'obtenir ni $1$ ni $2$.
+explanation: 'Un contre-exemple suffit : avec un dé, « obtenir $1$ » et « obtenir $2$ » ne peuvent pas se réaliser en même temps, mais on peut n''obtenir ni $1$ ni $2$. L''affirmation est donc fausse.'

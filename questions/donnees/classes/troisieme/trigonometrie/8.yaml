@@ -10,4 +10,4 @@ choices:
   - $\frac{PN}{MN}$
 answers:
   - 1
-explanation: On divise la longueur du côté opposé à l'angle $\widehat{PMN}$ par celle du côté adjacent à cet angle. On obtient $\tan(\widehat{PMN}) = \frac{PN}{PM}$.
+explanation: 'Dans le triangle $MNP$ rectangle en $P$, le côté opposé à l''angle en $M$ est $[PN]$ et le côté adjacent $[PM]$. Donc $\tan(\widehat{PMN}) = \frac{PN}{PM}$.'

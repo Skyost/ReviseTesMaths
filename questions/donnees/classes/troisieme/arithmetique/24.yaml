@@ -5,4 +5,4 @@ associations:
   $30$: $2\times 3\times 5$
   $45$: $3^2\times 5$
   $50$: $2\times 5^2$
-explanation: On a $30 = 6\times 5$, $45 = 9\times 5$ et $50 = 2\times 25$. Il reste à décomposer $6$, $9$ et $25$ en facteurs premiers.
+explanation: 'On a $30 = 2 \times 3 \times 5$, $45 = 9 \times 5 = 3^2 \times 5$ et $50 = 2 \times 25 = 2 \times 5^2$.'

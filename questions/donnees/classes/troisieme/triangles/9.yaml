@@ -7,4 +7,4 @@ choices:
   - Équilatéral
 answers:
   - 1
-explanation: Le troisième angle mesure $180^\circ -48^\circ -84^\circ  = 48^\circ$. Deux angles du triangle ont donc la même mesure. Le triangle est isocèle.
+explanation: 'Le troisième angle mesure $180^\circ - 48^\circ - 84^\circ = 48^\circ$. Deux angles ont la même mesure : le triangle est donc isocèle.'

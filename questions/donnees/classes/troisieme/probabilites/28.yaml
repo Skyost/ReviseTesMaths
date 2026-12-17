@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{5}$
 answers:
   - 1
-explanation: On a retiré une boule rouge. Il reste une boule rouge et trois boules bleues, soit quatre boules au total.
+explanation: 'On a retiré une boule rouge : il reste $1$ boule rouge sur $4$. La probabilité vaut donc $\frac{1}{4}$.'
