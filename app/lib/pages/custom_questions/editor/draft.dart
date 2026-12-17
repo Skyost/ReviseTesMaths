@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
+import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 
@@ -8,7 +9,7 @@ import 'package:revise_tes_maths/widgets/hint_text.dart';
 /// Notifies its listeners whenever a field changes.
 abstract class AnswerDraft extends ChangeNotifier {
   /// The maximum number of rows, choices or associations.
-  static const int kMaxRows = 8;
+  static const int kMaxRows = CustomQuestion.kMaxRows;
 
   /// The text controllers to dispose.
   final List<TextEditingController> _controllers = [];

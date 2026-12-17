@@ -13,6 +13,7 @@ import 'package:revise_tes_maths/model/settings/revision_reminders.dart';
 import 'package:revise_tes_maths/model/settings/theme.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/backup.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
 import 'package:revise_tes_maths/widgets/tiles.dart';
@@ -124,6 +125,7 @@ class SettingsPage extends ConsumerWidget {
         subtitle: const Text("Mettre à jour les questions à l'ouverture de l'application", maxLines: 4),
       ),
       if (ref.watch(currentGradeProvider).value != null) _SynchronizeGradeTile(),
+      const BackupActions(),
     ],
   );
 }

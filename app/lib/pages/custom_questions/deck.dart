@@ -12,6 +12,7 @@ import 'package:revise_tes_maths/pages/custom_questions/question_type.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/backup.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 import 'package:revise_tes_maths/widgets/tiles.dart';
@@ -84,6 +85,7 @@ class CustomDeckPage extends ConsumerWidget {
                   child: const Text('Ajouter une question'),
                 ),
               ),
+              BackupActions(deckId: deckId),
             ],
           ),
           if (questions.isEmpty)

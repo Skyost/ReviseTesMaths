@@ -52,6 +52,9 @@ class CustomDeck extends Equatable {
 
 /// A question written by the student.
 class CustomQuestion {
+  /// The maximum number of choices or associations in a custom question.
+  static const int kMaxRows = 8;
+
   /// The question id.
   final int id;
 
