@@ -66,8 +66,8 @@ class RevisionReminder {
   }
 }
 
-/// Groups the chapters by revision day, ignoring those already due:
-/// their memorization chip already tells the student to revise them.
+/// Groups chapters by reminder time. Opening the app between the due date
+/// and the chosen hour must not cancel a pending reminder.
 @visibleForTesting
 List<RevisionReminder> planRevisionReminders({
   required List<Chapter> chapters,
@@ -79,7 +79,7 @@ List<RevisionReminder> planRevisionReminders({
   Map<DateTime, List<Chapter>> days = {};
   for (Chapter chapter in chapters) {
     DateTime? due = levels.of(chapter)?.newRevisionDueDate.toLocal();
-    if (due == null || !due.isAfter(now)) {
+    if (due == null) {
       continue;
     }
     DateTime date = DateTime(due.year, due.month, due.day, hour);

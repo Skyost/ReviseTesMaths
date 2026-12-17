@@ -39,14 +39,29 @@ void main() {
     expect(reminders.single.date, DateTime(2026, 12, 21, 17));
   });
 
-  test('chapters already due, never revised or out of the grade are skipped', () {
+  test('A pending reminder survives a restart after the chapter becomes due', () {
+    for (final due in [DateTime(2026, 12, 16, 10), DateTime(2026, 12, 15, 19)]) {
+      List<RevisionReminder> plan(int hour) => planRevisionReminders(
+        chapters: chapters,
+        levels: {'a': level('a', due)},
+        hour: 17,
+        now: DateTime(2026, 12, 16, hour),
+      );
+      expect(plan(8).single.date, DateTime(2026, 12, 16, 17));
+      expect(plan(12).single.date, DateTime(2026, 12, 16, 17));
+      expect(plan(17), isEmpty);
+      expect(plan(18), isEmpty);
+    }
+  });
+
+  test('Chapters with past reminders, never revised or out of the grade are skipped', () {
     List<RevisionReminder> reminders = planRevisionReminders(
       chapters: chapters,
       levels: {
         'a': level('a', DateTime(2026, 12, 1)),
         'z': level('z', DateTime(2026, 12, 30)),
-        // Already due this morning: the chip shows it, no need to wait for tomorrow.
-        'b': level('b', DateTime(2026, 12, 16, 9)),
+        // The reminder was scheduled for this morning at 8.
+        'b': level('b', DateTime(2026, 12, 16, 7)),
       },
       hour: 8,
       now: now,
