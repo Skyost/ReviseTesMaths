@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Et plus vite que ça !</strong><br>
-  Des séries de maths à ton rythme, même hors ligne, sans compte ni publicité.
+  Des séries de maths à votre rythme, même hors ligne, sans compte ni publicité.
 </p>
 
 <p align="center">
@@ -29,21 +29,21 @@
 
 </details>
 
-## À toi de jouer
+## À vous de jouer
 
-**Révise un chapitre.** Choisis ta classe, puis lance une série de questions rapides, de problèmes plus longs ou des deux. Les **3 200 questions corrigées** suivent les **80 chapitres** de [Mes cours de maths](https://mes-cours-de-maths.fr/), de la sixième à la première STMG. Une fois ta classe téléchargée, les énoncés, les figures et les corrigés restent disponibles hors ligne.
+**Révisez un chapitre.** Choisissez votre classe, puis lancez une série de questions rapides, de problèmes plus longs ou des deux. Les **3 200 questions corrigées** suivent les **80 chapitres** de [Mes cours de maths](https://mes-cours-de-maths.fr/), de la sixième à la première STMG. Une fois votre classe téléchargée, les énoncés, les figures et les corrigés restent disponibles hors ligne.
 
-**Travaille tes automatismes.** Revois les fractions de sixième ou les logarithmes de terminale sans changer de classe. En calcul mental, choisis tes opérations, ajoute des décimaux ou des nombres négatifs et lance le chrono si tu veux gagner en vitesse.
+**Travaillez vos automatismes.** Revoyez les fractions de sixième ou les logarithmes de terminale sans changer de classe. En calcul mental, choisissez vos opérations, ajoutez des décimaux ou des nombres négatifs et lancez le chrono si vous souhaitez gagner en vitesse.
 
-**Reviens sur tes erreurs.** À la fin de la série, compare tes réponses au corrigé. Les pastilles indiquent les chapitres à revoir. Tu peux aussi programmer un rappel ou créer tes propres séries avec tes énoncés et tes corrections.
+**Revenez sur vos erreurs.** À la fin de la série, comparez vos réponses au corrigé. Les pastilles indiquent les chapitres à revoir. Vous pouvez aussi programmer un rappel ou créer vos propres séries avec vos énoncés et vos corrections.
 
 ## Téléchargement
 
-L’application arrive bientôt sur les stores. En attendant, tu peux [essayer trois questions dans ton navigateur](https://revise.mes-cours-de-maths.fr/#quiz), [suivre les versions sur GitHub](https://github.com/Skyost/ReviseTesMaths/releases) ou [lancer l’application avec Flutter](app/README.md).
+L’application arrive bientôt sur les stores. En attendant, vous pouvez [essayer trois questions dans votre navigateur](https://revise.mes-cours-de-maths.fr/#quiz), [suivre les versions sur GitHub](https://github.com/Skyost/ReviseTesMaths/releases) ou [lancer l’application avec Flutter](app/README.md).
 
 ## Dans ce dépôt
 
-| Tu veux… | Guide | Outils |
+| Vous souhaitez… | Guide | Outils |
 | --- | --- | --- |
 | Lancer l’application, modifier un écran ou générer les captures | [Application](app/README.md) | Flutter · Dart |
 | Corriger un exercice, écrire une variante ou ajouter une figure | [Banque de questions](questions/README.md) | YAML · SVG · Dart |
@@ -53,9 +53,9 @@ Le [compilateur](questions/bin/compile_questions.dart) transforme les exercices 
 
 ## Contribuer
 
-Une erreur dans un exercice ? [Signale-la](https://github.com/Skyost/ReviseTesMaths/issues/new?template=bug_report.md) en indiquant la classe, le chapitre et l’énoncé. Si les nombres changent d’une série à l’autre, joins les valeurs qui ont posé problème.
+Une erreur dans un exercice ? [Signalez-la](https://github.com/Skyost/ReviseTesMaths/issues/new?template=bug_report.md) en indiquant la classe, le chapitre et l’énoncé. Si les nombres changent d’une série à l’autre, joignez les valeurs qui ont posé problème.
 
-Pour proposer une modification, suis le guide du dossier concerné et ouvre une pull request vers `main`. Tu peux aussi [suggérer une fonctionnalité](https://github.com/Skyost/ReviseTesMaths/issues/new?template=feature_request.md).
+Pour proposer une modification, suivez le guide du dossier concerné et ouvrez une pull request vers `main`. Vous pouvez aussi [suggérer une fonctionnalité](https://github.com/Skyost/ReviseTesMaths/issues/new?template=feature_request.md).
 
 ---
 

@@ -21,7 +21,7 @@ Choisir sa classe, lancer une série, comprendre une erreur et savoir quand rév
 
 ## Lancer l’application
 
-Utilise **Flutter 3.50 ou plus récent** avec **Dart 3.14** au minimum. Depuis la racine du dépôt, avec un appareil connecté ou un émulateur démarré, lance les commandes suivantes.
+Utilisez **Flutter 3.50 ou plus récent** avec **Dart 3.14** au minimum. Depuis la racine du dépôt, avec un appareil connecté ou un émulateur démarré, lancez les commandes suivantes.
 
 ```sh
 cd app
@@ -29,16 +29,16 @@ flutter pub get
 flutter run
 ```
 
-Au premier démarrage, choisis une classe avec une connexion Internet. Une fois le téléchargement terminé, coupe la connexion et lance une série. Tu dois pouvoir lire les figures et consulter le corrigé jusqu’à la dernière question.
+Au premier démarrage, choisissez une classe avec une connexion Internet. Une fois le téléchargement terminé, coupez la connexion et lancez une série. Vous devez pouvoir lire les figures et consulter le corrigé jusqu’à la dernière question.
 
 > [!TIP]
-> Pour actualiser les exercices, ouvre **Paramètres → Synchroniser maintenant**. L’adresse de l’API est définie par `kApiUrl` dans [`lib/constants.dart`](lib/constants.dart). Compiler les questions en local ne change pas cette adresse.
+> Pour actualiser les exercices, ouvrez **Paramètres → Synchroniser maintenant**. L’adresse de l’API est définie par `kApiUrl` dans [`lib/constants.dart`](lib/constants.dart). Compiler les questions en local ne change pas cette adresse.
 
 ## Où intervenir ?
 
 [`lib/main.dart`](lib/main.dart) initialise l’application et ses routes. L’interface utilise **Forui** et les écrans observent l’état avec **Riverpod**. Sur l’appareil, une [base **Drift**](lib/model/database.dart) conserve la classe choisie, les questions, les séries personnelles et les dates de révision. Les [préférences](lib/model/preferences.dart) gardent les réglages, les statistiques et les scores.
 
-| Pour modifier… | Commence par… |
+| Pour modifier… | Commencez par… |
 | --- | --- |
 | L’accueil et le choix de la classe | [Accueil](lib/pages/home.dart) · [Classes](lib/pages/grades.dart) |
 | Le téléchargement et le stockage d’une classe | [Synchronisation](lib/model/pedagogy/grade.dart) · [Base de questions](lib/model/pedagogy/questions/database.dart) |
@@ -59,7 +59,7 @@ flutter analyze
 flutter test
 ```
 
-Pour cibler un comportement, sélectionne les fichiers correspondants.
+Pour cibler un comportement, sélectionnez les fichiers correspondants.
 
 ```sh
 # Tirage, affichage et correction d’une série
@@ -74,7 +74,7 @@ flutter test test/custom_questions_test.dart test/custom_question_editor_test.da
 
 ### Tester les exercices du dépôt
 
-Le [workflow de test Flutter](../.github/workflows/app.yml) compile la banque avant de lancer l’analyse et les tests pour chaque modification de l’application ou des questions. En local, le test de la banque lit les fichiers JSON compilés. Il ignore les classes si l’index manque. Pour vérifier une modification des YAML ou des SVG, recompile la banque avant de relancer le test.
+Le [workflow de test Flutter](../.github/workflows/app.yml) compile la banque avant de lancer l’analyse et les tests pour chaque modification de l’application ou des questions. En local, le test de la banque lit les fichiers JSON compilés. Il ignore les classes si l’index manque. Pour vérifier une modification des YAML ou des SVG, recompilez la banque avant de relancer le test.
 
 ```sh
 (cd ../questions && dart pub get --enforce-lockfile && dart run bin/compile_questions.dart)
@@ -83,18 +83,18 @@ flutter test test/question_bank_test.dart
 
 ### Mettre à jour les fichiers Drift
 
-Les fichiers `database.g.dart` sont versionnés. Chaque domaine déclare ses tables et un accesseur, réunis dans `AppDatabase`. Après une modification des tables ou des requêtes Drift, régénère-les avec `dart run build_runner build` et vérifie leur diff avec celui des sources.
+Les fichiers `database.g.dart` sont versionnés. Chaque domaine déclare ses tables et un accesseur, réunis dans `AppDatabase`. Après une modification des tables ou des requêtes Drift, régénérez-les avec `dart run build_runner build` et vérifiez leur diff avec celui des sources.
 
 ## Préparer les visuels et la publication
 
-**Captures d’écran.** Le [générateur](tool/screenshots/README.md) utilise les écrans Flutter et les questions locales, sans émulateur. Pour refaire uniquement le bilan sur iPhone en thème sombre, lance la commande suivante.
+**Captures d’écran.** Le [générateur](tool/screenshots/README.md) utilise les écrans Flutter et les questions locales, sans émulateur. Pour refaire uniquement le bilan sur iPhone en thème sombre, lancez la commande suivante.
 
 ```sh
 dart run tool/screenshots/screenshots.dart --format iphone --theme dark --scene 07-score
 ```
 
-Sans options, la commande produit les huit scènes sur quatre formats, en clair et en sombre, ainsi que l’icône et la bannière Google Play. Ouvre `build/screenshots/index.html` pour comparer les captures brutes et les visuels légendés.
+Sans options, la commande produit les huit scènes sur quatre formats, en clair et en sombre, ainsi que l’icône et la bannière Google Play. Ouvrez `build/screenshots/index.html` pour comparer les captures brutes et les visuels légendés.
 
 **Icônes.** Les commandes en tête de [`flutter_launcher_icons.yaml`](flutter_launcher_icons.yaml) partent du [logo du projet](../logo.svg). Les illustrations SVG de l’interface sont compilées avec `vector_graphics_compiler` selon les règles de [`pubspec.yaml`](pubspec.yaml).
 
-**Android.** Le [projet Gradle](android/app/build.gradle.kts) utilise le SDK Android 37. Pour signer une version de publication, renseigne `storeFile`, `storePassword`, `keyAlias` et `keyPassword` dans `android/key.properties`. Garde ce fichier et la clé hors du dépôt. Sans ce fichier, Gradle utilise la clé de débogage, y compris en mode `release`.
+**Android.** Le [projet Gradle](android/app/build.gradle.kts) utilise le SDK Android 37. Pour signer une version de publication, renseignez `storeFile`, `storePassword`, `keyAlias` et `keyPassword` dans `android/key.properties`. Gardez ce fichier et la clé hors du dépôt. Sans ce fichier, Gradle utilise la clé de débogage, y compris en mode `release`.

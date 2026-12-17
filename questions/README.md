@@ -6,7 +6,7 @@
 
 **3 200 questions corrigées · 80 chapitres · 6 classes**
 
-Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliquer une étape de calcul, retrouve le chapitre et modifie ce fichier.
+Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliquer une étape de calcul, retrouvez le chapitre et modifiez ce fichier.
 
 [Écrire une question](#écrire-une-question) · [Faire varier les nombres](#faire-varier-les-nombres) · [Ajouter une figure](#ajouter-une-figure) · [Compiler et vérifier](#compiler-et-vérifier)
 
@@ -23,7 +23,7 @@ Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliqu
 
 Les exercices sont rangés dans [`donnees/`](donnees/). Les chapitres sont dans [`classes/`](donnees/classes/), avec un dossier par classe. Les exercices proposés à toutes les classes, les [automatismes](donnees/entrainement/automatismes/) et le [calcul mental](donnees/entrainement/calcul-mental/), sont dans [`entrainement/`](donnees/entrainement/). Le reste de `questions/` contient le moteur et le compilateur.
 
-Pour retrouver une question à partir d’une capture, cherche quelques mots de l’énoncé dans le dossier de la classe. Si les nombres changent, choisis un extrait sans valeur numérique.
+Pour retrouver une question à partir d’une capture, cherchez quelques mots de l’énoncé dans le dossier de la classe. Si les nombres changent, choisissez un extrait sans valeur numérique.
 
 Le chapitre [Calcul littéral et équations](donnees/classes/seconde/calcul-litteral-equations/) illustre l’organisation des sources.
 
@@ -36,7 +36,7 @@ donnees/classes/seconde/
     └── normal-01.yaml               Question normale
 ```
 
-Les noms des dossiers et des fichiers servent d’identifiants dans l’API. Conserve-les quand tu corriges un exercice. Pour une nouvelle question, choisis un nom libre et évite `index.yaml`, réservé au compilateur. Le champ facultatif `order` de [`grade.yaml`](donnees/classes/seconde/grade.yaml) et de [`chapter.yaml`](donnees/classes/seconde/calcul-litteral-equations/chapter.yaml) fixe l’ordre d’affichage.
+Les noms des dossiers et des fichiers servent d’identifiants dans l’API. Conservez-les quand vous corrigez un exercice. Pour une nouvelle question, choisissez un nom libre et évitez `index.yaml`, réservé au compilateur. Le champ facultatif `order` de [`grade.yaml`](donnees/classes/seconde/grade.yaml) et de [`chapter.yaml`](donnees/classes/seconde/calcul-litteral-equations/chapter.yaml) fixe l’ordre d’affichage.
 
 ## Écrire une question
 
@@ -56,27 +56,27 @@ explanation: On peut regrouper quatre des facteurs négatifs deux par deux. Il r
 ```
 
 - **Catégorie.** Une question `quick` vérifie le cours ou une application immédiate. Une question `normal` demande davantage de raisonnement. Chaque chapitre contient 30 rapides et 10 normales. Une série mixte de dix questions en tire cinq de chaque catégorie.
-- **Énoncé.** Écris les formules en LaTeX entre deux signes `$`. En YAML, les guillemets simples préservent les barres obliques inverses de `\frac` ou `\times`. Pour un [tableau de valeurs](donnees/classes/premiere-stmg/fonctions-affines/normal-03.yaml), utilise un bloc multiligne `|-`.
-- **Correction.** Dans `explanation`, donne le raisonnement qui permet de retrouver la réponse. Les propositions sont mélangées à l’écran. Nomme donc la réponse (« négatif ») plutôt que sa position (« le premier choix »).
+- **Énoncé.** Écrivez les formules en LaTeX entre deux signes `$`. En YAML, les guillemets simples préservent les barres obliques inverses de `\frac` ou `\times`. Pour un [tableau de valeurs](donnees/classes/premiere-stmg/fonctions-affines/normal-03.yaml), utilisez un bloc multiligne `|-`.
+- **Correction.** Dans `explanation`, donnez le raisonnement qui permet de retrouver la réponse. Les propositions sont mélangées à l’écran. Nommez donc la réponse (« négatif ») plutôt que sa position (« le premier choix »).
 
 ### Choisir le type de réponse
 
 | Exemple | Champs à renseigner |
 | --- | --- |
 | [Choix unique ou multiple](donnees/classes/premiere-stmg/proportions-evolutions/30.yaml) | `type: choice`, au moins deux propositions distinctes dans `choices` et les indices des bonnes réponses dans `answers`. La numérotation commence à **1**. |
-| [Phrase à compléter](donnees/classes/seconde/echantillonnage/25.yaml) | `type: choice` et `fillBlank: true`. Marque un seul trou avec `…` ou `\dots` dans une formule et indique une seule bonne réponse. |
-| [Associations](donnees/classes/quatrieme/probabilites/15.yaml) | `type: association`. Dans `associations`, relie chaque élément à une réponse distincte. Prévois au moins deux paires. |
-| [Réponse à saisir](donnees/classes/quatrieme/probabilites/20.yaml) | `type: input` et `answer`. Pour les nombres, `0,3`, `0.3` et `3/10` sont équivalents. Ajoute `decimalOnly: true` pour exclure les fractions. |
+| [Phrase à compléter](donnees/classes/seconde/echantillonnage/25.yaml) | `type: choice` et `fillBlank: true`. Marquez un seul trou avec `…` ou `\dots` dans une formule et indiquez une seule bonne réponse. |
+| [Associations](donnees/classes/quatrieme/probabilites/15.yaml) | `type: association`. Dans `associations`, reliez chaque élément à une réponse distincte. Prévoyez au moins deux paires. |
+| [Réponse à saisir](donnees/classes/quatrieme/probabilites/20.yaml) | `type: input` et `answer`. Pour les nombres, `0,3`, `0.3` et `3/10` sont équivalents. Ajoutez `decimalOnly: true` pour exclure les fractions. |
 | [Vrai ou faux](donnees/classes/premiere-stmg/loi-bernoulli/29.yaml) | `type: yesNo` avec `answer: true` ou `answer: false`. |
-| [Expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) | `type: expression` et `answer`, écrite comme au clavier mathématique : `3x+12`, `(x+1)(x-2)`, `2√3` ou `3/4`. Ajoute `form: developed` pour exiger une forme développée et réduite, ou `form: factored` pour une forme factorisée. |
-| [Plusieurs champs](donnees/classes/seconde/geometrie-reperee/2.yaml) | `type: fields`. Dans `fields`, écris une ligne comme `'$I([[3]];[[-1]])$'` ou un tableau, sous forme de liste de lignes. Chaque case `[[…]]` contient sa réponse. |
+| [Expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) | `type: expression` et `answer`, écrite comme au clavier mathématique : `3x+12`, `(x+1)(x-2)`, `2√3` ou `3/4`. Ajoutez `form: developed` pour exiger une forme développée et réduite, ou `form: factored` pour une forme factorisée. |
+| [Plusieurs champs](donnees/classes/seconde/geometrie-reperee/2.yaml) | `type: fields`. Dans `fields`, écrivez une ligne comme `'$I([[3]];[[-1]])$'` ou un tableau, sous forme de liste de lignes. Chaque case `[[…]]` contient sa réponse. |
 | [Rangement](donnees/classes/seconde/ensembles-de-nombres/3.yaml) | `type: order` et les éléments dans l’ordre attendu sous `items`. Le champ facultatif `separator`, comme `'$<$'`, s’affiche entre deux éléments. |
 
 ### Saisir une expression
 
 L’élève tape les expressions, les cases des champs multiples et leurs nombres sur un clavier mathématique : chiffres, signes, parenthèses, fractions, puissances, racines carrées et lettres de la réponse attendue. L’application compare les deux expressions en les évaluant pour plusieurs valeurs des lettres. Elle refuse ensuite une réponse plus compliquée que celle attendue, comme $\sqrt{144}$ au lieu de $12$, une fraction réductible ou une racine carrée à simplifier. Si la réponse est égale mais pas sous la forme demandée, la correction le signale.
 
-Le compilateur vérifie que chaque réponse attendue se lit, qu’elle respecte la forme demandée et qu’elle ne contient pas deux signes consécutifs après un tirage, comme `3x+-2`. Pour une variable négative, écris plutôt `{{b < 0 ? "-" : "+"}}{{abs(b)}}`.
+Le compilateur vérifie que chaque réponse attendue se lit, qu’elle respecte la forme demandée et qu’elle ne contient pas deux signes consécutifs après un tirage, comme `3x+-2`. Pour une variable négative, écrivez plutôt `{{b < 0 ? "-" : "+"}}{{abs(b)}}`.
 
 ## Faire varier les nombres
 
@@ -92,9 +92,9 @@ answer: '{{x*x}}'
 explanation: On remplace $x$ par ${{x}}$. On obtient ${{x}}^2 = {{x}}\times {{x}} = {{x*x}}$.
 ```
 
-- **Variables.** Le bloc `variables` est évalué dans l’ordre, si bien que chaque variable peut utiliser les précédentes. Une variable n’apparaît que là où tu l’insères : tu peux donc tirer une valeur intermédiaire sans l’afficher. Évite les noms `e` et `pi`, réservés aux constantes.
-- **Valeurs insérées.** Entre doubles accolades, écris un nom de variable ou un calcul, comme `{{2 * a + 1}}`. Les décimaux s’affichent avec une virgule, et avec `{,}` à l’intérieur d’une formule. Les erreurs d’arrondi sont corrigées, si bien que `0.1 + 0.2` donne 0,3.
-- **Conditions.** Ajoute une liste `conditions` pour écarter certains tirages, par exemple `- a != b` ou `- (a * b) % 2 == 0`. L’application tire de nouvelles valeurs jusqu’à les respecter toutes.
+- **Variables.** Le bloc `variables` est évalué dans l’ordre, si bien que chaque variable peut utiliser les précédentes. Une variable n’apparaît que là où vous l’insérez. Vous pouvez donc tirer une valeur intermédiaire sans l’afficher. Évitez les noms `e` et `pi`, réservés aux constantes.
+- **Valeurs insérées.** Entre doubles accolades, écrivez un nom de variable ou un calcul, comme `{{2 * a + 1}}`. Les décimaux s’affichent avec une virgule, et avec `{,}` à l’intérieur d’une formule. Les erreurs d’arrondi sont corrigées, si bien que `0.1 + 0.2` donne 0,3.
+- **Conditions.** Ajoutez une liste `conditions` pour écarter certains tirages, par exemple `- a != b` ou `- (a * b) % 2 == 0`. L’application tire de nouvelles valeurs jusqu’à les respecter toutes.
 - **Formules LaTeX.** Une accolade LaTeX suivie d’une valeur s’écrit avec une espace, comme `\frac{ {{a}} }{2}`, pour ne pas former trois accolades.
 
 | Fonction | Résultat |
@@ -144,7 +144,7 @@ Dans [cet exercice de troisième](donnees/classes/troisieme/fonctions/29.yaml), 
   <img src="troisieme/fonctions/antecedents.svg" width="330" alt="La ligne brisée passe par les points (−5, 2), (−3, 0), (−2, −2), (0, 2), (2, 2), (4, 0) et (5, −2).">
 </p>
 
-Place [le SVG](donnees/classes/troisieme/fonctions/antecedents.svg) dans le dossier du chapitre et ajoute le bloc `figure` à la question.
+Placez [le SVG](donnees/classes/troisieme/fonctions/antecedents.svg) dans le dossier du chapitre et ajoutez le bloc `figure` à la question.
 
 ```yaml
 figure:
@@ -152,11 +152,11 @@ figure:
   description: Sur la courbe, de gauche à droite, on relève les points de coordonnées (−5 ; 2), (−3 ; 0), (−2 ; −2), (0 ; 2), (2 ; 2), (4 ; 0) et (5 ; −2). Ils sont reliés par des segments.
 ```
 
-Utilise un nom composé de lettres minuscules sans accent, de chiffres, de tirets ou de traits de soulignement, suivi de `.svg`. Décris les données nécessaires pour résoudre l’exercice avec un lecteur d’écran, sans dévoiler la réponse. Le compilateur intègre la figure pour la consultation hors ligne.
+Utilisez un nom composé de lettres minuscules sans accent, de chiffres, de tirets ou de traits de soulignement, suivi de `.svg`. Décrivez les données nécessaires pour résoudre l’exercice avec un lecteur d’écran, sans dévoiler la réponse. Le compilateur intègre la figure pour la consultation hors ligne.
 
 ## Compiler et vérifier
 
-Avec **Dart 3.14 ou plus récent**, depuis la racine du dépôt, lance les mêmes contrôles que GitHub Actions.
+Avec **Dart 3.14 ou plus récent**, depuis la racine du dépôt, lancez les mêmes contrôles que GitHub Actions.
 
 ```sh
 cd questions
@@ -168,7 +168,7 @@ dart run bin/compile_questions.dart
 
 Le [compilateur](bin/compile_questions.dart) signale notamment les énoncés en double dans un chapitre, les indices invalides et les figures manquantes. Après validation, il remplace `website/public/api/v1/`. Seules les sources sont à versionner.
 
-Pour tester les exercices dans le moteur Flutter, continue depuis `questions/`.
+Pour tester les exercices dans le moteur Flutter, continuez depuis `questions/`.
 
 ```sh
 cd ../app

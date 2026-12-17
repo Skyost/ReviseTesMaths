@@ -8,7 +8,7 @@ flutter pub get
 dart run tool/screenshots/screenshots.dart
 ```
 
-Ouvre [la galerie locale](../../build/screenshots/index.html) pour comparer les visuels et accéder aux PNG bruts. Le générateur utilise les tests de widgets de Flutter. Il fonctionne sans émulateur, sans écran et sans compte. Une fois les dépendances installées, il lit directement les fichiers de [questions](../../../questions/) du dépôt. La compilation de l’API du site est indépendante.
+Ouvrez [la galerie locale](../../build/screenshots/index.html) pour comparer les visuels et accéder aux PNG bruts. Le générateur utilise les tests de widgets de Flutter. Il fonctionne sans émulateur, sans écran et sans compte. Une fois les dépendances installées, il lit directement les fichiers de [questions](../../../questions/) du dépôt. La compilation de l’API du site est indépendante.
 
 ## Sélectionner des captures
 
@@ -31,9 +31,9 @@ dart run tool/screenshots/screenshots.dart --format play --output build/play
 dart run tool/screenshots/screenshots.dart --help
 ```
 
-Les chemins relatifs de `--output` partent de `app/`. Chaque exécution remplace les images sélectionnées et conserve les autres. La galerie et le manifeste correspondent à la dernière sélection réussie. Utilise des dossiers distincts pour conserver plusieurs versions.
+Les chemins relatifs de `--output` partent de `app/`. Chaque exécution remplace les images sélectionnées et conserve les autres. La galerie et le manifeste correspondent à la dernière sélection réussie. Utilisez des dossiers distincts pour conserver plusieurs versions.
 
-Après une modification d’écran, de données ou de taille d’appareil, refais la capture. Pour changer le texte, les couleurs ou les cadres, `--compose-only` réutilise les PNG du même dossier et signale les captures manquantes ou de taille incorrecte.
+Après une modification d’écran, de données ou de taille d’appareil, refaites la capture. Pour changer le texte, les couleurs ou les cadres, `--compose-only` réutilise les PNG du même dossier et signale les captures manquantes ou de taille incorrecte.
 
 ## Fichiers produits
 
@@ -67,6 +67,6 @@ Les captures brutes montrent l’interface Flutter. Le cadre et les barres syst�
 - [artwork.dart](artwork.dart) dessine les compositions avec la police Luckiest Guy de l’application et les couleurs du logo.
 - [gallery.dart](gallery.dart) vérifie les dimensions et écrit la galerie et le manifeste.
 
-Les fichiers de `assets/` servent exclusivement au générateur. L’icône est une version PNG du [logo racine](../../../logo.svg). Pour la régénérer depuis `app/` avec librsvg, exécute `rsvg-convert -w 512 -h 512 -o tool/screenshots/assets/logo.png ../logo.svg`.
+Les fichiers de `assets/` servent exclusivement au générateur. L’icône est une version PNG du [logo racine](../../../logo.svg). Pour la régénérer depuis `app/` avec librsvg, exécutez `rsvg-convert -w 512 -h 512 -o tool/screenshots/assets/logo.png ../logo.svg`.
 
-Le fichier `emoji.ttf` contient les trois glyphes de score et de bilan de Noto Color Emoji, sous [licence SIL OFL 1.1](assets/OFL.txt). Pour reproduire cet extrait avec HarfBuzz, utilise `hb-subset Noto-COLRv1.ttf --unicodes=1F44F,1F525,1F60E --output-file=tool/screenshots/assets/emoji.ttf`. Ces deux outils servent à renouveler les ressources et ne sont pas requis pour les captures.
+Le fichier `emoji.ttf` contient les trois glyphes de score et de bilan de Noto Color Emoji, sous [licence SIL OFL 1.1](assets/OFL.txt). Pour reproduire cet extrait avec HarfBuzz, utilisez `hb-subset Noto-COLRv1.ttf --unicodes=1F44F,1F525,1F60E --output-file=tool/screenshots/assets/emoji.ttf`. Ces deux outils servent à renouveler les ressources et ne sont pas requis pour les captures.
