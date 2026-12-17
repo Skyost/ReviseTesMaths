@@ -7,4 +7,4 @@ choices:
   - $(-2;5)$
 answers:
   - 1
-explanation: On a $-2x^2\le 0$ pour tout réel $x$, avec égalité pour $x = 0$. La fonction atteint donc son maximum $5$ en $0$. Le sommet a pour coordonnées $(0;5)$.
+explanation: 'Pour tout réel $x$, $-2x^2 \leq 0$, donc $-2x^2 + 5 \leq 5$, avec égalité pour $x = 0$. Le sommet est donc $(0;5)$.'

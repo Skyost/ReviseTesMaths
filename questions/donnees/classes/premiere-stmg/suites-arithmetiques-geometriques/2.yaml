@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On a $u_{n+1} = u_n-7$. Quelle est la raison de cette suite arithmétique ?
 answer: '-7'
-explanation: On peut écrire $u_{n+1} = u_n+(-7)$. La suite est donc arithmétique de raison $r = -7$.
+explanation: 'On a $u_{n + 1} = u_n + (-7)$ : la suite est arithmétique de raison $-7$.'

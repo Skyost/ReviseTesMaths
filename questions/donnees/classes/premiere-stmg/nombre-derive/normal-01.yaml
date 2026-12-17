@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Soit $f:x\mapsto x^2-3x+2$. Calculer le taux de variation de $f$ entre $-1$ et $2$.
 answer: '-2'
-explanation: On a $f(-1) = 6$ et $f(2) = 0$. Le taux de variation est donc $\frac{0-6}{2-(-1)} = -2$.
+explanation: 'On a $f(-1) = 1 + 3 + 2 = 6$ et $f(2) = 4 - 6 + 2 = 0$. Donc le taux de variation vaut $\frac{0 - 6}{2 - (-1)} = -2$.'

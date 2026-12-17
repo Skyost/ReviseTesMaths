@@ -11,4 +11,4 @@ choices:
   - $x = -1$
 answers:
   - 1
-explanation: On lit les racines $-3$ et $5$. L'abscisse du sommet est la moyenne des racines, soit $\frac{-3+5}{2} = 1$. L'axe de symétrie a pour équation $x = 1$.
+explanation: 'On lit les racines $-3$ et $5$. L''abscisse du sommet vaut $\frac{-3 + 5}{2} = 1$ : l''axe de symétrie a pour équation $x = 1$.'

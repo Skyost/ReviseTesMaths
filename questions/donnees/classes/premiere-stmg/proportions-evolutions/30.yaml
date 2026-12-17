@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Pour retrouver la valeur initiale, il faut que le coefficient multiplicateur global soit égal à $1$. Or $2\times 0{,}5 = 1$ et $0{,}8\times 1{,}25 = 1$, tandis que $0{,}85\times 1{,}15 = 0{,}9775$.
+explanation: 'Il faut un coefficient global égal à $1$ : $2 \times 0{,}5 = 1$ et $0{,}8 \times 1{,}25 = 1$. En revanche, $0{,}85 \times 1{,}15 = 0{,}9775 \neq 1$.'

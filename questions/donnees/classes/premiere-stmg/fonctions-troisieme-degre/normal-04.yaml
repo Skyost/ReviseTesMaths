@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On définit $f$ sur $\mathbb{R}$ par $f(x) = x^3+ax^2-4$. Déterminer $a$ pour que $2$ soit une racine de $f$.
 answer: '-1'
-explanation: Le nombre $2$ est racine de $f$ si et seulement si $f(2) = 0$. Or, $f(2) = 8+4a-4 = 4+4a$. On en déduit que $a = -1$.
+explanation: 'On veut $f(2) = 0$ : $8 + 4a - 4 = 0$, soit $4a = -4$. Donc $a = -1$.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Soit $f:x\mapsto 5-2x+3x^3$. Donner le coefficient de $x^2$.
 answer: '0'
-explanation: On peut écrire $f(x) = 3x^3+0x^2-2x+5$. Le coefficient de $x^2$ est donc nul.
+explanation: 'On a $f(x) = 3x^3 + 0x^2 - 2x + 5$ : le coefficient de $x^2$ vaut $0$.'

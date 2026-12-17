@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Soit $(u_n)$ une suite arithmétique telle que $u_3 = 14$ et $u_9 = 38$. Déterminer sa raison.
 answer: '4'
-explanation: On passe de $u_3$ à $u_9$ en ajoutant six fois la raison. On a $38 = 14+6r$, d'où $r = (38-14)\div 6 = 4$.
+explanation: 'On a $u_9 = u_3 + 6r$ : $38 = 14 + 6r$. Donc $r = \frac{24}{6} = 4$.'

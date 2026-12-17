@@ -1,0 +1,8 @@
+category: normal
+type: expression
+variables:
+  a: 'randint(2, 9)'
+  q: 'randint(2, 5)'
+text: 'Soit $(v_n)$ la suite géométrique de premier terme $v_0 = {{a}}$ et de raison ${{q}}$. Exprimer $v_n$ en fonction de $n$ : $v_n = \dots$'
+answer: '{{a}} × {{q}}^n'
+explanation: 'Pour une suite géométrique : $v_n = v_0 \times q^n$. Donc $v_n = {{a}} \times {{q}}^n$.'

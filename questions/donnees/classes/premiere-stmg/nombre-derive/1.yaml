@@ -8,4 +8,4 @@ choices:
   - tangente
 answers:
   - 1
-explanation: Si $A$ et $B$ sont deux points distincts de $\mathcal{C}_f$, la droite $(AB)$ est une sécante à cette courbe.
+explanation: 'Une droite passant par deux points distincts de $\mathcal{C}_f$ est une sécante à $\mathcal{C}_f$.'

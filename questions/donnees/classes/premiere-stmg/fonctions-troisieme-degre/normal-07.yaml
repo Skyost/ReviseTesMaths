@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le produit $x(x-3)(x+1)$ est négatif sur $]-\infty ;-1]$ et sur $[0;3]$. En multipliant par $-2$, on change le sens de l'inégalité.
+explanation: 'D''après un tableau de signes, $x(x - 3)(x + 1) \leq 0$ sur $]-\infty;-1]$ et sur $[0;3]$. Or, on multiplie par $-2 < 0$ : $f(x) \geq 0$ sur ces intervalles.'

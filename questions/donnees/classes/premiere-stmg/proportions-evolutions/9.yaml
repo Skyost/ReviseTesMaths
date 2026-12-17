@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si une entreprise emploie $60$ % de cadres et que la moitié d'entre eux télétravaillent, alors $30$ % des salariés sont des cadres qui télétravaillent.
 answer: true
-explanation: La proportion des salariés qui sont des cadres en télétravail vaut $0{,}6\times \frac{1}{2} = 0{,}3$, soit $30$ %.
+explanation: 'On a $0{,}6 \times \frac{1}{2} = 0{,}3$, soit $30$ %. L''affirmation est donc vraie.'

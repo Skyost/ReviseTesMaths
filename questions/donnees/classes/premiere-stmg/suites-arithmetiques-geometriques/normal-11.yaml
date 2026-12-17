@@ -1,0 +1,8 @@
+category: normal
+type: expression
+variables:
+  a: 'randint(2, 30)'
+  r: 'randint(2, 9)'
+text: 'Soit $(u_n)$ la suite arithmétique de premier terme $u_0 = {{a}}$ et de raison ${{r}}$. Exprimer $u_n$ en fonction de $n$ : $u_n = \dots$'
+answer: '{{a}} + {{r}}n'
+explanation: 'Pour une suite arithmétique : $u_n = u_0 + nr$. Donc $u_n = {{a}} + {{r}}n$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une suite géométrique de premier terme strictement positif et de raison $q>1$ est strictement croissante.
 answer: true
-explanation: Tous les termes de cette suite sont strictement positifs. En multipliant chacun d'eux par un nombre strictement supérieur à $1$, on obtient un terme strictement plus grand.
+explanation: 'Les termes sont strictement positifs, et on les multiplie par $q > 1$ : chaque terme est strictement plus grand que le précédent. L''affirmation est donc vraie.'

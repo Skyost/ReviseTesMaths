@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux événements contraires ne peuvent pas se réaliser simultanément.
 answer: true
-explanation: L'événement $\overline{A}$ est réalisé lorsque $A$ ne l'est pas. On a donc $A\cap\overline{A} = \emptyset$.
+explanation: 'On a $A \cap \overline{A} = \emptyset$ : deux événements contraires ne peuvent pas se réaliser simultanément. L''affirmation est donc vraie.'

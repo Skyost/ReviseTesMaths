@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un nombre peut n'avoir aucun antécédent par une fonction.
 answer: true
-explanation: Par exemple, un carré est toujours positif ou nul. Le nombre $-1$ n'a donc pas d'antécédent par la fonction carré définie sur $\mathbb{R}$.
+explanation: 'Par exemple, un carré est positif : $-1$ n''a pas d''antécédent par la fonction carré. L''affirmation est donc vraie.'

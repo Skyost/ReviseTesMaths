@@ -1,0 +1,10 @@
+category: normal
+type: fields
+variables:
+  a: 'randint(5, 20)'
+  b: 'randint(50, 400)'
+text: 'Le coût de fabrication de $x$ objets est donné, en euros, par $C(x) = {{a}}x + {{b}}$. Compléter le tableau de valeurs.'
+fields:
+  - ['$x$', '$0$', '$10$', '$20$', '$50$']
+  - ['$C(x)$', '[[{{b}}]]', '[[{{10 * a + b}}]]', '[[{{20 * a + b}}]]', '[[{{50 * a + b}}]]']
+explanation: 'On remplace $x$ par chaque valeur : $C(0) = {{b}}$, $C(10) = {{a}} \times 10 + {{b}} = {{10 * a + b}}$, $C(20) = {{20 * a + b}}$ et $C(50) = {{50 * a + b}}$.'

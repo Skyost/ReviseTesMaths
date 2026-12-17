@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour définir une suite par récurrence à l'aide du terme précédent, il suffit de donner la relation de récurrence.
 answer: false
-explanation: Il faut aussi préciser le premier terme.
+explanation: 'Sans le premier terme, on ne peut calculer aucun terme : il faut aussi le préciser. L''affirmation est donc fausse.'

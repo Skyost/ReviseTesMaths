@@ -7,4 +7,4 @@ choices:
   - En s/m
 answers:
   - 1
-explanation: On divise une différence de distances, en mètres, par une différence de temps, en secondes. La vitesse instantanée s'exprime donc en mètres par seconde.
+explanation: 'On divise des mètres par des secondes : $d''(t)$ s''exprime en m/s.'

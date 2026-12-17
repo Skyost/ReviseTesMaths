@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le taux de variation de $f$ entre $a$ et $b$ est égal au coefficient directeur de la sécante passant par les points d'abscisses $a$ et $b$ de sa courbe, avec $a\ne b$.
 answer: true
-explanation: La sécante passe par les points de coordonnées $(a;f(a))$ et $(b;f(b))$. Son coefficient directeur vaut donc $\frac{f(b)-f(a)}{b-a}$.
+explanation: 'La sécante passe par $(a;f(a))$ et $(b;f(b))$ : son coefficient directeur vaut $\frac{f(b) - f(a)}{b - a}$. L''affirmation est donc vraie.'

@@ -7,4 +7,4 @@ choices:
   - $\frac{3}{9}$
 answers:
   - 1
-explanation: Après le premier tirage, il reste neuf boules dont quatre blanches. La probabilité conditionnelle cherchée est donc $\frac{4}{9}$.
+explanation: 'Après le premier tirage, il reste neuf boules, dont quatre blanches : la probabilité vaut $\frac{4}{9}$.'

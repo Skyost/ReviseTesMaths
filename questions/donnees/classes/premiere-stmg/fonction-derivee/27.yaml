@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: D'après la règle du produit nul, $f'(x) = 0$ si, et seulement si, $x-2 = 0$ ou $x+4 = 0$. Ainsi, $x = 2$ ou $x = -4$.
+explanation: 'Un produit est nul si et seulement si l''un de ses facteurs est nul : $x = 2$ ou $x = -4$.'

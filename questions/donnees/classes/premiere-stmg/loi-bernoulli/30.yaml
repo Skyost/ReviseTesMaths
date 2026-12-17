@@ -7,4 +7,4 @@ choices:
   - Le paramètre $p$ augmente.
 answers:
   - 1
-explanation: Lorsque la taille des échantillons augmente, la fluctuation d'échantillonnage a tendance à diminuer. Les fréquences observées sont alors généralement plus proches de la probabilité $p$ du succès.
+explanation: 'Plus la taille des échantillons augmente, plus les fréquences se resserrent autour de $p$.'

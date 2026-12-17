@@ -5,4 +5,4 @@ associations:
   $P_A(J)$: Jeune sachant abonné
   $P_J(A)$: Abonné sachant jeune
   $P(A\cap J)$: Jeune et abonné
-explanation: Dans $P_A(J)$, on sait que le client est abonné. Dans $P_J(A)$, on sait qu'il est jeune. Enfin, $P(A\cap J)$ est la probabilité qu'il soit à la fois jeune et abonné.
+explanation: 'L''événement en indice est celui que l''on sait réalisé ; $A \cap J$ signifie « jeune et abonné ».'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une suite arithmétique de raison $-3$ vérifie $u_7 = 5$. Calculer $u_0$.
 answer: '26'
-explanation: On sait que $u_7 = u_0+7\times (-3)$. On a donc $5 = u_0-21$, soit $u_0 = 26$.
+explanation: 'On a $u_7 = u_0 + 7 \times (-3)$ : $5 = u_0 - 21$. Donc $u_0 = 26$.'

@@ -7,4 +7,4 @@ choices:
   - Constante
 answers:
   - 1
-explanation: On a $g(x) = 0{,}2x-8$. Son coefficient directeur $0{,}2$ est strictement positif. La fonction $g$ est donc strictement croissante sur $\mathbb{R}$.
+explanation: 'On a $g(x) = 0{,}2x - 8$, de coefficient directeur $0{,}2 > 0$ : $g$ est strictement croissante.'

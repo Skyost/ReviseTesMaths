@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: Soit $g:x\mapsto 2x^2- {{a}}$. Donner son minimum sur $\mathbb{R}$.
 answer: '{{0-a}}'
-explanation: Comme $2x^2\ge 0$, on a $2x^2-{{a}}\ge -{{a}}$. De plus, $g(0) = -{{a}}$. Le minimum de $g$ est donc $-{{a}}$.
+explanation: 'Pour tout réel $x$, $2x^2 \geq 0$, donc $g(x) \geq -{{a}}$. Or, $g(0) = -{{a}}$ : le minimum vaut donc $-{{a}}$.'

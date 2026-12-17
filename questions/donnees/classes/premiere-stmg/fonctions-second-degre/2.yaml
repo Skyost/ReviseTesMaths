@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $(x-1)(2x+5) = 2x^2+3x-5$. Dans cette expression, comme dans $3x^2-2$, la plus grande puissance de $x$ de coefficient non nul est $2$.
+explanation: 'On a $(x - 1)(2x + 5) = 2x^2 + 3x - 5$ : comme $3x^2 - 2$, c''est une expression du second degré. En revanche, $4x + 8$ est affine et $x^3$ du troisième degré.'

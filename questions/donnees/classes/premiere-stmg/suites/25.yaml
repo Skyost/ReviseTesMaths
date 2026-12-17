@@ -8,4 +8,4 @@ choices:
   - $u_n\ge 0$
 answers:
   - 1
-explanation: Une suite est croissante lorsque chaque terme est supérieur ou égal au terme précédent. On compare donc $u_{n+1}$ à $u_n$.
+explanation: 'La suite $(u_n)$ est croissante si, pour tout $n$, $u_{n + 1} \geq u_n$.'

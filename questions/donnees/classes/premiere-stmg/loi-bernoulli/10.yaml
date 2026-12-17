@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Soit $X$ une variable aléatoire qui suit une loi de Bernoulli de paramètre $0{,}45$. Calculer $P(X = 0)$.
-answer: 0,55
-explanation: On a $P(X = 1) = 0{,}45$. D'où $P(X = 0) = 1-P(X = 1) = 1-0{,}45 = 0{,}55$.
+variables:
+  p: 'randint(5, 95)'
+text: 'Soit $X$ une variable aléatoire qui suit la loi de Bernoulli de paramètre ${{p / 100}}$. Calculer $P(X = 0)$.'
+answer: '{{(100 - p) / 100}}'
+explanation: 'On a $P(X = 1) = {{p / 100}}$. Donc $P(X = 0) = 1 - {{p / 100}} = {{(100 - p) / 100}}$.'

@@ -7,4 +7,4 @@ choices:
   - Le jeu B
 answers:
   - 1
-explanation: Pour A, l'espérance vaut $(5-3)\div 2 = 1$ €. Pour B, elle vaut $8\times 0{,}3-2\times 0{,}7 = 2{,}4-1{,}4 = 1$ €. Les deux espérances sont donc égales.
+explanation: 'Jeu A : $5 \times 0{,}5 - 3 \times 0{,}5 = 1$ €. Jeu B : $8 \times 0{,}3 - 2 \times 0{,}7 = 1$ €. Les deux espérances sont donc égales.'

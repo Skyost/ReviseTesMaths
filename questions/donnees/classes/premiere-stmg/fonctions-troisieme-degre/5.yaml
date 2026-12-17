@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Compléter l'égalité $\sqrt[3]{\dots} = 3$.
-answer: '27'
-explanation: Si $\sqrt[3]{x} = 3$, alors $x = 3^3 = 27$.
+variables:
+  a: 'randint(2, 9)'
+text: 'Compléter l''égalité $\sqrt[3]{\dots} = {{a}}$.'
+answer: '{{a * a * a}}'
+explanation: 'Si $\sqrt[3]{x} = {{a}}$, alors $x = {{a}}^3 = {{a * a * a}}$.'

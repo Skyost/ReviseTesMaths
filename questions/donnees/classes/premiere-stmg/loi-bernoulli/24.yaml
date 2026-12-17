@@ -4,4 +4,4 @@ variables:
   a: randint(3, 9)
 text: On répète ${{a}}$ fois une épreuve de Bernoulli de manière indépendante. Donner la taille de l'échantillon ainsi obtenu.
 answer: '{{a}}'
-explanation: Chaque épreuve fournit un résultat, $0$ ou $1$. Après ${{a}}$ répétitions, on obtient donc un échantillon de taille ${{a}}$.
+explanation: 'Chaque épreuve fournit un résultat : l''échantillon est de taille ${{a}}$.'

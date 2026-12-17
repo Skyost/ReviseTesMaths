@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Dans une association, $\frac{3}{5}$ des adhérents sont majeurs. Quel pourcentage des adhérents sont mineurs ?
 answer: '40'
-explanation: Les adhérents mineurs représentent $1-\frac{3}{5} = \frac{2}{5}$ des adhérents. Or $\frac{2}{5} = 0{,}4$, soit $40$ %.
+explanation: 'Les mineurs représentent $1 - \frac{3}{5} = \frac{2}{5} = 0{,}4$ des adhérents, soit $40$ %.'

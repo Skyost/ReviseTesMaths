@@ -7,4 +7,4 @@ choices:
   - Constante
 answers:
   - 1
-explanation: Une fonction dérivable sur un intervalle dont la dérivée est strictement positive sur cet intervalle y est strictement croissante.
+explanation: 'Si $f''(x) > 0$ sur $I$, alors $f$ est strictement croissante sur $I$.'

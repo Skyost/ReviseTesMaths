@@ -11,4 +11,4 @@ choices:
   - $P(B)$
 answers:
   - 1
-explanation: On lit $0{,}7$ sur la branche issue de $A$ et menant à $B$. Il s'agit de la probabilité de $B$ sachant que $A$ est réalisé, notée $P_A(B)$.
+explanation: 'La branche qui va de $A$ à $B$ porte $P_A(B) = 0{,}7$.'

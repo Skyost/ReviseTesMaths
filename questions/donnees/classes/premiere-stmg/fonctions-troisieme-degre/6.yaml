@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le nombre $-2$ est solution de l'équation $x^3 = 8$.
 answer: false
-explanation: On a $(-2)^3 = -8$ et non $8$.
+explanation: 'On a $(-2)^3 = -8 \neq 8$ : $-2$ n''est donc pas solution. L''affirmation est fausse.'

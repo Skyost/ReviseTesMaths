@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Soit $g:x\mapsto x^3-2x$. Donner $g'(-2)$.
 answer: '10'
-explanation: Pour tout réel $x$, on a $g'(x) = 3x^2-2$. On obtient donc $g'(-2) = 3\times (-2)^2-2 = 12-2 = 10$.
+explanation: 'On a $g''(x) = 3x^2 - 2$. Donc $g''(-2) = 3 \times (-2)^2 - 2 = 12 - 2 = 10$.'

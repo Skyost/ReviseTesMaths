@@ -7,4 +7,4 @@ choices:
   - $a+b$
 answers:
   - 1
-explanation: On multiplie chaque valeur par la probabilité correspondante, puis on additionne les produits obtenus. D'où $E(X) = a\times p+b\times (1-p)$.
+explanation: 'On a $E(X) = a \times p + b \times (1 - p)$.'

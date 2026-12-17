@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: $A$ et $B$ sont indépendants, $P(A) = 0{,}3$ et $P(B) = 0{,}6$. Donner $P(A\cap B)$.
-answer: 0,18
-explanation: Comme $A$ et $B$ sont indépendants, on a $P(A\cap B) = P(A)\times P(B) = 0{,}3\times 0{,}6 = 0{,}18$.
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+text: 'Les événements $A$ et $B$ sont indépendants, avec $P(A) = {{a / 10}}$ et $P(B) = {{b / 10}}$. Donner $P(A \cap B)$.'
+answer: '{{a * b / 100}}'
+explanation: 'Les événements sont indépendants : $P(A \cap B) = P(A) \times P(B) = {{a / 10}} \times {{b / 10}} = {{a * b / 100}}$.'

@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: La pente est strictement négative. La fonction affine est donc strictement décroissante. Comme son image en $1$ vaut $0$, ses images sont strictement négatives pour $x>1$.
+explanation: 'La pente est négative : la fonction est strictement décroissante. Or, son image en $1$ vaut $0$ : pour $x > 1$, l''ordonnée est strictement négative.'

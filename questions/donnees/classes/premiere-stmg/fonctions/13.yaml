@@ -14,4 +14,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On repère les zéros de la ligne de $g(x)$. On lit $g(-2) = 0$ et $g(1) = 0$.
+explanation: 'On lit $g(-2) = 0$ et $g(1) = 0$ : les solutions sont $-2$ et $1$.'

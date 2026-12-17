@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: Si $1<x<6$, alors $x-1>0$ et $x-6<0$. Le produit de ces deux facteurs de signes contraires est strictement négatif.
+explanation: 'Si $1 < x < 6$, $x - 1 > 0$ et $x - 6 < 0$ : le produit est strictement négatif.'

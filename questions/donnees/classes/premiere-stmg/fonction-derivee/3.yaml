@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La valeur $f'(2)$ est le coefficient directeur de la tangente à la courbe de $f$ au point d'abscisse $2$ lorsque $f$ est dérivable en $2$.
 answer: true
-explanation: Graphiquement, le nombre dérivé de $f$ en $2$ donne la pente de la tangente à la courbe au point de coordonnées $(2;f(2))$.
+explanation: 'Le nombre dérivé $f''(2)$ est le coefficient directeur de la tangente à la courbe au point d''abscisse $2$. L''affirmation est donc vraie.'

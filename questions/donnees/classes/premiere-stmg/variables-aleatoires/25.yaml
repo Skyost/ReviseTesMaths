@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: L'espérance d'une variable aléatoire peut être une valeur que la variable ne prend jamais.
 answer: true
-explanation: Par exemple, si $X$ prend les valeurs $0$ et $1$ avec la même probabilité, alors $E(X) = 0\times 0{,}5+1\times 0{,}5 = 0{,}5$. Pourtant, $X$ ne prend jamais la valeur $0{,}5$.
+explanation: 'Un exemple suffit : si $X$ prend les valeurs $0$ et $1$ avec la même probabilité, $E(X) = 0{,}5$, valeur jamais prise. L''affirmation est donc vraie.'

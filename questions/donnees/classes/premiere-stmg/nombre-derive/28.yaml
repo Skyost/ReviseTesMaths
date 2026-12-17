@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: L'équation de la tangente au point d'abscisse $2$ est $y = f'(2)(x-2)+f(2)$. Il suffit donc de connaître $f'(2)$ et $f(2)$.
+explanation: 'La tangente en $2$ a pour équation $y = f''(2)(x - 2) + f(2)$ : il suffit de connaître $f(2)$ et $f''(2)$.'

@@ -7,4 +7,4 @@ choices:
   - $-2n-2$, donc la suite est strictement décroissante.
 answers:
   - 1
-explanation: On a $u_{n+1} = (n+1)^2+n+1 = n^2+3n+2$. Donc $u_{n+1}-u_n = 2n+2>0$ pour tout entier naturel $n$.
+explanation: 'On a $u_{n + 1} = (n + 1)^2 + (n + 1) = n^2 + 3n + 2$. Donc $u_{n + 1} - u_n = 2n + 2 > 0$ : la suite est strictement croissante.'

@@ -7,4 +7,4 @@ choices:
   - $y = 0$
 answers:
   - 1
-explanation: Comme $f'(5) = 0$, la tangente est horizontale. Elle passe par le point de coordonnées $(5;-3)$. Elle a donc pour équation $y = -3$.
+explanation: 'On a $y = f''(5)(x - 5) + f(5) = 0 \times (x - 5) - 3$, soit $y = -3$.'

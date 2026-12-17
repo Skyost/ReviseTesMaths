@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien l'équation $x^3 = 7$ admet-elle de solutions dans $\mathbb{R}$ ?
 answer: '1'
-explanation: Tout réel admet un unique antécédent par la fonction cube. Ici, l'unique solution est $\sqrt[3]{7}$.
+explanation: 'Tout réel a un unique antécédent par la fonction cube : l''équation admet $1$ solution, $\sqrt[3]{7}$.'

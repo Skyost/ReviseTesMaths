@@ -1,14 +1,9 @@
 category: normal
-type: input
-text: |-
-  On a interrogé $200$ personnes sur leur moyen de transport.
-
-  | Trajet | Bus | Vélo | Total |
-  | :---: | :---: | :---: | :---: |
-  | Femmes | 62 | ? | 110 |
-  | Hommes | ? | 31 | ? |
-  | Total | ? | ? | 200 |
-
-  Combien d'hommes viennent en bus ?
-answer: '59'
-explanation: Il y a $200-110 = 90$ hommes. Parmi eux, $31$ viennent à vélo. Il y a donc $90-31 = 59$ hommes qui viennent en bus.
+type: fields
+text: 'On a interrogé $200$ personnes sur leur moyen de transport. Compléter le tableau croisé d''effectifs.'
+fields:
+  - ['Trajet', 'Bus', 'Vélo', 'Total']
+  - ['Femmes', '$62$', '[[48]]', '$110$']
+  - ['Hommes', '[[59]]', '$31$', '[[90]]']
+  - ['Total', '[[121]]', '[[79]]', '$200$']
+explanation: 'Il y a $110 - 62 = 48$ femmes à vélo et $200 - 110 = 90$ hommes, dont $90 - 31 = 59$ en bus. Alors : $62 + 59 = 121$ personnes viennent en bus et $48 + 31 = 79$ à vélo.'

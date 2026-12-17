@@ -11,4 +11,4 @@ text: |-
 
   Quel pourcentage des fréquences est en dehors de $[0{,}4;0{,}6]$ ?
 answer: '8'
-explanation: On compte $7+9 = 16$ fréquences en dehors de l'intervalle. Cela représente $\frac{16}{200}\times 100 = 8$ % des fréquences.
+explanation: 'Il y a $7 + 9 = 16$ fréquences en dehors de l''intervalle, soit $\frac{16}{200} = 8$ %.'

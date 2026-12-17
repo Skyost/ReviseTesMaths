@@ -7,4 +7,4 @@ choices:
   - Constante
 answers:
   - 1
-explanation: On a $r = -0{,}2<0$. Chaque terme est donc strictement inférieur au précédent.
+explanation: 'On a $r = -0{,}2 < 0$ : la suite est strictement décroissante.'

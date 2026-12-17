@@ -7,4 +7,4 @@ choices:
   - $[-2;4]$
 answers:
   - 1
-explanation: On cherche les réels $x$ tels que $6-3x\ge 0$. On obtient $3x\le 6$, soit $x\le 2$. La fonction $f$ est donc croissante sur $]-\infty ;2]$.
+explanation: 'La fonction $f$ est croissante là où $f''(x) \geq 0$ : $6 - 3x \geq 0$, soit $x \leq 2$. Donc $f$ est croissante sur $]-\infty;2]$.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner la plus petite racine de $f:x\mapsto x(x-1)(x+6)$.
 answer: '-6'
-explanation: Le produit s'annule pour $x = 0$, $x = 1$ ou $x = -6$. Comme $-6<0<1$, la plus petite racine est $-6$.
+explanation: 'Les racines sont $0$, $1$ et $-6$. La plus petite est donc $-6$.'

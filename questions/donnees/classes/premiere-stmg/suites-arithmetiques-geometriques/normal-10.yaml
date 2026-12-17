@@ -7,4 +7,4 @@ choices:
   - Les deux prévoient le même nombre de ventes.
 answers:
   - 1
-explanation: De janvier à mars, il y a deux évolutions. Le premier modèle donne $500+2\times 40 = 580$. Le second donne $500\times 1{,}08^2 = 583{,}2$. C'est donc le second modèle qui prévoit le plus de ventes.
+explanation: 'Premier modèle : $500 + 2 \times 40 = 580$. Second modèle : $500 \times 1{,}08^2 = 583{,}2$. Le second prévoit donc le plus de ventes.'

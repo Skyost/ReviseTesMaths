@@ -7,4 +7,4 @@ choices:
   - Un article coûte $150$ €.
 answers:
   - 1
-explanation: Le nombre $20$ désigne le nombre d'articles fabriqués. Son image $150$ est le coût total de fabrication de ces articles, en euros.
+explanation: 'Le nombre $20$ est le nombre d''articles, et son image $150$ le coût total en euros : fabriquer $20$ articles coûte $150$ €.'

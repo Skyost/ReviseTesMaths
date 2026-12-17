@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Soit $f:x\mapsto 8$. Donner $f'(3)$.
 answer: '0'
-explanation: La dérivée d'une fonction constante est la fonction nulle. En particulier, $f'(3) = 0$.
+explanation: 'La dérivée d''une fonction constante est nulle : $f''(3) = 0$.'

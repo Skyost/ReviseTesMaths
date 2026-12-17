@@ -9,4 +9,4 @@ text: |-
 
   Chaque envoi coûte $6$ €. Quel est le coût moyen journalier des envois en euros selon ce modèle ?
 answer: 12,6
-explanation: On a $E(X) = 1\times 0{,}2+2\times 0{,}5+3\times 0{,}3 = 2{,}1$. Le coût moyen est donc $6\times 2{,}1 = 12{,}60$ € par jour.
+explanation: 'On a $E(X) = 1 \times 0{,}2 + 2 \times 0{,}5 + 3 \times 0{,}3 = 2{,}1$. Le coût moyen vaut donc $6 \times 2{,}1 = 12{,}6$ €.'

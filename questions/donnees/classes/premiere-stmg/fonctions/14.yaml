@@ -8,4 +8,4 @@ choices:
   - $y = x$
 answers:
   - 1
-explanation: Un point de la courbe représentative de $f$ a pour abscisse $x$ et pour ordonnée l'image de $x$ par $f$. D'où $y = f(x)$.
+explanation: 'Un point de la courbe de $f$ a pour coordonnées $(x;f(x))$ : la courbe a pour équation $y = f(x)$.'

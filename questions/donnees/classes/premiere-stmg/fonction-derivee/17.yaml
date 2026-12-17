@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Pour tout réel $k$, la dérivée de $x\mapsto 2x^2-3x+k$ est $x\mapsto 4x-3$. C'est donc le cas pour $k = 0$ et pour $k = 7$.
+explanation: 'Pour tout réel $k$, la dérivée de $x \mapsto 2x^2 - 3x + k$ est $x \mapsto 4x - 3$ : c''est le cas pour $k = 0$ et $k = 7$.'

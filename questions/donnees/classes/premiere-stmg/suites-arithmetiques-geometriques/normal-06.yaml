@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une entreprise compte $2\,000$ abonnés au début de l'année $2025$. Leur nombre augmente de $5$ % par an. Selon ce modèle, combien d'abonnés comptera-t-elle au début de l'année $2028$ ? Arrondir à l'unité.
 answer: '2315'
-explanation: Le nombre d'abonnés est modélisé par une suite géométrique de raison $1{,}05$ et de premier terme $2\,000$. Après trois augmentations, on obtient $2\,000\times 1{,}05^3 = 2\,315{,}25$, soit environ $2\,315$ abonnés.
+explanation: 'Le nombre d''abonnés est géométrique de raison $1{,}05$. Donc $u_3 = 2\,000 \times 1{,}05^3 = 2\,315{,}25$, soit environ $2\,315$ abonnés.'

@@ -1,10 +1,10 @@
 category: normal
-type: choice
-text: Soit $f:x\mapsto (x+3)(x-7)$. Déterminer les coordonnées du sommet de la parabole représentant $f$.
-choices:
-  - $(2;-25)$
-  - $(5;-16)$
-  - $(2;25)$
-answers:
-  - 1
-explanation: Les racines sont $-3$ et $7$. L'abscisse du sommet est $\frac{-3+7}{2} = 2$. Son ordonnée vaut $f(2) = 5\times (-5) = -25$.
+type: fields
+variables:
+  p: 'randint(1, 6)'
+  q: 'randint(1, 9)'
+conditions:
+  - '(q - p) % 2 == 0'
+text: 'Soit $f : x \mapsto (x + {{p}})(x - {{q}})$. Déterminer les coordonnées du sommet $S$ de la parabole représentant $f$.'
+fields: '$S([[{{(q - p) / 2}}]];[[{{0 - ((q + p) / 2) * ((q + p) / 2)}}]])$'
+explanation: 'Les racines sont $-{{p}}$ et ${{q}}$ : l''abscisse du sommet vaut $\frac{-{{p}} + {{q}}}{2} = {{(q - p) / 2}}$. Son ordonnée vaut $f({{(q - p) / 2}}) = {{(q + p) / 2}} \times ({{0 - (q + p) / 2}}) = {{0 - ((q + p) / 2) * ((q + p) / 2)}}$.'

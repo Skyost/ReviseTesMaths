@@ -8,4 +8,4 @@ choices:
   - l'ensemble des nombres strictement négatifs
 answers:
   - 1
-explanation: À chaque entier naturel $n$ de son ensemble de définition, une suite numérique associe un réel $u_n$.
+explanation: 'Une suite associe à chaque entier naturel $n$ (de $\mathbb{N}$ ou d''une partie de $\mathbb{N}$) un réel $u_n$.'

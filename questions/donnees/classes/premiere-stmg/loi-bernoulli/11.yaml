@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: |
   | $\mathord{P(X = x_i)}$ | 0,63 | 0,37 |
 answer: 0,37
-explanation: Le paramètre de cette loi est $P(X = 1)$. Dans la colonne de $1$, on lit $0{,}37$.
+explanation: 'Le paramètre est $P(X = 1)$ : on lit $0{,}37$.'

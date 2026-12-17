@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une droite coupe l'axe des ordonnées au point $(0;18)$ et l'axe des abscisses au point $(6;0)$. Quelle est l'abscisse du point de cette droite dont l'ordonnée vaut $-9$ ?
 answer: '9'
-explanation: Le coefficient directeur vaut $(0-18)\div (6-0) = -3$. On résout $-3x+18 = -9$, d'où $x = 9$.
+explanation: 'Le coefficient directeur vaut $\frac{0 - 18}{6 - 0} = -3$ : $y = -3x + 18$. On résout $-3x + 18 = -9$ : $x = 9$.'

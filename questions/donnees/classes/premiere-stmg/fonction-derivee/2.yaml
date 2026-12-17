@@ -7,4 +7,4 @@ choices:
   - La fonction inverse de $f$
 answers:
   - 1
-explanation: La fonction dérivée de $f$, notée $f'$, associe à chaque réel $x$ de $I$ le nombre dérivé de $f$ en $x$.
+explanation: 'La fonction $x \mapsto f''(x)$ est la fonction dérivée de $f$, notée $f''$.'

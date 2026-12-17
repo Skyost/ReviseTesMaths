@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une population augmente de $4$ % par an. Donner la raison de la suite géométrique qui modélise cette évolution.
 answer: 1,04
-explanation: À une hausse de $4$ % correspond le coefficient multiplicateur $1+\frac{4}{100} = 1{,}04$. C'est la raison de la suite géométrique.
+explanation: 'Une hausse de $4$ % correspond au coefficient $1 + 0{,}04 = 1{,}04$ : c''est la raison.'

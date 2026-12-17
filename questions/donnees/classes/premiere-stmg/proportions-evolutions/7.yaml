@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une réduction de $16$ € représente $20$ % du prix initial d'un article. Calculer le prix initial en euros.
-answer: '80'
-explanation: Soit $x$ le prix initial en euros. On a $0{,}2x = 16$. D'où $x = 16\div 0{,}2 = 80$. L'article coûtait $80$ €.
+variables:
+  p: 'choice([10, 20, 25, 40, 50])'
+  x: '4 * randint(5, 50)'
+text: 'Une réduction de ${{p * x / 100}}$ € représente ${{p}}$ % du prix initial d''un article. Calculer le prix initial en euros.'
+answer: '{{x}}'
+explanation: 'On note $x$ le prix initial : ${{p / 100}}x = {{p * x / 100}}$. Donc $x = \frac{ {{p * x / 100}} }{ {{p / 100}} } = {{x}}$ €.'

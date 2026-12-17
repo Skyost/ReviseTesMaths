@@ -4,4 +4,4 @@ variables:
   a: randint(1, 8)
 text: Soit $(u_n)$ une suite arithmétique avec $u_0= {{a}}$ et $r = 3$. Calculer $u_4$.
 answer: '{{a+12}}'
-explanation: De $u_0$ à $u_4$, on ajoute quatre fois la raison. On obtient $u_4 = {{a}}+4\times 3 = {{a+12}}$.
+explanation: 'On ajoute quatre fois la raison : $u_4 = u_0 + 4r = {{a}} + 4 \times 3 = {{a+12}}$.'

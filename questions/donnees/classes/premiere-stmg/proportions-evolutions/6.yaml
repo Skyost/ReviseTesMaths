@@ -4,4 +4,4 @@ variables:
   a: randint(10, 45)
 text: Calculer ${{a}}$ % de $400$.
 answer: '{{4*a}}'
-explanation: Comme $400 = 4\times 100$, prendre ${{a}}$ % de $400$ revient à calculer ${{a}}\times 4 = {{a*4}}$.
+explanation: 'On a $\frac{ {{a}} }{100} \times 400 = {{a}} \times 4 = {{4*a}}$.'

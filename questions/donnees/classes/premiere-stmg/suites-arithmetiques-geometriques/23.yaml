@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quelle est la raison d'une suite géométrique constante dont les termes sont non nuls ?
 answer: '1'
-explanation: Deux termes consécutifs sont égaux et non nuls. Leur quotient vaut donc $1$.
+explanation: 'Deux termes consécutifs sont égaux et non nuls : leur quotient vaut $1$.'

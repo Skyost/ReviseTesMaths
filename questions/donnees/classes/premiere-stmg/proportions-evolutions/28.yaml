@@ -8,4 +8,4 @@ choices:
   - $\frac{1}{C}$
 answers:
   - 1
-explanation: Le coefficient multiplicateur réciproque est l'inverse de $C$, soit $\frac{1}{C}$. Pour en déduire le taux d'évolution réciproque, on lui soustrait $1$.
+explanation: 'Le coefficient réciproque vaut $\frac{1}{C}$ : le taux réciproque vaut donc $\frac{1}{C} - 1$.'

@@ -7,4 +7,4 @@ choices:
   - $a>0\text{ obligatoirement}$
 answers:
   - 1
-explanation: Si $a = 0$, le terme $ax^3$ disparaît. Pour que le degré du polynôme soit égal à $3$, il faut donc que $a\ne 0$.
+explanation: 'Si $a = 0$, le terme $ax^3$ disparaît : il faut donc $a \neq 0$.'

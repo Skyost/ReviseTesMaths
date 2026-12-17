@@ -5,4 +5,4 @@ variables:
   b: a*randint(2, 9)
 text: Pour quelle valeur de $x$ la fonction $x\mapsto {{a}}x-{{b}}$ s'annule-t-elle ?
 answer: '{{b/a}}'
-explanation: On résout ${{a}}x-{{b}} = 0$. On a ${{a}}x = {{b}}$, d'où $x = {{b/a}}$.
+explanation: 'On résout ${{a}}x - {{b}} = 0$ : ${{a}}x = {{b}}$, donc $x = {{b/a}}$.'

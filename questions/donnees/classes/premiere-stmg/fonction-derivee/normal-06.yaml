@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $g'(x) = -3x^2+6x+9 = -3(x+1)(x-3)$. La tangente est horizontale lorsque $g'(x) = 0$, soit pour $x = -1$ ou $x = 3$.
+explanation: 'On a $g''(x) = -3x^2 + 6x + 9 = -3(x + 1)(x - 3)$. La tangente est horizontale si et seulement si $g''(x) = 0$, soit $x = -1$ ou $x = 3$.'

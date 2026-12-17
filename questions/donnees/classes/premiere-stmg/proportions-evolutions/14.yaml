@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Un prix passe de $80$ € à $92$ €. Calculer le taux d'évolution en %.
-answer: '15'
-explanation: Le prix a augmenté de $92-80 = 12$ €. On rapporte cette augmentation au prix initial. On obtient $\frac{12}{80} = 0{,}15$, soit une hausse de $15$ %.
+variables:
+  v: '20 * randint(2, 10)'
+  t: 'choice([5, 10, 15, 20, 25, 30, 40, 50])'
+text: 'Un prix passe de ${{v}}$ € à ${{v + v * t / 100}}$ €. Calculer le taux d''évolution en %.'
+answer: '{{t}}'
+explanation: 'Le taux d''évolution vaut $\frac{ {{v + v * t / 100}} - {{v}} }{ {{v}} } = \frac{ {{v * t / 100}} }{ {{v}} } = {{t / 100}}$, soit $+{{t}}$ %.'

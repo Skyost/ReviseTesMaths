@@ -1,0 +1,7 @@
+category: normal
+type: fields
+text: 'On lance deux pièces équilibrées et on note $X$ le nombre de piles obtenus. Compléter la loi de probabilité de $X$.'
+fields:
+  - ['$x_i$', '$0$', '$1$', '$2$']
+  - ['$P(X = x_i)$', '[[0,25]]', '[[0,5]]', '[[0,25]]']
+explanation: 'Les quatre issues $PP$, $PF$, $FP$ et $FF$ sont équiprobables. Donc $P(X = 0) = \frac{1}{4} = 0{,}25$, $P(X = 1) = \frac{2}{4} = 0{,}5$ et $P(X = 2) = \frac{1}{4} = 0{,}25$.'

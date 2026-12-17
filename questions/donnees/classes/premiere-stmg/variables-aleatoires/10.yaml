@@ -8,4 +8,4 @@ choices:
   - $x_i^2$
 answers:
   - 1
-explanation: Pour chaque valeur $x_i$ prise par $X$, on indique la probabilité de l'événement $\{X = x_i\}$. On la note $P(X = x_i)$.
+explanation: 'La loi de $X$ associe à chaque valeur $x_i$ la probabilité $P(X = x_i)$.'

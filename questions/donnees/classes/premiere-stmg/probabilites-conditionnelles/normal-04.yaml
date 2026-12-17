@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: La probabilité de déjeuner au restaurant est $100\div 250 = 0{,}4$. Sachant que le salarié est présent le lundi, elle vaut $90\div 150 = 0{,}6$. Les probabilités sont différentes.
+explanation: 'On a $P(R) = \frac{100}{250} = 0{,}4$, mais $P_L(R) = \frac{90}{150} = 0{,}6 \neq 0{,}4$. Les événements ne sont donc pas indépendants.'

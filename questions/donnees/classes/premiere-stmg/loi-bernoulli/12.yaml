@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Toute variable aléatoire qui prend deux valeurs suit une loi de Bernoulli.
 answer: false
-explanation: Une variable aléatoire qui prend les valeurs $-1$ et $1$ ne suit pas une loi de Bernoulli.
+explanation: 'Un contre-exemple suffit : une variable aléatoire à valeurs $-1$ et $1$ ne suit pas une loi de Bernoulli. L''affirmation est donc fausse.'

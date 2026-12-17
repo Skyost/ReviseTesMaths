@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un nombre de l'ensemble de définition de $f$ peut avoir deux images différentes par $f$.
 answer: false
-explanation: Un réel de l'ensemble de définition admet une unique image.
+explanation: 'Par définition d''une fonction, chaque réel de l''ensemble de définition a une unique image. L''affirmation est donc fausse.'

@@ -4,4 +4,4 @@ variables:
   a: randint(10, 45)
 text: Sur $200$ personnes interrogées, ${{a}}$ sont à la fois étudiantes et salariées. Donner la fréquence correspondante en %.
 answer: '{{a/2}}'
-explanation: On divise l'effectif obtenu par $200$, puis on multiplie le résultat par $100$ pour l'exprimer en pourcentage. On obtient $\frac{ {{a}} }{200}\times 100 = \frac{ {{a}} }{2} = {{a/2}}$.
+explanation: 'La fréquence vaut $\frac{ {{a}} }{200} = {{a/200}}$, soit ${{a/2}}$ %.'

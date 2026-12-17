@@ -8,4 +8,4 @@ choices:
   - cumulée croissante
 answers:
   - 1
-explanation: Si l'on ne tient compte que d'un seul caractère, on utilise le total de la ligne ou de la colonne correspondante. On lit donc cette fréquence dans la marge du tableau.
+explanation: 'Une fréquence qui ne porte que sur un seul caractère se lit dans la marge : c''est une fréquence marginale.'

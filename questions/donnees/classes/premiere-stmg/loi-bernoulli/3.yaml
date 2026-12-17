@@ -7,4 +7,4 @@ choices:
   - On relève le reste de la division du numéro par $3$.
 answers:
   - 1
-explanation: On distingue seulement deux issues, « obtenir un numéro pair » et « obtenir un numéro impair ». Il s'agit donc d'une épreuve de Bernoulli.
+explanation: 'On ne distingue que deux issues, « pair » et « impair » : c''est une épreuve de Bernoulli.'

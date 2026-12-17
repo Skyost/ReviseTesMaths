@@ -8,4 +8,4 @@ choices:
   - $P(A\cup B)$
 answers:
   - 1
-explanation: Par définition, $P_A(B) = \frac{P(A\cap B)}{P(A)}$. On se restreint aux issues qui réalisent $A$.
+explanation: 'Par définition : $P_A(B) = \frac{P(A \cap B)}{P(A)}$.'

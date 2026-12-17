@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le nombre $2$ est une racine du polynôme $x^3-3x-2$.
 answer: true
-explanation: En remplaçant $x$ par $2$, on obtient $2^3-3\times 2-2 = 8-6-2 = 0$. Donc $2$ est bien une racine de ce polynôme.
+explanation: 'On a $2^3 - 3 \times 2 - 2 = 8 - 6 - 2 = 0$ : $2$ est donc une racine. L''affirmation est vraie.'

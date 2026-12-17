@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Les premiers termes d'une suite arithmétique sont $13$, $17$, $21$. Donner le terme suivant.
-answer: '25'
-explanation: On a $17-13 = 4$ et $21-17 = 4$. La raison vaut donc $4$. Le terme suivant est $21+4 = 25$.
+variables:
+  a: 'randint(-10, 20)'
+  r: 'randint(2, 9)'
+text: 'Les premiers termes d''une suite arithmétique sont ${{a}}$, ${{a + r}}$ et ${{a + 2 * r}}$. Donner le terme suivant.'
+answer: '{{a + 3 * r}}'
+explanation: 'On a ${{a + r}} - ({{a}}) = {{r}}$ : la raison vaut ${{r}}$. Le terme suivant est donc ${{a + 2 * r}} + {{r}} = {{a + 3 * r}}$.'

@@ -4,4 +4,4 @@ variables:
   a: randint(12, 78)
 text: Dans un groupe de $100$ abonnés, ${{a}}$ ont moins de $25$ ans. On choisit un abonné au hasard dans ce groupe. Donner la probabilité qu'il ait moins de $25$ ans en %.
 answer: '{{a}}'
-explanation: Le choix se fait au hasard parmi $100$ abonnés. Il y a ${{a}}$ cas favorables sur $100$ cas possibles. La probabilité cherchée vaut donc ${{a}}$ %.
+explanation: 'Il y a ${{a}}$ cas favorables sur $100$ : la probabilité vaut ${{a}}$ %.'

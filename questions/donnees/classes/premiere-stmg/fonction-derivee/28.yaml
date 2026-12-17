@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: On a $f'(0) = 3\times (0-1)\times (0+2) = 3\times (-1)\times 2 = -6<0$.
+explanation: 'On a $f''(0) = 3 \times (-1) \times 2 = -6 < 0$ : c''est strictement négatif.'

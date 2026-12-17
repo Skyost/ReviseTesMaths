@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une fonction qui ne prend que des valeurs positives est forcément croissante.
 answer: false
-explanation: Par exemple, $f(x) = 10-x$ est positive et décroissante sur $[0;5]$.
+explanation: 'Un contre-exemple suffit : $x \mapsto 10 - x$ est positive et décroissante sur $[0;5]$. L''affirmation est donc fausse.'

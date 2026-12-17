@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Parmi $60$ élèves de STMG, $24$ font du théâtre. Donner la fréquence du théâtre parmi ces élèves en %.
 answer: '40'
-explanation: Les $60$ élèves de STMG constituent la population de référence. On a $\frac{24}{60} = 0{,}4$, soit $40$ %.
+explanation: 'La population de référence est celle des $60$ élèves de STMG : $\frac{24}{60} = 0{,}4$, soit $40$ %.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si la dérivée d'une fonction est nulle sur tout un intervalle, la fonction est constante sur cet intervalle.
 answer: true
-explanation: Si $f'$ est nulle sur l'intervalle, elle y est à la fois positive et négative au sens large. La fonction $f$ y est donc à la fois croissante et décroissante, c'est-à-dire constante.
+explanation: 'Si $f'' = 0$ sur $I$, alors $f$ est à la fois croissante et décroissante sur $I$ : elle est constante. L''affirmation est donc vraie.'

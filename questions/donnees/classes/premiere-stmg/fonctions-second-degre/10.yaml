@@ -10,4 +10,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Un produit est nul si, et seulement si, l'un au moins de ses facteurs est nul. Comme $-2\ne 0$, on résout $x-3 = 0$ ou $x+4 = 0$. D'où $x = 3$ ou $x = -4$.
+explanation: 'Un produit est nul si et seulement si l''un de ses facteurs est nul. Or, $-2 \neq 0$ : $x - 3 = 0$ ou $x + 4 = 0$. Les racines sont donc $3$ et $-4$.'

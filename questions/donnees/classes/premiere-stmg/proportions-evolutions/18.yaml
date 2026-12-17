@@ -5,4 +5,4 @@ associations:
   Hausse de $8$ %: $1{,}08$
   Baisse de $8$ %: $0{,}92$
   Hausse de $80$ %: $1{,}8$
-explanation: Pour une hausse de $8$ %, on a $1+0{,}08 = 1{,}08$. Pour une baisse de $8$ %, on a $1-0{,}08 = 0{,}92$. Enfin, pour une hausse de $80$ %, on a $1+0{,}8 = 1{,}8$.
+explanation: 'Hausse de $8$ % : $1 + 0{,}08 = 1{,}08$. Baisse de $8$ % : $1 - 0{,}08 = 0{,}92$. Hausse de $80$ % : $1 + 0{,}8 = 1{,}8$.'

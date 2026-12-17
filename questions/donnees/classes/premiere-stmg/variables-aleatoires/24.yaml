@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Un jeu rapporte $10$ € avec une probabilité de $0{,}3$ et $0$ € sinon. Calculer l'espérance du gain en euros.
-answer: '3'
-explanation: La probabilité de ne rien gagner vaut $1-0{,}3 = 0{,}7$. L'espérance du gain est donc $10\times 0{,}3+0\times 0{,}7 = 3$ €.
+variables:
+  g: 'randint(2, 20)'
+  p: 'randint(1, 9)'
+text: 'Un jeu rapporte ${{g}}$ € avec une probabilité de ${{p / 10}}$ et $0$ € sinon. Calculer l''espérance du gain en euros.'
+answer: '{{g * p / 10}}'
+explanation: 'On a $E(X) = {{g}} \times {{p / 10}} + 0 \times {{(10 - p) / 10}} = {{g * p / 10}}$ €.'

@@ -7,4 +7,4 @@ choices:
   - $u+v'$
 answers:
   - 1
-explanation: La dérivée d'une somme de fonctions dérivables est la somme de leurs dérivées. On a donc $(u+v)' = u'+v'$.
+explanation: 'La dérivée d''une somme est la somme des dérivées : $(u + v)'' = u'' + v''$.'

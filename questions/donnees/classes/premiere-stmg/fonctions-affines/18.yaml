@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une fonction affine constante a un coefficient directeur nul.
 answer: true
-explanation: Pour une fonction constante, on a $f(x) = b$ pour tout réel $x$. On peut donc écrire $f(x) = 0\times x+b$.
+explanation: 'On a $f(x) = b = 0 \times x + b$ : le coefficient directeur est nul. L''affirmation est donc vraie.'

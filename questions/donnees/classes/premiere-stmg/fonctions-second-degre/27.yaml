@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une fonction du second degré ayant deux racines distinctes est du signe du coefficient de $x^2$ à l'extérieur des racines.
 answer: true
-explanation: À l'extérieur des racines, les facteurs $x-x_1$ et $x-x_2$ sont de même signe. Leur produit est strictement positif. Ainsi, $a(x-x_1)(x-x_2)$ est du signe de $a$.
+explanation: 'À l''extérieur des racines, $x - x_1$ et $x - x_2$ sont de même signe : $a(x - x_1)(x - x_2)$ est du signe de $a$. L''affirmation est donc vraie.'

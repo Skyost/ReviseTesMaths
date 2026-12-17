@@ -11,4 +11,4 @@ choices:
   - $x\mapsto -2x+1$
 answers:
   - 1
-explanation: On lit $1$ pour ordonnée à l'origine. Lorsque $x$ augmente de $2$, l'image augmente de $1$. Le coefficient directeur vaut donc $\frac{1}{2} = 0{,}5$.
+explanation: 'On lit l''ordonnée à l''origine $1$. Quand $x$ augmente de $2$, l''image augmente de $1$ : le coefficient directeur vaut $\frac{1}{2} = 0{,}5$. Donc $f(x) = 0{,}5x + 1$.'

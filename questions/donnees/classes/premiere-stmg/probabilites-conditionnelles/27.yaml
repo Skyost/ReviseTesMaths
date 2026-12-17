@@ -7,4 +7,4 @@ choices:
   - On conserve la dernière probabilité.
 answers:
   - 1
-explanation: Par exemple, la probabilité du chemin qui passe par $A$ puis par $B$ est $P(A)\times P_A(B)$. On retrouve ainsi la probabilité de $A\cap B$.
+explanation: 'On multiplie les probabilités des branches : par exemple, $P(A \cap B) = P(A) \times P_A(B)$.'

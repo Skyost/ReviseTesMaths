@@ -2,4 +2,4 @@ category: normal
 type: input
 text: La distance parcourue par un mobile en $t$ secondes est donnée en mètres par $d(t) = 2t^2$. Calculer sa vitesse moyenne entre les instants $2$ s et $5$ s, en m/s.
 answer: '14'
-explanation: La vitesse moyenne correspond au taux de variation de $d$. On calcule $d(2) = 8$ et $d(5) = 50$. La vitesse moyenne est donc $(50-8)\div (5-2) = 14$ m/s.
+explanation: 'On a $d(2) = 8$ et $d(5) = 50$. La vitesse moyenne vaut donc $\frac{50 - 8}{5 - 2} = 14$ m/s.'

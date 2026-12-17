@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Les fréquences marginales d'un même caractère ont pour somme $1$.
 answer: true
-explanation: Chaque individu présente exactement une des valeurs du caractère étudié. En additionnant les fréquences marginales de ce caractère, on retrouve donc $100$ % de la population.
+explanation: 'Chaque individu présente exactement une valeur du caractère : la somme des fréquences marginales vaut $1$. L''affirmation est donc vraie.'

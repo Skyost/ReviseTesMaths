@@ -7,4 +7,4 @@ choices:
   - $u_{n+1}-u_n = 5$
 answers:
   - 1
-explanation: La différence entre deux termes consécutifs est constante et vaut $-3$. La suite est donc arithmétique de raison $-3$.
+explanation: 'On a $u_{n + 1} - u_n = 5 - 3(n + 1) - (5 - 3n) = -3$ : la suite est arithmétique de raison $-3$.'

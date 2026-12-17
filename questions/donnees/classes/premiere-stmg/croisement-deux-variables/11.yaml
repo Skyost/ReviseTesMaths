@@ -5,4 +5,4 @@ variables:
   b: a+randint(20, 90)
 text: On dénombre ${{a}}$ clients satisfaits sur les ${{b}}$ clients interrogés. Combien de clients ne sont pas satisfaits ?
 answer: '{{b-a}}'
-explanation: On retire du nombre de clients interrogés le nombre de clients satisfaits. On obtient ${{b}}-{{a}} = {{b-a}}$ clients.
+explanation: 'On a ${{b}} - {{a}} = {{b-a}}$ clients non satisfaits.'

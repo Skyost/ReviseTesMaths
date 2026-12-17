@@ -8,4 +8,4 @@ choices:
   - ordonnée à l'origine
 answers:
   - 1
-explanation: Les racines de $f$ sont les solutions de l'équation $f(x) = 0$. Graphiquement, ce sont les abscisses des points communs à la parabole et à l'axe des abscisses.
+explanation: 'Un réel $x_1$ tel que $f(x_1) = 0$ est une racine de $f$.'

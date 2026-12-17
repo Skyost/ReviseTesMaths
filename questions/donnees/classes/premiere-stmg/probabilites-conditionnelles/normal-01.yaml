@@ -10,4 +10,4 @@ text: |-
 
   Calculer $P_{\overline{D}}(M)$. Arrondir au centième.
 answer: 0,27
-explanation: Parmi les $103+280 = 383$ spectateurs ayant payé plein tarif, $103$ sont venus le matin. On obtient $P_{\overline{D}}(M) = \frac{103}{383}\approx 0{,}27$.
+explanation: 'Parmi les $103 + 280 = 383$ spectateurs au plein tarif, $103$ sont venus le matin : $P_{\overline{D}}(M) = \frac{103}{383} \approx 0{,}27$.'

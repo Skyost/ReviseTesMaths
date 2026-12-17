@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: $X$ prend les valeurs $2$ et $8$ avec la même probabilité. Donner $E(X)$.
-answer: '5'
-explanation: Les deux valeurs sont équiprobables. On a $E(X) = 2\times 0{,}5+8\times 0{,}5 = 1+4 = 5$.
+variables:
+  a: 'randint(-5, 5)'
+  b: 'randint(6, 15)'
+conditions:
+  - '(a + b) % 2 == 0'
+text: '$X$ prend les valeurs ${{a}}$ et ${{b}}$ avec la même probabilité. Donner $E(X)$.'
+answer: '{{(a + b) / 2}}'
+explanation: 'Chaque valeur a pour probabilité $0{,}5$ : $E(X) = {{a}} \times 0{,}5 + {{b}} \times 0{,}5 = {{(a + b) / 2}}$.'

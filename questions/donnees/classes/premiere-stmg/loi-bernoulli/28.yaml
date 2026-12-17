@@ -8,4 +8,4 @@ choices:
   - l'équiprobabilité
 answers:
   - 1
-explanation: Pour des échantillons de même taille obtenus dans les mêmes conditions, les fréquences des succès peuvent être différentes. Ce phénomène est appelé fluctuation d'échantillonnage.
+explanation: 'La variation des fréquences d''un échantillon à l''autre est la fluctuation d''échantillonnage.'

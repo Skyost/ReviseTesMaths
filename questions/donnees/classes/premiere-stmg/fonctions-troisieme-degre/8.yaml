@@ -8,4 +8,4 @@ choices:
   - $12^3$
 answers:
   - 1
-explanation: La racine cubique de $12$ est, par définition, le réel dont le cube vaut $12$. On la note $\sqrt[3]{12}$.
+explanation: 'La solution de $x^3 = 12$ est la racine cubique de $12$ : $\sqrt[3]{12}$.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Pour tout entier naturel $n$, on a $u_{n+1}-u_n = 5$ et $v_{n+1}-v_n = 0$. En revanche, les différences de deux termes consécutifs de $(w_n)$ et de $(t_n)$ ne sont pas constantes.
+explanation: 'On a $u_{n + 1} - u_n = 5$ et $v_{n + 1} - v_n = 0$ : ces suites sont arithmétiques. En revanche, $w_1 - w_0 = 2 \neq w_2 - w_1 = 6$, et $t_1 - t_0 = 1 \neq t_2 - t_1 = 3$.'

@@ -5,4 +5,4 @@ associations:
   $\{X\gt 0\}$: Gain
   $\{X = 0\}$: Partie nulle
   $\{X<0\}$: Perte
-explanation: Lorsque $X>0$, le joueur gagne de l'argent. Lorsque $X<0$, il en perd. Enfin, si $X = 0$, il ne gagne ni ne perd d'argent.
+explanation: 'Si $X > 0$, le joueur gagne ; si $X = 0$, la partie est nulle ; si $X < 0$, il perd.'

@@ -18,4 +18,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: On a $P_P(S) = 18\div 30 = 0{,}6$ et $P(S) = 48\div 80 = 0{,}6$. Les événements sont donc indépendants. En revanche, $P_S(P) = 18\div 48 = 0{,}375$.
+explanation: 'On a $P_P(S) = \frac{18}{30} = 0{,}6$ et $P(S) = \frac{48}{80} = 0{,}6$ : $S$ et $P$ sont indépendants. En revanche, $P_S(P) = \frac{18}{48} = 0{,}375$.'

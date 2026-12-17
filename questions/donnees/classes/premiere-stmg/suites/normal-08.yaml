@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: On calcule $u_1 = 2+0+1 = 3$, $u_2 = 3+1+1 = 5$ et $u_3 = 5+2+1 = 8$. Les points sont de coordonnées $(n;u_n)$.
+explanation: 'On a $u_1 = 2 + 0 + 1 = 3$, $u_2 = 3 + 1 + 1 = 5$ et $u_3 = 5 + 2 + 1 = 8$. Les points $(0;2)$, $(2;5)$ et $(3;8)$ conviennent, mais pas $(1;4)$.'

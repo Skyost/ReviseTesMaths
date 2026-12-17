@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une entreprise fabrique $x$ objets. Son coût de production est donné en euros par une fonction affine $C$. On sait que $C(20) = 560$ et $C(50) = 950$. Quel est le montant des frais fixes en euros ?
 answer: '300'
-explanation: Le coût supplémentaire par objet est $(950-560)\div (50-20) = 13$ €. Les frais fixes correspondent à l'ordonnée à l'origine. On calcule $C(0) = 560-13\times 20 = 300$ €.
+explanation: 'Le coefficient directeur vaut $\frac{950 - 560}{50 - 20} = 13$. Les frais fixes valent $C(0) = 560 - 13 \times 20 = 300$ €.'

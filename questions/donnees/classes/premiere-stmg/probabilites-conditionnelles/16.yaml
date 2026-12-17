@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On sait que $P(A) = 0{,}8$ et $P_A(B) = 0{,}3$. Calculer $P(A\cap B)$.
-answer: 0,24
-explanation: On a $P(A\cap B) = P(A)\times P_A(B) = 0{,}8\times 0{,}3 = 0{,}24$.
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+text: 'On sait que $P(A) = {{a / 10}}$ et $P_A(B) = {{b / 10}}$. Calculer $P(A \cap B)$.'
+answer: '{{a * b / 100}}'
+explanation: 'On a $P(A \cap B) = P(A) \times P_A(B) = {{a / 10}} \times {{b / 10}} = {{a * b / 100}}$.'

@@ -18,4 +18,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: Le matin, $64$ des $80$ clients paient par carte, soit $80$ %. Sur les $200$ clients de la journée, $80$ viennent le matin, soit $40$ %, et $160$ paient par carte, soit $80$ %. Enfin, $64\div 200 = 0{,}32$. Seuls $32$ % des clients de la journée paient par carte le matin.
+explanation: 'Le matin, $\frac{64}{80} = 0{,}8$ : $80$ % paient par carte. Sur les $200$ clients, $\frac{80}{200} = 40$ % viennent le matin, et $\frac{160}{200} = 80$ % paient par carte. En revanche, $\frac{64}{200} = 32$ % paient par carte le matin.'

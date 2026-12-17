@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;1]\cup[9;+\infty [$
 answers:
   - 1
-explanation: Le coefficient de $x^2$ est négatif. La fonction est donc positive entre ses racines $1$ et $9$ et s'annule en celles-ci. On inclut les deux bornes.
+explanation: 'Le coefficient de $x^2$ vaut $-2 < 0$ : $f$ est positive entre ses racines $1$ et $9$. Donc $\mathcal{S} = [1;9]$.'

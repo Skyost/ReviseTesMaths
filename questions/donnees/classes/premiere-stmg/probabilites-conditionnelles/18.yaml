@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Un client est choisi au hasard. Parmi les $80$ clients du matin, $32$ ont payé en espèces. Donner la probabilité qu'il ait payé en espèces sachant qu'il est venu le matin.
 answer: 0,4
-explanation: On se limite aux $80$ clients du matin. Parmi eux, $32$ ont payé en espèces. La probabilité cherchée est donc $\frac{32}{80} = 0{,}4$.
+explanation: 'On se restreint aux $80$ clients du matin : la probabilité vaut $\frac{32}{80} = 0{,}4$.'

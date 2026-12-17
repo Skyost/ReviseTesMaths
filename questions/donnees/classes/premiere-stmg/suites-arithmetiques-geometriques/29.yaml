@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La suite définie par $u_0 = 1$ et $u_{n+1} = 2u_n+3$ est arithmétique.
 answer: false
-explanation: On obtient $1$, $5$ et $13$. Les différences successives valent $4$ et $8$.
+explanation: 'On a $u_0 = 1$, $u_1 = 5$ et $u_2 = 13$. Or, $5 - 1 = 4 \neq 13 - 5 = 8$ : la suite n''est pas arithmétique. L''affirmation est donc fausse.'

@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: On a $g(0) = 5$, $g(2) = 1$, $g(1) = 2$ et $g(4) = 5$. Seul le point $C$ n'appartient pas à la courbe.
+explanation: 'On calcule $g(0) = 5$, $g(2) = 1$, $g(1) = 2 \neq 4$ et $g(4) = 5$. Les points $A$, $B$ et $D$ appartiennent donc à la courbe.'

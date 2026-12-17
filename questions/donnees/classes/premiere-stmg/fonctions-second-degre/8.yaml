@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une fonction du second degré possède toujours deux racines réelles distinctes.
 answer: false
-explanation: La fonction $x\mapsto x^2+1$ ne s'annule pas sur $\mathbb{R}$.
+explanation: 'Un contre-exemple suffit : $x \mapsto x^2 + 1$ ne s''annule pas sur $\mathbb{R}$. L''affirmation est donc fausse.'

@@ -8,4 +8,4 @@ choices:
   - soustrayant
 answers:
   - 1
-explanation: La valeur par laquelle on multiplie chaque terme pour obtenir le suivant est appelée raison de la suite géométrique. On la note généralement $q$.
+explanation: 'Une suite est géométrique si l''on multiplie par le même nombre $q$, la raison, pour passer d''un terme au suivant.'

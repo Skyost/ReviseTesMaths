@@ -11,4 +11,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: On a $f(-2) = -8-8+10+6 = 0$, $f(1) = 1-2-5+6 = 0$ et $f(3) = 27-18-15+6 = 0$. On a trouvé trois racines distinctes. Il ne peut pas y en avoir d'autres.
+explanation: 'On a $f(-2) = -8 - 8 + 10 + 6 = 0$, $f(1) = 1 - 2 - 5 + 6 = 0$ et $f(3) = 27 - 18 - 15 + 6 = 0$. Or, $f$ a au plus trois racines : ce sont donc $-2$, $1$ et $3$.'

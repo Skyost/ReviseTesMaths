@@ -7,4 +7,4 @@ choices:
   - $3h+2h^2$ et $f'(1) = 0$
 answers:
   - 1
-explanation: On a $f(1) = 1$ et $f(1+h) = 1+3h+2h^2$. Le taux vaut $\frac{3h+2h^2}{h} = 3+2h$. Sa limite lorsque $h$ tend vers $0$ est $3$.
+explanation: 'On a $f(1) = 1$ et $f(1 + h) = 2(1 + h)^2 - (1 + h) = 1 + 3h + 2h^2$. Le taux vaut $\frac{3h + 2h^2}{h} = 3 + 2h$, qui tend vers $3$. Donc $f''(1) = 3$.'

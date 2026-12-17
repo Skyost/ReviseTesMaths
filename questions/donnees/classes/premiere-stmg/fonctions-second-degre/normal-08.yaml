@@ -2,4 +2,4 @@ category: normal
 type: input
 text: La parabole représentant une fonction du second degré coupe l'axe des abscisses en un point d'abscisse $-3$. Son axe de symétrie a pour équation $x = 4$. Déterminer l'autre racine.
 answer: '11'
-explanation: Les deux racines sont symétriques par rapport à $4$. La première est à une distance de $4-(-3) = 7$ de $4$. La deuxième est donc $4+7 = 11$.
+explanation: 'Les racines sont symétriques par rapport à $4$. Or, $4 - (-3) = 7$ : l''autre racine vaut donc $4 + 7 = 11$.'

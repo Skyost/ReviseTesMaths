@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une association possède $600$ € et économise $45$ € par mois. Au bout de combien de mois entiers disposera-t-elle pour la première fois d'au moins $1\,000$ € ?
 answer: '9'
-explanation: Le montant disponible après $n$ mois vaut $600+45n$. On résout $600+45n\ge 1\,000$, soit $n\ge \frac{400}{45}$. Le premier entier qui convient est $9$.
+explanation: 'On résout $600 + 45n \geq 1\,000$ : $n \geq \frac{400}{45} \approx 8{,}9$. Il faut donc attendre $9$ mois.'

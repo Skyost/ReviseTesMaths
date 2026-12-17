@@ -3,4 +3,4 @@ type: input
 text: Donner l'écriture décimale de $2{,}5$ %.
 decimalOnly: true
 answer: 0,025
-explanation: On a $2{,}5$ % $= \frac{2{,}5}{100} = 0{,}025$.
+explanation: 'On a $2{,}5$ % $= \frac{2{,}5}{100} = 0{,}025$.'

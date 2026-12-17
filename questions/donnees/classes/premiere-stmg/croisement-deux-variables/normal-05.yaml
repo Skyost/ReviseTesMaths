@@ -10,4 +10,4 @@ text: |-
 
   Donner la fréquence des clients satisfaits parmi ceux qui sont partis à Rome en %.
 answer: '90'
-explanation: Il y a $72+8 = 80$ clients partis à Rome. Parmi eux, $72$ sont satisfaits. La fréquence cherchée est donc $72\div 80 = 0{,}9$, soit $90$ %.
+explanation: 'Il y a $72 + 8 = 80$ clients partis à Rome, dont $72$ satisfaits : $\frac{72}{80} = 0{,}9$, soit $90$ %.'

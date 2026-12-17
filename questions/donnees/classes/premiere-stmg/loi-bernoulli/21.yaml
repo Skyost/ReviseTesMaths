@@ -11,4 +11,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: On doit obtenir deux succès et un échec. Suivant la place de l'échec, on obtient les chemins $ESS$, $SES$ ou $SSE$.
+explanation: 'On place l''unique échec : $ESS$, $SES$ ou $SSE$.'

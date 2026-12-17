@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: On sait que $f(2) = 7$ et $f(5) = 19$. Calculer le taux de variation de $f$ entre $2$ et $5$.
-answer: '4'
-explanation: On a $\frac{f(5)-f(2)}{5-2} = \frac{19-7}{5-2} = \frac{12}{3} = 4$.
+variables:
+  a: 'randint(1, 5)'
+  d: 'randint(2, 4)'
+  m: 'randint(2, 6)'
+  y: 'randint(1, 9)'
+text: 'On sait que $f({{a}}) = {{y}}$ et $f({{a + d}}) = {{y + m * d}}$. Calculer le taux de variation de $f$ entre ${{a}}$ et ${{a + d}}$.'
+answer: '{{m}}'
+explanation: 'Le taux de variation vaut $\frac{f({{a + d}}) - f({{a}})}{ {{a + d}} - {{a}} } = \frac{ {{y + m * d}} - {{y}} }{ {{d}} } = \frac{ {{m * d}} }{ {{d}} } = {{m}}$.'

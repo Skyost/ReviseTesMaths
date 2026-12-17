@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une urne contient $5$ boules rouges, $3$ boules bleues et $2$ boules vertes. On tire une boule au hasard. On gagne $1$ € si elle n'est pas rouge et rien sinon. Calculer l'espérance du gain en euros.
 answer: 0,5
-explanation: Le succès est « tirer une boule bleue ou verte ». Sa probabilité vaut $\frac{3+2}{10} = 0{,}5$. Le gain suit donc une loi de Bernoulli de paramètre $0{,}5$. Son espérance est égale à $0{,}5$ €.
+explanation: 'Le succès « la boule n''est pas rouge » a pour probabilité $\frac{3 + 2}{10} = 0{,}5$. Le gain suit une loi de Bernoulli de paramètre $0{,}5$ : son espérance vaut donc $0{,}5$ €.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On associe $1$ au succès et $0$ à l'échec. Les nombres $0{,}3$ et $0{,}7$ sont les probabilités associées à ces deux valeurs.
+explanation: 'On associe $1$ au succès et $0$ à l''échec : $X$ prend les valeurs $0$ et $1$.'

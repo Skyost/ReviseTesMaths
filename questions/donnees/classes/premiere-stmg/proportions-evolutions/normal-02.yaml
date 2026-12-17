@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une association compte $180$ adhérents. Les mineurs représentent les $\frac{2}{9}$ des adhérents et $75$ % des mineurs sont des filles. Combien de filles mineures l'association compte-t-elle ?
 answer: '30'
-explanation: On compte $180\times \frac{2}{9} = 40$ mineurs. Parmi eux, il y a $40\times 0{,}75 = 30$ filles.
+explanation: 'Il y a $180 \times \frac{2}{9} = 40$ mineurs, dont $40 \times 0{,}75 = 30$ filles.'

@@ -6,4 +6,4 @@ variables:
   c: randint(3, 10)
 text: Parmi les ${{a}}$ adhérents d'un club, ${{b}}$ sont juniors. Les juniors sont ${{c}}$ à participer aux compétitions. Donner le nombre de juniors qui ne participent pas aux compétitions.
 answer: '{{b-c}}'
-explanation: On s'intéresse uniquement aux ${{b}}$ juniors. Parmi eux, ${{c}}$ participent aux compétitions. Il en reste donc ${{b}}-{{c}} = {{b-c}}$ qui n'y participent pas.
+explanation: 'Parmi les ${{b}}$ juniors, ${{c}}$ participent : il en reste ${{b}} - {{c}} = {{b-c}}$.'

@@ -7,4 +7,4 @@ choices:
   - $f(6) = -4$
 answers:
   - 1
-explanation: L'ordonnée du point $A$ est l'image de son abscisse par $f$. On a donc $f(4) = -6$.
+explanation: 'L''ordonnée de $A$ est l''image de son abscisse : $f(4) = -6$.'

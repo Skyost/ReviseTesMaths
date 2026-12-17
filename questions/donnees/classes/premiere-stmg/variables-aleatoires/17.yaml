@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si $P(X<5) = 0{,}2$, alors $P(X>5) = 0{,}8$ dans tous les cas.
 answer: false
-explanation: Le contraire de $\{X<5\}$ est $\{X\ge 5\}$. Il faut tenir compte de la valeur $5$.
+explanation: 'Le contraire de $\{X < 5\}$ est $\{X \geq 5\}$ : on a $P(X \geq 5) = 0{,}8$, mais $P(X > 5)$ peut être plus petite. L''affirmation est donc fausse.'

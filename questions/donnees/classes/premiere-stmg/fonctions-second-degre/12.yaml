@@ -1,10 +1,11 @@
 category: quick
-type: choice
-text: Donner la forme développée de $(x-2)(x+7)$.
-choices:
-  - $x^2+5x-14$
-  - $x^2-5x-14$
-  - $x^2+9x+14$
-answers:
-  - 1
-explanation: D'après la double distributivité, on a $(x-2)(x+7) = x^2+7x-2x-14 = x^2+5x-14$.
+type: expression
+form: developed
+variables:
+  p: 'randint(1, 9)'
+  q: 'randint(1, 9)'
+conditions:
+  - 'q - p > 1'
+text: 'Donner la forme développée de $(x - {{p}})(x + {{q}})$.'
+answer: 'x^2 + {{q - p}}x - {{p * q}}'
+explanation: 'Par double distributivité : $(x - {{p}})(x + {{q}}) = x^2 + {{q}}x - {{p}}x - {{p * q}} = x^2 + {{q - p}}x - {{p * q}}$.'

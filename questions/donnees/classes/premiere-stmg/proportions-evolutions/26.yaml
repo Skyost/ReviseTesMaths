@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est le coefficient multiplicateur réciproque de $0{,}8$ ?
 answer: 1,25
-explanation: On cherche le nombre qui, multiplié par $0{,}8$, donne $1$. On a $\frac{1}{0{,}8} = 1{,}25$.
+explanation: 'Le coefficient réciproque vaut $\frac{1}{0{,}8} = 1{,}25$.'

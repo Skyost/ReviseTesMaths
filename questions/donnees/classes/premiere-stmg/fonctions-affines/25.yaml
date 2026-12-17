@@ -5,4 +5,4 @@ variables:
   b: a*randint(2, 12)
 text: La fonction linéaire $f$ vérifie $f({{a}}) = {{b}}$. Donner son coefficient directeur.
 answer: '{{b/a}}'
-explanation: On a $f(x) = ax$. Comme $f({{a}}) = {{b}}$, on a ${{a}}a = {{b}}$. D'où $a = {{b}}\div {{a}} = {{b/a}}$.
+explanation: 'On a $f(x) = ax$, et $f({{a}}) = {{b}}$ : ${{a}}a = {{b}}$, donc $a = {{b/a}}$.'

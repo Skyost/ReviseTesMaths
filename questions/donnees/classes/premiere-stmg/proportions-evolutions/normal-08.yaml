@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Sur deux années, le nombre de clients d'une entreprise a augmenté de $17$ %. La première année, il avait diminué de $10$ %. Quel est le pourcentage d'augmentation la deuxième année ?
 answer: '30'
-explanation: Le coefficient global vaut $1{,}17$ et celui de la première année $0{,}9$. Le coefficient de la deuxième année est $1{,}17\div 0{,}9 = 1{,}3$, soit une hausse de $30$ %.
+explanation: 'On note $C$ le coefficient de la deuxième année : $0{,}9 \times C = 1{,}17$. Donc $C = \frac{1{,}17}{0{,}9} = 1{,}3$, soit une hausse de $30$ %.'

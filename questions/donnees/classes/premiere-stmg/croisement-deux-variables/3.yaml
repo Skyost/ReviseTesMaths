@@ -7,4 +7,4 @@ choices:
   - La somme des effectifs des deux marges
 answers:
   - 1
-explanation: On compte les individus qui vérifient à la fois la condition indiquée en début de ligne et celle indiquée en tête de colonne.
+explanation: 'Une case hors totaux donne l''effectif des individus qui présentent à la fois la valeur de la ligne et celle de la colonne.'

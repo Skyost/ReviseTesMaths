@@ -5,4 +5,4 @@ figure:
   file: suite.svg
   description: De gauche à droite, pour les rangs de 0 à 8, les ordonnées des points sont 2, 4, 3, 1, 4, 5, 4, 2 et 3.
 answer: '4'
-explanation: On lit l'ordonnée du point d'abscisse $6$. Il s'agit du septième point en partant de la gauche.
+explanation: 'On lit l''ordonnée du point d''abscisse $6$ : $u_6 = 4$.'

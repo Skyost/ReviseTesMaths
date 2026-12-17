@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une machine perd $15$ % de sa valeur chaque année. Par quel nombre sa valeur est-elle multipliée chaque année ?
 answer: 0,85
-explanation: La machine conserve chaque année $100-15 = 85$ % de sa valeur. On multiplie donc sa valeur par $\frac{85}{100} = 0{,}85$.
+explanation: 'Une baisse de $15$ % correspond au coefficient $1 - 0{,}15 = 0{,}85$.'

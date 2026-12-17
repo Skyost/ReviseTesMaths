@@ -2,4 +2,4 @@ category: normal
 type: input
 text: La simulation d'une épreuve de Bernoulli a donné $48$ succès en $80$ essais. On effectue $20$ essais supplémentaires. Combien de succès doit-on obtenir lors de ces $20$ essais pour que la fréquence finale des succès soit égale à $0{,}55$ ?
 answer: '7'
-explanation: À l'issue des $100$ essais, il faut avoir obtenu $0{,}55\times 100 = 55$ succès. Il en manque donc $55-48 = 7$.
+explanation: 'Sur $100$ essais, il faut $0{,}55 \times 100 = 55$ succès. Il en manque donc $55 - 48 = 7$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Pour une livraison de $x$ kilomètres, deux transporteurs proposent les tarifs en euros $A(x) = 50+0{,}8x$ et $B(x) = 20+1{,}1x$. À partir de quelle distance entière en km le premier transporteur est-il strictement moins cher ?
 answer: '101'
-explanation: On résout $50+0{,}8x<20+1{,}1x$. On obtient $30<0{,}3x$, soit $x>100$. La première distance entière qui convient est $101$ km.
+explanation: 'On résout $50 + 0{,}8x < 20 + 1{,}1x$ : $30 < 0{,}3x$, soit $x > 100$. Le premier transporteur est donc moins cher à partir de $101$ km.'

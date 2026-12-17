@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La droite représentant la fonction $x\mapsto 5$ est parallèle à l'axe des abscisses.
 answer: true
-explanation: Tous les points de cette droite ont la même ordonnée, à savoir $5$. La droite est donc horizontale.
+explanation: 'Tous les points de la droite ont pour ordonnée $5$ : elle est parallèle à l''axe des abscisses. L''affirmation est donc vraie.'

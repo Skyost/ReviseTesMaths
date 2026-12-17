@@ -7,4 +7,4 @@ choices:
   - La courbe descend nécessairement.
 answers:
   - 1
-explanation: Le point d'abscisse $x$ de la courbe a pour ordonnée $f(x)$. Si cette ordonnée est strictement négative, le point est situé sous l'axe des abscisses.
+explanation: 'Le point d''abscisse $x$ a pour ordonnée $f(x) < 0$ : il est sous l''axe des abscisses.'

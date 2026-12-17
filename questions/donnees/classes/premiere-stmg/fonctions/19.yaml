@@ -8,4 +8,4 @@ choices:
   - les deux courbes se coupent
 answers:
   - 1
-explanation: Pour une même abscisse $x$, on compare les ordonnées des points des deux courbes. La plus grande ordonnée correspond au point situé le plus haut.
+explanation: 'On a $f(x) > g(x)$ lorsque la courbe de $f$ est strictement au-dessus de celle de $g$.'

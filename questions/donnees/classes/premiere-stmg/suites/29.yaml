@@ -7,4 +7,4 @@ choices:
   - $u_{n+1} = u_n+320$
 answers:
   - 1
-explanation: D'une année à l'autre, le nombre de clients augmente de $25$. On ajoute donc $25$ à $u_n$ pour obtenir $u_{n+1}$.
+explanation: 'Chaque année, le nombre de clients augmente de $25$ : $u_{n + 1} = u_n + 25$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On lance quatre fois une pièce équilibrée de manière indépendante. On note $N$ le nombre de fois où l'on obtient pile. Calculer $P(N = 2)$.
 answer: 0,375
-explanation: Sur les $16$ chemins équiprobables de l'arbre, six conviennent. On peut obtenir $PPFF$, $PFPF$, $PFFP$, $FPPF$, $FPFP$ ou $FFPP$. Donc $P(N = 2) = \frac{6}{16} = 0{,}375$.
+explanation: 'Sur les $16$ chemins équiprobables, six contiennent deux piles : $PPFF$, $PFPF$, $PFFP$, $FPPF$, $FPFP$ et $FFPP$. Donc $P(N = 2) = \frac{6}{16} = 0{,}375$.'

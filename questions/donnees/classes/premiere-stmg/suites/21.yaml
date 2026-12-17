@@ -5,4 +5,4 @@ associations:
   $u_n = n^2$: $9$
   $v_n = 2n$: $6$
   $w_n = 2^n$: $8$
-explanation: Pour $n = 3$, on obtient $u_3 = 3^2 = 9$, $v_3 = 2\times 3 = 6$ et $w_3 = 2^3 = 8$.
+explanation: 'Pour $n = 3$ : $u_3 = 3^2 = 9$, $v_3 = 2 \times 3 = 6$ et $w_3 = 2^3 = 8$.'

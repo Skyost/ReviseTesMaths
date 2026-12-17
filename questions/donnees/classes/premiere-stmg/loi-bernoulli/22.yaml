@@ -5,4 +5,4 @@ figure:
   file: succes.svg
   description: À la première épreuve, les branches S indice 1 et E indice 1 portent respectivement 0,4 et 0,6. À partir de chaque sommet, les branches S indice 2 et E indice 2 portent respectivement 0,4 et 0,6.
 answer: 0,16
-explanation: L'événement $S_1\cap S_2$ correspond à deux succès. D'après l'arbre de probabilités, $P(S_1\cap S_2) = 0{,}4\times 0{,}4 = 0{,}16$.
+explanation: 'D''après l''arbre : $P(S_1 \cap S_2) = 0{,}4 \times 0{,}4 = 0{,}16$.'

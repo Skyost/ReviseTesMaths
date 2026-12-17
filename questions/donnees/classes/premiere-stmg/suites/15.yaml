@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Soit $(v_n)$ définie par $v_1 = 7$ et $v_{n+1} = v_n-3$. Calculer $v_3$.
-answer: '1'
-explanation: On a $v_2 = v_1-3 = 7-3 = 4$. Puis $v_3 = v_2-3 = 4-3 = 1$.
+variables:
+  a: 'randint(5, 20)'
+  r: 'randint(2, 6)'
+text: 'Soit $(v_n)$ définie par $v_1 = {{a}}$ et $v_{n + 1} = v_n - {{r}}$. Calculer $v_3$.'
+answer: '{{a - 2 * r}}'
+explanation: 'On a $v_2 = v_1 - {{r}} = {{a - r}}$. Puis $v_3 = v_2 - {{r}} = {{a - 2 * r}}$.'

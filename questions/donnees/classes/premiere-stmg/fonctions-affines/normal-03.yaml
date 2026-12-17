@@ -9,4 +9,4 @@ text: |-
 
   Donner $f(5)$.
 answer: '-1'
-explanation: Le coefficient directeur vaut $\frac{5-13}{2-(-2)} = -2$. De $2$ à $5$, l'abscisse augmente de $3$. L'image diminue donc de $6$, d'où $f(5) = 5-6 = -1$.
+explanation: 'Le coefficient directeur vaut $\frac{5 - 13}{2 - (-2)} = -2$. De $2$ à $5$, $x$ augmente de $3$ : l''image diminue de $6$. Donc $f(5) = 5 - 6 = -1$.'

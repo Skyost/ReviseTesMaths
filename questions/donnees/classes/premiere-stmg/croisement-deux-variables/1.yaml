@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On étudie à la fois la classe et le moyen de transport de chaque élève. Combien de caractères étudie-t-on ?
 answer: '2'
-explanation: Pour chaque élève, on relève deux informations, sa classe et son moyen de transport. Chacune correspond à un caractère.
+explanation: 'Pour chaque élève, on relève sa classe et son moyen de transport : on étudie donc $2$ caractères.'

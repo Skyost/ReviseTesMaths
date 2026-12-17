@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: On peut obtenir l'effectif total en additionnant les effectifs marginaux correspondant aux différentes valeurs d'un même caractère.
 answer: true
-explanation: Pour un même caractère, chaque individu est compté une seule fois. La somme des effectifs marginaux correspondants donne donc l'effectif total.
+explanation: 'Pour un même caractère, chaque individu est compté une seule fois : la somme des effectifs marginaux vaut l''effectif total. L''affirmation est donc vraie.'

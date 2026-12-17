@@ -5,4 +5,4 @@ associations:
   $A(2;5)$: $f(2) = 5$
   $B(5;0)$: $f(5) = 0$
   $C(0;-2)$: $f(0) = -2$
-explanation: Pour chaque point, l'ordonnée est l'image de l'abscisse par $f$. On lit donc $f(2) = 5$ pour $A$, $f(5) = 0$ pour $B$ et $f(0) = -2$ pour $C$.
+explanation: 'Pour chaque point, l''ordonnée est l''image de l''abscisse : $f(2) = 5$, $f(5) = 0$ et $f(0) = -2$.'

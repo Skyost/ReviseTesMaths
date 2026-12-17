@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un sondage porte sur $500$ personnes. Dans le tableau croisé de fréquences, la fréquence marginale de la réponse « oui » est de $0{,}64$ et celle du couple « moins de $25$ ans et oui » est de $0{,}16$. Combien de personnes de $25$ ans ou plus ont répondu « oui » ?
 answer: '240'
-explanation: La fréquence du couple « $25$ ans ou plus et oui » vaut $0{,}64-0{,}16 = 0{,}48$. L'effectif correspondant est $500\times 0{,}48 = 240$.
+explanation: 'La fréquence du couple « $25$ ans ou plus et oui » vaut $0{,}64 - 0{,}16 = 0{,}48$. Donc $500 \times 0{,}48 = 240$ personnes.'

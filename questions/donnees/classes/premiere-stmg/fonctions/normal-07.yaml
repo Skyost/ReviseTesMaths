@@ -9,4 +9,4 @@ text: |-
 
   De quel pourcentage le prix a-t-il baissé entre le début et le moment où il est minimal ?
 answer: '30'
-explanation: Le prix passe de $80$ € à $56$ €. La baisse est de $24$ € et représente $24\div 80 = 0{,}3$, soit $30$ % du prix initial.
+explanation: 'Le prix passe de $80$ € à $56$ €. Le taux d''évolution vaut $\frac{56 - 80}{80} = -0{,}3$ : le prix a donc baissé de $30$ %.'

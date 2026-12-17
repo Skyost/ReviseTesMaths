@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux événements incompatibles de probabilités strictement positives sont indépendants.
 answer: false
-explanation: La probabilité de leur intersection est nulle alors que le produit de leurs probabilités est strictement positif.
+explanation: 'On a $P(A \cap B) = 0$, mais $P(A) \times P(B) > 0$ : ils ne sont pas indépendants. L''affirmation est donc fausse.'

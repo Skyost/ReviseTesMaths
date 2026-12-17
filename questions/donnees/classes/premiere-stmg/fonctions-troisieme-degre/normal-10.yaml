@@ -7,4 +7,4 @@ choices:
   - Car un polynôme du troisième degré n'a qu'une seule racine dans tous les cas.
 answers:
   - 1
-explanation: Pour tout réel $x$, $(x+1)^2\ge 0$. Donc $x^2+2x+4\ge 3$. Le second facteur ne s'annule jamais et le premier s'annule uniquement pour $x = 2$.
+explanation: 'On a $x^2 + 2x + 4 = (x + 1)^2 + 3 \geq 3 > 0$ : ce facteur ne s''annule jamais. Seul $x - 2$ s''annule, en $2$.'

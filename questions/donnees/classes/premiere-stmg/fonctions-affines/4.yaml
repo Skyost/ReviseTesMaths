@@ -8,4 +8,4 @@ choices:
   - $f(-1)$
 answers:
   - 1
-explanation: La droite coupe l'axe des ordonnées en un point d'abscisse $0$. Son ordonnée est donc $f(0)$.
+explanation: 'La droite coupe l''axe des ordonnées au point d''abscisse $0$ : l''ordonnée à l''origine vaut $f(0)$.'

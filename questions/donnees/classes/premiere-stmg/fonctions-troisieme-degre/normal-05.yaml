@@ -1,5 +1,6 @@
 category: normal
-type: input
-text: Soit $g:x\mapsto (x-2)(x+3)(x-4)$. Donner le coefficient de $x^2$ dans la forme développée de $g(x)$.
-answer: '-3'
-explanation: On a $(x-2)(x+3) = x^2+x-6$. Ainsi, $g(x) = (x^2+x-6)(x-4) = x^3-3x^2-10x+24$. Le coefficient cherché est $-3$.
+type: expression
+form: developed
+text: 'Soit $g : x \mapsto (x - 2)(x + 3)(x - 4)$. Développer et réduire $g(x)$.'
+answer: 'x^3 - 3x^2 - 10x + 24'
+explanation: 'On a $(x - 2)(x + 3) = x^2 + x - 6$. Donc $g(x) = (x^2 + x - 6)(x - 4) = x^3 - 4x^2 + x^2 - 4x - 6x + 24 = x^3 - 3x^2 - 10x + 24$.'

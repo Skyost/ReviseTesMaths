@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une suite dont tous les termes sont égaux est constante.
 answer: true
-explanation: Quel que soit le rang $n$, on a $u_{n+1} = u_n$. La valeur du terme ne varie donc pas.
+explanation: 'On a $u_{n + 1} = u_n$ pour tout $n$ : la suite est constante. L''affirmation est donc vraie.'

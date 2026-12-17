@@ -9,4 +9,4 @@ text: |-
 
   À l'aide de ce tableau, calculer $f(f(0))$.
 answer: '3'
-explanation: On lit d'abord $f(0) = -2$. On cherche donc l'image de $-2$ par $f$. On lit $f(-2) = 3$.
+explanation: 'On lit $f(0) = -2$, puis $f(-2) = 3$. Donc $f(f(0)) = 3$.'

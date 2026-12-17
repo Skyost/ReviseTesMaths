@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une quantité est multipliée par $2{,}3$. Quel est le pourcentage d'augmentation ?
 answer: '130'
-explanation: On soustrait $1$ au coefficient multiplicateur. On obtient $2{,}3-1 = 1{,}3$, soit une hausse de $130$ %.
+explanation: 'On a $2{,}3 = 1 + 1{,}3$ : c''est donc une hausse de $130$ %.'

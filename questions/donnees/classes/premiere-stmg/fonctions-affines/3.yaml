@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Soit $f:x\mapsto 12-0{,}5x$. Donner le coefficient directeur de $f$.
 answer: -0,5
-explanation: On peut écrire $f(x) = -0{,}5x+12$. Le coefficient directeur est le nombre qui multiplie $x$, soit $-0{,}5$.
+explanation: 'On a $f(x) = -0{,}5x + 12$ : le coefficient directeur vaut $-0{,}5$.'

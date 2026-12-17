@@ -11,4 +11,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: On cherche les entiers strictement supérieurs à $1$ et inférieurs ou égaux à $4$. On exclut donc $1$ et on conserve $4$.
+explanation: 'On garde les entiers $x$ tels que $1 < x \leq 4$ : $2$, $3$ et $4$.'

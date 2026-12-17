@@ -6,4 +6,4 @@ variables:
   c: randint(1, 6)
 text: Si $f(x) = x^2-{{a}}x+{{b}}$, calculer $f'({{c}})$.
 answer: '{{2*c-a}}'
-explanation: On a $f'(x) = 2x-{{a}}$. D'où $f'({{c}}) = 2\times {{c}}-{{a}} = {{2*c-a}}$.
+explanation: 'On a $f''(x) = 2x - {{a}}$. Donc $f''({{c}}) = 2 \times {{c}} - {{a}} = {{2*c-a}}$.'

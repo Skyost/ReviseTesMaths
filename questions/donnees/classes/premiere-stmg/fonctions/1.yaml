@@ -8,4 +8,4 @@ choices:
   - un nombre nécessairement positif
 answers:
   - 1
-explanation: À tout réel $x$ de $\mathcal{D}$, la fonction $f$ associe un seul réel, noté $f(x)$. C'est l'image de $x$ par $f$.
+explanation: 'Une fonction associe à chaque réel $x$ de $\mathcal{D}$ un unique réel $f(x)$, son image.'

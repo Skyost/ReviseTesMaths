@@ -8,4 +8,4 @@ choices:
   - constante
 answers:
   - 1
-explanation: Lorsque $x$ augmente de $1$, son image varie de la valeur du coefficient directeur. Si ce dernier est strictement négatif, l'image diminue.
+explanation: 'Si le coefficient directeur est strictement négatif, la fonction est strictement décroissante.'

@@ -5,4 +5,4 @@ associations:
   $0{,}1$: $0{,}9$
   $0{,}32$: $0{,}68$
   $0{,}75$: $0{,}25$
-explanation: L'espérance de $X$ est égale à la probabilité du succès. On obtient donc $1-0{,}1 = 0{,}9$, $1-0{,}32 = 0{,}68$ et $1-0{,}75 = 0{,}25$.
+explanation: 'On a $E(X) = p = 1 - P(\text{échec})$ : $1 - 0{,}1 = 0{,}9$, $1 - 0{,}32 = 0{,}68$ et $1 - 0{,}75 = 0{,}25$.'

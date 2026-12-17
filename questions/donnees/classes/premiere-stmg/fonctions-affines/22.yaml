@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si $f$ est une fonction affine croissante, alors $f(0)\ge 0$.
 answer: false
-explanation: Par exemple, $f(x) = 2x-3$ définit une fonction croissante et $f(0) = -3$.
+explanation: 'Un contre-exemple suffit : $f(x) = 2x - 3$ est croissante, mais $f(0) = -3 < 0$. L''affirmation est donc fausse.'

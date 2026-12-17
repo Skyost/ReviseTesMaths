@@ -7,4 +7,4 @@ choices:
   - Elle est constante.
 answers:
   - 1
-explanation: La fonction cube est strictement croissante sur $\mathbb{R}$. La multiplication par $-3$ change le sens de variation et l'ajout de $1$ le conserve.
+explanation: 'La fonction cube est strictement croissante. Multiplier par $-3 < 0$ inverse le sens de variation : la fonction est strictement décroissante.'

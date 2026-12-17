@@ -7,4 +7,4 @@ choices:
   - $[0;20]\cup[85;100]$
 answers:
   - 1
-explanation: L'inégalité est vérifiée lorsque la courbe est au-dessus de l'axe des abscisses ou sur celui-ci. Les deux valeurs pour lesquelles le bénéfice est nul sont donc incluses.
+explanation: 'La courbe est au-dessus de l''axe des abscisses ou sur celui-ci entre $20$ et $85$. Donc $\mathcal{S} = [20;85]$.'

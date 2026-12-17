@@ -7,4 +7,4 @@ choices:
   - $P(A) = P(B)$
 answers:
   - 1
-explanation: Le dénominateur du quotient $\frac{P(A\cap B)}{P(A)}$ doit être non nul. Comme une probabilité est positive ou nulle, il faut que $P(A)>0$.
+explanation: 'Le dénominateur $P(A)$ doit être non nul : il faut $P(A) > 0$.'

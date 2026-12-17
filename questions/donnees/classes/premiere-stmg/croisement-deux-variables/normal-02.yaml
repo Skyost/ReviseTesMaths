@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans un lycée, $105$ élèves de première STMG et $75$ élèves de première générale ont choisi chacun un atelier. Parmi eux, $63$ élèves de première STMG et $54$ élèves de première générale ont choisi le théâtre. Combien d'élèves ont choisi un autre atelier ?
 answer: '63'
-explanation: En première STMG, $105-63 = 42$ élèves ont choisi un autre atelier. En première générale, il y en a $75-54 = 21$. Au total, $42+21 = 63$ élèves ont choisi un autre atelier.
+explanation: 'En STMG, $105 - 63 = 42$ élèves ont choisi un autre atelier ; en générale, $75 - 54 = 21$. Au total : $42 + 21 = 63$ élèves.'

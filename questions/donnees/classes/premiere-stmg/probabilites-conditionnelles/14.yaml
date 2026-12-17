@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si $A\subset B$ et $P(A)>0$, alors $P_A(B) = 1$.
 answer: true
-explanation: Toute issue qui réalise $A$ réalise aussi $B$. Ainsi, $A\cap B = A$. D'où $P_A(B) = \frac{P(A)}{P(A)} = 1$.
+explanation: 'Si $A \subset B$, $A \cap B = A$. Donc $P_A(B) = \frac{P(A)}{P(A)} = 1$ : l''affirmation est vraie.'

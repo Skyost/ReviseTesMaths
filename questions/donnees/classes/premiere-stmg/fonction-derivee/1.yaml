@@ -8,4 +8,4 @@ choices:
   - $f(a)$ est strictement positif
 answers:
   - 1
-explanation: La fonction $f$ est dérivable en $a$ lorsque son taux de variation entre $a$ et $a+h$ admet une limite finie quand $h$ tend vers $0$. Cette limite est le nombre dérivé $f'(a)$.
+explanation: 'La fonction $f$ est dérivable en $a$ lorsque le nombre dérivé $f''(a)$ existe, c''est-à-dire lorsque le taux de variation entre $a$ et $a + h$ a une limite finie quand $h$ tend vers $0$.'

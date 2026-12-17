@@ -8,4 +8,4 @@ choices:
   - est nulle si la première épreuve est un succès
 answers:
   - 1
-explanation: Les deux épreuves sont indépendantes. Que l'on ait obtenu un succès ou un échec lors de la première épreuve, la probabilité du succès à la deuxième vaut toujours $p$.
+explanation: 'Les épreuves sont indépendantes : la probabilité du succès vaut toujours $p$, quel que soit le premier résultat.'

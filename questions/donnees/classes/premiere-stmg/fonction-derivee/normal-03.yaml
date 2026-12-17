@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Soit $f:x\mapsto x^2-4x+1$. Déterminer l'équation réduite de la tangente à sa courbe au point d'abscisse $1$.
-choices:
-  - $y = -2x$
-  - $y = -2x-2$
-  - $y = 2x-4$
-answers:
-  - 1
-explanation: On a $f'(x) = 2x-4$, donc $f'(1) = -2$. De plus, $f(1) = -2$. L'équation est $y = -2(x-1)-2 = -2x$.
+type: expression
+text: 'Soit $f : x \mapsto x^2 - 4x + 1$. Compléter l''équation réduite de la tangente à sa courbe au point d''abscisse $1$ : $y = \dots$'
+answer: '-2x'
+explanation: 'On a $f''(x) = 2x - 4$, donc $f''(1) = -2$ et $f(1) = -2$. La tangente a pour équation $y = f''(1)(x - 1) + f(1) = -2(x - 1) - 2$, soit $y = -2x$.'

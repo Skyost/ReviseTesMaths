@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On lance un dé équilibré numéroté de $1$ à $6$. On gagne $5$ € si on obtient six, $2$ € si on obtient un autre nombre pair et on perd $1$ € sinon. On note $X$ le gain algébrique en euros. Calculer $E(X)$.
 answer: '1'
-explanation: Le gain vaut $5$ avec une probabilité de $\frac{1}{6}$, $2$ avec une probabilité de $\frac{2}{6}$ et $-1$ avec une probabilité de $\frac{3}{6}$. Donc $E(X) = \frac{5+4-3}{6} = 1$ €.
+explanation: 'On a $E(X) = 5 \times \frac{1}{6} + 2 \times \frac{2}{6} + (-1) \times \frac{3}{6} = \frac{5 + 4 - 3}{6} = 1$ €.'

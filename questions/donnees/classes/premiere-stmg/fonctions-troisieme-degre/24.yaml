@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: Si $0<x<1$, alors $x>0$, $x-1<0$ et $x+1>0$. Un seul facteur est strictement négatif. Le produit est donc strictement négatif.
+explanation: 'Si $0 < x < 1$ : $x > 0$, $x - 1 < 0$ et $x + 1 > 0$. Un seul facteur est négatif : le produit est strictement négatif.'

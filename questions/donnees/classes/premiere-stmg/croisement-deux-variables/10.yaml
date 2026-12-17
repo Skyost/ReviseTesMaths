@@ -1,10 +1,13 @@
 category: quick
 type: input
+variables:
+  a: 'randint(10, 60)'
+  b: 'randint(10, 60)'
 text: |-
   Compléter la case manquante.
 
   | Trajet | Pied | Bus | Total |
   | :---: | :---: | :---: | :---: |
-  | Élèves | ? | 43 | 70 |
-answer: '27'
-explanation: Parmi les $70$ élèves, $43$ viennent en bus. Il y a donc $70-43 = 27$ élèves qui viennent à pied.
+  | Élèves | ? | {{b}} | {{a + b}} |
+answer: '{{a}}'
+explanation: 'Parmi les ${{a + b}}$ élèves, ${{b}}$ viennent en bus : il y en a donc ${{a + b}} - {{b}} = {{a}}$ qui viennent à pied.'

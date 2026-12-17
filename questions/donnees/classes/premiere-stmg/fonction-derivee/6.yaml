@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: Soit $f(x)=-{{a}} x+7$. Donner la valeur de $f'(0)$.
 answer: '{{0-a}}'
-explanation: La dérivée de la fonction affine $x\mapsto ax+b$ est la fonction constante $x\mapsto a$. Ici, on a donc $f'(0) = -{{a}}$.
+explanation: 'La dérivée de $x \mapsto ax + b$ est $x \mapsto a$. Donc $f''(0) = -{{a}}$.'

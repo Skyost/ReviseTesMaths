@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Si $P_A(B) = 0{,}7$, que vaut $P_A(\overline{B})$ ?
 answer: 0,3
-explanation: Sachant que $A$ est réalisé, les événements $B$ et $\overline{B}$ sont contraires. On a $P_A(\overline{B}) = 1-P_A(B) = 1-0{,}7 = 0{,}3$.
+explanation: 'Sachant $A$, les événements $B$ et $\overline{B}$ sont contraires : $P_A(\overline{B}) = 1 - 0{,}7 = 0{,}3$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un article coûte $18$ € et représente $4$ % du budget mensuel de Léa. Quel est le budget mensuel de Léa en euros ?
 answer: '450'
-explanation: On note $B$ le budget mensuel en euros. On a $0{,}04B = 18$, donc $B = 18\div 0{,}04 = 450$ €.
+explanation: 'On note $B$ le budget : $0{,}04B = 18$. Donc $B = \frac{18}{0{,}04} = 450$ €.'

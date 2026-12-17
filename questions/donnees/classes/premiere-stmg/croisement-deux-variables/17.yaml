@@ -9,4 +9,4 @@ text: |-
   | B | 0,2 | 0,4 |
 decimalOnly: true
 answer: 0,5
-explanation: On additionne les deux fréquences de la colonne « Oui ». On obtient $0{,}3+0{,}2 = 0{,}5$.
+explanation: 'On additionne les fréquences de la colonne « Oui » : $0{,}3 + 0{,}2 = 0{,}5$.'

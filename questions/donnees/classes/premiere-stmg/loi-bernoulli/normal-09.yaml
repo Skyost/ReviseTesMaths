@@ -7,4 +7,4 @@ choices:
   - $[0{,}3;0{,}7]$
 answers:
   - 1
-explanation: Avec $n = 100$, on obtient $s\approx \frac{1}{2\times 10} = 0{,}05$. On retranche et on ajoute $2\times 0{,}05 = 0{,}1$ au paramètre $p = 0{,}5$.
+explanation: 'Avec $n = 100$ : $s \approx \frac{1}{2 \times 10} = 0{,}05$. Donc $[p - 2s;p + 2s] = [0{,}5 - 0{,}1;0{,}5 + 0{,}1] = [0{,}4;0{,}6]$.'

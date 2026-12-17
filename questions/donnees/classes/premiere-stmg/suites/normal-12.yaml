@@ -1,0 +1,8 @@
+category: normal
+type: expression
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+text: 'On donne $u_n = {{a}}n + {{b}}$ pour tout entier naturel $n$. Exprimer $u_{n + 1}$ en fonction de $n$ : $u_{n + 1} = \dots$'
+answer: '{{a}}n + {{a + b}}'
+explanation: 'On remplace $n$ par $n + 1$ : $u_{n + 1} = {{a}}(n + 1) + {{b}} = {{a}}n + {{a}} + {{b}} = {{a}}n + {{a + b}}$.'

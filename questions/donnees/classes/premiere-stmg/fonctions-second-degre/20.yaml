@@ -5,4 +5,4 @@ variables:
   b: a+2*randint(1, 5)
 text: Une fonction du second degré a pour racines ${{a}}$ et ${{b}}$. Donner l'abscisse du sommet de sa parabole.
 answer: '{{(a+b)/2}}'
-explanation: L'abscisse du sommet est la moyenne des deux racines. On obtient $\frac{ {{a}}+{{b}} }{2} = {{(a+b)/2}}$.
+explanation: 'L''abscisse du sommet est la moyenne des racines : $\frac{ {{a}} + {{b}} }{2} = {{(a+b)/2}}$.'

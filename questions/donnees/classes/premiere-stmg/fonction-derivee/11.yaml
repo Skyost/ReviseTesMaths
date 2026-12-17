@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: Calculer $f'(x)$ pour $f(x) = 4x^2-3$.
-choices:
-  - $8x$
-  - $8x-3$
-  - $4x$
-answers:
-  - 1
-explanation: La dérivée de $x\mapsto x^2$ est $x\mapsto 2x$ et celle de la fonction constante $x\mapsto -3$ est nulle. Ainsi, $f'(x) = 4\times 2x = 8x$.
+type: expression
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+text: 'Soit $f(x) = {{a}}x^2 - {{b}}$. Compléter : $f''(x) = \dots$'
+answer: '{{2 * a}}x'
+explanation: 'On a $(x^2)'' = 2x$, et la dérivée d''une constante est nulle. Donc $f''(x) = {{a}} \times 2x = {{2 * a}}x$.'

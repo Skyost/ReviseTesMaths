@@ -7,4 +7,4 @@ choices:
   - $N-n_{i,j}$
 answers:
   - 1
-explanation: On divise l'effectif $n_{i,j}$ des individus présentant simultanément les deux valeurs par l'effectif total $N$. On obtient $\frac{n_{i,j}}{N}$.
+explanation: 'La fréquence du couple $(x_i;y_j)$ vaut $\frac{n_{i,j}}{N}$.'

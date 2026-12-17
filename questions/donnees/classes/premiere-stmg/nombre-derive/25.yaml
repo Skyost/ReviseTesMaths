@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: On sait que $f(0) = 4$ et $f'(0) = -2$. Donner l'équation de la tangente en $0$.
-choices:
-  - $y = -2x+4$
-  - $y = 4x-2$
-  - $y = -2x$
-answers:
-  - 1
-explanation: On remplace $a$ par $0$ dans l'équation de la tangente. On obtient $y = f'(0)(x-0)+f(0)$, soit $y = -2x+4$.
+type: expression
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+text: 'On sait que $f(0) = {{b}}$ et $f''(0) = -{{a}}$. Compléter l''équation de la tangente en $0$ : $y = \dots$'
+answer: '-{{a}}x + {{b}}'
+explanation: 'On a $y = f''(0)(x - 0) + f(0)$. Donc $y = -{{a}}x + {{b}}$.'

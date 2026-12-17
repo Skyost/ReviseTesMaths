@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans un magasin, $60$ % des articles vendus sont des vêtements et $25$ % de ces vêtements sont des pantalons. Par ailleurs, $12$ % de l'ensemble des articles vendus sont des chaussures. Quel pourcentage des articles vendus sont des pantalons ou des chaussures ?
 answer: '27'
-explanation: Les pantalons représentent $0{,}6\times 0{,}25 = 0{,}15$, soit $15$ % de tous les articles vendus. Les deux catégories sont disjointes. La proportion cherchée est donc de $15+12 = 27$ %.
+explanation: 'Les pantalons représentent $0{,}6 \times 0{,}25 = 0{,}15$ des articles. Les catégories sont disjointes : $15 + 12 = 27$ %.'

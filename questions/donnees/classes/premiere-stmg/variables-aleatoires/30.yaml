@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: L'espérance est strictement négative. Sur un grand nombre de parties, le joueur peut donc s'attendre à perdre en moyenne $0{,}50$ € par partie. Le résultat d'une partie peut être différent.
+explanation: 'On a $E(X) = -0{,}5 < 0$ : le jeu est défavorable, et le joueur perd en moyenne $0{,}50$ € par partie. En revanche, une partie donnée peut rapporter autre chose.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le succès peut être l'événement « la pièce fabriquée est défectueuse ».
 answer: true
-explanation: Le succès est le nom donné à l'issue que l'on étudie. Si l'on s'intéresse aux défauts de fabrication, on peut donc choisir comme succès « la pièce fabriquée est défectueuse ».
+explanation: 'Le succès est l''issue que l''on étudie : ce peut être « la pièce est défectueuse ». L''affirmation est donc vraie.'

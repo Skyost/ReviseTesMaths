@@ -7,4 +7,4 @@ choices:
   - Toujours l'effectif total de la série
 answers:
   - 1
-explanation: La population de référence est constituée de tous les individus de la colonne. Son effectif est donc le total de cette colonne.
+explanation: 'La population de référence est la colonne : on divise par le total de la colonne.'

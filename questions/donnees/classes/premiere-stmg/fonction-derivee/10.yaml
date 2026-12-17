@@ -7,4 +7,4 @@ choices:
   - $u'$
 answers:
   - 1
-explanation: Le facteur constant $k$ se conserve lorsque l'on dérive. On a donc $(ku)' = ku'$.
+explanation: 'On a $(ku)'' = ku''$.'

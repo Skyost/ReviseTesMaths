@@ -17,4 +17,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le bénéfice est strictement positif lorsque $R(x)>C(x)$. Pour $20$ objets, il est nul. Seules les quantités $30$ et $40$ conviennent dans ce tableau.
+explanation: 'Le bénéfice est strictement positif lorsque $R(x) > C(x)$ : $450 > 360$ et $600 > 420$. En revanche, $150 < 240$ et $300 = 300$. Les quantités sont donc $30$ et $40$.'

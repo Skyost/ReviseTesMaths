@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un client sur cinq possède la carte de fidélité d'un magasin. On interroge deux clients au hasard, de manière indépendante. Quelle est la probabilité qu'exactement un des deux clients possède la carte ?
 answer: 0,32
-explanation: Le premier peut avoir la carte et le second ne pas l'avoir, ou inversement. On obtient $0{,}2\times 0{,}8+0{,}8\times 0{,}2 = 0{,}32$.
+explanation: 'Les chemins qui conviennent sont $SE$ et $ES$ : $0{,}2 \times 0{,}8 + 0{,}8 \times 0{,}2 = 0{,}32$.'

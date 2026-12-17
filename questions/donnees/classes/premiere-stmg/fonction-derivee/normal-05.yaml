@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $f'(x) = 3x^2-6x = 3x(x-2)$. La dérivée est positive ou nulle sur $]-\infty ;0]$ et $[2;+\infty [$. La fonction est donc croissante sur chacun de ces deux intervalles.
+explanation: 'On a $f''(x) = 3x^2 - 6x = 3x(x - 2)$. D''après un tableau de signes, $f''(x) \geq 0$ sur $]-\infty;0]$ et sur $[2;+\infty[$ : $f$ y est croissante.'

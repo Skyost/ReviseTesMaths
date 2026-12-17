@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le bénéfice est strictement positif lorsque $B(x)>0$. Graphiquement, cela signifie que l'ordonnée du point d'abscisse $x$ de la courbe est strictement positive.
+explanation: 'Le bénéfice est strictement positif lorsque $B(x) > 0$, c''est-à-dire lorsque la courbe est strictement au-dessus de l''axe des abscisses.'

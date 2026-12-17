@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Soit $f$ une fonction telle que $f(12) = 80$. Donner l'image de $12$ par $f$.
 answer: '80'
-explanation: L'image de $12$ par $f$ se note $f(12)$. Or $f(12) = 80$.
+explanation: 'L''image de $12$ par $f$ est $f(12) = 80$.'

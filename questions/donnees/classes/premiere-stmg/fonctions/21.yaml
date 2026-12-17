@@ -5,4 +5,4 @@ variables:
   b: randint(2, 15)
 text: Si $f$ est impaire et si $f({{a}}) = -{{b}}$, calculer $f(-{{a}})$.
 answer: '{{b}}'
-explanation: Comme $f$ est impaire, on a $f(-{{a}}) = -f({{a}}) = -(-{{b}}) = {{b}}$.
+explanation: 'La fonction $f$ est impaire : $f(-{{a}}) = -f({{a}}) = -(-{{b}}) = {{b}}$.'

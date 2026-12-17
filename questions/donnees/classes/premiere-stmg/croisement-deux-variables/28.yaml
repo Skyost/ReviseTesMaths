@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quelle est la somme des fréquences conditionnelles des différentes modalités d'un caractère pour une même population de référence non vide ?
 answer: '1'
-explanation: Les effectifs des différentes modalités ont pour somme l'effectif de la population de référence. En divisant cette somme par ce même effectif, on obtient $1$.
+explanation: 'La somme des effectifs vaut l''effectif de la population de référence : la somme des fréquences conditionnelles vaut donc $1$.'

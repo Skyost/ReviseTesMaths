@@ -7,4 +7,4 @@ choices:
   - $f(a')$
 answers:
   - 1
-explanation: On note $f(a)$ l'image de $a$ par $f$ et $f'(a)$ le nombre dérivé de $f$ en $a$.
+explanation: 'Le nombre dérivé de $f$ en $a$ se note $f''(a)$.'

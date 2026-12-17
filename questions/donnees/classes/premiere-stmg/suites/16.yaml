@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On a $w_0 = 20$ et $w_{n+1} = 0{,}5w_n$. Donner $w_2$.
-answer: '5'
-explanation: On multiplie chaque terme par $0{,}5$ pour obtenir le suivant. Ainsi, $w_1 = 0{,}5\times 20 = 10$ et $w_2 = 0{,}5\times 10 = 5$.
+variables:
+  a: '4 * randint(2, 30)'
+text: 'On a $w_0 = {{a}}$ et $w_{n + 1} = 0{,}5w_n$. Donner $w_2$.'
+answer: '{{a / 4}}'
+explanation: 'On a $w_1 = 0{,}5 \times {{a}} = {{a / 2}}$. Puis $w_2 = 0{,}5 \times {{a / 2}} = {{a / 4}}$.'

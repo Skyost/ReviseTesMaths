@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de points distincts suffit-il de placer au minimum pour tracer une droite sans autre information ?
 answer: '2'
-explanation: Par un seul point passent une infinité de droites. En revanche, par deux points distincts passe une unique droite.
+explanation: 'Par deux points distincts passe une unique droite : il suffit donc de $2$ points.'

@@ -8,4 +8,4 @@ choices:
   - strictement positive
 answers:
   - 1
-explanation: Une fonction dont la dérivée est négative ou nulle sur un intervalle est décroissante sur cet intervalle. Elle peut, par exemple, être constante.
+explanation: 'Si $f''(x) \leq 0$ sur $I$, alors $f$ est décroissante sur $I$.'

@@ -6,4 +6,4 @@ variables:
   c: randint(3, 9)
 text: Un stock diminue de ${{a}}$ unités par semaine. Il reste ${{b}}$ unités au bout de ${{c}}$ semaines. En supposant cette évolution affine, combien d'unités y avait-il au départ ?
 answer: '{{b+a*c}}'
-explanation: Au bout de $x$ semaines, le stock est $S(x) = -{{a}}x+b$. Comme $S({{c}}) = {{b}}$, on a $-{{a*c}}+b = {{b}}$. Le stock initial est donc $b = {{b+a*c}}$ unités.
+explanation: 'Le stock vaut $S(x) = -{{a}}x + b$. Or, $S({{c}}) = {{b}}$ : $-{{a*c}} + b = {{b}}$, donc $b = {{b+a*c}}$. Il y avait donc ${{b+a*c}}$ unités au départ.'

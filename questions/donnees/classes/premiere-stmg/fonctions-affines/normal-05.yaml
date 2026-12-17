@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une entreprise vend ses produits $25$ € l'unité. Ses coûts de production en euros sont donnés par $C(x) = 15x+480$. À partir de combien d'articles vendus le bénéfice est-il strictement positif si tous les articles produits sont vendus ?
 answer: '49'
-explanation: Le bénéfice est $B(x) = 25x-(15x+480) = 10x-480$. On a $B(x)>0$ lorsque $x>48$. Il faut donc vendre au moins $49$ articles.
+explanation: 'Le bénéfice vaut $B(x) = 25x - (15x + 480) = 10x - 480$. Or, $B(x) > 0$ si et seulement si $x > 48$ : il faut donc vendre au moins $49$ articles.'

@@ -7,4 +7,4 @@ choices:
   - Aucun
 answers:
   - 1
-explanation: La fonction $f$ décroît jusqu'à $a$ puis croît à partir de $a$. Au voisinage de $a$, la plus petite image est donc $f(a)$.
+explanation: 'La fonction $f$ décroît jusqu''à $a$, puis croît : $f(a)$ est donc un minimum local.'

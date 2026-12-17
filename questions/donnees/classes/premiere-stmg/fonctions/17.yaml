@@ -7,4 +7,4 @@ choices:
   - L'axe des abscisses
 answers:
   - 1
-explanation: On cherche les points de la courbe de $f$ dont l'ordonnée est $10$. On trace donc la droite horizontale d'équation $y = 10$.
+explanation: 'On cherche les points d''ordonnée $10$ : on trace la droite d''équation $y = 10$.'

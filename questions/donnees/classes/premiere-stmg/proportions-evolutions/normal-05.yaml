@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Le chiffre d'affaires d'une entreprise passe de $48\,000$ € à $53\,760$ €, puis à $51\,072$ €. Calculer le taux d'évolution global en %.
 answer: 6,4
-explanation: On compare la valeur finale à la valeur initiale. On a $\frac{51\,072-48\,000}{48\,000} = 0{,}064$. Le chiffre d'affaires a donc augmenté de $6{,}4$ %.
+explanation: 'Le taux global vaut $\frac{51\,072 - 48\,000}{48\,000} = 0{,}064$, soit $6{,}4$ %.'

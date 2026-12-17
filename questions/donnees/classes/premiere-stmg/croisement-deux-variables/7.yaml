@@ -1,11 +1,18 @@
 category: quick
 type: input
+variables:
+  a: 'randint(10, 70)'
+  b: 'randint(10, 70)'
+  c: 'randint(10, 70)'
+  d: 'randint(10, 70)'
 text: |-
-  Combien de femmes viennent en bus ?
+  On considère le tableau suivant.
 
   | Transport | Bus | Vélo |
   | :---: | :---: | :---: |
-  | Femmes | 62 | 48 |
-  | Hommes | 59 | 31 |
-answer: '62'
-explanation: On lit $62$ à l'intersection de la ligne « Femmes » et de la colonne « Bus ».
+  | Femmes | {{a}} | {{b}} |
+  | Hommes | {{c}} | {{d}} |
+
+  Combien de femmes viennent en bus ?
+answer: '{{a}}'
+explanation: 'On lit ${{a}}$ à l''intersection de la ligne « Femmes » et de la colonne « Bus ».'

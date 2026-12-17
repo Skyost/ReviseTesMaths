@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour obtenir l'effectif total, on additionne les totaux de toutes les lignes et ceux de toutes les colonnes.
 answer: false
-explanation: On compterait alors chaque individu deux fois.
+explanation: 'On compterait chaque individu deux fois (une fois dans sa ligne, une fois dans sa colonne). L''affirmation est donc fausse.'

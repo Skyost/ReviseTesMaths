@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Toute fonction du troisième degré admet trois racines réelles distinctes.
 answer: false
-explanation: La fonction cube admet pour unique racine $0$.
+explanation: 'Un contre-exemple suffit : la fonction cube n''a qu''une racine, $0$. L''affirmation est donc fausse.'

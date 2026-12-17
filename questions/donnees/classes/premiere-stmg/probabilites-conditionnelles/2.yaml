@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: Pour que $A\cup B$ soit réalisé, il faut et il suffit qu'au moins l'un des deux événements soit réalisé. Les deux peuvent donc l'être simultanément.
+explanation: 'L''événement $A \cup B$ est réalisé si au moins l''un des deux événements l''est : $A$ seul, $B$ seul, ou les deux.'

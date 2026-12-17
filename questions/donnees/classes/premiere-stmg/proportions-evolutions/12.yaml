@@ -8,4 +8,4 @@ choices:
   - $\frac{V_1}{V_0}$
 answers:
   - 1
-explanation: Pour déterminer la variation absolue, on soustrait la valeur initiale $V_0$ à la valeur finale $V_1$.
+explanation: 'La variation absolue vaut $V_1 - V_0$.'

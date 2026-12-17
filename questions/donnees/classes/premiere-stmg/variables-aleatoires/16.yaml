@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Si $P(X\le 4) = 0{,}68$, donner $P(X>4)$.
-answer: 0,32
-explanation: Les événements $\{X\le 4\}$ et $\{X>4\}$ sont contraires. On a donc $P(X>4) = 1-0{,}68 = 0{,}32$.
+variables:
+  p: 'randint(5, 95)'
+  k: 'randint(1, 9)'
+text: 'Si $P(X \leq {{k}}) = {{p / 100}}$, donner $P(X > {{k}})$.'
+answer: '{{(100 - p) / 100}}'
+explanation: 'Les événements $\{X \leq {{k}}\}$ et $\{X > {{k}}\}$ sont contraires : $P(X > {{k}}) = 1 - {{p / 100}} = {{(100 - p) / 100}}$.'

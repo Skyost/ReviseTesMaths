@@ -8,4 +8,4 @@ choices:
   - $f(r) = r$
 answers:
   - 1
-explanation: Les racines de $f$ sont les antécédents de $0$ par $f$. Pour vérifier que $r$ est une racine de $f$, on calcule donc $f(r)$.
+explanation: 'Un réel $r$ est une racine de $f$ si et seulement si $f(r) = 0$.'

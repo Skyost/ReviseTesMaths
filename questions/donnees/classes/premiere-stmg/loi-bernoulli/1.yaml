@@ -8,4 +8,4 @@ choices:
   - la fluctuation
 answers:
   - 1
-explanation: Une épreuve de Bernoulli n'a que deux issues. L'une est appelée succès, l'autre échec.
+explanation: 'Une épreuve de Bernoulli a deux issues : le succès et l''échec.'

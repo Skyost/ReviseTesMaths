@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On considère la suite définie par $u_n = 4n+7$ pour tout entier naturel $n$. Quel est le rang du terme égal à $99$ ?
 answer: '23'
-explanation: On résout $4n+7 = 99$, soit $4n = 92$. On obtient $n = 23$. Le terme de rang $23$ vaut bien $99$.
+explanation: 'On résout $4n + 7 = 99$ : $4n = 92$, donc $n = 23$.'

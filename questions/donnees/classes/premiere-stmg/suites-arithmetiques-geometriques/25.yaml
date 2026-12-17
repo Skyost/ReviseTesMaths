@@ -5,4 +5,4 @@ associations:
   $u_{n+1} = u_n+4$: Arithmétique, $r = 4$
   $v_{n+1} = 4v_n$: Géométrique, $q = 4$
   $w_{n+1} = w_n-4$: Arithmétique, $r = -4$
-explanation: Pour $(u_n)$, on ajoute $4$ et pour $(w_n)$, on ajoute $-4$. Ce sont deux suites arithmétiques. Pour $(v_n)$, on multiplie par $4$. C'est donc une suite géométrique de raison $4$.
+explanation: 'Ajouter $4$ ou $-4$ : suite arithmétique. Multiplier par $4$ : suite géométrique.'

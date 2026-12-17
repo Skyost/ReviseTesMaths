@@ -7,4 +7,4 @@ choices:
   - Le tableau de variations de $f'$
 answers:
   - 1
-explanation: Le signe de $f'(x)$ donne le sens de variation de $f$. On dresse donc d'abord le tableau de signes de $f'$, puis le tableau de variations de $f$.
+explanation: 'Le signe de $f''$ donne les variations de $f$ : on dresse donc d''abord le tableau de signes de $f''$.'

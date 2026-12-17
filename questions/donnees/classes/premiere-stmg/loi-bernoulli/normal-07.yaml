@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Pour simuler une épreuve de Bernoulli, on tire au hasard un nombre entier entre $1$ et $20$ inclus, chaque nombre ayant la même probabilité d'être obtenu. On renvoie $1$ si ce nombre est strictement inférieur à $6$ et $0$ sinon. Déterminer le paramètre de la loi simulée.
 answer: 0,25
-explanation: On renvoie $1$ pour les entiers $1$, $2$, $3$, $4$ et $5$. Il y a donc cinq issues favorables sur vingt. On a $p = \frac{5}{20} = 0{,}25$.
+explanation: 'On renvoie $1$ pour les entiers de $1$ à $5$ : $p = \frac{5}{20} = 0{,}25$.'

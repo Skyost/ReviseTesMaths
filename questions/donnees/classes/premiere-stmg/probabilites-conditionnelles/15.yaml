@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Si $A$ et $B$ sont incompatibles et $P(A)>0$, calculer $P_A(B)$.
 answer: '0'
-explanation: Comme $A$ et $B$ sont incompatibles, $P(A\cap B) = 0$. On a donc $P_A(B) = \frac{0}{P(A)} = 0$.
+explanation: 'Les événements sont incompatibles : $P(A \cap B) = 0$. Donc $P_A(B) = \frac{0}{P(A)} = 0$.'

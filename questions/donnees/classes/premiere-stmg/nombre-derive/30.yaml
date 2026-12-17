@@ -7,4 +7,4 @@ choices:
   - La vitesse moyenne entre les instants $0$ et $3$
 answers:
   - 1
-explanation: Le taux de variation de la distance entre deux instants donne la vitesse moyenne. Lorsque le second instant se rapproche de $3$, on obtient à la limite la vitesse instantanée à l'instant $3$.
+explanation: 'La limite de la vitesse moyenne entre $3$ et $3 + h$ est la vitesse instantanée à l''instant $3$.'

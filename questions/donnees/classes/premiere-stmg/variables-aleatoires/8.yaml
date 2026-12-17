@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On lance deux dés numérotés de $1$ à $6$. On note $X$ la somme des deux résultats. Quelle est la plus petite valeur prise par $X$ ?
 answer: '2'
-explanation: Le plus petit numéro que l'on peut obtenir sur chacun des deux dés est $1$. La plus petite somme possible est donc $1+1 = 2$.
+explanation: 'La plus petite somme est $1 + 1 = 2$.'

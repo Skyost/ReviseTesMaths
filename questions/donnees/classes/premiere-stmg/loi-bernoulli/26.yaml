@@ -7,4 +7,4 @@ choices:
   - '`len(L) / n`'
 answers:
   - 1
-explanation: L'instruction `sum(L)` donne la somme des valeurs de la liste, donc le nombre de $1$. Pour obtenir leur fréquence, on divise ce nombre par la taille `n` de la liste.
+explanation: '`sum(L)` donne le nombre de $1$ : la fréquence est donc `sum(L) / n`.'

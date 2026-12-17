@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est le nombre maximal de racines réelles distinctes d'un polynôme de degré $3$ ?
 answer: '3'
-explanation: Un polynôme de degré $3$ admet au plus trois racines réelles distinctes. Par exemple, $x(x-1)(x+1)$ en admet trois, $-1$, $0$ et $1$.
+explanation: 'Un polynôme de degré $3$ admet au plus $3$ racines distinctes.'

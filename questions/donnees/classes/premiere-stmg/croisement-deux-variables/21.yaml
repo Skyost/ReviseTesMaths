@@ -8,4 +8,4 @@ choices:
   - cumulée croissante
 answers:
   - 1
-explanation: Pour déterminer la fréquence des internes parmi les élèves de première, on se limite aux élèves de première. On divise donc le nombre d'internes de première par le nombre d'élèves de première.
+explanation: '« Parmi » indique la population de référence d''une fréquence conditionnelle.'

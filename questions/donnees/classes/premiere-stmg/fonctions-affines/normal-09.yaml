@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une même réduction est appliquée à tous les produits d'un rayon. Un article à $45$ € coûte maintenant $36$ €. En supposant que le prix soldé est une fonction linéaire du prix initial, combien coûte à présent un article affiché initialement à $72$ €, en euros ?
 answer: 57,6
-explanation: Le coefficient de la fonction linéaire vaut $36\div 45 = 0{,}8$. Le second article coûte donc $72\times 0{,}8 = 57{,}60$ €.
+explanation: 'Le coefficient vaut $\frac{36}{45} = 0{,}8$. Le second article coûte donc $72 \times 0{,}8 = 57{,}6$ €.'

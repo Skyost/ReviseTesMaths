@@ -2,4 +2,4 @@ category: normal
 type: input
 text: À une tombola, $100$ billets sont vendus $2$ € chacun. Un billet rapporte $50$ €, quatre billets rapportent chacun $10$ € et les autres ne rapportent rien. Calculer l'espérance du gain algébrique en euros pour un billet pris au hasard.
 answer: -1,1
-explanation: La somme moyenne reçue par billet est $\frac{50+4\times 10}{100} = 0{,}90$ €. Il faut retrancher le prix du billet. L'espérance du gain algébrique vaut donc $0{,}90-2 = -1{,}10$ €.
+explanation: 'La somme moyenne reçue vaut $\frac{50 + 4 \times 10}{100} = 0{,}9$ €. Donc l''espérance du gain algébrique vaut $0{,}9 - 2 = -1{,}1$ €.'

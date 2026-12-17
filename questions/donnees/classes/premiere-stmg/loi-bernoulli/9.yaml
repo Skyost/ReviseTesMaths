@@ -8,4 +8,4 @@ choices:
   - $p^2$
 answers:
   - 1
-explanation: L'événement $\{X = 1\}$ correspond au succès. Sa probabilité est donc le paramètre $p$ de la loi de Bernoulli.
+explanation: 'L''événement $\{X = 1\}$ est le succès : $P(X = 1) = p$.'

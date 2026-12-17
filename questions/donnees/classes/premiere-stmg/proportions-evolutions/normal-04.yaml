@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans une salle, un tiers des personnes portent des lunettes. Si six personnes de plus en portaient, cette proportion serait de moitié. Combien y a-t-il de personnes dans la salle ?
 answer: '36'
-explanation: La différence entre les deux proportions vaut $\frac{1}{2}-\frac{1}{3} = \frac{1}{6}$. Ainsi, six personnes représentent un sixième de l'effectif total. La salle contient $6\times 6 = 36$ personnes.
+explanation: 'On a $\frac{1}{2} - \frac{1}{3} = \frac{1}{6}$ : six personnes représentent un sixième de l''effectif. Il y a donc $6 \times 6 = 36$ personnes.'

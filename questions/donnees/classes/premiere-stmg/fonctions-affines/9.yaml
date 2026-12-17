@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une droite de coefficient directeur $1{,}5$ passe par $A(2;5)$. Si on avance de deux unités vers la droite en restant sur la droite, à quelle ordonnée arrive-t-on ?
 answer: '8'
-explanation: Lorsque l'abscisse augmente de $2$, l'ordonnée augmente de $1{,}5\times 2 = 3$. On arrive donc à l'ordonnée $5+3 = 8$.
+explanation: 'Quand l''abscisse augmente de $2$, l''ordonnée augmente de $1{,}5 \times 2 = 3$ : on arrive à l''ordonnée $5 + 3 = 8$.'

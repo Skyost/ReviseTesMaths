@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ | 10 | 15 | 20 | 25 |
 answer: '4'
-explanation: On repère $20$ sur la ligne de $f(x)$. On lit $4$ juste au-dessus. On a bien $f(4) = 20$.
+explanation: 'On repère $20$ sur la ligne de $f(x)$ : on lit $f(4) = 20$. Un antécédent de $20$ est donc $4$.'

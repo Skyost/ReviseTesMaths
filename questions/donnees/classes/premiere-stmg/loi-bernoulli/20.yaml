@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On répète quatre fois une épreuve de Bernoulli de manière indépendante. Combien de chemins permettent d'obtenir un seul succès ?
 answer: '4'
-explanation: Le seul succès peut être obtenu à la première, à la deuxième, à la troisième ou à la quatrième épreuve. Il y a donc quatre chemins possibles.
+explanation: 'Le succès peut avoir lieu à la première, deuxième, troisième ou quatrième épreuve : il y a donc $4$ chemins.'

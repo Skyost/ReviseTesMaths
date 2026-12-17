@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: L'espérance d'une variable aléatoire est toujours comprise entre $0$ et $1$.
 answer: false
-explanation: Si $X$ vaut toujours $4$, alors $E(X) = 4$.
+explanation: 'Un contre-exemple suffit : si $X$ vaut toujours $4$, $E(X) = 4$. L''affirmation est donc fausse.'

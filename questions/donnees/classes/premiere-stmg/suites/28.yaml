@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $u_{n+1}-u_n = 1$ et $v_{n+1}-v_n = 2n+1$. Ces deux différences sont strictement positives pour tout entier naturel $n$. La suite $(w_n)$ est strictement décroissante et la suite $(t_n)$ est constante.
+explanation: 'On a $u_{n + 1} - u_n = 1 > 0$ et $v_{n + 1} - v_n = 2n + 1 > 0$. En revanche, $(w_n)$ est strictement décroissante et $(t_n)$ est constante.'

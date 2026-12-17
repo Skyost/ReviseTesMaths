@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On lance une pièce équilibrée. On gagne $1$ € si on obtient pile et rien sinon. Calculer l'espérance du gain en euros.
 answer: 0,5
-explanation: Le gain vaut $1$ € si on obtient pile et $0$ € si on obtient face. Son espérance est donc $1\times 0{,}5+0\times 0{,}5 = 0{,}5$ €.
+explanation: 'Le gain suit une loi de Bernoulli de paramètre $0{,}5$ : son espérance vaut donc $0{,}5$ €.'

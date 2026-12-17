@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour toute suite numérique, on a $u_{n+1} = u_n+1$.
 answer: false
-explanation: Le rang augmente de $1$. La valeur du terme ne suit pas nécessairement cette règle.
+explanation: 'Un contre-exemple suffit : pour $u_n = 2n$, $u_{n + 1} = u_n + 2$. L''affirmation est donc fausse.'

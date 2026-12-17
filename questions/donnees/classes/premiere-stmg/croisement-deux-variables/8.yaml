@@ -1,11 +1,18 @@
 category: quick
 type: input
+variables:
+  a: 'randint(10, 70)'
+  b: 'randint(10, 70)'
+  c: 'randint(10, 70)'
+  d: 'randint(10, 70)'
 text: |-
-  Déterminer l'effectif marginal des élèves ayant choisi le judo.
+  On considère le tableau suivant.
 
   | Sport | Judo | Tennis |
   | :---: | :---: | :---: |
-  | Seconde | 18 | 12 |
-  | Première | 14 | 16 |
-answer: '32'
-explanation: On additionne les effectifs de la colonne « Judo ». On obtient $18+14 = 32$ élèves.
+  | Seconde | {{a}} | {{b}} |
+  | Première | {{c}} | {{d}} |
+
+  Déterminer l'effectif marginal des élèves ayant choisi le judo.
+answer: '{{a + c}}'
+explanation: 'On additionne les effectifs de la colonne « Judo » : ${{a}} + {{c}} = {{a + c}}$ élèves.'

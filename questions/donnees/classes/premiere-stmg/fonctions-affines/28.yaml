@@ -7,4 +7,4 @@ choices:
   - $17x$
 answers:
   - 1
-explanation: La location de $x$ films coûte $2x$ €. On y ajoute les $15$ € d'abonnement. On paie donc $(2x+15)$ €.
+explanation: 'Les $x$ films coûtent $2x$ €, auxquels on ajoute $15$ € : le coût vaut $2x + 15$ €.'

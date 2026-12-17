@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Si le taux de variation entre $a$ et $a+h$ vaut $6+2h$ pour tout $h\ne 0$, donner $f'(a)$.
 answer: '6'
-explanation: Lorsque $h$ tend vers $0$, $2h$ tend vers $0$. Le taux de variation $6+2h$ tend donc vers $6$. Ainsi, $f'(a) = 6$.
+explanation: 'Quand $h$ tend vers $0$, $6 + 2h$ tend vers $6$. Donc $f''(a) = 6$.'

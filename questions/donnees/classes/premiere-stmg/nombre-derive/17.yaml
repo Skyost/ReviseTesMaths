@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si $f(a) = 0$, alors $f'(a) = 0$.
 answer: false
-explanation: Par exemple, pour $f(x) = x$, on a $f(0) = 0$ et $f'(0) = 1$.
+explanation: 'Un contre-exemple suffit : pour $f(x) = x$, $f(0) = 0$ mais $f''(0) = 1$. L''affirmation est donc fausse.'

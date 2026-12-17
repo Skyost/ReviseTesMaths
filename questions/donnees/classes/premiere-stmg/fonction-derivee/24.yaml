@@ -5,4 +5,4 @@ variables:
   b: a*randint(2, 9)
 text: On donne $f'(x) = {{a}}x-{{b}}$. En quelle valeur de $x$ la dérivée s'annule-t-elle ?
 answer: '{{b/a}}'
-explanation: On résout ${{a}}x-{{b}} = 0$. On a ${{a}}x = {{b}}$, soit $x = {{b/a}}$.
+explanation: 'On résout ${{a}}x - {{b}} = 0$ : ${{a}}x = {{b}}$, donc $x = {{b/a}}$.'

@@ -1,0 +1,10 @@
+category: normal
+type: fields
+variables:
+  v: '100 * randint(2, 9)'
+text: 'Un prix de ${{v}}$ € augmente de $10$ % la première année, puis baisse de $20$ % la deuxième année. Compléter le tableau.'
+fields:
+  - ['Année', '$0$', '$1$', '$2$']
+  - ['Coefficient', '', '[[1,1]]', '[[0,8]]']
+  - ['Prix (€)', '${{v}}$', '[[{{v * 11 / 10}}]]', '[[{{v * 88 / 100}}]]']
+explanation: 'Une hausse de $10$ % correspond au coefficient $1{,}1$, une baisse de $20$ % au coefficient $0{,}8$. Alors : ${{v}} \times 1{,}1 = {{v * 11 / 10}}$ €, puis ${{v * 11 / 10}} \times 0{,}8 = {{v * 88 / 100}}$ €.'

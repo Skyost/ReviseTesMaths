@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: On donne $f(x) = 4x+15$. Calculer $f({{a}})$.
 answer: '{{4*a+15}}'
-explanation: On remplace $x$ par ${{a}}$ dans l'expression de $f(x)$. On obtient $f({{a}}) = 4\times {{a}}+15 = {{4*a+15}}$.
+explanation: 'On remplace $x$ par ${{a}}$ : $f({{a}}) = 4 \times {{a}} + 15 = {{4*a+15}}$.'

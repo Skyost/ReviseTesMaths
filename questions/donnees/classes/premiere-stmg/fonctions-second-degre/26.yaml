@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: Si $x>4$, alors $x+2>0$ et $x-4>0$. Leur produit est strictement positif. En le multipliant par $-3$, on obtient un nombre strictement négatif.
+explanation: 'Si $x > 4$, $x + 2 > 0$ et $x - 4 > 0$ : leur produit est positif, et $-3 < 0$. L''expression est donc strictement négative.'

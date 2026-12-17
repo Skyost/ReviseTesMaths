@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un véhicule acheté $24\,000$ € perd $20$ % de sa valeur chaque année. Calculer sa valeur au bout de trois ans, en euros.
 answer: '12288'
-explanation: La valeur du véhicule suit une suite géométrique de raison $1-0{,}2 = 0{,}8$. Sa valeur après trois ans est $24\,000\times 0{,}8^3 = 12\,288$ €.
+explanation: 'La valeur est géométrique de raison $0{,}8$. Donc $u_3 = 24\,000 \times 0{,}8^3 = 12\,288$ €.'

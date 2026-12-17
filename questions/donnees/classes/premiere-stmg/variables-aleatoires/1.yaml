@@ -8,4 +8,4 @@ choices:
   - un événement contraire
 answers:
   - 1
-explanation: Une variable aléatoire $X$ est une fonction définie sur l'univers $\Omega$. À toute issue de l'expérience, elle associe un unique réel.
+explanation: 'Une variable aléatoire associe à chaque issue de $\Omega$ un nombre réel.'

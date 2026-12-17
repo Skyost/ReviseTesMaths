@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Sachant que $A$ est réalisé, soit $B$ se réalise, soit il ne se réalise pas. Ainsi, $P_A(B)+P_A(\overline{B}) = 1$.
+explanation: 'Sachant $A$, $B$ et $\overline{B}$ sont contraires : $P_A(B) + P_A(\overline{B}) = 1$.'

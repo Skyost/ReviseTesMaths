@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On paie $3$ € pour participer à un jeu et on reçoit un lot de $8$ €. Quel est le gain algébrique en euros ?
 answer: '5'
-explanation: Pour obtenir le gain algébrique, on retranche la mise à la valeur du lot. On obtient $8-3 = 5$ €.
+explanation: 'Le gain algébrique vaut $8 - 3 = 5$ €.'

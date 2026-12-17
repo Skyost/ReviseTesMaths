@@ -8,4 +8,4 @@ choices:
   - défavorable au joueur
 answers:
   - 1
-explanation: Sur un grand nombre de parties, le gain moyen par partie tend à se stabiliser autour de $0$ €. Le jeu est alors dit équitable.
+explanation: 'Un jeu dont l''espérance du gain est nulle est équitable.'

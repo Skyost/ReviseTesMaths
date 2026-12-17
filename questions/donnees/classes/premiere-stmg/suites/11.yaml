@@ -8,4 +8,4 @@ choices:
   - par son seul premier terme
 answers:
   - 1
-explanation: Une expression explicite permet de calculer un terme à partir de son rang, sans avoir à calculer les termes précédents.
+explanation: 'Si l''on calcule $u_n$ directement en fonction de $n$, la suite est définie explicitement.'

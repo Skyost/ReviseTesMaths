@@ -7,4 +7,4 @@ choices:
   - $v_n = v_0\times q^{n+1}$
 answers:
   - 1
-explanation: On passe de $v_0$ à $v_n$ en multipliant $n$ fois par $q$. On a donc $v_n = v_0\times q^n$.
+explanation: 'On multiplie $n$ fois par $q$ : $v_n = v_0 \times q^n$.'

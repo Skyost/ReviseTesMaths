@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Résoudre dans $\mathbb{R}$ l'équation $3x^3-7 = 74$.
 answer: '3'
-explanation: On a $3x^3 = 81$, soit $x^3 = 27$. L'unique solution est donc $\sqrt[3]{27} = 3$.
+explanation: 'On a $3x^3 = 81$, donc $x^3 = 27$. L''unique solution est $\sqrt[3]{27} = 3$ : $\mathcal{S} = \{3\}$.'

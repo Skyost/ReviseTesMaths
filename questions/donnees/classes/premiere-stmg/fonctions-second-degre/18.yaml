@@ -7,4 +7,4 @@ choices:
   - $x = 4$
 answers:
   - 1
-explanation: On a $3(-x)^2+4 = 3x^2+4$. Deux nombres opposés ont donc la même image. L'axe de symétrie est l'axe des ordonnées, d'équation $x = 0$.
+explanation: 'On a $3(-x)^2 + 4 = 3x^2 + 4$ : la fonction est paire. L''axe de symétrie est donc la droite d''équation $x = 0$.'

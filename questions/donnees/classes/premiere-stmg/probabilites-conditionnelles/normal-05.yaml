@@ -5,4 +5,4 @@ figure:
   file: reduction.svg
   description: Les branches menant à C et à son contraire portent 0,4 et 0,6. À partir de C, les branches menant à B et à son contraire portent 0,75 et 0,25. À partir du contraire de C, elles portent 0,1 et 0,9 dans le même ordre.
 answer: 0,36
-explanation: Deux chemins mènent à $B$. Le client peut avoir la carte ou ne pas l'avoir. On a $P(C\cap B) = 0{,}4\times 0{,}75 = 0{,}3$ et $P(\overline{C}\cap B) = 0{,}6\times 0{,}1 = 0{,}06$. D'où $P(B) = 0{,}3+0{,}06 = 0{,}36$.
+explanation: 'D''après la formule des probabilités totales : $P(B) = P(C \cap B) + P(\overline{C} \cap B) = 0{,}4 \times 0{,}75 + 0{,}6 \times 0{,}1 = 0{,}3 + 0{,}06 = 0{,}36$.'
