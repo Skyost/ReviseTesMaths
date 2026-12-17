@@ -10,7 +10,9 @@ import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 typedef QuestionPoolParams = ({String? chapterId, QuestionCategory? category});
 
 /// The number of questions matching a chapter and a category.
-final questionCountProvider = FutureProvider.autoDispose.family<int, QuestionPoolParams>((ref, params) async => (await ref.watch(questionPoolProvider(params).future)).length);
+final questionCountProvider = StreamProvider.autoDispose.family<int, QuestionPoolParams>(
+  (ref, params) => ref.watch(questionDaoProvider).watchQuestionCount(chapterId: params.chapterId, category: params.category),
+);
 
 /// Watches the questions matching a chapter and a category.
 final questionPoolProvider = StreamProvider.autoDispose.family<List<ChapterQuestion>, QuestionPoolParams>((ref, params) {

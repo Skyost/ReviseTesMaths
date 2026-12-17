@@ -136,11 +136,22 @@ void main() {
       }
     });
     expect([for (final question in await container.read(pool.future)) question.toJson()], [first.toJson(), second.toJson()]);
+    final recounted = Completer<int>();
     final count = container.listen(questionCountProvider(sums).future, (_, _) {});
+    container.listen(questionCountProvider(sums), (_, next) {
+      if (next.value == 1 && !recounted.isCompleted) {
+        recounted.complete(1);
+      }
+    });
+    expect(await database.watchQuestionCount().first, 4);
+    expect(await database.watchQuestionCount(chapterId: 'sums').first, 3);
+    expect(await database.listQuestionsInChapters(['sums', 'missing']), hasLength(3));
+    expect(await database.listQuestionsInChapters(['sums', 'other']), hasLength(4));
     expect(await count.read(), 2);
 
     await database.replaceContent(questions: [second]);
     expect((await updated.future).toJson(), second.toJson());
+    expect(await recounted.future, 1);
   });
 
   test('The memorization levels are replaced by grade and chapter', () async {

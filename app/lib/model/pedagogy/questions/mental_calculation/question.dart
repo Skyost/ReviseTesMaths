@@ -18,9 +18,10 @@ const String _kChainsChapterId = 'chains';
 
 /// The mental calculation exercises.
 final mentalCalculationExercisesProvider = FutureProvider.autoDispose<List<ChapterQuestion>>(
-  (ref) async => [
-    for (String chapterId in [for (Operation operation in Operation.values) operation.name, _kChainsChapterId]) ...await ref.watch(questionDaoProvider).listQuestions(chapterId: chapterId),
-  ],
+  (ref) => ref.watch(questionDaoProvider).listQuestionsInChapters([
+    for (Operation operation in Operation.values) operation.name,
+    _kChainsChapterId,
+  ]),
 );
 
 /// Draws a series of mental calculations from the [exercises], with the values chosen in the [settings].

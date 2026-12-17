@@ -104,38 +104,35 @@ class QuestionDao extends DatabaseAccessor<AppDatabase> with _$QuestionDaoMixin 
           )
           .watch();
 
+  /// Filters the questions available for a series.
+  Expression<bool> _matches(String? chapterId, QuestionCategory? category) => Expression.and([
+    if (chapterId != null) questionTable.chapterId.equals(chapterId),
+    if (category != null) questionTable.category.equalsValue(category),
+  ]);
+
+  /// Counts matching questions without loading their JSON or figures.
+  Stream<int> watchQuestionCount({
+    String? chapterId,
+    QuestionCategory? category,
+  }) => questionTable.count(where: (_) => _matches(chapterId, category)).watchSingle();
+
   /// Watches all questions.
   Stream<List<ChapterQuestion>> watchQuestions({
     String? chapterId,
     QuestionCategory? category,
-  }) => _queryQuestions(
-    chapterId: chapterId,
-    category: category,
-  ).watch().map((questions) => questions.nonNulls.toList());
+  }) => _queryQuestions(_matches(chapterId, category)).watch().map((questions) => questions.nonNulls.toList());
 
   /// Lists all questions.
   Future<List<ChapterQuestion>> listQuestions({
     String? chapterId,
     QuestionCategory? category,
-  }) async => (await _queryQuestions(
-    chapterId: chapterId,
-    category: category,
-  ).get()).nonNulls.toList();
+  }) async => (await _queryQuestions(_matches(chapterId, category)).get()).nonNulls.toList();
 
-  /// Queries all questions. A question that this version cannot read is `null`.
-  Selectable<ChapterQuestion?> _queryQuestions({
-    String? chapterId,
-    QuestionCategory? category,
-  }) {
-    SimpleSelectStatement<$QuestionTableTable, DriftQuestion> query = select(questionTable);
-    if (chapterId != null) {
-      query.where((question) => question.chapterId.equals(chapterId));
-    }
-    if (category != null) {
-      query.where((question) => question.category.equalsValue(category));
-    }
-    return query.map((question) => ChapterQuestion.fromJson(question.chapterId, question.data));
-  }
+  /// Loads a group of chapters in one query.
+  Future<List<ChapterQuestion>> listQuestionsInChapters(Iterable<String> chapterIds) async => (await _queryQuestions(questionTable.chapterId.isIn(chapterIds)).get()).nonNulls.toList();
+
+  /// Queries all matching questions. A question that this version cannot read is `null`.
+  Selectable<ChapterQuestion?> _queryQuestions(Expression<bool> filter) => (select(questionTable)..where((_) => filter)).map((question) => ChapterQuestion.fromJson(question.chapterId, question.data));
 
   /// Replaces the grade, chapters and questions in a single batch,
   /// so readers never see an empty pool during a refresh.
