@@ -12,6 +12,8 @@ void main() {
 
   test('Equivalent answers are accepted', () {
     expect(accepts('3x+12', '12+3x'), isTrue);
+    expect(accepts('9a-6', '-6+9a'), isTrue);
+    expect(accepts('-6+9a', '9a-6'), isTrue);
     expect(accepts('3x+12', '3×x+12'), isTrue);
     expect(accepts('x^2+3x+2', 'x²+3x+2', ExpressionForm.developed), isTrue);
     expect(accepts('2√3', '2sqrt(3)'), isTrue);

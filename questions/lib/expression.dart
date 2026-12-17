@@ -116,8 +116,9 @@ class SumExpression extends Expression {
   @override
   List<Expression> get children => terms;
 
+  /// A leading sign counts like a subtraction, so that `-6 + 9a` is as simple as `9a - 6`.
   @override
-  int get complexity => super.complexity - 1 + terms.length - 1;
+  int get complexity => super.complexity - 1 + terms.length - 1 - (terms.first is NegationExpression ? 1 : 0);
 
   @override
   double evaluate(Map<String, double> values) {

@@ -176,11 +176,14 @@ void _checkQuestion(ChapterQuestionContext context, String id) {
     case ExpressionQuestionContext():
       final expected = context.parsedAnswer;
       expect(context.verify(expected), isTrue, reason: id);
+      expect(context.verify(_typed(expected)), isTrue, reason: '$id — ${_typed(expected)}');
+      expect(context.verify(_reversed(expected)), isTrue, reason: '$id — ${_reversed(expected)}');
       expect(context.verify(''), isFalse, reason: id);
       texts.add('\$${context.expected.toTex()}\$');
     case FieldsQuestionContext():
       final expected = context.expectedAnswers;
       expect(context.verify(expected), isTrue, reason: id);
+      expect(context.verify([for (final answer in expected) _typed(answer)]), isTrue, reason: id);
       expect(context.verify([for (final _ in expected) '']), isFalse, reason: id);
       for (final row in context.parsedRows) {
         for (final cell in row) {
@@ -200,4 +203,23 @@ void _checkQuestion(ChapterQuestionContext context, String id) {
       expect(Math.tex(tex).parseError, isNull, reason: '$id — $tex');
     }
   }
+}
+
+/// Writes an answer as the math keyboard does, with parentheses after powers, roots and fraction bars.
+String _typed(String answer) => answer
+    .replaceAll(' ', '')
+    .replaceAllMapped(RegExp(r'\^(\w+)'), (match) => '^(${match[1]})')
+    .replaceAllMapped(RegExp(r'√(\w+)'), (match) => '√(${match[1]})')
+    .replaceAllMapped(RegExp(r'/(\w+)'), (match) => '/(${match[1]})')
+    .replaceAll('*', '×');
+
+/// Writes the terms of a sum in reverse order, such as `-14+5x+x^2` for `x^2+5x-14`.
+String _reversed(String answer) {
+  final compact = answer.replaceAll(' ', '');
+  if (compact.contains('(')) {
+    return compact;
+  }
+  final terms = [for (final match in RegExp(r'[+-]?[^+-]+').allMatches(compact)) match[0]!];
+  final reversed = [for (final term in terms.reversed) term.startsWith(RegExp(r'[+-]')) ? term : '+$term'].join();
+  return reversed.startsWith('+') ? reversed.substring(1) : reversed;
 }
