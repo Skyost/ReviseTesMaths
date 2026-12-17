@@ -1,20 +1,13 @@
 <script setup lang="ts">
 import { site } from '~/site/meta'
-
-const title = 'Politique de confidentialité'
-const description = 'Quelles données restent sur ton appareil et quelles informations circulent quand tu visites le site ou télécharges une classe.'
-usePageHead({ title, description })
 </script>
 
 <template>
-  <article class="legal">
-    <NuxtLink to="/">
-      <Icon name="lucide:arrow-left" />
-      Retour à l’accueil
-    </NuxtLink>
-    <h1>{{ title }}</h1>
-    <p>Dernière mise à jour le <time datetime="2026-12-17">17 décembre 2026</time>.</p>
-
+  <LegalPage
+    title="Politique de confidentialité"
+    description="Quelles données restent sur ton appareil et quelles informations circulent quand tu visites le site ou télécharges une classe."
+    updated="2026-12-17"
+  >
     <h2>Qui s’occupe de tes données&#8239;?</h2>
     <p>
       {{ site.author }}, professeur de mathématiques, édite le site et l’application {{ site.name }}.
@@ -25,13 +18,13 @@ usePageHead({ title, description })
     <h2>Quand tu révises</h2>
     <p>
       L’application fonctionne sans compte. Elle ne te demande ni ton nom, ni ton adresse e-mail, ni le nom de ton établissement.
-      Ta classe, les exercices téléchargés, tes préférences, tes scores, les dates de révision et de synchronisation
-      et les échéances des pastilles de mémorisation restent sur ton appareil.
+      Ta classe, les exercices téléchargés, tes préférences, tes scores, les dates de révision et de synchronisation,
+      les échéances des pastilles de mémorisation et tes questions personnalisées restent sur ton appareil.
       L’appli utilise ces informations pour te permettre de réviser hors ligne et de retrouver ta progression.
     </p>
     <p>
-      Si ta version permet de créer tes propres questions, celles-ci et les paquets qui les regroupent sont enregistrés
-      sur ton appareil. Si tu actives les rappels de révision, l’appli demande l’autorisation d’afficher des notifications
+      Les questions personnalisées que tu écris, et les séries qui les regroupent, sont enregistrées sur ton appareil
+      et ne sont jamais envoyées. Si tu actives les rappels de révision, l’appli demande l’autorisation d’afficher des notifications
       et les programme sur cet appareil en fonction des chapitres à revoir.
     </p>
     <p>
@@ -46,7 +39,7 @@ usePageHead({ title, description })
 
     <h2>Quand tu télécharges des questions</h2>
     <p>
-      L’appli consulte la liste des classes et télécharge les exercices de la classe choisie sur {{ site.url }}.
+      L’appli consulte la liste des classes et télécharge les exercices de la classe choisie, avec les automatismes, sur {{ site.url }}.
       L’adresse du fichier demandé indique donc le niveau scolaire. Une connexion est nécessaire pour le premier téléchargement et les mises à jour.
       Tu peux désactiver le rafraîchissement automatique et lancer la synchronisation toi-même.
     </p>
@@ -92,5 +85,5 @@ usePageHead({ title, description })
       <a :href="site.contact">contacte {{ site.author }}</a>.
       Tu peux aussi <a href="https://www.cnil.fr/fr/adresser-une-plainte">adresser une réclamation à la CNIL</a>.
     </p>
-  </article>
+  </LegalPage>
 </template>

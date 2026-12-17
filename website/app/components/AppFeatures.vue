@@ -1,27 +1,7 @@
 <script setup lang="ts">
-/** Home page highlights. The chapter and question counts are maintained here by hand. */
-const features = [
-  {
-    icon: 'lucide:book-open',
-    title: '80 chapitres',
-    text: 'Choisis ta classe, ton chapitre et le nombre de questions de ta série.'
-  },
-  {
-    icon: 'lucide:list-checks',
-    title: '3 200 questions',
-    text: 'Alterne questions rapides et problèmes plus longs. Relis le corrigé après chaque série.'
-  },
-  {
-    icon: 'lucide:calculator',
-    title: 'Calcul mental',
-    text: 'Choisis les opérations et les nombres, puis lance le chrono si tu veux gagner en vitesse.'
-  },
-  {
-    icon: 'lucide:zap',
-    title: 'Automatismes',
-    text: 'De la sixième à la terminale, travaille tes réflexes avec des exercices générés sur ton appareil.'
-  }
-]
+import { features } from '~/site/features'
+
+const { bank } = useAppConfig()
 </script>
 
 <template>
@@ -31,10 +11,13 @@ const features = [
   >
     <div class="wrap">
       <div
-        v-for="feature of features"
+        v-for="feature of features(bank)"
         :key="feature.title"
       >
-        <span class="stamp">
+        <span
+          class="stamp"
+          :style="{ backgroundColor: feature.color, rotate: `${feature.tilt}deg` }"
+        >
           <Icon
             :name="feature.icon"
             size="30"
@@ -56,22 +39,8 @@ section {
 
 .wrap {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 2.5rem;
-
-  > :nth-child(2) .stamp {
-    background-color: var(--sun);
-    transform: rotate(6deg);
-  }
-
-  > :nth-child(3) .stamp {
-    background-color: #ff8977;
-  }
-
-  > :nth-child(4) .stamp {
-    background-color: #92d3fc;
-    transform: rotate(6deg);
-  }
 }
 
 .stamp {
@@ -79,11 +48,9 @@ section {
   place-items: center;
   width: 3.55rem;
   aspect-ratio: 1;
-  background-color: var(--aqua);
   border: var(--line);
   border-radius: 0.95rem;
   box-shadow: 2px 3px var(--ink);
-  transform: rotate(-6deg);
 }
 
 h2 {

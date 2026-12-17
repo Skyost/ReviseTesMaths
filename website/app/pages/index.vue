@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { faq } from '~/site/faq'
 import { site } from '~/site/meta'
 
+const { bank } = useAppConfig()
 usePageHead()
 </script>
 
@@ -19,35 +21,26 @@ usePageHead()
         Questions fréquentes
       </h2>
       <div>
-        <details>
-          <summary>Est-ce qu’il faut créer un compte&#8239;?</summary>
-          <p>Non. Tu choisis ta classe et tu peux commencer. Tu n’as pas besoin de donner ton nom, ton adresse e-mail ou le nom de ton établissement. L’appli ne contient aucune publicité.</p>
-        </details>
-        <details>
-          <summary>Quelles classes sont disponibles&#8239;?</summary>
+        <details
+          v-for="entry of faq(bank.grades)"
+          :key="entry.question"
+        >
+          <summary>{{ entry.question }}</summary>
           <p>
-            Les chapitres suivent les cours de sixième, cinquième, quatrième, troisième, seconde et première STMG de
-            <a :href="site.lessons">Mes cours de maths</a>. Pour les automatismes, tu peux choisir un niveau de la sixième à la terminale, indépendamment de ta classe.
-          </p>
-        </details>
-        <details>
-          <summary>Comment réviser sans connexion&#8239;?</summary>
-          <p>Connecte-toi une première fois pour télécharger les questions de ta classe. Les figures, les tableaux et les corrections restent ensuite sur ton appareil. Pour les mettre à jour, retrouve une connexion et choisis «&#8239;Synchroniser maintenant&#8239;» dans les paramètres.</p>
-        </details>
-        <details>
-          <summary>Comment suivre mes progrès&#8239;?</summary>
-          <p>À la fin de chaque série, tu peux relire chaque correction. Les applaudissements comptent tes bonnes réponses et les flammes indiquent combien de jours de suite tu as révisé. Tu peux masquer ces scores dans les paramètres.</p>
-        </details>
-        <details>
-          <summary>À quoi servent les pastilles de couleur&#8239;?</summary>
-          <p>Une pastille verte indique que ta dernière révision est encore récente. Quand elle devient rouge, c’est le moment de refaire une série. Plus tu as eu de bonnes réponses, plus l’appli attend avant de te proposer de revoir ce chapitre.</p>
-        </details>
-        <details>
-          <summary>Qui a créé l’appli&#8239;?</summary>
-          <p>
-            C’est le projet de {{ site.author }}, professeur agrégé de mathématiques et auteur de
-            <a :href="site.lessons">Mes cours de maths</a>. Tu as remarqué une erreur dans un exercice&#8239;?
-            <a :href="site.contact">envoie un message</a> en précisant la classe et le chapitre.
+            <template
+              v-for="(part, index) of entry.answer"
+              :key="index"
+            >
+              <span
+                v-if="typeof part === 'string'"
+                v-text="part"
+              />
+              <a
+                v-else
+                :href="part.href"
+                v-text="part.text"
+              />
+            </template>
           </p>
         </details>
       </div>
@@ -160,19 +153,14 @@ usePageHead()
   }
 }
 
-.links,
-.code {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .links {
-  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.8rem;
 }
 
 .code {
+  display: flex;
+  align-items: center;
   gap: 0.55rem;
 }
 

@@ -128,6 +128,13 @@ img {
   }
 }
 
+/* A row of actions, wrapped on small screens. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
 .action,
 .round {
   display: inline-flex;

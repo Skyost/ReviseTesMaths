@@ -1,20 +1,13 @@
 <script setup lang="ts">
 import { site } from '~/site/meta'
-
-const title = 'Conditions d’utilisation'
-const description = 'Les conditions d’utilisation de l’application Révise tes maths, du mini-quiz et des ressources pédagogiques.'
-usePageHead({ title, description })
 </script>
 
 <template>
-  <article class="legal">
-    <NuxtLink to="/">
-      <Icon name="lucide:arrow-left" />
-      Retour à l’accueil
-    </NuxtLink>
-    <h1>{{ title }}</h1>
-    <p>Dernière mise à jour le <time datetime="2026-12-17">17 décembre 2026</time>.</p>
-
+  <LegalPage
+    title="Conditions d’utilisation"
+    description="Les conditions d’utilisation de l’application Révise tes maths, du mini-quiz et des ressources pédagogiques."
+    updated="2026-12-17"
+  >
     <h2>À quoi sert Révise tes maths&#8239;?</h2>
     <p>
       {{ site.name }} est une application pédagogique créée par {{ site.author }}, professeur agrégé de mathématiques.
@@ -61,5 +54,5 @@ usePageHead({ title, description })
       <a href="/licenses/caveat.txt">Caveat</a> ainsi que les icônes <a href="/licenses/lucide.txt">Lucide</a> et <a href="/licenses/bootstrap-icons.txt">Bootstrap Icons</a>
       sont fournies sous leurs licences respectives.
     </p>
-  </article>
+  </LegalPage>
 </template>

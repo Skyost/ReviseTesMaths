@@ -58,11 +58,13 @@ Avec le serveur de développement en cours d’exécution, ouvre [l’index loca
 
 | Élément | Sources |
 | --- | --- |
-| Présentation et FAQ | [Accueil](app/pages/index.vue) · [En-tête de la page](app/components/HomeHero.vue) · [Fonctionnalités](app/components/AppFeatures.vue) |
+| Présentation et FAQ | [Accueil](app/pages/index.vue) · [En-tête de la page](app/components/HomeHero.vue) · [Fonctionnalités](app/site/features.ts) · [Questions fréquentes](app/site/faq.ts) |
 | Captures et annotations | [Galerie](app/components/AppGallery.vue) · [Écrans, textes et coordonnées](app/site/screens.ts) · [Affichage d’un écran](app/components/GalleryScreen.vue) |
-| Navigation et mentions | [Menu](app/components/SiteHeader.vue) · [Pied de page](app/components/SiteFooter.vue) · [Confidentialité](app/pages/confidentialite.vue) · [Conditions](app/pages/conditions.vue) |
+| Navigation et mentions | [Menu](app/components/SiteHeader.vue) · [Pied de page](app/components/SiteFooter.vue) · [Confidentialité](app/pages/confidentialite.vue) · [Conditions](app/pages/conditions.vue) · [Mise en page commune](app/components/LegalPage.vue) |
 | Couleurs, polices et icônes | [Styles SCSS](app/assets/app.scss) · [Configuration Nuxt](nuxt.config.ts) · [Licences](public/licenses/) |
 | Nom du site, description et liens publics | [Métadonnées du site](app/site/meta.ts) |
+
+Les nombres de questions et de chapitres, ainsi que la liste des classes, sont calculés au build par [`data/bank.ts`](data/bank.ts) à partir des fichiers YAML. Seules les images de partage, dans `public/images/social/`, gardent un nombre écrit dans l’image : refais-les quand il change. Pour une page légale, change la date `updated` à chaque modification du texte.
 
 Les annotations de la galerie ciblent des points de l’écran en pourcentage de sa largeur et de sa hauteur. Après avoir remplacé une capture, vérifie la position des flèches sur ordinateur et la lisibilité des notes sur téléphone.
 

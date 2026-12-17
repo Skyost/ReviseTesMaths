@@ -1,4 +1,5 @@
 import { site } from './app/site/meta'
+import { bank } from './data/bank'
 import { quiz } from './data/quiz'
 
 export default defineNuxtConfig({
@@ -32,7 +33,7 @@ export default defineNuxtConfig({
     defaultLocale: 'fr',
     trailingSlash: true
   },
-  appConfig: { quiz },
+  appConfig: { bank, quiz },
   experimental: { payloadExtraction: 'client' },
   compatibilityDate: '2026-12-01',
   hooks: {

@@ -97,14 +97,8 @@ strong {
   font-weight: 950;
 }
 
-sup {
-  font-size: 0.6em;
-}
-
 .links {
   margin-top: 2rem;
-  display: flex;
-  flex-wrap: wrap;
   gap: 1.2rem;
 }
 

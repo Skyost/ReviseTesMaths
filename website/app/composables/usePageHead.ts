@@ -1,4 +1,4 @@
-import { site } from '~/site/meta'
+import { describeSite, site } from '~/site/meta'
 
 /**
  * Page-specific overrides for {@link usePageHead}.
@@ -6,7 +6,7 @@ import { site } from '~/site/meta'
 interface PageHead {
   /** Page title without the site name. Omit it to use the home page title. */
   title?: string
-  /** Description shared by search engines and social cards. Defaults to `site.description`. */
+  /** Description shared by search engines and social cards. Defaults to the description of the site. */
   description?: string
 }
 
@@ -25,7 +25,7 @@ interface PageHead {
  *   description: 'Les conditions d’utilisation de l’application.'
  * })
  */
-export function usePageHead({ title, description = site.description }: PageHead = {}) {
+export function usePageHead({ title, description = describeSite(useAppConfig().bank.questions) }: PageHead = {}) {
   const route = useRoute()
   const canonical = computed(() => new URL(route.path.endsWith('/') ? route.path : route.path + '/', site.url).href)
   const pageTitle = title ? `${title} | ${site.name}` : `${site.name} !`
