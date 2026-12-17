@@ -30,16 +30,20 @@ class QuestionTextWidget extends StatelessWidget {
     if (formula != null) {
       return _buildFormula(context, formula[1]!, DefaultTextStyle.of(context).style);
     }
-    String markdown = text.replaceAllMapped(RegExp(r'\$([^$]*)\$([.,]| \?)?'), (match) {
+    String markdown = text.replaceAllMapped(RegExp(r'(\()?\$([^$]*)\$(\)?(?:[.,]| [?:;])?)'), (match) {
       // Keep isolated operators from being read as Markdown punctuation.
-      String tex = match[1]!;
+      String tex = match[2]!;
       if (const {'=', '+', '<', '>', '-'}.contains(tex)) {
         tex = '\\mathord{$tex}';
       }
-      // Flutter can wrap immediately after an inline widget, even before a
-      // full stop. Keep the punctuation on the same line as the last term.
-      if (match[2] case final punctuation?) {
-        tex += '\\text{$punctuation}';
+      // Flutter can wrap immediately before or after an inline widget, even
+      // inside parentheses or before a full stop. Keep these marks on the same
+      // line as the formula.
+      if (match[1] != null) {
+        tex = '\\text{(}$tex';
+      }
+      if (match[3]!.isNotEmpty) {
+        tex += '\\text{${match[3]}}';
       }
       return '\$$tex\$';
     });

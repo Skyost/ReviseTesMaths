@@ -1,7 +1,7 @@
 category: normal
 type: fields
-text: 'Compléter l''arbre de probabilités sous forme de tableau : on donne $P(A) = 0{,}3$, $P_A(B) = 0{,}6$ et $P_{\overline{A}}(B) = 0{,}2$.'
+text: 'Dans un magasin, $30$ % des clients sont des habitués ($H$), les autres sont de nouveaux clients ($N$). Un habitué achète ($A$) avec une probabilité de $0{,}6$, un nouveau client avec une probabilité de $0{,}2$ ; sinon, il repart sans acheter ($S$). Compléter les probabilités des chemins de l''arbre.'
 fields:
-  - ['Chemin', '$A \cap B$', '$A \cap \overline{B}$', '$\overline{A} \cap B$', '$\overline{A} \cap \overline{B}$']
+  - ['Chemin', '$H \cap A$', '$H \cap S$', '$N \cap A$', '$N \cap S$']
   - ['Probabilité', '[[0,18]]', '[[0,12]]', '[[0,14]]', '[[0,56]]']
-explanation: 'On multiplie les probabilités des branches : $0{,}3 \times 0{,}6 = 0{,}18$, $0{,}3 \times 0{,}4 = 0{,}12$, $0{,}7 \times 0{,}2 = 0{,}14$ et $0{,}7 \times 0{,}8 = 0{,}56$.'
+explanation: 'On multiplie les probabilités des branches : $P(H \cap A) = 0{,}3 \times 0{,}6 = 0{,}18$, $P(H \cap S) = 0{,}3 \times 0{,}4 = 0{,}12$, $P(N \cap A) = 0{,}7 \times 0{,}2 = 0{,}14$ et $P(N \cap S) = 0{,}7 \times 0{,}8 = 0{,}56$.'

@@ -70,6 +70,23 @@ void main() {
     expect(find.descendant(of: find.byType(Table), matching: find.byType(Math)), findsWidgets);
   });
 
+  // Accents such as \overline cannot report their intrinsic size, which tables need for their columns.
+  for (final grade in ['sixieme', 'cinquieme', 'quatrieme', 'troisieme', 'seconde', 'premiere-stmg']) {
+    final bundle = File('../website/public/api/v1/$grade/bundle.json');
+    testWidgets('Every table of $grade is laid out on a phone', (tester) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = const Size(360, 740);
+      addTearDown(tester.view.reset);
+      final questions = GradeBundle.fromJson(jsonDecode(bundle.readAsStringSync())).questions;
+      for (final question in questions.where((q) => q.text.contains('\n|') || (q is FieldsQuestion && q.isTable))) {
+        await tester.pumpWidget(_app(QuestionDisplay(key: ObjectKey(question), questions: [ChapterQuestionContext(question)], answers: const [])));
+        await tester.pump();
+        expect(tester.takeException(), isNull, reason: question.text);
+      }
+    }, skip: !bundle.existsSync());
+  }
+
   // Use a real diagram compiled with the question bank when running integration tests.
   final file = File('../website/public/api/v1/troisieme/bundle.json');
   testWidgets('Zooming in on a graph preserves the current answer', (tester) async {
@@ -95,14 +112,14 @@ void main() {
         const Center(
           child: SizedBox(
             width: 360,
-            child: QuestionTextWidget(text: r'Deux droites sécantes forment un angle de $38^\circ$. L’angle adjacent mesure-t-il $90^\circ$, $142^\circ$ ou $180^\circ$ ?'),
+            child: QuestionTextWidget(text: r'Deux droites sécantes ($d$) forment un angle de $38^\circ$. L’angle adjacent mesure-t-il $90^\circ$, $142^\circ$ ou $180^\circ$ ?'),
           ),
         ),
       ),
     );
     // A separate text span can wrap to the next line, even with a word joiner.
     // Check that the marks are actually rendered with the adjacent numbers.
-    for (final mark in ['.', ',', '?']) {
+    for (final mark in ['(', ')', '.', ',', '?']) {
       final punctuation = find.descendant(of: find.byType(Math), matching: find.text(mark, findRichText: true));
       expect(punctuation, findsOneWidget);
     }

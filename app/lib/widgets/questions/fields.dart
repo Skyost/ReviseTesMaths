@@ -95,11 +95,13 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
   }
 
   /// Displays the cells in a table, whose first column holds the headers.
+  ///
+  /// A table wider than the screen is scaled down, so that every column stays visible.
   Widget buildTable(BuildContext context, List<List<Widget>> cells) {
     FColors colors = context.theme.colors;
     return Center(
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
         child: ClipRRect(
           borderRadius: context.theme.style.borderRadius.md,
           child: Table(
