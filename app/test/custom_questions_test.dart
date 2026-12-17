@@ -5,7 +5,6 @@ import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 
 void main() {
@@ -49,9 +48,20 @@ void main() {
     expect([for (CustomQuestion question in read) question.question.toJson()], [for (ChapterQuestion question in written) question.toJson()]);
     expect(read.every((question) => question.question.chapterId == chapterId), isTrue);
 
-    InputQuestionContext context = ChapterQuestionContext(read[1].question) as InputQuestionContext;
+    InputQuestionContext context = ChapterQuestionContext.custom(read[1].question) as InputQuestionContext;
     expect(context.verify('0,5'), isTrue);
-    expect(read.map((question) => question.question).toList().prepare(count: 3), hasLength(3));
+    expect(read.map((entry) => ChapterQuestionContext.custom(entry.question).parsedText), written.map((question) => question.text));
+  });
+
+  test('LaTeX groups and double braces in a saved question are literal', () async {
+    int deck = await database.createDeck('Calcul littéral');
+    const formula = r'$\frac{{x+1}}{2}$';
+    await database.addQuestion(deck, InputQuestion(chapterId: CustomDeck.chapterIdOf(deck), text: formula, answer: '{{1+1}}', explanation: formula));
+    final context = ChapterQuestionContext.custom((await database.listQuestions(deck)).single.question) as InputQuestionContext;
+    expect(context.parsedText, formula);
+    expect(context.explanation, formula);
+    expect(context.verify('{{1+1}}'), isTrue);
+    expect(context.verify('2'), isFalse);
   });
 
   test('editing and deleting', () async {

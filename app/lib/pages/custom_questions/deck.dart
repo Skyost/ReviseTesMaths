@@ -4,7 +4,7 @@ import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/pages/custom_questions/decks.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor.dart';
@@ -117,7 +117,10 @@ class CustomDeckPage extends ConsumerWidget {
     context,
     maxQuestionCount: questions.length,
     settings: QuestionListSettings.drawnFrom(questions.length),
-    generate: (settings) => [for (CustomQuestion question in questions) question.question].prepare(count: settings.count),
+    generate: (settings) {
+      List<CustomQuestion> shuffled = List.of(questions)..shuffle();
+      return [for (CustomQuestion question in shuffled.take(settings.count)) ChapterQuestionContext.custom(question.question)];
+    },
     returnRouteName: routeName,
   );
 

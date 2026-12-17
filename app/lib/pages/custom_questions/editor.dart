@@ -243,7 +243,8 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
     }
     QuestionsPage.push(
       context,
-      questions: [ChapterQuestionContext(question)],
+      questions: [ChapterQuestionContext.custom(question)],
+      preview: true,
       returnRouteName: CustomQuestionEditorPage.routeName,
     );
   }

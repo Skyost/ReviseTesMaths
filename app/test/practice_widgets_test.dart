@@ -121,6 +121,21 @@ void main() {
     expect(find.text('Question 3'), findsOneWidget);
   });
 
+  testWidgets('Trying an unsaved question does not affect scores or revision dates', (tester) async {
+    final question = ChapterQuestionContext.custom(const InputQuestion(chapterId: 'custom-1', text: '1 + 1 ?', answer: '2'));
+    await tester.pumpWidget(_app(QuestionsPage(questions: [question], preview: true)));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(QuestionsPage)));
+    await tester.enterText(find.byType(EditableText), '2');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Terminer'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<EndOfQuestions>(find.byType(EndOfQuestions)).answers.single.isCorrect, isTrue);
+    expect(container.read(clapScoreProvider).value?.value, 0);
+    expect(container.read(flameScoreProvider).value?.value, 0);
+    expect(container.read(statsProvider).value?.lastRevisionDate, isNull);
+  });
+
   testWidgets('A fluency series can use a different level without changing the saved grade', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);

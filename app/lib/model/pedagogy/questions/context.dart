@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/number.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
-import 'package:revise_tes_maths_questions/template.dart';
 
 /// Represents a question context.
 /// Allows to parse various texts to know how to render them.
@@ -51,22 +50,31 @@ mixin TypedAnswerContext on QuestionContext<String> {
   }
 }
 
+/// Renders a field with the values of one draw, or verbatim for student questions.
+typedef QuestionRenderer = String Function(String text);
+
 /// Represents a chapter question context, with the values drawn for this presentation.
 sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
-  /// The values drawn for this presentation of the question.
-  final QuestionDraw draw;
+  /// Renders the fields of this question.
+  final QuestionRenderer render;
 
   /// Creates a new chapter question context instance.
-  ChapterQuestionContext._(ChapterQuestion question, this.draw) : super(question: question, parsedText: draw.render(question.text));
+  ChapterQuestionContext._(ChapterQuestion question, this.render) : super(question: question, parsedText: render(question.text));
 
   /// Draws the variables of a [question], with the given values of its [parameters], and prepares it for display.
   factory ChapterQuestionContext(ChapterQuestion question, {Random? random, Map<String, Object?> parameters = const {}}) {
-    QuestionDraw draw = question.template.draw(random: random, values: parameters);
+    return ChapterQuestionContext._render(question, question.template.draw(random: random, values: parameters).render);
+  }
+
+  /// Student questions may contain LaTeX groups such as `{{x+1}}`. Keep them literal.
+  factory ChapterQuestionContext.custom(ChapterQuestion question) => ChapterQuestionContext._render(question, (text) => text);
+
+  factory ChapterQuestionContext._render(ChapterQuestion question, QuestionRenderer render) {
     return switch (question) {
-      ChoiceQuestion() => ChoiceQuestionContext._(question, draw),
-      AssociationQuestion() => AssociationQuestionContext._(question, draw),
-      InputQuestion() => InputQuestionContext._(question, draw),
-      YesNoQuestion() => YesNoQuestionContext._(question, draw),
+      ChoiceQuestion() => ChoiceQuestionContext._(question, render),
+      AssociationQuestion() => AssociationQuestionContext._(question, render),
+      InputQuestion() => InputQuestionContext._(question, render),
+      YesNoQuestion() => YesNoQuestionContext._(question, render),
     } as ChapterQuestionContext<T>;
   }
 
@@ -75,7 +83,7 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
 
   /// Reuses the values drawn for this particular question.
   @override
-  late final String? explanation = question.explanation == null ? null : draw.render(question.explanation!);
+  late final String? explanation = question.explanation == null ? null : render(question.explanation!);
 }
 
 /// Represents a choice question context.
@@ -87,10 +95,10 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
   final SplayTreeSet<int> targetChoices;
 
   /// Creates a new choice question context instance.
-  ChoiceQuestionContext._(ChoiceQuestion question, QuestionDraw draw) : this._shuffled(question, draw, [for (String choice in question.choices) draw.render(choice)]);
+  ChoiceQuestionContext._(ChoiceQuestion question, QuestionRenderer render) : this._shuffled(question, render, [for (String choice in question.choices) render(choice)]);
 
   /// Shuffles the [parsedChoices] and finds the correct ones.
-  ChoiceQuestionContext._shuffled(ChoiceQuestion super.question, super.draw, this.parsedChoices) : targetChoices = _targets(question.answers, parsedChoices.shuffleWithPermutation()), super._();
+  ChoiceQuestionContext._shuffled(ChoiceQuestion super.question, super.render, this.parsedChoices) : targetChoices = _targets(question.answers, parsedChoices.shuffleWithPermutation()), super._();
 
   /// Returns the new indices of the [answers], numbered from 1 in the question.
   static SplayTreeSet<int> _targets(Set<int> answers, Map<int, int> permutation) => SplayTreeSet.of({
@@ -116,16 +124,16 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
   final SplayTreeMap<int, int> targetAssociations;
 
   /// Creates a new association question context instance.
-  AssociationQuestionContext._(AssociationQuestion question, QuestionDraw draw)
+  AssociationQuestionContext._(AssociationQuestion question, QuestionRenderer render)
     : this._shuffled(
         question,
-        draw,
-        [for (String prompt in question.associations.keys) draw.render(prompt)],
-        [for (String answer in question.associations.values) draw.render(answer)],
+        render,
+        [for (String prompt in question.associations.keys) render(prompt)],
+        [for (String answer in question.associations.values) render(answer)],
       );
 
   /// Shuffles both columns and keeps track of the pairs.
-  AssociationQuestionContext._shuffled(AssociationQuestion super.question, super.draw, this.parsedQuestions, this.parsedAnswers)
+  AssociationQuestionContext._shuffled(AssociationQuestion super.question, super.render, this.parsedQuestions, this.parsedAnswers)
     : targetAssociations = _targets(parsedQuestions.shuffleWithPermutation(), parsedAnswers.shuffleWithPermutation()),
       super._();
 
@@ -147,7 +155,7 @@ class InputQuestionContext extends ChapterQuestionContext<String> with TypedAnsw
   final String parsedAnswer;
 
   /// Creates a new input question context instance.
-  InputQuestionContext._(InputQuestion super.question, super.draw) : parsedAnswer = draw.render(question.answer), super._();
+  InputQuestionContext._(InputQuestion super.question, super.render) : parsedAnswer = render(question.answer), super._();
 
   @override
   InputQuestion get question => super.question as InputQuestion;
@@ -165,7 +173,7 @@ class YesNoQuestionContext extends ChapterQuestionContext<bool> {
   final bool targetAnswer;
 
   /// Creates a new yes no question context instance.
-  YesNoQuestionContext._(YesNoQuestion super.question, super.draw) : targetAnswer = draw.render(question.answer) == 'true', super._();
+  YesNoQuestionContext._(YesNoQuestion super.question, super.render) : targetAnswer = render(question.answer) == 'true', super._();
 
   @override
   YesNoQuestion get question => super.question as YesNoQuestion;

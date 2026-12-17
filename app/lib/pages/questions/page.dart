@@ -30,6 +30,9 @@ class QuestionsPage extends ConsumerStatefulWidget {
   /// Whether to enable the countdown.
   final bool enableCounter;
 
+  /// Whether this is an editor preview that should leave progress unchanged.
+  final bool preview;
+
   /// The route to go back to once the series is over.
   final String returnRouteName;
 
@@ -38,6 +41,7 @@ class QuestionsPage extends ConsumerStatefulWidget {
     super.key,
     required this.questions,
     this.enableCounter = false,
+    this.preview = false,
     this.returnRouteName = HomePage.routeName,
   });
 
@@ -46,6 +50,7 @@ class QuestionsPage extends ConsumerStatefulWidget {
     BuildContext context, {
     required List<QuestionContext> questions,
     bool enableCounter = false,
+    bool preview = false,
     String returnRouteName = HomePage.routeName,
   }) => Navigator.pushNamed(
     context,
@@ -53,6 +58,7 @@ class QuestionsPage extends ConsumerStatefulWidget {
     arguments: QuestionsPage(
       questions: questions,
       enableCounter: enableCounter,
+      preview: preview,
       returnRouteName: returnRouteName,
     ),
   );
@@ -186,6 +192,9 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
       return;
     }
     countupController?.pause();
+    if (widget.preview) {
+      return;
+    }
     String? chapterId = this.chapterId;
     Chapter? chapter = ref.read(chapterListProvider).value?.firstWhereOrNull((chapter) => chapter.id == chapterId);
     List<Answer> answers = answersController.answers;
