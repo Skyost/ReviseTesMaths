@@ -117,7 +117,7 @@ class Demo {
 
   /// Restores a fixed order after the normal random shuffle.
   static ChoiceQuestionContext _choice() {
-    ChoiceQuestionContext context = ChapterQuestionContext(_question('seconde/calcul-litteral-equations/1')) as ChoiceQuestionContext;
+    ChoiceQuestionContext context = ChapterQuestionContext(_question('seconde/calcul-litteral-equations/8')) as ChoiceQuestionContext;
     context.parsedChoices.setAll(0, context.question.choices);
     context.targetChoices
       ..clear()

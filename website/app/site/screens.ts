@@ -22,8 +22,8 @@ export const screens = [
       {
         title: 'Même hors ligne',
         text: 'Une fois les questions téléchargées, tu peux réviser sans connexion.',
-        x: 98,
-        y: 93
+        x: 92,
+        y: 95
       }
     ]
   },
@@ -31,39 +31,39 @@ export const screens = [
     image: '/images/screenshots/chapitres.webp',
     title: 'Les chapitres',
     icon: 'lucide:book-open',
-    alt: 'Liste des chapitres de cinquième avec une pastille verte à côté de Proportionnalité.',
+    alt: 'Accueil de seconde avec la liste des chapitres et une pastille de couleur à côté de chacun.',
     notes: [
       {
         title: 'Garde la flamme !',
         text: 'Elle indique combien de jours de suite tu as révisé.',
         x: 74,
-        y: 6.6
+        y: 3.7
       },
       {
         title: 'Une pastille verte ?',
         text: 'Tu viens de réviser ce chapitre. Quand elle passe au rouge, c’est le moment d’y revenir !',
-        x: 90,
-        y: 76.4
+        x: 86,
+        y: 72.8
       }
     ]
   },
   {
-    image: '/images/screenshots/choix.webp',
+    image: '/images/screenshots/figure.webp',
     title: 'Les questions',
     icon: 'lucide:list-checks',
-    alt: 'Question chronométrée sur la proportionnalité, avec une réponse cochée parmi trois propositions.',
+    alt: 'Question de lecture graphique sur le nombre d’antécédents de 0 par une fonction représentée dans un repère.',
     notes: [
       {
-        title: 'À ton rythme',
-        text: 'Tu peux lancer le chrono ou prendre tout ton temps.',
-        x: 94,
-        y: 6.5
+        title: 'Un graphique à lire',
+        text: 'Touche la loupe pour agrandir la figure.',
+        x: 85,
+        y: 32.8
       },
       {
         title: 'À toi de jouer !',
-        text: 'Trouve le coefficient qui permet de revenir à la première ligne.',
-        x: 94,
-        y: 52
+        text: 'Repère les points de la courbe situés sur l’axe des abscisses.',
+        x: 95,
+        y: 70.9
       }
     ]
   },
@@ -71,19 +71,19 @@ export const screens = [
     image: '/images/screenshots/bilan.webp',
     title: 'Le bilan',
     icon: 'lucide:trophy',
-    alt: 'Fin de la série avec quatre bonnes réponses sur cinq en 27 secondes.',
+    alt: 'Fin de la série avec neuf bonnes réponses sur dix en 2 minutes et 18 secondes.',
     notes: [
       {
         title: 'Bravo !',
-        text: 'Tu as trouvé quatre bonnes réponses sur cinq, en 27 secondes.',
-        x: 66,
-        y: 44
+        text: 'Tu as trouvé neuf bonnes réponses sur dix, en 2 minutes et 18 secondes.',
+        x: 80,
+        y: 73.3
       },
       {
         title: 'Encore un effort !',
         text: 'Ouvre la correction pour voir ce qui t’a échappé.',
-        x: 85,
-        y: 71
+        x: 55,
+        y: 89
       }
     ]
   },
@@ -91,19 +91,19 @@ export const screens = [
     image: '/images/screenshots/correction.webp',
     title: 'Les corrections',
     icon: 'lucide:pen-line',
-    alt: 'Correction détaillée d’un calcul de réduction de 20 % sur un article à 60 €.',
+    alt: 'Correction détaillée d’une question sur le double produit dans le développement de (3x + 4)².',
     notes: [
       {
         title: 'Un doute ?',
         text: 'Ouvre une question pour retrouver l’énoncé et ta réponse.',
-        x: 92,
-        y: 20
+        x: 93,
+        y: 31.7
       },
       {
-        title: 'Le piège des soldes',
-        text: 'Les 48 € représentent le prix soldé. La réduction, elle, est de 12 €.',
-        x: 98,
-        y: 67
+        title: 'Gare au facteur 2 !',
+        text: 'Le double produit vaut 2 × 3x × 4 = 24x, et non 12x.',
+        x: 90,
+        y: 52.9
       }
     ]
   },
@@ -116,14 +116,14 @@ export const screens = [
       {
         title: 'À toi de choisir',
         text: 'Règle le nombre de questions et les opérations à travailler.',
-        x: 57,
-        y: 16
+        x: 51,
+        y: 23.4
       },
       {
         title: 'Un défi de plus ?',
         text: 'Active les calculs enchaînés pour combiner plusieurs opérations.',
-        x: 96,
-        y: 70
+        x: 85,
+        y: 77
       }
     ]
   }

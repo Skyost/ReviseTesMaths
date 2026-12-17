@@ -44,7 +44,7 @@ test('the generated page loads its fonts, icons and captures locally', async ({ 
   await expect(choices).toHaveCount(6)
   await expect(choices.nth(1)).toHaveAttribute('aria-pressed', 'true')
   const capture = gallery.getByRole('link')
-  for (const [index, image] of ['niveaux', 'chapitres', 'choix', 'bilan', 'correction', 'mental'].entries()) {
+  for (const [index, image] of ['niveaux', 'chapitres', 'figure', 'bilan', 'correction', 'mental'].entries()) {
     await choices.nth(index).click()
     await expect(choices.nth(index)).toHaveAttribute('aria-pressed', 'true')
     await expect(capture).toHaveAttribute('href', `/images/screenshots/${image}.webp`)
