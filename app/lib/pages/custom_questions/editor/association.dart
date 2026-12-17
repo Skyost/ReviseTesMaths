@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
 
 /// The items of a question being written, with their answers.

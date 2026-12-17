@@ -8,7 +8,7 @@ import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';

@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 /// Displays a question's figure in the exercise and in its correction.

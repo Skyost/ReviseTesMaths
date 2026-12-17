@@ -48,7 +48,7 @@ Au premier démarrage, choisis une classe avec une connexion Internet. Une fois 
 | Les séries écrites par l’élève | [Éditeur](lib/pages/custom_questions/) · [Données locales](lib/model/custom_questions/) |
 | Les pastilles, les scores et les notifications | [Mémorisation](lib/model/memorization_level/) · [Scores](lib/model/scores/) · [Rappels](lib/model/reminders/) |
 
-Les [questions des chapitres, les automatismes et le calcul mental](../questions/README.md) viennent du dépôt et partagent le même format YAML. L’application évalue leurs données variables avec [le moteur du dépôt de questions](../questions/lib/template.dart). Pour le calcul mental, elle transmet les réglages de l’élève, comme la taille des nombres, aux paramètres des exercices.
+Les [questions des chapitres, les automatismes et le calcul mental](../questions/README.md) viennent du dépôt et partagent le même format YAML. L’application lit les questions avec [le modèle partagé](../questions/lib/question.dart), celui qui sert aussi au compilateur pour les vérifier, et évalue leurs données variables avec [le moteur du dépôt de questions](../questions/lib/template.dart). Pour le calcul mental, elle transmet les réglages de l’élève, comme la taille des nombres, aux paramètres des exercices.
 
 ## Vérifier une modification
 

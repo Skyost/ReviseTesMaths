@@ -2,9 +2,9 @@ import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths/model/memorization_level/database.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/utils/database.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 part 'database.g.dart';
 

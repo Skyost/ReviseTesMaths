@@ -3,14 +3,14 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/number.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 
 /// Represents a question context.
 /// Allows to parse various texts to know how to render them.
 abstract class QuestionContext<T> {
   /// The question instance.
-  final Question question;
+  final ChapterQuestion question;
 
   /// The question parsed text.
   final String parsedText;
@@ -77,9 +77,6 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
       YesNoQuestion() => YesNoQuestionContext._(question, render),
     } as ChapterQuestionContext<T>;
   }
-
-  @override
-  ChapterQuestion get question => super.question as ChapterQuestion;
 
   /// Reuses the values drawn for this particular question.
   @override

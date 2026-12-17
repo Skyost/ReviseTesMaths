@@ -5,8 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/utils/database.dart';
 
 part 'database.g.dart';

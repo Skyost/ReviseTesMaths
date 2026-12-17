@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths/model/database.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 

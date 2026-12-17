@@ -99,7 +99,7 @@ explanation: On remplace $x$ par ${{x}}$. On obtient ${{x}}^2 = {{x}}\times {{x}
 | `paren(b)` | Le nombre, entre parenthèses s’il est négatif, comme dans $5 + (-3)$ |
 | `[1, 10, 100][size - 1]` | L’élément d’une liste, compté à partir de 0 |
 
-Les fonctions mathématiques de [Scriny](https://pub.dev/packages/scriny), comme `floor`, `round`, `sqrt` ou `abs`, sont aussi disponibles, ainsi que la division entière `~/` et le reste `%`. Le [moteur](lib/template.dart) est partagé par le compilateur et l’application. Le compilateur effectue au moins 200 tirages de chaque question pour vérifier que les valeurs restent affichables, que les propositions restent distinctes et que les réponses décimales attendues en sont bien.
+Les fonctions mathématiques de [Scriny](https://pub.dev/packages/scriny), comme `floor`, `round`, `sqrt` ou `abs`, sont aussi disponibles, ainsi que la division entière `~/` et le reste `%`. Le [moteur](lib/template.dart) et le [modèle des questions](lib/question.dart), qui lit et vérifie chaque type, sont partagés par le compilateur et l’application. Le compilateur effectue au moins 200 tirages de chaque question pour vérifier que les valeurs restent affichables, que les propositions restent distinctes et que les réponses décimales attendues en sont bien.
 
 ## Écrire des automatismes
 
