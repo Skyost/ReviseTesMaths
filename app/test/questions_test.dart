@@ -223,10 +223,16 @@ void main() {
 
   testWidgets('A chapter can start a series even when its questions arrive after several frames', (tester) async {
     const question = InputQuestion(chapterId: 'sums', text: '1 + 1', answer: '2');
+    int poolReads = 0;
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          questionCountProvider.overrideWith((ref, params) async* {
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+            yield 1;
+          }),
           questionPoolProvider.overrideWith((ref, params) async* {
+            poolReads++;
             await Future<void>.delayed(const Duration(milliseconds: 300));
             yield [question];
           }),
@@ -245,12 +251,14 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
     expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, '1');
+    expect(poolReads, 0);
     await tester.ensureVisible(find.text("C'est parti !"));
     await tester.pumpAndSettle();
     await tester.tap(find.text("C'est parti !"));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
+    expect(poolReads, 1);
     expect(find.text('Question 1/1'), findsOneWidget);
     await tester.tap(find.byIcon(FLucideIcons.x));
     await tester.pumpAndSettle();
