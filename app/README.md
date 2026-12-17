@@ -38,6 +38,8 @@ Au premier démarrage, choisis une classe avec une connexion Internet. Une fois 
 
 [`lib/main.dart`](lib/main.dart) initialise l’application et ses routes. L’interface utilise **Forui** et les écrans observent l’état avec **Riverpod**. Sur l’appareil, une [base **Drift**](lib/model/database.dart) conserve la classe choisie, les questions, les séries personnelles et les dates de révision. Les [préférences](lib/model/preferences.dart) gardent les réglages, les statistiques et les scores.
 
+Au premier lancement après une mise à jour, [la migration](lib/model/legacy_storage.dart) récupère les anciennes bases et les fichiers de scores sans les supprimer. Une synchronisation permet de retrouver les exercices qui utilisaient les anciens scripts ou les variables positionnelles.
+
 | Pour modifier… | Commence par… |
 | --- | --- |
 | L’accueil et le choix de la classe | [Accueil](lib/pages/home.dart) · [Classes](lib/pages/grades.dart) |

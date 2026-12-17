@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:revise_tes_maths/model/legacy_storage.dart';
 import 'package:revise_tes_maths/model/reminders/revision_reminders.dart';
 import 'package:revise_tes_maths/pages/about.dart';
 import 'package:revise_tes_maths/pages/categories.dart';
@@ -20,6 +22,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
     ProviderScope(
+      overrides: [legacyStorageProvider.overrideWithValue(const LegacyStorage(getApplicationSupportDirectory))],
       child: _ReviseTesMathsApp(),
     ),
   );

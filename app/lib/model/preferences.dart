@@ -1,13 +1,19 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:revise_tes_maths/model/legacy_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The preferences of the app: settings, statistics and scores.
 final sharedPreferencesProvider = FutureProvider<SharedPreferencesWithCache>(
-  (ref) => SharedPreferencesWithCache.create(
-    cacheOptions: const SharedPreferencesWithCacheOptions(),
-  ),
+  (ref) async {
+    LegacyStorage? storage = ref.watch(legacyStorageProvider);
+    SharedPreferencesWithCache preferences = await SharedPreferencesWithCache.create(
+      cacheOptions: const SharedPreferencesWithCacheOptions(),
+    );
+    await storage?.importPreferences(preferences);
+    return preferences;
+  },
 );
 
 /// Stores small documents as JSON.
