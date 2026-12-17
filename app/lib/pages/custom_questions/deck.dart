@@ -14,6 +14,7 @@ import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:revise_tes_maths/widgets/tiles.dart';
 
 /// Shows the questions of a deck and allows to train on them.
 class CustomDeckPage extends ConsumerWidget {
@@ -63,30 +64,27 @@ class CustomDeckPage extends ConsumerWidget {
         context: context,
         value: ref.watch(customQuestionListProvider(deckId)),
         builder: (context, questions) => [
-          Padding(
-            padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-            child: Wrap(
-              spacing: kSeparatorSize,
-              runSpacing: kSeparatorSize,
-              alignment: WrapAlignment.center,
-              children: [
-                IntrinsicWidth(
-                  child: FButton(
-                    prefix: const Icon(FLucideIcons.play),
-                    onPress: questions.isEmpty ? null : () => train(context, questions),
-                    child: const Text('S\'entraîner'),
-                  ),
+          Wrap(
+            spacing: kSeparatorSize,
+            runSpacing: kSeparatorSize,
+            alignment: WrapAlignment.center,
+            children: [
+              IntrinsicWidth(
+                child: FButton(
+                  prefix: const Icon(FLucideIcons.play),
+                  onPress: questions.isEmpty ? null : () => train(context, questions),
+                  child: const Text('S\'entraîner'),
                 ),
-                IntrinsicWidth(
-                  child: FButton(
-                    variant: .outline,
-                    prefix: const Icon(FLucideIcons.plus),
-                    onPress: () => CustomQuestionEditorPage.push(context, deckId: deckId),
-                    child: const Text('Ajouter une question'),
-                  ),
+              ),
+              IntrinsicWidth(
+                child: FButton(
+                  variant: .outline,
+                  prefix: const Icon(FLucideIcons.plus),
+                  onPress: () => CustomQuestionEditorPage.push(context, deckId: deckId),
+                  child: const Text('Ajouter une question'),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           if (questions.isEmpty)
             const HintText(
@@ -98,11 +96,10 @@ class CustomDeckPage extends ConsumerWidget {
               label: Text(questionCountText(questions.length)),
               children: [
                 for (CustomQuestion question in questions)
-                  FTile(
+                  NavigationTile(
                     prefix: Icon(CustomQuestionType.of(question.question).icon),
                     title: QuestionTextWidget(text: question.question.text),
                     subtitle: Text(CustomQuestionType.of(question.question).label),
-                    suffix: const Icon(FLucideIcons.chevronRight),
                     onPress: () => CustomQuestionEditorPage.push(context, deckId: deckId, question: question),
                   ),
               ],

@@ -1,4 +1,3 @@
-import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +7,8 @@ import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/animations/fade_in.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/image_with_halftone_background.dart';
+import 'package:revise_tes_maths/widgets/link_button.dart';
+import 'package:revise_tes_maths/widgets/animations/typewriter_text.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// The about page.
@@ -31,33 +32,26 @@ class AboutPage extends ConsumerWidget {
       ],
     ),
     children: [
-      const Padding(
-        padding: EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: ImageWithHalftoneBackground(
-          asset: 'assets/images/about.svg',
-          backgroundColor: Color(0xff518e93),
-        ),
+      const ImageWithHalftoneBackground(
+        asset: 'assets/images/about.svg',
+        backgroundColor: Color(0xff518e93),
       ),
-      const Padding(
-        padding: EdgeInsets.only(bottom: kSeparatorSize),
-        child: Text(
-          'Cette application a été imaginée, conçue et développée avec 💙 par Hugo Delaunay, professeur agrégé de mathématiques.',
-          textAlign: TextAlign.center,
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize * 3),
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: kSeparatorSize,
-          runSpacing: kSeparatorSize,
-          children: [
-            IntrinsicWidth(
-              child: FutureBuilder(
-                future: canLaunchUrl(_issuesUrl),
-                builder: (context, asyncSnapshot) => FButton(
-                  prefix: const Icon(FLucideIcons.bug),
-                  onPress: asyncSnapshot.data == true ? () => launchUrl(_issuesUrl) : null,
+      Column(
+        spacing: kSeparatorSize,
+        children: [
+          const Text(
+            'Cette application a été imaginée, conçue et développée avec 💙 par Hugo Delaunay, professeur agrégé de mathématiques.',
+            textAlign: TextAlign.center,
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: kSeparatorSize,
+            runSpacing: kSeparatorSize,
+            children: [
+              IntrinsicWidth(
+                child: LinkButton(
+                  url: Uri.parse('$kGithubUrl/issues'),
+                  icon: FLucideIcons.bug,
                   variant: .secondary,
                   child: Text(
                     'Bugs et suggestions',
@@ -65,13 +59,10 @@ class AboutPage extends ConsumerWidget {
                   ),
                 ),
               ),
-            ),
-            IntrinsicWidth(
-              child: FutureBuilder(
-                future: canLaunchUrl(_contactUrl),
-                builder: (context, asyncSnapshot) => FButton(
-                  prefix: const Icon(FLucideIcons.mail),
-                  onPress: asyncSnapshot.data == true ? () => launchUrl(_contactUrl) : null,
+              IntrinsicWidth(
+                child: LinkButton(
+                  url: Uri.parse(kContactUrl),
+                  icon: FLucideIcons.mail,
                   variant: .secondary,
                   child: Text(
                     'Contact',
@@ -79,9 +70,9 @@ class AboutPage extends ConsumerWidget {
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
       AppCard(
         title: Padding(
@@ -91,33 +82,9 @@ class AboutPage extends ConsumerWidget {
             color: context.theme.typography.body.md.color,
           ),
         ),
-        subtitle: LayoutBuilder(
-          builder: (context, constraints) {
-            String text = 'J\'en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.';
-            TextStyle textStyle = context.theme.typography.body.sm;
-            TextPainter textPainter = TextPainter(
-              text: TextSpan(
-                text: text,
-                style: textStyle,
-              ),
-              textDirection: TextDirection.ltr,
-            );
-            textPainter.layout(maxWidth: constraints.maxWidth);
-            return ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: textPainter.height,
-              ),
-              child: AnimatedTextKit(
-                isRepeatingAnimation: false,
-                animatedTexts: [
-                  TyperAnimatedText(
-                    text,
-                    textStyle: textStyle,
-                  ),
-                ],
-              ),
-            );
-          },
+        subtitle: TypewriterText(
+          'J\'en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.',
+          style: context.theme.typography.body.sm,
         ),
         child: FadeInWidget(
           delay: const Duration(milliseconds: 4600),
@@ -142,10 +109,4 @@ class AboutPage extends ConsumerWidget {
       ),
     ],
   );
-
-  /// The issues URL.
-  Uri get _issuesUrl => Uri.parse('$kGithubUrl/issues');
-
-  /// The contact URL.
-  Uri get _contactUrl => Uri.parse(kContactUrl);
 }

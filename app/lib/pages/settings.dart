@@ -15,6 +15,7 @@ import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
+import 'package:revise_tes_maths/widgets/tiles.dart';
 
 /// The settings page.
 class SettingsPage extends ConsumerWidget {
@@ -37,111 +38,92 @@ class SettingsPage extends ConsumerWidget {
       ],
     ),
     center: false,
+    spacing: kSeparatorSize,
     children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: _ChangeThemeTile(),
+      _ChangeThemeTile(),
+      _SettingsSwitchTile(
+        provider: enableScoresSettingsEntryProvider,
+        icon: FLucideIcons.flame,
+        title: const Text('Scores'),
+        subtitle: const Text('Activer les ${FlameScore.emoji} et les ${ClapScore.emoji}'),
       ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: _CheckboxSettingsTile(
-          provider: enableScoresSettingsEntryProvider,
-          icon: FLucideIcons.flame,
-          title: const Text('Scores'),
-          subtitle: const Text('Activer les ${FlameScore.emoji} et les ${ClapScore.emoji}'),
-        ),
+      _SettingsSwitchTile(
+        provider: enableMemorizationChipsSettingsEntryProvider,
+        icon: FLucideIcons.lightbulb,
+        title: const Text('Pastilles de mémorisation'),
+        subtitle: const Text('Activer les pastilles de mémorisation'),
       ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: _CheckboxSettingsTile(
-          provider: enableMemorizationChipsSettingsEntryProvider,
-          icon: FLucideIcons.lightbulb,
-          title: const Text('Pastilles de mémorisation'),
-          subtitle: const Text('Activer les pastilles de mémorisation'),
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: Align(
-          alignment: Alignment.centerRight,
-          child: GestureDetector(
-            onTap: () => showAppDialog<void>(
-              context: context,
-              title: const Text('Pastilles de mémorisation'),
-              body: const Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'Les pastilles de mémorisation reposent sur le principe de ',
+      Align(
+        alignment: Alignment.centerRight,
+        child: GestureDetector(
+          onTap: () => showAppDialog<void>(
+            context: context,
+            title: const Text('Pastilles de mémorisation'),
+            body: const Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: 'Les pastilles de mémorisation reposent sur le principe de ',
+                  ),
+                  TextSpan(
+                    text: 'mémorisation active',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  TextSpan(
+                    text: ' :\n',
+                  ),
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: MemorizationChipWidget(
+                      needsRevision: false,
                     ),
-                    TextSpan(
-                      text: 'memorisation active',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  TextSpan(
+                    text: ' Mémorisation satisfaisante.\n',
+                  ),
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: MemorizationChipWidget(
+                      needsRevision: true,
                     ),
-                    TextSpan(
-                      text: ' :\n',
-                    ),
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.middle,
-                      child: MemorizationChipWidget(
-                        needsRevision: false,
-                      ),
-                    ),
-                    TextSpan(
-                      text: ' Mémorisation satisfaisante.\n',
-                    ),
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.middle,
-                      child: MemorizationChipWidget(
-                        needsRevision: true,
-                      ),
-                    ),
-                    TextSpan(
-                      text: ' Mémorisation non satisfaisante.\n',
-                    ),
-                    TextSpan(
-                      text: 'Les pastilles de mémorisation s\'actualisent à l\'issue des séries de questions et des bonnes réponses apportées au cours de celles-ci.\n',
-                    ),
-                    TextSpan(
-                      text: 'Un mauvais niveau de mémorisation ne signifie qu\'il faut obligatoirement réviser le chapitre ; cela veut simplement dire que les dernières révisions commencent à dater et qu\'il est conseillé de refaire une série de questions dessus pour parfaire la mémorisation.\n',
-                    ),
-                    TextSpan(
-                      text: 'À l\'inverse, un bon niveau de mémorisation ne signifie qu\'il ne reste plus aucun travail à effectuer sur le chapitre.',
-                    ),
-                  ],
-                ),
+                  ),
+                  TextSpan(
+                    text: ' Mémorisation non satisfaisante.\n',
+                  ),
+                  TextSpan(
+                    text: 'Les pastilles de mémorisation s\'actualisent à l\'issue des séries de questions et des bonnes réponses apportées au cours de celles-ci.\n',
+                  ),
+                  TextSpan(
+                    text: 'Un mauvais niveau de mémorisation ne signifie pas qu\'il faut obligatoirement réviser le chapitre ; cela veut simplement dire que les dernières révisions commencent à dater et qu\'il est conseillé de refaire une série de questions dessus pour parfaire la mémorisation.\n',
+                  ),
+                  TextSpan(
+                    text: 'À l\'inverse, un bon niveau de mémorisation ne signifie pas qu\'il ne reste plus aucun travail à effectuer sur le chapitre.',
+                  ),
+                ],
               ),
-              actions: [
-                FButton(
-                  onPress: () => Navigator.pop(context),
-                  child: const Text('Fermer'),
-                ),
-              ],
             ),
-            child: const HintText(
-              'À quoi ça sert ?',
-              small: true,
-              textAlign: TextAlign.right,
-            ),
+            actions: [
+              FButton(
+                onPress: () => Navigator.pop(context),
+                child: const Text('Fermer'),
+              ),
+            ],
+          ),
+          child: const HintText(
+            'À quoi ça sert ?',
+            small: true,
+            textAlign: TextAlign.right,
           ),
         ),
       ),
-      if (RevisionReminders.isSupported)
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: _RevisionRemindersTile(),
-        ),
-      _CheckboxSettingsTile(
+      if (RevisionReminders.isSupported) _RevisionRemindersTile(),
+      _SettingsSwitchTile(
         provider: autoRefreshCurrentGradeSettingsEntryProvider,
         icon: FLucideIcons.refreshCcw,
         title: const Text('Rafraîchissement automatique', maxLines: 3),
         subtitle: const Text("Mettre à jour les questions à l'ouverture de l'application", maxLines: 4),
       ),
-      if (ref.watch(currentGradeProvider).value != null)
-        Padding(
-          padding: const EdgeInsets.only(top: kSeparatorSize),
-          child: _SynchronizeGradeTile(),
-        ),
+      if (ref.watch(currentGradeProvider).value != null) _SynchronizeGradeTile(),
     ],
   );
 }
@@ -199,16 +181,12 @@ class _RevisionRemindersTile extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: kSeparatorSize,
       children: [
-        FTile(
-          enabled: enabled is AsyncData<bool>,
-          prefix: const Icon(FLucideIcons.bellRing),
+        SwitchTile(
+          icon: FLucideIcons.bellRing,
           title: const Text('Rappels de révision', maxLines: 3),
           subtitle: const Text('Recevoir une notification quand un chapitre est à réviser', maxLines: 4),
-          onPress: enabled is AsyncData<bool> ? () => changeValue(context, ref, !enabled.value) : null,
-          suffix: FSwitch(
-            value: enabled.value == true,
-            onChange: (value) => changeValue(context, ref, value),
-          ),
+          value: enabled.value,
+          onChange: (value) => changeValue(context, ref, value),
         ),
         if (enabled.value == true && hour is AsyncData<int>)
           FSelect<int>(
@@ -252,8 +230,8 @@ class _RevisionRemindersTile extends ConsumerWidget {
   }
 }
 
-/// A tile that allows to change a boolean setting.
-class _CheckboxSettingsTile extends ConsumerWidget {
+/// A switch bound to a boolean setting.
+class _SettingsSwitchTile extends ConsumerWidget {
   /// The provider instance.
   final SettingsEntryProvider<bool> provider;
 
@@ -266,8 +244,8 @@ class _CheckboxSettingsTile extends ConsumerWidget {
   /// The subtitle widget.
   final Widget? subtitle;
 
-  /// Creates a new checkbox settings tile instance.
-  const _CheckboxSettingsTile({
+  /// Creates a new settings switch tile instance.
+  const _SettingsSwitchTile({
     required this.provider,
     required this.icon,
     required this.title,
@@ -275,89 +253,35 @@ class _CheckboxSettingsTile extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    AsyncValue<bool> value = ref.watch(provider);
-    return FTile(
-      enabled: value is AsyncData<bool>,
-      title: title,
-      subtitle: subtitle,
-      onPress: value is AsyncData<bool> ? () => changeValue(ref, !value.value) : null,
-      prefix: Icon(icon),
-      suffix: FSwitch(
-        value: value.value == true,
-        onChange: (value) => changeValue(ref, value),
-      ),
-    );
-  }
-
-  /// Changes the value of the settings entry.
-  void changeValue(WidgetRef ref, bool value) => ref.read(provider.notifier).changeValue(value);
+  Widget build(BuildContext context, WidgetRef ref) => SwitchTile(
+    icon: icon,
+    title: title,
+    subtitle: subtitle,
+    value: ref.watch(provider).value,
+    onChange: (value) => ref.read(provider.notifier).changeValue(value),
+  );
 }
 
 /// The tile that allows to change the theme.
-class _ChangeThemeTile extends ConsumerStatefulWidget {
+class _ChangeThemeTile extends ConsumerWidget {
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _ChangeThemeTileState();
-}
-
-/// The change theme tile state.
-class _ChangeThemeTileState extends ConsumerState<_ChangeThemeTile> with SingleTickerProviderStateMixin<_ChangeThemeTile> {
-  /// The popover controller.
-  late FPopoverController controller = FPopoverController(vsync: this);
-
-  @override
-  Widget build(BuildContext context) {
-    AsyncValue<ThemeMode> theme = ref.watch(themeSettingsEntryProvider);
-    return FPopoverMenu(
-      control: .managed(controller: controller),
-      menuAnchor: Alignment.topRight,
-      childAnchor: Alignment.bottomRight,
-      menu: [
-        FItemGroup(
-          children: [
-            for (ThemeMode themeMode in ThemeMode.values)
-              FItem(
-                prefix: Icon(themeModeToIcon(themeMode)),
-                title: Text(themeModeToString(themeMode)),
-                onPress: () => changeThemeMode(themeMode),
-              ),
-          ],
-        ),
-      ],
-      child: FTile(
-        enabled: theme is AsyncData<ThemeMode>,
-        title: const Text('Thème de l\'application'),
-        subtitle: Text(themeModeToString(theme.value)),
-        prefix: Icon(themeModeToIcon(theme.value)),
-        suffix: const Icon(FLucideIcons.chevronDown),
-        onPress: controller.toggle,
-      ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    ThemeMode? theme = ref.watch(themeSettingsEntryProvider).value;
+    return SelectMenuTile<ThemeMode>(
+      title: const Text('Thème de l\'application'),
+      options: ThemeMode.values,
+      label: (theme) => switch (theme) {
+        ThemeMode.light => 'Lumineux',
+        ThemeMode.dark => 'Sombre',
+        ThemeMode.system => 'Système',
+      },
+      optionIcon: (theme) => switch (theme) {
+        ThemeMode.light => FLucideIcons.sun,
+        ThemeMode.dark => FLucideIcons.moon,
+        ThemeMode.system => FLucideIcons.eclipse,
+      },
+      value: theme == null ? null : {theme},
+      onChange: (selection) => ref.read(themeSettingsEntryProvider.notifier).changeValue(selection.first),
     );
-  }
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  /// Returns the string corresponding to the theme mode.
-  String themeModeToString(ThemeMode? themeMode) => switch (themeMode) {
-    ThemeMode.light => 'Lumineux',
-    ThemeMode.dark => 'Sombre',
-    ThemeMode.system || _ => 'Système',
-  };
-
-  /// Returns the icon data corresponding to the theme mode.
-  IconData themeModeToIcon(ThemeMode? themeMode) => switch (themeMode) {
-    ThemeMode.light => FLucideIcons.sun,
-    ThemeMode.dark => FLucideIcons.moon,
-    ThemeMode.system || _ => FLucideIcons.eclipse,
-  };
-
-  /// Changes the theme mode.
-  void changeThemeMode(ThemeMode value) {
-    ref.read(themeSettingsEntryProvider.notifier).changeValue(value);
-    controller.toggle();
   }
 }

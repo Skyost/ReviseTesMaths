@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
-import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/tiles.dart';
 
 /// The question category picker widget.
 class QuestionCategoryPickerPage extends ConsumerStatefulWidget {
@@ -43,47 +43,38 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
       title: const Text('Questions'),
     ),
     children: [
-      const Padding(
-        padding: EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: Text(
-          'Quel type de questions souhaites-tu faire ?',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
+      const Text(
+        'Quel type de questions souhaites-tu faire ?',
+        textAlign: TextAlign.center,
+        style: TextStyle(fontWeight: FontWeight.bold),
       ),
       FTileGroup(
         children: [
-          FTile(
-            enabled: !isLoading,
+          NavigationTile(
             prefix: const Icon(FLucideIcons.clock),
             title: const Text('Questions rapides'),
             subtitle: const Text(
               'Faire une série de questions rapides, destinées à la mémorisation et à la compréhension des bases du chapitre.',
               maxLines: 3,
             ),
-            suffix: const Icon(FLucideIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.quick),
           ),
-          FTile(
-            enabled: !isLoading,
+          NavigationTile(
             prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
             title: const Text('Questions normales'),
             subtitle: const Text(
               'Faire des questions classiques mais plus longues, pour une compréhension approfondie des notions.',
               maxLines: 3,
             ),
-            suffix: const Icon(FLucideIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.normal),
           ),
-          FTile(
-            enabled: !isLoading,
+          NavigationTile(
             prefix: const Icon(FLucideIcons.blend),
             title: const Text('Mixte'),
             subtitle: const Text(
               'Alterner questions rapides et questions normales, à parts égales si possible.',
               maxLines: 3,
             ),
-            suffix: const Icon(FLucideIcons.chevronRight),
             onPress: isLoading ? null : () => onPicked(_QuestionCategoryPickerResult.mixed),
           ),
         ],

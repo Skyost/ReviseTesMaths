@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
@@ -31,9 +30,10 @@ import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/grade.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
+import 'package:revise_tes_maths/widgets/link_button.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
 import 'package:revise_tes_maths/widgets/score_badge.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:revise_tes_maths/widgets/tiles.dart';
 
 /// The home page.
 class HomePage extends ConsumerStatefulWidget {
@@ -86,89 +86,74 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
     bool enableMemorizationChips = ref.watch(enableMemorizationChipsSettingsEntryProvider).value == true;
     Map<String, MemorizationLevel>? memorizationLevels = enableMemorizationChips ? ref.watch(currentGradeMemorizationLevelProvider).value : null;
     return [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: _CurrentGrade(),
-      ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: Align(
-          alignment: Alignment.centerRight,
-          child: GestureDetector(
-            onTap: isLoading ? null : () => Navigator.pushNamed(context, kDebugMode ? IntroPage.routeName : GradePickerPage.routeName),
-            child: const HintText(
-              'Pas la bonne classe ?',
-              small: true,
-              textAlign: TextAlign.right,
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: kSeparatorSize,
+        children: [
+          _CurrentGrade(),
+          Align(
+            alignment: Alignment.centerRight,
+            child: GestureDetector(
+              onTap: isLoading ? null : () => Navigator.pushNamed(context, GradePickerPage.routeName),
+              child: const HintText(
+                'Pas la bonne classe ?',
+                small: true,
+                textAlign: TextAlign.right,
+              ),
             ),
           ),
-        ),
+        ],
       ),
       if (chapters.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-          child: FTileGroup(
-            label: const Text('Entraînement spécifique'),
-            children: [
-              for (Chapter chapter in chapters)
-                FTile(
-                  prefix: _ChapterIcon(chapter.iconCodePoint),
-                  // The degree may be the only difference between two chapter names.
-                  title: Text(chapter.name, softWrap: true, maxLines: 4),
-                  details: MemorizationChipWidget.fromMemorizationLevel(
-                    memorizationLevel: memorizationLevels?.of(chapter),
-                  ),
-                  suffix: const Icon(FLucideIcons.chevronRight),
-                  onPress: isLoading ? null : () => QuestionCategoryPickerPage.push(context, chapter.id),
+        FTileGroup(
+          label: const Text('Entraînement spécifique'),
+          children: [
+            for (Chapter chapter in chapters)
+              NavigationTile(
+                prefix: _ChapterIcon(chapter.iconCodePoint),
+                // The degree may be the only difference between two chapter names.
+                title: Text(chapter.name, softWrap: true, maxLines: 4),
+                details: MemorizationChipWidget.fromMemorizationLevel(
+                  memorizationLevel: memorizationLevels?.of(chapter),
                 ),
-            ],
+                onPress: isLoading ? null : () => QuestionCategoryPickerPage.push(context, chapter.id),
+              ),
+          ],
+        ),
+      FTileGroup(
+        label: const Text('Entraînement général'),
+        children: [
+          NavigationTile(
+            prefix: const Icon(FLucideIcons.calculator),
+            title: const Text('Calcul mental'),
+            onPress: isLoading ? null : startMentalCalculation,
           ),
-        ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: FTileGroup(
-          label: const Text('Entraînement général'),
-          children: [
-            FTile(
-              prefix: const Icon(FLucideIcons.calculator),
-              title: const Text('Calcul mental'),
-              suffix: const Icon(FLucideIcons.chevronRight),
-              onPress: isLoading ? null : startMentalCalculation,
-            ),
-            FTile(
-              prefix: const Icon(FLucideIcons.zap),
-              title: const Text('Automatismes'),
-              suffix: const Icon(FLucideIcons.chevronRight),
-              onPress: isLoading ? null : startFluency,
-            ),
-            FTile(
-              prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
-              title: const Text('Questions personnalisées', softWrap: true, maxLines: 3),
-              suffix: const Icon(FLucideIcons.chevronRight),
-              onPress: isLoading ? null : () => Navigator.pushNamed(context, CustomDecksPage.routeName),
-            ),
-          ],
-        ),
+          NavigationTile(
+            prefix: const Icon(FLucideIcons.zap),
+            title: const Text('Automatismes'),
+            onPress: isLoading ? null : startFluency,
+          ),
+          NavigationTile(
+            prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
+            title: const Text('Questions personnalisées', softWrap: true, maxLines: 3),
+            onPress: isLoading ? null : () => Navigator.pushNamed(context, CustomDecksPage.routeName),
+          ),
+        ],
       ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: FTileGroup(
-          label: const Text('Paramètres'),
-          children: [
-            FTile(
-              prefix: const Icon(FLucideIcons.settings),
-              title: const Text('Paramètres de l\'application'),
-              suffix: const Icon(FLucideIcons.chevronRight),
-              onPress: isLoading ? null : () => Navigator.pushNamed(context, SettingsPage.routeName),
-            ),
-            FTile(
-              prefix: const Icon(FLucideIcons.smartphone),
-              title: const Text('À propos'),
-              suffix: const Icon(FLucideIcons.chevronRight),
-              onPress: isLoading ? null : () => Navigator.pushNamed(context, AboutPage.routeName),
-            ),
-          ],
-        ),
+      FTileGroup(
+        label: const Text('Paramètres'),
+        children: [
+          NavigationTile(
+            prefix: const Icon(FLucideIcons.settings),
+            title: const Text('Paramètres de l\'application'),
+            onPress: isLoading ? null : () => Navigator.pushNamed(context, SettingsPage.routeName),
+          ),
+          NavigationTile(
+            prefix: const Icon(FLucideIcons.smartphone),
+            title: const Text('À propos'),
+            onPress: isLoading ? null : () => Navigator.pushNamed(context, AboutPage.routeName),
+          ),
+        ],
       ),
     ];
   }
@@ -322,22 +307,19 @@ class _CurrentGrade extends ConsumerWidget {
                 _LastRevisionDateText(),
               ],
             ),
-            child: FutureBuilder(
-              future: canLaunchUrl(grade.mesCoursDeMathsLink),
-              builder: (context, asyncSnapshot) => Padding(
-                padding: const EdgeInsets.only(top: kSeparatorSize),
-                child: FButton(
-                  prefix: const Icon(FLucideIcons.book),
-                  onPress: asyncSnapshot.data == true ? () => launchUrl(grade.mesCoursDeMathsLink) : null,
-                  child: const Flexible(
-                    child: Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 4,
-                      children: [
-                        Text('Voir sur'),
-                        Text('mes-cours-de-maths.fr', textAlign: TextAlign.center),
-                      ],
-                    ),
+            child: Padding(
+              padding: const EdgeInsets.only(top: kSeparatorSize),
+              child: LinkButton(
+                url: grade.mesCoursDeMathsLink,
+                icon: FLucideIcons.book,
+                child: const Flexible(
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 4,
+                    children: [
+                      Text('Voir sur'),
+                      Text('mes-cours-de-maths.fr', textAlign: TextAlign.center),
+                    ],
                   ),
                 ),
               ),
@@ -346,58 +328,57 @@ class _CurrentGrade extends ConsumerWidget {
   }
 }
 
-/// Allows to display the last synchronization date.
+/// Shows when the questions were last synchronized.
 class _LastSynchronizationDateText extends ConsumerWidget {
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    DateTime? date = ref.watch(statsProvider.select((stats) => stats.value?.lastSynchronizationDate));
-    return Text.rich(
-      TextSpan(
-        children: [
-          if (date == null)
-            const TextSpan(text: 'Questions pas encore synchronisées.')
-          else ...[
-            const TextSpan(
-              text: 'Questions synchronisées pour la dernière fois le ',
-            ),
-            TextSpan(
-              text: date.dmy(),
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const TextSpan(
-              text: '.',
-            ),
-          ],
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => _DateText(
+    date: ref.watch(statsProvider.select((stats) => stats.value?.lastSynchronizationDate)),
+    prefix: 'Questions synchronisées pour la dernière fois le ',
+    empty: 'Questions pas encore synchronisées.',
+  );
 }
 
-/// Allows to display the last revision date.
+/// Shows when the student last revised.
 class _LastRevisionDateText extends ConsumerWidget {
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    DateTime? date = ref.watch(statsProvider.select((stats) => stats.value?.lastRevisionDate));
-    return Text.rich(
-      TextSpan(
-        children: [
-          if (date == null)
-            const TextSpan(text: 'Pas encore de révisions. Sélectionne un chapitre pour commencer.')
-          else ...[
-            const TextSpan(
-              text: 'Dernières révisions le ',
-            ),
-            TextSpan(
-              text: date.dmy(),
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const TextSpan(
-              text: '.',
-            ),
-          ],
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => _DateText(
+    date: ref.watch(statsProvider.select((stats) => stats.value?.lastRevisionDate)),
+    prefix: 'Dernières révisions le ',
+    empty: 'Pas encore de révisions. Sélectionne un chapitre pour commencer.',
+  );
+}
+
+/// A sentence ending with a date in bold, or [empty] when there is no date.
+class _DateText extends StatelessWidget {
+  /// The date, if any.
+  final DateTime? date;
+
+  /// The text before the date.
+  final String prefix;
+
+  /// The text shown when there is no date.
+  final String empty;
+
+  /// Creates a new date text instance.
+  const _DateText({
+    required this.date,
+    required this.prefix,
+    required this.empty,
+  });
+
+  @override
+  Widget build(BuildContext context) => date == null
+      ? Text(empty)
+      : Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: prefix),
+              TextSpan(
+                text: date!.dmy(),
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const TextSpan(text: '.'),
+            ],
+          ),
+        );
 }

@@ -9,8 +9,9 @@ import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
+import 'package:revise_tes_maths/widgets/link_button.dart';
 import 'package:revise_tes_maths/widgets/sheet_title.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:revise_tes_maths/widgets/tiles.dart';
 
 /// The question list settings sheet.
 class QuestionListSettingsSheet extends StatefulWidget {
@@ -80,106 +81,103 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
     controller: widget.scrollController,
     padding: kListPadding,
     shrinkWrap: true,
-    children: widget.maxQuestionCount == 0
-        ? [
-            const SheetTitle('Pas de questions disponibles'),
-            Padding(
-              padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-              child: Text(
-                'Malheureusement, il n\'y a pas de questions de ce type disponibles pour ce chapitre 🥺\nN\'hésitez pas à faire part de vos suggestions via le bouton ci-dessous !',
-                style: context.theme.typography.body.md.copyWith(
-                  color: context.theme.colors.mutedForeground,
+    children: [
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: kSeparatorSize,
+        children: widget.maxQuestionCount == 0
+            ? [
+                const SheetTitle('Pas de questions disponibles'),
+                Text(
+                  'Malheureusement, il n\'y a pas encore de questions de ce type pour ce chapitre 🥺\nN\'hésite pas à en proposer une avec le bouton ci-dessous !',
+                  style: context.theme.typography.body.md.copyWith(
+                    color: context.theme.colors.mutedForeground,
+                  ),
                 ),
-              ),
-            ),
-            FutureBuilder(
-              future: canLaunchUrl(newQuestionUrl),
-              builder: (context, asyncSnapshot) => FButton(
-                onPress: asyncSnapshot.data == true ? () => launchUrl(newQuestionUrl) : null,
-                prefix: const Icon(FLucideIcons.gitPullRequest),
-                child: const Text('Proposer une question'),
-              ),
-            ),
-          ]
-        : [
-            const SheetTitle('Paramètres de la série'),
-            Padding(
-              padding: const EdgeInsets.only(bottom: kSeparatorSize),
-              child: _QuestionCountTile(
-                slider: settings.isTraining,
-                initial: settings.count,
-                max: widget.maxQuestionCount,
-                onChange: changeNumberOfQuestions,
-              ),
-            ),
-            if (settings case FluencyQuestionListSettings fluency)
-              Padding(
-                padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-                child: _FluencyLevelSelect(
-                  level: fluency.level,
-                  onChange: (level) => setState(() => settings = fluency.copyWith(level: level)),
+                LinkButton(
+                  url: newQuestionUrl,
+                  icon: FLucideIcons.gitPullRequest,
+                  child: const Text('Proposer une question'),
                 ),
-              ),
-            if (settings case MentalCalculationQuestionListSettings mental) ...[
-              Padding(
-                padding: const EdgeInsets.only(bottom: kSeparatorSize),
-                child: _OperationsTile(
-                  value: mental.operations,
-                  onChange: (operations) => setState(() => settings = mental.copyWith(operations: operations)),
+              ]
+            : [
+                const SheetTitle('Paramètres de la série'),
+                _QuestionCountTile(
+                  slider: settings.isTraining,
+                  initial: settings.count,
+                  max: widget.maxQuestionCount,
+                  onChange: changeNumberOfQuestions,
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: kSeparatorSize),
-                child: _NumberSizesTile(
-                  value: mental.numberSizes,
-                  onChange: (numberSizes) => setState(() => settings = mental.copyWith(numberSizes: numberSizes)),
+                if (settings case FluencyQuestionListSettings fluency)
+                  _FluencyLevelSelect(
+                    level: fluency.level,
+                    onChange: (level) => setState(() => settings = fluency.copyWith(level: level)),
+                  ),
+                if (settings case MentalCalculationQuestionListSettings mental) ...[
+                  SelectMenuTile<Operation>(
+                    icon: FLucideIcons.calculator,
+                    title: const Text('Opérations'),
+                    options: Operation.values,
+                    label: (operation) => operation.label,
+                    optionIcon: (operation) => switch (operation) {
+                      Operation.plus => FLucideIcons.plus,
+                      Operation.minus => FLucideIcons.minus,
+                      Operation.multiply => FLucideIcons.x,
+                      Operation.divide => FLucideIcons.divide,
+                    },
+                    value: mental.operations,
+                    multiple: true,
+                    onChange: (operations) => setState(() => settings = mental.copyWith(operations: operations)),
+                  ),
+                  SelectMenuTile<NumberSize>(
+                    icon: FLucideIcons.arrowUp10,
+                    title: const Text('Taille des nombres'),
+                    options: NumberSize.values,
+                    label: (size) => size.label,
+                    value: mental.numberSizes,
+                    multiple: true,
+                    onChange: (numberSizes) => setState(() => settings = mental.copyWith(numberSizes: numberSizes)),
+                  ),
+                  SwitchTile(
+                    icon: FLucideIcons.minus,
+                    title: const Text('Nombres négatifs'),
+                    subtitle: const Text('Inclure des nombres et des résultats négatifs', maxLines: 2),
+                    value: mental.allowNegatives,
+                    onChange: (value) => setState(() => settings = mental.copyWith(allowNegatives: value)),
+                  ),
+                  SwitchTile(
+                    icon: FLucideIcons.decimalsArrowRight,
+                    title: const Text('Nombres décimaux'),
+                    subtitle: const Text('Inclure des calculs avec des dixièmes', maxLines: 2),
+                    value: mental.allowDecimals,
+                    onChange: (value) => setState(() => settings = mental.copyWith(allowDecimals: value)),
+                  ),
+                  SwitchTile(
+                    icon: FLucideIcons.parentheses,
+                    title: const Text('Calculs enchaînés'),
+                    subtitle: const Text('Un calcul en deux étapes toutes les cinq questions', maxLines: 2),
+                    value: mental.allowChains,
+                    onChange: (value) => setState(() => settings = mental.copyWith(allowChains: value)),
+                  ),
+                ],
+                SwitchTile(
+                  icon: FLucideIcons.clock,
+                  title: const Text('Chronomètre'),
+                  subtitle: const Text('Chronométrer la série de questions', maxLines: 2),
+                  value: settings.chronometer,
+                  onChange: (value) => setState(() => settings = settings.copyWith(chronometer: value)),
                 ),
-              ),
-              _OptionTile(
-                icon: FLucideIcons.minus,
-                title: 'Nombres négatifs',
-                subtitle: 'Inclure des nombres et des résultats négatifs',
-                value: mental.allowNegatives,
-                onChange: (value) => setState(() => settings = mental.copyWith(allowNegatives: value)),
-              ),
-              _OptionTile(
-                icon: FLucideIcons.decimalsArrowRight,
-                title: 'Nombres décimaux',
-                subtitle: 'Inclure des calculs avec des dixièmes',
-                value: mental.allowDecimals,
-                onChange: (value) => setState(() => settings = mental.copyWith(allowDecimals: value)),
-              ),
-              _OptionTile(
-                icon: FLucideIcons.parentheses,
-                title: 'Calculs enchaînés',
-                subtitle: 'Un calcul en deux étapes toutes les cinq questions',
-                value: mental.allowChains,
-                onChange: (value) => setState(() => settings = mental.copyWith(allowChains: value)),
-              ),
-            ],
-            Padding(
-              padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-              child: settings.isTraining
-                  ? _OptionTile(
-                      icon: FLucideIcons.clock,
-                      title: 'Chronomètre',
-                      subtitle: 'Chronométrer la série de questions',
-                      value: settings.chronometer,
-                      onChange: toggleChronometer,
-                    )
-                  : FSwitch(
-                      label: const Text('Chronomètre'),
-                      description: const Text('Chronométrer la série de questions'),
-                      value: settings.chronometer,
-                      onChange: toggleChronometer,
-                    ),
-            ),
-            FButton(
-              prefix: const Icon(FLucideIcons.check),
-              onPress: () => Navigator.pop(context, settings),
-              child: const Text('C\'est parti !'),
-            ),
-          ],
+                Padding(
+                  padding: const EdgeInsets.only(top: kSeparatorSize),
+                  child: FButton(
+                    prefix: const Icon(FLucideIcons.check),
+                    onPress: () => Navigator.pop(context, settings),
+                    child: const Text('C\'est parti !'),
+                  ),
+                ),
+              ],
+      ),
+    ],
   );
 
   /// The URL to report a new question.
@@ -189,13 +187,6 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
   void changeNumberOfQuestions(int count) => setState(
     () => settings = settings.copyWith(
       count: count,
-    ),
-  );
-
-  /// Toggles whether to include a chronometer in the questions.
-  void toggleChronometer([bool? value]) => setState(
-    () => settings = settings.copyWith(
-      chronometer: value ?? !settings.chronometer,
     ),
   );
 }
@@ -239,48 +230,6 @@ class _FluencyLevelSelect extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// A switch that can also be toggled by pressing its tile.
-class _OptionTile extends StatelessWidget {
-  /// The option icon.
-  final IconData icon;
-
-  /// The option title.
-  final String title;
-
-  /// The option description.
-  final String subtitle;
-
-  /// Whether the option is enabled.
-  final bool value;
-
-  /// Triggered when the option changes.
-  final ValueChanged<bool> onChange;
-
-  /// Creates a new option tile instance.
-  const _OptionTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.value,
-    required this.onChange,
-  });
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: kSeparatorSize),
-    child: FTile(
-      prefix: Icon(icon),
-      title: Text(title),
-      subtitle: Text(subtitle, maxLines: 2),
-      suffix: FSwitch(
-        value: value,
-        onChange: onChange,
-      ),
-      onPress: () => onChange(!value),
-    ),
-  );
 }
 
 /// The question count tile.
@@ -353,185 +302,4 @@ class _QuestionCountTile extends StatelessWidget {
   bool _showMark(int count) => count == 1 || count == max ~/ 2 || count == max;
 
   int countFromOffset(double offset) => ((max - 1) * offset).round() + 1;
-}
-
-/// The operations tile.
-class _OperationsTile extends ConsumerStatefulWidget {
-  /// The initial operations.
-  final Set<Operation> value;
-
-  /// Triggered when the operations change.
-  final Function(Set<Operation>)? onChange;
-
-  /// Creates a new operations tile instance.
-  const _OperationsTile({
-    this.value = const {},
-    this.onChange,
-  });
-
-  @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _OperationsTileState();
-}
-
-/// The operations tile state.
-class _OperationsTileState extends ConsumerState<_OperationsTile> with SingleTickerProviderStateMixin<_OperationsTile> {
-  /// The operations popover controller.
-  late FPopoverController controller = FPopoverController(vsync: this);
-
-  @override
-  Widget build(BuildContext context) => FPopoverMenu(
-    control: .managed(controller: controller),
-    menuAnchor: Alignment.topRight,
-    childAnchor: Alignment.bottomRight,
-    menu: [
-      FItemGroup(
-        children: [
-          for (Operation operation in Operation.values)
-            FItem(
-              prefix: Icon(iconFromOperation(operation)),
-              suffix: widget.value.contains(operation) ? const Icon(FLucideIcons.check) : null,
-              title: Text(operationToString(operation)),
-              onPress: widget.value.length == 1 && widget.value.contains(operation) ? null : () => toggleOperation(operation),
-            ),
-        ],
-      ),
-    ],
-    child: FTile(
-      title: const Text('Opérations'),
-      prefix: const Icon(FLucideIcons.calculator),
-      subtitle: Padding(
-        padding: const EdgeInsets.only(top: kSeparatorSize),
-        child: Wrap(
-          spacing: kSeparatorSize * 2,
-          runSpacing: kSeparatorSize,
-          children: [
-            for (Operation operation in Operation.values)
-              if (widget.value.contains(operation))
-                Icon(
-                  iconFromOperation(operation),
-                  size: context.theme.typography.body.sm.fontSize,
-                ),
-          ],
-        ),
-      ),
-      suffix: const Icon(FLucideIcons.chevronDown),
-      onPress: controller.toggle,
-    ),
-  );
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  /// Toggles the [operation].
-  void toggleOperation(Operation operation) => widget.onChange?.call(
-    widget.value.contains(operation)
-        ? {
-            for (Operation op in widget.value)
-              if (op != operation) op,
-          }
-        : {
-            ...widget.value,
-            operation,
-          },
-  );
-
-  /// Gets the operation string label.
-  String operationToString(Operation operation) => switch (operation) {
-    Operation.plus => 'Additions',
-    Operation.minus => 'Soustractions',
-    Operation.multiply => 'Multiplications',
-    Operation.divide => 'Divisions',
-  };
-
-  /// Gets the operation icon.
-  IconData iconFromOperation(Operation operation) => switch (operation) {
-    Operation.plus => FLucideIcons.plus,
-    Operation.minus => FLucideIcons.minus,
-    Operation.multiply => FLucideIcons.x,
-    Operation.divide => FLucideIcons.divide,
-  };
-}
-
-/// The number size tile.
-class _NumberSizesTile extends ConsumerStatefulWidget {
-  /// The initial operations.
-  final Set<NumberSize> value;
-
-  /// Triggered when the number sizes change.
-  final Function(Set<NumberSize>)? onChange;
-
-  /// Creates a new number sizes tile instance.
-  const _NumberSizesTile({
-    this.value = const {},
-    this.onChange,
-  });
-
-  @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _NumberSizesTileState();
-}
-
-/// The number size tile state.
-class _NumberSizesTileState extends ConsumerState<_NumberSizesTile> with SingleTickerProviderStateMixin<_NumberSizesTile> {
-  /// The number size popover controller.
-  late FPopoverController controller = FPopoverController(vsync: this);
-
-  @override
-  Widget build(BuildContext context) => FPopoverMenu(
-    control: .managed(controller: controller),
-    menuAnchor: Alignment.topRight,
-    childAnchor: Alignment.bottomRight,
-    menu: [
-      FItemGroup(
-        children: [
-          for (NumberSize numberSize in NumberSize.values)
-            FItem(
-              suffix: widget.value.contains(numberSize) ? const Icon(FLucideIcons.check) : null,
-              title: Text(numberSizeToString(numberSize)),
-              onPress: widget.value.length <= 1 && numberSize == widget.value.firstOrNull ? null : () => toggleNumberSize(numberSize),
-            ),
-        ],
-      ),
-    ],
-    child: FTile(
-      title: const Text('Taille des nombres'),
-      prefix: const Icon(FLucideIcons.arrowUp10),
-      subtitle: Text(
-        [
-          for (NumberSize numberSize in NumberSize.values)
-            if (widget.value.contains(numberSize)) numberSizeToString(numberSize),
-        ].join(', '),
-      ),
-      suffix: const Icon(FLucideIcons.chevronDown),
-      onPress: controller.toggle,
-    ),
-  );
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  /// Toggles the [numberSize].
-  void toggleNumberSize(NumberSize numberSize) => widget.onChange?.call(
-    widget.value.contains(numberSize)
-        ? {
-            for (NumberSize size in widget.value)
-              if (size != numberSize) size,
-          }
-        : {
-            ...widget.value,
-            numberSize,
-          },
-  );
-
-  /// Gets the number size label.
-  String numberSizeToString(NumberSize numberSize) => switch (numberSize) {
-    NumberSize.small => 'Petits nombres',
-    NumberSize.medium => 'Nombres moyens',
-    NumberSize.big => 'Grands nombres',
-  };
 }

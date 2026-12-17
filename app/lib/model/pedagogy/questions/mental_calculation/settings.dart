@@ -68,26 +68,42 @@ class MentalCalculationQuestionListSettings extends QuestionListSettings {
 /// The mental calculation allowed operations, in the order used by the `chains` exercises.
 enum Operation {
   /// The plus (+) operation.
-  plus,
+  plus(label: 'Additions'),
 
   /// The minus (-) operation.
-  minus,
+  minus(label: 'Soustractions'),
 
   /// The multiply (*) operation.
-  multiply,
+  multiply(label: 'Multiplications'),
 
   /// The divide (/) operation.
-  divide,
+  divide(label: 'Divisions');
+
+  /// The name shown in the series settings.
+  final String label;
+
+  /// Creates a new operation instance.
+  const Operation({
+    required this.label,
+  });
 }
 
 /// The size of the numbers in the mental calculation questions, in the order used by the exercises.
 enum NumberSize {
   /// Small numbers (1-10).
-  small,
+  small(label: 'Petits nombres'),
 
   /// Medium numbers (10-100).
-  medium,
+  medium(label: 'Nombres moyens'),
 
   /// Big numbers (100-1000).
-  big,
+  big(label: 'Grands nombres');
+
+  /// The name shown in the series settings.
+  final String label;
+
+  /// Creates a new number size instance.
+  const NumberSize({
+    required this.label,
+  });
 }

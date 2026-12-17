@@ -85,6 +85,9 @@ class AppScaffold extends ConsumerWidget {
   /// Builds a list of widgets.
   final Widget Function(List<Widget> children)? scrollableWidgetBuilder;
 
+  /// The space between two children.
+  final double spacing;
+
   /// Creates a new app scaffold instance.
   const AppScaffold({
     super.key,
@@ -92,17 +95,24 @@ class AppScaffold extends ConsumerWidget {
     required this.children,
     this.center = true,
     this.scrollableWidgetBuilder,
+    this.spacing = kSeparatorSize * 2,
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final window = currentPlatform.isDesktop ? ref.watch(desktopWindowProvider).value : null;
+    List<Widget> spaced = [
+      for (int i = 0; i < children.length; i++) ...[
+        if (i > 0) SizedBox(height: spacing),
+        children[i],
+      ],
+    ];
     Widget child =
-        scrollableWidgetBuilder?.call(children) ??
+        scrollableWidgetBuilder?.call(spaced) ??
         ListView(
           shrinkWrap: true,
           padding: kListPadding,
-          children: children,
+          children: spaced,
         );
     return FScaffold(
       childPad: false,

@@ -1,9 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
-import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
-import 'package:revise_tes_maths/widgets/countup.dart';
+import 'package:revise_tes_maths/widgets/chronometer.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 
@@ -21,8 +20,8 @@ class QuestionDisplay extends StatefulWidget {
   /// The callback to call when the question has been cancelled.
   final VoidCallback? onCancel;
 
-  /// The countup controller.
-  final CountupController? countupController;
+  /// The chronometer of the series, if enabled.
+  final Chronometer? chronometer;
 
   /// Creates a new question widget.
   const QuestionDisplay({
@@ -31,7 +30,7 @@ class QuestionDisplay extends StatefulWidget {
     required this.answers,
     this.onAnswerSubmitted,
     this.onCancel,
-    this.countupController,
+    this.chronometer,
   });
 
   @override
@@ -54,22 +53,19 @@ class _QuestionDisplayState extends State<QuestionDisplay> {
           ),
       ],
       suffixes: [
-        if (widget.countupController != null)
-          CountupWidget(
-            countupController: widget.countupController!,
+        if (widget.chronometer != null)
+          ChronometerText(
+            chronometer: widget.chronometer!,
           ),
       ],
     ),
     children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: QuestionWidget(
-          questionContext: widget.questions[currentQuestionIndex],
-          onAnswerUpdated: (object) {
-            setState(() => answer = answer.copyWith(object: object));
-          },
-          answer: answer,
-        ),
+      QuestionWidget(
+        questionContext: widget.questions[currentQuestionIndex],
+        onAnswerUpdated: (object) {
+          setState(() => answer = answer.copyWith(object: object));
+        },
+        answer: answer,
       ),
       FButton(
         onPress: canSubmit ? () => widget.onAnswerSubmitted!(answer) : null,

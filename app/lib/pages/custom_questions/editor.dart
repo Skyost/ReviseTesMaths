@@ -124,57 +124,48 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
       ),
       center: false,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-          child: FTileGroup(
-            label: const Text('Type de question'),
-            children: [
-              for (CustomQuestionType value in CustomQuestionType.values)
-                FTile(
-                  prefix: FRadio(
-                    value: type == value,
-                    onChange: (_) => changeType(value),
-                  ),
-                  title: Text(value.label),
-                  subtitle: Text(value.description, maxLines: 3),
-                  suffix: Icon(value.icon),
-                  onPress: () => changeType(value),
+        FTileGroup(
+          label: const Text('Type de question'),
+          children: [
+            for (CustomQuestionType value in CustomQuestionType.values)
+              FTile(
+                prefix: FRadio(
+                  value: type == value,
+                  onChange: (_) => changeType(value),
                 ),
-            ],
-          ),
+                title: Text(value.label),
+                subtitle: Text(value.description, maxLines: 3),
+                suffix: Icon(value.icon),
+                onPress: () => changeType(value),
+              ),
+          ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: FTextField.multiline(
-            control: .managed(controller: text),
-            label: Text(type == CustomQuestionType.yesNo ? 'Affirmation' : 'Énoncé'),
-            hint: type == CustomQuestionType.yesNo ? r'Ex. : $\sqrt{2}$ est un nombre rationnel.' : r'Ex. : Combien vaut $3^2$ ?',
-            description: const Text(r'Écris les formules entre deux signes $, par exemple $\frac{1}{2}$.'),
-            minLines: 2,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-          child: _Preview(text: text.text),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: kSeparatorSize,
+          children: [
+            FTextField.multiline(
+              control: .managed(controller: text),
+              label: Text(type == CustomQuestionType.yesNo ? 'Affirmation' : 'Énoncé'),
+              hint: type == CustomQuestionType.yesNo ? r'Ex. : $\sqrt{2}$ est un nombre rationnel.' : r'Ex. : Combien vaut $3^2$ ?',
+              description: const Text(r'Écris les formules entre deux signes $, par exemple $\frac{1}{2}$.'),
+              minLines: 2,
+            ),
+            _Preview(text: text.text),
+          ],
         ),
         drafts[type]!.buildFields(),
-        Padding(
-          padding: const EdgeInsets.only(top: kSeparatorSize, bottom: kSeparatorSize * 2),
-          child: FTextField.multiline(
-            control: .managed(controller: explanation),
-            label: const Text('Correction (facultative)'),
-            hint: 'Elle sera affichée avec la correction de la série.',
-            minLines: 2,
-          ),
+        FTextField.multiline(
+          control: .managed(controller: explanation),
+          label: const Text('Correction (facultative)'),
+          hint: 'Elle sera affichée avec la correction de la série.',
+          minLines: 2,
         ),
         if (error != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: kSeparatorSize),
-            child: FAlert(
-              title: const Text('Question incomplète'),
-              subtitle: Text(error!),
-              variant: .destructive,
-            ),
+          FAlert(
+            title: const Text('Question incomplète'),
+            subtitle: Text(error!),
+            variant: .destructive,
           ),
         Wrap(
           alignment: WrapAlignment.center,

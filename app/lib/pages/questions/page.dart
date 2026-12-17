@@ -16,7 +16,7 @@ import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
-import 'package:revise_tes_maths/widgets/countup.dart';
+import 'package:revise_tes_maths/widgets/chronometer.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 
 /// The questions page.
@@ -144,8 +144,8 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
   /// The answers controller.
   late AnswersController answersController = AnswersController(questionCount: widget.questions.length)..addListener(onAnswersChanged);
 
-  /// The countup controller.
-  late CountupController? countupController = widget.enableCounter ? CountupController() : null;
+  /// Measures the series, if the student enabled the chronometer.
+  late final Chronometer? chronometer = widget.enableCounter ? Chronometer() : null;
 
   @override
   Widget build(BuildContext context) => PopScope(
@@ -170,7 +170,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
   @override
   void dispose() {
     answersController.dispose();
-    countupController?.cancel();
+    chronometer?.dispose();
     super.dispose();
   }
 
@@ -183,14 +183,14 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
         questions: widget.questions,
         answers: answers,
         onDone: () => Navigator.popUntil(context, ModalRoute.withName(widget.returnRouteName)),
-        duration: countupController?.currentDuration,
+        duration: chronometer?.value,
       );
     }
     return QuestionDisplay(
       key: ValueKey('question-${answers.length}'),
       questions: widget.questions,
       answers: answers,
-      countupController: countupController,
+      chronometer: chronometer,
       onAnswerSubmitted: (answer) {
         // Ignore repeated taps on the outgoing question during the transition.
         if (answers.length == answersController.answerCount) {
@@ -210,7 +210,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
       (await showAppDialog<bool>(
         context: context,
         title: const Text('Série en cours'),
-        body: const Text('Voulez-vous arrêter maintenant ?'),
+        body: const Text('Veux-tu arrêter maintenant ?'),
         actions: [
           FButton(
             variant: .outline,
@@ -230,7 +230,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
     if (!answersController.isFinished) {
       return;
     }
-    countupController?.pause();
+    chronometer?.stop();
     if (widget.preview) {
       return;
     }

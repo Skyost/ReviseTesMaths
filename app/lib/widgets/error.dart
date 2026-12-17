@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:revise_tes_maths/widgets/link_button.dart';
 
 /// A widget displaying an error.
 class ErrorWidget extends StatefulWidget {
@@ -45,60 +45,52 @@ class _ErrorWidgetState extends State<ErrorWidget> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) => Column(
+    spacing: kSeparatorSize,
     children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: FAlert(
-          title: const Text('Erreur'),
-          subtitle: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: kSeparatorSize),
-                child: Text('Une erreur est survenue : "${widget.error}".'),
+      FAlert(
+        title: const Text('Erreur'),
+        subtitle: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: kSeparatorSize),
+              child: Text('Une erreur est survenue : "${widget.error}".'),
+            ),
+            FSwitch(
+              label: Text(
+                expanded ? 'Masquer la trace' : 'Afficher la trace',
+                style: TextStyle(color: context.theme.colors.error),
               ),
-              FSwitch(
-                label: Text(
-                  expanded ? 'Masquer la trace' : 'Afficher la trace',
-                  style: TextStyle(color: context.theme.colors.error),
-                ),
-                value: expanded,
-                onChange: toggleStackTrace,
-                style: .delta(
-                  trackColor: .delta([
-                    .base(context.theme.colors.error.withValues(alpha: 0.25)),
-                    .exact({.selected}, context.theme.colors.error),
-                  ]),
-                ),
+              value: expanded,
+              onChange: toggleStackTrace,
+              style: .delta(
+                trackColor: .delta([
+                  .base(context.theme.colors.error.withValues(alpha: 0.25)),
+                  .exact({.selected}, context.theme.colors.error),
+                ]),
               ),
-              AnimatedBuilder(
-                animation: animation,
-                builder: (context, child) => FCollapsible(
-                  value: animation.value,
-                  child: child!,
-                ),
-                child: Text(
-                  widget.stackTrace.toString(),
-                  style: TextStyle(fontSize: context.theme.typography.body.xs.fontSize),
-                ),
+            ),
+            AnimatedBuilder(
+              animation: animation,
+              builder: (context, child) => FCollapsible(
+                value: animation.value,
+                child: child!,
               ),
-            ],
-          ),
-          variant: .destructive,
+              child: Text(
+                widget.stackTrace.toString(),
+                style: TextStyle(fontSize: context.theme.typography.body.xs.fontSize),
+              ),
+            ),
+          ],
         ),
+        variant: .destructive,
       ),
-      Padding(
-        padding: const EdgeInsets.only(bottom: kSeparatorSize),
-        child: FutureBuilder(
-          future: canLaunchUrl(reportIssueUrl),
-          builder: (context, asyncSnapshot) => FButton(
-            onPress: asyncSnapshot.data == true ? () => launchUrl(reportIssueUrl) : null,
-            variant: .outline,
-            prefix: const Icon(FLucideIcons.bug),
-            child: const Text('Signaler'),
-          ),
-        ),
+      LinkButton(
+        url: reportIssueUrl,
+        variant: .outline,
+        icon: FLucideIcons.bug,
+        child: const Text('Signaler'),
       ),
       if (widget.onRetryPressed != null)
         FButton(

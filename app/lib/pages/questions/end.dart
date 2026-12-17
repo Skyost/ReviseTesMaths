@@ -46,110 +46,103 @@ class EndOfQuestions extends ConsumerWidget {
         title: Text('Fin des questions'),
       ),
       children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-          child: ImageWithHalftoneBackground(
-            asset: 'assets/images/checkmark.svg',
-            backgroundColor: tier.color.shade200,
-          ),
+        ImageWithHalftoneBackground(
+          asset: 'assets/images/checkmark.svg',
+          backgroundColor: tier.color.shade200,
         ),
-        Text.rich(
-          TextSpan(
-            children: [
-              const TextSpan(
-                text: 'Tu as obtenu ',
-              ),
+        Column(
+          spacing: kSeparatorSize,
+          children: [
+            Text.rich(
               TextSpan(
-                text: '$_correctAnswers',
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const TextSpan(
-                text: ' sur ',
-              ),
-              TextSpan(
-                text: '${answers.length}',
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              if (duration == null)
-                const TextSpan(
-                  text: '.',
-                )
-              else ...[
-                const TextSpan(
-                  text: ' en ',
-                ),
-                TextSpan(
-                  text: duration!.hms,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
+                children: [
+                  const TextSpan(
+                    text: 'Tu as obtenu ',
                   ),
-                ),
-                const TextSpan(
-                  text: '.',
-                ),
-              ],
-            ],
-          ),
-          textAlign: TextAlign.center,
-        ),
-        if (enableScores)
-          Padding(
-            padding: const EdgeInsets.only(top: kSeparatorSize),
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: kSeparatorSize,
-              runSpacing: kSeparatorSize,
-              children: [
-                if (flames != null)
-                  ScoreBadgeWidget(
-                    score: flames,
+                  TextSpan(
+                    text: '$_correctAnswers',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                if (claps != null)
-                  ScoreBadgeWidget(
-                    score: claps,
+                  const TextSpan(
+                    text: ' sur ',
                   ),
-              ],
+                  TextSpan(
+                    text: '${answers.length}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (duration == null)
+                    const TextSpan(
+                      text: '.',
+                    )
+                  else ...[
+                    const TextSpan(
+                      text: ' en ',
+                    ),
+                    TextSpan(
+                      text: duration!.hms,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const TextSpan(
+                      text: '.',
+                    ),
+                  ],
+                ],
+              ),
+              textAlign: TextAlign.center,
             ),
-          ),
-        Padding(
-          padding: const EdgeInsets.only(top: kSeparatorSize),
-          child: Text(
-            tier.message,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: tier.color,
+            if (enableScores)
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: kSeparatorSize,
+                runSpacing: kSeparatorSize,
+                children: [
+                  if (flames != null)
+                    ScoreBadgeWidget(
+                      score: flames,
+                    ),
+                  if (claps != null)
+                    ScoreBadgeWidget(
+                      score: claps,
+                    ),
+                ],
+              ),
+            Text(
+              tier.message,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: tier.color,
+              ),
             ),
-          ),
+          ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: kSeparatorSize * 2),
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            spacing: kSeparatorSize,
-            runSpacing: kSeparatorSize,
-            children: [
-              IntrinsicWidth(
-                child: FButton(
-                  prefix: const Icon(FLucideIcons.messageCircleWarning),
-                  variant: .outline,
-                  onPress: () => AnswersReview.show(context, questions, answers),
-                  child: const Text('Voir la correction'),
-                ),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: kSeparatorSize,
+          runSpacing: kSeparatorSize,
+          children: [
+            IntrinsicWidth(
+              child: FButton(
+                prefix: const Icon(FLucideIcons.messageCircleWarning),
+                variant: .outline,
+                onPress: () => AnswersReview.show(context, questions, answers),
+                child: const Text('Voir la correction'),
               ),
-              IntrinsicWidth(
-                child: FButton(
-                  prefix: const Icon(FLucideIcons.checkCheck),
-                  onPress: onDone,
-                  child: const Text('Terminer'),
-                ),
+            ),
+            IntrinsicWidth(
+              child: FButton(
+                prefix: const Icon(FLucideIcons.checkCheck),
+                onPress: onDone,
+                child: const Text('Terminer'),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );

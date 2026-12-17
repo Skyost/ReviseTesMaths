@@ -25,41 +25,39 @@ class IntroPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => _GradeListEagerInitialization(
     child: AppScaffold(
+      spacing: kSeparatorSize,
       children: [
         Center(child: _LightBulb()),
-        Padding(
-          padding: const EdgeInsets.only(bottom: kSeparatorSize),
-          child: Text.rich(
-            TextSpan(
-              children: [
-                const TextSpan(text: 'Révise tes '),
-                WidgetSpan(
-                  baseline: TextBaseline.alphabetic,
-                  alignment: PlaceholderAlignment.baseline,
-                  child: AnimatedGradientText(
-                    text: 'maths',
-                    duration: const Duration(seconds: 10),
-                    textStyle: context.theme.typography.display.xl4.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                    colors: [
-                      Colors.red,
-                      Colors.orange,
-                      Colors.yellow,
-                      Colors.green,
-                      Colors.blue,
-                      Colors.purple,
-                    ],
+        Text.rich(
+          TextSpan(
+            children: [
+              const TextSpan(text: 'Révise tes '),
+              WidgetSpan(
+                baseline: TextBaseline.alphabetic,
+                alignment: PlaceholderAlignment.baseline,
+                child: AnimatedGradientText(
+                  text: 'maths',
+                  duration: const Duration(seconds: 10),
+                  textStyle: context.theme.typography.display.xl4.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
+                  colors: [
+                    Colors.red,
+                    Colors.orange,
+                    Colors.yellow,
+                    Colors.green,
+                    Colors.blue,
+                    Colors.purple,
+                  ],
                 ),
-                const TextSpan(text: ' !'),
-              ],
-            ),
-            style: context.theme.typography.display.xl4.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-            textAlign: TextAlign.center,
+              ),
+              const TextSpan(text: ' !'),
+            ],
           ),
+          style: context.theme.typography.display.xl4.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+          textAlign: TextAlign.center,
         ),
         const Text.rich(
           TextSpan(
@@ -69,7 +67,7 @@ class IntroPage extends ConsumerWidget {
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               TextSpan(
-                text: 'Cette petite application, conçue et développée intégralement par un professeur de mathématiques sur son temps libre, te permettra de réviser tes mathématiques, quelque soit ta classe ou ton niveau.\n',
+                text: 'Cette petite application, conçue et développée intégralement par un professeur de mathématiques sur son temps libre, te permettra de réviser tes mathématiques, quelle que soit ta classe ou ton niveau.\n',
               ),
               TextSpan(text: 'Les exercices sont regroupés par chapitre et sont en accord avec les programmes de l\'Éducation Nationale.\n'),
             ],
@@ -80,19 +78,16 @@ class IntroPage extends ConsumerWidget {
           style: context.theme.typography.display.lg.copyWith(fontWeight: FontWeight.bold, color: context.theme.colors.primary),
           textAlign: TextAlign.center,
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: kSeparatorSize),
-          child: FButton(
-            prefix: const Icon(FLucideIcons.cornerDownRight),
-            onPress: () async {
-              Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
-              if (grade != null && context.mounted) {
-                ref.read(showIntroSettingsEntryProvider.notifier).changeValue(false);
-                Navigator.pop(context);
-              }
-            },
-            child: const Text('Choisis ta classe'),
-          ),
+        FButton(
+          prefix: const Icon(FLucideIcons.cornerDownRight),
+          onPress: () async {
+            Grade? grade = await Navigator.pushNamed(context, GradePickerPage.routeName) as Grade?;
+            if (grade != null && context.mounted) {
+              ref.read(showIntroSettingsEntryProvider.notifier).changeValue(false);
+              Navigator.pop(context);
+            }
+          },
+          child: const Text('Choisis ta classe'),
         ),
       ],
     ),
