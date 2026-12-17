@@ -1,0 +1,7 @@
+Révise tes maths ! is a French mathematics practice app. No account, payment or demo credentials are required.
+
+On first launch, tap “Choisis ta classe” and then “Choisir” under any grade. The first download requires an internet connection. Once the grade is saved, select any chapter, choose a question category and tap “C’est parti !”. Finish a series and open “Voir la correction” to review the answers.
+
+“Révision du jour” appears on the home screen when a previously studied chapter is due for review. The shortest interval is one day. Optional reminders are local notifications.
+
+At the bottom of the home screen, “Questions personnalisées” lets you create private practice sets. You can export a set from its page or use “Paramètres de l’application” → “Mes données” to save and restore a JSON backup. Files are handled through the system file picker. There is no public feed or in-app messaging.
