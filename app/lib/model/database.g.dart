@@ -3,6 +3,193 @@
 part of 'database.dart';
 
 // ignore_for_file: type=lint
+class $GradeTableTable extends GradeTable with TableInfo<$GradeTableTable, DriftGrade> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GradeTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<Map<String, dynamic>, String> data = GeneratedColumn<String>(
+    'data',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<Map<String, dynamic>>($GradeTableTable.$converterdata);
+  @override
+  List<GeneratedColumn> get $columns => [id, data];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'grade_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DriftGrade> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DriftGrade map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DriftGrade(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      data: $GradeTableTable.$converterdata.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}data'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $GradeTableTable createAlias(String alias) {
+    return $GradeTableTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<Map<String, dynamic>, String> $converterdata = const JsonMapConverter();
+}
+
+class DriftGrade extends DataClass implements Insertable<DriftGrade> {
+  /// There is only one offline grade at a time.
+  final int id;
+
+  /// The grade metadata, in the format of the question bank.
+  final Map<String, dynamic> data;
+  const DriftGrade({required this.id, required this.data});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['data'] = Variable<String>(
+        $GradeTableTable.$converterdata.toSql(data),
+      );
+    }
+    return map;
+  }
+
+  GradeTableCompanion toCompanion(bool nullToAbsent) {
+    return GradeTableCompanion(id: Value(id), data: Value(data));
+  }
+
+  factory DriftGrade.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DriftGrade(
+      id: serializer.fromJson<int>(json['id']),
+      data: serializer.fromJson<Map<String, dynamic>>(json['data']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'data': serializer.toJson<Map<String, dynamic>>(data),
+    };
+  }
+
+  DriftGrade copyWith({int? id, Map<String, dynamic>? data}) => DriftGrade(id: id ?? this.id, data: data ?? this.data);
+  DriftGrade copyWithCompanion(GradeTableCompanion data) {
+    return DriftGrade(
+      id: data.id.present ? data.id.value : this.id,
+      data: data.data.present ? data.data.value : this.data,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DriftGrade(')
+          ..write('id: $id, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, data);
+  @override
+  bool operator ==(Object other) => identical(this, other) || (other is DriftGrade && other.id == this.id && other.data == this.data);
+}
+
+class GradeTableCompanion extends UpdateCompanion<DriftGrade> {
+  final Value<int> id;
+  final Value<Map<String, dynamic>> data;
+  const GradeTableCompanion({
+    this.id = const Value.absent(),
+    this.data = const Value.absent(),
+  });
+  GradeTableCompanion.insert({
+    this.id = const Value.absent(),
+    required Map<String, dynamic> data,
+  }) : data = Value(data);
+  static Insertable<DriftGrade> custom({
+    Expression<int>? id,
+    Expression<String>? data,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (data != null) 'data': data,
+    });
+  }
+
+  GradeTableCompanion copyWith({
+    Value<int>? id,
+    Value<Map<String, dynamic>>? data,
+  }) {
+    return GradeTableCompanion(id: id ?? this.id, data: data ?? this.data);
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<String>(
+        $GradeTableTable.$converterdata.toSql(data.value),
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GradeTableCompanion(')
+          ..write('id: $id, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $ChapterTableTable extends ChapterTable with TableInfo<$ChapterTableTable, DriftChapter> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -1576,6 +1763,7 @@ class CustomQuestionTableCompanion extends UpdateCompanion<DriftCustomQuestion> 
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $GradeTableTable gradeTable = $GradeTableTable(this);
   late final $ChapterTableTable chapterTable = $ChapterTableTable(this);
   late final $QuestionTableTable questionTable = $QuestionTableTable(this);
   late final $MemorizationLevelTableTable memorizationLevelTable = $MemorizationLevelTableTable(this);
@@ -1594,6 +1782,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
+    gradeTable,
     chapterTable,
     questionTable,
     memorizationLevelTable,
@@ -1602,6 +1791,131 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ];
 }
 
+typedef $$GradeTableTableCreateCompanionBuilder = GradeTableCompanion Function({
+  Value<int> id,
+  required Map<String, dynamic> data,
+});
+typedef $$GradeTableTableUpdateCompanionBuilder = GradeTableCompanion Function({
+  Value<int> id,
+  Value<Map<String, dynamic>> data,
+});
+
+class $$GradeTableTableFilterComposer extends Composer<_$AppDatabase, $GradeTableTable> {
+  $$GradeTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<Map<String, dynamic>, Map<String, dynamic>, String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+}
+
+class $$GradeTableTableOrderingComposer extends Composer<_$AppDatabase, $GradeTableTable> {
+  $$GradeTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$GradeTableTableAnnotationComposer extends Composer<_$AppDatabase, $GradeTableTable> {
+  $$GradeTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<Map<String, dynamic>, String> get data => $composableBuilder(column: $table.data, builder: (column) => column);
+}
+
+class $$GradeTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GradeTableTable,
+          DriftGrade,
+          $$GradeTableTableFilterComposer,
+          $$GradeTableTableOrderingComposer,
+          $$GradeTableTableAnnotationComposer,
+          $$GradeTableTableCreateCompanionBuilder,
+          $$GradeTableTableUpdateCompanionBuilder,
+          (
+            DriftGrade,
+            BaseReferences<_$AppDatabase, $GradeTableTable, DriftGrade>,
+          ),
+          DriftGrade,
+          PrefetchHooks Function()
+        > {
+  $$GradeTableTableTableManager(_$AppDatabase db, $GradeTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$GradeTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$GradeTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$GradeTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<Map<String, dynamic>> data = const Value.absent(),
+          }) => GradeTableCompanion(id: id, data: data),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required Map<String, dynamic> data,
+          }) => GradeTableCompanion.insert(id: id, data: data),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GradeTableTable, DriftGrade>(table),
+                  BaseReferences<_$AppDatabase, $GradeTableTable, DriftGrade>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GradeTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GradeTableTable,
+      DriftGrade,
+      $$GradeTableTableFilterComposer,
+      $$GradeTableTableOrderingComposer,
+      $$GradeTableTableAnnotationComposer,
+      $$GradeTableTableCreateCompanionBuilder,
+      $$GradeTableTableUpdateCompanionBuilder,
+      (DriftGrade, BaseReferences<_$AppDatabase, $GradeTableTable, DriftGrade>),
+      DriftGrade,
+      PrefetchHooks Function()
+    >;
 typedef $$ChapterTableTableCreateCompanionBuilder = ChapterTableCompanion Function({
   required String gradeId,
   required String id,
@@ -2496,6 +2810,7 @@ typedef $$CustomQuestionTableTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
+  $$GradeTableTableTableManager get gradeTable => $$GradeTableTableTableManager(_db, _db.gradeTable);
   $$ChapterTableTableTableManager get chapterTable => $$ChapterTableTableTableManager(_db, _db.chapterTable);
   $$QuestionTableTableTableManager get questionTable => $$QuestionTableTableTableManager(_db, _db.questionTable);
   $$MemorizationLevelTableTableTableManager get memorizationLevelTable => $$MemorizationLevelTableTableTableManager(

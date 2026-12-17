@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The preferences of the app: settings, the selected grade, statistics and scores.
+/// The preferences of the app: settings, statistics and scores.
 final sharedPreferencesProvider = FutureProvider<SharedPreferencesWithCache>(
   (ref) => SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(),

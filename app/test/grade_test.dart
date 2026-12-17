@@ -14,6 +14,7 @@ import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
+import 'package:revise_tes_maths/model/preferences.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
 import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
@@ -145,6 +146,42 @@ void main() {
         return response;
       }),
     );
+  });
+
+  test('A failed database write rolls back the grade, chapters and questions together', () async {
+    final container = await _storage();
+    final notifier = container.read(currentGradeProvider.notifier);
+    final app = container.read(appDatabaseProvider);
+    const second = Grade(id: 'seconde', name: 'Seconde', short: '2nde', chapters: []);
+    await http.runWithClient(() async {
+      expect(await notifier.changeGrade(_grade), isTrue);
+      await app.customStatement("CREATE TRIGGER fail_insert BEFORE INSERT ON question_table BEGIN SELECT RAISE(ABORT, 'write failed'); END");
+      expect(await notifier.changeGrade(second), isFalse);
+      container.invalidate(currentGradeProvider);
+      expect((await container.read(currentGradeProvider.future))?.id, _grade.id);
+      expect((await _chapters(container)).single.name, 'Calcul');
+      expect(await app.questionDao.listQuestions(chapterId: 'calcul'), hasLength(1));
+      expect(await app.questionDao.listQuestions(chapterId: 'equations'), isEmpty);
+    }, () => _api((request) => request.url.path.contains(_grade.id) ? _bundle(_grade, 'Calcul') : _bundle(second, 'Équations', chapterId: 'equations')));
+  });
+
+  test('A version 1 database imports the grade once and keeps working offline', () async {
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.withData({'grade': jsonEncode(_grade.toJson())});
+    final database = AppDatabase(
+      executor: NativeDatabase.memory(
+        setup: (db) {
+          db.execute('PRAGMA user_version = 1');
+          db.execute('CREATE TABLE chapter_table (grade_id TEXT, id TEXT)');
+          db.execute("INSERT INTO chapter_table VALUES ('sixieme', 'calcul')");
+        },
+      ),
+    );
+    addTearDown(database.close);
+    final container = ProviderContainer.test(overrides: [appDatabaseProvider.overrideWithValue(database)]);
+    expect(await container.read(currentGradeProvider.future), _grade);
+    await (await container.read(sharedPreferencesProvider.future)).remove('grade');
+    container.invalidate(currentGradeProvider);
+    expect(await container.read(currentGradeProvider.future), _grade);
   });
 
   test('A delayed download cannot overwrite a more recent selection', () async {

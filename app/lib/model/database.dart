@@ -10,7 +10,7 @@ part 'database.g.dart';
 
 /// The local database of the app. Each feature reads and writes its own tables through an accessor.
 @DriftDatabase(
-  tables: [ChapterTable, QuestionTable, MemorizationLevelTable, CustomDeckTable, CustomQuestionTable],
+  tables: [GradeTable, ChapterTable, QuestionTable, MemorizationLevelTable, CustomDeckTable, CustomQuestionTable],
   daos: [QuestionDao, MemorizationLevelDao, CustomQuestionDao],
 )
 class AppDatabase extends _$AppDatabase {
@@ -21,7 +21,16 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase({QueryExecutor? executor}) : super(executor ?? openDatabase(_kDbFileName));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await migrator.createTable(gradeTable);
+      }
+    },
+  );
 }
 
 /// The database provider.

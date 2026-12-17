@@ -36,7 +36,7 @@ Au premier démarrage, choisis une classe avec une connexion Internet. Une fois 
 
 ## Où intervenir ?
 
-[`lib/main.dart`](lib/main.dart) initialise l’application et ses routes. L’interface utilise **Forui** et les écrans observent l’état avec **Riverpod**. Sur l’appareil, une [base **Drift**](lib/model/database.dart) conserve les questions, les séries personnelles et les dates de révision. Les [préférences](lib/model/preferences.dart) gardent les réglages, la classe choisie, les statistiques et les scores.
+[`lib/main.dart`](lib/main.dart) initialise l’application et ses routes. L’interface utilise **Forui** et les écrans observent l’état avec **Riverpod**. Sur l’appareil, une [base **Drift**](lib/model/database.dart) conserve la classe choisie, les questions, les séries personnelles et les dates de révision. Les [préférences](lib/model/preferences.dart) gardent les réglages, les statistiques et les scores.
 
 | Pour modifier… | Commence par… |
 | --- | --- |

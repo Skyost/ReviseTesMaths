@@ -4,11 +4,25 @@ import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
+import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/utils/database.dart';
 
 part 'database.g.dart';
+
+/// The selected grade, stored alongside its downloaded content.
+@DataClassName('DriftGrade')
+class GradeTable extends Table {
+  /// There is only one offline grade at a time.
+  IntColumn get id => integer().withDefault(const Constant(1))();
+
+  /// The grade metadata, in the format of the question bank.
+  TextColumn get data => text().map(const JsonMapConverter())();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
 
 /// Allows to save a [Chapter].
 @DataClassName('DriftChapter')
@@ -52,10 +66,26 @@ class QuestionTable extends Table {
 }
 
 /// Reads and replaces the downloaded chapters and questions.
-@DriftAccessor(tables: [ChapterTable, QuestionTable])
+@DriftAccessor(tables: [GradeTable, ChapterTable, QuestionTable])
 class QuestionDao extends DatabaseAccessor<AppDatabase> with _$QuestionDaoMixin {
   /// Creates a new question accessor instance.
   QuestionDao(super.attachedDatabase);
+
+  /// Reads the grade saved with the last successful download.
+  Future<Grade?> readGrade() => select(gradeTable).map((row) => Grade.fromJson(row.data)).getSingleOrNull();
+
+  /// Imports the selection from preferences only if its chapters are still available.
+  Future<Grade?> importGrade(Grade grade) async {
+    final chapters = selectOnly(chapterTable)
+      ..addColumns([chapterTable.id])
+      ..where(chapterTable.gradeId.equals(grade.id))
+      ..limit(1);
+    if (await chapters.getSingleOrNull() == null) {
+      return null;
+    }
+    await into(gradeTable).insert(GradeTableCompanion.insert(data: grade.toJson()), mode: InsertMode.insertOrIgnore);
+    return readGrade();
+  }
 
   /// Watches the chapters of a grade, in course order.
   Stream<List<Chapter>> watchChapters(String gradeId) =>
@@ -107,13 +137,18 @@ class QuestionDao extends DatabaseAccessor<AppDatabase> with _$QuestionDaoMixin 
     return query.map((question) => ChapterQuestion.fromJson(question.chapterId, question.data));
   }
 
-  /// Replaces the chapters and questions in a single batch,
+  /// Replaces the grade, chapters and questions in a single batch,
   /// so readers never see an empty pool during a refresh.
   /// The chapters of each grade are given in course order.
   Future<void> replaceContent({
+    Grade? grade,
     List<Chapter> chapters = const [],
     required List<ChapterQuestion> questions,
   }) => batch((batch) {
+    batch.deleteAll(gradeTable);
+    if (grade != null) {
+      batch.insert(gradeTable, GradeTableCompanion.insert(data: grade.toJson()));
+    }
     batch.deleteAll(chapterTable);
     batch.deleteAll(questionTable);
     batch.insertAll(chapterTable, [

@@ -67,14 +67,17 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
   /// Identifies the latest request so a slow refresh cannot undo a grade change.
   int _request = 0;
 
-  /// The preferences key.
-  static const String _key = 'grade';
-
   @override
   FutureOr<Grade?> build() async {
-    SharedPreferencesWithCache preferences = await ref.watch(sharedPreferencesProvider.future);
-    Map<String, dynamic>? json = preferences.getJson(_key);
-    return json == null ? null : Grade.fromJson(json);
+    QuestionDao database = ref.watch(questionDaoProvider);
+    Grade? grade = await database.readGrade();
+    if (grade != null) {
+      return grade;
+    }
+    // Before schema version 2 the grade was saved separately from its chapters.
+    SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
+    Map<String, dynamic>? json = preferences.getJson('grade');
+    return json == null ? null : database.importGrade(Grade.fromJson(json));
   }
 
   /// Refreshes the current grade without clearing the locally saved questions.
@@ -91,19 +94,26 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
     try {
       // The local list may predate the publication of some chapters.
       List<GradeBundle> bundles = await Future.wait([grade.id, ...kSharedGradeIds].map(GradeBundle.download));
-      SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
       if (!ref.mounted || request != _request) {
         return false;
       }
       await ref
           .read(questionDaoProvider)
           .replaceContent(
+            grade: bundles.first.grade,
             chapters: [for (GradeBundle bundle in bundles) ...bundle.chapters],
             questions: [for (GradeBundle bundle in bundles) ...bundle.questions],
           );
-      await preferences.setJson(_key, bundles.first.grade.toJson());
+      if (!ref.mounted) {
+        return false;
+      }
       state = AsyncData(bundles.first.grade);
-      await ref.read(statsProvider.notifier).onQuestionsSynchronized();
+      // The offline grade has been committed, even if saving statistics fails.
+      try {
+        await ref.read(statsProvider.notifier).onQuestionsSynchronized();
+      } catch (error, stackTrace) {
+        printException(error, stackTrace);
+      }
       return true;
     } catch (error, stackTrace) {
       printException(error, stackTrace);
