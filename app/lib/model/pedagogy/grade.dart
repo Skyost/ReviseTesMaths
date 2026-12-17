@@ -11,10 +11,8 @@ import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
-import 'package:revise_tes_maths/model/preferences.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 /// Downloads a document from the questions API. Bound the wait when the
 /// connection is lost during the initial grade selection or a refresh.
@@ -68,17 +66,7 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
   int _request = 0;
 
   @override
-  FutureOr<Grade?> build() async {
-    QuestionDao database = ref.watch(questionDaoProvider);
-    Grade? grade = await database.readGrade();
-    if (grade != null) {
-      return grade;
-    }
-    // Before schema version 2 the grade was saved separately from its chapters.
-    SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
-    Map<String, dynamic>? json = preferences.getJson('grade');
-    return json == null ? null : database.importGrade(Grade.fromJson(json));
-  }
+  FutureOr<Grade?> build() => ref.watch(questionDaoProvider).readGrade();
 
   /// Refreshes the current grade without clearing the locally saved questions.
   Future<bool> refreshGrade() async {

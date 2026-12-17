@@ -74,19 +74,6 @@ class QuestionDao extends DatabaseAccessor<AppDatabase> with _$QuestionDaoMixin 
   /// Reads the grade saved with the last successful download.
   Future<Grade?> readGrade() => select(gradeTable).map((row) => Grade.fromJson(row.data)).getSingleOrNull();
 
-  /// Imports the selection from preferences only if its chapters are still available.
-  Future<Grade?> importGrade(Grade grade) async {
-    final chapters = selectOnly(chapterTable)
-      ..addColumns([chapterTable.id])
-      ..where(chapterTable.gradeId.equals(grade.id))
-      ..limit(1);
-    if (await chapters.getSingleOrNull() == null) {
-      return null;
-    }
-    await into(gradeTable).insert(GradeTableCompanion.insert(data: grade.toJson()), mode: InsertMode.insertOrIgnore);
-    return readGrade();
-  }
-
   /// Watches the chapters of a grade, in course order.
   Stream<List<Chapter>> watchChapters(String gradeId) =>
       (select(chapterTable)
