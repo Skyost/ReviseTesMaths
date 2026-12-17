@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Il peut s'agir de l'angle au sommet principal. Si c'est un angle à la base, le sommet principal mesure $180^\circ -2\times 40^\circ  = 100^\circ$.
+explanation: 'Si l''angle de $40^\circ$ est l''angle au sommet principal, il mesure $40^\circ$. Si c''est un angle à la base, l''angle au sommet principal mesure $180^\circ - 2 \times 40^\circ = 100^\circ$. Les deux mesures possibles sont donc $40^\circ$ et $100^\circ$.'

@@ -4,4 +4,4 @@ variables:
   a: randint(12, 40)
 text: Un triangle de périmètre ${{a}}$ cm est transformé par une symétrie centrale. Donner le périmètre de son symétrique en cm.
 answer: '{{a}}'
-explanation: Chacun des trois côtés conserve sa longueur. Leur somme est donc inchangée et vaut ${{a}}$ cm.
+explanation: 'La symétrie centrale conserve les longueurs : les trois côtés gardent leur longueur. Le périmètre de l''image vaut donc aussi ${{a}}$ cm.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un triangle dont deux angles mesurent $30^\circ$ et $60^\circ$ est isocèle.
 answer: false
-explanation: Les trois angles mesurent $30^\circ$, $60^\circ$ et $90^\circ$.
+explanation: 'Le troisième angle mesure $180^\circ - 30^\circ - 60^\circ = 90^\circ$. Les trois angles sont différents : le triangle n''est pas isocèle. L''affirmation est donc fausse.'

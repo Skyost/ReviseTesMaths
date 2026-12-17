@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un triangle isocèle a un angle à la base de $54^\circ$. Donner la mesure de l'angle au sommet principal en degrés.
-answer: '72'
-explanation: Les deux angles à la base mesurent $54^\circ$ chacun. L'angle au sommet principal mesure donc $180^\circ -2\times 54^\circ  = 72^\circ$.
+variables:
+  b: 'randint(35, 80)'
+text: 'Un triangle isocèle a un angle à la base de ${{b}}^\circ$. Donner la mesure de l''angle au sommet principal, en degrés.'
+answer: '{{180 - 2 * b}}'
+explanation: 'Les deux angles à la base mesurent ${{b}}^\circ$ chacun. L''angle au sommet principal mesure donc $180^\circ - 2 \times {{b}}^\circ = {{180 - 2 * b}}^\circ$.'

@@ -7,4 +7,4 @@ choices:
   - $C$
 answers:
   - 1
-explanation: On a $AB+BC = 3+4 = 7 = AC$. Donc $B$ appartient au segment $[AC]$.
+explanation: 'On a $AB + BC = 3 + 4 = 7 = AC$. Il y a égalité : le point $B$ appartient donc au segment $[AC]$.'

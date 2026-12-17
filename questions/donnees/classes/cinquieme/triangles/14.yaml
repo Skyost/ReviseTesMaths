@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un triangle isocèle a un angle au sommet principal de $40^\circ$. Donner la mesure d'un angle à la base en degrés.
-answer: '70'
-explanation: Les angles à la base ont la même mesure. Il reste $180^\circ -40^\circ  = 140^\circ$ à partager en deux, soit $70^\circ$ par angle.
+variables:
+  s: '2 * randint(10, 60)'
+text: 'Un triangle isocèle a un angle au sommet principal de ${{s}}^\circ$. Donner la mesure d''un angle à la base, en degrés.'
+answer: '{{(180 - s) / 2}}'
+explanation: 'Les deux angles à la base ont la même mesure. Il reste $180^\circ - {{s}}^\circ = {{180 - s}}^\circ$ à partager en deux : chaque angle à la base mesure ${{(180 - s) / 2}}^\circ$.'

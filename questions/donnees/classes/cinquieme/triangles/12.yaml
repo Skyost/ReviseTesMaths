@@ -7,4 +7,4 @@ choices:
   - Toujours le milieu d'un côté
 answers:
   - 1
-explanation: Ce point est à la même distance des trois sommets. On peut donc tracer un cercle de ce centre passant par les trois sommets.
+explanation: 'Le point commun aux trois médiatrices est à égale distance des trois sommets : c''est le centre du cercle circonscrit au triangle.'

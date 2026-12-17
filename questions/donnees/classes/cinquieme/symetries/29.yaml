@@ -5,4 +5,4 @@ associations:
   Symétrie axiale: Axe
   Symétrie centrale: Centre
   Extrémités d'un diamètre: Points opposés
-explanation: La symétrie axiale se fait par rapport à une droite et la symétrie centrale par rapport à un point. Les extrémités d'un diamètre sont symétriques par rapport au centre du cercle.
+explanation: 'La symétrie axiale se fait par rapport à un axe, et la symétrie centrale par rapport à un centre. Les extrémités d''un diamètre sont des points opposés du cercle, symétriques par rapport à son centre.'

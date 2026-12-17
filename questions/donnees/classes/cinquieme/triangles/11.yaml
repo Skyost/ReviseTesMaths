@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une hauteur peut être une droite portant un côté du triangle.
 answer: true
-explanation: C'est le cas dans un triangle rectangle.
+explanation: 'Dans un triangle rectangle, chaque côté de l''angle droit est perpendiculaire à l''autre : il porte donc une hauteur. L''affirmation est vraie.'

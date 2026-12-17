@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Par une symétrie centrale, l'image d'une droite est une droite parallèle à la droite de départ ou confondue avec elle.
 answer: true
-explanation: Le demi-tour conserve la direction de la droite. Si le centre appartient à cette droite, celle-ci est confondue avec son image.
+explanation: 'Le demi-tour conserve la direction des droites : l''image d''une droite lui est parallèle. Si le centre appartient à la droite, elle est confondue avec son image. L''affirmation est donc vraie.'

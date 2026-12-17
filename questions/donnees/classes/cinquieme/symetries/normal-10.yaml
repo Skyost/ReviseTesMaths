@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le point $I$ est le milieu de $[AB]$ et la droite $(d)$ est sa médiatrice. Elle passe donc par $I$.
+explanation: 'Comme $A$ et $B$ sont symétriques par rapport à $I$, le point $I$ est le milieu de $[AB]$. Comme ils sont symétriques par rapport à $(d)$, la droite $(d)$ est la médiatrice de $[AB]$, qui passe par ce milieu. Donc $I$ est sur $(d)$ et sur $[AB]$.'

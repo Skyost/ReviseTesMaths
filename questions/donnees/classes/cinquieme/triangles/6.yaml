@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Dans tout triangle, une médiane est perpendiculaire au côté opposé au sommet dont elle est issue.
 answer: false
-explanation: C'est la hauteur qui est toujours perpendiculaire à ce côté.
+explanation: 'C''est la hauteur, et non la médiane, qui est perpendiculaire au côté opposé. Dans un triangle quelconque, la médiane ne l''est pas : l''affirmation est donc fausse.'

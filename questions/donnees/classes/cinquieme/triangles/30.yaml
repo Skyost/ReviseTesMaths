@@ -7,4 +7,4 @@ choices:
   - $BIC$ et $ABC$
 answers:
   - 1
-explanation: La droite $(CI)$ est la médiane issue de $C$. Elle partage donc $ABC$ en deux triangles de même aire.
+explanation: 'La droite $(CI)$ est la médiane issue de $C$. Elle partage $ABC$ en deux triangles de même aire : $AIC$ et $BIC$.'

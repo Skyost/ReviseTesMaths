@@ -4,4 +4,4 @@ variables:
   a: randint(2, 12)
 text: $B$ est le symétrique de $A$ par rapport à $I$. On a $AI={{a}}$ cm. Calculer $AB$ en cm.
 answer: '{{2*a}}'
-explanation: Le point $I$ est le milieu du segment $[AB]$. On a donc $AB = 2\times AI = 2\times {{a}} = {{2*a}}$ cm.
+explanation: 'Le point $I$ est le milieu de $[AB]$. Donc $AB = 2 \times AI = 2 \times {{a}} = {{2*a}}$ cm.'

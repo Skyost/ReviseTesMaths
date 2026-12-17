@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Deux côtés d'un triangle mesurent $5$ cm et $9$ cm. Combien de valeurs entières différentes, en cm, peut prendre le troisième côté si le triangle n'est pas aplati ?
 answer: '9'
-explanation: La troisième longueur doit être strictement comprise entre $9-5 = 4$ et $9+5 = 14$. Les entiers possibles vont de $5$ à $13$, ce qui donne $9$ valeurs.
+explanation: 'Le troisième côté doit mesurer strictement entre $9 - 5 = 4$ cm et $9 + 5 = 14$ cm. Les entiers possibles vont donc de $5$ à $13$ : il y a $13 - 5 + 1 = 9$ valeurs.'

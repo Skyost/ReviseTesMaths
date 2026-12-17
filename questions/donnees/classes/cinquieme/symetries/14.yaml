@@ -7,4 +7,4 @@ choices:
   - Un point
 answers:
   - 1
-explanation: Le symétrique de chaque point de la droite se trouve encore sur cette droite, de l'autre côté du centre pour tout point distinct de celui-ci.
+explanation: 'Le symétrique de chaque point de la droite est encore sur cette droite, de l''autre côté du centre. Son image est donc la droite elle-même.'

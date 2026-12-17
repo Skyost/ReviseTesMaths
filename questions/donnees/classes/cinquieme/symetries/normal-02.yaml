@@ -7,4 +7,4 @@ choices:
   - Deux à gauche et cinq en dessous
 answers:
   - 1
-explanation: On effectue un demi-tour autour de $O$. Les deux déplacements changent de sens.
+explanation: 'On effectue un demi-tour autour de $O$ : les deux déplacements changent de sens. Le symétrique est donc deux carreaux à droite et cinq en dessous de $O$.'

@@ -7,4 +7,4 @@ choices:
   - $[BE]$
 answers:
   - 1
-explanation: Le symétrique d'un segment a pour extrémités les symétriques de ses extrémités. Ici, ces points sont $D$ et $E$.
+explanation: 'Le symétrique d''un segment est le segment qui joint les symétriques de ses extrémités. L''image de $[AB]$ est donc $[DE]$.'

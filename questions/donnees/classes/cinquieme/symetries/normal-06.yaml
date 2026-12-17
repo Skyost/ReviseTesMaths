@@ -7,4 +7,4 @@ choices:
   - Elles sont sécantes en $I$.
 answers:
   - 1
-explanation: Par la symétrie de centre $I$, $A$ a pour image $B$ et $C$ a pour image $D$. Les droites $(AC)$ et $(BD)$ sont donc parallèles.
+explanation: 'Par la symétrie de centre $I$, $A$ a pour image $B$ et $C$ a pour image $D$ : la droite $(AC)$ a donc pour image $(BD)$. Or, l''image d''une droite par une symétrie centrale lui est parallèle. Donc $(AC) \parallel (BD)$.'

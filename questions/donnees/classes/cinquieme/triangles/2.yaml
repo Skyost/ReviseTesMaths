@@ -8,4 +8,4 @@ choices:
   - $[AC]$
 answers:
   - 1
-explanation: Une médiane joint un sommet au milieu du côté opposé. Le côté opposé à $A$ est $[BC]$.
+explanation: 'Une médiane joint un sommet au milieu du côté opposé. Le côté opposé à $A$ est $[BC]$ : la médiane issue de $A$ passe donc par le milieu de $[BC]$.'

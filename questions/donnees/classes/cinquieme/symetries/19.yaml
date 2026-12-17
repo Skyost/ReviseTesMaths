@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le symétrique du milieu d'un segment est le milieu du segment symétrique.
 answer: true
-explanation: La symétrie conserve l'alignement et les longueurs. L'image du milieu appartient donc au segment image et est à égale distance de ses extrémités.
+explanation: 'Les symétries conservent l''alignement et les longueurs : l''image du milieu appartient au segment image, à égale distance de ses extrémités. C''est donc son milieu : l''affirmation est vraie.'

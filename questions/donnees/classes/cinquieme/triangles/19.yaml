@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: On a $3+5<9$.
+explanation: 'Le plus grand côté mesure $9$ cm. Or, $3 + 5 = 8 < 9$. L''inégalité triangulaire n''est pas vérifiée : on ne peut donc pas construire ce triangle.'

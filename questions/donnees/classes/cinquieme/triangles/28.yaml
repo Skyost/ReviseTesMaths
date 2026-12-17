@@ -7,4 +7,4 @@ choices:
   - Isocèle non équilatéral
 answers:
   - 1
-explanation: Le troisième angle mesure $180^\circ -2\times 60^\circ  = 60^\circ$. Les trois angles ont la même mesure. Les trois côtés ont donc la même longueur.
+explanation: 'Le troisième angle mesure $180^\circ - 2 \times 60^\circ = 60^\circ$. Les trois angles ont la même mesure : le triangle est donc équilatéral.'

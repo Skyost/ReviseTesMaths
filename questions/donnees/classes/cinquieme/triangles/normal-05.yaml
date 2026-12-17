@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Le triangle $ABC$ est rectangle en $A$ et $\widehat{ABC} = 36^\circ$. La bissectrice de $\widehat{ACB}$ coupe $[AB]$ en $M$. Calculer la mesure de $\widehat{ACM}$ en degrés.
 answer: '27'
-explanation: On a $\widehat{ACB} = 90^\circ -36^\circ  = 54^\circ$. La bissectrice partage cet angle en deux angles de $27^\circ$.
+explanation: 'Les angles aigus d''un triangle rectangle sont complémentaires : $\widehat{ACB} = 90^\circ - 36^\circ = 54^\circ$. La bissectrice partage cet angle en deux : $\widehat{ACM} = 54^\circ \div 2 = 27^\circ$.'

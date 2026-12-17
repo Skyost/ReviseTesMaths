@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Deux angles d'un triangle mesurent $57^\circ$ et $34^\circ$. Calculer la mesure du troisième en degrés.
-answer: '89'
-explanation: On a $57^\circ +34^\circ  = 91^\circ$. La somme des mesures des angles d'un triangle vaut $180^\circ$. Le troisième angle mesure donc $180^\circ -91^\circ  = 89^\circ$.
+variables:
+  a: 'randint(25, 80)'
+  b: 'randint(20, 70)'
+conditions:
+  - 'a + b < 170'
+  - 'a != b'
+text: 'Deux angles d''un triangle mesurent ${{a}}^\circ$ et ${{b}}^\circ$. Calculer la mesure du troisième, en degrés.'
+answer: '{{180 - a - b}}'
+explanation: 'La somme des mesures des angles d''un triangle vaut $180^\circ$. Le troisième angle mesure donc $180^\circ - {{a}}^\circ - {{b}}^\circ = {{180 - a - b}}^\circ$.'

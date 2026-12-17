@@ -7,4 +7,4 @@ choices:
   - Sur un sommet
 answers:
   - 1
-explanation: Les diagonales du rectangle se coupent en leur milieu. Les sommets opposés sont donc symétriques par rapport à ce point.
+explanation: 'Les diagonales d''un rectangle se coupent en leur milieu : les sommets opposés sont symétriques par rapport à ce point. Le centre de symétrie est donc à l''intersection des diagonales.'

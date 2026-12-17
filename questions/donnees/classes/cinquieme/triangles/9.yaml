@@ -10,4 +10,4 @@ choices:
   - $(BC)$
 answers:
   - 1
-explanation: Comme $BM = MC$ et $M\in[BC]$, le point $M$ est le milieu de $[BC]$. La droite $(AM)$ est donc la médiane issue de $A$. La droite $(AH)$ est la hauteur issue de $A$.
+explanation: 'On a $BM = MC$ et $M \in [BC]$ : le point $M$ est donc le milieu de $[BC]$. La médiane issue de $A$ est donc $(AM)$. (La droite $(AH)$ est la hauteur issue de $A$.)'

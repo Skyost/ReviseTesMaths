@@ -7,4 +7,4 @@ choices:
   - $B$
 answers:
   - 1
-explanation: La hauteur issue de $A$ est la perpendiculaire à la droite $(BC)$ passant par $A$.
+explanation: 'La hauteur issue de $A$ est la droite qui passe par $A$ et qui est perpendiculaire à $(BC)$. Elle passe donc nécessairement par $A$.'

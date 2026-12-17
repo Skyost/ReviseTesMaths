@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un cercle possède à la fois un centre de symétrie et des axes de symétrie.
 answer: true
-explanation: Un demi-tour autour de son centre laisse le cercle inchangé, de même qu'un pliage suivant n'importe quel diamètre.
+explanation: 'Un demi-tour autour du centre laisse le cercle inchangé, de même qu''un pliage suivant n''importe quel diamètre. L''affirmation est donc vraie.'

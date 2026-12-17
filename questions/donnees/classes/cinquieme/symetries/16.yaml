@@ -10,4 +10,4 @@ choices:
   - $C$
 answers:
   - 1
-explanation: Pour aller de $A$ à $O$, on se déplace de trois carreaux vers la droite et de deux vers le bas. En reproduisant ce déplacement à partir de $O$, on arrive en $D$.
+explanation: 'Pour aller de $A$ à $O$, on se déplace de trois carreaux vers la droite et de deux vers le bas. En reproduisant ce déplacement à partir de $O$, on arrive en $D$ : c''est donc le symétrique de $A$.'

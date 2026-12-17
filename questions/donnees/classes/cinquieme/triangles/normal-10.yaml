@@ -2,4 +2,4 @@ category: normal
 type: input
 text: L'angle au sommet principal d'un triangle isocèle mesure quatre fois l'angle à la base. Calculer sa mesure en degrés.
 answer: '120'
-explanation: On partage $180^\circ$ en $4+1+1 = 6$ parts de $30^\circ$. L'angle au sommet principal mesure donc $4\times 30^\circ  = 120^\circ$.
+explanation: 'Si un angle à la base mesure $x$, alors $4x + x + x = 180^\circ$, donc $6x = 180^\circ$ et $x = 30^\circ$. L''angle au sommet principal mesure donc $4 \times 30^\circ = 120^\circ$.'

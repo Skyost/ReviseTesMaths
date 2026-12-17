@@ -6,4 +6,4 @@ choices:
   - Non
 answers:
   - 1
-explanation: Le plus grand côté est $[AB]$. On a $AC+BC = 7{,}3$ cm. Comme $7{,}2<7{,}3$, l'inégalité triangulaire est vérifiée strictement.
+explanation: 'Le plus grand côté est $[AB]$, de longueur $7{,}2$ cm. Or, $AC + BC = 3{,}8 + 3{,}5 = 7{,}3$ cm $> 7{,}2$ cm. L''inégalité triangulaire est vérifiée : on peut donc construire le triangle.'
