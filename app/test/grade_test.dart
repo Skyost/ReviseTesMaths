@@ -58,7 +58,7 @@ http.Response _fluency() => _bundle(
 );
 
 /// The mental calculation exercises, downloaded with every grade.
-http.Response _mentalCalculation({int divisionVersion = 4}) {
+http.Response _mentalCalculation({String divisionType = 'input'}) {
   const chapters = {'plus': 'Additions', 'minus': 'Soustractions', 'multiply': 'Multiplications', 'divide': 'Divisions'};
   return http.Response.bytes(
     utf8.encode(
@@ -75,7 +75,7 @@ http.Response _mentalCalculation({int divisionVersion = 4}) {
               'icon': 1,
               'questions': ['/$kMentalCalculationGradeId/${entry.key}/1.json'],
               'content': [
-                {'type': 'input', 'text': '1 + 1 ?', 'answer': '2', 'version': entry.key == 'divide' ? divisionVersion : 4},
+                {'type': entry.key == 'divide' ? divisionType : 'input', 'text': '1 + 1 ?', 'answer': '2'},
               ],
             },
         ],
@@ -171,18 +171,18 @@ void main() {
   test('An incompatible operation cannot replace the last usable grade', () async {
     final container = await _storage();
     final notifier = container.read(currentGradeProvider.notifier);
-    int divisionVersion = 4;
+    String divisionType = 'input';
     await http.runWithClient(
       () async {
         expect(await notifier.changeGrade(_grade), isTrue);
-        divisionVersion = 5;
+        divisionType = 'unknown';
         expect(await notifier.refreshGrade(), isFalse);
         final questions = await container.read(questionDaoProvider).listQuestions(chapterId: 'divide');
         expect(questions, hasLength(1));
       },
       () => MockClient((request) async {
         if (request.url.path.contains(kMentalCalculationGradeId)) {
-          return _mentalCalculation(divisionVersion: divisionVersion);
+          return _mentalCalculation(divisionType: divisionType);
         }
         return request.url.path.contains(kFluencyGradeId) ? _fluency() : _bundle(_grade, 'Calcul');
       }),

@@ -168,6 +168,25 @@ void _checkQuestion(ChapterQuestionContext context, String id) {
         }
       }
       texts.addAll([...context.parsedQuestions, ...context.parsedAnswers]);
+    case ExpressionQuestionContext():
+      final expected = context.parsedAnswer;
+      expect(context.verify(expected), isTrue, reason: id);
+      expect(context.verify(''), isFalse, reason: id);
+      texts.add('\$${context.expected.toTex()}\$');
+    case FieldsQuestionContext():
+      final expected = context.expectedAnswers;
+      expect(context.verify(expected), isTrue, reason: id);
+      expect(context.verify([for (final _ in expected) '']), isFalse, reason: id);
+      for (final row in context.parsedRows) {
+        for (final cell in row) {
+          texts.addAll([for (final segment in cell) segment.text]);
+        }
+      }
+    case OrderQuestionContext():
+      final expected = [for (final item in context.expectedItems) context.parsedItems.indexOf(item)];
+      expect(context.verify(expected), isTrue, reason: id);
+      expect(context.verify([for (int i = 0; i < expected.length; i++) i]), isFalse, reason: id);
+      texts.addAll(context.parsedItems);
   }
   for (final text in texts) {
     expect(text, isNot(matches(RegExp(r'{{|\bnull\b|\bNaN\b'))), reason: id);

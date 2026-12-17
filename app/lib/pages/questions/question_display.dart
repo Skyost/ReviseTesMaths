@@ -80,10 +80,7 @@ class _QuestionDisplayState extends State<QuestionDisplay> {
     if (widget.onAnswerSubmitted == null || answer.object == null) {
       return false;
     }
-    return switch (widget.questions[currentQuestionIndex]) {
-      TypedAnswerContext context => context.canSubmit(answer.object as String),
-      _ => true,
-    };
+    return widget.questions[currentQuestionIndex].canSubmit(answer.object);
   }
 
   /// The current question index.

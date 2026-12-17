@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/number.dart';
+import 'package:revise_tes_maths_questions/expression.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 
@@ -26,6 +27,9 @@ abstract class QuestionContext<T> {
 
   /// Verifies if the answer is correct.
   bool verify(T userAnswer);
+
+  /// Whether the [answer] is complete enough to be submitted.
+  bool canSubmit(T answer) => true;
 }
 
 /// A question answered by typing a text.
@@ -36,7 +40,7 @@ mixin TypedAnswerContext on QuestionContext<String> {
   /// Whether only a decimal number is accepted. The app then shows a numeric keyboard.
   bool get decimalOnly;
 
-  /// Whether the [answer] can be submitted.
+  @override
   bool canSubmit(String answer) => decimalOnly ? ExactNumber.tryParse(answer, decimalOnly: true) != null : answer.trim().isNotEmpty;
 
   @override
@@ -75,6 +79,9 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
       AssociationQuestion() => AssociationQuestionContext._(question, render),
       InputQuestion() => InputQuestionContext._(question, render),
       YesNoQuestion() => YesNoQuestionContext._(question, render),
+      ExpressionQuestion() => ExpressionQuestionContext._(question, render),
+      FieldsQuestion() => FieldsQuestionContext._(question, render),
+      OrderQuestion() => OrderQuestionContext._(question, render),
     } as ChapterQuestionContext<T>;
   }
 
@@ -177,4 +184,134 @@ class YesNoQuestionContext extends ChapterQuestionContext<bool> {
 
   @override
   bool verify(bool userAnswer) => targetAnswer == userAnswer;
+}
+
+/// Reads a complete answer typed on the math keyboard, or returns `null`.
+Expression? _tryParse(String answer) {
+  try {
+    return Expression.parse(answer);
+  } on ExpressionException {
+    return null;
+  }
+}
+
+/// Represents an expression question context.
+class ExpressionQuestionContext extends ChapterQuestionContext<String> {
+  /// The expected expression, as written on the math keyboard.
+  final String parsedAnswer;
+
+  /// The expected expression.
+  late final Expression expected = Expression.parse(parsedAnswer);
+
+  /// Creates a new expression question context instance.
+  ExpressionQuestionContext._(ExpressionQuestion super.question, super.render) : parsedAnswer = render(question.answer), super._();
+
+  @override
+  ExpressionQuestion get question => super.question as ExpressionQuestion;
+
+  /// The letters of the expected answer, shown on the keyboard.
+  List<String> get variables => expected.variables.toList()..sort();
+
+  @override
+  bool canSubmit(String answer) => _tryParse(answer) != null;
+
+  @override
+  bool verify(String userAnswer) => switch (_tryParse(userAnswer)) {
+    Expression answer => expected.accepts(answer, form: question.form),
+    null => false,
+  };
+
+  /// Explains why an answer equal to the expected one is still rejected.
+  String? hint(String userAnswer) {
+    Expression? answer = _tryParse(userAnswer);
+    if (answer == null || !expected.isEquivalentTo(answer) || verify(userAnswer)) {
+      return null;
+    }
+    return switch (question.form) {
+      ExpressionForm.developed => 'Ta réponse est égale à celle attendue, mais elle n\'est pas développée et réduite.',
+      ExpressionForm.factored => 'Ta réponse est égale à celle attendue, mais elle n\'est pas factorisée.',
+      ExpressionForm.simplified => 'Ta réponse est égale à celle attendue, mais elle peut encore être simplifiée.',
+    };
+  }
+}
+
+/// Represents a fields question context.
+class FieldsQuestionContext extends ChapterQuestionContext<List<String>> {
+  /// The rendered rows, each cell split into texts and gaps.
+  final List<List<List<FieldSegment>>> parsedRows;
+
+  /// The expected answers of the gaps, in reading order.
+  final List<String> expectedAnswers;
+
+  /// Creates a new fields question context instance.
+  FieldsQuestionContext._(FieldsQuestion question, QuestionRenderer render)
+    : this._split(question, render, [
+        for (List<String> row in question.rows) [for (String cell in row) FieldsQuestion.split(render(cell))],
+      ]);
+
+  /// Lists the gaps of the [parsedRows].
+  FieldsQuestionContext._split(FieldsQuestion super.question, super.render, this.parsedRows)
+    : expectedAnswers = [
+        for (List<List<FieldSegment>> row in parsedRows)
+          for (List<FieldSegment> cell in row)
+            for (FieldSegment segment in cell) ?segment.answer,
+      ],
+      super._();
+
+  @override
+  FieldsQuestion get question => super.question as FieldsQuestion;
+
+  /// The letters of the expected answers, shown on the keyboard.
+  List<String> get variables => {for (String answer in expectedAnswers) ...Expression.parse(answer).variables}.toList()..sort();
+
+  /// Whether the gap at [index] is filled correctly.
+  bool isCorrect(List<String> answers, int index) => switch (_tryParse(answers[index])) {
+    Expression answer => Expression.parse(expectedAnswers[index]).accepts(answer),
+    null => false,
+  };
+
+  @override
+  bool canSubmit(List<String> answer) => answer.length == expectedAnswers.length && answer.every((value) => _tryParse(value) != null);
+
+  @override
+  bool verify(List<String> userAnswer) => userAnswer.length == expectedAnswers.length && [for (int i = 0; i < expectedAnswers.length; i++) isCorrect(userAnswer, i)].every((correct) => correct);
+}
+
+/// Represents an order question context.
+class OrderQuestionContext extends ChapterQuestionContext<List<int>> {
+  /// The items, in the order first shown to the student.
+  final List<String> parsedItems;
+
+  /// The items, in the expected order.
+  final List<String> expectedItems;
+
+  /// The sign shown between two consecutive items, if any.
+  final String? separator;
+
+  /// Creates a new order question context instance.
+  OrderQuestionContext._(OrderQuestion question, QuestionRenderer render) : this._items(question, render, [for (String item in question.items) render(item)]);
+
+  /// Shuffles the [expectedItems], so that they are not already in order.
+  OrderQuestionContext._items(OrderQuestion super.question, super.render, this.expectedItems)
+    : parsedItems = _shuffle(expectedItems),
+      separator = question.separator == null ? null : render(question.separator!),
+      super._();
+
+  /// Returns the [items] in another order.
+  static List<String> _shuffle(List<String> items) {
+    List<String> result = [...items];
+    while (listEquals(result, items)) {
+      result.shuffle();
+    }
+    return result;
+  }
+
+  @override
+  OrderQuestion get question => super.question as OrderQuestion;
+
+  /// Returns the items in the given [order].
+  List<String> itemsIn(List<int> order) => [for (int index in order) parsedItems[index]];
+
+  @override
+  bool verify(List<int> userAnswer) => listEquals(itemsIn(userAnswer), expectedItems);
 }

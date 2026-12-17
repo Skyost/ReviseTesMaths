@@ -158,16 +158,8 @@ int countQuestions(Map<String, String> documents) => documents.keys
     .length;
 
 /// Reads a question, checks it and embeds its figure.
-/// The version tells older apps which questions they can display.
 Map<String, dynamic> readQuestion(File file) {
   final yaml = _readYaml(file);
-  for (final field in const ['version', 'verifyScript']) {
-    if (yaml.containsKey(field)) {
-      throw FormatException(
-        'The $field field is not supported in ${file.path}',
-      );
-    }
-  }
   final question = Map<String, dynamic>.from(jsonDecode(jsonEncode(yaml)));
   if (yaml.containsKey('figure')) {
     question['figure'] = _compileFigure(yaml['figure'], file);
@@ -184,11 +176,6 @@ Map<String, dynamic> readQuestion(File file) {
     throw FormatException('${exception.message} in ${file.path}');
   } on QuestionTemplateException catch (exception) {
     throw FormatException('${exception.message} in ${file.path}');
-  }
-  if (const ['variables', 'conditions', 'parameters'].any(yaml.containsKey)) {
-    question['version'] = QuestionVersion.template;
-  } else if (yaml.containsKey('figure')) {
-    question['version'] = QuestionVersion.figure;
   }
   return question;
 }

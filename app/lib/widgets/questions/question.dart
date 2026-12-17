@@ -6,7 +6,10 @@ import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/association.dart';
 import 'package:revise_tes_maths/widgets/questions/choice.dart';
+import 'package:revise_tes_maths/widgets/questions/expression.dart';
+import 'package:revise_tes_maths/widgets/questions/fields.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
+import 'package:revise_tes_maths/widgets/questions/order.dart';
 import 'package:revise_tes_maths/widgets/questions/string.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 import 'package:revise_tes_maths/widgets/questions/yes_no.dart';
@@ -74,6 +77,24 @@ class QuestionWidget<T> extends StatelessWidget {
       questionContext: questionContext as YesNoQuestionContext,
       onAnswerUpdated: onAnswerUpdated as Function(bool)?,
       answer: answer as Answer<bool?>,
+      displayFeedback: displayFeedback,
+    ),
+    ExpressionQuestionContext() => ExpressionQuestionWidget(
+      questionContext: questionContext as ExpressionQuestionContext,
+      onAnswerUpdated: onAnswerUpdated as Function(String)?,
+      answer: answer as Answer<String>,
+      displayFeedback: displayFeedback,
+    ),
+    FieldsQuestionContext() => FieldsQuestionWidget(
+      questionContext: questionContext as FieldsQuestionContext,
+      onAnswerUpdated: onAnswerUpdated as Function(List<String>)?,
+      answer: answer as Answer<List<String>>,
+      displayFeedback: displayFeedback,
+    ),
+    OrderQuestionContext() => OrderQuestionWidget(
+      questionContext: questionContext as OrderQuestionContext,
+      onAnswerUpdated: onAnswerUpdated as Function(List<int>)?,
+      answer: answer as Answer<List<int>>,
       displayFeedback: displayFeedback,
     ),
     _ => QuestionTextWidget(

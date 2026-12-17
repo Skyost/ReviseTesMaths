@@ -20,6 +20,8 @@ class Answer<T> extends Equatable {
     ChoiceQuestionContext() => const Answer<Set<int>>(object: {}),
     AssociationQuestionContext() => const Answer<Map<int, int>>(object: {}),
     YesNoQuestionContext() => const Answer<bool?>(object: null),
+    FieldsQuestionContext(:final expectedAnswers) => Answer<List<String>>(object: List.filled(expectedAnswers.length, '')),
+    OrderQuestionContext(:final parsedItems) => Answer<List<int>>(object: List.generate(parsedItems.length, (index) => index)),
     _ => const Answer<String>(object: ''),
   };
 

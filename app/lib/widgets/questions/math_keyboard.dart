@@ -1,0 +1,287 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths_questions/expression.dart';
+
+/// The text of a math field and its caret, edited with the [MathKeyboard].
+/// Square roots and exponents open a group, so that the arrows can leave it.
+class MathFieldController extends ChangeNotifier {
+  /// Splits a text into the units removed by a single backspace.
+  static final RegExp _token = RegExp(r'√\(|\^\(|[\s\S]');
+
+  /// Opens a group that the next closing parenthesis ends.
+  static const Set<String> _openers = {'(', '√(', '^('};
+
+  /// The tokens of the text.
+  final List<String> _tokens;
+
+  /// The caret position, as a number of tokens.
+  int _caret;
+
+  /// Creates a new math field controller, with the caret at the end of [text].
+  MathFieldController([String text = '']) : _tokens = [for (Match match in _token.allMatches(text)) match[0]!], _caret = 0 {
+    _caret = _tokens.length;
+  }
+
+  /// The typed text.
+  String get text => _tokens.join();
+
+  /// Whether nothing has been typed.
+  bool get isEmpty => _tokens.isEmpty;
+
+  /// Whether the caret is after the last token.
+  bool get isAtEnd => _caret == _tokens.length;
+
+  /// Whether the token before the caret ends an operand, such as a digit or a closing parenthesis.
+  bool get _followsOperand => _caret > 0 && RegExp(r'^[\w),.²³]$').hasMatch(_tokens[_caret - 1]);
+
+  /// Writes the field in TeX, with a caret of the given [caretColor] when the field is focused.
+  String toTex({Color? caretColor}) {
+    List<String> tokens = [..._tokens];
+    if (caretColor != null) {
+      tokens.insert(_caret, kCaret);
+    }
+    String hex = (caretColor ?? const Color(0xFF000000)).toARGB32().toRadixString(16).padLeft(8, '0').substring(2);
+    String caret = '\\textcolor{#$hex}{\\rule[-0.2em]{0.09em}{1.1em}}';
+    Expression? expression = Expression.tryParseDraft(tokens.join());
+    if (expression != null) {
+      return expression.toTex(caret: caret);
+    }
+    // Show the text as typed until it can be read again, such as after a closing parenthesis too many.
+    String escape(Iterable<String> tokens) => '\\text{${tokens.join().replaceAllMapped(RegExp(r'[{}\\$&%#_^~]'), (match) => '\\${match[0]}')}}';
+    if (caretColor == null) {
+      return escape(_tokens);
+    }
+    return '${escape(_tokens.take(_caret))}$caret${escape(_tokens.skip(_caret))}';
+  }
+
+  /// Inserts [tokens] and places the caret after the first [caretOffset] of them, or after all of them.
+  void insert(List<String> tokens, {int? caretOffset}) {
+    _tokens.insertAll(_caret, tokens);
+    _caret += caretOffset ?? tokens.length;
+    notifyListeners();
+  }
+
+  /// Inserts a fraction. The previous operand becomes its numerator, otherwise the numerator is empty.
+  void insertFraction() => _followsOperand ? insert(['/', '(', ')'], caretOffset: 2) : insert(['(', ')', '/', '(', ')'], caretOffset: 1);
+
+  /// Removes the token before the caret, and the closing parenthesis of a group left empty.
+  void backspace() {
+    if (_caret == 0) {
+      return;
+    }
+    String removed = _tokens.removeAt(--_caret);
+    if (_openers.contains(removed) && _caret < _tokens.length && _tokens[_caret] == ')') {
+      _tokens.removeAt(_caret);
+    }
+    notifyListeners();
+  }
+
+  /// Moves the caret by one token. Returns whether it moved.
+  bool move(int offset) {
+    int caret = _caret + offset;
+    if (caret < 0 || caret > _tokens.length) {
+      return false;
+    }
+    _caret = caret;
+    notifyListeners();
+    return true;
+  }
+}
+
+/// Displays a math field, rendered as a formula with its caret.
+class MathField extends StatelessWidget {
+  /// The field controller.
+  final MathFieldController controller;
+
+  /// Whether the keyboard edits this field.
+  final bool focused;
+
+  /// Called when the student taps the field.
+  final VoidCallback? onTap;
+
+  /// The color of the formula, used for the feedback.
+  final Color? color;
+
+  /// The text shown while the field is empty.
+  final String hint;
+
+  /// Whether the field fits in a line of text or a table cell.
+  final bool compact;
+
+  /// Creates a new math field.
+  const MathField({
+    super.key,
+    required this.controller,
+    this.focused = false,
+    this.onTap,
+    this.color,
+    this.hint = 'Réponse',
+    this.compact = false,
+  });
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: controller,
+    builder: (context, _) {
+      FColors colors = context.theme.colors;
+      Widget content = controller.isEmpty && !focused
+          ? Text(
+              compact ? '?' : hint,
+              style: context.theme.typography.body.md.copyWith(color: colors.mutedForeground),
+            )
+          : FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Math.tex(
+                controller.toTex(caretColor: focused ? colors.primary : null),
+                mathStyle: compact ? MathStyle.text : MathStyle.display,
+                textScaleFactor: 1,
+                options: MathOptions(
+                  sizeUnderTextStyle: MathSize.large,
+                  color: color ?? colors.foreground,
+                  fontSize: context.theme.typography.body.lg.fontSize,
+                ),
+                onErrorFallback: (_) => Text(controller.text),
+              ),
+            );
+      return Semantics(
+        textField: true,
+        focused: focused,
+        label: hint,
+        value: controller.text,
+        onTap: onTap,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            constraints: BoxConstraints(minHeight: compact ? 40 : 64, minWidth: compact ? 52 : double.infinity),
+            padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 14, vertical: compact ? 4 : 10),
+            decoration: BoxDecoration(
+              color: colors.card,
+              border: Border.all(color: color ?? (focused ? colors.primary : colors.border), width: focused || color != null ? 2 : 1),
+              borderRadius: context.theme.style.borderRadius.md,
+            ),
+            child: compact ? Center(widthFactor: 1, child: content) : Center(child: content),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// A keyboard to type numbers, fractions, powers, square roots and letters.
+class MathKeyboard extends StatelessWidget {
+  /// The field being edited.
+  final MathFieldController controller;
+
+  /// The letters of the expected answer, such as `x`. The keyboard shows none for numbers.
+  final List<String> variables;
+
+  /// Called when the caret moves past the end of the field, to edit the next one.
+  final VoidCallback? onNext;
+
+  /// Called when the caret moves before the start of the field, to edit the previous one.
+  final VoidCallback? onPrevious;
+
+  /// Creates a new math keyboard.
+  const MathKeyboard({
+    super.key,
+    required this.controller,
+    this.variables = const [],
+    this.onNext,
+    this.onPrevious,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Widget formula(String tex) => Math.tex(
+      tex,
+      mathStyle: MathStyle.text,
+      textScaleFactor: 1,
+      options: MathOptions(
+        sizeUnderTextStyle: MathSize.large,
+        color: context.theme.colors.foreground,
+        fontSize: context.theme.typography.body.lg.fontSize,
+      ),
+    );
+    Widget text(String label) => Text(label, style: context.theme.typography.body.xl.copyWith(fontWeight: FontWeight.w600));
+    Widget key(Widget label, VoidCallback onPress, {required String semantics, FButtonVariant variant = .outline, int flex = 1}) => Expanded(
+      flex: flex,
+      child: Padding(
+        padding: const EdgeInsets.all(3),
+        child: SizedBox(
+          height: 46,
+          child: FButton.raw(
+            variant: variant,
+            semanticsLabel: semantics,
+            onPress: () {
+              HapticFeedback.selectionClick();
+              onPress();
+            },
+            child: Center(child: label),
+          ),
+        ),
+      ),
+    );
+    Widget digit(String value) => key(text(value), () => controller.insert([value]), semantics: value, flex: value == '0' && variables.isEmpty ? 2 : 1);
+    Widget variable(String name) => key(formula(name), () => controller.insert([name]), semantics: name);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.theme.colors.muted,
+        borderRadius: context.theme.style.borderRadius.lg,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(5),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                for (String value in ['7', '8', '9']) digit(value),
+                key(text('('), () => controller.insert(['(']), semantics: 'Parenthèse ouvrante'),
+                key(text(')'), () => controller.insert([')']), semantics: 'Parenthèse fermante'),
+                key(const Icon(FLucideIcons.delete), controller.backspace, semantics: 'Effacer', variant: .ghost),
+              ],
+            ),
+            Row(
+              children: [
+                for (String value in ['4', '5', '6']) digit(value),
+                key(text('×'), () => controller.insert(['×']), semantics: 'Multiplier'),
+                key(formula(r'\frac{\square}{\square}'), controller.insertFraction, semantics: 'Fraction'),
+                if (variables.length > 1) variable(variables[1]) else key(formula(r'\square^2'), () => controller.insert(['^(', '2', ')']), semantics: 'Au carré'),
+              ],
+            ),
+            Row(
+              children: [
+                for (String value in ['1', '2', '3']) digit(value),
+                key(text('−'), () => controller.insert(['-']), semantics: 'Moins'),
+                key(formula(r'\sqrt{\square}'), () => controller.insert(['√(', ')'], caretOffset: 1), semantics: 'Racine carrée'),
+                key(formula(r'\square^{\square}'), () => controller.insert(['^(', ')'], caretOffset: 1), semantics: 'Puissance'),
+              ],
+            ),
+            Row(
+              children: [
+                digit('0'),
+                key(text(','), () => controller.insert([',']), semantics: 'Virgule'),
+                if (variables.isNotEmpty) variable(variables.first),
+                key(text('+'), () => controller.insert(['+']), semantics: 'Plus'),
+                key(const Icon(FLucideIcons.chevronLeft), () {
+                    if (!controller.move(-1)) {
+                      onPrevious?.call();
+                    }
+                  }, semantics: 'Vers la gauche', variant: .ghost),
+                key(const Icon(FLucideIcons.chevronRight), () {
+                    if (!controller.move(1)) {
+                      onNext?.call();
+                    }
+                  }, semantics: 'Vers la droite', variant: .ghost),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

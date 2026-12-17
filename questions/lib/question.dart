@@ -2,20 +2,8 @@
 /// and the app, which displays them.
 library;
 
+import 'package:revise_tes_maths_questions/expression.dart';
 import 'package:revise_tes_maths_questions/template.dart';
-
-/// The question versions. An older app skips the questions it cannot display.
-abstract final class QuestionVersion {
-  /// A question with a figure.
-  static const int figure = 3;
-
-  /// Named variables, conditions and parameters require the shared evaluator.
-  /// Version 2 only supported positional placeholders.
-  static const int template = 4;
-
-  /// The latest version, the highest one the app can display.
-  static const int latest = template;
-}
 
 /// Represents a question category.
 enum QuestionCategory {
@@ -59,7 +47,6 @@ sealed class ChapterQuestion {
   /// The fields shared by all question types.
   static const Set<String> _commonFields = {
     'type',
-    'version',
     'category',
     'text',
     'explanation',
@@ -112,13 +99,12 @@ sealed class ChapterQuestion {
       template = QuestionTemplate.fromJson(json);
 
   /// Reads a question of the given chapter. Returns `null` for a question
-  /// that this version of the app cannot display.
+  /// of an unknown type.
   static ChapterQuestion? fromJson(
     String chapterId,
     Map<String, dynamic> json,
   ) {
-    if ((json['version'] ?? 1) > QuestionVersion.latest ||
-        !_types.containsKey(json['type'])) {
+    if (!_types.containsKey(json['type'])) {
       return null;
     }
     return parse(chapterId, json);
@@ -165,6 +151,12 @@ sealed class ChapterQuestion {
       InputQuestion.fromJson,
     ),
     YesNoQuestion.type: (const {'answer'}, YesNoQuestion.fromJson),
+    ExpressionQuestion.type: (
+      const {'answer', 'form'},
+      ExpressionQuestion.fromJson,
+    ),
+    FieldsQuestion.type: (const {'fields'}, FieldsQuestion.fromJson),
+    OrderQuestion.type: (const {'items', 'separator'}, OrderQuestion.fromJson),
   };
 
   /// Returns the question type.
@@ -446,6 +438,249 @@ class YesNoQuestion extends ChapterQuestion {
 
   @override
   Map<String, dynamic> get _answerJson => {'answer': answer};
+}
+
+/// Represents a question answered with an expression typed on the math keyboard,
+/// such as `3x+12`, `2√3` or `3/4`.
+class ExpressionQuestion extends ChapterQuestion {
+  /// The expression question type.
+  static const String type = 'expression';
+
+  /// The expected expression, written as on the math keyboard.
+  final String answer;
+
+  /// The form required for the answer.
+  final ExpressionForm form;
+
+  /// Creates a new expression question instance.
+  const ExpressionQuestion({
+    required super.chapterId,
+    super.category,
+    required super.text,
+    super.explanation,
+    super.figure,
+    super.template,
+    required this.answer,
+    this.form = ExpressionForm.simplified,
+  });
+
+  /// Creates a new expression question instance from a given JSON map.
+  ExpressionQuestion.fromJson(super.chapterId, super.json)
+    : answer = switch (json['answer']) {
+        num number => number.toString(),
+        String text => text,
+        _ => throw const FormatException('Missing answer'),
+      },
+      form = switch (json['form']) {
+        null => ExpressionForm.simplified,
+        String name when ExpressionForm.values.asNameMap().containsKey(name) =>
+          ExpressionForm.values.byName(name),
+        _ => throw const FormatException('Unknown expression form'),
+      },
+      super._fromJson();
+
+  @override
+  String get questionType => type;
+
+  @override
+  void checkDraw(String Function(String text) render) {
+    super.checkDraw(render);
+    _checkExpression(render(answer), form);
+  }
+
+  @override
+  Map<String, dynamic> get _answerJson => {
+    'answer': answer,
+    if (form != ExpressionForm.simplified) 'form': form.name,
+  };
+}
+
+/// A part of a line of fields: a text, or a gap with its expected answer.
+typedef FieldSegment = ({String text, String? answer});
+
+/// Represents a question answered by filling several fields, in a line such as
+/// `$I([[3]];[[-1]])$` or in a table. Each gap `[[…]]` contains its answer.
+class FieldsQuestion extends ChapterQuestion {
+  /// The fields question type.
+  static const String type = 'fields';
+
+  /// Matches a gap and its expected answer.
+  static final RegExp _gap = RegExp(r'\[\[(.+?)\]\]');
+
+  /// The rows of the table, or a single line.
+  final List<List<String>> rows;
+
+  /// Whether the fields are displayed in a table.
+  final bool isTable;
+
+  /// Creates a new fields question instance.
+  const FieldsQuestion({
+    required super.chapterId,
+    super.category,
+    required super.text,
+    super.explanation,
+    super.figure,
+    super.template,
+    required this.rows,
+    this.isTable = false,
+  });
+
+  /// Creates a new fields question instance from a given JSON map.
+  FieldsQuestion.fromJson(super.chapterId, super.json)
+    : rows = switch (json['fields']) {
+        String line => [
+          [line],
+        ],
+        List rows
+            when rows.every(
+              (row) => row is List && row.every((cell) => cell is String),
+            ) =>
+          [for (List row in rows) row.cast<String>()],
+        _ => throw const FormatException(
+          'Expected a line or a table of fields',
+        ),
+      },
+      isTable = json['fields'] is List,
+      super._fromJson();
+
+  /// Splits a rendered cell into texts and gaps. A gap inside a formula
+  /// closes it and opens it again, so that each text keeps its delimiters.
+  static List<FieldSegment> split(String cell) {
+    List<FieldSegment> segments = [];
+    void addText(String text) {
+      if (text.trim().isNotEmpty && text != r'$$') {
+        segments.add((text: text, answer: null));
+      }
+    }
+
+    int start = 0;
+    bool math = false;
+    String reopen = '';
+    for (RegExpMatch match in _gap.allMatches(cell)) {
+      String before = cell.substring(start, match.start);
+      math ^= RegExp(r'(?<!\\)\$').allMatches(before).length.isOdd;
+      addText(reopen + before + (math ? r'$' : ''));
+      segments.add((text: '', answer: match[1]!.trim()));
+      reopen = math ? r'$' : '';
+      start = match.end;
+    }
+    addText(reopen + cell.substring(start));
+    return segments;
+  }
+
+  @override
+  String get questionType => type;
+
+  @override
+  void validate() {
+    super.validate();
+    if (rows.isEmpty ||
+        rows.any((row) => row.isEmpty || row.length != rows.first.length)) {
+      throw const FormatException('Expected rows of the same length');
+    }
+    if (!rows.any((row) => row.any(_gap.hasMatch))) {
+      throw const FormatException('Expected at least one gap [[answer]]');
+    }
+  }
+
+  @override
+  void checkDraw(String Function(String text) render) {
+    super.checkDraw(render);
+    for (List<String> row in rows) {
+      for (String cell in row) {
+        for (FieldSegment segment in split(render(cell))) {
+          if (segment.answer case String answer) {
+            _checkExpression(answer, ExpressionForm.simplified);
+          } else if (!_isText(segment.text)) {
+            throw FormatException('Unbalanced formula in "${segment.text}"');
+          }
+        }
+      }
+    }
+  }
+
+  @override
+  Map<String, dynamic> get _answerJson => {
+    'fields': isTable ? rows : rows.single.single,
+  };
+}
+
+/// Represents a question whose items must be put in order.
+class OrderQuestion extends ChapterQuestion {
+  /// The order question type.
+  static const String type = 'order';
+
+  /// The items, in the expected order.
+  final List<String> items;
+
+  /// The sign shown between two consecutive items, such as `$<$`.
+  final String? separator;
+
+  /// Creates a new order question instance.
+  const OrderQuestion({
+    required super.chapterId,
+    super.category,
+    required super.text,
+    super.explanation,
+    super.figure,
+    super.template,
+    required this.items,
+    this.separator,
+  });
+
+  /// Creates a new order question instance from a given JSON map.
+  OrderQuestion.fromJson(super.chapterId, super.json)
+    : items = _list(json, 'items'),
+      separator = _field(json, 'separator'),
+      super._fromJson();
+
+  @override
+  String get questionType => type;
+
+  @override
+  void validate() {
+    super.validate();
+    if (items.length < 3 || !items.every(_isText)) {
+      throw const FormatException('Expected at least three items');
+    }
+    if (separator != null && !_isText(separator)) {
+      throw const FormatException('Invalid separator');
+    }
+  }
+
+  @override
+  void checkDraw(String Function(String text) render) {
+    super.checkDraw(render);
+    List<String> rendered = [for (String item in items) render(item)];
+    if (rendered.toSet().length != rendered.length) {
+      throw FormatException('Two items are identical ($rendered)');
+    }
+  }
+
+  @override
+  Map<String, dynamic> get _answerJson => {
+    'items': items,
+    if (separator != null) 'separator': separator,
+  };
+}
+
+/// Checks that an expected expression can be read, is written cleanly and
+/// would be accepted in the required [form].
+void _checkExpression(String answer, ExpressionForm form) {
+  if (RegExp(r'[+-]\s*[+-]').hasMatch(answer)) {
+    throw FormatException(
+      'Expected an answer without consecutive signs, got $answer',
+    );
+  }
+  Expression expression;
+  try {
+    expression = Expression.parse(answer);
+  } on ExpressionException catch (exception) {
+    throw FormatException('Invalid expression $answer (${exception.message})');
+  }
+  if (!expression.accepts(expression, form: form)) {
+    throw FormatException('The answer $answer is not ${form.name}');
+  }
 }
 
 /// Checks for visible content and paired math delimiters.

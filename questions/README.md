@@ -68,6 +68,15 @@ explanation: On peut regrouper quatre des facteurs négatifs deux par deux. Il r
 | [Associations](donnees/classes/quatrieme/probabilites/15.yaml) | `type: association`. Dans `associations`, relie chaque élément à une réponse distincte. Prévois au moins deux paires. |
 | [Réponse à saisir](donnees/classes/quatrieme/probabilites/20.yaml) | `type: input` et `answer`. Pour les nombres, `0,3`, `0.3` et `3/10` sont équivalents. Ajoute `decimalOnly: true` pour exclure les fractions. |
 | [Vrai ou faux](donnees/classes/premiere-stmg/loi-bernoulli/29.yaml) | `type: yesNo` avec `answer: true` ou `answer: false`. |
+| [Expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) | `type: expression` et `answer`, écrite comme au clavier mathématique : `3x+12`, `(x+1)(x-2)`, `2√3` ou `3/4`. Ajoute `form: developed` pour exiger une forme développée et réduite, ou `form: factored` pour une forme factorisée. |
+| [Plusieurs champs](donnees/classes/seconde/geometrie-reperee/2.yaml) | `type: fields`. Dans `fields`, écris une ligne comme `'$I([[3]];[[-1]])$'` ou un tableau, sous forme de liste de lignes. Chaque case `[[…]]` contient sa réponse. |
+| [Rangement](donnees/classes/seconde/ensembles-de-nombres/3.yaml) | `type: order` et les éléments dans l’ordre attendu sous `items`. Le champ facultatif `separator`, comme `'$<$'`, s’affiche entre deux éléments. |
+
+### Saisir une expression
+
+L’élève tape les expressions, les cases des champs multiples et leurs nombres sur un clavier mathématique : chiffres, signes, parenthèses, fractions, puissances, racines carrées et lettres de la réponse attendue. L’application compare les deux expressions en les évaluant pour plusieurs valeurs des lettres. Elle refuse ensuite une réponse plus compliquée que celle attendue, comme $\sqrt{144}$ au lieu de $12$, une fraction réductible ou une racine carrée à simplifier. Si la réponse est égale mais pas sous la forme demandée, la correction le signale.
+
+Le compilateur vérifie que chaque réponse attendue se lit, qu’elle respecte la forme demandée et qu’elle ne contient pas deux signes consécutifs après un tirage, comme `3x+-2`. Pour une variable négative, écris plutôt `{{b < 0 ? "-" : "+"}}{{abs(b)}}`.
 
 ## Faire varier les nombres
 
@@ -143,7 +152,7 @@ figure:
   description: Sur la courbe, de gauche à droite, on relève les points de coordonnées (−5 ; 2), (−3 ; 0), (−2 ; −2), (0 ; 2), (2 ; 2), (4 ; 0) et (5 ; −2). Ils sont reliés par des segments.
 ```
 
-Utilise un nom composé de lettres minuscules sans accent, de chiffres, de tirets ou de traits de soulignement, suivi de `.svg`. Décris les données nécessaires pour résoudre l’exercice avec un lecteur d’écran, sans dévoiler la réponse. Le compilateur intègre la figure pour la consultation hors ligne. Il attribue la version 3 aux questions illustrées à données fixes et la version 4 à toutes les questions avec des variables nommées, des conditions ou des paramètres, même illustrées. Les anciennes applications ignorent ainsi les exercices incompatibles.
+Utilise un nom composé de lettres minuscules sans accent, de chiffres, de tirets ou de traits de soulignement, suivi de `.svg`. Décris les données nécessaires pour résoudre l’exercice avec un lecteur d’écran, sans dévoiler la réponse. Le compilateur intègre la figure pour la consultation hors ligne.
 
 ## Compiler et vérifier
 
