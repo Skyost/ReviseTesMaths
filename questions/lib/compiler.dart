@@ -12,14 +12,12 @@ import 'package:yaml/yaml.dart';
 
 /// The question versions. An older app skips the questions it cannot display.
 abstract final class QuestionVersion {
-  /// A question with variable data.
-  static const int variables = 2;
-
   /// A question with a figure.
   static const int figure = 3;
 
-  /// Parameters chosen by the app, such as the size of the numbers.
-  static const int parameters = 4;
+  /// Named variables, conditions and parameters require the shared evaluator.
+  /// Version 2 only supported positional placeholders.
+  static const int template = 4;
 }
 
 /// The number of draws checked for each question with variable data.
@@ -180,15 +178,10 @@ Map<String, dynamic> readQuestion(File file) {
   if (yaml.containsKey('figure')) {
     question['figure'] = _compileFigure(yaml['figure'], file);
   }
-  final version = yaml.containsKey('parameters')
-      ? QuestionVersion.parameters
-      : yaml.containsKey('figure')
-      ? QuestionVersion.figure
-      : yaml.containsKey('variables')
-      ? QuestionVersion.variables
-      : null;
-  if (version != null) {
-    question['version'] = version;
+  if (const ['variables', 'conditions', 'parameters'].any(yaml.containsKey)) {
+    question['version'] = QuestionVersion.template;
+  } else if (yaml.containsKey('figure')) {
+    question['version'] = QuestionVersion.figure;
   }
   return question;
 }

@@ -143,7 +143,7 @@ figure:
   description: Sur la courbe, de gauche à droite, on relève les points de coordonnées (−5 ; 2), (−3 ; 0), (−2 ; −2), (0 ; 2), (2 ; 2), (4 ; 0) et (5 ; −2). Ils sont reliés par des segments.
 ```
 
-Utilise un nom composé de lettres minuscules sans accent, de chiffres, de tirets ou de traits de soulignement, suivi de `.svg`. Décris les données nécessaires pour résoudre l’exercice avec un lecteur d’écran, sans dévoiler la réponse. Le compilateur attribue la version 3 à la question et y intègre la figure pour la consultation hors ligne.
+Utilise un nom composé de lettres minuscules sans accent, de chiffres, de tirets ou de traits de soulignement, suivi de `.svg`. Décris les données nécessaires pour résoudre l’exercice avec un lecteur d’écran, sans dévoiler la réponse. Le compilateur intègre la figure pour la consultation hors ligne. Il attribue la version 3 aux questions illustrées à données fixes et la version 4 à toutes les questions avec des variables nommées, des conditions ou des paramètres, même illustrées. Les anciennes applications ignorent ainsi les exercices incompatibles.
 
 ## Compiler et vérifier
 
