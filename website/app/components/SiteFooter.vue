@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { site } from '~/site/meta'
+
+const year = computed(() => (new Date()).getFullYear())
 </script>
 
 <template>
@@ -20,9 +22,9 @@ import { site } from '~/site/meta'
             {{ site.name }}
           </NuxtLink>
           <p>
-            Une appli de <a :href="site.contact">{{ site.author }}</a>,
+            Application créée par <a :href="site.contact">{{ site.author }}</a>,
             <br>
-            professeur de mathématiques.
+            professeur de mathématiques dans le secondaire.
           </p>
         </div>
         <div class="pages">
@@ -43,6 +45,10 @@ import { site } from '~/site/meta'
               size="21"
             />
             Me contacter
+            <Icon
+              name="lucide:arrow-up-right"
+              size="17"
+            />
           </a>
         </div>
         <a
@@ -57,7 +63,7 @@ import { site } from '~/site/meta'
         </a>
       </div>
       <div class="bottom">
-        <span>© {{ site.author }}</span>
+        <span>Copyright &copy; {{ year }}, tous droits réservés.</span>
         <NuxtLink to="/confidentialite/">Politique de confidentialité</NuxtLink>
         <NuxtLink to="/conditions/">Conditions d’utilisation</NuxtLink>
       </div>
