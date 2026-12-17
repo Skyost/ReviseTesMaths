@@ -4,6 +4,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -78,7 +79,7 @@ class OrderQuestionWidget extends StatelessWidget {
           if (!answer.isCorrect)
             QuestionTextWidget(
               text: '**Ordre attendu :** ${_join(questionContext.expectedItems)}',
-              textColor: context.theme.colors.error,
+              textColor: context.palette.wrong,
             ),
         ] else if (questionContext.separator != null)
           Center(
@@ -134,8 +135,8 @@ class _OrderItem extends StatelessWidget {
   Widget build(BuildContext context) {
     FColors colors = context.theme.colors;
     Color accent = switch (correct) {
-      true => Colors.teal,
-      false => colors.error,
+      true => context.palette.right,
+      false => context.palette.wrong,
       null => colors.primary,
     };
     Widget item = Padding(
@@ -161,7 +162,9 @@ class _OrderItem extends StatelessWidget {
                   style: context.theme.typography.body.sm.copyWith(color: accent, fontWeight: FontWeight.bold),
                 ),
               ),
-              Expanded(child: QuestionTextWidget(text: text, textColor: correct == null ? null : accent)),
+              Expanded(
+                child: QuestionTextWidget(text: text, textColor: correct == null ? null : accent),
+              ),
               if (correct == null)
                 ReorderableDragStartListener(
                   index: position,

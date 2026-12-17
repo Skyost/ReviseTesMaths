@@ -240,9 +240,7 @@ void main() {
     );
     await tester.tap(find.text('Configurer'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Opérations'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Additions'));
+    await tester.tap(find.bySemanticsLabel('Additions'));
     await tester.pumpAndSettle();
     for (final label in ['Nombres négatifs', 'Nombres décimaux', 'Calculs enchaînés', "C'est parti !"]) {
       await tester.ensureVisible(find.text(label));

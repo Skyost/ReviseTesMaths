@@ -1,43 +1,61 @@
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 
-/// A chip representing a memorization level.
+/// Shows whether a chapter needs a revision. The state is written or drawn, so it does not rely on color alone.
 class MemorizationChipWidget extends StatelessWidget {
   /// Whether a revision is needed.
   final bool? needsRevision;
-
-  /// The radius of the chip.
-  final double radius;
 
   /// Creates a new memorization chip instance.
   const MemorizationChipWidget({
     super.key,
     this.needsRevision = false,
-    this.radius = 6,
   });
 
   /// Creates a new memorization chip instance according to the given [memorizationLevel].
   MemorizationChipWidget.fromMemorizationLevel({
     Key? key,
     required MemorizationLevel? memorizationLevel,
-    double radius = 6,
   }) : this(
          key: key,
          needsRevision: memorizationLevel?.isDue,
-         radius: radius,
        );
 
   @override
-  Widget build(BuildContext context) => needsRevision == null
-      ? const SizedBox.shrink()
-      : Container(
-          height: radius,
-          width: radius,
+  Widget build(BuildContext context) {
+    AppPalette palette = context.palette;
+    return switch (needsRevision) {
+      null => const SizedBox.shrink(),
+      false => Icon(
+        FLucideIcons.check,
+        size: 18,
+        color: palette.right,
+        semanticLabel: 'Révisé récemment',
+      ),
+      true => Transform.rotate(
+        angle: -0.035,
+        child: DecoratedBox(
           decoration: BoxDecoration(
-            color: needsRevision! ? context.theme.colors.error : Colors.teal,
-            borderRadius: BorderRadius.circular(radius),
+            color: palette.wrongBackground,
+            border: Border.all(color: palette.wrong, width: 1.5),
+            borderRadius: BorderRadius.circular(8),
           ),
-          child: const SizedBox.expand(),
-        );
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+            child: Text(
+              'À revoir',
+              style: context.theme.typography.body.xs.copyWith(
+                color: palette.wrong,
+                fontSize: 12,
+                fontWeight: FontWeight.w900,
+                height: 1.3,
+              ),
+            ),
+          ),
+        ),
+      ),
+    };
+  }
 }

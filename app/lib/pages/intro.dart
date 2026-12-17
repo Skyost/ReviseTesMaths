@@ -7,7 +7,7 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/settings/show_intro.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
-import 'package:revise_tes_maths/widgets/animations/gradient_text.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/animations/scale_in.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:vector_graphics/vector_graphics.dart';
@@ -28,37 +28,7 @@ class IntroPage extends ConsumerWidget {
       spacing: kSeparatorSize,
       children: [
         Center(child: _LightBulb()),
-        Text.rich(
-          TextSpan(
-            children: [
-              const TextSpan(text: 'Révise tes '),
-              WidgetSpan(
-                baseline: TextBaseline.alphabetic,
-                alignment: PlaceholderAlignment.baseline,
-                child: AnimatedGradientText(
-                  text: 'maths',
-                  duration: const Duration(seconds: 10),
-                  textStyle: context.theme.typography.display.xl4.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                  colors: [
-                    Colors.red,
-                    Colors.orange,
-                    Colors.yellow,
-                    Colors.green,
-                    Colors.blue,
-                    Colors.purple,
-                  ],
-                ),
-              ),
-              const TextSpan(text: ' !'),
-            ],
-          ),
-          style: context.theme.typography.display.xl4.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
-          textAlign: TextAlign.center,
-        ),
+        const _Title(),
         const Text.rich(
           TextSpan(
             children: [
@@ -143,46 +113,88 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final width = MediaQuery.sizeOf(context).width;
-    final backgroundSize = math.min(width, 400.0);
-    final size = math.min(width, 200.0);
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        SizedBox.square(
-          dimension: backgroundSize,
-          child: FadeTransition(
-            opacity: lightAnimationController,
-            child: VectorGraphic(
-              loader: const AssetBytesLoader('assets/images/halftone-background.svg'),
-              width: backgroundSize,
-              colorFilter: const ColorFilter.mode(Color(0xfffed94f), BlendMode.srcATop),
+    AppPalette palette = context.palette;
+    final size = math.min(MediaQuery.sizeOf(context).width, 280.0);
+    final circle = size * 0.78;
+    final bulb = size * 0.62;
+    Widget dots(Color color) => VectorGraphic(
+      loader: const AssetBytesLoader('assets/images/halftone-background.svg'),
+      width: circle * 1.3,
+      height: circle * 1.3,
+      fit: BoxFit.cover,
+      colorFilter: ColorFilter.mode(color, BlendMode.srcATop),
+    );
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: circle,
+            height: circle,
+            decoration: ShapeDecoration(
+              color: context.theme.colors.card,
+              shape: CircleBorder(side: BorderSide(color: palette.line, width: 2.5)),
+              shadows: palette.shadow(5),
+            ),
+            child: ClipOval(
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  // The light glows behind the dots, which stay aqua.
+                  FadeTransition(
+                    opacity: lightAnimationController,
+                    child: const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(
+                          center: Alignment(0, -0.2),
+                          colors: [AppPalette.sun, AppPalette.sun, Color(0x00FFDA47)],
+                          stops: [0, 0.45, 1],
+                        ),
+                      ),
+                      child: SizedBox.expand(),
+                    ),
+                  ),
+                  OverflowBox(maxWidth: circle * 1.3, maxHeight: circle * 1.3, child: dots(AppPalette.aqua)),
+                ],
+              ),
             ),
           ),
-        ),
-        SizedBox.square(
-          dimension: size,
-          child: VectorGraphic(
-            loader: const AssetBytesLoader('assets/images/intro/lightbulb-empty.svg'),
-            height: size,
-            imageBuilder: (context, child) => ScaleInWidget(
-              curve: Curves.ease,
-              duration: const Duration(milliseconds: 300),
-              child: child,
-            ),
-          ),
-        ),
-        SizedBox.square(
-          dimension: size,
-          child: FadeTransition(
+          // Comic rays and glints appear once the bulb is lit.
+          FadeTransition(
             opacity: winkAnimationController,
-            child: VectorGraphic(
-              loader: const AssetBytesLoader('assets/images/intro/lightbulb-light.svg'),
-              height: size,
+            child: ScaleTransition(
+              scale: Tween(begin: 0.85, end: 1.0).animate(winkAnimationController),
+              child: CustomPaint(
+                size: Size.square(size),
+                painter: _RaysPainter(ink: palette.line, glint: context.theme.colors.card),
+              ),
             ),
           ),
-        ),
-      ],
+          SizedBox.square(
+            dimension: bulb,
+            child: VectorGraphic(
+              loader: const AssetBytesLoader('assets/images/intro/lightbulb-empty.svg'),
+              height: bulb,
+              imageBuilder: (context, child) => ScaleInWidget(
+                curve: Curves.ease,
+                duration: const Duration(milliseconds: 300),
+                child: child,
+              ),
+            ),
+          ),
+          SizedBox.square(
+            dimension: bulb,
+            child: FadeTransition(
+              opacity: winkAnimationController,
+              child: VectorGraphic(
+                loader: const AssetBytesLoader('assets/images/intro/lightbulb-light.svg'),
+                height: bulb,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -212,4 +224,103 @@ class _GradeListEagerInitialization extends ConsumerWidget {
     ref.watch(gradeListProvider);
     return child;
   }
+}
+
+/// The name of the app, with "maths" highlighted in yellow like on the website.
+class _Title extends StatelessWidget {
+  const _Title();
+
+  @override
+  Widget build(BuildContext context) {
+    TextStyle style = TextStyle(
+      fontFamily: kDisplayFontFamily,
+      fontSize: 44,
+      height: 1.15,
+      letterSpacing: 0.5,
+      color: context.theme.colors.foreground,
+    );
+    return Text.rich(
+      TextSpan(
+        children: [
+          const TextSpan(text: 'Révise tes '),
+          // A yellow sticker, readable in both themes.
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Transform.rotate(
+              angle: -0.04,
+              child: DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: AppPalette.sun,
+                  shape: RoundedRectangleBorder(
+                    side: BorderSide(color: context.palette.line, width: 2.5),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  shadows: context.palette.shadow(4),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
+                  child: Text('maths', style: style.copyWith(color: AppPalette.ink)),
+                ),
+              ),
+            ),
+          ),
+          const TextSpan(text: ' !'),
+        ],
+      ),
+      style: style,
+      textAlign: TextAlign.center,
+    );
+  }
+}
+
+/// Draws comic rays around the top of the bulb, and two glints.
+class _RaysPainter extends CustomPainter {
+  /// The color of the strokes.
+  final Color ink;
+
+  /// The fill of the glints.
+  final Color glint;
+
+  const _RaysPainter({
+    required this.ink,
+    required this.glint,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    Offset center = Offset(size.width / 2, size.height * 0.42);
+    Paint stroke = Paint()
+      ..color = ink
+      ..strokeWidth = size.width * 0.022
+      ..strokeCap = StrokeCap.round;
+    for (double angle in [-150.0, -120.0, -90.0, -60.0, -30.0]) {
+      double radians = angle * math.pi / 180;
+      Offset direction = Offset(math.cos(radians), math.sin(radians));
+      canvas.drawLine(center + direction * size.width * 0.4, center + direction * size.width * 0.48, stroke);
+    }
+    _star(canvas, Offset(size.width * 0.17, size.height * 0.2), size.width * 0.06);
+    _star(canvas, Offset(size.width * 0.86, size.height * 0.62), size.width * 0.045);
+  }
+
+  /// Draws a four-point glint with an ink outline.
+  void _star(Canvas canvas, Offset center, double radius) {
+    Path shape = Path()..moveTo(center.dx, center.dy - radius);
+    for (int i = 1; i <= 8; i++) {
+      double angle = i * math.pi / 4;
+      double length = i.isOdd ? radius * 0.32 : radius;
+      shape.lineTo(center.dx + math.sin(angle) * length, center.dy - math.cos(angle) * length);
+    }
+    canvas.drawPath(shape, Paint()..color = glint);
+    canvas.drawPath(
+      shape,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..color = ink
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = radius * 0.18,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RaysPainter oldDelegate) => ink != oldDelegate.ink || glint != oldDelegate.glint;
 }

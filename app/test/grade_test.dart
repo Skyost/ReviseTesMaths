@@ -247,7 +247,7 @@ void main() {
     );
     await tester.tap(find.text('Classes'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Choisir'));
+    await tester.tap(find.text(_grade.name));
     await tester.pump();
     expect(find.text('Téléchargement…'), findsOneWidget);
     notifier._pending.complete(false);

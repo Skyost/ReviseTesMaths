@@ -3,6 +3,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
@@ -41,8 +42,7 @@ class FieldsQuestionWidget extends StatefulWidget {
 class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
   /// The controllers of the gaps.
   late final List<MathFieldController> controllers = [
-    for (int i = 0; i < widget.questionContext.expectedAnswers.length; i++)
-      MathFieldController(i < widget.answer.object.length ? widget.answer.object[i] : '')..addListener(onChanged),
+    for (int i = 0; i < widget.questionContext.expectedAnswers.length; i++) MathFieldController(i < widget.answer.object.length ? widget.answer.object[i] : '')..addListener(onChanged),
   ];
 
   /// The index of the gap being edited.
@@ -144,7 +144,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
     Widget field = MathField(
       controller: controllers[index],
       compact: true,
-      color: correct ? Colors.teal : context.theme.colors.error,
+      color: correct ? context.palette.right : context.palette.wrong,
     );
     if (correct) {
       return field;
@@ -160,7 +160,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
           textScaleFactor: 1,
           options: MathOptions(
             sizeUnderTextStyle: MathSize.large,
-            color: Colors.teal,
+            color: context.palette.right,
             fontSize: context.theme.typography.body.sm.fontSize,
           ),
         ),

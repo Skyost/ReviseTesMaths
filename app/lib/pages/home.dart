@@ -24,6 +24,7 @@ import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/app_card.dart';
@@ -107,10 +108,8 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
         ],
       ),
       if (due.isNotEmpty)
-        NavigationTile(
-          prefix: const Icon(FLucideIcons.calendarCheck),
-          title: const Text('Révision du jour'),
-          subtitle: Text(due.length == 1 ? due.single.name : '${due.length} chapitres à revoir', maxLines: 3),
+        _DailyRevisionCard(
+          due: due,
           onPress: isLoading ? null : () => startDailyRevision(due),
         ),
       if (chapters.isNotEmpty)
@@ -309,6 +308,108 @@ class _Header extends ConsumerWidget {
   }
 }
 
+/// Invites the student to revise the chapters with a red chip, in the yellow of the main actions.
+class _DailyRevisionCard extends StatelessWidget {
+  /// The chapters to revise.
+  final List<Chapter> due;
+
+  /// Starts the daily revision, or `null` while a series is loading.
+  final VoidCallback? onPress;
+
+  /// Creates a new daily revision card instance.
+  const _DailyRevisionCard({
+    required this.due,
+    required this.onPress,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    AppPalette palette = context.palette;
+    TextStyle text = context.theme.typography.body.sm.copyWith(color: AppPalette.ink, fontWeight: FontWeight.w700);
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: AppPalette.sun,
+        shape: RoundedRectangleBorder(
+          side: const BorderSide(color: AppPalette.ink, width: 2),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        shadows: palette.shadow(),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 14, 16),
+        child: Row(
+          spacing: kSeparatorSize,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Révision du jour',
+                    style: TextStyle(fontFamily: kDisplayFontFamily, fontSize: 22, height: 1.25, color: AppPalette.ink),
+                  ),
+                  Text(due.length == 1 ? due.single.name : 'Une série sur les chapitres à revoir.', style: text, maxLines: 3),
+                  const SizedBox(height: kSeparatorSize * 1.5),
+                  // The button keeps its light colors on the yellow card, whatever the theme.
+                  FTheme(
+                    data: appThemes.light,
+                    child: FButton(
+                      variant: .outline,
+                      size: .sm,
+                      mainAxisSize: .min,
+                      suffix: const Icon(FLucideIcons.arrowRight),
+                      onPress: onPress,
+                      child: const Text('C\'est parti !'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _Sticker(count: due.length),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A round sticker showing how many chapters are due.
+class _Sticker extends StatelessWidget {
+  /// The number of chapters.
+  final int count;
+
+  /// Creates a new sticker instance.
+  const _Sticker({required this.count});
+
+  @override
+  Widget build(BuildContext context) => Transform.rotate(
+    angle: 0.1,
+    child: Container(
+      width: 76,
+      height: 76,
+      decoration: const ShapeDecoration(
+        color: Color(0xFFFFFFFF),
+        shape: CircleBorder(side: BorderSide(color: AppPalette.ink, width: 2)),
+        shadows: [BoxShadow(color: AppPalette.ink, offset: Offset(3, 3))],
+      ),
+      alignment: Alignment.center,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '$count',
+            style: const TextStyle(fontFamily: kDisplayFontFamily, fontSize: 30, height: 1.1, color: AppPalette.ink),
+          ),
+          Text(
+            count == 1 ? 'chapitre' : 'chapitres',
+            style: context.theme.typography.body.xs.copyWith(fontSize: 11, fontWeight: FontWeight.w900, color: AppPalette.ink, height: 1),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 /// Allows to display the current grade.
 class _CurrentGrade extends ConsumerWidget {
   @override
@@ -333,6 +434,7 @@ class _CurrentGrade extends ConsumerWidget {
               padding: const EdgeInsets.only(top: kSeparatorSize),
               child: LinkButton(
                 url: grade.mesCoursDeMathsLink,
+                variant: .outline,
                 icon: FLucideIcons.book,
                 child: const Flexible(
                   child: Wrap(

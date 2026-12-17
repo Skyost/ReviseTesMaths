@@ -40,7 +40,7 @@ class MentalCalculationQuestionListSettings extends QuestionListSettings {
   bool get isTraining => true;
 
   @override
-  double get sheetHeight => 780;
+  double get sheetHeight => 860;
 
   @override
   List<Object?> get props => [...super.props, operations, numberSizes, allowNegatives, allowDecimals, allowChains];
@@ -91,19 +91,23 @@ enum Operation {
 /// The size of the numbers in the mental calculation questions, in the order used by the exercises.
 enum NumberSize {
   /// Small numbers (1-10).
-  small(label: 'Petits nombres'),
+  small(label: 'Petits nombres', short: 'Petits'),
 
   /// Medium numbers (10-100).
-  medium(label: 'Nombres moyens'),
+  medium(label: 'Nombres moyens', short: 'Moyens'),
 
   /// Big numbers (100-1000).
-  big(label: 'Grands nombres');
+  big(label: 'Grands nombres', short: 'Grands');
 
-  /// The name shown in the series settings.
+  /// The name read by screen readers.
   final String label;
+
+  /// The name shown on the toggle button of the series settings.
+  final String short;
 
   /// Creates a new number size instance.
   const NumberSize({
     required this.label,
+    required this.short,
   });
 }

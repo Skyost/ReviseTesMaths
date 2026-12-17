@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths_questions/question.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/association.dart';
 import 'package:revise_tes_maths/widgets/questions/choice.dart';
@@ -120,7 +121,7 @@ class AnswerDescriptionWidget extends StatelessWidget {
     answer.isCorrect ? 'Bonne réponse !' : 'Mauvaise réponse.',
     style: context.theme.typography.body.sm.copyWith(
       fontWeight: FontWeight.bold,
-      color: answer.isCorrect ? Colors.teal : context.theme.colors.error,
+      color: answer.isCorrect ? context.palette.right : context.palette.wrong,
     ),
   );
 }

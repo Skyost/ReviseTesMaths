@@ -2,6 +2,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
@@ -42,7 +43,7 @@ class _ExpressionQuestionWidgetState extends State<ExpressionQuestionWidget> {
   @override
   Widget build(BuildContext context) {
     bool correct = widget.answer.isCorrect;
-    Color? feedbackColor = widget.displayFeedback ? (correct ? Colors.teal : context.theme.colors.error) : null;
+    Color? feedbackColor = widget.displayFeedback ? (correct ? context.palette.right : context.palette.wrong) : null;
     String? hint = widget.displayFeedback ? widget.questionContext.hint(widget.answer.object) : null;
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -66,7 +67,7 @@ class _ExpressionQuestionWidgetState extends State<ExpressionQuestionWidget> {
           if (!correct)
             QuestionTextWidget(
               text: '**Réponse :** \$${widget.questionContext.expected.toTex()}\$.',
-              textColor: context.theme.colors.error,
+              textColor: context.palette.wrong,
             ),
           if (hint != null)
             Text(

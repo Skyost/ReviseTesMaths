@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
-import 'package:revise_tes_maths/widgets/app_card.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/grade.dart';
 
@@ -60,33 +60,56 @@ class _GradePickerPageState extends ConsumerState<GradePickerPage> {
     );
   }
 
-  /// Creates the body widgets.
-  List<Widget> createBodyWidgets(BuildContext context, List<Grade> grades) => [
-    for (Grade grade in grades)
-      AppCard(
-        image: GradeWidget(
-          grade: grade,
-        ),
-        title: Text(grade.name),
-        subtitle: failed == grade ? Text('Impossible de télécharger les questions. Vérifie ta connexion.', style: TextStyle(color: context.theme.colors.error)) : Text('${grade.chapterCount} chapitres'),
-        child: Padding(
-          padding: const EdgeInsets.only(top: kSeparatorSize),
-          child: FButton(
-            prefix: downloading == grade ? const FCircularProgress() : const Icon(FLucideIcons.check),
-            onPress: downloading == null ? () => selectGrade(grade) : null,
-            child: Flexible(
-              child: Text(
-                downloading == grade
-                    ? 'Téléchargement…'
-                    : failed == grade
-                    ? 'Réessayer'
-                    : 'Choisir',
-              ),
+  /// Creates the body widgets: the grades on two columns, or three on wide screens.
+  List<Widget> createBodyWidgets(BuildContext context, List<Grade> grades) {
+    Grade? current = ref.watch(currentGradeProvider).value;
+    return [
+      LayoutBuilder(
+        builder: (context, constraints) {
+          int columns = constraints.maxWidth < 600 ? 2 : 3;
+          return Column(
+            spacing: kSeparatorSize * 2,
+            children: [
+              for (int row = 0; row < grades.length; row += columns)
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: kSeparatorSize * 1.5,
+                    children: [
+                      for (int i = row; i < row + columns; i++)
+                        Expanded(
+                          child: i < grades.length
+                              ? _GradeCard(
+                                  grade: grades[i],
+                                  current: grades[i].id == current?.id,
+                                  downloading: downloading == grades[i],
+                                  failed: failed == grades[i],
+                                  onPress: downloading == null ? () => selectGrade(grades[i]) : null,
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: kSeparatorSize,
+        children: [
+          Icon(FLucideIcons.wifiOff, size: 16, color: context.theme.colors.mutedForeground),
+          Flexible(
+            child: Text(
+              'Une fois téléchargées, les questions restent disponibles hors ligne.',
+              style: context.theme.typography.body.xs.copyWith(color: context.theme.colors.mutedForeground),
             ),
           ),
-        ),
+        ],
       ),
-  ];
+    ];
+  }
 
   /// Only report a successful selection once all chapters and questions are saved.
   Future<void> selectGrade(Grade grade) async {
@@ -106,5 +129,132 @@ class _GradePickerPageState extends ConsumerState<GradePickerPage> {
         failed = grade;
       });
     }
+  }
+}
+
+/// A grade, drawn as a comic panel. The current grade wears a yellow sticker.
+class _GradeCard extends StatelessWidget {
+  /// The grade.
+  final Grade grade;
+
+  /// Whether it is the current grade.
+  final bool current;
+
+  /// Whether its questions are being downloaded.
+  final bool downloading;
+
+  /// Whether the last download failed.
+  final bool failed;
+
+  /// Selects the grade, or `null` while another grade is being downloaded.
+  final VoidCallback? onPress;
+
+  /// Creates a new grade card instance.
+  const _GradeCard({
+    required this.grade,
+    required this.current,
+    required this.downloading,
+    required this.failed,
+    required this.onPress,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    AppPalette palette = context.palette;
+    TextStyle small = context.theme.typography.body.xs.copyWith(color: context.theme.colors.mutedForeground, fontWeight: FontWeight.w700);
+    BorderRadius radius = BorderRadius.circular(16);
+    return Semantics(
+      button: true,
+      selected: current,
+      child: FTappable(
+        onPress: onPress,
+        builder: (context, states, child) => Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: context.theme.colors.card,
+                  shape: RoundedRectangleBorder(side: palette.side, borderRadius: radius),
+                  shadows: palette.shadow(states.contains(FTappableVariant.pressed) ? 1 : (current ? 5 : 3)),
+                ),
+              ),
+            ),
+            child!,
+            if (current)
+              Positioned(
+                top: -10,
+                right: -6,
+                child: Transform.rotate(
+                  angle: 0.09,
+                  child: DecoratedBox(
+                    decoration: ShapeDecoration(
+                      color: AppPalette.sun,
+                      shape: RoundedRectangleBorder(
+                        side: const BorderSide(color: AppPalette.ink, width: 2),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      shadows: const [BoxShadow(color: AppPalette.ink, offset: Offset(2, 2))],
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 4,
+                        children: [
+                          const Icon(FLucideIcons.check, size: 14, color: AppPalette.ink),
+                          Text(
+                            'Ma classe',
+                            style: small.copyWith(color: AppPalette.ink, fontWeight: FontWeight.w900, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.vertical(top: radius.topLeft),
+              child: DecoratedBox(
+                position: DecorationPosition.foreground,
+                decoration: BoxDecoration(border: Border(bottom: palette.side)),
+                child: GradeWidget(grade: grade, height: 96),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 2,
+                children: [
+                  Text(grade.name, style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w900, height: 1.25)),
+                  if (downloading)
+                    Row(
+                      spacing: 6,
+                      children: [
+                        const FCircularProgress(style: .delta(iconStyle: .delta(size: 14))),
+                        Flexible(child: Text('Téléchargement…', style: small)),
+                      ],
+                    )
+                  else if (failed) ...[
+                    Text('Téléchargement impossible. Vérifie ta connexion.', style: small.copyWith(color: palette.wrong)),
+                    Text(
+                      'Réessayer',
+                      style: small.copyWith(color: context.theme.colors.foreground, fontWeight: FontWeight.w900, decoration: TextDecoration.underline),
+                    ),
+                  ] else
+                    Text('${grade.chapterCount} chapitres', style: small),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

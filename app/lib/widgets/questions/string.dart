@@ -2,6 +2,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -76,7 +77,7 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
         style: displayFeedback
             ? .delta(
                 contentTextStyle: .delta([
-                  .all(.delta(color: widget.answer.isCorrect ? Colors.teal : context.theme.colors.error)),
+                  .all(.delta(color: widget.answer.isCorrect ? context.palette.right : context.palette.wrong)),
                 ]),
               )
             : const .context(),
@@ -102,7 +103,7 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
                     ),
                   ],
                 ),
-                style: TextStyle(color: context.theme.colors.error),
+                style: TextStyle(color: context.palette.wrong),
               )
             : null,
       ),

@@ -2,6 +2,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -54,7 +55,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
                 prefix: answer.object.contains(i) ? const Icon(FLucideIcons.check) : null,
                 onPress: () => _updateAnswer(i),
                 child: Flexible(
-                  child: QuestionTextWidget(text: questionContext.parsedChoices[i], textAlign: TextAlign.center),
+                  child: QuestionTextWidget(text: questionContext.parsedChoices[i], textAlign: TextAlign.center, textColor: answer.object.contains(i) ? AppPalette.ink : null),
                 ),
               ),
           ],
@@ -72,7 +73,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
                     style: answer.object.contains(i) || questionContext.targetChoices.contains(i)
                         ? .delta(
                             decoration: .delta([
-                              .all(.shapeDelta(color: questionContext.targetChoices.contains(i) ? Colors.teal : context.theme.colors.error)),
+                              .all(.shapeDelta(color: questionContext.targetChoices.contains(i) ? context.palette.right : context.palette.wrong)),
                             ]),
                           )
                         : const .context(),
@@ -80,7 +81,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
                   enabled: false,
                   title: QuestionTextWidget(
                     text: questionContext.parsedChoices[i],
-                    textColor: answer.object.contains(i) || questionContext.targetChoices.contains(i) ? (questionContext.targetChoices.contains(i) ? Colors.teal : context.theme.colors.error) : null,
+                    textColor: answer.object.contains(i) || questionContext.targetChoices.contains(i) ? (questionContext.targetChoices.contains(i) ? context.palette.right : context.palette.wrong) : null,
                   ),
                 )
               else

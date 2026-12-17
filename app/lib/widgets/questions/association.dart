@@ -2,6 +2,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -116,8 +117,8 @@ class AssociationQuestionWidget extends StatelessWidget {
               textColor: !displayFeedback
                   ? null
                   : value == selected
-                  ? Colors.teal
-                  : context.theme.colors.error,
+                  ? context.palette.right
+                  : context.palette.wrong,
               textAlign: TextAlign.end,
             ),
           ),
@@ -136,7 +137,8 @@ class AssociationQuestionWidget extends StatelessWidget {
       suffix: selected ? const Icon(FLucideIcons.undo2) : null,
       onPress: () => _toggleAnswer(i),
       child: Flexible(
-        child: QuestionTextWidget(text: questionContext.parsedAnswers[i], textAlign: TextAlign.center),
+        // Selected answers are yellow in both themes.
+        child: QuestionTextWidget(text: questionContext.parsedAnswers[i], textAlign: TextAlign.center, textColor: selected ? AppPalette.ink : null),
       ),
     );
     if (selected) {

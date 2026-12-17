@@ -25,8 +25,8 @@ class QuestionListSettings extends Equatable {
   /// Whether the questions are generated on the device, in any number.
   bool get isTraining => false;
 
-  /// The height of the settings sheet, if it should not take half of the screen.
-  double? get sheetHeight => null;
+  /// The height of the settings sheet, enough to show its titled sections and the start button.
+  double get sheetHeight => 460;
 
   @override
   List<Object?> get props => [count, chronometer];

@@ -48,12 +48,10 @@ Future<Uint8List> capture(WidgetTester tester, Shot shot, Demo demo) async {
   try {
     // Widget tests have no system emoji fallback. Keep the app's typeface and
     // supply the three score glyphs that a mobile OS would normally provide.
-    final colors = (shot.theme == 'dark' ? appThemes.dark : appThemes.light).colors;
-    FTypeface typeface = FTypeface.inherit(colors: colors, touch: true, fontFamilyFallback: const ['Noto Color Emoji']);
-    FThemeData theme = FThemeData(
-      colors: colors,
+    FThemeData theme = buildAppTheme(
+      shot.theme == 'dark' ? Brightness.dark : Brightness.light,
       touch: true,
-      typography: FTypography(display: typeface, body: typeface),
+      fontFamilyFallback: const ['Noto Color Emoji'],
     );
     GlobalKey boundary = GlobalKey();
     await tester.pumpWidget(
@@ -155,6 +153,6 @@ Future<void> _openScene(WidgetTester tester, Shot shot, Demo demo) async {
       await tap(find.text('Question 1'));
       expect(find.byWidgetPredicate((widget) => widget is QuestionTextWidget && widget.text == demo.questions.first.explanation), findsOneWidget);
     case Scene.score:
-      expect(find.textContaining('9 sur 10', findRichText: true), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('9 sur 10')), findsOneWidget);
   }
 }

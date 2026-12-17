@@ -61,7 +61,7 @@ class FluencyQuestionListSettings extends QuestionListSettings {
   bool get isTraining => true;
 
   @override
-  double get sheetHeight => 480;
+  double get sheetHeight => 560;
 
   @override
   List<Object?> get props => [...super.props, level];

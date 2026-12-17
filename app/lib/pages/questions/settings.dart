@@ -41,14 +41,13 @@ class QuestionListSettingsSheet extends StatefulWidget {
     required T settings,
     required int maxQuestionCount,
   }) {
-    double? height = settings.sheetHeight;
     return showFSheet<T>(
       context: context,
       side: FLayout.btt,
       mainAxisMaxRatio: null,
       useSafeArea: true,
       builder: (context) => DraggableScrollableSheet(
-        initialChildSize: height == null ? 0.5 : (height / MediaQuery.sizeOf(context).height).clamp(0.25, 1.0),
+        initialChildSize: (settings.sheetHeight / MediaQuery.sizeOf(context).height).clamp(0.25, 1.0),
         builder: (context, scrollController) => ScrollConfiguration(
           behavior: ScrollConfiguration.of(context).copyWith(
             dragDevices: {
@@ -84,7 +83,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
     children: [
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: kSeparatorSize,
+        spacing: kSeparatorSize * 2,
         children: widget.maxQuestionCount == 0
             ? [
                 const SheetTitle('Pas de questions disponibles'),
@@ -114,58 +113,69 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                     onChange: (level) => setState(() => settings = fluency.copyWith(level: level)),
                   ),
                 if (settings case MentalCalculationQuestionListSettings mental) ...[
-                  SelectMenuTile<Operation>(
-                    icon: FLucideIcons.calculator,
-                    title: const Text('Opérations'),
-                    options: Operation.values,
-                    label: (operation) => operation.label,
-                    optionIcon: (operation) => switch (operation) {
-                      Operation.plus => FLucideIcons.plus,
-                      Operation.minus => FLucideIcons.minus,
-                      Operation.multiply => FLucideIcons.x,
-                      Operation.divide => FLucideIcons.divide,
-                    },
-                    value: mental.operations,
-                    multiple: true,
-                    onChange: (operations) => setState(() => settings = mental.copyWith(operations: operations)),
+                  SheetSection(
+                    title: 'Opérations',
+                    child: _ToggleRow<Operation>(
+                      options: Operation.values,
+                      value: mental.operations,
+                      label: (operation) => operation.label,
+                      child: (operation) => Icon(switch (operation) {
+                        Operation.plus => FLucideIcons.plus,
+                        Operation.minus => FLucideIcons.minus,
+                        Operation.multiply => FLucideIcons.x,
+                        Operation.divide => FLucideIcons.divide,
+                      }),
+                      onChange: (operations) => setState(() => settings = mental.copyWith(operations: operations)),
+                    ),
                   ),
-                  SelectMenuTile<NumberSize>(
-                    icon: FLucideIcons.arrowUp10,
-                    title: const Text('Taille des nombres'),
-                    options: NumberSize.values,
-                    label: (size) => size.label,
-                    value: mental.numberSizes,
-                    multiple: true,
-                    onChange: (numberSizes) => setState(() => settings = mental.copyWith(numberSizes: numberSizes)),
+                  SheetSection(
+                    title: 'Taille des nombres',
+                    child: _ToggleRow<NumberSize>(
+                      options: NumberSize.values,
+                      value: mental.numberSizes,
+                      label: (size) => size.label,
+                      child: (size) => Text(size.short),
+                      onChange: (numberSizes) => setState(() => settings = mental.copyWith(numberSizes: numberSizes)),
+                    ),
                   ),
-                  SwitchTile(
-                    icon: FLucideIcons.minus,
-                    title: const Text('Nombres négatifs'),
-                    subtitle: const Text('Inclure des nombres et des résultats négatifs', maxLines: 2),
-                    value: mental.allowNegatives,
-                    onChange: (value) => setState(() => settings = mental.copyWith(allowNegatives: value)),
-                  ),
-                  SwitchTile(
-                    icon: FLucideIcons.decimalsArrowRight,
-                    title: const Text('Nombres décimaux'),
-                    subtitle: const Text('Inclure des calculs avec des dixièmes', maxLines: 2),
-                    value: mental.allowDecimals,
-                    onChange: (value) => setState(() => settings = mental.copyWith(allowDecimals: value)),
-                  ),
-                  SwitchTile(
-                    icon: FLucideIcons.parentheses,
-                    title: const Text('Calculs enchaînés'),
-                    subtitle: const Text('Un calcul en deux étapes toutes les cinq questions', maxLines: 2),
-                    value: mental.allowChains,
-                    onChange: (value) => setState(() => settings = mental.copyWith(allowChains: value)),
+                  FTileGroup(
+                    label: const Text('Difficulté'),
+                    children: [
+                      SwitchTile(
+                        icon: FLucideIcons.minus,
+                        title: const Text('Nombres négatifs'),
+                        subtitle: const Text('Des nombres et des résultats négatifs', maxLines: 2),
+                        value: mental.allowNegatives,
+                        onChange: (value) => setState(() => settings = mental.copyWith(allowNegatives: value)),
+                      ),
+                      SwitchTile(
+                        icon: FLucideIcons.decimalsArrowRight,
+                        title: const Text('Nombres décimaux'),
+                        subtitle: const Text('Des calculs avec des dixièmes', maxLines: 2),
+                        value: mental.allowDecimals,
+                        onChange: (value) => setState(() => settings = mental.copyWith(allowDecimals: value)),
+                      ),
+                      SwitchTile(
+                        icon: FLucideIcons.parentheses,
+                        title: const Text('Calculs enchaînés'),
+                        subtitle: const Text('Un calcul en deux étapes toutes les cinq questions', maxLines: 2),
+                        value: mental.allowChains,
+                        onChange: (value) => setState(() => settings = mental.copyWith(allowChains: value)),
+                      ),
+                    ],
                   ),
                 ],
-                SwitchTile(
-                  icon: FLucideIcons.clock,
-                  title: const Text('Chronomètre'),
-                  subtitle: const Text('Chronométrer la série de questions', maxLines: 2),
-                  value: settings.chronometer,
-                  onChange: (value) => setState(() => settings = settings.copyWith(chronometer: value)),
+                FTileGroup(
+                  label: const Text('Rythme'),
+                  children: [
+                    SwitchTile(
+                      icon: FLucideIcons.clock,
+                      title: const Text('Chronomètre'),
+                      subtitle: const Text('Mesurer la durée de la série', maxLines: 2),
+                      value: settings.chronometer,
+                      onChange: (value) => setState(() => settings = settings.copyWith(chronometer: value)),
+                    ),
+                  ],
                 ),
                 Padding(
                   padding: const EdgeInsets.only(top: kSeparatorSize),
@@ -256,24 +266,27 @@ class _QuestionCountTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => slider && max > 1
-      ? FTile(
-          title: const Text('Nombre de questions'),
-          prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
-          subtitle: FSlider(
-            control: .managedDiscrete(
-              initial: FSliderValue(max: (initial.clamp(1, max) - 1) / (max - 1)),
-              onChange: (value) => onChange?.call(countFromOffset(value.max)),
-            ),
-            tooltipBuilder: (_, value) => Text(countFromOffset(value).toString()),
-            marks: [
-              for (int count = 1; count <= max; count++)
-                FSliderMark(
-                  value: (count - 1) / (max - 1),
-                  tick: _showMark(count),
-                  label: _showMark(count) ? Text(count.toString()) : null,
+      ? FTileGroup(
+          label: const Text('Nombre de questions'),
+          children: [
+            FTile(
+              title: FSlider(
+                control: .managedDiscrete(
+                  initial: FSliderValue(max: (initial.clamp(1, max) - 1) / (max - 1)),
+                  onChange: (value) => onChange?.call(countFromOffset(value.max)),
                 ),
-            ],
-          ),
+                tooltipBuilder: (_, value) => Text(countFromOffset(value).toString()),
+                marks: [
+                  for (int count = 1; count <= max; count++)
+                    FSliderMark(
+                      value: (count - 1) / (max - 1),
+                      tick: _showMark(count),
+                      label: _showMark(count) ? Text(count.toString()) : null,
+                    ),
+                ],
+              ),
+            ),
+          ],
         )
       : FTextField(
           label: const Text('Nombre de questions'),
@@ -302,4 +315,60 @@ class _QuestionCountTile extends StatelessWidget {
   bool _showMark(int count) => count == 1 || count == max ~/ 2 || count == max;
 
   int countFromOffset(double offset) => ((max - 1) * offset).round() + 1;
+}
+
+/// A row of toggle buttons where several options can be selected. At least one option stays selected.
+class _ToggleRow<T> extends StatelessWidget {
+  /// The options, in display order.
+  final List<T> options;
+
+  /// The selected options.
+  final Set<T> value;
+
+  /// The name of an option, read by screen readers.
+  final String Function(T option) label;
+
+  /// The content of the button of an option.
+  final Widget Function(T option) child;
+
+  /// Triggered when the selection changes.
+  final ValueChanged<Set<T>> onChange;
+
+  /// Creates a new toggle row instance.
+  const _ToggleRow({
+    required this.options,
+    required this.value,
+    required this.label,
+    required this.child,
+    required this.onChange,
+  });
+
+  @override
+  Widget build(BuildContext context) => Row(
+    spacing: kSeparatorSize,
+    children: [
+      for (T option in options)
+        Expanded(
+          child: Semantics(
+            label: label(option),
+            toggled: value.contains(option),
+            excludeSemantics: true,
+            child: FButton(
+              variant: .outline,
+              selected: value.contains(option),
+              onPress: () {
+                Set<T> selection = {...value};
+                if (!selection.remove(option)) {
+                  selection.add(option);
+                }
+                if (selection.isNotEmpty) {
+                  onChange(selection);
+                }
+              },
+              child: child(option),
+            ),
+          ),
+        ),
+    ],
+  );
 }

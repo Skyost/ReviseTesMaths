@@ -2,6 +2,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -49,7 +50,7 @@ class YesNoQuestionWidget extends StatelessWidget {
                 onChange: (_) => onAnswerUpdated?.call(value),
               ),
               onPress: displayFeedback ? null : () => onAnswerUpdated?.call(value),
-              suffix: displayFeedback && value == questionContext.targetAnswer ? const Icon(FLucideIcons.check, color: Colors.teal, semanticLabel: 'Réponse attendue') : null,
+              suffix: displayFeedback && value == questionContext.targetAnswer ? Icon(FLucideIcons.check, color: context.palette.right, semanticLabel: 'Réponse attendue') : null,
             ),
         ],
       ),

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ import 'package:revise_tes_maths/model/score_tier.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
 import 'package:revise_tes_maths/pages/questions/answers_review.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/image_with_halftone_background.dart';
@@ -48,53 +51,29 @@ class EndOfQuestions extends ConsumerWidget {
       children: [
         ImageWithHalftoneBackground(
           asset: 'assets/images/checkmark.svg',
-          backgroundColor: tier.color.shade200,
+          backgroundColor: tier.color,
+          // On short screens, the illustration shrinks so that the buttons stay visible.
+          backgroundMaxWidth: math.min(300, MediaQuery.sizeOf(context).height * 0.3),
+          imageMaxWidth: math.min(170, MediaQuery.sizeOf(context).height * 0.17),
         ),
         Column(
           spacing: kSeparatorSize,
           children: [
-            Text.rich(
-              TextSpan(
-                children: [
-                  const TextSpan(
-                    text: 'Tu as obtenu ',
-                  ),
-                  TextSpan(
-                    text: '$_correctAnswers',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const TextSpan(
-                    text: ' sur ',
-                  ),
-                  TextSpan(
-                    text: '${answers.length}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  if (duration == null)
-                    const TextSpan(
-                      text: '.',
-                    )
-                  else ...[
-                    const TextSpan(
-                      text: ' en ',
-                    ),
-                    TextSpan(
-                      text: duration!.hms,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const TextSpan(
-                      text: '.',
-                    ),
-                  ],
-                ],
+            _Score(correct: _correctAnswers, total: answers.length, duration: duration),
+            // The appreciation is handwritten, like a teacher's note on a test.
+            Transform.rotate(
+              angle: -0.05,
+              child: Text(
+                tier.message,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: kHandwritingFontFamily,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 30,
+                  height: 1.2,
+                  color: context.palette.margin,
+                ),
               ),
-              textAlign: TextAlign.center,
             ),
             if (enableScores)
               Wrap(
@@ -112,36 +91,28 @@ class EndOfQuestions extends ConsumerWidget {
                     ),
                 ],
               ),
-            Text(
-              tier.message,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: tier.color,
-              ),
-            ),
           ],
         ),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: kSeparatorSize,
-          runSpacing: kSeparatorSize,
+        // The correction comes first when there is something to review.
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: kSeparatorSize * 1.5,
           children: [
-            IntrinsicWidth(
-              child: FButton(
-                prefix: const Icon(FLucideIcons.messageCircleWarning),
-                variant: .outline,
-                onPress: () => AnswersReview.show(context, questions, answers),
-                child: const Text('Voir la correction'),
-              ),
-            ),
-            IntrinsicWidth(
-              child: FButton(
-                prefix: const Icon(FLucideIcons.checkCheck),
-                onPress: onDone,
-                child: const Text('Terminer'),
-              ),
-            ),
+            for (bool review in _correctAnswers < answers.length ? [true, false] : [false, true])
+              if (review)
+                FButton(
+                  prefix: const Icon(FLucideIcons.messageCircleWarning),
+                  variant: _correctAnswers < answers.length ? .primary : .outline,
+                  onPress: () => AnswersReview.show(context, questions, answers),
+                  child: const Text('Voir la correction'),
+                )
+              else
+                FButton(
+                  prefix: const Icon(FLucideIcons.checkCheck),
+                  variant: _correctAnswers < answers.length ? .outline : .primary,
+                  onPress: onDone,
+                  child: const Text('Terminer'),
+                ),
           ],
         ),
       ],
@@ -153,4 +124,77 @@ class EndOfQuestions extends ConsumerWidget {
 
   /// Returns the correct answers count.
   int get _correctAnswers => answers.correctAnswers;
+}
+
+/// The result, written like the title of a comic, then the duration of the series.
+class _Score extends StatelessWidget {
+  /// The number of correct answers.
+  final int correct;
+
+  /// The number of questions.
+  final int total;
+
+  /// The duration of the series, if any.
+  final Duration? duration;
+
+  /// Creates a new score instance.
+  const _Score({
+    required this.correct,
+    required this.total,
+    required this.duration,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    String sentence = 'Tu as obtenu $correct sur $total${duration == null ? '' : ' en ${duration!.hms}'}.';
+    TextStyle display = TextStyle(fontFamily: kDisplayFontFamily, color: context.theme.colors.foreground, height: 1);
+    return Semantics(
+      label: sentence,
+      excludeSemantics: true,
+      child: Column(
+        spacing: kSeparatorSize,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            spacing: 6,
+            children: [
+              Stack(
+                children: [
+                  // The outline and the shadow are drawn under the yellow letters.
+                  Text(
+                    '$correct',
+                    style: display.copyWith(
+                      fontSize: 96,
+                      foreground: Paint()
+                        ..style = PaintingStyle.stroke
+                        ..strokeWidth = 8
+                        ..strokeJoin = StrokeJoin.round
+                        ..color = AppPalette.ink,
+                      shadows: const [Shadow(color: AppPalette.ink, offset: Offset(5, 5))],
+                    ),
+                  ),
+                  Text('$correct', style: display.copyWith(fontSize: 96, color: AppPalette.sun)),
+                ],
+              ),
+              Text('/$total', style: display.copyWith(fontSize: 36)),
+            ],
+          ),
+          if (duration != null)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 6,
+              children: [
+                Icon(FLucideIcons.timer, size: 18, color: context.theme.colors.mutedForeground),
+                Text(
+                  duration!.hms,
+                  style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w800, color: context.theme.colors.mutedForeground),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
 }
