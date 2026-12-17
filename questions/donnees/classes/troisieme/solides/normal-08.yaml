@@ -1,6 +1,9 @@
 category: normal
 type: choice
 text: Un solide est constitué d'un cylindre de rayon $4$ cm et de hauteur $9$ cm surmonté d'un cône de même base et de hauteur $6$ cm. Donner son volume exact en cm³.
+figure:
+  file: cylindre-cone.svg
+  description: 'Le solide est formé d''un cylindre de rayon 4 cm et de hauteur 9 cm, surmonté d''un cône de même base et de hauteur 6 cm.'
 choices:
   - $176\pi$
   - $240\pi$

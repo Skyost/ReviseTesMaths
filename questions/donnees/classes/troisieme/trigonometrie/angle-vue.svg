@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="388" height="319" viewBox="0 0 388 319">
+  <path d="M56.22 272.83 L362.22 272.83" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M336.72 272.83 L336.72 46.4" fill="none" stroke="#7c5a3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="336.72" cy="46.4" r="20.4" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+  <path d="M81.72 272.83 L81.72 245.63" fill="none" stroke="#be245d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="81.72" cy="240.53" r="5.1" fill="#fccbdf" stroke="#be245d" stroke-width="2"/>
+  <path d="M81.72 245.63 L336.72 245.63" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M81.72 245.63 L336.72 46.4" fill="none" stroke="#007c79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M81.72 245.63 L119.12 245.63 L119.11 244.59 L119.06 243.56 L118.99 242.53 L118.89 241.5 L118.76 240.48 L118.61 239.46 L118.42 238.44 L118.21 237.43 L117.97 236.42 L117.7 235.42 L117.41 234.43 L117.08 233.45 L116.73 232.48 L116.36 231.52 L115.95 230.57 L115.52 229.62 L115.07 228.7 L114.59 227.78 L114.08 226.88 L113.55 225.99 L113 225.12 L112.42 224.27 L111.82 223.43 L111.19 222.6 Z" fill="#fccbdf" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M119.12 245.63 L119.11 244.59 L119.06 243.56 L118.99 242.53 L118.89 241.5 L118.76 240.48 L118.61 239.46 L118.42 238.44 L118.21 237.43 L117.97 236.42 L117.7 235.42 L117.41 234.43 L117.08 233.45 L116.73 232.48 L116.36 231.52 L115.95 230.57 L115.52 229.62 L115.07 228.7 L114.59 227.78 L114.08 226.88 L113.55 225.99 L113 225.12 L112.42 224.27 L111.82 223.43 L111.19 222.6" fill="none" stroke="#be245d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="134.76" y="235.32" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#be245d">38°</text>
+  <text x="209.22" y="291.03" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#007c79">15 m</text>
+  <text x="74.72" y="264.13" text-anchor="end" font-family="sans-serif" font-size="14" fill="#007c79">1,60 m</text>
+</svg>

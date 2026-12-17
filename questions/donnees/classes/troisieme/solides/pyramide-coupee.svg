@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="406" height="342" viewBox="0 0 406 342">
+  <path d="M26 296 L107 242 L287 242" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M107 242 L156.5 26" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M156.5 26 L156.5 269" fill="none" stroke="#007c79" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M104.3 134 L176.3 134 L208.7 112.4 L136.7 112.4 Z" fill="#e8f7f4" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 296 L206 296 L287 242" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 296 L156.5 26 L206 296" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M156.5 26 L287 242" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="156.5" cy="269" r="3.8" fill="#007c79" stroke="#ffffff" stroke-width="1"/>
+  <text x="116" y="314.2" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#007c79">10 cm</text>
+  <path d="M161.9 26 L337.4 26" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <path d="M192.5 123.2 L337.4 123.2" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <path d="M161.9 269 L337.4 269" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <path d="M308.6 26 L308.6 123.2" fill="none" stroke="#007c79" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M333.8 26 L333.8 269" fill="none" stroke="#007c79" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="303.2" y="79.5" text-anchor="end" font-family="sans-serif" font-size="14" fill="#007c79">6 cm</text>
+  <text x="339.2" y="152.4" text-anchor="start" font-family="sans-serif" font-size="14" fill="#007c79">15 cm</text>
+</svg>

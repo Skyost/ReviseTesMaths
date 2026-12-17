@@ -1,6 +1,9 @@
 category: normal
 type: choice
 text: Une figure est formée d'un rectangle de $10$ cm sur $6$ cm et d'un demi-disque extérieur dont le diamètre est un côté de $6$ cm. Donner le périmètre exact de la figure en cm.
+figure:
+  file: rectangle-demi-disque.svg
+  description: 'La figure est formée d''un rectangle de 10 cm sur 6 cm. Sur le côté droit, de 6 cm, est accolé un demi-disque extérieur dont ce côté est le diamètre. Ce côté, en pointillés, ne fait pas partie du contour.'
 choices:
   - $26+3\pi$
   - $32+3\pi$

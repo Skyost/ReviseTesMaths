@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="338" height="204" viewBox="0 0 338 204">
+  <path d="M246 158 L26 158 L26 26 L246 26" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M246 158 L246 26" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M246 158 L251.18 157.8 L256.32 157.19 L261.41 156.18 L266.4 154.77 L271.26 152.98 L275.96 150.81 L280.48 148.27 L284.79 145.4 L288.86 142.19 L292.67 138.67 L296.19 134.86 L299.4 130.79 L302.27 126.48 L304.81 121.96 L306.98 117.26 L308.77 112.4 L310.18 107.41 L311.19 102.32 L311.8 97.18 L312 92 L311.8 86.82 L311.19 81.68 L310.18 76.59 L308.77 71.6 L306.98 66.74 L304.81 62.04 L302.27 57.52 L299.4 53.21 L296.19 49.14 L292.67 45.33 L288.86 41.81 L284.79 38.6 L280.48 35.73 L275.96 33.19 L271.26 31.02 L266.4 29.23 L261.41 27.82 L256.32 26.81 L251.18 26.2 L246 26" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="136" y="176.2" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#007c79">10 cm</text>
+  <text x="33" y="96.9" text-anchor="start" font-family="sans-serif" font-size="14" fill="#007c79">6 cm</text>
+</svg>

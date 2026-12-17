@@ -1,5 +1,8 @@
 category: normal
 type: input
 text: On coupe une pyramide de hauteur $15$ cm et de base carrée de côté $10$ cm par un plan parallèle à la base, à $6$ cm du sommet. Calculer l'aire de la section en cm².
+figure:
+  file: pyramide-coupee.svg
+  description: 'Une pyramide de hauteur 15 cm a pour base un carré de 10 cm de côté. Un plan parallèle à la base, situé à 6 cm du sommet, la coupe selon une section colorée.'
 answer: '16'
 explanation: 'La section est un carré, réduction de la base de rapport $\frac{6}{15} = 0{,}4$. Son côté mesure donc $10 \times 0{,}4 = 4$ cm, et son aire $4^2 = 16$ cm².'

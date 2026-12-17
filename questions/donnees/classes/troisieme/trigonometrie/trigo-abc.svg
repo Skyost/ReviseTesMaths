@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="319" height="260" viewBox="0 0 319 260">
+  <path d="M43.74 216.63 L77.34 216.63 L77.33 215.75 L77.29 214.87 L77.24 213.99 L77.16 213.12 L77.05 212.24 L76.93 211.37 L76.78 210.5 L76.6 209.64 L76.41 208.78 L76.19 207.93 L75.96 207.08 L75.69 206.24 L75.41 205.41 L75.11 204.59 L74.78 203.77 L74.43 202.96 L74.07 202.16 L73.68 201.37 L73.27 200.59 L72.84 199.83 L72.39 199.07 L71.92 198.33 L71.43 197.6 L70.92 196.88 Z" fill="#fccbdf" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77.34 216.63 L77.33 215.75 L77.29 214.87 L77.24 213.99 L77.16 213.12 L77.05 212.24 L76.93 211.37 L76.78 210.5 L76.6 209.64 L76.41 208.78 L76.19 207.93 L75.96 207.08 L75.69 206.24 L75.41 205.41 L75.11 204.59 L74.78 203.77 L74.43 202.96 L74.07 202.16 L73.68 201.37 L73.27 200.59 L72.84 199.83 L72.39 199.07 L71.92 198.33 L71.43 197.6 L70.92 196.88" fill="none" stroke="#be245d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96.24" y="208.79" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#be245d">36°</text>
+  <path d="M266.66 216.63 L266.66 206.55 L276.74 206.55" fill="none" stroke="#be245d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276.74 216.63 L43.74 216.63 L276.74 47.35 Z" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="284.02" y="231.75" text-anchor="start" font-family="sans-serif" font-size="16" fill="#1e293b">A</text>
+  <text x="35.28" y="227.76" text-anchor="end" font-family="sans-serif" font-size="16" fill="#1e293b">B</text>
+  <text x="281.84" y="39.6" text-anchor="start" font-family="sans-serif" font-size="16" fill="#1e293b">C</text>
+  <text x="156.12" y="126.13" text-anchor="end" font-family="sans-serif" font-size="14" fill="#007c79">12 cm</text>
+</svg>

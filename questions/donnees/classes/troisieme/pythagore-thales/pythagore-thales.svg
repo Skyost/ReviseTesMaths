@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="296" viewBox="0 0 352 296">
+  <path d="M53.52 245.48 L53.52 236.24 L44.28 236.24" fill="none" stroke="#be245d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44.28 245.48 L44.28 47.48 L308.28 245.48 Z" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44.28 113.48 L220.28 245.48" fill="none" stroke="#007c79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="37.08" y="260.8" text-anchor="end" font-family="sans-serif" font-size="16" fill="#1e293b">A</text>
+  <text x="39.29" y="39.6" text-anchor="end" font-family="sans-serif" font-size="16" fill="#1e293b">B</text>
+  <text x="316.71" y="256.77" text-anchor="start" font-family="sans-serif" font-size="16" fill="#1e293b">C</text>
+  <text x="35.28" y="119.08" text-anchor="end" font-family="sans-serif" font-size="16" fill="#1e293b">M</text>
+  <text x="220.28" y="267.28" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b">N</text>
+  <text x="51.28" y="85.38" text-anchor="start" font-family="sans-serif" font-size="14" fill="#007c79">3 cm</text>
+  <text x="51.28" y="184.38" text-anchor="start" font-family="sans-serif" font-size="14" fill="#007c79">6 cm</text>
+  <text x="176.28" y="237.08" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#007c79">12 cm</text>
+</svg>

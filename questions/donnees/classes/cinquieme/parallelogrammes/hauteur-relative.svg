@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="366" height="232" viewBox="0 0 366 232">
+  <path d="M175.42 182.09 L191 182.09" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M191 50.09 L191 182.09" fill="none" stroke="#007c79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M191 172.19 L181.1 172.19 L181.1 182.09" fill="none" stroke="#be245d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43.42 182.09 L191 50.09 L323 50.09 L175.42 182.09 Z" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="35.28" y="194.6" text-anchor="end" font-family="sans-serif" font-size="16" fill="#1e293b">A</text>
+  <text x="192.05" y="39.6" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b">B</text>
+  <text x="331.14" y="48.77" text-anchor="start" font-family="sans-serif" font-size="16" fill="#1e293b">C</text>
+  <text x="174.36" y="203.78" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b">D</text>
+  <text x="191" y="203.89" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b">H</text>
+  <text x="112.54" y="111.08" text-anchor="end" font-family="sans-serif" font-size="14" fill="#007c79">9 cm</text>
+  <text x="109.42" y="200.29" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#007c79">6 cm</text>
+</svg>

@@ -1,5 +1,8 @@
 category: normal
 type: input
 text: Le parallélogramme $ABCD$ a pour aire $36$ cm². On a $AB = 9$ cm et $AD = 6$ cm. Calculer la hauteur relative au côté $[AD]$ en cm.
+figure:
+  file: hauteur-relative.svg
+  description: 'Le parallélogramme ABCD a pour côtés AB = 9 cm et AD = 6 cm. La hauteur relative au côté [AD] est le segment [BH], où H est le pied de la perpendiculaire à (AD) passant par B. Le point H se trouve sur le prolongement de [AD], au-delà de D.'
 answer: '6'
 explanation: 'On choisit $[AD]$ comme base. Comme $\text{aire} = \text{base} \times \text{hauteur}$, la hauteur relative à $[AD]$ vaut $36 \div 6 = 6$ cm.'

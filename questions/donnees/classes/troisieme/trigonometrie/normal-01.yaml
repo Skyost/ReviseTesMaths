@@ -1,5 +1,8 @@
 category: normal
 type: input
 text: Soit $ABC$ un triangle rectangle en $A$ tel que $BC = 12$ cm et $\widehat{ABC} = 36^\circ$. Calculer $AC$ en cm. Arrondir au dixième.
+figure:
+  file: trigo-abc.svg
+  description: 'Le triangle ABC est rectangle en A. L''hypoténuse [BC] mesure 12 cm et l''angle ABC mesure 36°.'
 answer: 7,1
 explanation: 'Dans le triangle $ABC$ rectangle en $A$ : $\sin(\widehat{ABC}) = \frac{AC}{BC}$, soit $\sin(36^\circ) = \frac{AC}{12}$. Donc $AC = 12 \times \sin(36^\circ) \approx 7{,}1$ cm.'

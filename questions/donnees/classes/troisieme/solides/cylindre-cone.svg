@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="376" viewBox="0 0 252 376">
+  <path d="M26 326 A80 24 0 0 1 186 326" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M26 326 A80 24 0 0 0 186 326" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 326 L26 146" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M186 326 L186 146" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 146 A80 24 0 0 1 186 146" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M26 146 A80 24 0 0 0 186 146" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 146 L106 26 L186 146" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106 146 L106 26" fill="none" stroke="#007c79" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M106 326 L186 326" fill="none" stroke="#007c79" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <circle cx="106" cy="326" r="3.8" fill="#007c79" stroke="#ffffff" stroke-width="1"/>
+  <text x="146" y="317.6" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#007c79">4 cm</text>
+  <text x="194" y="240.9" text-anchor="start" font-family="sans-serif" font-size="14" fill="#007c79">9 cm</text>
+  <text x="113" y="90.9" text-anchor="start" font-family="sans-serif" font-size="14" fill="#007c79">6 cm</text>
+</svg>

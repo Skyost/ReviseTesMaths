@@ -1,5 +1,8 @@
 category: normal
 type: input
 text: Sur un sol horizontal, Inès se tient à $15$ m du pied d'un arbre vertical. Ses yeux sont à $1{,}60$ m du sol. Elle voit le sommet de l'arbre sous un angle de $38^\circ$ avec l'horizontale. Calculer la hauteur de l'arbre en m. Arrondir au dixième.
+figure:
+  file: angle-vue.svg
+  description: 'Inès se tient debout à 15 m du pied d''un arbre vertical, sur un sol horizontal. Ses yeux sont à 1,60 m du sol. La droite qui va de ses yeux au sommet de l''arbre fait un angle de 38° avec l''horizontale.'
 answer: 13,3
 explanation: 'La partie de l''arbre au-dessus des yeux est le côté opposé à l''angle de $38^\circ$, et la distance de $15$ m le côté adjacent : elle mesure $15 \times \tan(38^\circ)$ m. L''arbre mesure donc $15 \times \tan(38^\circ) + 1{,}6 \approx 13{,}3$ m.'

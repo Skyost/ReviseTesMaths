@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="236" viewBox="0 0 408 236">
+  <path d="M204.01 50.2 L204.01 170.2" fill="none" stroke="#007c79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M212.41 170.2 L212.41 161.8 L204.01 161.8" fill="none" stroke="#be245d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M204.01 50.2 L44.01 170.2 L364.01 170.2 Z" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M123.13 106.36 L127.45 112.12" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120.57 108.28 L124.89 114.04" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M280.57 112.12 L284.89 106.36" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M283.13 114.04 L287.45 108.28" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="204.01" y="39.6" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1e293b">A</text>
+  <text x="35.28" y="179.73" text-anchor="end" font-family="sans-serif" font-size="16" fill="#1e293b">B</text>
+  <text x="372.74" y="179.73" text-anchor="start" font-family="sans-serif" font-size="16" fill="#1e293b">C</text>
+  <text x="210.38" y="187.26" text-anchor="start" font-family="sans-serif" font-size="16" fill="#1e293b">H</text>
+  <text x="119.81" y="104.46" text-anchor="end" font-family="sans-serif" font-size="14" fill="#007c79">10 cm</text>
+  <text x="288.21" y="104.46" text-anchor="start" font-family="sans-serif" font-size="14" fill="#007c79">10 cm</text>
+  <text x="204.01" y="207.4" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#007c79">16 cm</text>
+</svg>

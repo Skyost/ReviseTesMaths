@@ -1,5 +1,8 @@
 category: normal
 type: input
 text: Un triangle $ABC$ est rectangle en $A$ avec $AB = 9$ cm et $AC = 12$ cm. Calculer la distance de $A$ à $(BC)$ en cm.
+figure:
+  file: distance-hypotenuse.svg
+  description: 'Le triangle ABC est rectangle en A, avec AB = 9 cm et AC = 12 cm. Le point H est le projeté orthogonal de A sur (BC).'
 answer: 7,2
 explanation: 'D''après le théorème de Pythagore : $BC = \sqrt{9^2 + 12^2} = \sqrt{225} = 15$ cm. L''aire vaut $\frac{9 \times 12}{2} = 54$ cm², et aussi $\frac{15 \times AH}{2}$. Donc $AH = \frac{108}{15} = 7{,}2$ cm.'

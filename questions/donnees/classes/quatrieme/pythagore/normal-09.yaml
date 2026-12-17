@@ -1,5 +1,8 @@
 category: normal
 type: input
 text: Un triangle isocèle a pour base $16$ cm et pour côtés égaux deux segments de $10$ cm. Calculer la hauteur relative à la base, en cm.
+figure:
+  file: hauteur-isocele.svg
+  description: 'Le triangle ABC est isocèle en A, avec AB = AC = 10 cm et BC = 16 cm. La hauteur [AH] est perpendiculaire à la base [BC] en son milieu H.'
 answer: '6'
 explanation: 'La hauteur relative à la base la coupe en son milieu : on obtient un triangle rectangle d''hypoténuse $10$ cm et de côté $8$ cm. D''après le théorème de Pythagore, la hauteur vaut $\sqrt{10^2 - 8^2} = \sqrt{36} = 6$ cm.'

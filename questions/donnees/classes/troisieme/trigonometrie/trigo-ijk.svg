@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="219" height="269" viewBox="0 0 219 269">
+  <path d="M42.86 221.88 L72.86 221.88 L72.84 220.75 L72.77 219.61 L72.67 218.49 L72.52 217.36 L72.33 216.24 L72.09 215.13 L71.82 214.03 L71.5 212.94 L71.14 211.87 L70.74 210.81 L70.3 209.76 L69.82 208.73 L69.31 207.72 L68.75 206.73 L68.16 205.76 L67.53 204.82 L66.87 203.9 L66.17 203 L65.44 202.13 L64.68 201.29 L63.89 200.48 L63.06 199.7 L62.21 198.96 L61.33 198.24 Z" fill="#fccbdf" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72.86 221.88 L72.84 220.75 L72.77 219.61 L72.67 218.49 L72.52 217.36 L72.33 216.24 L72.09 215.13 L71.82 214.03 L71.5 212.94 L71.14 211.87 L70.74 210.81 L70.3 209.76 L69.82 208.73 L69.31 207.72 L68.75 206.73 L68.16 205.76 L67.53 204.82 L66.87 203.9 L66.17 203 L65.44 202.13 L64.68 201.29 L63.89 200.48 L63.06 199.7 L62.21 198.96 L61.33 198.24" fill="none" stroke="#be245d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="88.7" y="209.82" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#be245d">52°</text>
+  <path d="M165.26 221.88 L165.26 209.28 L177.86 209.28" fill="none" stroke="#be245d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42.86 221.88 L177.86 221.88 L177.86 49.09 Z" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="35.28" y="236.21" text-anchor="end" font-family="sans-serif" font-size="16" fill="#1e293b">I</text>
+  <text x="183.4" y="240.25" text-anchor="start" font-family="sans-serif" font-size="16" fill="#1e293b">J</text>
+  <text x="181.14" y="39.6" text-anchor="start" font-family="sans-serif" font-size="16" fill="#1e293b">K</text>
+  <text x="110.36" y="240.08" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#007c79">4,5 cm</text>
+</svg>

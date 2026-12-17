@@ -1,5 +1,8 @@
 category: normal
 type: input
 text: Un arbre vertical est brisé à $3$ m du sol. Sa cime touche le sol horizontal à $4$ m du pied de l'arbre. Quelle était la hauteur de l'arbre en m avant qu'il ne se brise ?
+figure:
+  file: arbre-brise.svg
+  description: 'Un arbre vertical est brisé à 3 m du sol. Sa partie supérieure forme un segment qui relie le point de cassure au sol, à 4 m du pied de l''arbre.'
 answer: '8'
 explanation: 'La partie brisée est l''hypoténuse d''un triangle rectangle de côtés $3$ m et $4$ m. D''après le théorème de Pythagore, elle mesure $\sqrt{3^2 + 4^2} = \sqrt{25} = 5$ m. L''arbre mesurait donc $3 + 5 = 8$ m.'

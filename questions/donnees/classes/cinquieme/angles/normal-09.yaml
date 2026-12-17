@@ -1,6 +1,9 @@
 category: normal
 type: choice
 text: Dans un triangle $ABC$, on a $\widehat{ABC} = 48^\circ$ et $\widehat{ACB} = 67^\circ$. On trace par $A$ la parallèle à $(BC)$. Quelles mesures retrouve-t-on en $A$ par égalité des angles alternes-internes avec les deux angles donnés ?
+figure:
+  file: alternes-paralleles.svg
+  description: 'Le triangle ABC a pour base [BC], dessinée horizontalement. L''angle ABC mesure 48° et l''angle ACB mesure 67°. Une droite parallèle à (BC) passe par le sommet A.'
 choices:
   - $48^\circ$
   - $67^\circ$

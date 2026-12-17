@@ -1,5 +1,8 @@
 category: normal
 type: input
 text: Un bâton vertical de $1{,}5$ m projette une ombre de $2$ m. Au même instant, sur le même sol horizontal, l'ombre d'un arbre vertical mesure $12$ m. Les rayons du soleil sont supposés parallèles. Calculer la hauteur de l'arbre en m.
+figure:
+  file: ombres.svg
+  description: 'Un arbre vertical et un bâton vertical de 1,5 m sont plantés sur le même sol horizontal. Les rayons du soleil, parallèles, passent par le haut de chacun et atteignent le sol au même point. L''ombre du bâton mesure 2 m et celle de l''arbre 12 m.'
 answer: '9'
 explanation: 'Les rayons sont parallèles : d''après le théorème de Thalès, les hauteurs sont proportionnelles aux ombres. L''arbre mesure donc $\frac{1{,}5 \times 12}{2} = 9$ m.'
