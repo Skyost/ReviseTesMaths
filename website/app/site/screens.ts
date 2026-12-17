@@ -1,5 +1,5 @@
 /** The size of every screenshot, in pixels. */
-export const screenSize = { width: 1170, height: 2412 }
+export const screenSize = { width: 1170, height: 2532 }
 
 /**
  * Screenshots in navigation order. Each screen has two notes, displayed from top to bottom.
@@ -16,14 +16,14 @@ export const screens = [
       {
         title: 'Un niveau à la fois',
         text: 'Choisis ta classe pour télécharger tous ses chapitres.',
-        x: 76,
-        y: 24
+        x: 83,
+        y: 23
       },
       {
         title: 'Même hors ligne',
         text: 'Une fois les questions téléchargées, tu peux réviser sans connexion.',
-        x: 92,
-        y: 95
+        x: 91,
+        y: 73
       }
     ]
   },
@@ -31,19 +31,19 @@ export const screens = [
     image: '/images/screenshots/chapitres.webp',
     title: 'Les chapitres',
     icon: 'lucide:book-open',
-    alt: 'Accueil de seconde avec six chapitres à revoir dans la révision du jour et les pastilles de mémorisation.',
+    alt: 'Accueil de seconde avec sept jours de révision consécutifs et six chapitres à revoir aujourd’hui.',
     notes: [
       {
         title: 'Garde la flamme !',
         text: 'Elle indique combien de jours de suite tu as révisé.',
-        x: 74,
-        y: 3.7
+        x: 67,
+        y: 6.2
       },
       {
         title: 'Ta révision du jour',
-        text: 'Retrouve les chapitres à pastille rouge dans une seule série.',
-        x: 89,
-        y: 69
+        text: 'Retrouve les chapitres « À revoir » dans une seule série.',
+        x: 94,
+        y: 75
       }
     ]
   },
@@ -56,14 +56,14 @@ export const screens = [
       {
         title: 'Un graphique à lire',
         text: 'Touche la loupe pour agrandir la figure.',
-        x: 85,
-        y: 32.8
+        x: 89,
+        y: 30
       },
       {
         title: 'À toi de jouer !',
         text: 'Repère les points de la courbe situés sur l’axe des abscisses.',
-        x: 95,
-        y: 70.9
+        x: 90,
+        y: 66
       }
     ]
   },
@@ -76,14 +76,14 @@ export const screens = [
       {
         title: 'Bravo !',
         text: 'Tu as trouvé neuf bonnes réponses sur dix, en 2 minutes et 18 secondes.',
-        x: 80,
-        y: 73.3
+        x: 68,
+        y: 62
       },
       {
         title: 'Encore un effort !',
         text: 'Ouvre la correction pour voir ce qui t’a échappé.',
-        x: 55,
-        y: 89
+        x: 80,
+        y: 79
       }
     ]
   },
@@ -96,14 +96,14 @@ export const screens = [
       {
         title: 'Un doute ?',
         text: 'Ouvre une question pour retrouver l’énoncé et ta réponse.',
-        x: 93,
-        y: 31.7
+        x: 94,
+        y: 28
       },
       {
         title: 'Gare au facteur 2 !',
         text: 'Le double produit vaut 2 × 3x × 4 = 24x, et non 12x.',
-        x: 90,
-        y: 52.9
+        x: 94,
+        y: 71
       }
     ]
   },
@@ -116,14 +116,14 @@ export const screens = [
       {
         title: 'À toi de choisir',
         text: 'Règle le nombre de questions et les opérations à travailler.',
-        x: 51,
-        y: 23.4
+        x: 93,
+        y: 26
       },
       {
         title: 'Un défi de plus ?',
         text: 'Active les calculs enchaînés pour combiner plusieurs opérations.',
-        x: 85,
-        y: 77
+        x: 93,
+        y: 69
       }
     ]
   }

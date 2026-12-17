@@ -70,13 +70,14 @@ function curls(note: Note, index: number) {
             viewBox="0 0 208 100"
           >
             <path
-              d="M204 95C150 87 160 27 122 24C101 23 89 46 107 48C138 52 137 -14 58 5Q42 8 4 27M24 33 4 27 14 9"
+              d="M204 95C150 87 160 27 122 24C101 23 89 46 107 48C136 52 140 9 78 28Q32 42 4 27M15 46 4 27 26 22"
             />
           </svg>
           <svg
             v-else
             class="curve"
             viewBox="0 0 290 595"
+            preserveAspectRatio="none"
           >
             <path :d="arrow(note, index)" />
           </svg>
@@ -86,7 +87,7 @@ function curls(note: Note, index: number) {
           >
             <path
               v-if="curls(note, index)"
-              d="M71 11Q46 -9 3 35M17 33 3 35 6 21"
+              d="M71 24Q39 47 3 35M14 47 3 35 19 29"
             />
             <path
               v-else
@@ -217,6 +218,10 @@ function curls(note: Note, index: number) {
   .short {
     display: none;
   }
+
+  .curve {
+    height: 100%;
+  }
 }
 
 .notes {
@@ -334,7 +339,7 @@ function curls(note: Note, index: number) {
     }
 
     &:has(.curl) .flag {
-      top: -57%;
+      top: -28%;
     }
   }
 

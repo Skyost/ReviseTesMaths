@@ -44,7 +44,7 @@ import { screenSize } from '~/site/screens'
         <div class="phone">
           <img
             src="/images/screenshots/chapitres.webp"
-            alt="Accueil de Révise tes maths en cinquième avec les chapitres et les scores."
+            alt="Accueil de Révise tes maths en seconde avec les scores et la révision du jour."
             v-bind="screenSize"
             fetchpriority="high"
           >
@@ -117,7 +117,7 @@ strong {
 
 /* A phone drawn around the screenshot. */
 .phone {
-  width: 45.5%;
+  width: 43%;
   position: relative;
   transform: rotate(8deg);
   border-radius: 15% / 7.5%;
@@ -155,6 +155,8 @@ strong {
 
   img {
     width: 100%;
+    padding-top: 6%;
+    background: var(--paper);
     border-radius: 10% / 4.85%;
   }
 }

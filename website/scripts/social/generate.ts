@@ -1,24 +1,43 @@
 /**
- * Draws the sharing images of `public/images/social/` with the current number of questions.
- *
- * Each image starts from a background of this folder, which holds everything but the
- * two lines under the title. Run `pnpm social` after adding or removing questions.
+ * Draws the sharing images of `public/images/social/` with the current home screen
+ * and question count. Run `pnpm social` when either changes.
  */
 import { readFileSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 import { bank } from '../../data/bank'
 
-/** The sharing images, with their size and the top of the text under the title. */
+/** The size, text position and phone screen width in each background. */
 const images = [
-  { name: 'open-graph', width: 1200, height: 630, top: 399 },
-  { name: 'x', width: 1200, height: 600, top: 384 }
+  { name: 'open-graph', width: 1200, height: 630, top: 399, screen: 222 },
+  { name: 'x', width: 1200, height: 600, top: 384, screen: 214 }
 ]
 
-/** The text and highlight drawn over each background, in the colors of the website. */
+const home = readFileSync(new URL('../../public/images/screenshots/chapitres.webp', import.meta.url)).toString('base64')
+
+/** Fit the home screen inside the illustrated phone and highlight the subtitle. */
 const style = `
   @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=block');
   body { margin: 0; }
   img { display: block; }
+  .phone {
+    position: absolute;
+    left: 875px;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(8deg);
+    aspect-ratio: 222 / 456;
+    border-radius: 10% / 5%;
+    background: #fffcf4 url(data:image/webp;base64,${home}) center 13px / 100% auto no-repeat;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    left: 48%;
+    top: 1%;
+    width: 4%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #101013;
+  }
   p {
     position: absolute;
     z-index: 0;
@@ -50,6 +69,7 @@ for (const image of images) {
   await page.setContent(`
     <style>${style}</style>
     <img src="data:image/png;base64,${background}" alt="">
+    <div class="phone" style="width: ${image.screen}px"></div>
     <p style="top: ${image.top}px">${bank.questions} questions corrigées<br><mark>du collège au lycée</mark></p>
   `)
   await page.evaluate(() => document.fonts.ready)

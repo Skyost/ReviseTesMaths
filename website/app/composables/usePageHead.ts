@@ -31,7 +31,7 @@ export function usePageHead(options: PageHead = {}) {
   const route = useRoute()
   const canonical = computed(() => new URL(route.path.endsWith('/') ? route.path : route.path + '/', site.url).href)
   const pageTitle = title ? `${title} | ${site.name}` : `${site.name} !`
-  const imageAlt = `Révise tes maths ! ${questions} questions corrigées du collège au lycée. Un téléphone affiche les chapitres de cinquième.`
+  const imageAlt = `Révise tes maths ! ${questions} questions corrigées du collège au lycée. Un téléphone affiche la révision du jour en seconde.`
 
   useHead({
     link: [{ rel: 'canonical', href: canonical }],
