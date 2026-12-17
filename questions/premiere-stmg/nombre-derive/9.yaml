@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Une fonction affine a pour expression $f(x)= {{randint(2, 9)}} x-3$. Calculer son taux de variation entre $0$ et $2$.
-answer: '{{mustaches[0]}}'
-explanation: Le taux de variation d'une fonction affine entre deux réels distincts est constant. Il est égal à son coefficient directeur, ici ${{mustaches[0]}}$.
+variables:
+  a: randint(2, 9)
+text: Une fonction affine a pour expression $f(x)= {{a}} x-3$. Calculer son taux de variation entre $0$ et $2$.
+answer: '{{a}}'
+explanation: Le taux de variation d'une fonction affine entre deux réels distincts est constant. Il est égal à son coefficient directeur, ici ${{a}}$.

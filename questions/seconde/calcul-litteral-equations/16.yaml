@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Donner la valeur interdite de l'expression $\frac{2x+1}{x- {{randint(2, 9)}} }$.
-answer: '{{mustaches[0]}}'
-explanation: Le dénominateur s'annule lorsque $x-{{mustaches[0]}} = 0$, soit pour $x = {{mustaches[0]}}$. C'est la seule valeur interdite.
+variables:
+  a: randint(2, 9)
+text: Donner la valeur interdite de l'expression $\frac{2x+1}{x- {{a}} }$.
+answer: '{{a}}'
+explanation: Le dénominateur s'annule lorsque $x-{{a}} = 0$, soit pour $x = {{a}}$. C'est la seule valeur interdite.

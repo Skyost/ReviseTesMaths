@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Déterminer la valeur pour laquelle $x- {{randint(2, 9)}}$ s'annule.
-answer: '{{mustaches[0]}}'
-explanation: Il suffit de résoudre l'équation $x-{{mustaches[0]}} = 0$. En ajoutant ${{mustaches[0]}}$ aux deux membres, on obtient $x = {{mustaches[0]}}$.
+variables:
+  a: randint(2, 9)
+text: Déterminer la valeur pour laquelle $x- {{a}}$ s'annule.
+answer: '{{a}}'
+explanation: Il suffit de résoudre l'équation $x-{{a}} = 0$. En ajoutant ${{a}}$ aux deux membres, on obtient $x = {{a}}$.

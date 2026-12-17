@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
@@ -9,9 +8,7 @@ import 'package:revise_tes_maths/model/memorization_level/memorization_level.dar
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/fluency/question.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/fluency/settings.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/practice.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
@@ -24,7 +21,7 @@ import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/questions/end.dart';
 import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
-import 'package:vector_graphics_compiler/vector_graphics_compiler.dart' as vg;
+import 'package:revise_tes_maths_questions/compiler.dart';
 import 'package:yaml/yaml.dart';
 
 import 'campaign.dart';
@@ -34,28 +31,23 @@ class Demo {
   /// The available classes.
   late final List<Grade> grades = [
     for (final item in _metadata('../questions', 'grade.yaml'))
-      Grade(
-        id: item.id,
-        name: item.data['name'],
-        short: item.data['short'],
-        chapters: [for (final chapter in _metadata('../questions/${item.id}', 'chapter.yaml')) chapter.id],
-      ),
+      if (item.data['listed'] != false)
+        Grade(
+          id: item.id,
+          name: item.data['name'],
+          short: item.data['short'],
+          chapters: [for (final chapter in _metadata('../questions/${item.id}', 'chapter.yaml')) chapter.id],
+        ),
   ];
 
   /// The class selected on the home page.
   late final Grade grade = grades.singleWhere((grade) => grade.id == 'seconde');
 
   /// The chapters in course order.
-  late final List<Chapter> chapters = [
-    for (final item in _metadata('../questions/${grade.id}', 'chapter.yaml'))
-      Chapter(
-        gradeId: grade.id,
-        id: item.id,
-        name: item.data['name'],
-        iconCodePoint: item.data['icon'],
-        questions: const [],
-      ),
-  ];
+  late final List<Chapter> chapters = _chapters(grade.id);
+
+  /// The fluency levels.
+  late final List<Chapter> fluencyLevels = _chapters(kFluencyGradeId);
 
   /// The real exercises used for the screenshots.
   late final InputQuestionContext figure = ChapterQuestionContext(_question('troisieme/fonctions/29')) as InputQuestionContext;
@@ -64,13 +56,20 @@ class Demo {
   /// The result of a ten-question session with a single mistake.
   late final List<QuestionContext> questions = [
     _choice(),
-    for (FluencyQuestion question in generateFluencyQuestions(const FluencyQuestionListSettings(count: 9, level: FluencyLevel.seconde), random: Random(17))) question.toContext(),
+    ...generateFluencyQuestions(
+      [
+        for (File file in Directory('../questions/$kFluencyGradeId/seconde').listSync().whereType<File>().toList()..sort((a, b) => a.path.compareTo(b.path)))
+          if (path.basename(file.path) != 'chapter.yaml') _question(path.withoutExtension(path.relative(file.path, from: '../questions'))),
+      ],
+      count: 9,
+      random: Random(17),
+    ),
   ];
 
   /// The first answer is incorrect. All others use the expected result.
   late final List<Answer> answers = [
     const Answer<Set<int>>(object: {1}),
-    for (NumericQuestionContext context in questions.whereType<NumericQuestionContext>()) Answer<String>(object: context.formattedAnswer, isCorrect: true),
+    for (TypedAnswerContext context in questions.whereType<TypedAnswerContext>()) Answer<String>(object: context.expectedAnswer, isCorrect: true),
   ];
 
   /// Reads and sorts a collection of grade or chapter files.
@@ -86,41 +85,31 @@ class Demo {
     return items;
   }
 
-  /// Compiles just the figure required by a prompt, using the same codec as the app.
+  /// Reads the chapters of a grade in course order.
+  static List<Chapter> _chapters(String gradeId) => [
+    for (final item in _metadata('../questions/$gradeId', 'chapter.yaml'))
+      Chapter(
+        gradeId: gradeId,
+        id: item.id,
+        name: item.data['name'],
+        iconCodePoint: item.data['icon'],
+        description: item.data['description'],
+      ),
+  ];
+
+  /// Reads a question with the compiler of the question bank, figure included.
   static ChapterQuestion _question(String id) {
     File file = File('../questions/$id.yaml');
-    Map<String, dynamic> data = jsonDecode(jsonEncode(loadYaml(file.readAsStringSync())));
-    if (data['figure'] case Map<String, dynamic> figure) {
-      File svg = File(path.join(file.parent.path, figure['file']));
-      figure['data'] = base64Encode(
-        vg.encodeSvg(
-          xml: svg.readAsStringSync(),
-          debugName: svg.path,
-          warningsAsErrors: true,
-          enableMaskingOptimizer: false,
-          enableClippingOptimizer: false,
-          enableOverdrawOptimizer: false,
-        ),
-      );
-    }
-    YamlMap metadata = loadYaml(File(path.join(file.parent.path, 'chapter.yaml')).readAsStringSync());
-    Chapter chapter = Chapter(
-      gradeId: path.basename(file.parent.parent.path),
-      id: path.basename(file.parent.path),
-      name: metadata['name'],
-      iconCodePoint: metadata['icon'],
-      questions: [id],
-    );
-    return ChapterQuestion.fromJson(chapter, data)!;
+    return ChapterQuestion.fromJson(path.basename(file.parent.path), readQuestion(file))!;
   }
 
   /// Restores a fixed order after the normal random shuffle.
   static ChoiceQuestionContext _choice() {
     ChoiceQuestionContext context = ChapterQuestionContext(_question('seconde/calcul-litteral-equations/1')) as ChoiceQuestionContext;
     context.parsedChoices.setAll(0, context.question.choices);
-    context.targetChoices!
+    context.targetChoices
       ..clear()
-      ..addAll(context.question.answers!.map((index) => index - 1));
+      ..addAll(context.question.answers.map((index) => index - 1));
     return context;
   }
 
@@ -140,7 +129,8 @@ class Demo {
     overrides: [
       gradeListProvider.overrideWithBuild((_, _) => grades),
       currentGradeProvider.overrideWithBuild((_, _) => grade),
-      chapterListProvider.overrideWithBuild((_, _) => chapters),
+      chapterListProvider.overrideWith((_) => Stream.value(chapters)),
+      fluencyLevelListProvider.overrideWith((_) => Stream.value(fluencyLevels)),
       statsProvider.overrideWithBuild((_, _) => Stats(lastSynchronizationDate: DateTime(2026, 9, 14), lastRevisionDate: DateTime(2026, 9, 15))),
       autoRefreshCurrentGradeSettingsEntryProvider.overrideWithBuild((_, _) => false),
       showIntroSettingsEntryProvider.overrideWithBuild((_, _) => false),

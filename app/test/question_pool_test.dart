@@ -11,6 +11,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths_questions/template.dart';
 
 void main() {
   test('Each series draws from the entire chapter and balances the available categories', () {
@@ -34,74 +35,76 @@ void main() {
     expect(questions.skip(30).toList().prepare(count: 5), hasLength(5));
   });
 
-  test('French decimals, equivalent fractions and thousands separators work without access to the solution', () async {
+  test('French decimals, equivalent fractions and thousands separators work without access to the solution', () {
     final question = ChapterQuestionContext<String>(const InputQuestion(chapterId: 'test', text: 'Calculer.', answer: '0,75'));
     for (final value in ['0,75', ' 0.750 ', '3/4', '6 ÷ 8', '+0,75', '3 000/4000', '−3/−4']) {
-      expect(await question.verify(value), isTrue, reason: value);
+      expect(question.verify(value), isTrue, reason: value);
     }
     for (final value in ['', '0,075', '3/0', '1++', 'parsedAnswer', 'return parsedAnswer', '075', '0,25 + 0,5', '0.75000000000000001', '3/2/2', '1,5/2', '0,7 500', '0.7.5', '3 × 0,25']) {
-      expect(await question.verify(value), isFalse, reason: value);
+      expect(question.verify(value), isFalse, reason: value);
     }
     final large = ChapterQuestionContext<String>(const InputQuestion(chapterId: 'test', text: 'Calculer.', answer: '2030000'));
-    expect(await large.verify('2 030 000'), isTrue);
-    expect(await large.verify('2 03 0000'), isFalse);
+    expect(large.verify('2 030 000'), isTrue);
+    expect(large.verify('2 03 0000'), isFalse);
   });
 
   test('An exercise asking for decimal notation does not accept a copy of the fraction', () async {
     final database = QuestionDatabase(executor: NativeDatabase.memory());
     addTearDown(database.close);
     const question = InputQuestion(chapterId: 'test', text: r"Donner l'écriture décimale de $-\frac{1}{2}$.", answer: '-0,5', decimalOnly: true);
-    await database.updateQuestions([question]);
+    await database.replaceContent(questions: [question]);
     final saved = (await database.listQuestions()).single;
     expect(saved.toJson(), question.toJson());
     final context = ChapterQuestionContext<String>(saved);
-    expect(await context.verify('−0.50'), isTrue);
-    expect(await context.verify('−1/2'), isFalse);
-    expect(await context.verify('-1 ÷ 2'), isFalse);
-    expect(await context.verify('0,5'), isFalse);
+    expect(context.verify('−0.50'), isTrue);
+    expect(context.verify('−1/2'), isFalse);
+    expect(context.verify('-1 ÷ 2'), isFalse);
+    expect(context.verify('0,5'), isFalse);
   });
 
-  test('Templates reuse the same draws after shuffling and exclude previous values', () async {
+  test('Templates reuse the same draws after shuffling and exclude previous values', () {
     for (int i = 0; i < 20; i++) {
       final question = ChapterQuestionContext(
         const ChoiceQuestion(
           chapterId: 'test',
-          text: '{{randint(1,2)}} {{randint(1,2,mustaches)}}',
-          choices: ['{{mustaches[0]}}', '{{mustaches[1]}}', '0'],
+          template: QuestionTemplate(variables: {'a': 'randint(1, 2)', 'b': 'randint(1, 2, [a])'}),
+          text: '{{a}} {{b}}',
+          choices: ['{{a}}', '{{b}}', '0'],
           answers: {2},
-          explanation: 'Somme = {{mustaches[0] + mustaches[1]}}.',
+          explanation: 'Somme = {{a + b}}.',
         ),
       ) as ChoiceQuestionContext;
       final numbers = question.parsedText.split(' ');
       expect(numbers.toSet(), {'1', '2'});
       expect(question.explanation, 'Somme = 3.');
-      expect(await question.verify({question.parsedChoices.indexOf(numbers.last)}), isTrue);
-      expect(await question.verify({question.parsedChoices.indexOf(numbers.first)}), isFalse);
+      expect(question.verify({question.parsedChoices.indexOf(numbers.last)}), isTrue);
+      expect(question.verify({question.parsedChoices.indexOf(numbers.first)}), isFalse);
     }
   });
 
-  test('Calculated values use French decimal notation and remain numbers for later calculations', () async {
+  test('Calculated values use French decimal notation and remain numbers for later calculations', () {
     final question = ChapterQuestionContext(
       const InputQuestion(
         chapterId: 'test',
-        text: 'On obtient {{11/2}} puis {{mustaches[0]*2}}.',
-        answer: '{{mustaches[1]/2}}',
-        explanation: 'La moitié de {{mustaches[1]}} est {{mustaches[0]}}.',
+        template: QuestionTemplate(variables: {'a': '11 / 2', 'b': 'a * 2'}),
+        text: 'On obtient {{a}} puis {{b}}.',
+        answer: '{{b / 2}}',
+        explanation: 'La moitié de {{b}} est {{a}}.',
       ),
     ) as InputQuestionContext;
     expect(question.parsedText, 'On obtient 5,5 puis 11.');
     expect(question.parsedAnswer, '5,5');
     expect(question.explanation, 'La moitié de 11 est 5,5.');
-    expect(await question.verify('5,5'), isTrue);
-    expect(await question.verify('5.5'), isTrue);
-    expect(await question.verify('5'), isFalse);
+    expect(question.verify('5,5'), isTrue);
+    expect(question.verify('5.5'), isTrue);
+    expect(question.verify('5'), isFalse);
   });
 
   test('Explanations and gap choices survive local storage', () async {
     final database = QuestionDatabase(executor: NativeDatabase.memory());
     addTearDown(database.close);
     const question = ChoiceQuestion(chapterId: 'test', text: 'Un …', fillBlank: true, choices: ['cercle', 'disque'], answers: {1}, explanation: 'Tous les points sont à la même distance du centre.');
-    await database.updateQuestions([question]);
+    await database.replaceContent(questions: [question]);
     expect((await database.listQuestions()).single.toJson(), question.toJson());
   });
 
@@ -112,15 +115,17 @@ void main() {
       overrides: [questionDatabaseProvider.overrideWithValue(database)],
     );
     const sums = (chapterId: 'sums', category: QuestionCategory.quick);
-    final pool = questionPoolProvider((chapterId: sums.chapterId, category: sums.category, count: 1));
+    final pool = questionPoolProvider(sums);
     const first = InputQuestion(chapterId: 'sums', category: QuestionCategory.quick, text: '1 + 1', answer: '2');
     const second = ChoiceQuestion(chapterId: 'sums', category: QuestionCategory.quick, text: '3 + 2', choices: ['4', '5'], answers: {2});
-    await database.updateQuestions([
-      const InputQuestion(chapterId: 'other', category: QuestionCategory.quick, text: '3 - 1', answer: '2'),
-      const InputQuestion(chapterId: 'sums', text: '2 + 2', answer: '4'),
-      first,
-      second,
-    ]);
+    await database.replaceContent(
+      questions: [
+        const InputQuestion(chapterId: 'other', category: QuestionCategory.quick, text: '3 - 1', answer: '2'),
+        const InputQuestion(chapterId: 'sums', text: '2 + 2', answer: '4'),
+        first,
+        second,
+      ],
+    );
     final updated = Completer<ChapterQuestion>();
     container.listen(pool, (_, next) {
       final item = next.value?.singleOrNull;
@@ -128,11 +133,11 @@ void main() {
         updated.complete(item);
       }
     });
-    expect((await container.read(pool.future)).single.toJson(), first.toJson());
+    expect([for (final question in await container.read(pool.future)) question.toJson()], [first.toJson(), second.toJson()]);
     final count = container.listen(questionCountProvider(sums).future, (_, _) {});
     expect(await count.read(), 2);
 
-    await database.updateQuestions([second]);
+    await database.replaceContent(questions: [second]);
     expect((await updated.future).toJson(), second.toJson());
   });
 

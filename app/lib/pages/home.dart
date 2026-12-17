@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,8 +9,8 @@ import 'package:revise_tes_maths/model/memorization_level/memorization_level.dar
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/fluency/question.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/fluency/settings.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
@@ -159,16 +161,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               prefix: const Icon(FLucideIcons.zap),
               title: const Text('Automatismes'),
               suffix: const Icon(FLucideIcons.chevronRight),
-              onPress: isLoading
-                  ? null
-                  : () => startTraining(
-                      settings: FluencyQuestionListSettings(
-                        level: FluencyLevel.forGrade(ref.read(currentGradeProvider).value?.id),
-                      ),
-                      generate: (settings) => [
-                        for (FluencyQuestion question in generateFluencyQuestions(settings)) question.toContext(),
-                      ],
-                    ),
+              onPress: isLoading ? null : startFluency,
             ),
             FTile(
               prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
@@ -202,17 +195,33 @@ class _HomePageState extends ConsumerState<HomePage> {
     ];
   }
 
+  /// Starts a fluency series, at the level of the current grade by default.
+  Future<void> startFluency() async {
+    List<Chapter> levels = await ref.readOnce(fluencyLevelListProvider.future);
+    String? gradeId = ref.read(currentGradeProvider).value?.id;
+    await startTraining(
+      settings: FluencyQuestionListSettings(level: defaultFluencyLevel(levels, gradeId)?.id),
+      maxQuestionCount: levels.isEmpty ? 0 : 20,
+      generate: (settings) async => generateFluencyQuestions(
+        await ref.read(questionDatabaseProvider).listQuestions(chapterId: settings.level),
+        count: settings.count,
+      ),
+    );
+  }
+
   /// Configures and starts a general training series.
   Future<void> startTraining<T extends QuestionListSettings>({
     required T settings,
-    required List<QuestionContext> Function(T) generate,
+    int maxQuestionCount = 20,
+    required FutureOr<List<QuestionContext>> Function(T) generate,
   }) async {
     setState(() => isLoading = true);
     T? selected = await QuestionListSettingsSheet.configure<T>(
       context,
       settings: settings,
-      maxQuestionCount: 20,
+      maxQuestionCount: maxQuestionCount,
     );
+    List<QuestionContext>? questions = selected == null ? null : await generate(selected);
     if (!mounted) {
       return;
     }
@@ -222,7 +231,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         context,
         QuestionsPage.routeName,
         arguments: {
-          QuestionsPage.questionsArgument: generate(selected),
+          QuestionsPage.questionsArgument: questions,
           QuestionsPage.enableCounterArgument: selected.chronometer,
         },
       );

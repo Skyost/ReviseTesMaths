@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Sur $50$ personnes interrogées, ${{randint(5, 45)}}$ ont un chat. Donner la fréquence des personnes ayant un chat en %.
-answer: '{{2*mustaches[0]}}'
-explanation: On multiplie par $2$ l'effectif et l'effectif total pour ramener ce dernier à $100$. On obtient ${{2*mustaches[0]}}$ %.
+variables:
+  a: randint(5, 45)
+text: Sur $50$ personnes interrogées, ${{a}}$ ont un chat. Donner la fréquence des personnes ayant un chat en %.
+answer: '{{2*a}}'
+explanation: On multiplie par $2$ l'effectif et l'effectif total pour ramener ce dernier à $100$. On obtient ${{2*a}}$ %.

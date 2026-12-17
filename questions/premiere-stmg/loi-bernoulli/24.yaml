@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: On répète ${{randint(3, 9)}}$ fois une épreuve de Bernoulli de manière indépendante. Donner la taille de l'échantillon ainsi obtenu.
-answer: '{{mustaches[0]}}'
-explanation: Chaque épreuve fournit un résultat, $0$ ou $1$. Après ${{mustaches[0]}}$ répétitions, on obtient donc un échantillon de taille ${{mustaches[0]}}$.
+variables:
+  a: randint(3, 9)
+text: On répète ${{a}}$ fois une épreuve de Bernoulli de manière indépendante. Donner la taille de l'échantillon ainsi obtenu.
+answer: '{{a}}'
+explanation: Chaque épreuve fournit un résultat, $0$ ou $1$. Après ${{a}}$ répétitions, on obtient donc un échantillon de taille ${{a}}$.

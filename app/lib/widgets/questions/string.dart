@@ -2,15 +2,14 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/practice.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
-/// A widget to display a string question.
+/// A widget to display a question answered by typing a text or a number.
 class TextFieldQuestionWidget extends StatefulWidget {
   /// The question context.
-  final QuestionContext<String> questionContext;
+  final TypedAnswerContext questionContext;
 
   /// Triggered when the user answers the question.
   final Function(String)? onAnswerUpdated;
@@ -18,8 +17,8 @@ class TextFieldQuestionWidget extends StatefulWidget {
   /// The user answer.
   final Answer<String> answer;
 
-  /// The feedback to display.
-  final String? feedback;
+  /// Whether to display the feedback.
+  final bool displayFeedback;
 
   /// Creates a new input question widget.
   const TextFieldQuestionWidget({
@@ -27,7 +26,7 @@ class TextFieldQuestionWidget extends StatefulWidget {
     required this.questionContext,
     this.onAnswerUpdated,
     this.answer = const Answer<String>(object: ''),
-    this.feedback,
+    this.displayFeedback = false,
   });
 
   @override
@@ -40,10 +39,10 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
   late TextEditingController controller = TextEditingController(text: widget.answer.object);
 
   /// Whether a numerical result is required.
-  bool get isNumeric => widget.questionContext is NumericQuestionContext;
+  bool get isNumeric => widget.questionContext.decimalOnly;
 
   /// Whether to display the feedback.
-  bool get displayFeedback => widget.feedback != null;
+  bool get displayFeedback => widget.displayFeedback;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -95,7 +94,7 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     TextSpan(
-                      text: widget.feedback,
+                      text: widget.questionContext.expectedAnswer,
                     ),
                     const TextSpan(
                       text: '.',
@@ -129,68 +128,4 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
       selection: TextSelection.collapsed(offset: text.length),
     );
   }
-}
-
-/// A widget to display an input question.
-class InputQuestionWidget extends StatelessWidget {
-  /// The question context.
-  final InputQuestionContext questionContext;
-
-  /// Triggered when the user answers the question.
-  final Function(String)? onAnswerUpdated;
-
-  /// The user answer.
-  final Answer<String> answer;
-
-  /// Whether to display the feedback.
-  final bool displayFeedback;
-
-  /// Creates a new input question widget.
-  const InputQuestionWidget({
-    super.key,
-    required this.questionContext,
-    this.onAnswerUpdated,
-    this.answer = const Answer<String>(object: ''),
-    this.displayFeedback = false,
-  });
-
-  @override
-  Widget build(BuildContext context) => TextFieldQuestionWidget(
-    questionContext: questionContext,
-    onAnswerUpdated: onAnswerUpdated,
-    answer: answer,
-    feedback: displayFeedback ? questionContext.parsedAnswer : null,
-  );
-}
-
-/// A widget to display a numerical training question.
-class NumericQuestionWidget extends StatelessWidget {
-  /// The question context.
-  final NumericQuestionContext questionContext;
-
-  /// Triggered when the user answers the question.
-  final Function(String)? onAnswerUpdated;
-
-  /// The user answer.
-  final Answer<String> answer;
-
-  /// Whether to display the feedback.
-  final bool displayFeedback;
-
-  /// Creates a new numerical question widget.
-  const NumericQuestionWidget({
-    super.key,
-    required this.questionContext,
-    this.onAnswerUpdated,
-    this.answer = const Answer<String>(object: ''),
-    this.displayFeedback = false,
-  });
-
-  @override
-  Widget build(BuildContext context) => TextFieldQuestionWidget(
-    questionContext: questionContext,
-    onAnswerUpdated: onAnswerUpdated,
-    answer: answer,
-    feedback: displayFeedback ? questionContext.formattedAnswer : null,
-  );
 }

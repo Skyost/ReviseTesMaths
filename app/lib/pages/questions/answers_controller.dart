@@ -25,12 +25,11 @@ class AnswersController extends ChangeNotifier {
   }
 
   /// Verifies and adds an answer to the list.
-  Future<void> verifyAndAddAnswer(Answer answer, QuestionContext questionContext) async {
-    Answer correctedAnswer = answer.copyWith(
-      isCorrect: await questionContext.verify(answer.object),
-    );
-    addAnswer(correctedAnswer);
-  }
+  void verifyAndAddAnswer(Answer answer, QuestionContext questionContext) => addAnswer(
+    answer.copyWith(
+      isCorrect: questionContext.verify(answer.object),
+    ),
+  );
 
   /// Removes an answer from the list.
   void removeAnswer(Answer answer) {

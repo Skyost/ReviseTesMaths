@@ -1,11 +1,12 @@
-version: 2
 category: quick
 type: choice
-text: On a $\frac{MN}{BC} = \frac{1}{2}$ et $BC={{randint(4, 12)}}$ cm. Quelle expression donne $MN$ en cm ?
+variables:
+  a: randint(4, 12)
+text: On a $\frac{MN}{BC} = \frac{1}{2}$ et $BC={{a}}$ cm. Quelle expression donne $MN$ en cm ?
 choices:
-  - ${{mustaches[0]}}\div 2$
-  - ${{mustaches[0]}}\times 2$
-  - ${{mustaches[0]}}+2$
+  - ${{a}}\div 2$
+  - ${{a}}\times 2$
+  - ${{a}}+2$
 answers:
   - 1
-explanation: Le rapport vaut $\frac{1}{2}$. La longueur $MN$ est donc égale à la moitié de $BC$. Il faut diviser ${{mustaches[0]}}$ par $2$.
+explanation: Le rapport vaut $\frac{1}{2}$. La longueur $MN$ est donc égale à la moitié de $BC$. Il faut diviser ${{a}}$ par $2$.

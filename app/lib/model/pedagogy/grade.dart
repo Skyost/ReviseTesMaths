@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
@@ -78,31 +79,26 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
     return grade != null && await changeGrade(grade);
   }
 
-  /// Downloads and validates a complete grade before replacing the local copy.
+  /// Downloads and validates a complete grade, with the fluency exercises,
+  /// before replacing the local copy.
   /// Returns false if the user needs to retry or has since picked another grade.
   Future<bool> changeGrade(Grade grade) async {
     int request = ++_request;
     try {
       // The local list may predate the publication of some chapters.
-      GradeBundle bundle = GradeBundle.fromJson(await _download<Map<String, dynamic>>('/${grade.id}/bundle.json'));
-      if (grade.id != bundle.grade.id) {
-        throw const FormatException('Classe inattendue.');
-      }
+      var (bundle, fluency) = await (GradeBundle.download(grade.id), GradeBundle.download(kFluencyGradeId)).wait;
       File gradeFile = await Grade._getGradeFile();
-      File chapterListFile = await Chapter.getChapterListFile();
       if (!ref.mounted || request != _request) {
         return false;
       }
-      await ref.read(questionDatabaseProvider).updateQuestions(bundle.questions);
+      await ref
+          .read(questionDatabaseProvider)
+          .replaceContent(
+            chapters: [...bundle.chapters, ...fluency.chapters],
+            questions: [...bundle.questions, ...fluency.questions],
+          );
       gradeFile.writeAsStringSync(jsonEncode(bundle.grade));
-      chapterListFile.writeAsStringSync(jsonEncode(bundle.chapters));
-      // A new name or question count does not change the chapter URLs.
-      // Let the chapter list reload even when the grade itself is unchanged.
-      if (state.value == bundle.grade) {
-        ref.notifyListeners();
-      } else {
-        state = AsyncData(bundle.grade);
-      }
+      state = AsyncData(bundle.grade);
       await ref.read(statsProvider.notifier).onQuestionsSynchronized();
       return true;
     } catch (error, stackTrace) {
@@ -200,6 +196,15 @@ class GradeBundle {
   /// Creates a new grade bundle instance.
   const GradeBundle._(this.grade, this.chapters, this.questions);
 
+  /// Downloads a grade bundle.
+  static Future<GradeBundle> download(String gradeId) async {
+    GradeBundle bundle = GradeBundle.fromJson(await _download<Map<String, dynamic>>('/$gradeId/bundle.json'));
+    if (bundle.grade.id != gradeId) {
+      throw const FormatException('Classe inattendue.');
+    }
+    return bundle;
+  }
+
   /// Reads a grade bundle and checks its contents against the chapter and question URLs.
   factory GradeBundle.fromJson(Map<String, dynamic> json) {
     Grade grade = Grade.fromJson(json);
@@ -210,14 +215,14 @@ class GradeBundle {
       throw const FormatException('Liste de chapitres incomplète.');
     }
     for (Map<String, dynamic> data in content) {
-      Chapter chapter = Chapter.fromJson(grade, data);
+      Chapter chapter = Chapter.fromJson(grade.id, data);
       List items = data['content'];
       if (grade._chapters[chapters.length] != '/${grade.id}/${chapter.id}' || items.isEmpty || items.length != chapter.questionCount) {
         throw FormatException('Chapitre incomplet ou inattendu (${chapter.id}).');
       }
       chapters.add(chapter);
       for (Map<String, dynamic> item in items) {
-        ChapterQuestion? question = ChapterQuestion.fromJson(chapter, item);
+        ChapterQuestion? question = ChapterQuestion.fromJson(chapter.id, item);
         if (question != null) {
           questions.add(question);
         }

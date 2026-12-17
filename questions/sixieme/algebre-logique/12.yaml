@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Une boîte et une masse de ${{randint(2, 6)}}$ kg équilibrent une masse de ${{mustaches[0]+randint(2, 9)}}$ kg. Quelle est la masse de la boîte en kg ?
-answer: '{{mustaches[1]-mustaches[0]}}'
-explanation: On retire ${{mustaches[0]}}$ kg sur chacun des deux plateaux. Il reste la boîte d'un côté et ${{mustaches[1]}}-{{mustaches[0]}} = {{mustaches[1]-mustaches[0]}}$ kg de l'autre.
+variables:
+  a: randint(2, 6)
+  b: a+randint(2, 9)
+text: Une boîte et une masse de ${{a}}$ kg équilibrent une masse de ${{b}}$ kg. Quelle est la masse de la boîte en kg ?
+answer: '{{b-a}}'
+explanation: On retire ${{a}}$ kg sur chacun des deux plateaux. Il reste la boîte d'un côté et ${{b}}-{{a}} = {{b-a}}$ kg de l'autre.

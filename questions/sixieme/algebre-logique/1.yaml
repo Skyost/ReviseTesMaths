@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Quel nombre faut-il ajouter à ${{randint(3, 12)}}$ pour obtenir ${{mustaches[0]+randint(4, 9)}}$ ?
-answer: '{{mustaches[1]-mustaches[0]}}'
-explanation: On cherche l'écart entre ${{mustaches[0]}}$ et ${{mustaches[1]}}$. On calcule donc ${{mustaches[1]}}-{{mustaches[0]}} = {{mustaches[1]-mustaches[0]}}$.
+variables:
+  a: randint(3, 12)
+  b: a+randint(4, 9)
+text: Quel nombre faut-il ajouter à ${{a}}$ pour obtenir ${{b}}$ ?
+answer: '{{b-a}}'
+explanation: On cherche l'écart entre ${{a}}$ et ${{b}}$. On calcule donc ${{b}}-{{a}} = {{b-a}}$.

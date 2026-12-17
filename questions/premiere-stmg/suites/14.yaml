@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: On donne $u_0={{randint(1, 8)}}$ et, pour tout entier naturel $n$, $u_{n+1} = 2u_n+1$. Calculer $u_1$.
-answer: '{{2*mustaches[0]+1}}'
-explanation: On applique la relation de récurrence pour $n = 0$. On a $u_1 = 2u_0+1$, soit $u_1 = 2\times {{mustaches[0]}}+1 = {{2*mustaches[0]+1}}$.
+variables:
+  a: randint(1, 8)
+text: On donne $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1} = 2u_n+1$. Calculer $u_1$.
+answer: '{{2*a+1}}'
+explanation: On applique la relation de récurrence pour $n = 0$. On a $u_1 = 2u_0+1$, soit $u_1 = 2\times {{a}}+1 = {{2*a+1}}$.

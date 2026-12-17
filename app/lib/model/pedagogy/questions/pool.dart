@@ -16,7 +16,6 @@ final questionCountProvider = FutureProvider.autoDispose.family<int, QuestionCou
       (
         chapterId: params.chapterId,
         category: params.category,
-        count: null,
       ),
     ).future,
   );
@@ -24,16 +23,15 @@ final questionCountProvider = FutureProvider.autoDispose.family<int, QuestionCou
 });
 
 /// Allows to pass some parameters to the question pool provider.
-typedef QuestionPoolParams = ({String? chapterId, QuestionCategory? category, int? count});
+typedef QuestionPoolParams = ({String? chapterId, QuestionCategory? category});
 
-/// Watches the questions matching a chapter, category and limit.
+/// Watches the questions matching a chapter and a category.
 final questionPoolProvider = StreamProvider.autoDispose.family<List<ChapterQuestion>, QuestionPoolParams>((ref, params) {
   return ref
       .watch(questionDatabaseProvider)
       .watchQuestions(
         chapterId: params.chapterId,
         category: params.category,
-        limit: params.count,
       );
 });
 
@@ -49,6 +47,6 @@ extension QuestionsOfCategory on List<ChapterQuestion> {
     // Fill any shortage in one category with questions from the other.
     int quickCount = (size ~/ 2 + extra).clamp(max(0, size - normal.length), min(size, quick.length)).toInt();
     List<ChapterQuestion> questions = [...quick.take(quickCount), ...normal.take(size - quickCount)]..shuffle(random);
-    return [for (ChapterQuestion question in questions) ChapterQuestionContext(question)];
+    return [for (ChapterQuestion question in questions) ChapterQuestionContext(question, random: random)];
   }
 }

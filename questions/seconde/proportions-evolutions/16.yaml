@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Diminuer $300$ de ${{randint(5, 40)}}$ %.
-answer: '{{300-3*mustaches[0]}}'
-explanation: La baisse est de $\frac{ {{mustaches[0]}} }{100}\times 300 = {{3*mustaches[0]}}$. La nouvelle valeur vaut donc $300-{{3*mustaches[0]}} = {{300-3*mustaches[0]}}$.
+variables:
+  a: randint(5, 40)
+text: Diminuer $300$ de ${{a}}$ %.
+answer: '{{300-3*a}}'
+explanation: La baisse est de $\frac{ {{a}} }{100}\times 300 = {{3*a}}$. La nouvelle valeur vaut donc $300-{{3*a}} = {{300-3*a}}$.

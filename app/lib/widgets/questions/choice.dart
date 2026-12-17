@@ -61,18 +61,18 @@ class ChoiceQuestionWidget extends StatelessWidget {
         )
       else
         FTileGroup(
-          label: !displayFeedback && questionContext.targetChoices != null && !_single ? const Text('Plusieurs réponses attendues') : null,
+          label: !displayFeedback && !_single ? const Text('Plusieurs réponses attendues') : null,
           description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
           children: [
             for (int i = 0; i < questionContext.parsedChoices.length; i++)
-              if (displayFeedback && questionContext.targetChoices != null)
+              if (displayFeedback)
                 FTile(
                   suffix: FCheckbox(
-                    value: answer.object.contains(i) || questionContext.targetChoices!.contains(i),
-                    style: answer.object.contains(i) || questionContext.targetChoices!.contains(i)
+                    value: answer.object.contains(i) || questionContext.targetChoices.contains(i),
+                    style: answer.object.contains(i) || questionContext.targetChoices.contains(i)
                         ? .delta(
                             decoration: .delta([
-                              .all(.shapeDelta(color: questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error)),
+                              .all(.shapeDelta(color: questionContext.targetChoices.contains(i) ? Colors.teal : context.theme.colors.error)),
                             ]),
                           )
                         : const .context(),
@@ -80,7 +80,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
                   enabled: false,
                   title: QuestionTextWidget(
                     text: questionContext.parsedChoices[i],
-                    textColor: answer.object.contains(i) || questionContext.targetChoices!.contains(i) ? (questionContext.targetChoices!.contains(i) ? Colors.teal : context.theme.colors.error) : null,
+                    textColor: answer.object.contains(i) || questionContext.targetChoices.contains(i) ? (questionContext.targetChoices.contains(i) ? Colors.teal : context.theme.colors.error) : null,
                   ),
                 )
               else
@@ -102,7 +102,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
   );
 
   /// Whether selecting a choice replaces the previous answer.
-  bool get _single => questionContext.targetChoices?.length == 1;
+  bool get _single => questionContext.targetChoices.length == 1;
 
   /// Completes the prompt with the current choice, or the expected choice during the review.
   String get _prompt {
@@ -110,7 +110,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
     if (!questionContext.question.fillBlank) {
       return text;
     }
-    int? index = (displayFeedback ? questionContext.targetChoices : answer.object)?.singleOrNull;
+    int? index = (displayFeedback ? questionContext.targetChoices : answer.object).singleOrNull;
     if (index == null) {
       return text;
     }

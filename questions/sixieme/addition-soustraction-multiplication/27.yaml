@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer $25\times {{randint(2, 9)}}\times 4$.
-answer: '{{100*mustaches[0]}}'
-explanation: On peut changer l'ordre des facteurs. Ainsi, $25\times 4\times {{mustaches[0]}} = 100\times {{mustaches[0]}} = {{100*mustaches[0]}}$.
+variables:
+  a: randint(2, 9)
+text: Calculer $25\times {{a}}\times 4$.
+answer: '{{100*a}}'
+explanation: On peut changer l'ordre des facteurs. Ainsi, $25\times 4\times {{a}} = 100\times {{a}} = {{100*a}}$.

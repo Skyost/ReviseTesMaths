@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 12)'
+text: 'Complète la factorisation. ${{a}}x + {{a * b}} = {{a}}(x + ?)$'
+answer: '{{b}}'
+explanation: 'Le facteur commun est {{a}}. On divise le terme constant par {{a}}. ${{a * b}} \div {{a}} = {{b}}$.'

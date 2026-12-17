@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Une fonction du second degré a pour racines ${{randint(1, 6)}}$ et ${{mustaches[0]+2*randint(1, 5)}}$. Donner l'abscisse du sommet de sa parabole.
-answer: '{{(mustaches[0]+mustaches[1])/2}}'
-explanation: L'abscisse du sommet est la moyenne des deux racines. On obtient $\frac{ {{mustaches[0]}}+{{mustaches[1]}} }{2} = {{(mustaches[0]+mustaches[1])/2}}$.
+variables:
+  a: randint(1, 6)
+  b: a+2*randint(1, 5)
+text: Une fonction du second degré a pour racines ${{a}}$ et ${{b}}$. Donner l'abscisse du sommet de sa parabole.
+answer: '{{(a+b)/2}}'
+explanation: L'abscisse du sommet est la moyenne des deux racines. On obtient $\frac{ {{a}}+{{b}} }{2} = {{(a+b)/2}}$.

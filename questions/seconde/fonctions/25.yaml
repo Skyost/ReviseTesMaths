@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: On sait que $g$ est impaire et que $g(-{{randint(2, 9)}}) = {{randint(2, 15)}}$. Que vaut $g({{mustaches[0]}})$ ?
-answer: '{{-mustaches[1]}}'
-explanation: Comme $g$ est impaire, on a $g({{mustaches[0]}}) = -g(-{{mustaches[0]}}) = -{{mustaches[1]}}$.
+variables:
+  a: randint(2, 9)
+  b: randint(2, 15)
+text: On sait que $g$ est impaire et que $g(-{{a}}) = {{b}}$. Que vaut $g({{a}})$ ?
+answer: '{{-b}}'
+explanation: Comme $g$ est impaire, on a $g({{a}}) = -g(-{{a}}) = -{{b}}$.

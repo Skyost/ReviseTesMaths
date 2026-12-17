@@ -1,33 +1,12 @@
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as path;
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 
-/// The chapters provider.
-final chapterListProvider = AsyncNotifierProvider<ChapterListNotifier, List<Chapter>>(ChapterListNotifier.new);
-
-/// The chapters notifier.
-class ChapterListNotifier extends AsyncNotifier<List<Chapter>> {
-  @override
-  FutureOr<List<Chapter>> build() async {
-    Grade? grade = ref.watch(currentGradeProvider).value;
-    if (grade == null) {
-      return [];
-    }
-    File chapterListFile = await Chapter.getChapterListFile();
-    if (!chapterListFile.existsSync()) {
-      return [];
-    }
-    List jsonChapters = jsonDecode(chapterListFile.readAsStringSync());
-    return [
-      for (Map<String, dynamic> jsonChapter in jsonChapters) Chapter.fromJson(grade, jsonChapter),
-    ];
-  }
-}
+/// The chapters of the current grade, in course order.
+final chapterListProvider = StreamProvider<List<Chapter>>((ref) {
+  String? gradeId = ref.watch(currentGradeProvider.select((grade) => grade.value?.id));
+  return gradeId == null ? Stream.value(const []) : ref.watch(questionDatabaseProvider).watchChapters(gradeId);
+});
 
 /// Represents a chapter.
 class Chapter {
@@ -43,8 +22,11 @@ class Chapter {
   /// The icon of the chapter.
   final int iconCodePoint;
 
-  /// The questions of the chapter.
-  final List<String> _questions;
+  /// A short description of the chapter, if any.
+  final String? description;
+
+  /// The number of questions in this chapter.
+  final int questionCount;
 
   /// Creates a new chapter instance.
   const Chapter({
@@ -52,45 +34,25 @@ class Chapter {
     required this.id,
     required this.name,
     required this.iconCodePoint,
-    required this._questions,
+    this.description,
+    this.questionCount = 0,
   });
 
-  /// Creates a new grade instance.
-  Chapter.fromJson(Grade grade, Map<String, dynamic> json)
+  /// Reads a chapter of the given grade from the API.
+  Chapter.fromJson(String gradeId, Map<String, dynamic> json)
     : this(
-        gradeId: grade.id,
+        gradeId: gradeId,
         id: json['id'],
         name: json['name'],
         iconCodePoint: json['icon'],
-        questions: json['questions'].cast<String>(),
+        description: json['description'],
+        questionCount: (json['questions'] as List).length,
       );
 
-  /// Converts the grade to a JSON map.
-  Map<String, dynamic> toJson() => {
-    'gradeId': gradeId,
-    'id': id,
-    'name': name,
-    'icon': iconCodePoint,
-    'questions': _questions,
-  };
+  @override
+  int get hashCode => Object.hash(gradeId, id, name, iconCodePoint, description, questionCount);
 
   @override
-  int get hashCode => Object.hash(gradeId, id, name, iconCodePoint, _questions);
-
-  @override
-  bool operator ==(Object other) {
-    if (other is! Chapter) {
-      return super == other;
-    }
-    return identical(this, other) || (gradeId == other.gradeId && id == other.id && name == other.name && iconCodePoint == other.iconCodePoint && listEquals(_questions, other._questions));
-  }
-
-  /// Returns the number of questions in this chapter.
-  int get questionCount => _questions.length;
-
-  /// Returns the chapter list file.
-  static Future<File> getChapterListFile() async {
-    Directory directory = await Grade.getGradeDataFolder();
-    return File(path.join(directory.path, 'chapters.json'));
-  }
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is Chapter && gradeId == other.gradeId && id == other.id && name == other.name && iconCodePoint == other.iconCodePoint && description == other.description && questionCount == other.questionCount);
 }

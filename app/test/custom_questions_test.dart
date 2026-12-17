@@ -41,11 +41,11 @@ void main() {
       await database.addQuestion(deck, question);
     }
     List<CustomQuestion> read = await database.listQuestions(deck);
-    expect([for (CustomQuestion question in read) question.question.toCustomQuestionJson()], [for (ChapterQuestion question in written) question.toCustomQuestionJson()]);
+    expect([for (CustomQuestion question in read) question.question.toJson()], [for (ChapterQuestion question in written) question.toJson()]);
     expect(read.every((question) => question.question.chapterId == chapterId), isTrue);
 
     InputQuestionContext context = ChapterQuestionContext(read[1].question) as InputQuestionContext;
-    expect(await context.verify('0,5'), isTrue);
+    expect(context.verify('0,5'), isTrue);
     expect(read.map((question) => question.question).toList().prepare(count: 3), hasLength(3));
   });
 

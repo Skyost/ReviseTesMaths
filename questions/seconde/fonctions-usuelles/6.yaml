@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Donner l'image de $-{{randint(3, 12)}}$ par la fonction carré.
-answer: '{{mustaches[0]*mustaches[0]}}'
-explanation: On calcule $(-{{mustaches[0]}})^2 = (-{{mustaches[0]}})\times (-{{mustaches[0]}}) = {{mustaches[0]*mustaches[0]}}$. L'image est donc positive.
+variables:
+  a: randint(3, 12)
+text: Donner l'image de $-{{a}}$ par la fonction carré.
+answer: '{{a*a}}'
+explanation: On calcule $(-{{a}})^2 = (-{{a}})\times (-{{a}}) = {{a*a}}$. L'image est donc positive.

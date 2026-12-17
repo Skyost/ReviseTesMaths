@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer $5+{{randint(2, 8)}}\times 3$.
-answer: '{{5+mustaches[0]*3}}'
-explanation: On effectue d'abord ${{mustaches[0]}}\times 3 = {{mustaches[0]*3}}$. On obtient ensuite $5+{{mustaches[0]*3}} = {{5+mustaches[0]*3}}$.
+variables:
+  a: randint(2, 8)
+text: Calculer $5+{{a}}\times 3$.
+answer: '{{5+a*3}}'
+explanation: On effectue d'abord ${{a}}\times 3 = {{a*3}}$. On obtient ensuite $5+{{a*3}} = {{5+a*3}}$.

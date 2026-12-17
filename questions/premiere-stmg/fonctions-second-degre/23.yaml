@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Soit $g:x\mapsto 2x^2- {{randint(2, 9)}}$. Donner son minimum sur $\mathbb{R}$.
-answer: '{{0-mustaches[0]}}'
-explanation: Comme $2x^2\ge 0$, on a $2x^2-{{mustaches[0]}}\ge -{{mustaches[0]}}$. De plus, $g(0) = -{{mustaches[0]}}$. Le minimum de $g$ est donc $-{{mustaches[0]}}$.
+variables:
+  a: randint(2, 9)
+text: Soit $g:x\mapsto 2x^2- {{a}}$. Donner son minimum sur $\mathbb{R}$.
+answer: '{{0-a}}'
+explanation: Comme $2x^2\ge 0$, on a $2x^2-{{a}}\ge -{{a}}$. De plus, $g(0) = -{{a}}$. Le minimum de $g$ est donc $-{{a}}$.

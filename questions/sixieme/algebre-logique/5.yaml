@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: La moitié d'un nombre vaut ${{randint(5, 45)}}$. Retrouver ce nombre.
-answer: '{{mustaches[0]*2}}'
-explanation: Le nombre de départ est le double de sa moitié. Il vaut donc $2\times {{mustaches[0]}} = {{2*mustaches[0]}}$.
+variables:
+  a: randint(5, 45)
+text: La moitié d'un nombre vaut ${{a}}$. Retrouver ce nombre.
+answer: '{{a*2}}'
+explanation: Le nombre de départ est le double de sa moitié. Il vaut donc $2\times {{a}} = {{2*a}}$.

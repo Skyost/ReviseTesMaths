@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
@@ -31,7 +29,7 @@ class CustomQuestionTable extends Table {
   IntColumn get deckId => integer()();
 
   /// The question, stored in the same JSON format as the downloaded questions.
-  TextColumn get data => text().map(_JsonMapTypeConverter())();
+  TextColumn get data => text().map(const JsonMapConverter())();
 
   /// The creation date, used to keep the order chosen by the student.
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
@@ -115,13 +113,13 @@ class CustomQuestionDatabase extends _$CustomQuestionDatabase {
   Future<int> addQuestion(int deckId, ChapterQuestion question) => into(customQuestionTable).insert(
     CustomQuestionTableCompanion.insert(
       deckId: deckId,
-      data: question.toCustomQuestionJson(),
+      data: question.toJson(),
     ),
   );
 
   /// Replaces the content of a question.
   Future<void> updateQuestion(int id, ChapterQuestion question) => (update(customQuestionTable)..where((entry) => entry.id.equals(id))).write(
-    CustomQuestionTableCompanion(data: Value(question.toCustomQuestionJson())),
+    CustomQuestionTableCompanion(data: Value(question.toJson())),
   );
 
   /// Deletes a question.
@@ -134,15 +132,6 @@ final customQuestionDatabaseProvider = Provider<CustomQuestionDatabase>((ref) {
   ref.onDispose(storage.close);
   return storage;
 });
-
-/// Allows to use JSON maps with Drift.
-class _JsonMapTypeConverter extends TypeConverter<Map<String, dynamic>, String> {
-  @override
-  Map<String, dynamic> fromSql(String fromDb) => jsonDecode(fromDb);
-
-  @override
-  String toSql(Map<String, dynamic> value) => jsonEncode(value);
-}
 
 /// Contains some useful methods from the generated [DriftCustomQuestion] class.
 extension _ReviseTesMaths on DriftCustomQuestion {

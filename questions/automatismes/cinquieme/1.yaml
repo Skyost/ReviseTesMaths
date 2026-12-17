@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 14)'
+  b: 'randint(3, 18)'
+text: 'Il fait −{{a}} °C. La température augmente de {{b}} °C. Quelle température en °C obtient-on ?'
+answer: '{{b - a}}'
+explanation: 'Une hausse correspond à une addition. $-{{a}} + {{b}} = {{b - a}}$.'

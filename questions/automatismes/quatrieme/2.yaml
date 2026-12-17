@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 12)'
+text: 'Calcule $\frac{ {{a}} }{ {{b}} } \times {{3 * b}}$.'
+answer: '{{3 * a}}'
+explanation: 'On simplifie par {{b}}. Il reste ${{a}} \times 3 = {{3 * a}}$.'

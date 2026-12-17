@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Quel nombre complète l'égalité ${{randint(3, 9)}}\times \dots = {{mustaches[0]*randint(4, 9)}}$ ?
-answer: '{{mustaches[1]/mustaches[0]}}'
-explanation: Le facteur manquant vaut ${{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$. On vérifie que ${{mustaches[0]}}\times {{mustaches[1]/mustaches[0]}} = {{mustaches[1]}}$.
+variables:
+  a: randint(3, 9)
+  b: a*randint(4, 9)
+text: Quel nombre complète l'égalité ${{a}}\times \dots = {{b}}$ ?
+answer: '{{b/a}}'
+explanation: Le facteur manquant vaut ${{b}}\div {{a}} = {{b/a}}$. On vérifie que ${{a}}\times {{b/a}} = {{b}}$.

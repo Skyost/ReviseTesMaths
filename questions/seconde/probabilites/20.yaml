@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Soit $A$ un événement de probabilité ${{randint(15, 85)}}$ %. Calculer la probabilité de son contraire en %.
-answer: '{{100-mustaches[0]}}'
-explanation: La somme des probabilités d'un événement et de son contraire vaut $100$ %. On calcule $100-{{mustaches[0]}} = {{100-mustaches[0]}}$.
+variables:
+  a: randint(15, 85)
+text: Soit $A$ un événement de probabilité ${{a}}$ %. Calculer la probabilité de son contraire en %.
+answer: '{{100-a}}'
+explanation: La somme des probabilités d'un événement et de son contraire vaut $100$ %. On calcule $100-{{a}} = {{100-a}}$.

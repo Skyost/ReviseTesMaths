@@ -44,11 +44,11 @@ Au premier démarrage, choisis une classe avec une connexion Internet. Une fois 
 | Le téléchargement et le stockage d’une classe | [Synchronisation](lib/model/pedagogy/grade.dart) · [Base de questions](lib/model/pedagogy/questions/database.dart) |
 | La composition d’une série et la vérification des réponses | [Tirage](lib/model/pedagogy/questions/pool.dart) · [Réponses](lib/model/pedagogy/questions/context.dart) |
 | L’affichage des énoncés, des figures et des corrections | [Composants](lib/widgets/questions/) · [Déroulement de la série](lib/pages/questions/) |
-| Les exercices générés sur l’appareil | [Calcul mental](lib/model/pedagogy/questions/mental_calculation/) · [Automatismes](lib/model/pedagogy/questions/fluency/) |
+| Le calcul mental et les automatismes | [Calcul mental](lib/model/pedagogy/questions/mental_calculation/) · [Automatismes](lib/model/pedagogy/questions/fluency.dart) |
 | Les séries écrites par l’élève | [Éditeur](lib/pages/custom_questions/) · [Données locales](lib/model/custom_questions/) |
 | Les pastilles, les scores et les notifications | [Mémorisation](lib/model/memorization_level/) · [Scores](lib/model/scores/) · [Rappels](lib/model/reminders/) |
 
-Les [questions des chapitres](../questions/README.md) viennent du dépôt. Le calcul mental et les automatismes sont générés en Dart. Pour ajouter un exercice de terminale aux automatismes, regarde par exemple [le générateur du lycée](lib/model/pedagogy/questions/fluency/high_school.dart).
+Les [questions des chapitres et les automatismes](../questions/README.md) viennent du dépôt et partagent le même format YAML. L’application évalue leurs données variables avec [le moteur du dépôt de questions](../questions/lib/template.dart). Seul le calcul mental est généré en Dart, à partir des opérations et des nombres choisis par l’élève.
 
 ## Vérifier une modification
 

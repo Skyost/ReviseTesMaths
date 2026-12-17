@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Un triangle de périmètre ${{randint(12, 40)}}$ cm est transformé par une symétrie centrale. Donner le périmètre de son symétrique en cm.
-answer: '{{mustaches[0]}}'
-explanation: Chacun des trois côtés conserve sa longueur. Leur somme est donc inchangée et vaut ${{mustaches[0]}}$ cm.
+variables:
+  a: randint(12, 40)
+text: Un triangle de périmètre ${{a}}$ cm est transformé par une symétrie centrale. Donner le périmètre de son symétrique en cm.
+answer: '{{a}}'
+explanation: Chacun des trois côtés conserve sa longueur. Leur somme est donc inchangée et vaut ${{a}}$ cm.

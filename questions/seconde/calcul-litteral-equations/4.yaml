@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Combien de solutions l'équation ${{randint(2,10)}}x = {{randint(1,10)}}$ possède-t-elle ?
+variables:
+  a: randint(2,10)
+  x: randint(1,10)
+text: Combien de solutions l'équation ${{a}}x = {{x}}$ possède-t-elle ?
 answer: 1
-explanation: Le coefficient de $x$ est non nul. En divisant les deux membres par ${{mustaches[0]}}$, on obtient l'unique solution $x = \frac{ {{mustaches[1]}} }{ {{mustaches[0]}} }$.
+explanation: Le coefficient de $x$ est non nul. En divisant les deux membres par ${{a}}$, on obtient l'unique solution $x = \frac{ {{x}} }{ {{a}} }$.

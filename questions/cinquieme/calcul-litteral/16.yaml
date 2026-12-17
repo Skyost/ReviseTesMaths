@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Calculer ${{randint(2, 6)}}(x+{{randint(1, 5)}})$ pour $x = {{randint(2, 9)}}$.
-answer: '{{mustaches[0]*(mustaches[2]+mustaches[1])}}'
-explanation: On remplace $x$ par ${{mustaches[2]}}$. On a ${{mustaches[0]}}\times ({{mustaches[2]}}+{{mustaches[1]}}) = {{mustaches[0]}}\times {{mustaches[2]+mustaches[1]}} = {{mustaches[0]*(mustaches[2]+mustaches[1])}}$.
+variables:
+  a: randint(2, 6)
+  b: randint(1, 5)
+  x: randint(2, 9)
+text: Calculer ${{a}}(x+{{b}})$ pour $x = {{x}}$.
+answer: '{{a*(x+b)}}'
+explanation: On remplace $x$ par ${{x}}$. On a ${{a}}\times ({{x}}+{{b}}) = {{a}}\times {{x+b}} = {{a*(x+b)}}$.

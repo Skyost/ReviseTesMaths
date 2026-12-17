@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Un triangle a pour base $12$ cm et pour hauteur correspondante ${{randint(2, 9)}}$ cm. Donner son aire en cm².
-answer: '{{6*mustaches[0]}}'
-explanation: On a $\mathcal{A} = 12\times {{mustaches[0]}}\div 2 = 6\times {{mustaches[0]}} = {{6*mustaches[0]}}$ cm².
+variables:
+  a: randint(2, 9)
+text: Un triangle a pour base $12$ cm et pour hauteur correspondante ${{a}}$ cm. Donner son aire en cm².
+answer: '{{6*a}}'
+explanation: On a $\mathcal{A} = 12\times {{a}}\div 2 = 6\times {{a}} = {{6*a}}$ cm².

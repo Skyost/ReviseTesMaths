@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Soit $g:x\mapsto -2x+5$. Calculer $g(-{{randint(1, 7)}})$.
-answer: '{{2*mustaches[0]+5}}'
-explanation: On calcule $g(-{{mustaches[0]}}) = -2\times (-{{mustaches[0]}})+5 = {{2*mustaches[0]}}+5 = {{2*mustaches[0]+5}}$.
+variables:
+  a: randint(1, 7)
+text: Soit $g:x\mapsto -2x+5$. Calculer $g(-{{a}})$.
+answer: '{{2*a+5}}'
+explanation: On calcule $g(-{{a}}) = -2\times (-{{a}})+5 = {{2*a}}+5 = {{2*a+5}}$.

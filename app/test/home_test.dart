@@ -31,14 +31,13 @@ void main() {
           id: degree,
           name: 'Fonctions polynômiales du $degree degré',
           iconCodePoint: 1,
-          questions: const [],
         ),
     ];
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           currentGradeProvider.overrideWithBuild((_, _) => grade),
-          chapterListProvider.overrideWithBuild((_, _) => chapters),
+          chapterListProvider.overrideWith((_) => Stream.value(chapters)),
           statsProvider.overrideWithBuild((_, _) => const Stats()),
           autoRefreshCurrentGradeSettingsEntryProvider.overrideWithBuild((_, _) => false),
           showIntroSettingsEntryProvider.overrideWithBuild((_, _) => false),

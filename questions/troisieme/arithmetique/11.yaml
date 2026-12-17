@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Quel est le reste de la division euclidienne de ${{randint(42, 48)}}$ par $10$ ?
-answer: '{{mustaches[0]-40}}'
-explanation: On a ${{mustaches[0]}} = 10\times 4+{{mustaches[0]-40}}$. Le reste de la division par $10$ est le chiffre des unités du dividende.
+variables:
+  a: randint(42, 48)
+text: Quel est le reste de la division euclidienne de ${{a}}$ par $10$ ?
+answer: '{{a-40}}'
+explanation: On a ${{a}} = 10\times 4+{{a-40}}$. Le reste de la division par $10$ est le chiffre des unités du dividende.

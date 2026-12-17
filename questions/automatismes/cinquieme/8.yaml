@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  m: 'randint(2, 8)'
+  h: 'randint(3, 12)'
+text: 'Un triangle a une base de {{2 * m}} cm et une hauteur associée de {{h}} cm. Quelle est son aire en cm² ?'
+answer: '{{m * h}}'
+explanation: 'On divise par deux le produit de la base par la hauteur. $\frac{ {{2 * m}} \times {{h}} }{2} = {{m * h}}$.'

@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Dans un échantillon de taille $100$, on compte ${{randint(10, 90)}}$ succès. Donner le nombre d'échecs.
-answer: '{{100-mustaches[0]}}'
-explanation: Chaque essai se termine par un succès ou par un échec. Il y a donc $100-{{mustaches[0]}} = {{100-mustaches[0]}}$ échecs.
+variables:
+  a: randint(10, 90)
+text: Dans un échantillon de taille $100$, on compte ${{a}}$ succès. Donner le nombre d'échecs.
+answer: '{{100-a}}'
+explanation: Chaque essai se termine par un succès ou par un échec. Il y a donc $100-{{a}} = {{100-a}}$ échecs.

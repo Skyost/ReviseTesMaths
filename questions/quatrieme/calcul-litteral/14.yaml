@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Pour $a = -{{randint(2, 6)}}$ et $b = {{randint(2, 9)}}$, calculer $ab+b$.
-answer: '{{mustaches[1]-mustaches[0]*mustaches[1]}}'
-explanation: On a $ab+b = (-{{mustaches[0]}})\times {{mustaches[1]}}+{{mustaches[1]}} = -{{mustaches[0]*mustaches[1]}}+{{mustaches[1]}} = {{mustaches[1]-mustaches[0]*mustaches[1]}}$.
+variables:
+  a: randint(2, 6)
+  b: randint(2, 9)
+text: Pour $a = -{{a}}$ et $b = {{b}}$, calculer $ab+b$.
+answer: '{{b-a*b}}'
+explanation: On a $ab+b = (-{{a}})\times {{b}}+{{b}} = -{{a*b}}+{{b}} = {{b-a*b}}$.

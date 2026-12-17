@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Soit $f:x\mapsto 2x+3$. Calculer son maximum sur $[0\,; {{randint(2, 9)}} ]$.
-answer: '{{2*mustaches[0]+3}}'
-explanation: Le coefficient directeur $2$ est positif. La fonction est donc croissante sur l'intervalle. Son maximum vaut $f({{mustaches[0]}}) = 2\times {{mustaches[0]}}+3 = {{2*mustaches[0]+3}}$.
+variables:
+  a: randint(2, 9)
+text: Soit $f:x\mapsto 2x+3$. Calculer son maximum sur $[0\,; {{a}} ]$.
+answer: '{{2*a+3}}'
+explanation: Le coefficient directeur $2$ est positif. La fonction est donc croissante sur l'intervalle. Son maximum vaut $f({{a}}) = 2\times {{a}}+3 = {{2*a+3}}$.

@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Dans un groupe de $100$ abonnés, ${{randint(12, 78)}}$ ont moins de $25$ ans. On choisit un abonné au hasard dans ce groupe. Donner la probabilité qu'il ait moins de $25$ ans en %.
-answer: '{{mustaches[0]}}'
-explanation: Le choix se fait au hasard parmi $100$ abonnés. Il y a ${{mustaches[0]}}$ cas favorables sur $100$ cas possibles. La probabilité cherchée vaut donc ${{mustaches[0]}}$ %.
+variables:
+  a: randint(12, 78)
+text: Dans un groupe de $100$ abonnés, ${{a}}$ ont moins de $25$ ans. On choisit un abonné au hasard dans ce groupe. Donner la probabilité qu'il ait moins de $25$ ans en %.
+answer: '{{a}}'
+explanation: Le choix se fait au hasard parmi $100$ abonnés. Il y a ${{a}}$ cas favorables sur $100$ cas possibles. La probabilité cherchée vaut donc ${{a}}$ %.

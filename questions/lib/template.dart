@@ -1,0 +1,329 @@
+/// Evaluates the variable data of a question, shared by the compiler and the app.
+library;
+
+import 'dart:math';
+
+import 'package:scriny/scriny.dart';
+
+/// Reports a template that cannot be evaluated.
+class QuestionTemplateException implements Exception {
+  /// The reason, including the faulty expression.
+  final String message;
+
+  /// Creates a new question template exception instance.
+  const QuestionTemplateException(this.message);
+
+  @override
+  String toString() => 'QuestionTemplateException: $message';
+}
+
+/// The variables of a question and the conditions they must satisfy.
+///
+/// Variables are evaluated in order, so each one can use the previous ones.
+/// The draw starts over until every condition holds.
+class QuestionTemplate {
+  /// The maximum number of draws before giving up on the conditions.
+  static const int kMaximumAttempts = 1000;
+
+  /// Matches a value to insert, such as `{{a + 1}}`.
+  static final RegExp mustache = RegExp(r'{{(.*?)}}');
+
+  /// A template without variable data.
+  static const QuestionTemplate empty = QuestionTemplate();
+
+  /// The variable names and their expressions, in evaluation order.
+  /// A value that is not a string is used as is.
+  final Map<String, Object?> variables;
+
+  /// Boolean expressions that every draw must satisfy.
+  final List<String> conditions;
+
+  /// Creates a new question template instance.
+  const QuestionTemplate({
+    this.variables = const {},
+    this.conditions = const [],
+  });
+
+  /// Reads the `variables` and `conditions` fields of a question.
+  factory QuestionTemplate.fromJson(Map json) {
+    Object? variables = json['variables'];
+    Object? conditions = json['conditions'];
+    if ((variables != null && variables is! Map) ||
+        (conditions != null && conditions is! List)) {
+      throw const QuestionTemplateException(
+        'Expected a map of variables and a list of conditions.',
+      );
+    }
+    return QuestionTemplate(
+      variables: {
+        for (MapEntry entry in (variables as Map? ?? const {}).entries)
+          entry.key.toString(): entry.value,
+      },
+      conditions: [
+        for (Object? condition in conditions as List? ?? const [])
+          condition.toString(),
+      ],
+    );
+  }
+
+  /// Converts the template to the fields of a question.
+  Map<String, Object> toJson() => {
+    if (variables.isNotEmpty) 'variables': variables,
+    if (conditions.isNotEmpty) 'conditions': conditions,
+  };
+
+  /// Whether the question has no variable data.
+  bool get isEmpty => variables.isEmpty && conditions.isEmpty;
+
+  /// Whether a text contains values to insert.
+  static bool hasMustaches(String text) => mustache.hasMatch(text);
+
+  /// Draws a value for each variable.
+  QuestionDraw draw({Random? random}) {
+    random ??= Random();
+    for (int attempt = 0; attempt < kMaximumAttempts; attempt++) {
+      QuestionDraw draw = QuestionDraw._(random);
+      for (MapEntry<String, Object?> variable in variables.entries) {
+        Object? value = variable.value;
+        draw._set(variable.key, value is String ? draw.evaluate(value) : value);
+      }
+      if (conditions.every((condition) => draw.evaluate(condition) == true)) {
+        return draw;
+      }
+    }
+    throw QuestionTemplateException(
+      'No draw satisfies the conditions ${conditions.join(', ')}.',
+    );
+  }
+}
+
+/// The values drawn for one presentation of a question.
+class QuestionDraw {
+  /// The evaluation context, with the functions and the variables of this draw.
+  final EvaluationContext _context;
+
+  /// Creates a new question draw instance.
+  QuestionDraw._(Random random)
+    : _context = EvaluationContext(
+        functions: [
+          ...EvaluationContext.defaultFunctions,
+          _RandomInteger(random),
+          _Choice(random),
+          _Shuffle(random),
+          const _Sort(),
+          const _Join(),
+        ],
+      );
+
+  /// Creates a draw without variables, for questions with fixed data.
+  factory QuestionDraw.fixed({Random? random}) =>
+      QuestionDraw._(random ?? Random());
+
+  /// Returns the value of a variable.
+  Object? operator [](String name) => _context.getIdentifierValue(name);
+
+  /// Evaluates an [expression] with the values of this draw.
+  Object? evaluate(String expression) {
+    try {
+      return normalize(
+        ScrinyParser.parseExpression(expression).evaluate(_context),
+      );
+    } on QuestionTemplateException {
+      rethrow;
+    } catch (exception) {
+      throw QuestionTemplateException(
+        'Cannot evaluate "$expression" ($exception).',
+      );
+    }
+  }
+
+  /// Replaces each value to insert in a [text]. Inside a formula, decimals use `{,}` so that
+  /// LaTeX does not add the space that follows a punctuation comma.
+  String render(String text) =>
+      text.replaceAllMapped(QuestionTemplate.mustache, (match) {
+        bool inFormula = _countFormulaDelimiters(text.substring(0, match.start))
+            .isOdd;
+        return format(evaluate(match.group(1)!), inFormula: inFormula);
+      });
+
+  /// Sets a variable.
+  void _set(String name, Object? value) {
+    try {
+      _context.setIdentifierValue(name, normalize(value));
+    } on ArgumentError catch (error) {
+      throw QuestionTemplateException(
+        'Invalid variable $name (${error.message}).',
+      );
+    }
+  }
+
+  /// Rounds the binary representation error of decimals, so that `0.1 + 0.2` gives `0.3`,
+  /// and converts whole numbers to integers.
+  static Object? normalize(Object? value) {
+    if (value is double && value.isFinite) {
+      double rounded = double.parse(value.toStringAsFixed(10));
+      return rounded == rounded.truncateToDouble() && rounded.abs() < 1e15
+          ? rounded.toInt()
+          : rounded;
+    }
+    if (value is List) {
+      return [for (Object? item in value) normalize(item)];
+    }
+    return value;
+  }
+
+  /// Formats a value for the student, with a decimal comma.
+  static String format(Object? value, {bool inFormula = false}) {
+    value = normalize(value);
+    if (value is double && value.isFinite) {
+      String digits = value
+          .toStringAsFixed(10)
+          .replaceFirst(RegExp(r'\.?0+$'), '');
+      return digits.replaceFirst('.', inFormula ? '{,}' : ',');
+    }
+    if (value is List) {
+      return value
+          .map((item) => format(item, inFormula: inFormula))
+          .join(' ; ');
+    }
+    return value.toString();
+  }
+
+  /// Counts the unescaped `$` signs of a [text].
+  static int _countFormulaDelimiters(String text) =>
+      RegExp(r'(?<!\\)\$').allMatches(text).length;
+}
+
+/// A function that draws values with the random generator of the draw.
+abstract class _RandomFunction extends EvaluableFunction {
+  /// The random generator of the draw.
+  final Random random;
+
+  /// Creates a new random function instance.
+  const _RandomFunction(this.random, {required super.identifier});
+}
+
+/// `randint(min, max)` draws an integer between both bounds, inclusive.
+/// `randint(min, max, [a, b])` also excludes the given values.
+class _RandomInteger extends _RandomFunction {
+  /// Creates a new random integer function instance.
+  const _RandomInteger(super.random) : super(identifier: 'randint');
+
+  @override
+  int get minimumArguments => 2;
+
+  @override
+  int get maximumArguments => 3;
+
+  @override
+  int run(List<Object?> arguments) {
+    if (arguments[0] is! int ||
+        arguments[1] is! int ||
+        (arguments.length == 3 && arguments[2] is! List)) {
+      throw ArgumentError('randint expects two integers and an optional list.');
+    }
+    int min = arguments[0] as int;
+    int max = arguments[1] as int;
+    List<int> skipped = arguments.length == 3
+        ? (arguments[2] as List)
+              .whereType<int>()
+              .where((n) => n >= min && n <= max)
+              .toSet()
+              .toList()
+        : <int>[];
+    skipped.sort();
+    int count = max - min + 1 - skipped.length;
+    if (count <= 0) {
+      throw ArgumentError('randint($min, $max) has no value left to draw.');
+    }
+    // Draw once from the remaining values, then skip the excluded integers in order.
+    int value = min + random.nextInt(count);
+    for (int n in skipped) {
+      if (value < n) {
+        break;
+      }
+      value++;
+    }
+    return value;
+  }
+}
+
+/// `choice(list)` returns a random element of a list.
+class _Choice extends _RandomFunction {
+  /// Creates a new choice function instance.
+  const _Choice(super.random) : super(identifier: 'choice');
+
+  @override
+  int get minimumArguments => 1;
+
+  @override
+  int get maximumArguments => 1;
+
+  @override
+  Object? run(List<Object?> arguments) {
+    if (arguments.first case List list when list.isNotEmpty) {
+      return list[random.nextInt(list.length)];
+    }
+    throw ArgumentError('choice expects a nonempty list.');
+  }
+}
+
+/// `shuffle(list)` returns a shuffled copy of a list.
+class _Shuffle extends _RandomFunction {
+  /// Creates a new shuffle function instance.
+  const _Shuffle(super.random) : super(identifier: 'shuffle');
+
+  @override
+  int get minimumArguments => 1;
+
+  @override
+  int get maximumArguments => 1;
+
+  @override
+  List run(List<Object?> arguments) {
+    if (arguments.first case List list) {
+      return List.of(list)..shuffle(random);
+    }
+    throw ArgumentError('shuffle expects a list.');
+  }
+}
+
+/// `sort(list)` returns a sorted copy of a list of numbers.
+class _Sort extends EvaluableFunction {
+  /// Creates a new sort function instance.
+  const _Sort() : super(identifier: 'sort');
+
+  @override
+  int get minimumArguments => 1;
+
+  @override
+  int get maximumArguments => 1;
+
+  @override
+  List run(List<Object?> arguments) {
+    if (arguments.first case List list when list.every((item) => item is num)) {
+      return List<num>.of(list.cast<num>())..sort();
+    }
+    throw ArgumentError('sort expects a list of numbers.');
+  }
+}
+
+/// `join(list, separator)` writes the elements of a list, separated by a text.
+class _Join extends EvaluableFunction {
+  /// Creates a new join function instance.
+  const _Join() : super(identifier: 'join');
+
+  @override
+  int get minimumArguments => 2;
+
+  @override
+  int get maximumArguments => 2;
+
+  @override
+  String run(List<Object?> arguments) {
+    if (arguments case [List list, String separator]) {
+      return list.map(QuestionDraw.format).join(separator);
+    }
+    throw ArgumentError('join expects a list and a text.');
+  }
+}

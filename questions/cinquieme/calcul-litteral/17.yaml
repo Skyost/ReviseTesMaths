@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Calculer $a+{{randint(2, 4)}}b$ pour $a = {{randint(2, 9)}}$ et $b = {{randint(2, 9)}}$.
-answer: '{{mustaches[1]+mustaches[0]*mustaches[2]}}'
-explanation: On remplace chaque lettre par sa valeur. On obtient ${{mustaches[1]}}+{{mustaches[0]}}\times {{mustaches[2]}} = {{mustaches[1]}}+{{mustaches[0]*mustaches[2]}} = {{mustaches[1]+mustaches[0]*mustaches[2]}}$.
+variables:
+  a: randint(2, 4)
+  b: randint(2, 9)
+  c: randint(2, 9)
+text: Calculer $a+{{a}}b$ pour $a = {{b}}$ et $b = {{c}}$.
+answer: '{{b+a*c}}'
+explanation: On remplace chaque lettre par sa valeur. On obtient ${{b}}+{{a}}\times {{c}} = {{b}}+{{a*c}} = {{b+a*c}}$.

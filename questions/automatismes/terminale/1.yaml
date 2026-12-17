@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 12)'
+  c: 'randint(1, 9)'
+text: 'Quelle est la limite de $\frac{ {{a}}x^2 + {{b}} }{x^2 + {{c}}}$ lorsque $x$ tend vers $+\infty$ ?'
+answer: '{{a}}'
+explanation: 'On divise les deux polynômes par $x^2$. Les termes ${{b}}/x^2$ et ${{c}}/x^2$ tendent vers zéro. Il reste ${{a}}/1 = {{a}}$.'

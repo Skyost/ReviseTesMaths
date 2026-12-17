@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 15)'
+  b: 'randint(2, 18)'
+text: 'On donne $A(2;-{{a}})$ et $B(6;{{b}})$. Quelle est l’ordonnée du milieu de $[AB]$ ?'
+answer: '{{(b - a) / 2}}'
+explanation: 'On fait la moyenne des ordonnées. $\frac{-{{a}} + {{b}}}{2} = {{(b - a) / 2}}$.'

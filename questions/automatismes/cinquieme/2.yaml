@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 5)'
+  u: 'randint(2, 9)'
+  b: 'randint(6, 12)'
+text: '{{a}} cahiers identiques coûtent {{a * u}} €. Combien coûtent {{b}} cahiers en euros ?'
+answer: '{{b * u}}'
+explanation: 'Un cahier coûte ${{a * u}} \div {{a}} = {{u}}$ €. Les {{b}} cahiers coûtent ${{b}} \times {{u}} = {{b * u}}$ €.'

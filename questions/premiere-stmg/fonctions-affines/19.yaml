@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Pour quelle valeur de $x$ la fonction $x\mapsto {{randint(2, 9)}}x-{{mustaches[0]*randint(2, 9)}}$ s'annule-t-elle ?
-answer: '{{mustaches[1]/mustaches[0]}}'
-explanation: On résout ${{mustaches[0]}}x-{{mustaches[1]}} = 0$. On a ${{mustaches[0]}}x = {{mustaches[1]}}$, d'où $x = {{mustaches[1]/mustaches[0]}}$.
+variables:
+  a: randint(2, 9)
+  b: a*randint(2, 9)
+text: Pour quelle valeur de $x$ la fonction $x\mapsto {{a}}x-{{b}}$ s'annule-t-elle ?
+answer: '{{b/a}}'
+explanation: On résout ${{a}}x-{{b}} = 0$. On a ${{a}}x = {{b}}$, d'où $x = {{b/a}}$.

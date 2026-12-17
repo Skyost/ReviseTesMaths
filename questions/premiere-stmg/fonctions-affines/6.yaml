@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: On considère $f(x)=-3x+ {{randint(4, 12)}}$. Calculer $f(2)$.
-answer: '{{mustaches[0]-6}}'
-explanation: On a $f(2) = -3\times 2+{{mustaches[0]}} = -6+{{mustaches[0]}} = {{mustaches[0]-6}}$.
+variables:
+  a: randint(4, 12)
+text: On considère $f(x)=-3x+ {{a}}$. Calculer $f(2)$.
+answer: '{{a-6}}'
+explanation: On a $f(2) = -3\times 2+{{a}} = -6+{{a}} = {{a-6}}$.

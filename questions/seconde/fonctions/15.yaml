@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Soit $f:x\mapsto {{randint(2, 6)}}x-{{randint(1, 9)}}$. Quelle est l'ordonnée du point d'abscisse ${{randint(2, 9)}}$ de sa courbe ?
-answer: '{{mustaches[0]*mustaches[2]-mustaches[1]}}'
-explanation: L'ordonnée cherchée est l'image de ${{mustaches[2]}}$. On a $f({{mustaches[2]}}) = {{mustaches[0]}}\times {{mustaches[2]}}-{{mustaches[1]}} = {{mustaches[0]*mustaches[2]-mustaches[1]}}$.
+variables:
+  a: randint(2, 6)
+  b: randint(1, 9)
+  c: randint(2, 9)
+text: Soit $f:x\mapsto {{a}}x-{{b}}$. Quelle est l'ordonnée du point d'abscisse ${{c}}$ de sa courbe ?
+answer: '{{a*c-b}}'
+explanation: L'ordonnée cherchée est l'image de ${{c}}$. On a $f({{c}}) = {{a}}\times {{c}}-{{b}} = {{a*c-b}}$.

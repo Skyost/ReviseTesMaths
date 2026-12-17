@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Un cube a pour arête ${{randint(2, 6)}}$ dm. Calculer sa contenance en litres.
-answer: '{{mustaches[0]*mustaches[0]*mustaches[0]}}'
-explanation: Le volume du cube vaut ${{mustaches[0]}}^3 = {{mustaches[0]*mustaches[0]*mustaches[0]}}$ dm³. Or, $1$ dm³ correspond à $1$ L.
+variables:
+  a: randint(2, 6)
+text: Un cube a pour arête ${{a}}$ dm. Calculer sa contenance en litres.
+answer: '{{a*a*a}}'
+explanation: Le volume du cube vaut ${{a}}^3 = {{a*a*a}}$ dm³. Or, $1$ dm³ correspond à $1$ L.

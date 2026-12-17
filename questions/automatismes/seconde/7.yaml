@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  k: 'randint(2, 7)'
+  n: 'randint(2, 9)'
+text: 'Trouve l’exposant $n$ dans ${{n / 10^k}} = {{n}} \times 10^n$.'
+answer: '{{-k}}'
+explanation: 'On décale la virgule de {{k}} rangs vers la droite pour obtenir {{n}}. L’exposant est donc −{{k}}.'

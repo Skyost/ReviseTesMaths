@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Donner le produit de ${{randint(2, 9)}}$ par ${{randint(11, 15)}}$.
-answer: '{{mustaches[0]*mustaches[1]}}'
-explanation: Le produit est le résultat d'une multiplication. On a ${{mustaches[0]}}\times {{mustaches[1]}} = {{mustaches[0]*mustaches[1]}}$.
+variables:
+  a: randint(2, 9)
+  b: randint(11, 15)
+text: Donner le produit de ${{a}}$ par ${{b}}$.
+answer: '{{a*b}}'
+explanation: Le produit est le résultat d'une multiplication. On a ${{a}}\times {{b}} = {{a*b}}$.

@@ -126,7 +126,7 @@ Future<void> _openScene(WidgetTester tester, Shot shot, Demo demo) async {
     case Scene.figure:
       expect(find.byType(QuestionFigureWidget), findsOneWidget);
       expect(find.text(demo.figure.question.figure!.description), findsNothing);
-      await tester.enterText(find.byType(EditableText), demo.figure.parsedAnswer!);
+      await tester.enterText(find.byType(EditableText), demo.figure.parsedAnswer);
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
     case Scene.pairs:

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 12)'
+text: 'Quelle est la solution positive de $(x + {{a}})(x - {{b}}) = 0$ ?'
+answer: '{{b}}'
+explanation: 'Un produit est nul si l’un des facteurs est nul. Les solutions sont $-{{a}}$ et ${{b}}$. On garde {{b}}.'

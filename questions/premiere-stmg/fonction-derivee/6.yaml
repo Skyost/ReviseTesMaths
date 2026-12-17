@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Soit $f(x)=-{{randint(2, 9)}} x+7$. Donner la valeur de $f'(0)$.
-answer: '{{0-mustaches[0]}}'
-explanation: La dérivée de la fonction affine $x\mapsto ax+b$ est la fonction constante $x\mapsto a$. Ici, on a donc $f'(0) = -{{mustaches[0]}}$.
+variables:
+  a: randint(2, 9)
+text: Soit $f(x)=-{{a}} x+7$. Donner la valeur de $f'(0)$.
+answer: '{{0-a}}'
+explanation: La dérivée de la fonction affine $x\mapsto ax+b$ est la fonction constante $x\mapsto a$. Ici, on a donc $f'(0) = -{{a}}$.

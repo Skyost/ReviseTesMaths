@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Résoudre ${{randint(2, 9)}}-{{randint(2, 5)}}x = {{mustaches[0]+mustaches[1]*randint(1, 6)}}$.
-answer: '{{-(mustaches[2]-mustaches[0])/mustaches[1]}}'
-explanation: On retranche ${{mustaches[0]}}$ aux deux membres. On obtient $-{{mustaches[1]}}x = {{mustaches[2]-mustaches[0]}}$. On divise ensuite par $-{{mustaches[1]}}$, d'où $x = -{{(mustaches[2]-mustaches[0])/mustaches[1]}}$.
+variables:
+  a: randint(2, 9)
+  b: randint(2, 5)
+  x: a+b*randint(1, 6)
+text: Résoudre ${{a}}-{{b}}x = {{x}}$.
+answer: '{{-(x-a)/b}}'
+explanation: On retranche ${{a}}$ aux deux membres. On obtient $-{{b}}x = {{x-a}}$. On divise ensuite par $-{{b}}$, d'où $x = -{{(x-a)/b}}$.

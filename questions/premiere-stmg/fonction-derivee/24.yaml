@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: On donne $f'(x) = {{randint(2, 6)}}x-{{mustaches[0]*randint(2, 9)}}$. En quelle valeur de $x$ la dérivée s'annule-t-elle ?
-answer: '{{mustaches[1]/mustaches[0]}}'
-explanation: On résout ${{mustaches[0]}}x-{{mustaches[1]}} = 0$. On a ${{mustaches[0]}}x = {{mustaches[1]}}$, soit $x = {{mustaches[1]/mustaches[0]}}$.
+variables:
+  a: randint(2, 6)
+  b: a*randint(2, 9)
+text: On donne $f'(x) = {{a}}x-{{b}}$. En quelle valeur de $x$ la dérivée s'annule-t-elle ?
+answer: '{{b/a}}'
+explanation: On résout ${{a}}x-{{b}} = 0$. On a ${{a}}x = {{b}}$, soit $x = {{b/a}}$.

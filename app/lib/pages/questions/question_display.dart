@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/practice.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/countup.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
@@ -85,7 +84,10 @@ class _QuestionDisplayState extends State<QuestionDisplay> {
     if (widget.onAnswerSubmitted == null || answer.object == null) {
       return false;
     }
-    return widget.questions[currentQuestionIndex] is! NumericQuestionContext || NumericQuestionContext.parseAnswer(answer.object as String) != null;
+    return switch (widget.questions[currentQuestionIndex]) {
+      TypedAnswerContext context => context.canSubmit(answer.object as String),
+      _ => true,
+    };
   }
 
   /// The current question index.

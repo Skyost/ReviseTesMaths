@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer $x^2$ pour $x = {{randint(4, 12)}}$.
-answer: '{{mustaches[0]*mustaches[0]}}'
-explanation: On remplace $x$ par ${{mustaches[0]}}$. On obtient ${{mustaches[0]}}^2 = {{mustaches[0]}}\times {{mustaches[0]}} = {{mustaches[0]*mustaches[0]}}$.
+variables:
+  x: randint(4, 12)
+text: Calculer $x^2$ pour $x = {{x}}$.
+answer: '{{x*x}}'
+explanation: On remplace $x$ par ${{x}}$. On obtient ${{x}}^2 = {{x}}\times {{x}} = {{x*x}}$.

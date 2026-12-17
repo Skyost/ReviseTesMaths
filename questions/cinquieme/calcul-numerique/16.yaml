@@ -1,6 +1,10 @@
-version: 2
 category: quick
 type: input
-text: Calculer ${{randint(2, 5)}}\times ({{randint(8, 12)}}-{{randint(2, 7)}})+{{randint(1, 9)}}$.
-answer: '{{mustaches[0]*(mustaches[1]-mustaches[2])+mustaches[3]}}'
-explanation: On calcule ${{mustaches[1]}}-{{mustaches[2]}} = {{mustaches[1]-mustaches[2]}}$, puis ${{mustaches[0]}}\times {{mustaches[1]-mustaches[2]}} = {{mustaches[0]*(mustaches[1]-mustaches[2])}}$. Il reste à ajouter ${{mustaches[3]}}$ et on obtient ${{mustaches[0]*(mustaches[1]-mustaches[2])+mustaches[3]}}$.
+variables:
+  a: randint(2, 5)
+  b: randint(8, 12)
+  c: randint(2, 7)
+  d: randint(1, 9)
+text: Calculer ${{a}}\times ({{b}}-{{c}})+{{d}}$.
+answer: '{{a*(b-c)+d}}'
+explanation: On calcule ${{b}}-{{c}} = {{b-c}}$, puis ${{a}}\times {{b-c}} = {{a*(b-c)}}$. Il reste à ajouter ${{d}}$ et on obtient ${{a*(b-c)+d}}$.

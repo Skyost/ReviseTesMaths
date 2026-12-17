@@ -1,0 +1,51 @@
+import 'dart:math';
+
+import 'package:revise_tes_maths_questions/template.dart';
+import 'package:test/test.dart';
+
+void main() {
+  test('Variables use the previous ones and stay hidden until shown', () {
+    final template = QuestionTemplate(variables: {'a': 'randint(2, 9)', 'b': 'a * 3', 'c': 4});
+    final draw = template.draw(random: Random(1));
+    expect(draw['b'], (draw['a'] as int) * 3);
+    expect(draw.render('{{b}} et {{c + 1}}'), '${draw['b']} et 5');
+  });
+
+  test('Conditions start the draw over', () {
+    final template = QuestionTemplate(variables: {'a': 'randint(1, 20)'}, conditions: ['a % 7 == 0']);
+    for (var i = 0; i < 50; i++) {
+      expect(template.draw(random: Random(i))['a'], anyOf(7, 14));
+    }
+    expect(() => QuestionTemplate(variables: {'a': '1'}, conditions: ['a == 2']).draw(), throwsA(isA<QuestionTemplateException>()));
+  });
+
+  test('Decimals are exact and use a comma, protected inside formulas', () {
+    final draw = QuestionTemplate(variables: {'x': '0.1 + 0.2', 'y': '6 / 2'}).draw();
+    expect(draw['x'], 0.3);
+    expect(draw['y'], 3);
+    expect(draw.render('{{x}} et \${{x}}\$'), '0,3 et \$0{,}3\$');
+    expect(draw.render('{{3 / 10^5}}'), '0,00003');
+    expect(draw.render(r'\$ {{x}} ${{x}}$'), r'\$ 0,3 $0{,}3$');
+  });
+
+  test('Lists can be drawn, shuffled, sorted and joined', () {
+    final template = QuestionTemplate(variables: {'t': 'choice([[3, 4, 5], [5, 12, 13]])', 'l': 'shuffle([3, 1, 2])'});
+    final draw = template.draw(random: Random(3));
+    expect(draw.render('{{t[0] ^ 2 + t[1] ^ 2 == t[2] ^ 2}}'), 'true');
+    expect(draw.render('{{join(sort(l), " ; ")}}'), '1 ; 2 ; 3');
+    expect(draw.render('{{a == 1 ? "" : a}}x'.replaceAll('a', 't[0]')), anyOf('3x', '5x'));
+  });
+
+  test('randint excludes the given values', () {
+    final template = QuestionTemplate(variables: {'a': 'randint(1, 3)', 'b': 'randint(1, 3, [a])', 'c': 'randint(1, 3, [a, b])'});
+    for (var i = 0; i < 20; i++) {
+      final draw = template.draw(random: Random(i));
+      expect({draw['a'], draw['b'], draw['c']}, {1, 2, 3});
+    }
+  });
+
+  test('Invalid expressions are reported', () {
+    expect(() => QuestionTemplate(variables: {'a': 'randint(1)'}).draw(), throwsA(isA<QuestionTemplateException>()));
+    expect(() => QuestionDraw.fixed().render('{{inconnue + 1}}'), throwsA(isA<QuestionTemplateException>()));
+  });
+}

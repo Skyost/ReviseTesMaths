@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: '10 * randint(2, 10)'
+  p: 'randint(1, 9)'
+text: 'La variable $X$ suit la loi binomiale de paramètres {{n}} et {{p / 10}}. Calcule son espérance.'
+answer: '{{n * p / 10}}'
+explanation: 'On utilise $E(X) = np$. Donc $E(X) = {{n}} \times {{p / 10}} = {{n * p / 10}}$.'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(3, 9)'
+  b: 'randint(4, 12)'
+text: 'On répartit {{a * b}} cartes à parts égales entre {{a}} joueurs. Combien de cartes chacun reçoit-il ?'
+answer: '{{b}}'
+explanation: 'On cherche le facteur manquant. ${{a}} \times {{b}} = {{a * b}}$. Chaque joueur reçoit {{b}} cartes.'

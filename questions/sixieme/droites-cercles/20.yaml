@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Donner, en cm, le diamètre d'un cercle de rayon ${{randint(2, 15)}}$ cm.
-answer: '{{2*mustaches[0]}}'
-explanation: Le diamètre est égal au double du rayon. On a $2\times {{mustaches[0]}} = {{2*mustaches[0]}}$ cm.
+variables:
+  a: randint(2, 15)
+text: Donner, en cm, le diamètre d'un cercle de rayon ${{a}}$ cm.
+answer: '{{2*a}}'
+explanation: Le diamètre est égal au double du rayon. On a $2\times {{a}} = {{2*a}}$ cm.

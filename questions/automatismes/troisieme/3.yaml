@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(2, 15)'
+  a: 'randint(2, 6)'
+text: 'Quel est le plus grand diviseur commun de {{a * n}} et {{(a + 1) * n}} ?'
+answer: '{{n}}'
+explanation: 'Leur différence vaut {{n}}. Tout diviseur commun divise cette différence, et {{n}} divise les deux nombres.'

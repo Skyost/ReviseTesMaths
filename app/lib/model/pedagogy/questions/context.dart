@@ -1,11 +1,11 @@
-import 'dart:async';
 import 'dart:collection';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/number.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
-import 'package:scriny/scriny.dart';
+import 'package:revise_tes_maths_questions/template.dart';
 
 /// Represents a question context.
 /// Allows to parse various texts to know how to render them.
@@ -13,16 +13,12 @@ abstract class QuestionContext<T> {
   /// The question instance.
   final Question question;
 
-  /// The evaluation context.
-  final EvaluationContext evaluationContext;
-
   /// The question parsed text.
   final String parsedText;
 
   /// Creates a new question context instance.
   const QuestionContext({
     required this.question,
-    required this.evaluationContext,
     required this.parsedText,
   });
 
@@ -30,27 +26,47 @@ abstract class QuestionContext<T> {
   String? get explanation => null;
 
   /// Verifies if the answer is correct.
-  FutureOr<bool> verify(T userAnswer);
+  bool verify(T userAnswer);
 }
 
-/// Represents a chapter question context.
-sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
-  /// Creates a new chapter question context instance.
-  const ChapterQuestionContext._({
-    required ChapterQuestion super.question,
-    required super.evaluationContext,
-    required super.parsedText,
-  });
+/// A question answered by typing a text.
+mixin TypedAnswerContext on QuestionContext<String> {
+  /// The expected answer, as shown in the correction.
+  String get expectedAnswer;
 
-  /// Creates a new chapter question context instance from a given [question].
-  factory ChapterQuestionContext(ChapterQuestion question) {
-    EvaluationContext evaluationContext = EvaluationContext(functions: const [...EvaluationContext.defaultFunctions, _RandomInteger()]);
-    String parsedText = _parseString(evaluationContext, question.text, mustachesVariableIdentifier: 'mustaches');
+  /// Whether only a decimal number is accepted. The app then shows a numeric keyboard.
+  bool get decimalOnly;
+
+  /// Whether the [answer] can be submitted.
+  bool canSubmit(String answer) => decimalOnly ? ExactNumber.tryParse(answer, decimalOnly: true) != null : answer.trim().isNotEmpty;
+
+  @override
+  bool verify(String userAnswer) {
+    ExactNumber? target = ExactNumber.tryParse(expectedAnswer, decimalOnly: decimalOnly);
+    if (target == null) {
+      // Text answers still use the spelling given by the author.
+      return !decimalOnly && userAnswer.trim() == expectedAnswer.trim();
+    }
+    return target == ExactNumber.tryParse(userAnswer, decimalOnly: decimalOnly);
+  }
+}
+
+/// Represents a chapter question context, with the values drawn for this presentation.
+sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
+  /// The values drawn for this presentation of the question.
+  final QuestionDraw draw;
+
+  /// Creates a new chapter question context instance.
+  ChapterQuestionContext._(ChapterQuestion question, this.draw) : super(question: question, parsedText: draw.render(question.text));
+
+  /// Draws the variables of a [question] and prepares it for display.
+  factory ChapterQuestionContext(ChapterQuestion question, {Random? random}) {
+    QuestionDraw draw = question.template.draw(random: random);
     return switch (question) {
-      ChoiceQuestion() => ChoiceQuestionContext._fromQuestion(question, evaluationContext, parsedText),
-      AssociationQuestion() => AssociationQuestionContext._fromQuestion(question, evaluationContext, parsedText),
-      InputQuestion() => InputQuestionContext._fromQuestion(question, evaluationContext, parsedText),
-      YesNoQuestion() => YesNoQuestionContext._fromQuestion(question, evaluationContext, parsedText),
+      ChoiceQuestion() => ChoiceQuestionContext._(question, draw),
+      AssociationQuestion() => AssociationQuestionContext._(question, draw),
+      InputQuestion() => InputQuestionContext._(question, draw),
+      YesNoQuestion() => YesNoQuestionContext._(question, draw),
     } as ChapterQuestionContext<T>;
   }
 
@@ -59,106 +75,33 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
 
   /// Reuses the values drawn for this particular question.
   @override
-  String? get explanation => question.explanation == null ? null : _parseString(evaluationContext, question.explanation!);
-
-  /// Parses a [string], evaluates the mustaches and returns the unwrapped string.
-  static String _parseString(EvaluationContext evaluationContext, String string, {String? mustachesVariableIdentifier}) {
-    List mustaches = [];
-    if (mustachesVariableIdentifier != null) {
-      evaluationContext.setIdentifierValue(mustachesVariableIdentifier, mustaches);
-    }
-
-    String processMustaches(String input) {
-      RegExp regex = RegExp(r'{{(.*?)}}');
-      return input.replaceAllMapped(regex, (match) {
-        String? expression = match.group(1)!;
-        Object? result = ScrinyParser.tryParseProgram(expression, evaluationContext: evaluationContext)?.run();
-        mustaches.add(result);
-        if (mustachesVariableIdentifier != null) {
-          evaluationContext.setIdentifierValue(mustachesVariableIdentifier, mustaches);
-        }
-        // Keep the numeric value in mustaches for subsequent calculations.
-        // Only the text shown to the student uses a decimal comma.
-        if (result is double && result.isFinite) {
-          return result.toString().replaceFirst(RegExp(r'\.0$'), '').replaceFirst('.', ',');
-        }
-        return result.toString();
-      });
-    }
-
-    String unwrappedString = processMustaches(string);
-    return unwrappedString;
-  }
-
-  /// Verifies the answer with the [verifyScript].
-  Future<bool> _verifyWithScript(T userAnswer) async {
-    try {
-      if (question.verifyScript == null) {
-        return false;
-      }
-      Object? result = ScrinyParser.tryParseProgram(question.verifyScript!, evaluationContext: evaluationContext)?.run();
-      return result == true;
-    } catch (ex, stacktrace) {
-      printException(ex, stacktrace);
-      return false;
-    }
-  }
+  late final String? explanation = question.explanation == null ? null : draw.render(question.explanation!);
 }
 
 /// Represents a choice question context.
 class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
-  /// The parsed choices.
+  /// The parsed choices, in the order shown to the student.
   final List<String> parsedChoices;
 
-  /// The target choices.
-  final SplayTreeSet<int>? targetChoices;
+  /// The indices of the correct choices in [parsedChoices].
+  final SplayTreeSet<int> targetChoices;
 
   /// Creates a new choice question context instance.
-  ChoiceQuestionContext._({
-    required ChoiceQuestion super.question,
-    required super.evaluationContext,
-    required super.parsedText,
-    required this.parsedChoices,
-    this.targetChoices,
-  }) : super._();
+  ChoiceQuestionContext._(ChoiceQuestion question, QuestionDraw draw) : this._shuffled(question, draw, [for (String choice in question.choices) draw.render(choice)]);
 
-  /// Creates a new choice question context instance from a given [question].
-  factory ChoiceQuestionContext._fromQuestion(
-    ChoiceQuestion question,
-    EvaluationContext evaluationContext,
-    String parsedText,
-  ) {
-    List<String> parsedChoices = [
-      for (String choice in question.choices) ChapterQuestionContext._parseString(evaluationContext, choice),
-    ];
-    Map<int, int> permutation = parsedChoices.shuffleWithPermutation();
-    SplayTreeSet<int>? targetChoices = question.answers == null
-        ? null
-        : SplayTreeSet.of({
-            for (int answer in question.answers!) permutation[answer - 1]!,
-          });
+  /// Shuffles the [parsedChoices] and finds the correct ones.
+  ChoiceQuestionContext._shuffled(ChoiceQuestion super.question, super.draw, this.parsedChoices) : targetChoices = _targets(question.answers, parsedChoices.shuffleWithPermutation()), super._();
 
-    evaluationContext.setIdentifierValue('targetChoices', targetChoices?.toList());
-
-    return ChoiceQuestionContext._(
-      question: question,
-      evaluationContext: evaluationContext,
-      parsedText: parsedText,
-      parsedChoices: parsedChoices,
-      targetChoices: targetChoices,
-    );
-  }
+  /// Returns the new indices of the [answers], numbered from 1 in the question.
+  static SplayTreeSet<int> _targets(Set<int> answers, Map<int, int> permutation) => SplayTreeSet.of({
+    for (int answer in answers) permutation[answer - 1]!,
+  });
 
   @override
   ChoiceQuestion get question => super.question as ChoiceQuestion;
 
   @override
-  FutureOr<bool> verify(Set<int> userAnswer) async {
-    if (question.shouldVerifyWithScript) {
-      return await _verifyWithScript(userAnswer);
-    }
-    return setEquals(targetChoices, SplayTreeSet.of(userAnswer));
-  }
+  bool verify(Set<int> userAnswer) => setEquals(targetChoices, SplayTreeSet.of(userAnswer));
 }
 
 /// Represents an association question context.
@@ -173,225 +116,60 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
   final SplayTreeMap<int, int> targetAssociations;
 
   /// Creates a new association question context instance.
-  AssociationQuestionContext._({
-    required AssociationQuestion super.question,
-    required super.evaluationContext,
-    required super.parsedText,
-    required this.parsedQuestions,
-    required this.parsedAnswers,
-    required this.targetAssociations,
-  }) : super._();
+  AssociationQuestionContext._(AssociationQuestion question, QuestionDraw draw)
+    : this._shuffled(
+        question,
+        draw,
+        [for (String prompt in question.associations.keys) draw.render(prompt)],
+        [for (String answer in question.associations.values) draw.render(answer)],
+      );
 
-  /// Creates a new association question context instance from a given [question].
-  factory AssociationQuestionContext._fromQuestion(
-    AssociationQuestion question,
-    EvaluationContext evaluationContext,
-    String parsedText,
-  ) {
-    List<String> parsedQuestions = [
-      for (String question in question.associations.keys) ChapterQuestionContext._parseString(evaluationContext, question),
-    ];
-    Map<int, int> questionsPermutation = parsedQuestions.shuffleWithPermutation();
+  /// Shuffles both columns and keeps track of the pairs.
+  AssociationQuestionContext._shuffled(AssociationQuestion super.question, super.draw, this.parsedQuestions, this.parsedAnswers)
+    : targetAssociations = _targets(parsedQuestions.shuffleWithPermutation(), parsedAnswers.shuffleWithPermutation()),
+      super._();
 
-    List<String> parsedAnswers = [
-      for (String answer in question.associations.values) ChapterQuestionContext._parseString(evaluationContext, answer),
-    ];
-    Map<int, int> answersPermutation = parsedAnswers.shuffleWithPermutation();
-
-    SplayTreeMap<int, int> targetAssociations = SplayTreeMap.of({
-      for (int i = 0; i < parsedQuestions.length; i++) questionsPermutation[i]!: answersPermutation[i]!,
-    });
-
-    evaluationContext.setIdentifierValue('targetAssociations', targetAssociations);
-
-    return AssociationQuestionContext._(
-      question: question,
-      evaluationContext: evaluationContext,
-      parsedText: parsedText,
-      parsedQuestions: parsedQuestions,
-      parsedAnswers: parsedAnswers,
-      targetAssociations: targetAssociations,
-    );
-  }
+  /// Pairs the new positions of the prompts and of their answers.
+  static SplayTreeMap<int, int> _targets(Map<int, int> questions, Map<int, int> answers) => SplayTreeMap.of({
+    for (int i = 0; i < questions.length; i++) questions[i]!: answers[i]!,
+  });
 
   @override
   AssociationQuestion get question => super.question as AssociationQuestion;
 
   @override
-  FutureOr<bool> verify(Map<int, int> userAnswer) async {
-    if (question.shouldVerifyWithScript) {
-      return await _verifyWithScript(userAnswer);
-    }
-    return mapEquals(targetAssociations, SplayTreeMap.of(userAnswer));
-  }
+  bool verify(Map<int, int> userAnswer) => mapEquals(targetAssociations, SplayTreeMap.of(userAnswer));
 }
 
 /// Represents an input question context.
-class InputQuestionContext extends ChapterQuestionContext<String> {
+class InputQuestionContext extends ChapterQuestionContext<String> with TypedAnswerContext {
   /// The parsed answer.
-  final String? parsedAnswer;
+  final String parsedAnswer;
 
   /// Creates a new input question context instance.
-  const InputQuestionContext._({
-    required InputQuestion super.question,
-    required super.evaluationContext,
-    required super.parsedText,
-    this.parsedAnswer,
-  }) : super._();
-
-  /// Creates a new input question context instance from a given [question].
-  factory InputQuestionContext._fromQuestion(
-    InputQuestion question,
-    EvaluationContext evaluationContext,
-    String parsedText,
-  ) {
-    String? parsedAnswer = question.answer == null ? null : ChapterQuestionContext._parseString(evaluationContext, question.answer!);
-    evaluationContext.setIdentifierValue('parsedAnswer', parsedAnswer);
-
-    return InputQuestionContext._(
-      question: question,
-      evaluationContext: evaluationContext,
-      parsedText: parsedText,
-      parsedAnswer: parsedAnswer,
-    );
-  }
+  InputQuestionContext._(InputQuestion super.question, super.draw) : parsedAnswer = draw.render(question.answer), super._();
 
   @override
   InputQuestion get question => super.question as InputQuestion;
 
   @override
-  FutureOr<bool> verify(String userAnswer) async {
-    if (question.shouldVerifyWithScript) {
-      return await _verifyWithScript(userAnswer);
-    }
-    String? expected = parsedAnswer;
-    if (expected == null) {
-      return false;
-    }
-    final target = _number(expected, decimalOnly: question.decimalOnly);
-    if (target == null) {
-      // Text answers still use the spelling given by the author.
-      return !question.decimalOnly && userAnswer.trim() == expected.trim();
-    }
-    final value = _number(userAnswer, decimalOnly: question.decimalOnly);
-    if (value == null) {
-      return false;
-    }
-    // Compare the cross products exactly, even for long decimal answers.
-    return target.numerator * value.denominator == value.numerator * target.denominator;
-  }
+  String get expectedAnswer => parsedAnswer;
 
-  /// Matches an integer with optional groups of three digits.
-  static final RegExp _integer = RegExp(r'^[+-]?(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$');
-
-  /// Spaces used to group digits, including nonbreaking and narrow spaces.
-  static final RegExp _separators = RegExp(r'[ \u00a0\u202f]');
-
-  /// Reads a signed integer, accepting the usual French thousands separators.
-  static BigInt? _parseInteger(String text) => _integer.hasMatch(text) ? BigInt.tryParse(text.replaceAll(_separators, '')) : null;
-
-  /// Reads a decimal or a fraction of two integers without evaluating an expression.
-  /// In particular, copying an operation from the prompt must not solve it.
-  static ({BigInt numerator, BigInt denominator})? _number(String text, {bool decimalOnly = false}) {
-    String normalized = text.trim().replaceAll('−', '-').replaceAll('÷', '/').replaceAll(',', '.');
-    if (normalized.isEmpty || normalized.length > 128) {
-      return null;
-    }
-    if (!decimalOnly && normalized.contains('/')) {
-      List<String> fraction = normalized.split('/');
-      if (fraction.length != 2) {
-        return null;
-      }
-      BigInt? numerator = _parseInteger(fraction.first.trim());
-      BigInt? denominator = _parseInteger(fraction.last.trim());
-      if (numerator == null || denominator == null || denominator == BigInt.zero) {
-        return null;
-      }
-      return (numerator: numerator, denominator: denominator);
-    }
-    List<String> parts = normalized.split('.');
-    if (parts.length > 2 || !_integer.hasMatch(parts.first)) {
-      return null;
-    }
-    String decimals = parts.length == 1 ? '' : parts.last;
-    if (parts.length == 2 && !RegExp(r'^\d+$').hasMatch(decimals)) {
-      return null;
-    }
-    // Keep the sign of -0,5 when combining the integer and decimal parts.
-    String digits = parts.first.replaceAll(_separators, '') + decimals;
-    return (numerator: BigInt.parse(digits), denominator: BigInt.from(10).pow(decimals.length));
-  }
+  @override
+  bool get decimalOnly => question.decimalOnly;
 }
 
 /// Represents a yes no question context.
 class YesNoQuestionContext extends ChapterQuestionContext<bool> {
   /// The target answer.
-  final bool? targetAnswer;
+  final bool targetAnswer;
 
   /// Creates a new yes no question context instance.
-  const YesNoQuestionContext._({
-    required YesNoQuestion super.question,
-    required super.evaluationContext,
-    required super.parsedText,
-    this.targetAnswer,
-  }) : super._();
-
-  /// Creates a new yes no question context instance from a given [question].
-  factory YesNoQuestionContext._fromQuestion(
-    YesNoQuestion question,
-    EvaluationContext evaluationContext,
-    String parsedText,
-  ) {
-    String? parsedAnswer = question.answer == null ? null : ChapterQuestionContext._parseString(evaluationContext, question.answer!);
-    bool targetAnswer = parsedAnswer == 'true';
-    evaluationContext.setIdentifierValue('targetAnswer', targetAnswer);
-
-    return YesNoQuestionContext._(
-      question: question,
-      evaluationContext: evaluationContext,
-      parsedText: parsedText,
-      targetAnswer: targetAnswer,
-    );
-  }
+  YesNoQuestionContext._(YesNoQuestion super.question, super.draw) : targetAnswer = draw.render(question.answer) == 'true', super._();
 
   @override
   YesNoQuestion get question => super.question as YesNoQuestion;
 
   @override
-  FutureOr<bool> verify(bool userAnswer) async {
-    if (question.shouldVerifyWithScript) {
-      return await _verifyWithScript(userAnswer);
-    }
-    bool targetAnswerResult = targetAnswer == true;
-    return targetAnswerResult == userAnswer;
-  }
-}
-
-/// Inclusive integer bounds, optionally excluding earlier draws (mustaches).
-class _RandomInteger extends EvaluableFunction {
-  /// Registers the randint function used by question templates.
-  const _RandomInteger() : super(identifier: 'randint');
-
-  @override
-  int get minimumArguments => 2;
-
-  @override
-  int get maximumArguments => 3;
-
-  @override
-  int run(List<Object?> arguments) {
-    int min = arguments[0] as int;
-    int max = arguments[1] as int;
-    List<int> skipped = arguments.length == 3 ? (arguments[2] as List).whereType<int>().where((n) => n >= min && n <= max).toSet().toList() : <int>[];
-    skipped.sort();
-    // Draw once from the remaining values, then skip the excluded integers in order.
-    int value = min + Random().nextInt(max - min + 1 - skipped.length);
-    for (int n in skipped) {
-      if (value < n) {
-        break;
-      }
-      value++;
-    }
-    return value;
-  }
+  bool verify(bool userAnswer) => targetAnswer == userAnswer;
 }

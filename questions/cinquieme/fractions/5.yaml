@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Compléter l'égalité $\frac{ {{randint(1, 6)}} }{ {{mustaches[0]+randint(1, 5)}} } = \frac{\dots}{ {{mustaches[1]*randint(2, 5)}} }$.
-answer: '{{mustaches[0]*mustaches[2]/mustaches[1]}}'
-explanation: Le dénominateur est multiplié par ${{mustaches[2]/mustaches[1]}}$. On multiplie donc également le numérateur par ${{mustaches[2]/mustaches[1]}}$ et on obtient ${{mustaches[0]}}\times {{mustaches[2]/mustaches[1]}} = {{mustaches[0]*mustaches[2]/mustaches[1]}}$.
+variables:
+  a: randint(1, 6)
+  b: a+randint(1, 5)
+  c: b*randint(2, 5)
+text: Compléter l'égalité $\frac{ {{a}} }{ {{b}} } = \frac{\dots}{ {{c}} }$.
+answer: '{{a*c/b}}'
+explanation: Le dénominateur est multiplié par ${{c/b}}$. On multiplie donc également le numérateur par ${{c/b}}$ et on obtient ${{a}}\times {{c/b}} = {{a*c/b}}$.

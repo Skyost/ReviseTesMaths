@@ -1,5 +1,5 @@
-import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
+import 'package:revise_tes_maths_questions/template.dart';
 
 /// Represents a question.
 abstract class Question {
@@ -10,15 +10,6 @@ abstract class Question {
   const Question({
     required this.text,
   });
-}
-
-/// Represents a question with a custom script to verify the answer.
-mixin HasVerifyScript on Question {
-  /// The custom script to verify the answer.
-  String? get verifyScript => null;
-
-  /// Whether the answer should be verified with [verifyWithScript].
-  bool get shouldVerifyWithScript => verifyScript != null;
 }
 
 /// A vector figure downloaded with the question and available offline.
@@ -50,9 +41,9 @@ class QuestionFigure {
   };
 }
 
-/// A question attached to a chapter.
-sealed class ChapterQuestion extends Question with HasVerifyScript {
-  /// The maximum question version.
+/// A question attached to a chapter, written in the format of the question bank.
+sealed class ChapterQuestion extends Question {
+  /// The maximum question version supported by the app.
   static const int _kMaximumQuestionVersion = 3;
 
   /// The chapter id.
@@ -67,32 +58,38 @@ sealed class ChapterQuestion extends Question with HasVerifyScript {
   /// The question category.
   final QuestionCategory category;
 
-  @override
-  final String? verifyScript;
+  /// The variable data, drawn each time the question is shown.
+  final QuestionTemplate template;
 
   /// Creates a new chapter question instance.
   const ChapterQuestion({
     required this.chapterId,
     this.category = QuestionCategory.normal,
     required super.text,
-    this.verifyScript,
     this.explanation,
     this.figure,
-  }) : super();
+    this.template = QuestionTemplate.empty,
+  });
 
-  /// Creates a new chapter question instance from a given JSON map.
-  static ChapterQuestion? fromJson(
-    Chapter chapter,
-    Map<String, dynamic> json,
-  ) {
+  /// Reads the fields shared by all question types.
+  ChapterQuestion._fromJson(this.chapterId, Map<String, dynamic> json)
+    : category = QuestionCategory.values.asNameMap()[json['category']] ?? QuestionCategory.normal,
+      explanation = json['explanation'],
+      figure = QuestionFigure.fromJson(json['figure']),
+      template = QuestionTemplate.fromJson(json),
+      super(text: json['text']);
+
+  /// Reads a question of the given chapter. Returns `null` for a question
+  /// that this version of the app cannot display.
+  static ChapterQuestion? fromJson(String chapterId, Map<String, dynamic> json) {
     if ((json['version'] ?? 1) > _kMaximumQuestionVersion) {
       return null;
     }
     return switch (json['type']) {
-      ChoiceQuestion.type => ChoiceQuestion.fromJson(chapter, json),
-      AssociationQuestion.type => AssociationQuestion.fromJson(chapter, json),
-      InputQuestion.type => InputQuestion.fromJson(chapter, json),
-      YesNoQuestion.type => YesNoQuestion.fromJson(chapter, json),
+      ChoiceQuestion.type => ChoiceQuestion.fromJson(chapterId, json),
+      AssociationQuestion.type => AssociationQuestion.fromJson(chapterId, json),
+      InputQuestion.type => InputQuestion.fromJson(chapterId, json),
+      YesNoQuestion.type => YesNoQuestion.fromJson(chapterId, json),
       _ => null,
     };
   }
@@ -100,8 +97,19 @@ sealed class ChapterQuestion extends Question with HasVerifyScript {
   /// Returns the question type.
   String get questionType;
 
-  /// Converts the question to a JSON map.
-  Map<String, dynamic> toJson();
+  /// Converts the question to the format of the question bank.
+  Map<String, dynamic> toJson() => {
+    'type': questionType,
+    'category': category.name,
+    ...template.toJson(),
+    'text': text,
+    if (explanation != null) 'explanation': explanation,
+    if (figure != null) 'figure': figure!.toJson(),
+    ..._answerJson,
+  };
+
+  /// The fields specific to the question type.
+  Map<String, dynamic> get _answerJson;
 }
 
 /// Represents a question with one or more choices.
@@ -115,56 +123,33 @@ class ChoiceQuestion extends ChapterQuestion {
   /// The choices.
   final List<String> choices;
 
-  /// The correct answers.
-  final Set<int>? answers;
+  /// The correct answers, numbered from 1.
+  final Set<int> answers;
 
   /// Creates a new choice question instance.
   const ChoiceQuestion({
     required super.chapterId,
     super.category,
     required super.text,
-    super.verifyScript,
     super.explanation,
     super.figure,
+    super.template,
     required this.choices,
     this.fillBlank = false,
-    this.answers,
+    required this.answers,
   });
 
   /// Creates a new choice question instance from a given JSON map.
-  ChoiceQuestion.fromJson(
-    Chapter chapter,
-    Map<String, dynamic> json,
-  ) : this(
-        chapterId: chapter.id,
-        category: QuestionCategory.values.firstWhere(
-          (element) => element.name == json['category'],
-          orElse: () => QuestionCategory.normal,
-        ),
-        text: json['text'],
-        verifyScript: json['verifyScript'],
-        explanation: json['explanation'],
-        figure: QuestionFigure.fromJson(json['figure']),
-        choices: json['choices'].cast<String>(),
-        fillBlank: json['fillBlank'] ?? false,
-        answers: json['answers'] is List ? Set.from(json['answers'].cast<int>()) : null,
-      );
+  ChoiceQuestion.fromJson(super.chapterId, super.json) : choices = json['choices'].cast<String>(), fillBlank = json['fillBlank'] ?? false, answers = Set.of(json['answers'].cast<int>()), super._fromJson();
 
   @override
   String get questionType => type;
 
   @override
-  Map<String, dynamic> toJson() => {
-    'type': questionType,
-    'chapterId': chapterId,
-    'category': category.name,
-    'text': text,
-    'verifyScript': verifyScript,
-    if (explanation != null) 'explanation': explanation,
-    if (figure != null) 'figure': figure!.toJson(),
+  Map<String, dynamic> get _answerJson => {
     'choices': choices,
     if (fillBlank) 'fillBlank': true,
-    'answers': answers?.toList(),
+    'answers': answers.toList(),
   };
 }
 
@@ -181,43 +166,20 @@ class AssociationQuestion extends ChapterQuestion {
     required super.chapterId,
     super.category,
     required super.text,
-    super.verifyScript,
     super.explanation,
     super.figure,
+    super.template,
     required this.associations,
   });
 
   /// Creates a new association question instance from a given JSON map.
-  AssociationQuestion.fromJson(
-    Chapter chapter,
-    Map<String, dynamic> json,
-  ) : this(
-        chapterId: chapter.id,
-        category: QuestionCategory.values.firstWhere(
-          (element) => element.name == json['category'],
-          orElse: () => QuestionCategory.normal,
-        ),
-        text: json['text'],
-        verifyScript: json['verifyScript'],
-        explanation: json['explanation'],
-        figure: QuestionFigure.fromJson(json['figure']),
-        associations: json['associations'].cast<String, String>(),
-      );
+  AssociationQuestion.fromJson(super.chapterId, super.json) : associations = json['associations'].cast<String, String>(), super._fromJson();
 
   @override
   String get questionType => type;
 
   @override
-  Map<String, dynamic> toJson() => {
-    'type': questionType,
-    'chapterId': chapterId,
-    'category': category.name,
-    'text': text,
-    'verifyScript': verifyScript,
-    if (explanation != null) 'explanation': explanation,
-    if (figure != null) 'figure': figure!.toJson(),
-    'associations': associations,
-  };
+  Map<String, dynamic> get _answerJson => {'associations': associations};
 }
 
 /// Represents a question that allows to enter an answer.
@@ -226,7 +188,7 @@ class InputQuestion extends ChapterQuestion {
   static const String type = 'input';
 
   /// The answer.
-  final String? answer;
+  final String answer;
 
   /// Whether the exercise specifically requires decimal notation.
   final bool decimalOnly;
@@ -236,43 +198,21 @@ class InputQuestion extends ChapterQuestion {
     required super.chapterId,
     super.category,
     required super.text,
-    super.verifyScript,
     super.explanation,
     super.figure,
-    this.answer,
+    super.template,
+    required this.answer,
     this.decimalOnly = false,
   });
 
   /// Creates a new input question instance from a given JSON map.
-  InputQuestion.fromJson(
-    Chapter chapter,
-    Map<String, dynamic> json,
-  ) : this(
-        chapterId: chapter.id,
-        category: QuestionCategory.values.firstWhere(
-          (element) => element.name == json['category'],
-          orElse: () => QuestionCategory.normal,
-        ),
-        text: json['text'],
-        verifyScript: json['verifyScript'],
-        explanation: json['explanation'],
-        figure: QuestionFigure.fromJson(json['figure']),
-        answer: json['answer']?.toString(),
-        decimalOnly: json['decimalOnly'] ?? false,
-      );
+  InputQuestion.fromJson(super.chapterId, super.json) : answer = json['answer'].toString(), decimalOnly = json['decimalOnly'] ?? false, super._fromJson();
 
   @override
   String get questionType => type;
 
   @override
-  Map<String, dynamic> toJson() => {
-    'type': questionType,
-    'chapterId': chapterId,
-    'category': category.name,
-    'text': text,
-    'verifyScript': verifyScript,
-    if (explanation != null) 'explanation': explanation,
-    if (figure != null) 'figure': figure!.toJson(),
+  Map<String, dynamic> get _answerJson => {
     'answer': answer,
     if (decimalOnly) 'decimalOnly': true,
   };
@@ -283,49 +223,26 @@ class YesNoQuestion extends ChapterQuestion {
   /// The yes no question type.
   static const String type = 'yesNo';
 
-  /// The answer.
-  final String? answer;
+  /// The answer, `true`, `false` or a value to evaluate such as `{{a > b}}`.
+  final String answer;
 
   /// Creates a new yes no question instance.
   const YesNoQuestion({
     required super.chapterId,
     super.category,
     required super.text,
-    super.verifyScript,
     super.explanation,
     super.figure,
-    this.answer,
+    super.template,
+    required this.answer,
   });
 
   /// Creates a new yes no question instance from a given JSON map.
-  YesNoQuestion.fromJson(
-    Chapter chapter,
-    Map<String, dynamic> json,
-  ) : this(
-        chapterId: chapter.id,
-        category: QuestionCategory.values.firstWhere(
-          (element) => element.name == json['category'],
-          orElse: () => QuestionCategory.normal,
-        ),
-        text: json['text'],
-        verifyScript: json['verifyScript'],
-        explanation: json['explanation'],
-        figure: QuestionFigure.fromJson(json['figure']),
-        answer: json['answer']?.toString(),
-      );
+  YesNoQuestion.fromJson(super.chapterId, super.json) : answer = json['answer'].toString(), super._fromJson();
 
   @override
   String get questionType => type;
 
   @override
-  Map<String, dynamic> toJson() => {
-    'type': questionType,
-    'chapterId': chapterId,
-    'category': category.name,
-    'text': text,
-    'verifyScript': verifyScript,
-    if (explanation != null) 'explanation': explanation,
-    if (figure != null) 'figure': figure!.toJson(),
-    'answer': answer,
-  };
+  Map<String, dynamic> get _answerJson => {'answer': answer};
 }

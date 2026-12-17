@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Quel est le plus petit multiple de ${{randint(6, 9)}}$ strictement supérieur à ${{randint(25, 70)}}$ ?
-answer: '{{mustaches[0]*(floor(mustaches[1]/mustaches[0])+1)}}'
-explanation: On a ${{mustaches[0]}}\times {{floor(mustaches[1]/mustaches[0])}} = {{mustaches[0]*floor(mustaches[1]/mustaches[0])}}$ et ${{mustaches[0]}}\times {{floor(mustaches[1]/mustaches[0])+1}} = {{mustaches[0]*(floor(mustaches[1]/mustaches[0])+1)}}$. Le premier multiple de ${{mustaches[0]}}$ qui dépasse ${{mustaches[1]}}$ est donc ${{mustaches[0]*(floor(mustaches[1]/mustaches[0])+1)}}$.
+variables:
+  a: randint(6, 9)
+  b: randint(25, 70)
+text: Quel est le plus petit multiple de ${{a}}$ strictement supérieur à ${{b}}$ ?
+answer: '{{a*(floor(b/a)+1)}}'
+explanation: On a ${{a}}\times {{floor(b/a)}} = {{a*floor(b/a)}}$ et ${{a}}\times {{floor(b/a)+1}} = {{a*(floor(b/a)+1)}}$. Le premier multiple de ${{a}}$ qui dépasse ${{b}}$ est donc ${{a*(floor(b/a)+1)}}$.

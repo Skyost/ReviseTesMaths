@@ -5,11 +5,13 @@ import 'package:revise_tes_maths/model/reminders/revision_reminders.dart';
 
 /// Checks which days the revision reminders are shown and what they say.
 void main() {
-  Chapter chapter(String id) => Chapter(gradeId: 'seconde', id: id, name: 'Chapitre $id', iconCodePoint: 0, questions: const []);
+  Chapter chapter(String id) => Chapter(gradeId: 'seconde', id: id, name: 'Chapitre $id', iconCodePoint: 0);
   MemorizationLevel level(String id, DateTime due) => MemorizationLevel(gradeId: 'seconde', chapterId: id, newRevisionDueDate: due);
 
   final DateTime now = DateTime(2026, 12, 16, 10);
-  final List<Chapter> chapters = [for (String id in ['a', 'b', 'c', 'd', 'e']) chapter(id)];
+  final List<Chapter> chapters = [
+    for (String id in ['a', 'b', 'c', 'd', 'e']) chapter(id),
+  ];
 
   test('chapters due the same day share a single reminder at the chosen hour', () {
     List<RevisionReminder> reminders = planRevisionReminders(

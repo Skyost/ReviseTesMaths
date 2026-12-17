@@ -34,6 +34,7 @@ jobs:
         run: |
           dart pub get --enforce-lockfile
           dart analyze --fatal-infos
+          dart test
           dart run bin/compile_questions.dart
       - uses: pnpm/action-setup@v6
         with:

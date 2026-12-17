@@ -4,6 +4,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/set
 import 'package:revise_tes_maths/model/pedagogy/questions/practice.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
+import 'package:revise_tes_maths_questions/template.dart';
 import 'package:scriny/scriny.dart';
 
 /// Generates mental calculation questions using the selected operations.
@@ -82,6 +83,7 @@ List<MentalCalculationQuestion> generateMentalCalculationQuestions(
         tenths: decimal,
       );
     },
+    text: (question) => question.text,
   );
 }
 
@@ -157,7 +159,7 @@ extension _Latex on Expression {
   /// Preserves the order of operations, including nested divisions.
   String get latex {
     if (this case NumberLiteral(:final value)) {
-      String text = decimalText(value).replaceAll(',', '{,}');
+      String text = QuestionDraw.format(value, inFormula: true);
       return value < 0 ? '($text)' : text;
     }
     BinaryExpression binary = this as BinaryExpression;

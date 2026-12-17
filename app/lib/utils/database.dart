@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
@@ -37,4 +38,16 @@ class SqliteUtils {
       databaseDirectory: getDatabasesDirectory,
     ),
   );
+}
+
+/// Stores a JSON map in a text column.
+class JsonMapConverter extends TypeConverter<Map<String, dynamic>, String> {
+  /// Creates a new JSON map converter instance.
+  const JsonMapConverter();
+
+  @override
+  Map<String, dynamic> fromSql(String fromDb) => jsonDecode(fromDb);
+
+  @override
+  String toSql(Map<String, dynamic> value) => jsonEncode(value);
 }

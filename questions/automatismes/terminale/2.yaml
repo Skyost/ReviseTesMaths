@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 12)'
+  b: 'randint(2, 12)'
+text: 'Calcule $\ln(e^{ {{a}} } \times e^{ {{b}} })$.'
+answer: '{{a + b}}'
+explanation: 'On additionne les exposants puis on utilise $\ln(e^x)=x$. Le résultat vaut ${{a}} + {{b}} = {{a + b}}$.'

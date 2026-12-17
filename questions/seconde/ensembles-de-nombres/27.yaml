@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Calculer la distance entre $-{{randint(2, 12)}}$ et ${{randint(2, 12)}}$ sur une droite graduée.
-answer: '{{mustaches[0]+mustaches[1]}}'
-explanation: La distance vaut $\vert-{{mustaches[0]}}-{{mustaches[1]}}\vert = \vert-{{mustaches[0]+mustaches[1]}}\vert = {{mustaches[0]+mustaches[1]}}$.
+variables:
+  a: randint(2, 12)
+  b: randint(2, 12)
+text: Calculer la distance entre $-{{a}}$ et ${{b}}$ sur une droite graduée.
+answer: '{{a+b}}'
+explanation: La distance vaut $\vert-{{a}}-{{b}}\vert = \vert-{{a+b}}\vert = {{a+b}}$.

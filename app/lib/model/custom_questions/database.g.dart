@@ -374,7 +374,7 @@ class $CustomQuestionTableTable extends CustomQuestionTable
   }
 
   static TypeConverter<Map<String, dynamic>, String> $converterdata =
-      _JsonMapTypeConverter();
+      const JsonMapConverter();
 }
 
 class DriftCustomQuestion extends DataClass

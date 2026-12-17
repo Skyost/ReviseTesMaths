@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: On a $AB={{randint(2, 15)}}$ cm. Donner $\Vert \overrightarrow{BA}\Vert$ en cm.
-answer: '{{mustaches[0]}}'
-explanation: La norme de $\overrightarrow{BA}$ est la distance $BA$. Or, $BA = AB = {{mustaches[0]}}$ cm.
+variables:
+  a: randint(2, 15)
+text: On a $AB={{a}}$ cm. Donner $\Vert \overrightarrow{BA}\Vert$ en cm.
+answer: '{{a}}'
+explanation: La norme de $\overrightarrow{BA}$ est la distance $BA$. Or, $BA = AB = {{a}}$ cm.

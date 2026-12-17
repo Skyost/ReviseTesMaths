@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Calculer $-{{randint(2, 12)}}-(-{{randint(2, 15, [mustaches[0]])}})$.
-answer: '{{mustaches[1]-mustaches[0]}}'
-explanation: Soustraire $-{{mustaches[1]}}$ revient à ajouter ${{mustaches[1]}}$. On a donc $-{{mustaches[0]}}-(-{{mustaches[1]}}) = -{{mustaches[0]}}+{{mustaches[1]}} = {{mustaches[1]-mustaches[0]}}$.
+variables:
+  a: randint(2, 12)
+  b: randint(2, 15, [a])
+text: Calculer $-{{a}}-(-{{b}})$.
+answer: '{{b-a}}'
+explanation: Soustraire $-{{b}}$ revient à ajouter ${{b}}$. On a donc $-{{a}}-(-{{b}}) = -{{a}}+{{b}} = {{b-a}}$.

@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Un ticket coûte ${{randint(2, 6)}}$ €. Quel est le prix de ${{randint(3, 9)}}$ tickets en euros ?
-answer: '{{mustaches[0]*mustaches[1]}}'
-explanation: On multiplie le prix d'un ticket par le nombre de tickets. On obtient ${{mustaches[0]}}\times {{mustaches[1]}} = {{mustaches[0]*mustaches[1]}}$ €.
+variables:
+  a: randint(2, 6)
+  b: randint(3, 9)
+text: Un ticket coûte ${{a}}$ €. Quel est le prix de ${{b}}$ tickets en euros ?
+answer: '{{a*b}}'
+explanation: On multiplie le prix d'un ticket par le nombre de tickets. On obtient ${{a}}\times {{b}} = {{a*b}}$ €.

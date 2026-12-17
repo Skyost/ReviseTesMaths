@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Un rectangle a pour dimensions ${{randint(6, 12)}}$ m et ${{randint(2, 5)}}$ m. Calculer son aire en m².
-answer: '{{mustaches[0]*mustaches[1]}}'
-explanation: Les dimensions sont toutes deux en mètres. L'aire du rectangle est donc égale à ${{mustaches[0]}}\times {{mustaches[1]}} = {{mustaches[0]*mustaches[1]}}$ m².
+variables:
+  a: randint(6, 12)
+  b: randint(2, 5)
+text: Un rectangle a pour dimensions ${{a}}$ m et ${{b}}$ m. Calculer son aire en m².
+answer: '{{a*b}}'
+explanation: Les dimensions sont toutes deux en mètres. L'aire du rectangle est donc égale à ${{a}}\times {{b}} = {{a*b}}$ m².

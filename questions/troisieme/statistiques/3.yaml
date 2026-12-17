@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: On a interrogé $200$ personnes. ${{randint(15, 85)}}$ % d'entre elles pratiquent un sport. Combien pratiquent un sport ?
-answer: '{{2*mustaches[0]}}'
-explanation: Pour $100$ personnes, on en compte ${{mustaches[0]}}$ qui pratiquent un sport. Pour $200$ personnes, on en compte donc $2\times {{mustaches[0]}} = {{2*mustaches[0]}}$.
+variables:
+  a: randint(15, 85)
+text: On a interrogé $200$ personnes. ${{a}}$ % d'entre elles pratiquent un sport. Combien pratiquent un sport ?
+answer: '{{2*a}}'
+explanation: Pour $100$ personnes, on en compte ${{a}}$ qui pratiquent un sport. Pour $200$ personnes, on en compte donc $2\times {{a}} = {{2*a}}$.

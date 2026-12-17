@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: L'un des angles aigus d'un triangle rectangle mesure ${{randint(15, 75)}}^\circ$. Donner la mesure de l'autre en degrés.
-answer: '{{90-mustaches[0]}}'
-explanation: Les mesures des deux angles aigus ont pour somme $90^\circ$. L'autre angle mesure donc $90^\circ -{{mustaches[0]}}^\circ  = {{90-mustaches[0]}}^\circ$.
+variables:
+  a: randint(15, 75)
+text: L'un des angles aigus d'un triangle rectangle mesure ${{a}}^\circ$. Donner la mesure de l'autre en degrés.
+answer: '{{90-a}}'
+explanation: Les mesures des deux angles aigus ont pour somme $90^\circ$. L'autre angle mesure donc $90^\circ -{{a}}^\circ  = {{90-a}}^\circ$.

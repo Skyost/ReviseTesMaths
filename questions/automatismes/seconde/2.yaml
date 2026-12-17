@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  x: 'randint(1, 10)'
+  y: 'randint(1, 8)'
+  z: 'randint(1, 12)'
+text: 'On donne $A({{x}};{{y}})$ et $B(-{{z}};2)$. Quelle est l’abscisse du vecteur $\overrightarrow{AB}$ ?'
+answer: '{{-z - x}}'
+explanation: 'On soustrait l’abscisse du point de départ à celle du point d’arrivée. $x_B - x_A = -{{z}} - {{x}} = {{-z - x}}$.'

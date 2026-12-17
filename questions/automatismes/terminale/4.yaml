@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 7)'
+  b: 'randint(1, 9)'
+text: 'Soit $f(x) = ({{a}}x + {{b}})^3$. Calcule $f^{\prime}(0)$.'
+answer: '{{3 * a * b * b}}'
+explanation: 'La dérivée est $f^{\prime}(x) = {{3 * a}}({{a}}x + {{b}})^2$. En zéro, elle vaut ${{3 * a}} \times {{b}}^2 = {{3 * a * b * b}}$.'

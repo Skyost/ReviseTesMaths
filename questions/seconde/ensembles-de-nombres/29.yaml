@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Donner le centre de l'intervalle $[{{randint(1, 9)}}\,;{{mustaches[0]+2*randint(2, 8)}}]$.
-answer: '{{(mustaches[0]+mustaches[1])/2}}'
-explanation: Le centre est le milieu des deux bornes. Son abscisse vaut $\frac{ {{mustaches[0]}}+{{mustaches[1]}} }{2} = {{(mustaches[0]+mustaches[1])/2}}$.
+variables:
+  a: randint(1, 9)
+  b: a+2*randint(2, 8)
+text: Donner le centre de l'intervalle $[{{a}}\,;{{b}}]$.
+answer: '{{(a+b)/2}}'
+explanation: Le centre est le milieu des deux bornes. Son abscisse vaut $\frac{ {{a}}+{{b}} }{2} = {{(a+b)/2}}$.

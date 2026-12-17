@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Calculer $(-{{randint(2, 15)}})+(-{{randint(2, 15)}})$.
-answer: '{{-(mustaches[0]+mustaches[1])}}'
-explanation: Les deux termes sont négatifs. On additionne leurs valeurs absolues et on conserve leur signe. On obtient $-({{mustaches[0]}}+{{mustaches[1]}}) = -{{mustaches[0]+mustaches[1]}}$.
+variables:
+  a: randint(2, 15)
+  b: randint(2, 15)
+text: Calculer $(-{{a}})+(-{{b}})$.
+answer: '{{-(a+b)}}'
+explanation: Les deux termes sont négatifs. On additionne leurs valeurs absolues et on conserve leur signe. On obtient $-({{a}}+{{b}}) = -{{a+b}}$.

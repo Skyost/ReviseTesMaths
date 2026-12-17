@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(2, 12)'
+  x: 'randint(2, 9)'
+text: 'Résous ${{a}}x + {{b}} = {{a * x + b}}$.'
+answer: '{{x}}'
+explanation: 'On soustrait {{b}}, puis on divise par {{a}}. $x = {{a * x}} \div {{a}} = {{x}}$.'

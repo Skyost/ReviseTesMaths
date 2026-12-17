@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 8)'
+  b: 'randint(2, 7)'
+  c: 'randint(2, 6)'
+text: 'Dans un repère orthonormé, on donne $\vec u = ({{a}};{{b}})$ et $\vec v = ({{c}};-2)$. Calcule $\vec u \cdot \vec v$.'
+answer: '{{a * c - 2 * b}}'
+explanation: 'On additionne les produits des coordonnées correspondantes. ${{a}} \times {{c}} + {{b}} \times (-2) = {{a * c - 2 * b}}$.'

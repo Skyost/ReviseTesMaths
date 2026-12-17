@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Résoudre $x-{{randint(2, 7)}}=-{{randint(8, 14)}}$.
-answer: '{{mustaches[0]-mustaches[1]}}'
-explanation: On ajoute ${{mustaches[0]}}$ aux deux membres de l'équation. On obtient $x = -{{mustaches[1]}}+{{mustaches[0]}} = {{mustaches[0]-mustaches[1]}}$.
+variables:
+  a: randint(2, 7)
+  b: randint(8, 14)
+text: Résoudre $x-{{a}}=-{{b}}$.
+answer: '{{a-b}}'
+explanation: On ajoute ${{a}}$ aux deux membres de l'équation. On obtient $x = -{{b}}+{{a}} = {{a-b}}$.

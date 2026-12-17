@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'randint(3, 25)'
+text: 'Combien valent les trois quarts de {{4 * p}} ?'
+answer: '{{3 * p}}'
+explanation: 'Un quart vaut ${{4 * p}} \div 4 = {{p}}$. Trois quarts valent $3 \times {{p}} = {{3 * p}}$.'

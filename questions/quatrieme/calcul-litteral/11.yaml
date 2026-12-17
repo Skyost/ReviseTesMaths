@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer $2x^2-3x$ pour $x={{randint(2, 9)}}$.
-answer: '{{2*mustaches[0]*mustaches[0]-3*mustaches[0]}}'
-explanation: On remplace $x$ par ${{mustaches[0]}}$. On obtient $2\times {{mustaches[0]}}^2-3\times {{mustaches[0]}} = {{2*mustaches[0]*mustaches[0]}}-{{3*mustaches[0]}} = {{2*mustaches[0]*mustaches[0]-3*mustaches[0]}}$.
+variables:
+  x: randint(2, 9)
+text: Calculer $2x^2-3x$ pour $x={{x}}$.
+answer: '{{2*x*x-3*x}}'
+explanation: On remplace $x$ par ${{x}}$. On obtient $2\times {{x}}^2-3\times {{x}} = {{2*x*x}}-{{3*x}} = {{2*x*x-3*x}}$.

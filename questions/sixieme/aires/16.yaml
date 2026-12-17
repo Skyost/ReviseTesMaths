@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Un rectangle a pour longueur ${{randint(6, 12)}}$ m et pour aire ${{mustaches[0]*randint(3, 5)}}$ m². Donner sa largeur en m.
-answer: '{{mustaches[1]/mustaches[0]}}'
-explanation: On cherche le nombre qui, multiplié par ${{mustaches[0]}}$, donne ${{mustaches[1]}}$. La largeur vaut donc ${{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$ m.
+variables:
+  a: randint(6, 12)
+  b: a*randint(3, 5)
+text: Un rectangle a pour longueur ${{a}}$ m et pour aire ${{b}}$ m². Donner sa largeur en m.
+answer: '{{b/a}}'
+explanation: On cherche le nombre qui, multiplié par ${{a}}$, donne ${{b}}$. La largeur vaut donc ${{b}}\div {{a}} = {{b/a}}$ m.

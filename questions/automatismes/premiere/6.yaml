@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(2, 9)'
+text: 'Une classe compte {{a + 10}} élèves, dont 10 internes. Parmi les internes, {{b}} jouent du piano. On choisit un interne au hasard. Quelle est la probabilité en pourcentage qu’il joue du piano ?'
+answer: '{{10 * b}}'
+explanation: 'On se limite aux 10 internes. La probabilité vaut $\frac{ {{b}} }{10}$, soit {{10 * b}} %.'

@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Quel nombre est solution de l'équation ${{randint(2, 5)}}x+{{randint(1, 9)}} = {{mustaches[0]*randint(2, 8)+mustaches[1]}}$ ?
-answer: '{{(mustaches[2]-mustaches[1])/mustaches[0]}}'
-explanation: On retranche ${{mustaches[1]}}$ à ${{mustaches[2]}}$, puis on divise le résultat par ${{mustaches[0]}}$. On trouve ${{(mustaches[2]-mustaches[1])/mustaches[0]}}$. On vérifie que ${{mustaches[0]}}\times {{(mustaches[2]-mustaches[1])/mustaches[0]}}+{{mustaches[1]}} = {{mustaches[2]}}$.
+variables:
+  a: randint(2, 5)
+  b: randint(1, 9)
+  c: a*randint(2, 8)+b
+text: Quel nombre est solution de l'équation ${{a}}x+{{b}} = {{c}}$ ?
+answer: '{{(c-b)/a}}'
+explanation: On retranche ${{b}}$ à ${{c}}$, puis on divise le résultat par ${{a}}$. On trouve ${{(c-b)/a}}$. On vérifie que ${{a}}\times {{(c-b)/a}}+{{b}} = {{c}}$.

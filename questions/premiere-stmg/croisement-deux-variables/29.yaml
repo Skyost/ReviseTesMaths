@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Parmi les ${{randint(40, 80)}}$ adhérents d'un club, ${{randint(12, 30)}}$ sont juniors. Les juniors sont ${{randint(3, 10)}}$ à participer aux compétitions. Donner le nombre de juniors qui ne participent pas aux compétitions.
-answer: '{{mustaches[1]-mustaches[2]}}'
-explanation: On s'intéresse uniquement aux ${{mustaches[1]}}$ juniors. Parmi eux, ${{mustaches[2]}}$ participent aux compétitions. Il en reste donc ${{mustaches[1]}}-{{mustaches[2]}} = {{mustaches[1]-mustaches[2]}}$ qui n'y participent pas.
+variables:
+  a: randint(40, 80)
+  b: randint(12, 30)
+  c: randint(3, 10)
+text: Parmi les ${{a}}$ adhérents d'un club, ${{b}}$ sont juniors. Les juniors sont ${{c}}$ à participer aux compétitions. Donner le nombre de juniors qui ne participent pas aux compétitions.
+answer: '{{b-c}}'
+explanation: On s'intéresse uniquement aux ${{b}}$ juniors. Parmi eux, ${{c}}$ participent aux compétitions. Il en reste donc ${{b}}-{{c}} = {{b-c}}$ qui n'y participent pas.

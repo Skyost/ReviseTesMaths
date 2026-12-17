@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Un losange a pour côté ${{randint(2, 15)}}$ cm. Calculer son périmètre en cm.
-answer: '{{4*mustaches[0]}}'
-explanation: Les quatre côtés d'un losange ont la même longueur. On a $\mathcal{P} = 4\times {{mustaches[0]}} = {{4*mustaches[0]}}$ cm.
+variables:
+  a: randint(2, 15)
+text: Un losange a pour côté ${{a}}$ cm. Calculer son périmètre en cm.
+answer: '{{4*a}}'
+explanation: Les quatre côtés d'un losange ont la même longueur. On a $\mathcal{P} = 4\times {{a}} = {{4*a}}$ cm.

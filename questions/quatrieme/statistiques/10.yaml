@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: La somme de ${{randint(3, 8)}}$ notes est égale à ${{mustaches[0]*mustaches[0]+9*mustaches[0]}}$. Calculer la moyenne de ces notes.
-answer: '{{mustaches[0]+9}}'
-explanation: On divise la somme des notes par le nombre de notes. On obtient ${{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[0]+9}}$.
+variables:
+  a: randint(3, 8)
+  b: a*a+9*a
+text: La somme de ${{a}}$ notes est égale à ${{b}}$. Calculer la moyenne de ces notes.
+answer: '{{a+9}}'
+explanation: On divise la somme des notes par le nombre de notes. On obtient ${{b}}\div {{a}} = {{a+9}}$.

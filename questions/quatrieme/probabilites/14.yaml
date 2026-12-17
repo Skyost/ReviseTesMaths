@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Parmi $100$ tickets, ${{randint(10, 70)}}$ sont gagnants. On en tire un au hasard. Donner la probabilité de perdre, en %.
-answer: '{{100-mustaches[0]}}'
-explanation: Il y a $100-{{mustaches[0]}} = {{100-mustaches[0]}}$ tickets perdants sur $100$. La probabilité de perdre est donc de ${{100-mustaches[0]}}$ %.
+variables:
+  a: randint(10, 70)
+text: Parmi $100$ tickets, ${{a}}$ sont gagnants. On en tire un au hasard. Donner la probabilité de perdre, en %.
+answer: '{{100-a}}'
+explanation: Il y a $100-{{a}} = {{100-a}}$ tickets perdants sur $100$. La probabilité de perdre est donc de ${{100-a}}$ %.

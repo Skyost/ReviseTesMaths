@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Augmenter $200$ de ${{randint(2, 45)}}$ %.
-answer: '{{200+2*mustaches[0]}}'
-explanation: La hausse est de $\frac{ {{mustaches[0]}} }{100}\times 200 = {{2*mustaches[0]}}$. La nouvelle valeur vaut donc $200+{{2*mustaches[0]}} = {{200+2*mustaches[0]}}$.
+variables:
+  a: randint(2, 45)
+text: Augmenter $200$ de ${{a}}$ %.
+answer: '{{200+2*a}}'
+explanation: La hausse est de $\frac{ {{a}} }{100}\times 200 = {{2*a}}$. La nouvelle valeur vaut donc $200+{{2*a}} = {{200+2*a}}$.

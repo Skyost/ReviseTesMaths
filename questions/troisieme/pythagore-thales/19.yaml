@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: On donne $\frac{AB}{CD} = \frac{OA}{OC}$. Si $AB = {{randint(2, 9)}}$ cm, $OA = {{randint(2, 5)}}$ cm et $OC = {{mustaches[1]*randint(2, 4)}}$ cm, calculer $CD$ en cm.
-answer: '{{mustaches[0]*mustaches[2]/mustaches[1]}}'
-explanation: On a $\frac{ {{mustaches[0]}} }{CD} = \frac{ {{mustaches[1]}} }{ {{mustaches[2]}} }$. Par égalité des produits en croix, ${{mustaches[1]}}\times CD = {{mustaches[0]}}\times {{mustaches[2]}}$. On en déduit $CD = {{mustaches[0]*mustaches[2]}}\div {{mustaches[1]}} = {{mustaches[0]*mustaches[2]/mustaches[1]}}$ cm.
+variables:
+  a: randint(2, 9)
+  b: randint(2, 5)
+  c: b*randint(2, 4)
+text: On donne $\frac{AB}{CD} = \frac{OA}{OC}$. Si $AB = {{a}}$ cm, $OA = {{b}}$ cm et $OC = {{c}}$ cm, calculer $CD$ en cm.
+answer: '{{a*c/b}}'
+explanation: On a $\frac{ {{a}} }{CD} = \frac{ {{b}} }{ {{c}} }$. Par égalité des produits en croix, ${{b}}\times CD = {{a}}\times {{c}}$. On en déduit $CD = {{a*c}}\div {{b}} = {{a*c/b}}$ cm.

@@ -1,6 +1,9 @@
-version: 2
 category: normal
 type: input
-text: Soit $g:x\mapsto {{randint(2, 9)}}-{{randint(2, 6)}}x$. Déterminer l'antécédent de ${{mustaches[0]+mustaches[1]*randint(2, 5)}}$ par $g$.
-answer: '{{-(mustaches[2]-mustaches[0])/mustaches[1]}}'
-explanation: On cherche $x$ tel que ${{mustaches[0]}}-{{mustaches[1]}}x = {{mustaches[2]}}$. On obtient $-{{mustaches[1]}}x = {{mustaches[2]-mustaches[0]}}$, donc $x = -{{(mustaches[2]-mustaches[0])/mustaches[1]}}$. On vérifie que $g(-{{(mustaches[2]-mustaches[0])/mustaches[1]}}) = {{mustaches[2]}}$.
+variables:
+  a: randint(2, 9)
+  b: randint(2, 6)
+  c: a+b*randint(2, 5)
+text: Soit $g:x\mapsto {{a}}-{{b}}x$. Déterminer l'antécédent de ${{c}}$ par $g$.
+answer: '{{-(c-a)/b}}'
+explanation: On cherche $x$ tel que ${{a}}-{{b}}x = {{c}}$. On obtient $-{{b}}x = {{c-a}}$, donc $x = -{{(c-a)/b}}$. On vérifie que $g(-{{(c-a)/b}}) = {{c}}$.

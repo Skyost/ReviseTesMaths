@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer $2x^2-5$ pour $x=-{{randint(2, 7)}}$.
-answer: '{{2*mustaches[0]*mustaches[0]-5}}'
-explanation: On remplace $x$ par $-{{mustaches[0]}}$. On a $2\times (-{{mustaches[0]}})^2-5 = 2\times {{mustaches[0]*mustaches[0]}}-5 = {{2*mustaches[0]*mustaches[0]-5}}$.
+variables:
+  a: randint(2, 7)
+text: Calculer $2x^2-5$ pour $x=-{{a}}$.
+answer: '{{2*a*a-5}}'
+explanation: On remplace $x$ par $-{{a}}$. On a $2\times (-{{a}})^2-5 = 2\times {{a*a}}-5 = {{2*a*a-5}}$.

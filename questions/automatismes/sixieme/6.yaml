@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(1, 19) * 10 + randint(1, 9)'
+text: 'Écris {{n}} dixièmes sous forme décimale.'
+answer: '{{n / 10}}'
+explanation: 'Dix dixièmes font une unité. On divise {{n}} par 10 et on obtient {{n / 10}}.'

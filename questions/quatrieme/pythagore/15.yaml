@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Un triangle rectangle a pour côtés de l'angle droit ${{randint(2, 9)}}$ cm et ${{randint(2, 9)}}$ cm. Calculer le carré de la longueur de l'hypoténuse en cm².
-answer: '{{mustaches[0]*mustaches[0]+mustaches[1]*mustaches[1]}}'
-explanation: D'après le théorème de Pythagore, le carré cherché vaut ${{mustaches[0]}}^2+{{mustaches[1]}}^2 = {{mustaches[0]*mustaches[0]}}+{{mustaches[1]*mustaches[1]}} = {{mustaches[0]*mustaches[0]+mustaches[1]*mustaches[1]}}$ cm².
+variables:
+  a: randint(2, 9)
+  b: randint(2, 9)
+text: Un triangle rectangle a pour côtés de l'angle droit ${{a}}$ cm et ${{b}}$ cm. Calculer le carré de la longueur de l'hypoténuse en cm².
+answer: '{{a*a+b*b}}'
+explanation: D'après le théorème de Pythagore, le carré cherché vaut ${{a}}^2+{{b}}^2 = {{a*a}}+{{b*b}} = {{a*a+b*b}}$ cm².

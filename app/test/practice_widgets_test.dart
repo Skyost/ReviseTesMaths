@@ -5,8 +5,11 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/fluency/question.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/fluency/settings.dart';
+import 'package:drift/native.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
@@ -22,10 +25,39 @@ import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 
-Widget _app(Widget child) => ProviderScope(
+/// Two fluency levels, each with two exercises.
+Map<String, dynamic> _fluencyBundle() => {
+  'id': kFluencyGradeId,
+  'name': 'Automatismes',
+  'short': 'Auto',
+  'chapters': ['/$kFluencyGradeId/seconde', '/$kFluencyGradeId/troisieme'],
+  'content': [
+    for (final (id, name) in [('seconde', 'Seconde'), ('troisieme', 'Troisième')])
+      {
+        'id': id,
+        'name': name,
+        'icon': 0,
+        'description': 'Exercices de $name',
+        'questions': ['/$kFluencyGradeId/$id/1.json', '/$kFluencyGradeId/$id/2.json'],
+        'content': [
+          for (int i = 1; i <= 2; i++)
+            {
+              'type': 'input',
+              'decimalOnly': true,
+              'variables': {'a': 'randint(1, 100)'},
+              'text': '$name $i : {{a}}',
+              'answer': '{{a}}',
+            },
+        ],
+      },
+  ],
+};
+
+Widget _app(Widget child, {QuestionDatabase? database}) => ProviderScope(
   overrides: [
+    if (database != null) questionDatabaseProvider.overrideWithValue(database),
     currentGradeProvider.overrideWithBuild((_, _) => const Grade(id: 'seconde', name: 'Seconde', short: '2nde', chapters: [])),
-    chapterListProvider.overrideWithBuild((_, _) => []),
+    chapterListProvider.overrideWith((_) => Stream.value([])),
     statsProvider.overrideWithBuild((_, _) => const Stats()),
     autoRefreshCurrentGradeSettingsEntryProvider.overrideWithBuild((_, _) => false),
     showIntroSettingsEntryProvider.overrideWithBuild((_, _) => false),
@@ -63,19 +95,23 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(_app(const HomePage()));
+    final database = QuestionDatabase(executor: NativeDatabase.memory());
+    addTearDown(database.close);
+    final bundle = GradeBundle.fromJson(_fluencyBundle());
+    await tester.runAsync(() => database.replaceContent(chapters: bundle.chapters, questions: bundle.questions));
+    await tester.pumpWidget(_app(const HomePage(), database: database));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Automatismes'));
     await tester.tap(find.text('Automatismes'));
     await tester.pumpAndSettle();
-    expect(find.text(FluencyLevel.seconde.topics), findsOneWidget);
+    expect(find.text('Exercices de Seconde'), findsOneWidget);
     await tester.tapAt(tester.getTopRight(find.byType(FSlider)) + const Offset(-12, 10));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(EditableText));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Troisième'));
     await tester.pumpAndSettle();
-    expect(find.text(FluencyLevel.troisieme.topics), findsOneWidget);
+    expect(find.text('Exercices de Troisième'), findsOneWidget);
     await tester.tap(find.text('Chronomètre'));
     await tester.pumpAndSettle();
     await tester.tap(find.text("C'est parti !"));
@@ -83,7 +119,7 @@ void main() {
     final page = tester.widget<QuestionsPage>(find.byType(QuestionsPage));
     expect(page.enableCounter, isTrue);
     expect(page.questions, hasLength(20));
-    expect(page.questions.every((context) => context.question is FluencyQuestion), isTrue);
+    expect(page.questions.every((context) => context is InputQuestionContext && context.question.chapterId == 'troisieme'), isTrue);
     expect(find.text('Question 1/20'), findsOneWidget);
     await tester.tap(find.byIcon(FLucideIcons.x));
     await tester.pumpAndSettle();
@@ -125,11 +161,9 @@ void main() {
   });
 
   testWidgets('Numerical questions reject expressions and show the solution only during review', (tester) async {
-    final question = const FluencyQuestion(
-      text: 'Quelle est la moitié de −3 ?',
-      answer: -1.5,
-      explanation: 'On divise par deux.',
-    ).toContext();
+    final question = ChapterQuestionContext(
+      const InputQuestion(chapterId: 'seconde', text: 'Quelle est la moitié de −3 ?', answer: '-1,5', decimalOnly: true, explanation: 'On divise par deux.'),
+    ) as InputQuestionContext;
     Answer? submitted;
     await tester.pumpWidget(
       _app(
@@ -152,7 +186,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, '-1,5');
     await tester.tap(find.text('Terminer'));
-    expect(await question.verify(submitted!.object), isTrue);
+    expect(question.verify(submitted!.object), isTrue);
     await tester.pumpWidget(
       _app(
         AnswersReview(

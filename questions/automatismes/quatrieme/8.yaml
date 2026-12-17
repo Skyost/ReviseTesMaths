@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  v: '5 * randint(3, 18)'
+  h: 'randint(2, 5)'
+text: 'Un véhicule parcourt {{v * h}} km en {{h}} h. Quelle est sa vitesse moyenne en km/h ?'
+answer: '{{v}}'
+explanation: 'On divise la distance par la durée. ${{v * h}} \div {{h}} = {{v}}$.'

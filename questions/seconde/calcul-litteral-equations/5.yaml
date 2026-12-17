@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: yesNo
-text: L'équation $x^2 = {{randint(-10,10)}}$ possède au moins une solution.
-answer: '{{mustaches[0] >= 0}}'
+variables:
+  a: randint(-10,10)
+text: L'équation $x^2 = {{a}}$ possède au moins une solution.
+answer: '{{a >= 0}}'
 explanation: Un carré est toujours positif ou nul. Réciproquement, tout réel positif ou nul est le carré de sa racine carrée. L'équation $x^2 = a$ admet donc au moins une solution réelle si et seulement si $a\ge 0$.

@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Une recette est donnée par $R(x) = {{randint(12, 45)}}x$. Pour quelle quantité $x$ la recette vaut-elle ${{mustaches[0]*randint(10, 30)}}$ € ?
-answer: '{{mustaches[1]/mustaches[0]}}'
-explanation: On cherche $x$ tel que ${{mustaches[0]}}x = {{mustaches[1]}}$. D'où $x = {{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$.
+variables:
+  a: randint(12, 45)
+  b: a*randint(10, 30)
+text: Une recette est donnée par $R(x) = {{a}}x$. Pour quelle quantité $x$ la recette vaut-elle ${{b}}$ € ?
+answer: '{{b/a}}'
+explanation: On cherche $x$ tel que ${{a}}x = {{b}}$. D'où $x = {{b}}\div {{a}} = {{b/a}}$.

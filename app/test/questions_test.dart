@@ -133,7 +133,7 @@ void main() {
         fillBlank: true,
       ),
     ) as ChoiceQuestionContext;
-    final answer = Answer<Set<int>>(object: question.targetChoices!);
+    final answer = Answer<Set<int>>(object: question.targetChoices);
     for (final review in [false, true]) {
       await tester.pumpWidget(
         _app(
@@ -177,7 +177,7 @@ void main() {
     }
     await tester.tap(find.text('Terminer'));
     await tester.pumpAndSettle();
-    expect(await question.verify(submitted!.object), isTrue);
+    expect(question.verify(submitted!.object), isTrue);
   });
 
   testWidgets('A single choice replaces the previous selection and a gap is filled in the prompt', (tester) async {
@@ -215,7 +215,7 @@ void main() {
       expect(find.textContaining('angles droits', findRichText: true), findsNothing);
       await tester.tap(find.text('Terminer'));
       await tester.pumpAndSettle();
-      expect(await question.verify(submitted!.object), isTrue);
+      expect(question.verify(submitted!.object), isTrue);
       await tester.pumpWidget(_app(AnswersReview(questions: [question], answers: [submitted!.copyWith(isCorrect: true)])));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Question 1'));
@@ -292,8 +292,8 @@ void main() {
     await tester.tap(find.text('Terminer'));
     await tester.pumpAndSettle();
     expect(submitted?.object, '20');
-    expect(await question.verify(submitted!.object), isTrue);
-    expect(await question.verify('14'), isFalse);
+    expect(question.verify(submitted!.object), isTrue);
+    expect(question.verify('14'), isFalse);
   });
 
   testWidgets('True/false selection and correction keep the same answer', (tester) async {
@@ -317,7 +317,7 @@ void main() {
     await tester.tap(find.text('Terminer'));
     await tester.pumpAndSettle();
     expect(submitted?.object, isTrue);
-    final answer = submitted!.copyWith(isCorrect: await question.verify(submitted!.object));
+    final answer = submitted!.copyWith(isCorrect: question.verify(submitted!.object));
     await tester.pumpWidget(_app(AnswersReview(questions: [question], answers: [answer])));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Question 1'));

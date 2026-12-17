@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Donner le plus grand multiple de ${{randint(6, 9)}}$ strictement inférieur à ${{randint(60, 130)}}$.
-answer: '{{mustaches[0]*floor((mustaches[1]-1)/mustaches[0])}}'
-explanation: On a ${{mustaches[0]}}\times {{floor((mustaches[1]-1)/mustaches[0])}} = {{mustaches[0]*floor((mustaches[1]-1)/mustaches[0])}}$ et ${{mustaches[0]}}\times {{floor((mustaches[1]-1)/mustaches[0])+1}} = {{mustaches[0]*(floor((mustaches[1]-1)/mustaches[0])+1)}}$. Ce dernier multiple n'est plus strictement inférieur à ${{mustaches[1]}}$.
+variables:
+  a: randint(6, 9)
+  b: randint(60, 130)
+text: Donner le plus grand multiple de ${{a}}$ strictement inférieur à ${{b}}$.
+answer: '{{a*floor((b-1)/a)}}'
+explanation: On a ${{a}}\times {{floor((b-1)/a)}} = {{a*floor((b-1)/a)}}$ et ${{a}}\times {{floor((b-1)/a)+1}} = {{a*(floor((b-1)/a)+1)}}$. Ce dernier multiple n'est plus strictement inférieur à ${{b}}$.

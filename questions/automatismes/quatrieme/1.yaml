@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 12)'
+  b: 'randint(2, 10)'
+text: 'Calcule $(-{{a}}) \times (-{{b}})$.'
+answer: '{{a * b}}'
+explanation: 'Le produit de deux nombres négatifs est positif. ${{a}} \times {{b}} = {{a * b}}$.'

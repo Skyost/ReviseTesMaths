@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Dans un agrandissement de rapport ${{randint(2, 5)}}$, que devient une longueur de ${{randint(3, 9)}}$ cm, en cm ?
-answer: '{{mustaches[0]*mustaches[1]}}'
-explanation: Chaque longueur est multipliée par le rapport de l'agrandissement. On obtient ${{mustaches[0]}}\times {{mustaches[1]}} = {{mustaches[0]*mustaches[1]}}$ cm.
+variables:
+  a: randint(2, 5)
+  b: randint(3, 9)
+text: Dans un agrandissement de rapport ${{a}}$, que devient une longueur de ${{b}}$ cm, en cm ?
+answer: '{{a*b}}'
+explanation: Chaque longueur est multipliée par le rapport de l'agrandissement. On obtient ${{a}}\times {{b}} = {{a*b}}$ cm.

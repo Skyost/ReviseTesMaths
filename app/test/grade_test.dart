@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
 import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
@@ -26,17 +27,17 @@ import 'package:revise_tes_maths/utils/app_theme.dart';
 const _grade = Grade(id: 'sixieme', name: 'Sixième', short: '6ème', chapters: []);
 
 /// Builds a minimal API response with a single chapter and a single question.
-http.Response _bundle(Grade grade, String chapter) => http.Response.bytes(
+http.Response _bundle(Grade grade, String chapter, {String chapterId = 'calcul'}) => http.Response.bytes(
   utf8.encode(
     jsonEncode({
       ...grade.toJson(),
-      'chapters': ['/${grade.id}/calcul'],
+      'chapters': ['/${grade.id}/$chapterId'],
       'content': [
         {
-          'id': 'calcul',
+          'id': chapterId,
           'name': chapter,
           'icon': 1,
-          'questions': ['/${grade.id}/calcul/1.json'],
+          'questions': ['/${grade.id}/$chapterId/1.json'],
           'content': [
             {'type': 'input', 'category': 'quick', 'text': 'Calculer 7 + 4.', 'answer': '11', 'explanation': 'On obtient 11.'},
           ],
@@ -46,6 +47,16 @@ http.Response _bundle(Grade grade, String chapter) => http.Response.bytes(
   ),
   200,
 );
+
+/// The fluency exercises, downloaded with every grade.
+http.Response _fluency() => _bundle(
+  const Grade(id: kFluencyGradeId, name: 'Automatismes', short: 'Auto', chapters: []),
+  'Sixième',
+  chapterId: 'sixieme',
+);
+
+/// Answers the requests for the fluency exercises, and the other ones with [response].
+MockClient _api(FutureOr<http.Response> Function(http.Request request) response) => MockClient((request) async => request.url.path.contains(kFluencyGradeId) ? _fluency() : await response(request));
 
 /// Stores metadata in a temporary directory and questions in an isolated database.
 Future<ProviderContainer> _storage() async {
@@ -62,6 +73,15 @@ Future<ProviderContainer> _storage() async {
   final container = ProviderContainer.test(overrides: [questionDatabaseProvider.overrideWithValue(database)]);
   await container.read(currentGradeProvider.future);
   return container;
+}
+
+/// Reads the chapters of the current grade. A stream that nobody listens to is paused.
+Future<List<Chapter>> _chapters(ProviderContainer container) async {
+  final subscription = container.listen(chapterListProvider.future, (_, _) {});
+  addTearDown(subscription.close);
+  // Let the database emit the chapters saved by the last synchronization.
+  await Future<void>.delayed(Duration.zero);
+  return subscription.read();
 }
 
 /// Controls the completion of a download without using the network in widget tests.
@@ -90,13 +110,14 @@ void main() {
       () async {
         expect(await notifier.changeGrade(_grade), isTrue);
         expect(requests, ['/api/v1/sixieme/bundle.json']);
+        expect((await database.watchChapters(kFluencyGradeId).first).single.name, 'Sixième');
         expect((await container.read(currentGradeProvider.future))?.chapterCount, 1);
-        expect((await container.read(chapterListProvider.future)).single.name, 'Calcul');
+        expect((await _chapters(container)).single.name, 'Calcul');
 
         // Renaming a chapter does not change the URLs in grade.json.
         response = _bundle(_grade, 'Calcul mental et écrit');
         expect(await notifier.refreshGrade(), isTrue);
-        expect((await container.read(chapterListProvider.future)).single.name, 'Calcul mental et écrit');
+        expect((await _chapters(container)).single.name, 'Calcul mental et écrit');
         final lastSync = (await container.read(statsProvider.future)).lastSynchronizationDate;
         expect(lastSync, isNotNull);
         response = http.Response('', 503);
@@ -106,11 +127,11 @@ void main() {
         // Read the files again as on a new launch, without a network connection.
         container.invalidate(currentGradeProvider);
         expect((await container.read(currentGradeProvider.future))?.id, _grade.id);
-        expect((await container.read(chapterListProvider.future)).single.name, 'Calcul mental et écrit');
-        expect((await database.listQuestions()).single.explanation, 'On obtient 11.');
+        expect((await _chapters(container)).single.name, 'Calcul mental et écrit');
+        expect((await database.listQuestions(chapterId: 'calcul')).single.explanation, 'On obtient 11.');
         expect(requests, hasLength(3));
       },
-      () => MockClient((request) async {
+      () => _api((request) {
         requests.add(request.url.path);
         return response;
       }),
@@ -128,8 +149,8 @@ void main() {
       firstResponse.complete(_bundle(_grade, 'Calcul'));
       expect(await first, isFalse);
       expect((await container.read(currentGradeProvider.future))?.id, second.id);
-      expect((await container.read(chapterListProvider.future)).single.name, 'Calcul littéral');
-    }, () => MockClient((request) async => request.url.path.contains(_grade.id) ? firstResponse.future : _bundle(second, 'Calcul littéral')));
+      expect((await _chapters(container)).single.name, 'Calcul littéral');
+    }, () => _api((request) => request.url.path.contains(_grade.id) ? firstResponse.future : _bundle(second, 'Calcul littéral')));
   });
 
   testWidgets('The picker waits for storage, offers a retry and returns the selected grade once', (tester) async {

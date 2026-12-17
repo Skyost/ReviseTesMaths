@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
-import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 
 /// Watches the decks written by the student.
@@ -79,26 +78,9 @@ class CustomQuestion {
   /// Reads a stored question. Returns `null` if the type is unknown.
   static ChapterQuestion? questionFromJson(int deckId, Map<String, dynamic> json) {
     try {
-      return ChapterQuestion.fromJson(
-        Chapter(
-          gradeId: 'custom',
-          id: CustomDeck.chapterIdOf(deckId),
-          name: '',
-          iconCodePoint: 0,
-          questions: const [],
-        ),
-        json,
-      );
+      return ChapterQuestion.fromJson(CustomDeck.chapterIdOf(deckId), json);
     } catch (_) {
       return null;
     }
   }
-}
-
-/// Allows to store a question written by the student.
-extension CustomQuestionJson on ChapterQuestion {
-  /// Converts the question to JSON, without the fields managed by the app.
-  Map<String, dynamic> toCustomQuestionJson() => toJson()
-    ..remove('chapterId')
-    ..remove('verifyScript');
 }

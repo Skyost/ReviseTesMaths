@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Dans un triangle rectangle, les carrés construits sur les côtés de l'angle droit ont pour aires ${{randint(5, 40)}}$ cm² et ${{randint(5, 40)}}$ cm². Donner l'aire du carré construit sur l'hypoténuse en cm².
-answer: '{{mustaches[0]+mustaches[1]}}'
-explanation: D'après le théorème de Pythagore, l'aire cherchée est la somme des aires des deux autres carrés. On a ${{mustaches[0]}}+{{mustaches[1]}} = {{mustaches[0]+mustaches[1]}}$ cm².
+variables:
+  a: randint(5, 40)
+  b: randint(5, 40)
+text: Dans un triangle rectangle, les carrés construits sur les côtés de l'angle droit ont pour aires ${{a}}$ cm² et ${{b}}$ cm². Donner l'aire du carré construit sur l'hypoténuse en cm².
+answer: '{{a+b}}'
+explanation: D'après le théorème de Pythagore, l'aire cherchée est la somme des aires des deux autres carrés. On a ${{a}}+{{b}} = {{a+b}}$ cm².

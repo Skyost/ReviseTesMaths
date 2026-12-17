@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(5, 25)'
+text: 'Calcule la somme des entiers de 1 à {{n}} inclus.'
+answer: '{{n * (n + 1) / 2}}'
+explanation: 'On utilise $1 + \ldots + n = \frac{n(n+1)}{2}$. Ici, $\frac{ {{n}} \times {{n + 1}} }{2} = {{n * (n + 1) / 2}}$.'

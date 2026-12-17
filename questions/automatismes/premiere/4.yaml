@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 12)'
+  r: 'randint(2, 8)'
+  n: 'randint(3, 10)'
+text: 'La suite arithmétique $(u_n)$ a pour premier terme $u_0 = {{a}}$ et pour raison {{r}}. Calcule $u_{ {{n}} }$.'
+answer: '{{a + n * r}}'
+explanation: 'On ajoute {{n}} fois la raison. $u_{ {{n}} } = {{a}} + {{n}} \times {{r}} = {{a + n * r}}$.'

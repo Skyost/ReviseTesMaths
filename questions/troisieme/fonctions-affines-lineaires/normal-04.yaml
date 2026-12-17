@@ -1,6 +1,9 @@
-version: 2
 category: normal
 type: input
-text: Une fonction affine $h$ a pour coefficient directeur ${{randint(2, 6)}}$ et vérifie $h(-{{randint(1, 5)}}) = {{randint(1, 9)}}$. Calculer son ordonnée à l'origine.
-answer: '{{mustaches[2]+mustaches[0]*mustaches[1]}}'
-explanation: On écrit $h(x) = {{mustaches[0]}}x+b$. On a ${{mustaches[0]}}\times (-{{mustaches[1]}})+b = {{mustaches[2]}}$, soit $-{{mustaches[0]*mustaches[1]}}+b = {{mustaches[2]}}$. L'ordonnée à l'origine vaut donc ${{mustaches[2]+mustaches[0]*mustaches[1]}}$.
+variables:
+  a: randint(2, 6)
+  b: randint(1, 5)
+  c: randint(1, 9)
+text: Une fonction affine $h$ a pour coefficient directeur ${{a}}$ et vérifie $h(-{{b}}) = {{c}}$. Calculer son ordonnée à l'origine.
+answer: '{{c+a*b}}'
+explanation: On écrit $h(x) = {{a}}x+b$. On a ${{a}}\times (-{{b}})+b = {{c}}$, soit $-{{a*b}}+b = {{c}}$. L'ordonnée à l'origine vaut donc ${{c+a*b}}$.

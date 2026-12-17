@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Soit $(u_n)$ une suite arithmétique avec $u_0= {{randint(1, 8)}}$ et $r = 3$. Calculer $u_4$.
-answer: '{{mustaches[0]+12}}'
-explanation: De $u_0$ à $u_4$, on ajoute quatre fois la raison. On obtient $u_4 = {{mustaches[0]}}+4\times 3 = {{mustaches[0]+12}}$.
+variables:
+  a: randint(1, 8)
+text: Soit $(u_n)$ une suite arithmétique avec $u_0= {{a}}$ et $r = 3$. Calculer $u_4$.
+answer: '{{a+12}}'
+explanation: De $u_0$ à $u_4$, on ajoute quatre fois la raison. On obtient $u_4 = {{a}}+4\times 3 = {{a+12}}$.

@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Résoudre $\frac{x-{{randint(1, 9)}} }{x+{{randint(1, 9)}} } = 0$.
-answer: '{{mustaches[0]}}'
-explanation: La valeur $-{{mustaches[1]}}$ est interdite. Le numérateur s'annule pour $x = {{mustaches[0]}}$ et le dénominateur vaut alors ${{mustaches[0]+mustaches[1]}}$. L'unique solution est donc ${{mustaches[0]}}$.
+variables:
+  a: randint(1, 9)
+  b: randint(1, 9)
+text: Résoudre $\frac{x-{{a}} }{x+{{b}} } = 0$.
+answer: '{{a}}'
+explanation: La valeur $-{{b}}$ est interdite. Le numérateur s'annule pour $x = {{a}}$ et le dénominateur vaut alors ${{a+b}}$. L'unique solution est donc ${{a}}$.

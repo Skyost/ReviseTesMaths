@@ -1,6 +1,9 @@
-version: 2
 category: normal
 type: input
-text: Je choisis un nombre, je le multiplie par ${{randint(3, 6)}}$, puis j'ajoute ${{randint(2, 9)}}$. J'obtiens ${{mustaches[0]*randint(4, 12)+mustaches[1]}}$. Quel nombre ai-je choisi ?
-answer: '{{(mustaches[2]-mustaches[1])/mustaches[0]}}'
-explanation: On effectue les opérations en sens inverse. On calcule ${{mustaches[2]}}-{{mustaches[1]}} = {{mustaches[2]-mustaches[1]}}$, puis ${{mustaches[2]-mustaches[1]}}\div {{mustaches[0]}} = {{(mustaches[2]-mustaches[1])/mustaches[0]}}$.
+variables:
+  a: randint(3, 6)
+  b: randint(2, 9)
+  c: a*randint(4, 12)+b
+text: Je choisis un nombre, je le multiplie par ${{a}}$, puis j'ajoute ${{b}}$. J'obtiens ${{c}}$. Quel nombre ai-je choisi ?
+answer: '{{(c-b)/a}}'
+explanation: On effectue les opérations en sens inverse. On calcule ${{c}}-{{b}} = {{c-b}}$, puis ${{c-b}}\div {{a}} = {{(c-b)/a}}$.

@@ -82,10 +82,10 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
     switch (widget.question?.question) {
       case ChoiceQuestion(choices: final questionChoices, :final answers):
         for (int i = 0; i < questionChoices.length; i++) {
-          choices.add((controller: TextEditingController(text: questionChoices[i]), correct: answers?.contains(i + 1) == true));
+          choices.add((controller: TextEditingController(text: questionChoices[i]), correct: answers.contains(i + 1)));
         }
       case InputQuestion(answer: final questionAnswer):
-        answer.text = questionAnswer ?? '';
+        answer.text = questionAnswer;
       case YesNoQuestion(answer: final questionAnswer):
         yesNoAnswer = questionAnswer != 'false';
       case AssociationQuestion(associations: final questionAssociations):
@@ -395,7 +395,7 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
   bool get hasUnsavedChanges => !isLoading && !mapEquals(_jsonEncodable(_currentJson), _jsonEncodable(initialJson));
 
   /// The JSON of the question being written, valid or not.
-  Map<String, dynamic>? get _currentJson => buildQuestion(validate: false).question?.toCustomQuestionJson();
+  Map<String, dynamic>? get _currentJson => buildQuestion(validate: false).question?.toJson();
 
   /// Flattens the nested lists and maps so that [mapEquals] can compare them.
   Map<String, String>? _jsonEncodable(Map<String, dynamic>? json) => json?.map((key, value) => MapEntry(key, value.toString()));

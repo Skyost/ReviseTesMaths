@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer le volume, en cm³, d'un cube d'arête ${{randint(2, 7)}}$ cm.
-answer: '{{mustaches[0]*mustaches[0]*mustaches[0]}}'
-explanation: On multiplie les trois dimensions du cube. On a $\mathcal{V} = {{mustaches[0]}}\times {{mustaches[0]}}\times {{mustaches[0]}} = {{mustaches[0]*mustaches[0]*mustaches[0]}}$ cm³.
+variables:
+  a: randint(2, 7)
+text: Calculer le volume, en cm³, d'un cube d'arête ${{a}}$ cm.
+answer: '{{a*a*a}}'
+explanation: On multiplie les trois dimensions du cube. On a $\mathcal{V} = {{a}}\times {{a}}\times {{a}} = {{a*a*a}}$ cm³.

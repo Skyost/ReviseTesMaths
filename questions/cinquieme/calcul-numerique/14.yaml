@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer $(5+{{randint(2, 8)}})\times 3$.
-answer: '{{15+mustaches[0]*3}}'
-explanation: On effectue d'abord la somme entre parenthèses. On obtient $5+{{mustaches[0]}} = {{mustaches[0]+5}}$, puis ${{mustaches[0]+5}}\times 3 = {{15+mustaches[0]*3}}$.
+variables:
+  a: randint(2, 8)
+text: Calculer $(5+{{a}})\times 3$.
+answer: '{{15+a*3}}'
+explanation: On effectue d'abord la somme entre parenthèses. On obtient $5+{{a}} = {{a+5}}$, puis ${{a+5}}\times 3 = {{15+a*3}}$.

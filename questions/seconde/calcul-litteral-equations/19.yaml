@@ -1,6 +1,10 @@
-version: 2
 category: quick
 type: input
-text: Résoudre dans $\mathbb{R}$ l'équation ${{randint(6, 9)}}x-{{randint(1, 5)}} = {{randint(2, 4)}}x+{{(mustaches[0]-mustaches[2])*randint(3, 8)-mustaches[1]}}$.
-answer: '{{(mustaches[3]+mustaches[1])/(mustaches[0]-mustaches[2])}}'
-explanation: On retranche ${{mustaches[2]}}x$ puis on ajoute ${{mustaches[1]}}$ aux deux membres. On obtient ${{mustaches[0]-mustaches[2]}}x = {{mustaches[3]+mustaches[1]}}$, soit $x = {{(mustaches[3]+mustaches[1])/(mustaches[0]-mustaches[2])}}$.
+variables:
+  a: randint(6, 9)
+  b: randint(1, 5)
+  c: randint(2, 4)
+  d: (a-c)*randint(3, 8)-b
+text: Résoudre dans $\mathbb{R}$ l'équation ${{a}}x-{{b}} = {{c}}x+{{d}}$.
+answer: '{{(d+b)/(a-c)}}'
+explanation: On retranche ${{c}}x$ puis on ajoute ${{b}}$ aux deux membres. On obtient ${{a-c}}x = {{d+b}}$, soit $x = {{(d+b)/(a-c)}}$.

@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Pour ${{randint(2, 5)}}$ cahiers identiques, on paie ${{mustaches[0]*3}}$ €. Combien coûtent ${{randint(6, 9)}}$ cahiers au même tarif, en euros ?
-answer: '{{mustaches[2]*3}}'
-explanation: Un cahier coûte ${{mustaches[1]}}\div {{mustaches[0]}} = 3$ €. On en déduit que ${{mustaches[2]}}$ cahiers coûtent ${{mustaches[2]}}\times 3 = {{mustaches[2]*3}}$ €.
+variables:
+  a: randint(2, 5)
+  b: a*3
+  c: randint(6, 9)
+text: Pour ${{a}}$ cahiers identiques, on paie ${{b}}$ €. Combien coûtent ${{c}}$ cahiers au même tarif, en euros ?
+answer: '{{c*3}}'
+explanation: Un cahier coûte ${{b}}\div {{a}} = 3$ €. On en déduit que ${{c}}$ cahiers coûtent ${{c}}\times 3 = {{c*3}}$ €.

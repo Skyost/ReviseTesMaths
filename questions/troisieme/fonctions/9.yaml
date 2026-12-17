@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Soit $g:x\mapsto x^2-1$. Calculer $g(-{{randint(2, 8)}})$.
-answer: '{{mustaches[0]*mustaches[0]-1}}'
-explanation: On remplace $x$ par $-{{mustaches[0]}}$. On obtient $g(-{{mustaches[0]}}) = (-{{mustaches[0]}})^2-1 = {{mustaches[0]*mustaches[0]}}-1 = {{mustaches[0]*mustaches[0]-1}}$.
+variables:
+  a: randint(2, 8)
+text: Soit $g:x\mapsto x^2-1$. Calculer $g(-{{a}})$.
+answer: '{{a*a-1}}'
+explanation: On remplace $x$ par $-{{a}}$. On obtient $g(-{{a}}) = (-{{a}})^2-1 = {{a*a}}-1 = {{a*a-1}}$.

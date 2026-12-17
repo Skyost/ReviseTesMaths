@@ -58,9 +58,6 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
   /// The countup controller.
   late CountupController? countupController = widget.enableCounter ? CountupController() : null;
 
-  /// Whether to display a loading indicator.
-  bool isLoading = false;
-
   /// Whether the questions are finished.
   bool isFinished = false;
 
@@ -105,20 +102,12 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
       questions: widget.questions,
       answers: answers,
       countupController: countupController,
-      onAnswerSubmitted: (answer) async {
-        setState(() => isLoading = true);
-        int currentQuestionIndex = answers.length;
-        QuestionContext questionContext = widget.questions[currentQuestionIndex];
-        await answersController.verifyAndAddAnswer(answer, questionContext);
-        setState(() => isLoading = false);
+      onAnswerSubmitted: (answer) => answersController.verifyAndAddAnswer(answer, widget.questions[answers.length]),
+      onCancel: () async {
+        if (await onCancel() && mounted) {
+          Navigator.pop(context);
+        }
       },
-      onCancel: isLoading
-          ? null
-          : () async {
-              if (await onCancel() && mounted) {
-                Navigator.pop(context);
-              }
-            },
     );
   }
 

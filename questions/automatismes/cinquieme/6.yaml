@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(1, 12)'
+  x: 'randint(2, 9)'
+text: 'Calcule ${{a}}x + {{b}}$ pour $x = {{x}}$.'
+answer: '{{a * x + b}}'
+explanation: 'On remplace $x$ par {{x}}. ${{a}} \times {{x}} + {{b}} = {{a * x + b}}$.'

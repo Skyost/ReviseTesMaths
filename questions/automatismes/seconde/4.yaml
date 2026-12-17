@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  dx: 'randint(2, 6)'
+  k: 'randint(-6, 6)'
+  y: 'randint(1, 8)'
+text: 'La droite passe par $A(1;{{y}})$ et $B({{dx + 1}};{{y + dx * k}})$. Quel est son coefficient directeur ?'
+answer: '{{k}}'
+explanation: 'On divise la variation des ordonnées par celle des abscisses. $\frac{ {{dx * k}} }{ {{dx}} } = {{k}}$.'

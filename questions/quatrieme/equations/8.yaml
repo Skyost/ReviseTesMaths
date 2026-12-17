@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Résoudre $x+{{randint(2, 9)}}={{randint(10, 20)}}$.
-answer: '{{mustaches[1]-mustaches[0]}}'
-explanation: On retranche ${{mustaches[0]}}$ aux deux membres de l'équation. On obtient $x = {{mustaches[1]}}-{{mustaches[0]}} = {{mustaches[1]-mustaches[0]}}$.
+variables:
+  a: randint(2, 9)
+  b: randint(10, 20)
+text: Résoudre $x+{{a}}={{b}}$.
+answer: '{{b-a}}'
+explanation: On retranche ${{a}}$ aux deux membres de l'équation. On obtient $x = {{b}}-{{a}} = {{b-a}}$.

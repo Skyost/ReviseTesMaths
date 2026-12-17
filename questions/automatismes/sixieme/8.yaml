@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(6, 12)'
+  b: 'randint(2, 5)'
+text: 'Un rectangle mesure {{a}} cm sur {{b}} cm. Quelle est son aire en cm² ?'
+answer: '{{a * b}}'
+explanation: 'On multiplie la longueur par la largeur. ${{a}} \times {{b}} = {{a * b}}$.'

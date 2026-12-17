@@ -4,7 +4,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/fluency/settings.dart';
+import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -150,18 +151,9 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
             if (settings case FluencyQuestionListSettings fluency)
               Padding(
                 padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-                child: FSelect<FluencyLevel>(
-                  label: const Text('Niveau'),
-                  description: Text(fluency.level.topics),
-                  contentConstraints: const FAutoWidthPortalConstraints(maxHeight: 360),
-                  items: {
-                    for (FluencyLevel level in FluencyLevel.values) level.label: level,
-                  },
-                  control: .managed(
-                    initial: fluency.level,
-                    toggleable: false,
-                    onChange: (level) => setState(() => settings = fluency.copyWith(level: level)),
-                  ),
+                child: _FluencyLevelSelect(
+                  level: fluency.level,
+                  onChange: (level) => setState(() => settings = fluency.copyWith(level: level)),
                 ),
               ),
             if (settings case MentalCalculationQuestionListSettings mental) ...[
@@ -256,6 +248,47 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
       chronometer: value ?? !settings.chronometer,
     ),
   );
+}
+
+/// Allows to pick a fluency level among the downloaded ones.
+class _FluencyLevelSelect extends ConsumerWidget {
+  /// The id of the selected level.
+  final String? level;
+
+  /// Triggered when the level changes.
+  final ValueChanged<String> onChange;
+
+  /// Creates a new fluency level select instance.
+  const _FluencyLevelSelect({
+    required this.level,
+    required this.onChange,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    List<Chapter> levels = ref.watch(fluencyLevelListProvider).value ?? [];
+    Chapter? selected = levels.where((chapter) => chapter.id == level).firstOrNull;
+    if (selected == null) {
+      return const SizedBox.shrink();
+    }
+    return FSelect<String>(
+      label: const Text('Niveau'),
+      description: selected.description == null ? null : Text(selected.description!),
+      contentConstraints: const FAutoWidthPortalConstraints(maxHeight: 360),
+      items: {
+        for (Chapter chapter in levels) chapter.name: chapter.id,
+      },
+      control: .managed(
+        initial: level,
+        toggleable: false,
+        onChange: (level) {
+          if (level != null) {
+            onChange(level);
+          }
+        },
+      ),
+    );
+  }
 }
 
 /// A switch that can also be toggled by pressing its tile.

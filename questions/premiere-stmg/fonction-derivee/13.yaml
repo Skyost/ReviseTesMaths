@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Si $f(x) = x^2-{{randint(2, 9)}}x+{{randint(1, 9)}}$, calculer $f'({{randint(1, 6)}})$.
-answer: '{{2*mustaches[2]-mustaches[0]}}'
-explanation: On a $f'(x) = 2x-{{mustaches[0]}}$. D'où $f'({{mustaches[2]}}) = 2\times {{mustaches[2]}}-{{mustaches[0]}} = {{2*mustaches[2]-mustaches[0]}}$.
+variables:
+  a: randint(2, 9)
+  b: randint(1, 9)
+  c: randint(1, 6)
+text: Si $f(x) = x^2-{{a}}x+{{b}}$, calculer $f'({{c}})$.
+answer: '{{2*c-a}}'
+explanation: On a $f'(x) = 2x-{{a}}$. D'où $f'({{c}}) = 2\times {{c}}-{{a}} = {{2*c-a}}$.

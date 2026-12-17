@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer $x^2$ pour $x = -{{randint(3, 12)}}$.
-answer: '{{mustaches[0]*mustaches[0]}}'
-explanation: On a $x^2 = (-{{mustaches[0]}})^2 = (-{{mustaches[0]}})\times (-{{mustaches[0]}}) = {{mustaches[0]*mustaches[0]}}$.
+variables:
+  a: randint(3, 12)
+text: Calculer $x^2$ pour $x = -{{a}}$.
+answer: '{{a*a}}'
+explanation: On a $x^2 = (-{{a}})^2 = (-{{a}})\times (-{{a}}) = {{a*a}}$.

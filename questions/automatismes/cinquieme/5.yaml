@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 6)'
+  b: 'randint(2, 8)'
+  d: 'randint(7, 13)'
+text: 'Complète avec le numérateur manquant. $\frac{ {{a}} }{ {{d}} } + \frac{ {{b}} }{ {{d}} } = \frac{?}{ {{d}} }$'
+answer: '{{a + b}}'
+explanation: 'On garde le dénominateur {{d}} et on additionne les numérateurs. ${{a}} + {{b}} = {{a + b}}$.'

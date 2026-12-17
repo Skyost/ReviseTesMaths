@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Je retranche ${{randint(5, 15)}}$ à un nombre et j'obtiens ${{randint(6, 20)}}$. Quel était le nombre de départ ?
-answer: '{{mustaches[1]+mustaches[0]}}'
-explanation: On ajoute à ${{mustaches[1]}}$ les ${{mustaches[0]}}$ unités qui ont été retranchées. On obtient ${{mustaches[1]}}+{{mustaches[0]}} = {{mustaches[1]+mustaches[0]}}$.
+variables:
+  a: randint(5, 15)
+  b: randint(6, 20)
+text: Je retranche ${{a}}$ à un nombre et j'obtiens ${{b}}$. Quel était le nombre de départ ?
+answer: '{{b+a}}'
+explanation: On ajoute à ${{b}}$ les ${{a}}$ unités qui ont été retranchées. On obtient ${{b}}+{{a}} = {{b+a}}$.

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 12)'
+  b: 'randint(2, 9)'
+text: 'Une suite convergente vérifie $u_{n+1} = \frac{u_n}{2} + {{a}}$ et $u_0 = {{b}}$. Quelle est sa limite ?'
+answer: '{{2 * a}}'
+explanation: 'Sa limite $L$ vérifie $L = L/2 + {{a}}$. On en déduit $L/2 = {{a}}$, puis $L = {{2 * a}}$.'

@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(12, 98)'
+text: 'Convertis {{n / 10}} m en centimètres.'
+answer: '{{n * 10}}'
+explanation: 'Un mètre vaut 100 cm. On multiplie donc {{n / 10}} par 100, ce qui donne {{n * 10}} cm.'

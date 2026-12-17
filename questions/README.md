@@ -72,17 +72,36 @@ explanation: On peut regrouper quatre des facteurs négatifs deux par deux. Il r
 Dans [cet exercice de cinquième](cinquieme/calcul-litteral/15.yaml), l’application tire une valeur de *x* à chaque présentation. Si elle tire 7, l’élève doit saisir 49 et le corrigé reprend le même 7.
 
 ```yaml
-version: 2
 category: quick
 type: input
-text: Calculer $x^2$ pour $x = {{randint(4, 12)}}$.
-answer: '{{mustaches[0]*mustaches[0]}}'
-explanation: On remplace $x$ par ${{mustaches[0]}}$. On obtient ${{mustaches[0]}}^2 = {{mustaches[0]}}\times {{mustaches[0]}} = {{mustaches[0]*mustaches[0]}}$.
+variables:
+  x: randint(4, 12)
+text: Calculer $x^2$ pour $x = {{x}}$.
+answer: '{{x*x}}'
+explanation: On remplace $x$ par ${{x}}$. On obtient ${{x}}^2 = {{x}}\times {{x}} = {{x*x}}$.
 ```
 
-`randint(4, 12)` inclut les deux bornes. Les résultats des expressions de l’énoncé sont mémorisés dans leur ordre d’apparition, à partir de `mustaches[0]`. Pour tirer un autre entier en excluant les précédents, utilise `{{randint(4, 12, mustaches)}}`.
+- **Variables.** Le bloc `variables` est évalué dans l’ordre, si bien que chaque variable peut utiliser les précédentes. Une variable n’apparaît que là où tu l’insères : tu peux donc tirer une valeur intermédiaire sans l’afficher. Évite les noms `e` et `pi`, réservés aux constantes.
+- **Valeurs insérées.** Entre doubles accolades, écris un nom de variable ou un calcul, comme `{{2 * a + 1}}`. Les décimaux s’affichent avec une virgule, et avec `{,}` à l’intérieur d’une formule. Les erreurs d’arrondi sont corrigées, si bien que `0.1 + 0.2` donne 0,3.
+- **Conditions.** Ajoute une liste `conditions` pour écarter certains tirages, par exemple `- a != b` ou `- (a * b) % 2 == 0`. L’application tire de nouvelles valeurs jusqu’à les respecter toutes.
+- **Formules LaTeX.** Une accolade LaTeX suivie d’une valeur s’écrit avec une espace, comme `\frac{ {{a}} }{2}`, pour ne pas former trois accolades.
 
-Vérifie les deux bornes et les cas où deux propositions pourraient devenir identiques. Le [moteur de l’application](../app/lib/model/pedagogy/questions/context.dart) évalue les expressions au moment du tirage.
+| Fonction | Résultat |
+| --- | --- |
+| `randint(2, 9)` | Un entier entre 2 et 9 inclus |
+| `randint(2, 9, [a, b])` | Un entier entre 2 et 9, différent de `a` et de `b` |
+| `choice([[3, 4, 5], [5, 12, 13]])` | Un élément de la liste, ici un triplet dont on lit `t[0]`, `t[1]` et `t[2]` |
+| `shuffle([n - 2, n, n + 1])` | La liste dans un ordre aléatoire |
+| `sort(valeurs)` et `join(valeurs, " ; ")` | La liste triée, puis écrite avec un séparateur |
+| `a == 1 ? "" : a` | Une valeur ou une autre selon une condition |
+
+Les fonctions mathématiques de [Scriny](https://pub.dev/packages/scriny), comme `floor`, `round`, `sqrt` ou `abs`, sont aussi disponibles, ainsi que la division entière `~/` et le reste `%`. Le [moteur](lib/template.dart) est partagé par le compilateur et l’application. Le compilateur effectue 200 tirages de chaque question pour vérifier que les valeurs restent affichables, que les propositions restent distinctes et que les réponses décimales attendues en sont bien.
+
+## Écrire des automatismes
+
+Les [automatismes](automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. Ces exercices sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier numérique.
+
+Le fichier [`grade.yaml`](automatismes/grade.yaml) contient `listed: false`. Le dossier n’apparaît donc pas dans la liste des classes, mais l’application le télécharge avec chacune d’elles. Les identifiants de ses dossiers ne doivent pas reprendre ceux d’un chapitre.
 
 ## Ajouter une figure
 
@@ -110,6 +129,7 @@ Avec **Dart 3.14 ou plus récent**, depuis la racine du dépôt, lance les même
 cd questions
 dart pub get --enforce-lockfile
 dart analyze --fatal-infos
+dart test
 dart run bin/compile_questions.dart
 ```
 
@@ -123,7 +143,7 @@ flutter pub get
 flutter test test/question_bank_test.dart
 ```
 
-Le [test de la banque](../app/test/question_bank_test.dart) relit chaque classe, enregistre les questions dans une base temporaire, vérifie les corrections après mélange, analyse les formules et décode les figures. Il effectue cinq tirages pour chaque énoncé à données variables.
+Le [test de la banque](../app/test/question_bank_test.dart) relit chaque classe, enregistre les questions dans une base temporaire, vérifie les corrections après mélange, analyse les formules et décode les figures. Il effectue cinq tirages pour chaque énoncé à données variables et compose une série de vingt automatismes à chaque niveau.
 
 <details>
 <summary><strong>Quels fichiers le compilateur publie-t-il ?</strong></summary>
@@ -135,6 +155,7 @@ Les chemins suivants sont relatifs à `/api/v1/` sur le [site de l’application
 | `index.json` | Liste ordonnée des classes |
 | `seconde/index.json` | Nom de la classe et liste de ses chapitres |
 | `seconde/bundle.json` | Toute la classe en un téléchargement, figures et corrigés compris |
+| `automatismes/bundle.json` | Les automatismes de tous les niveaux, téléchargés avec chaque classe |
 | `seconde/calcul-litteral-equations/index.json` | Métadonnées du chapitre et liste des questions |
 | `seconde/calcul-litteral-equations/1.json` | Un exercice individuel |
 

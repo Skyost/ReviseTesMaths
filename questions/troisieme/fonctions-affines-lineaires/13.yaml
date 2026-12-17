@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Par la fonction $x\mapsto {{randint(2, 7)}}x+{{randint(1, 9)}}$, déterminer l'antécédent de ${{mustaches[0]*randint(2, 9)+mustaches[1]}}$.
-answer: '{{(mustaches[2]-mustaches[1])/mustaches[0]}}'
-explanation: On résout ${{mustaches[0]}}x+{{mustaches[1]}} = {{mustaches[2]}}$. On obtient ${{mustaches[0]}}x = {{mustaches[2]-mustaches[1]}}$, puis $x = {{(mustaches[2]-mustaches[1])/mustaches[0]}}$.
+variables:
+  a: randint(2, 7)
+  b: randint(1, 9)
+  c: a*randint(2, 9)+b
+text: Par la fonction $x\mapsto {{a}}x+{{b}}$, déterminer l'antécédent de ${{c}}$.
+answer: '{{(c-b)/a}}'
+explanation: On résout ${{a}}x+{{b}} = {{c}}$. On obtient ${{a}}x = {{c-b}}$, puis $x = {{(c-b)/a}}$.

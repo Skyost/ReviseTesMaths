@@ -3,6 +3,490 @@
 part of 'database.dart';
 
 // ignore_for_file: type=lint
+class $ChapterTableTable extends ChapterTable
+    with TableInfo<$ChapterTableTable, DriftChapter> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ChapterTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _gradeIdMeta = const VerificationMeta(
+    'gradeId',
+  );
+  @override
+  late final GeneratedColumn<String> gradeId = GeneratedColumn<String>(
+    'grade_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<int> icon = GeneratedColumn<int>(
+    'icon',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _questionCountMeta = const VerificationMeta(
+    'questionCount',
+  );
+  @override
+  late final GeneratedColumn<int> questionCount = GeneratedColumn<int>(
+    'question_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    gradeId,
+    id,
+    name,
+    icon,
+    description,
+    questionCount,
+    position,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'chapter_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DriftChapter> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('grade_id')) {
+      context.handle(
+        _gradeIdMeta,
+        gradeId.isAcceptableOrUnknown(data['grade_id']!, _gradeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_gradeIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+        _iconMeta,
+        icon.isAcceptableOrUnknown(data['icon']!, _iconMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_iconMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('question_count')) {
+      context.handle(
+        _questionCountMeta,
+        questionCount.isAcceptableOrUnknown(
+          data['question_count']!,
+          _questionCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_questionCountMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {gradeId, id};
+  @override
+  DriftChapter map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DriftChapter(
+      gradeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}grade_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      icon: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}icon'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      questionCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}question_count'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+    );
+  }
+
+  @override
+  $ChapterTableTable createAlias(String alias) {
+    return $ChapterTableTable(attachedDatabase, alias);
+  }
+}
+
+class DriftChapter extends DataClass implements Insertable<DriftChapter> {
+  /// Maps to [Chapter.gradeId].
+  final String gradeId;
+
+  /// Maps to [Chapter.id].
+  final String id;
+
+  /// Maps to [Chapter.name].
+  final String name;
+
+  /// Maps to [Chapter.iconCodePoint].
+  final int icon;
+
+  /// Maps to [Chapter.description].
+  final String? description;
+
+  /// Maps to [Chapter.questionCount].
+  final int questionCount;
+
+  /// The position of the chapter in the course.
+  final int position;
+  const DriftChapter({
+    required this.gradeId,
+    required this.id,
+    required this.name,
+    required this.icon,
+    this.description,
+    required this.questionCount,
+    required this.position,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['grade_id'] = Variable<String>(gradeId);
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['icon'] = Variable<int>(icon);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    map['question_count'] = Variable<int>(questionCount);
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  ChapterTableCompanion toCompanion(bool nullToAbsent) {
+    return ChapterTableCompanion(
+      gradeId: Value(gradeId),
+      id: Value(id),
+      name: Value(name),
+      icon: Value(icon),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      questionCount: Value(questionCount),
+      position: Value(position),
+    );
+  }
+
+  factory DriftChapter.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DriftChapter(
+      gradeId: serializer.fromJson<String>(json['gradeId']),
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      icon: serializer.fromJson<int>(json['icon']),
+      description: serializer.fromJson<String?>(json['description']),
+      questionCount: serializer.fromJson<int>(json['questionCount']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'gradeId': serializer.toJson<String>(gradeId),
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'icon': serializer.toJson<int>(icon),
+      'description': serializer.toJson<String?>(description),
+      'questionCount': serializer.toJson<int>(questionCount),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  DriftChapter copyWith({
+    String? gradeId,
+    String? id,
+    String? name,
+    int? icon,
+    Value<String?> description = const Value.absent(),
+    int? questionCount,
+    int? position,
+  }) => DriftChapter(
+    gradeId: gradeId ?? this.gradeId,
+    id: id ?? this.id,
+    name: name ?? this.name,
+    icon: icon ?? this.icon,
+    description: description.present ? description.value : this.description,
+    questionCount: questionCount ?? this.questionCount,
+    position: position ?? this.position,
+  );
+  DriftChapter copyWithCompanion(ChapterTableCompanion data) {
+    return DriftChapter(
+      gradeId: data.gradeId.present ? data.gradeId.value : this.gradeId,
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      icon: data.icon.present ? data.icon.value : this.icon,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      questionCount: data.questionCount.present
+          ? data.questionCount.value
+          : this.questionCount,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DriftChapter(')
+          ..write('gradeId: $gradeId, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('icon: $icon, ')
+          ..write('description: $description, ')
+          ..write('questionCount: $questionCount, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    gradeId,
+    id,
+    name,
+    icon,
+    description,
+    questionCount,
+    position,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DriftChapter &&
+          other.gradeId == this.gradeId &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.icon == this.icon &&
+          other.description == this.description &&
+          other.questionCount == this.questionCount &&
+          other.position == this.position);
+}
+
+class ChapterTableCompanion extends UpdateCompanion<DriftChapter> {
+  final Value<String> gradeId;
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> icon;
+  final Value<String?> description;
+  final Value<int> questionCount;
+  final Value<int> position;
+  final Value<int> rowid;
+  const ChapterTableCompanion({
+    this.gradeId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.description = const Value.absent(),
+    this.questionCount = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ChapterTableCompanion.insert({
+    required String gradeId,
+    required String id,
+    required String name,
+    required int icon,
+    this.description = const Value.absent(),
+    required int questionCount,
+    required int position,
+    this.rowid = const Value.absent(),
+  }) : gradeId = Value(gradeId),
+       id = Value(id),
+       name = Value(name),
+       icon = Value(icon),
+       questionCount = Value(questionCount),
+       position = Value(position);
+  static Insertable<DriftChapter> custom({
+    Expression<String>? gradeId,
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? icon,
+    Expression<String>? description,
+    Expression<int>? questionCount,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (gradeId != null) 'grade_id': gradeId,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (icon != null) 'icon': icon,
+      if (description != null) 'description': description,
+      if (questionCount != null) 'question_count': questionCount,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ChapterTableCompanion copyWith({
+    Value<String>? gradeId,
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? icon,
+    Value<String?>? description,
+    Value<int>? questionCount,
+    Value<int>? position,
+    Value<int>? rowid,
+  }) {
+    return ChapterTableCompanion(
+      gradeId: gradeId ?? this.gradeId,
+      id: id ?? this.id,
+      name: name ?? this.name,
+      icon: icon ?? this.icon,
+      description: description ?? this.description,
+      questionCount: questionCount ?? this.questionCount,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (gradeId.present) {
+      map['grade_id'] = Variable<String>(gradeId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<int>(icon.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (questionCount.present) {
+      map['question_count'] = Variable<int>(questionCount.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChapterTableCompanion(')
+          ..write('gradeId: $gradeId, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('icon: $icon, ')
+          ..write('description: $description, ')
+          ..write('questionCount: $questionCount, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $QuestionTableTable extends QuestionTable
     with TableInfo<$QuestionTableTable, DriftQuestion> {
   @override
@@ -20,15 +504,6 @@ class $QuestionTableTable extends QuestionTable
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _typeMeta = const VerificationMeta('type');
-  @override
-  late final GeneratedColumn<String> type = GeneratedColumn<String>(
-    'type',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
   @override
   late final GeneratedColumnWithTypeConverter<QuestionCategory, String>
   category = GeneratedColumn<String>(
@@ -38,28 +513,6 @@ class $QuestionTableTable extends QuestionTable
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   ).withConverter<QuestionCategory>($QuestionTableTable.$convertercategory);
-  static const VerificationMeta _questionTextMeta = const VerificationMeta(
-    'questionText',
-  );
-  @override
-  late final GeneratedColumn<String> questionText = GeneratedColumn<String>(
-    'question_text',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _verifyScriptMeta = const VerificationMeta(
-    'verifyScript',
-  );
-  @override
-  late final GeneratedColumn<String> verifyScript = GeneratedColumn<String>(
-    'verify_script',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
   @override
   late final GeneratedColumnWithTypeConverter<Map<String, dynamic>, String>
   data = GeneratedColumn<String>(
@@ -70,14 +523,7 @@ class $QuestionTableTable extends QuestionTable
     requiredDuringInsert: true,
   ).withConverter<Map<String, dynamic>>($QuestionTableTable.$converterdata);
   @override
-  List<GeneratedColumn> get $columns => [
-    chapterId,
-    type,
-    category,
-    questionText,
-    verifyScript,
-    data,
-  ];
+  List<GeneratedColumn> get $columns => [chapterId, category, data];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -98,34 +544,6 @@ class $QuestionTableTable extends QuestionTable
     } else if (isInserting) {
       context.missing(_chapterIdMeta);
     }
-    if (data.containsKey('type')) {
-      context.handle(
-        _typeMeta,
-        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_typeMeta);
-    }
-    if (data.containsKey('question_text')) {
-      context.handle(
-        _questionTextMeta,
-        questionText.isAcceptableOrUnknown(
-          data['question_text']!,
-          _questionTextMeta,
-        ),
-      );
-    } else if (isInserting) {
-      context.missing(_questionTextMeta);
-    }
-    if (data.containsKey('verify_script')) {
-      context.handle(
-        _verifyScriptMeta,
-        verifyScript.isAcceptableOrUnknown(
-          data['verify_script']!,
-          _verifyScriptMeta,
-        ),
-      );
-    }
     return context;
   }
 
@@ -139,23 +557,11 @@ class $QuestionTableTable extends QuestionTable
         DriftSqlType.string,
         data['${effectivePrefix}chapter_id'],
       )!,
-      type: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}type'],
-      )!,
       category: $QuestionTableTable.$convertercategory.fromSql(
         attachedDatabase.typeMapping.read(
           DriftSqlType.string,
           data['${effectivePrefix}category'],
         )!,
-      ),
-      questionText: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}question_text'],
-      )!,
-      verifyScript: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}verify_script'],
       ),
       data: $QuestionTableTable.$converterdata.fromSql(
         attachedDatabase.typeMapping.read(
@@ -176,48 +582,31 @@ class $QuestionTableTable extends QuestionTable
     QuestionCategory.values,
   );
   static TypeConverter<Map<String, dynamic>, String> $converterdata =
-      _JsonMapTypeConverter();
+      const JsonMapConverter();
 }
 
 class DriftQuestion extends DataClass implements Insertable<DriftQuestion> {
-  /// Maps to [Question.chapterId].
+  /// Maps to [ChapterQuestion.chapterId].
   final String chapterId;
 
-  /// Maps to [Question.type].
-  final String type;
-
-  /// Maps to [Question.category].
+  /// Maps to [ChapterQuestion.category], to filter the questions.
   final QuestionCategory category;
 
-  /// Maps to [Question.text].
-  final String questionText;
-
-  /// Maps to [Question.verifyScript].
-  final String? verifyScript;
-
-  /// Contains additional data.
+  /// The question, in the format of the question bank.
   final Map<String, dynamic> data;
   const DriftQuestion({
     required this.chapterId,
-    required this.type,
     required this.category,
-    required this.questionText,
-    this.verifyScript,
     required this.data,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['chapter_id'] = Variable<String>(chapterId);
-    map['type'] = Variable<String>(type);
     {
       map['category'] = Variable<String>(
         $QuestionTableTable.$convertercategory.toSql(category),
       );
-    }
-    map['question_text'] = Variable<String>(questionText);
-    if (!nullToAbsent || verifyScript != null) {
-      map['verify_script'] = Variable<String>(verifyScript);
     }
     {
       map['data'] = Variable<String>(
@@ -230,12 +619,7 @@ class DriftQuestion extends DataClass implements Insertable<DriftQuestion> {
   QuestionTableCompanion toCompanion(bool nullToAbsent) {
     return QuestionTableCompanion(
       chapterId: Value(chapterId),
-      type: Value(type),
       category: Value(category),
-      questionText: Value(questionText),
-      verifyScript: verifyScript == null && nullToAbsent
-          ? const Value.absent()
-          : Value(verifyScript),
       data: Value(data),
     );
   }
@@ -247,12 +631,9 @@ class DriftQuestion extends DataClass implements Insertable<DriftQuestion> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return DriftQuestion(
       chapterId: serializer.fromJson<String>(json['chapterId']),
-      type: serializer.fromJson<String>(json['type']),
       category: $QuestionTableTable.$convertercategory.fromJson(
         serializer.fromJson<String>(json['category']),
       ),
-      questionText: serializer.fromJson<String>(json['questionText']),
-      verifyScript: serializer.fromJson<String?>(json['verifyScript']),
       data: serializer.fromJson<Map<String, dynamic>>(json['data']),
     );
   }
@@ -261,42 +642,26 @@ class DriftQuestion extends DataClass implements Insertable<DriftQuestion> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'chapterId': serializer.toJson<String>(chapterId),
-      'type': serializer.toJson<String>(type),
       'category': serializer.toJson<String>(
         $QuestionTableTable.$convertercategory.toJson(category),
       ),
-      'questionText': serializer.toJson<String>(questionText),
-      'verifyScript': serializer.toJson<String?>(verifyScript),
       'data': serializer.toJson<Map<String, dynamic>>(data),
     };
   }
 
   DriftQuestion copyWith({
     String? chapterId,
-    String? type,
     QuestionCategory? category,
-    String? questionText,
-    Value<String?> verifyScript = const Value.absent(),
     Map<String, dynamic>? data,
   }) => DriftQuestion(
     chapterId: chapterId ?? this.chapterId,
-    type: type ?? this.type,
     category: category ?? this.category,
-    questionText: questionText ?? this.questionText,
-    verifyScript: verifyScript.present ? verifyScript.value : this.verifyScript,
     data: data ?? this.data,
   );
   DriftQuestion copyWithCompanion(QuestionTableCompanion data) {
     return DriftQuestion(
       chapterId: data.chapterId.present ? data.chapterId.value : this.chapterId,
-      type: data.type.present ? data.type.value : this.type,
       category: data.category.present ? data.category.value : this.category,
-      questionText: data.questionText.present
-          ? data.questionText.value
-          : this.questionText,
-      verifyScript: data.verifyScript.present
-          ? data.verifyScript.value
-          : this.verifyScript,
       data: data.data.present ? data.data.value : this.data,
     );
   }
@@ -305,75 +670,51 @@ class DriftQuestion extends DataClass implements Insertable<DriftQuestion> {
   String toString() {
     return (StringBuffer('DriftQuestion(')
           ..write('chapterId: $chapterId, ')
-          ..write('type: $type, ')
           ..write('category: $category, ')
-          ..write('questionText: $questionText, ')
-          ..write('verifyScript: $verifyScript, ')
           ..write('data: $data')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(chapterId, type, category, questionText, verifyScript, data);
+  int get hashCode => Object.hash(chapterId, category, data);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is DriftQuestion &&
           other.chapterId == this.chapterId &&
-          other.type == this.type &&
           other.category == this.category &&
-          other.questionText == this.questionText &&
-          other.verifyScript == this.verifyScript &&
           other.data == this.data);
 }
 
 class QuestionTableCompanion extends UpdateCompanion<DriftQuestion> {
   final Value<String> chapterId;
-  final Value<String> type;
   final Value<QuestionCategory> category;
-  final Value<String> questionText;
-  final Value<String?> verifyScript;
   final Value<Map<String, dynamic>> data;
   final Value<int> rowid;
   const QuestionTableCompanion({
     this.chapterId = const Value.absent(),
-    this.type = const Value.absent(),
     this.category = const Value.absent(),
-    this.questionText = const Value.absent(),
-    this.verifyScript = const Value.absent(),
     this.data = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   QuestionTableCompanion.insert({
     required String chapterId,
-    required String type,
     required QuestionCategory category,
-    required String questionText,
-    this.verifyScript = const Value.absent(),
     required Map<String, dynamic> data,
     this.rowid = const Value.absent(),
   }) : chapterId = Value(chapterId),
-       type = Value(type),
        category = Value(category),
-       questionText = Value(questionText),
        data = Value(data);
   static Insertable<DriftQuestion> custom({
     Expression<String>? chapterId,
-    Expression<String>? type,
     Expression<String>? category,
-    Expression<String>? questionText,
-    Expression<String>? verifyScript,
     Expression<String>? data,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (chapterId != null) 'chapter_id': chapterId,
-      if (type != null) 'type': type,
       if (category != null) 'category': category,
-      if (questionText != null) 'question_text': questionText,
-      if (verifyScript != null) 'verify_script': verifyScript,
       if (data != null) 'data': data,
       if (rowid != null) 'rowid': rowid,
     });
@@ -381,19 +722,13 @@ class QuestionTableCompanion extends UpdateCompanion<DriftQuestion> {
 
   QuestionTableCompanion copyWith({
     Value<String>? chapterId,
-    Value<String>? type,
     Value<QuestionCategory>? category,
-    Value<String>? questionText,
-    Value<String?>? verifyScript,
     Value<Map<String, dynamic>>? data,
     Value<int>? rowid,
   }) {
     return QuestionTableCompanion(
       chapterId: chapterId ?? this.chapterId,
-      type: type ?? this.type,
       category: category ?? this.category,
-      questionText: questionText ?? this.questionText,
-      verifyScript: verifyScript ?? this.verifyScript,
       data: data ?? this.data,
       rowid: rowid ?? this.rowid,
     );
@@ -405,19 +740,10 @@ class QuestionTableCompanion extends UpdateCompanion<DriftQuestion> {
     if (chapterId.present) {
       map['chapter_id'] = Variable<String>(chapterId.value);
     }
-    if (type.present) {
-      map['type'] = Variable<String>(type.value);
-    }
     if (category.present) {
       map['category'] = Variable<String>(
         $QuestionTableTable.$convertercategory.toSql(category.value),
       );
-    }
-    if (questionText.present) {
-      map['question_text'] = Variable<String>(questionText.value);
-    }
-    if (verifyScript.present) {
-      map['verify_script'] = Variable<String>(verifyScript.value);
     }
     if (data.present) {
       map['data'] = Variable<String>(
@@ -434,10 +760,7 @@ class QuestionTableCompanion extends UpdateCompanion<DriftQuestion> {
   String toString() {
     return (StringBuffer('QuestionTableCompanion(')
           ..write('chapterId: $chapterId, ')
-          ..write('type: $type, ')
           ..write('category: $category, ')
-          ..write('questionText: $questionText, ')
-          ..write('verifyScript: $verifyScript, ')
           ..write('data: $data, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -448,31 +771,286 @@ class QuestionTableCompanion extends UpdateCompanion<DriftQuestion> {
 abstract class _$QuestionDatabase extends GeneratedDatabase {
   _$QuestionDatabase(QueryExecutor e) : super(e);
   $QuestionDatabaseManager get managers => $QuestionDatabaseManager(this);
+  late final $ChapterTableTable chapterTable = $ChapterTableTable(this);
   late final $QuestionTableTable questionTable = $QuestionTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [questionTable];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    chapterTable,
+    questionTable,
+  ];
 }
 
+typedef $$ChapterTableTableCreateCompanionBuilder =
+    ChapterTableCompanion Function({
+      required String gradeId,
+      required String id,
+      required String name,
+      required int icon,
+      Value<String?> description,
+      required int questionCount,
+      required int position,
+      Value<int> rowid,
+    });
+typedef $$ChapterTableTableUpdateCompanionBuilder =
+    ChapterTableCompanion Function({
+      Value<String> gradeId,
+      Value<String> id,
+      Value<String> name,
+      Value<int> icon,
+      Value<String?> description,
+      Value<int> questionCount,
+      Value<int> position,
+      Value<int> rowid,
+    });
+
+class $$ChapterTableTableFilterComposer
+    extends Composer<_$QuestionDatabase, $ChapterTableTable> {
+  $$ChapterTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get gradeId => $composableBuilder(
+    column: $table.gradeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ChapterTableTableOrderingComposer
+    extends Composer<_$QuestionDatabase, $ChapterTableTable> {
+  $$ChapterTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get gradeId => $composableBuilder(
+    column: $table.gradeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ChapterTableTableAnnotationComposer
+    extends Composer<_$QuestionDatabase, $ChapterTableTable> {
+  $$ChapterTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get gradeId =>
+      $composableBuilder(column: $table.gradeId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+}
+
+class $$ChapterTableTableTableManager
+    extends
+        RootTableManager<
+          _$QuestionDatabase,
+          $ChapterTableTable,
+          DriftChapter,
+          $$ChapterTableTableFilterComposer,
+          $$ChapterTableTableOrderingComposer,
+          $$ChapterTableTableAnnotationComposer,
+          $$ChapterTableTableCreateCompanionBuilder,
+          $$ChapterTableTableUpdateCompanionBuilder,
+          (
+            DriftChapter,
+            BaseReferences<
+              _$QuestionDatabase,
+              $ChapterTableTable,
+              DriftChapter
+            >,
+          ),
+          DriftChapter,
+          PrefetchHooks Function()
+        > {
+  $$ChapterTableTableTableManager(
+    _$QuestionDatabase db,
+    $ChapterTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ChapterTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ChapterTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ChapterTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> gradeId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> icon = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<int> questionCount = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ChapterTableCompanion(
+                gradeId: gradeId,
+                id: id,
+                name: name,
+                icon: icon,
+                description: description,
+                questionCount: questionCount,
+                position: position,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String gradeId,
+                required String id,
+                required String name,
+                required int icon,
+                Value<String?> description = const Value.absent(),
+                required int questionCount,
+                required int position,
+                Value<int> rowid = const Value.absent(),
+              }) => ChapterTableCompanion.insert(
+                gradeId: gradeId,
+                id: id,
+                name: name,
+                icon: icon,
+                description: description,
+                questionCount: questionCount,
+                position: position,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ChapterTableTable, DriftChapter>(table),
+                  BaseReferences<
+                    _$QuestionDatabase,
+                    $ChapterTableTable,
+                    DriftChapter
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ChapterTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$QuestionDatabase,
+      $ChapterTableTable,
+      DriftChapter,
+      $$ChapterTableTableFilterComposer,
+      $$ChapterTableTableOrderingComposer,
+      $$ChapterTableTableAnnotationComposer,
+      $$ChapterTableTableCreateCompanionBuilder,
+      $$ChapterTableTableUpdateCompanionBuilder,
+      (
+        DriftChapter,
+        BaseReferences<_$QuestionDatabase, $ChapterTableTable, DriftChapter>,
+      ),
+      DriftChapter,
+      PrefetchHooks Function()
+    >;
 typedef $$QuestionTableTableCreateCompanionBuilder =
     QuestionTableCompanion Function({
       required String chapterId,
-      required String type,
       required QuestionCategory category,
-      required String questionText,
-      Value<String?> verifyScript,
       required Map<String, dynamic> data,
       Value<int> rowid,
     });
 typedef $$QuestionTableTableUpdateCompanionBuilder =
     QuestionTableCompanion Function({
       Value<String> chapterId,
-      Value<String> type,
       Value<QuestionCategory> category,
-      Value<String> questionText,
-      Value<String?> verifyScript,
       Value<Map<String, dynamic>> data,
       Value<int> rowid,
     });
@@ -491,25 +1069,10 @@ class $$QuestionTableTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnFilters(column),
-  );
-
   ColumnWithTypeConverterFilters<QuestionCategory, QuestionCategory, String>
   get category => $composableBuilder(
     column: $table.category,
     builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
-
-  ColumnFilters<String> get questionText => $composableBuilder(
-    column: $table.questionText,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get verifyScript => $composableBuilder(
-    column: $table.verifyScript,
-    builder: (column) => ColumnFilters(column),
   );
 
   ColumnWithTypeConverterFilters<
@@ -537,23 +1100,8 @@ class $$QuestionTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get type => $composableBuilder(
-    column: $table.type,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<String> get category => $composableBuilder(
     column: $table.category,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get questionText => $composableBuilder(
-    column: $table.questionText,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get verifyScript => $composableBuilder(
-    column: $table.verifyScript,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -575,21 +1123,8 @@ class $$QuestionTableTableAnnotationComposer
   GeneratedColumn<String> get chapterId =>
       $composableBuilder(column: $table.chapterId, builder: (column) => column);
 
-  GeneratedColumn<String> get type =>
-      $composableBuilder(column: $table.type, builder: (column) => column);
-
   GeneratedColumnWithTypeConverter<QuestionCategory, String> get category =>
       $composableBuilder(column: $table.category, builder: (column) => column);
-
-  GeneratedColumn<String> get questionText => $composableBuilder(
-    column: $table.questionText,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<String> get verifyScript => $composableBuilder(
-    column: $table.verifyScript,
-    builder: (column) => column,
-  );
 
   GeneratedColumnWithTypeConverter<Map<String, dynamic>, String> get data =>
       $composableBuilder(column: $table.data, builder: (column) => column);
@@ -633,36 +1168,24 @@ class $$QuestionTableTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> chapterId = const Value.absent(),
-                Value<String> type = const Value.absent(),
                 Value<QuestionCategory> category = const Value.absent(),
-                Value<String> questionText = const Value.absent(),
-                Value<String?> verifyScript = const Value.absent(),
                 Value<Map<String, dynamic>> data = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => QuestionTableCompanion(
                 chapterId: chapterId,
-                type: type,
                 category: category,
-                questionText: questionText,
-                verifyScript: verifyScript,
                 data: data,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 required String chapterId,
-                required String type,
                 required QuestionCategory category,
-                required String questionText,
-                Value<String?> verifyScript = const Value.absent(),
                 required Map<String, dynamic> data,
                 Value<int> rowid = const Value.absent(),
               }) => QuestionTableCompanion.insert(
                 chapterId: chapterId,
-                type: type,
                 category: category,
-                questionText: questionText,
-                verifyScript: verifyScript,
                 data: data,
                 rowid: rowid,
               ),
@@ -704,6 +1227,8 @@ typedef $$QuestionTableTableProcessedTableManager =
 class $QuestionDatabaseManager {
   final _$QuestionDatabase _db;
   $QuestionDatabaseManager(this._db);
+  $$ChapterTableTableTableManager get chapterTable =>
+      $$ChapterTableTableTableManager(_db, _db.chapterTable);
   $$QuestionTableTableTableManager get questionTable =>
       $$QuestionTableTableTableManager(_db, _db.questionTable);
 }

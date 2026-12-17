@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(3, 28)'
+text: 'Calcule 20 % de {{5 * n}}.'
+answer: '{{n}}'
+explanation: '20 % correspondent à un cinquième. ${{5 * n}} \div 5 = {{n}}$.'

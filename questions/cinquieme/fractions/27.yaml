@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: Calculer les $\frac{ {{randint(1, 9)}} }{10}$ de ${{10*randint(2, 9)}}$.
-answer: '{{mustaches[0]*mustaches[1]/10}}'
-explanation: Un dixième de ${{mustaches[1]}}$ vaut ${{mustaches[1]/10}}$. Donc $\frac{ {{mustaches[0]}} }{10}$ de ${{mustaches[1]}}$ valent ${{mustaches[0]}}\times {{mustaches[1]/10}} = {{mustaches[0]*mustaches[1]/10}}$.
+variables:
+  a: randint(1, 9)
+  b: 10*randint(2, 9)
+text: Calculer les $\frac{ {{a}} }{10}$ de ${{b}}$.
+answer: '{{a*b/10}}'
+explanation: Un dixième de ${{b}}$ vaut ${{b/10}}$. Donc $\frac{ {{a}} }{10}$ de ${{b}}$ valent ${{a}}\times {{b/10}} = {{a*b/10}}$.

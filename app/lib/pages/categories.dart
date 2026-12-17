@@ -128,7 +128,6 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
           (
             chapterId: widget.chapterId,
             category: category.category,
-            count: null,
           ),
         ).future,
       )).prepare(count: settings.count);

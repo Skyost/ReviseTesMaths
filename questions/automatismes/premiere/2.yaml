@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 6)'
+  x: 'randint(1, 10)'
+  c: 'randint(1, 15)'
+text: 'Quelle est l’abscisse du sommet de la parabole d’équation $y = {{a == 1 ? "" : a}}x^2 - {{2 * a * x}}x + {{c}}$ ?'
+answer: '{{x}}'
+explanation: 'L’abscisse du sommet vaut $-\frac{b}{2a} = \frac{ {{2 * a * x}} }{ {{2 * a}} } = {{x}}$.'

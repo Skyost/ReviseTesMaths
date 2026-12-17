@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Compléter l'égalité $\frac{ {{randint(2, 9)}} }{7}=\frac{\dots}{35}$.
-answer: '{{5*mustaches[0]}}'
-explanation: On a $7\times 5 = 35$. On multiplie également le numérateur par $5$, ce qui donne ${{mustaches[0]}}\times 5 = {{5*mustaches[0]}}$.
+variables:
+  a: randint(2, 9)
+text: Compléter l'égalité $\frac{ {{a}} }{7}=\frac{\dots}{35}$.
+answer: '{{5*a}}'
+explanation: On a $7\times 5 = 35$. On multiplie également le numérateur par $5$, ce qui donne ${{a}}\times 5 = {{5*a}}$.

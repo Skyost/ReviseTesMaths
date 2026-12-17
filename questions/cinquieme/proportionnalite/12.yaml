@@ -1,6 +1,8 @@
-version: 2
 category: quick
 type: input
-text: En ${{randint(3, 9)}}$ min, un robinet fournit ${{mustaches[0]*randint(4, 12)}}$ L d'eau à débit constant. Combien de litres fournit-il par minute ?
-answer: '{{mustaches[1]/mustaches[0]}}'
-explanation: Le débit est constant. Pour revenir à une minute, on divise donc le volume par ${{mustaches[0]}}$. On a ${{mustaches[1]}}\div {{mustaches[0]}} = {{mustaches[1]/mustaches[0]}}$ L.
+variables:
+  a: randint(3, 9)
+  b: a*randint(4, 12)
+text: En ${{a}}$ min, un robinet fournit ${{b}}$ L d'eau à débit constant. Combien de litres fournit-il par minute ?
+answer: '{{b/a}}'
+explanation: Le débit est constant. Pour revenir à une minute, on divise donc le volume par ${{a}}$. On a ${{b}}\div {{a}} = {{b/a}}$ L.

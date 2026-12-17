@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer $\sqrt{(-{{randint(2, 12)}})^2}$.
-answer: '{{mustaches[0]}}'
-explanation: Pour tout réel $x$, on a $\sqrt{x^2} = \vert x\vert$. Ici, $\vert-{{mustaches[0]}}\vert = {{mustaches[0]}}$.
+variables:
+  a: randint(2, 12)
+text: Calculer $\sqrt{(-{{a}})^2}$.
+answer: '{{a}}'
+explanation: Pour tout réel $x$, on a $\sqrt{x^2} = \vert x\vert$. Ici, $\vert-{{a}}\vert = {{a}}$.

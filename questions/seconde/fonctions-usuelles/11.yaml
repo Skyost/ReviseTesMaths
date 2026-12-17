@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer l'image de $-{{randint(2, 5)}}$ par la fonction cube.
-answer: '{{0-mustaches[0]*mustaches[0]*mustaches[0]}}'
-explanation: On calcule le produit de trois facteurs négatifs. On a $(-{{mustaches[0]}})^3 = -({{mustaches[0]}}\times {{mustaches[0]}}\times {{mustaches[0]}}) = {{0-mustaches[0]*mustaches[0]*mustaches[0]}}$.
+variables:
+  a: randint(2, 5)
+text: Calculer l'image de $-{{a}}$ par la fonction cube.
+answer: '{{0-a*a*a}}'
+explanation: On calcule le produit de trois facteurs négatifs. On a $(-{{a}})^3 = -({{a}}\times {{a}}\times {{a}}) = {{0-a*a*a}}$.

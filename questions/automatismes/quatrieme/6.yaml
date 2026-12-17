@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(3, 30)'
+text: 'Le prix d’un article à {{4 * n}} € baisse de 25 %. Quel est son nouveau prix en euros ?'
+answer: '{{3 * n}}'
+explanation: 'La réduction vaut un quart du prix, soit {{n}} €. Il reste ${{4 * n}} - {{n}} = {{3 * n}}$ €.'

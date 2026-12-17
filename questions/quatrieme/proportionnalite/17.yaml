@@ -1,6 +1,9 @@
-version: 2
 category: quick
 type: input
-text: Déterminer $x$ sachant que $\frac{ {{randint(1, 5)}} }{ {{mustaches[0]+randint(1, 4)}} } = \frac{x}{ {{mustaches[1]*randint(2, 5)}} }$.
-answer: '{{mustaches[0]*mustaches[2]/mustaches[1]}}'
-explanation: L'égalité des produits en croix donne ${{mustaches[1]}}x = {{mustaches[0]}}\times {{mustaches[2]}}$. D'où $x = {{mustaches[0]*mustaches[2]}}\div {{mustaches[1]}} = {{mustaches[0]*mustaches[2]/mustaches[1]}}$.
+variables:
+  a: randint(1, 5)
+  b: a+randint(1, 4)
+  c: b*randint(2, 5)
+text: Déterminer $x$ sachant que $\frac{ {{a}} }{ {{b}} } = \frac{x}{ {{c}} }$.
+answer: '{{a*c/b}}'
+explanation: L'égalité des produits en croix donne ${{b}}x = {{a}}\times {{c}}$. D'où $x = {{a*c}}\div {{b}} = {{a*c/b}}$.

@@ -1,6 +1,7 @@
-version: 2
 category: quick
 type: input
-text: Calculer $\vert-{{randint(2, 18)}}\vert$.
-answer: '{{mustaches[0]}}'
-explanation: Le nombre $-{{mustaches[0]}}$ est strictement négatif. Sa valeur absolue est donc son opposé, à savoir ${{mustaches[0]}}$.
+variables:
+  a: randint(2, 18)
+text: Calculer $\vert-{{a}}\vert$.
+answer: '{{a}}'
+explanation: Le nombre $-{{a}}$ est strictement négatif. Sa valeur absolue est donc son opposé, à savoir ${{a}}$.
