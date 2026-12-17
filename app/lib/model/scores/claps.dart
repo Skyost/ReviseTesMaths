@@ -15,14 +15,11 @@ class ClapScore extends Score<ClapScoreData> {
   FutureOr<ClapScoreData> build() async {
     Grade? grade = ref.watch(currentGradeProvider).value;
     if (grade == null) {
-      return const ClapScoreData(
-        value: -1,
-      );
+      return const ClapScoreData(value: -1);
     }
     Map<String, dynamic> data = await _readData();
-    int? value = data[_valueKey];
     return ClapScoreData(
-      value: value ?? 0,
+      value: data[_valueKey] ?? 0,
       gradeId: grade.id,
     );
   }
@@ -33,16 +30,15 @@ class ClapScore extends Score<ClapScoreData> {
     if (data.gradeId == null) {
       return;
     }
-    ClapScoreData newData = data + goodAnswersCount;
-    await _writeData({_valueKey: newData.value});
-    state = AsyncData(newData);
+    int value = data.value + goodAnswersCount;
+    await _save(ClapScoreData(value: value, gradeId: data.gradeId), {_valueKey: value});
   }
 
   @override
   String get _name => 'claps';
 }
 
-/// Allows to know the current [grade] for claps.
+/// Allows to know the current [gradeId] for claps.
 class ClapScoreData extends ScoreData {
   /// The grade identifier of the score.
   final String? gradeId;
@@ -51,33 +47,11 @@ class ClapScoreData extends ScoreData {
   const ClapScoreData({
     this.gradeId,
     required super.value,
-    super.emoji = ClapScore.emoji,
   });
 
   @override
-  ClapScoreData operator +(int other) => copyWith(
-    value: value + other,
-  );
+  String get emoji => ClapScore.emoji;
 
   @override
-  ClapScoreData copyWith({
-    int? value,
-    String? emoji,
-    String? gradeId,
-  }) => ClapScoreData(
-    value: value ?? this.value,
-    emoji: emoji ?? this.emoji,
-    gradeId: gradeId ?? this.gradeId,
-  );
-
-  @override
-  bool operator ==(Object other) {
-    if (other is! ClapScoreData) {
-      return super == other;
-    }
-    return identical(this, other) || (value == other.value && emoji == other.emoji && gradeId == other.gradeId);
-  }
-
-  @override
-  int get hashCode => Object.hash(value, emoji, gradeId);
+  List<Object?> get props => [value, gradeId];
 }

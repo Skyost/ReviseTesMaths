@@ -1,15 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/questions/answers_controller.dart';
 import 'package:revise_tes_maths/pages/questions/end.dart';
 import 'package:revise_tes_maths/pages/questions/question_display.dart';
+import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/countup.dart';
@@ -19,15 +23,6 @@ import 'package:revise_tes_maths/widgets/questions/answer.dart';
 class QuestionsPage extends ConsumerStatefulWidget {
   /// The route name.
   static const String routeName = '/questions';
-
-  /// The questions argument.
-  static const String questionsArgument = 'questions';
-
-  /// The enable counter argument.
-  static const String enableCounterArgument = 'enableCounter';
-
-  /// The return route argument.
-  static const String returnRouteNameArgument = 'returnRouteName';
 
   /// The questions to display.
   final List<QuestionContext> questions;
@@ -46,8 +41,57 @@ class QuestionsPage extends ConsumerStatefulWidget {
     this.returnRouteName = HomePage.routeName,
   });
 
+  /// Opens a series of [questions].
+  static Future<void> push(
+    BuildContext context, {
+    required List<QuestionContext> questions,
+    bool enableCounter = false,
+    String returnRouteName = HomePage.routeName,
+  }) => Navigator.pushNamed(
+    context,
+    routeName,
+    arguments: QuestionsPage(
+      questions: questions,
+      enableCounter: enableCounter,
+      returnRouteName: returnRouteName,
+    ),
+  );
+
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _QuestionsPageState();
+}
+
+/// Asks for the settings of a series, then generates and opens it.
+/// Students come back to [returnRouteName] once it is over.
+/// Returns whether the series was started.
+Future<bool> startSeries<T extends QuestionListSettings>(
+  BuildContext context, {
+  required T settings,
+  required int maxQuestionCount,
+  required FutureOr<List<QuestionContext>> Function(T settings) generate,
+  String returnRouteName = HomePage.routeName,
+}) async {
+  T? selected = await QuestionListSettingsSheet.configure<T>(
+    context,
+    settings: settings,
+    maxQuestionCount: maxQuestionCount,
+  );
+  if (selected == null || !context.mounted) {
+    return false;
+  }
+  List<QuestionContext> questions = await generate(selected);
+  if (!context.mounted) {
+    return false;
+  }
+  unawaited(
+    QuestionsPage.push(
+      context,
+      questions: questions,
+      enableCounter: selected.chronometer,
+      returnRouteName: returnRouteName,
+    ),
+  );
+  return true;
 }
 
 /// The questions page state.
@@ -149,12 +193,12 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
       if (mounted) {
         List<Answer> answers = answersController.answers;
         int correctAnswers = answers.correctAnswers;
-        ref.read(flameScoreProvider.notifier).onQuestionsFinished(correctAnswers);
-        ref.read(clapScoreProvider.notifier).onQuestionsFinished(correctAnswers);
-        ref.read(statsProvider.notifier).onQuestionsFinished();
-        if (chapter != null) {
-          ref.read(currentGradeMemorizationLevelProvider.notifier).onQuestionsFinished(chapter, answers.length, correctAnswers);
-        }
+        await Future.wait([
+          ref.read(flameScoreProvider.notifier).onQuestionsFinished(correctAnswers),
+          ref.read(clapScoreProvider.notifier).onQuestionsFinished(correctAnswers),
+          ref.read(statsProvider.notifier).onQuestionsFinished(),
+          if (chapter != null) ref.read(currentGradeMemorizationLevelProvider.notifier).onQuestionsFinished(chapter, answers.length, correctAnswers),
+        ]);
       }
     }
   }

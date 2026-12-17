@@ -1,95 +1,52 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as path;
-import 'package:path_provider/path_provider.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
+import 'package:revise_tes_maths/model/preferences.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 part 'claps.dart';
 part 'flames.dart';
 
 /// A score, that allows to measure the progress of the user.
 sealed class Score<T extends ScoreData> extends AsyncNotifier<T> {
-  /// Builds the score according to the [goodAnswersCount].
-  void onQuestionsFinished(int goodAnswersCount);
+  /// Updates the score at the end of a series with [goodAnswersCount] correct answers.
+  Future<void> onQuestionsFinished(int goodAnswersCount);
 
   /// Returns the name of the score.
   String get _name;
 
-  /// Returns the score data folder.
-  static Future<Directory> _getScoreDataFolder({bool create = true}) async {
-    Directory directory = await getApplicationSupportDirectory();
-    directory = Directory(path.join(directory.path, 'scores'));
-    if (create && !directory.existsSync()) {
-      directory.createSync(recursive: true);
-    }
-    return directory;
-  }
-
-  /// Returns the score file.
-  Future<File> _getScoreFile() async {
-    Directory directory = await _getScoreDataFolder();
-    return File(path.join(directory.path, '$_name.json'));
-  }
-
   /// Returns the score data.
   Future<Map<String, dynamic>> _readData() async {
-    File file = await _getScoreFile();
-    if (!file.existsSync()) {
-      return {};
-    }
-    return jsonDecode(file.readAsStringSync());
+    SharedPreferencesWithCache preferences = await ref.watch(sharedPreferencesProvider.future);
+    return preferences.getJson('scores.$_name') ?? {};
   }
 
-  /// Saves the score data.
-  Future<void> _writeData(Map<String, dynamic> data) async {
-    File file = await _getScoreFile();
-    file.writeAsStringSync(jsonEncode(data));
+  /// Updates the state, then saves the score data.
+  Future<void> _save(T score, Map<String, dynamic> data) async {
+    state = AsyncData(score);
+    SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
+    await preferences.setJson('scores.$_name', data);
   }
 }
 
 /// Represents the score data, with the value and the emoji.
-class ScoreData {
+sealed class ScoreData extends Equatable {
   /// The value of the score.
   final int value;
-
-  /// The emoji of the score.
-  final String emoji;
 
   /// Creates a new score data instance.
   const ScoreData({
     required this.value,
-    required this.emoji,
   });
 
-  /// Adds the given value [other] to the current [value].
-  ScoreData operator +(int other) => ScoreData(
-    value: value + other,
-    emoji: emoji,
-  );
-
-  /// Returns a copy of this instance.
-  ScoreData copyWith({
-    int? value,
-    String? emoji,
-  }) => ScoreData(
-    value: value ?? this.value,
-    emoji: emoji ?? this.emoji,
-  );
+  /// The emoji of the score.
+  String get emoji;
 
   @override
-  bool operator ==(Object other) {
-    if (other is! ScoreData) {
-      return super == other;
-    }
-    return identical(this, other) || (value == other.value && emoji == other.emoji);
-  }
-
-  @override
-  int get hashCode => Object.hash(value, emoji);
+  List<Object?> get props => [value];
 
   @override
   String toString() => '$value $emoji';

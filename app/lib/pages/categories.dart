@@ -1,15 +1,11 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
-import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 
@@ -17,9 +13,6 @@ import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 class QuestionCategoryPickerPage extends ConsumerStatefulWidget {
   /// The route name.
   static const String routeName = '/categories';
-
-  /// The chapter id argument.
-  static const String chapterIdArgument = 'chapterId';
 
   /// The selected chapter.
   final String chapterId;
@@ -29,6 +22,9 @@ class QuestionCategoryPickerPage extends ConsumerStatefulWidget {
     super.key,
     required this.chapterId,
   });
+
+  /// Opens the categories of the chapter [chapterId].
+  static Future<void> push(BuildContext context, String chapterId) => Navigator.pushNamed(context, routeName, arguments: QuestionCategoryPickerPage(chapterId: chapterId));
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _QuestionCategoryPickerPageState();
@@ -101,48 +97,19 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
   /// Triggered when a question category is picked.
   Future<void> onPicked(_QuestionCategoryPickerResult category) async {
     setState(() => isLoading = true);
-    int chapterQuestionsCount = await ref.readOnce(
-      questionCountProvider(
-        (
-          chapterId: widget.chapterId,
-          category: category.category,
-        ),
-      ).future,
-    );
+    QuestionPoolParams pool = (chapterId: widget.chapterId, category: category.category);
+    int chapterQuestionsCount = await ref.readOnce(questionCountProvider(pool).future);
     if (!mounted) {
       return;
     }
-    QuestionListSettings? settings = await QuestionListSettingsSheet.configure<QuestionListSettings>(
+    await startSeries(
       context,
       maxQuestionCount: chapterQuestionsCount,
-      settings: QuestionListSettings(count: math.min(chapterQuestionsCount, QuestionListSettings.kDefaultCount)),
+      settings: QuestionListSettings.drawnFrom(chapterQuestionsCount),
+      generate: (settings) async => (await ref.readOnce(questionPoolProvider(pool).future)).prepare(count: settings.count),
     );
-    if (!mounted) {
-      return;
-    }
-    if (settings == null) {
+    if (mounted) {
       setState(() => isLoading = false);
-    } else {
-      List<QuestionContext> questions = (await ref.readOnce(
-        questionPoolProvider(
-          (
-            chapterId: widget.chapterId,
-            category: category.category,
-          ),
-        ).future,
-      )).prepare(count: settings.count);
-      if (!mounted) {
-        return;
-      }
-      setState(() => isLoading = false);
-      Navigator.pushNamed(
-        context,
-        QuestionsPage.routeName,
-        arguments: {
-          QuestionsPage.questionsArgument: questions,
-          QuestionsPage.enableCounterArgument: settings.chronometer,
-        },
-      );
     }
   }
 }

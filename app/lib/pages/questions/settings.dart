@@ -35,21 +35,17 @@ class QuestionListSettingsSheet extends StatefulWidget {
   /// Asks the user for the settings for the questions.
   static Future<T?> configure<T extends QuestionListSettings>(
     BuildContext context, {
-    T? settings,
+    required T settings,
     required int maxQuestionCount,
   }) {
-    QuestionListSettings initialSettings = settings ?? _defaultSettings<T>();
+    double? height = settings.sheetHeight;
     return showFSheet<T>(
       context: context,
       side: FLayout.btt,
       mainAxisMaxRatio: null,
       useSafeArea: true,
       builder: (context) => DraggableScrollableSheet(
-        initialChildSize: switch (initialSettings) {
-          MentalCalculationQuestionListSettings() => (780 / MediaQuery.sizeOf(context).height).clamp(0.25, 1.0),
-          FluencyQuestionListSettings() => (480 / MediaQuery.sizeOf(context).height).clamp(0.25, 1.0),
-          _ => 0.5,
-        },
+        initialChildSize: height == null ? 0.5 : (height / MediaQuery.sizeOf(context).height).clamp(0.25, 1.0),
         builder: (context, scrollController) => ScrollConfiguration(
           behavior: ScrollConfiguration.of(context).copyWith(
             dragDevices: {
@@ -63,33 +59,19 @@ class QuestionListSettingsSheet extends StatefulWidget {
             child: QuestionListSettingsSheet(
               scrollController: scrollController,
               maxQuestionCount: maxQuestionCount,
-              settings: initialSettings,
+              settings: settings,
             ),
           ),
         ),
       ),
     );
   }
-
-  /// Returns the default settings for a series of the given type.
-  static QuestionListSettings _defaultSettings<T extends QuestionListSettings>() {
-    if (T == MentalCalculationQuestionListSettings) {
-      return const MentalCalculationQuestionListSettings();
-    }
-    if (T == FluencyQuestionListSettings) {
-      return const FluencyQuestionListSettings();
-    }
-    return const QuestionListSettings();
-  }
 }
 
 /// The question list settings sheet state.
 class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
   /// The settings instance.
-  late QuestionListSettings settings = widget.settings.copyWith();
-
-  /// Whether this is a locally generated training series.
-  bool get isTraining => settings is MentalCalculationQuestionListSettings || settings is FluencyQuestionListSettings;
+  late QuestionListSettings settings = widget.settings;
 
   @override
   Widget build(BuildContext context) => ListView(
@@ -142,7 +124,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
             Padding(
               padding: const EdgeInsets.only(bottom: kSeparatorSize),
               child: _QuestionCountTile(
-                slider: isTraining,
+                slider: settings.isTraining,
                 initial: settings.count,
                 max: widget.maxQuestionCount,
                 onChange: changeNumberOfQuestions,
@@ -161,14 +143,14 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                 padding: const EdgeInsets.only(bottom: kSeparatorSize),
                 child: _OperationsTile(
                   value: mental.operations,
-                  onChange: changeOperations,
+                  onChange: (operations) => setState(() => settings = mental.copyWith(operations: operations)),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.only(bottom: kSeparatorSize),
                 child: _NumberSizesTile(
                   value: mental.numberSizes,
-                  onChange: changeNumberSizes,
+                  onChange: (numberSizes) => setState(() => settings = mental.copyWith(numberSizes: numberSizes)),
                 ),
               ),
               _OptionTile(
@@ -195,7 +177,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
             ],
             Padding(
               padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-              child: isTraining
+              child: settings.isTraining
                   ? _OptionTile(
                       icon: FLucideIcons.clock,
                       title: 'Chronomètre',
@@ -225,20 +207,6 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
   void changeNumberOfQuestions(int count) => setState(
     () => settings = settings.copyWith(
       count: count,
-    ),
-  );
-
-  /// Changes the operations to use.
-  void changeOperations(Set<Operation> operations) => setState(
-    () => settings = (settings as MentalCalculationQuestionListSettings).copyWith(
-      operations: operations,
-    ),
-  );
-
-  /// Changes the number sizes to use.
-  void changeNumberSizes(Set<NumberSize> numberSizes) => setState(
-    () => settings = (settings as MentalCalculationQuestionListSettings).copyWith(
-      numberSizes: numberSizes,
     ),
   );
 

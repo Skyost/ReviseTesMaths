@@ -1,19 +1,12 @@
-import 'dart:io';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// Prints an exception to the console.
-void printException(Object? exception, [StackTrace? stackTrace]) {
-  if (kDebugMode) {
-    stderr.writeln(exception);
-    stderr.writeln(stackTrace ?? StackTrace.current);
-  }
-}
+void printException(Object? exception, [StackTrace? stackTrace]) => debugPrint('$exception\n${stackTrace ?? StackTrace.current}');
 
 /// Contains some useful random methods.
-extension RanomUtils on Random {
+extension RandomUtils on Random {
   /// Returns a random element from [list].
   T randomElement<T>(List<T> list) => list[nextInt(list.length)];
 }
@@ -46,8 +39,11 @@ extension DateTimeUtils on DateTime {
   /// Returns the date without the time.
   DateTime withoutTime() => DateTime(year, month, day);
 
-  /// Returns the date of yesterday.
-  DateTime yesterday() => add(const Duration(days: -1));
+  /// Returns the start of the previous day.
+  DateTime yesterday() => DateTime(year, month, day - 1);
+
+  /// Returns the start of the next day.
+  DateTime tomorrow() => DateTime(year, month, day + 1);
 
   /// Returns the date formatted as `dd/mm/yyyy`.
   String dmy() => '${day.toString().padLeft(2, '0')}/${month.toString().padLeft(2, '0')}/$year';

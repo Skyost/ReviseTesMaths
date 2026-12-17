@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
@@ -50,16 +51,11 @@ class QuestionTable extends Table {
   TextColumn get data => text().map(const JsonMapConverter())();
 }
 
-@DriftDatabase(tables: [ChapterTable, QuestionTable])
-class QuestionDatabase extends _$QuestionDatabase {
-  /// The database file name.
-  static const String _kDbFileName = 'questions';
-
-  /// Creates a new Drift storage instance.
-  QuestionDatabase({QueryExecutor? executor}) : super(executor ?? SqliteUtils.openConnection(_kDbFileName));
-
-  @override
-  int get schemaVersion => 1;
+/// Reads and replaces the downloaded chapters and questions.
+@DriftAccessor(tables: [ChapterTable, QuestionTable])
+class QuestionDao extends DatabaseAccessor<AppDatabase> with _$QuestionDaoMixin {
+  /// Creates a new question accessor instance.
+  QuestionDao(super.attachedDatabase);
 
   /// Watches the chapters of a grade, in course order.
   Stream<List<Chapter>> watchChapters(String gradeId) =>
@@ -143,9 +139,5 @@ class QuestionDatabase extends _$QuestionDatabase {
   });
 }
 
-/// The question database provider.
-final questionDatabaseProvider = Provider<QuestionDatabase>((ref) {
-  QuestionDatabase storage = QuestionDatabase();
-  ref.onDispose(storage.close);
-  return storage;
-});
+/// The question accessor provider.
+final questionDaoProvider = Provider<QuestionDao>((ref) => ref.watch(appDatabaseProvider).questionDao);

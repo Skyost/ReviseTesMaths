@@ -1,5 +1,9 @@
+import 'dart:math';
+
+import 'package:equatable/equatable.dart';
+
 /// The question list settings.
-class QuestionListSettings {
+class QuestionListSettings extends Equatable {
   /// The default number of questions to generate.
   static const kDefaultCount = 10;
 
@@ -15,18 +19,19 @@ class QuestionListSettings {
     this.chronometer = false,
   }) : count = count < 1 ? 1 : count;
 
-  @override
-  bool operator ==(Object other) {
-    if (other is! QuestionListSettings) {
-      return super == other;
-    }
-    return identical(this, other) || (count == other.count && chronometer == other.chronometer);
-  }
+  /// Creates the default settings of a series drawn from [available] questions.
+  QuestionListSettings.drawnFrom(int available) : this(count: min(available, kDefaultCount));
+
+  /// Whether the questions are generated on the device, in any number.
+  bool get isTraining => false;
+
+  /// The height of the settings sheet, if it should not take half of the screen.
+  double? get sheetHeight => null;
 
   @override
-  int get hashCode => Object.hash(count, chronometer);
+  List<Object?> get props => [count, chronometer];
 
-  /// Creates a new mental calculation questions settings instance with the given properties.
+  /// Creates a new questions settings instance with the given properties.
   QuestionListSettings copyWith({
     int? count,
     bool? chronometer,

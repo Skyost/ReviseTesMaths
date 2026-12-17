@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
@@ -12,7 +10,6 @@ import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/pages/custom_questions/decks.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
-import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -22,9 +19,6 @@ class CustomDeckPage extends ConsumerWidget {
   /// The route name.
   static const String routeName = '/custom/deck';
 
-  /// The deck id argument.
-  static const String deckIdArgument = 'deckId';
-
   /// The deck id.
   final int deckId;
 
@@ -33,6 +27,9 @@ class CustomDeckPage extends ConsumerWidget {
     super.key,
     required this.deckId,
   });
+
+  /// Opens the deck [deckId].
+  static Future<void> push(BuildContext context, int deckId) => Navigator.pushNamed(context, routeName, arguments: CustomDeckPage(deckId: deckId));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -83,11 +80,7 @@ class CustomDeckPage extends ConsumerWidget {
                   child: FButton(
                     variant: .outline,
                     prefix: const Icon(FLucideIcons.plus),
-                    onPress: () => Navigator.pushNamed(
-                      context,
-                      CustomQuestionEditorPage.routeName,
-                      arguments: {CustomQuestionEditorPage.deckIdArgument: deckId},
-                    ),
+                    onPress: () => CustomQuestionEditorPage.push(context, deckId: deckId),
                     child: const Text('Ajouter une question'),
                   ),
                 ),
@@ -110,14 +103,7 @@ class CustomDeckPage extends ConsumerWidget {
                     title: QuestionTextWidget(text: question.question.text),
                     subtitle: Text(CustomQuestionType.of(question.question).label),
                     suffix: const Icon(FLucideIcons.chevronRight),
-                    onPress: () => Navigator.pushNamed(
-                      context,
-                      CustomQuestionEditorPage.routeName,
-                      arguments: {
-                        CustomQuestionEditorPage.deckIdArgument: deckId,
-                        CustomQuestionEditorPage.questionArgument: question,
-                      },
-                    ),
+                    onPress: () => CustomQuestionEditorPage.push(context, deckId: deckId, question: question),
                   ),
               ],
             ),
@@ -127,25 +113,13 @@ class CustomDeckPage extends ConsumerWidget {
   }
 
   /// Configures a series and starts it. Students come back here once it is over.
-  Future<void> train(BuildContext context, List<CustomQuestion> questions) async {
-    QuestionListSettings? settings = await QuestionListSettingsSheet.configure<QuestionListSettings>(
-      context,
-      maxQuestionCount: questions.length,
-      settings: QuestionListSettings(count: math.min(questions.length, QuestionListSettings.kDefaultCount)),
-    );
-    if (settings == null || !context.mounted) {
-      return;
-    }
-    Navigator.pushNamed(
-      context,
-      QuestionsPage.routeName,
-      arguments: {
-        QuestionsPage.questionsArgument: [for (CustomQuestion question in questions) question.question].prepare(count: settings.count),
-        QuestionsPage.enableCounterArgument: settings.chronometer,
-        QuestionsPage.returnRouteNameArgument: routeName,
-      },
-    );
-  }
+  Future<void> train(BuildContext context, List<CustomQuestion> questions) => startSeries(
+    context,
+    maxQuestionCount: questions.length,
+    settings: QuestionListSettings.drawnFrom(questions.length),
+    generate: (settings) => [for (CustomQuestion question in questions) question.question].prepare(count: settings.count),
+    returnRouteName: routeName,
+  );
 
   /// Asks for a new name.
   Future<void> renameDeck(BuildContext context, WidgetRef ref, CustomDeck deck) async {
@@ -158,7 +132,7 @@ class CustomDeckPage extends ConsumerWidget {
       maxLength: CustomDeck.kMaxNameLength,
     );
     if (name != null) {
-      await ref.read(customQuestionDatabaseProvider).renameDeck(deck.id, name);
+      await ref.read(customQuestionDaoProvider).renameDeck(deck.id, name);
     }
   }
 
@@ -175,7 +149,7 @@ class CustomDeckPage extends ConsumerWidget {
       return;
     }
     Navigator.pop(context);
-    await ref.read(customQuestionDatabaseProvider).deleteDeck(deck.id);
+    await ref.read(customQuestionDaoProvider).deleteDeck(deck.id);
   }
 }
 

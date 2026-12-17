@@ -27,7 +27,6 @@ import 'package:revise_tes_maths/pages/custom_questions/decks.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
-import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
 import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
@@ -128,13 +127,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     memorizationLevel: memorizationLevels?.of(chapter),
                   ),
                   suffix: const Icon(FLucideIcons.chevronRight),
-                  onPress: isLoading
-                      ? null
-                      : () => Navigator.pushNamed(
-                          context,
-                          QuestionCategoryPickerPage.routeName,
-                          arguments: {QuestionCategoryPickerPage.chapterIdArgument: chapter.id},
-                        ),
+                  onPress: isLoading ? null : () => QuestionCategoryPickerPage.push(context, chapter.id),
                 ),
             ],
           ),
@@ -203,7 +196,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       settings: FluencyQuestionListSettings(level: defaultFluencyLevel(levels, gradeId)?.id),
       maxQuestionCount: levels.isEmpty ? 0 : 20,
       generate: (settings) async => generateFluencyQuestions(
-        await ref.read(questionDatabaseProvider).listQuestions(chapterId: settings.level),
+        await ref.read(questionDaoProvider).listQuestions(chapterId: settings.level),
         count: settings.count,
       ),
     );
@@ -216,25 +209,14 @@ class _HomePageState extends ConsumerState<HomePage> {
     required FutureOr<List<QuestionContext>> Function(T) generate,
   }) async {
     setState(() => isLoading = true);
-    T? selected = await QuestionListSettingsSheet.configure<T>(
+    await startSeries(
       context,
       settings: settings,
       maxQuestionCount: maxQuestionCount,
+      generate: generate,
     );
-    List<QuestionContext>? questions = selected == null ? null : await generate(selected);
-    if (!mounted) {
-      return;
-    }
-    setState(() => isLoading = false);
-    if (selected != null) {
-      Navigator.pushNamed(
-        context,
-        QuestionsPage.routeName,
-        arguments: {
-          QuestionsPage.questionsArgument: questions,
-          QuestionsPage.enableCounterArgument: selected.chronometer,
-        },
-      );
+    if (mounted) {
+      setState(() => isLoading = false);
     }
   }
 

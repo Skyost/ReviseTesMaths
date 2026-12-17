@@ -237,10 +237,7 @@ void main() {
         child: _app(
           const QuestionCategoryPickerPage(chapterId: 'sums'),
           routes: {
-            QuestionsPage.routeName: (context) {
-              final args = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
-              return QuestionsPage(questions: args[QuestionsPage.questionsArgument]);
-            },
+            QuestionsPage.routeName: (context) => ModalRoute.settingsOf(context)!.arguments as QuestionsPage,
           },
         ),
       ),
@@ -332,7 +329,7 @@ void main() {
         Builder(
           builder: (context) => FButton(
             onPress: () async {
-              settings = await QuestionListSettingsSheet.configure<MentalCalculationQuestionListSettings>(context, maxQuestionCount: 20);
+              settings = await QuestionListSettingsSheet.configure(context, settings: const MentalCalculationQuestionListSettings(), maxQuestionCount: 20);
             },
             child: const Text('Configurer'),
           ),

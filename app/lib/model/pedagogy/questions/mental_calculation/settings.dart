@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:flutter/foundation.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 
 /// The mental calculation questions settings.
@@ -40,30 +39,13 @@ class MentalCalculationQuestionListSettings extends QuestionListSettings {
   });
 
   @override
-  bool operator ==(Object other) {
-    if (other is! MentalCalculationQuestionListSettings) {
-      return super == other;
-    }
-    return identical(this, other) ||
-        (count == other.count &&
-            chronometer == other.chronometer &&
-            setEquals(operations, other.operations) &&
-            setEquals(numberSizes, other.numberSizes) &&
-            allowNegatives == other.allowNegatives &&
-            allowDecimals == other.allowDecimals &&
-            allowChains == other.allowChains);
-  }
+  bool get isTraining => true;
 
   @override
-  int get hashCode => Object.hash(
-    count,
-    chronometer,
-    Object.hashAllUnordered(operations),
-    Object.hashAllUnordered(numberSizes),
-    allowNegatives,
-    allowDecimals,
-    allowChains,
-  );
+  double get sheetHeight => 780;
+
+  @override
+  List<Object?> get props => [...super.props, operations, numberSizes, allowNegatives, allowDecimals, allowChains];
 
   @override
   MentalCalculationQuestionListSettings copyWith({

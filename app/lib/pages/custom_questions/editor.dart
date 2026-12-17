@@ -40,6 +40,13 @@ class CustomQuestionEditorPage extends ConsumerStatefulWidget {
     this.question,
   });
 
+  /// Opens the editor to write a question in the deck [deckId], or to change [question].
+  static Future<void> push(BuildContext context, {required int deckId, CustomQuestion? question}) => Navigator.pushNamed(
+    context,
+    routeName,
+    arguments: CustomQuestionEditorPage(deckId: deckId, question: question),
+  );
+
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _CustomQuestionEditorPageState();
 }
@@ -507,14 +514,10 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
     if (question == null) {
       return;
     }
-    Navigator.pushNamed(
+    QuestionsPage.push(
       context,
-      QuestionsPage.routeName,
-      arguments: {
-        QuestionsPage.questionsArgument: [ChapterQuestionContext(question)],
-        QuestionsPage.enableCounterArgument: false,
-        QuestionsPage.returnRouteNameArgument: CustomQuestionEditorPage.routeName,
-      },
+      questions: [ChapterQuestionContext(question)],
+      returnRouteName: CustomQuestionEditorPage.routeName,
     );
   }
 
@@ -525,7 +528,7 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
       return;
     }
     setState(() => isLoading = true);
-    CustomQuestionDatabase database = ref.read(customQuestionDatabaseProvider);
+    CustomQuestionDao database = ref.read(customQuestionDaoProvider);
     if (widget.question == null) {
       await database.addQuestion(widget.deckId, question);
     } else {
@@ -549,7 +552,7 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
       return;
     }
     setState(() => isLoading = true);
-    await ref.read(customQuestionDatabaseProvider).deleteQuestion(widget.question!.id);
+    await ref.read(customQuestionDaoProvider).deleteQuestion(widget.question!.id);
     if (mounted) {
       Navigator.pop(context);
     }

@@ -3,14 +3,15 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
+import 'package:revise_tes_maths/model/preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The shared preferences provider.
-final sharedPreferencesProvider = FutureProvider.autoDispose<SharedPreferencesWithCache>(
-  (ref) async => await SharedPreferencesWithCache.create(
-    cacheOptions: const SharedPreferencesWithCacheOptions(),
-  ),
-);
+/// The provider of a settings entry.
+typedef SettingsEntryProvider<T> = AsyncNotifierProvider<SettingsEntry<T>, T>;
+
+/// Creates the provider of a setting saved under [key], worth [defaultValue] until changed.
+/// [T] is a type supported by the preferences: `bool`, `int`, `double`, `String` or `List<String>`.
+SettingsEntryProvider<T> settingsEntry<T>(String key, T defaultValue) => AsyncNotifierProvider.autoDispose(() => SettingsEntry<T>(key: key, defaultValue: defaultValue));
 
 /// Represents a settings entry, which can be user configured (directly or not).
 class SettingsEntry<T> extends AsyncNotifier<T> {

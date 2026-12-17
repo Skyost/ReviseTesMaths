@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
+import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
@@ -10,10 +11,14 @@ import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
-  late CustomQuestionDatabase database;
+  late AppDatabase app;
+  late CustomQuestionDao database;
 
-  setUp(() => database = CustomQuestionDatabase(executor: NativeDatabase.memory()));
-  tearDown(() => database.close());
+  setUp(() {
+    app = AppDatabase(executor: NativeDatabase.memory());
+    database = app.customQuestionDao;
+  });
+  tearDown(() => app.close());
 
   test('decks are sorted and count their questions', () async {
     int geometry = await database.createDeck('géométrie');

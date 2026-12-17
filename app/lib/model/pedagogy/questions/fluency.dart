@@ -13,7 +13,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 const String kFluencyGradeId = 'automatismes';
 
 /// The fluency levels, from the sixth grade to the twelfth grade.
-final fluencyLevelListProvider = StreamProvider.autoDispose<List<Chapter>>((ref) => ref.watch(questionDatabaseProvider).watchChapters(kFluencyGradeId));
+final fluencyLevelListProvider = StreamProvider.autoDispose<List<Chapter>>((ref) => ref.watch(questionDaoProvider).watchChapters(kFluencyGradeId));
 
 /// Returns the level matching a grade, such as `premiere` for `premiere-stmg`.
 Chapter? defaultFluencyLevel(List<Chapter> levels, String? gradeId) {
@@ -58,8 +58,11 @@ class FluencyQuestionListSettings extends QuestionListSettings {
   );
 
   @override
-  bool operator ==(Object other) => other is FluencyQuestionListSettings && super == other && level == other.level;
+  bool get isTraining => true;
 
   @override
-  int get hashCode => Object.hash(super.hashCode, level);
+  double get sheetHeight => 480;
+
+  @override
+  List<Object?> get props => [...super.props, level];
 }

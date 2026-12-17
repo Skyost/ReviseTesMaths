@@ -1,15 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:drift/native.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
@@ -22,6 +21,8 @@ import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 /// Simulates an older local selection, made before any chapters were published.
 const _grade = Grade(id: 'sixieme', name: 'Sixième', short: '6ème', chapters: []);
@@ -58,19 +59,12 @@ http.Response _fluency() => _bundle(
 /// Answers the requests for the fluency exercises, and the other ones with [response].
 MockClient _api(FutureOr<http.Response> Function(http.Request request) response) => MockClient((request) async => request.url.path.contains(kFluencyGradeId) ? _fluency() : await response(request));
 
-/// Stores metadata in a temporary directory and questions in an isolated database.
+/// Stores preferences in memory and questions in an isolated database.
 Future<ProviderContainer> _storage() async {
-  final folder = await Directory.systemTemp.createTemp('grade-test-');
-  const channel = MethodChannel('plugins.flutter.io/path_provider');
-  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  messenger.setMockMethodCallHandler(channel, (_) async => folder.path);
-  addTearDown(() async {
-    messenger.setMockMethodCallHandler(channel, null);
-    await folder.delete(recursive: true);
-  });
-  final database = QuestionDatabase(executor: NativeDatabase.memory());
+  SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+  final database = AppDatabase(executor: NativeDatabase.memory());
   addTearDown(database.close);
-  final container = ProviderContainer.test(overrides: [questionDatabaseProvider.overrideWithValue(database)]);
+  final container = ProviderContainer.test(overrides: [appDatabaseProvider.overrideWithValue(database)]);
   await container.read(currentGradeProvider.future);
   return container;
 }
@@ -103,7 +97,7 @@ void main() {
   test('One request updates the chapter list and questions, and a failed refresh preserves both', () async {
     final container = await _storage();
     final notifier = container.read(currentGradeProvider.notifier);
-    final database = container.read(questionDatabaseProvider);
+    final database = container.read(questionDaoProvider);
     final requests = <String>[];
     http.Response response = _bundle(_grade, 'Calcul');
     await http.runWithClient(

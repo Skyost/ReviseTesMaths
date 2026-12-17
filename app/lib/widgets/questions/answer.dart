@@ -1,7 +1,8 @@
+import 'package:equatable/equatable.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 
 /// Represents an answer.
-class Answer<T> {
+class Answer<T> extends Equatable {
   /// The answer object.
   final T object;
 
@@ -32,15 +33,7 @@ class Answer<T> {
   );
 
   @override
-  bool operator ==(Object other) {
-    if (other is! Answer) {
-      return super == other;
-    }
-    return identical(this, other) || (object == other.object && isCorrect == other.isCorrect);
-  }
-
-  @override
-  int get hashCode => Object.hash(object, isCorrect);
+  List<Object?> get props => [object, isCorrect];
 }
 
 /// Allows to get the correct answers count.

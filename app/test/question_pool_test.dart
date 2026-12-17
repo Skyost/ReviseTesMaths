@@ -4,11 +4,10 @@ import 'dart:math';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:revise_tes_maths/model/memorization_level/database.dart';
+import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths_questions/template.dart';
@@ -49,8 +48,9 @@ void main() {
   });
 
   test('An exercise asking for decimal notation does not accept a copy of the fraction', () async {
-    final database = QuestionDatabase(executor: NativeDatabase.memory());
-    addTearDown(database.close);
+    final app = AppDatabase(executor: NativeDatabase.memory());
+    addTearDown(app.close);
+    final database = app.questionDao;
     const question = InputQuestion(chapterId: 'test', text: r"Donner l'écriture décimale de $-\frac{1}{2}$.", answer: '-0,5', decimalOnly: true);
     await database.replaceContent(questions: [question]);
     final saved = (await database.listQuestions()).single;
@@ -101,18 +101,20 @@ void main() {
   });
 
   test('Explanations and gap choices survive local storage', () async {
-    final database = QuestionDatabase(executor: NativeDatabase.memory());
-    addTearDown(database.close);
+    final app = AppDatabase(executor: NativeDatabase.memory());
+    addTearDown(app.close);
+    final database = app.questionDao;
     const question = ChoiceQuestion(chapterId: 'test', text: 'Un …', fillBlank: true, choices: ['cercle', 'disque'], answers: {1}, explanation: 'Tous les points sont à la même distance du centre.');
     await database.replaceContent(questions: [question]);
     expect((await database.listQuestions()).single.toJson(), question.toJson());
   });
 
   test('The question pool reads stored questions and follows updates for the requested chapter and category', () async {
-    final database = QuestionDatabase(executor: NativeDatabase.memory());
-    addTearDown(database.close);
+    final app = AppDatabase(executor: NativeDatabase.memory());
+    addTearDown(app.close);
+    final database = app.questionDao;
     final container = ProviderContainer.test(
-      overrides: [questionDatabaseProvider.overrideWithValue(database)],
+      overrides: [appDatabaseProvider.overrideWithValue(app)],
     );
     const sums = (chapterId: 'sums', category: QuestionCategory.quick);
     final pool = questionPoolProvider(sums);
@@ -141,21 +143,14 @@ void main() {
     expect((await updated.future).toJson(), second.toJson());
   });
 
-  test('The memorization database reads version 1 records and replaces them by grade and chapter', () async {
-    final database = MemorizationLevelDatabase(
-      executor: NativeDatabase.memory(
-        setup: (db) {
-          db.execute('CREATE TABLE memorization_level_table (grade_id TEXT NOT NULL, chapter_id TEXT NOT NULL, new_revision_due_date INTEGER NOT NULL, PRIMARY KEY (grade_id, chapter_id))');
-          db.execute('INSERT INTO memorization_level_table VALUES (?, ?, ?)', ['6e', 'sums', 1700000000]);
-          db.execute('PRAGMA user_version = 1');
-        },
-      ),
-    );
-    addTearDown(database.close);
-    final previous = (await database.listMemorizationLevels('6e')).single;
-    expect(previous.newRevisionDueDate.millisecondsSinceEpoch, 1700000000000);
+  test('The memorization levels are replaced by grade and chapter', () async {
+    final app = AppDatabase(executor: NativeDatabase.memory());
+    addTearDown(app.close);
+    final database = app.memorizationLevelDao;
+    await database.updateMemorizationLevel(MemorizationLevel(gradeId: '6e', chapterId: 'sums', newRevisionDueDate: DateTime(2026)));
     final next = DateTime(2027, 1, 2);
     await database.updateMemorizationLevel(MemorizationLevel(gradeId: '6e', chapterId: 'sums', newRevisionDueDate: next));
     expect((await database.listMemorizationLevels('6e')).single.newRevisionDueDate, next);
+    expect(await database.listMemorizationLevels('5e'), isEmpty);
   });
 }

@@ -54,34 +54,11 @@ class _ReviseTesMathsAppState extends ConsumerState<_ReviseTesMathsApp> with Bri
         IntroPage.routeName: (context) => const IntroPage(),
         GradePickerPage.routeName: (context) => const GradePickerPage(),
         HomePage.routeName: (context) => const HomePage(),
-        QuestionCategoryPickerPage.routeName: (context) {
-          Map<String, dynamic> arguments = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
-          return QuestionCategoryPickerPage(
-            chapterId: arguments[QuestionCategoryPickerPage.chapterIdArgument],
-          );
-        },
-        QuestionsPage.routeName: (context) {
-          Map<String, dynamic> arguments = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
-          return QuestionsPage(
-            questions: arguments[QuestionsPage.questionsArgument],
-            enableCounter: arguments[QuestionsPage.enableCounterArgument],
-            returnRouteName: arguments[QuestionsPage.returnRouteNameArgument] ?? HomePage.routeName,
-          );
-        },
+        QuestionCategoryPickerPage.routeName: _pageFromArguments,
+        QuestionsPage.routeName: _pageFromArguments,
         CustomDecksPage.routeName: (context) => const CustomDecksPage(),
-        CustomDeckPage.routeName: (context) {
-          Map<String, dynamic> arguments = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
-          return CustomDeckPage(
-            deckId: arguments[CustomDeckPage.deckIdArgument],
-          );
-        },
-        CustomQuestionEditorPage.routeName: (context) {
-          Map<String, dynamic> arguments = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
-          return CustomQuestionEditorPage(
-            deckId: arguments[CustomQuestionEditorPage.deckIdArgument],
-            question: arguments[CustomQuestionEditorPage.questionArgument],
-          );
-        },
+        CustomDeckPage.routeName: _pageFromArguments,
+        CustomQuestionEditorPage.routeName: _pageFromArguments,
         SettingsPage.routeName: (context) => const SettingsPage(),
         AboutPage.routeName: (context) => const AboutPage(),
       },
@@ -89,3 +66,6 @@ class _ReviseTesMathsAppState extends ConsumerState<_ReviseTesMathsApp> with Bri
     );
   }
 }
+
+/// Builds a page opened with its own instance as route arguments, by its static `push` method.
+Widget _pageFromArguments(BuildContext context) => ModalRoute.settingsOf(context)!.arguments as Widget;

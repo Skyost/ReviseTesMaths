@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/category.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
+import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:vector_graphics/vector_graphics.dart';
@@ -62,8 +62,9 @@ void main() {
   for (final String path in jsonDecode(index.readAsStringSync())) {
     test('Compiled question bank $path', () async {
       final bundle = read(path);
-      final database = QuestionDatabase(executor: NativeDatabase.memory());
-      addTearDown(database.close);
+      final app = AppDatabase(executor: NativeDatabase.memory());
+      addTearDown(app.close);
+      final database = app.questionDao;
       await database.replaceContent(chapters: bundle.chapters, questions: bundle.questions);
       for (final chapter in bundle.chapters) {
         final questions = await database.listQuestions(chapterId: chapter.id);

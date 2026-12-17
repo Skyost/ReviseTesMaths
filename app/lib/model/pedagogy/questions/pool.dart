@@ -6,29 +6,16 @@ import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 
-/// Allows to pass some parameters to the question count provider.
-typedef QuestionCountParams = ({String? chapterId, QuestionCategory? category});
-
-/// The question count provider.
-final questionCountProvider = FutureProvider.autoDispose.family<int, QuestionCountParams>((ref, params) async {
-  List<ChapterQuestion> questions = await ref.watch(
-    questionPoolProvider(
-      (
-        chapterId: params.chapterId,
-        category: params.category,
-      ),
-    ).future,
-  );
-  return questions.length;
-});
-
-/// Allows to pass some parameters to the question pool provider.
+/// Selects the questions of a chapter and a category. Null matches any.
 typedef QuestionPoolParams = ({String? chapterId, QuestionCategory? category});
+
+/// The number of questions matching a chapter and a category.
+final questionCountProvider = FutureProvider.autoDispose.family<int, QuestionPoolParams>((ref, params) async => (await ref.watch(questionPoolProvider(params).future)).length);
 
 /// Watches the questions matching a chapter and a category.
 final questionPoolProvider = StreamProvider.autoDispose.family<List<ChapterQuestion>, QuestionPoolParams>((ref, params) {
   return ref
-      .watch(questionDatabaseProvider)
+      .watch(questionDaoProvider)
       .watchQuestions(
         chapterId: params.chapterId,
         category: params.category,

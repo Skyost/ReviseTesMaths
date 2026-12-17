@@ -215,7 +215,7 @@ class _RevisionRemindersTile extends ConsumerWidget {
           FSelect<int>(
             label: const Text('Heure des rappels'),
             items: {
-              for (int value in RevisionReminderHourSettingsEntry.kHours) '$value h': value,
+              for (int value in kRevisionReminderHours) '$value h': value,
             },
             control: .managed(
               initial: hour.value,
@@ -254,9 +254,9 @@ class _RevisionRemindersTile extends ConsumerWidget {
 }
 
 /// A tile that allows to change a boolean setting.
-class _CheckboxSettingsTile<T extends SettingsEntry<bool>> extends ConsumerWidget {
+class _CheckboxSettingsTile extends ConsumerWidget {
   /// The provider instance.
-  final AsyncNotifierProvider<T, bool> provider;
+  final SettingsEntryProvider<bool> provider;
 
   /// The icon.
   final IconData icon;
@@ -269,7 +269,6 @@ class _CheckboxSettingsTile<T extends SettingsEntry<bool>> extends ConsumerWidge
 
   /// Creates a new checkbox settings tile instance.
   const _CheckboxSettingsTile({
-    super.key,
     required this.provider,
     required this.icon,
     required this.title,

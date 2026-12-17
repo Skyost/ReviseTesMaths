@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
+import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/utils/database.dart';
 
@@ -36,16 +37,10 @@ class CustomQuestionTable extends Table {
 }
 
 /// Stores the decks and questions written by the student. They never leave the device.
-@DriftDatabase(tables: [CustomDeckTable, CustomQuestionTable])
-class CustomQuestionDatabase extends _$CustomQuestionDatabase {
-  /// The database file name.
-  static const String _kDbFileName = 'custom_questions';
-
-  /// Creates a new Drift storage instance.
-  CustomQuestionDatabase({QueryExecutor? executor}) : super(executor ?? SqliteUtils.openConnection(_kDbFileName));
-
-  @override
-  int get schemaVersion => 1;
+@DriftAccessor(tables: [CustomDeckTable, CustomQuestionTable])
+class CustomQuestionDao extends DatabaseAccessor<AppDatabase> with _$CustomQuestionDaoMixin {
+  /// Creates a new custom question accessor instance.
+  CustomQuestionDao(super.attachedDatabase);
 
   /// Watches all decks, with their question count, in alphabetical order.
   Stream<List<CustomDeck>> watchDecks() => _queryDecks().watch();
@@ -126,12 +121,8 @@ class CustomQuestionDatabase extends _$CustomQuestionDatabase {
   Future<void> deleteQuestion(int id) => (delete(customQuestionTable)..where((question) => question.id.equals(id))).go();
 }
 
-/// The custom question database provider.
-final customQuestionDatabaseProvider = Provider<CustomQuestionDatabase>((ref) {
-  CustomQuestionDatabase storage = CustomQuestionDatabase();
-  ref.onDispose(storage.close);
-  return storage;
-});
+/// The custom question accessor provider.
+final customQuestionDaoProvider = Provider<CustomQuestionDao>((ref) => ref.watch(appDatabaseProvider).customQuestionDao);
 
 /// Contains some useful methods from the generated [DriftCustomQuestion] class.
 extension _ReviseTesMaths on DriftCustomQuestion {

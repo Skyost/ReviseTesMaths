@@ -1,13 +1,12 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as path;
-import 'package:path_provider/path_provider.dart';
+import 'package:revise_tes_maths/model/preferences.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Contains some stats about the app usage.
-class Stats {
+class Stats extends Equatable {
   /// The last time a synchronization was done.
   final DateTime? lastSynchronizationDate;
 
@@ -27,17 +26,6 @@ class Stats {
         lastRevisionDate: json['lastRevisionDate'] == null ? null : DateTime.fromMillisecondsSinceEpoch(json['lastRevisionDate']),
       );
 
-  @override
-  bool operator ==(Object other) {
-    if (other is! Stats) {
-      return super == other;
-    }
-    return identical(this, other) || (lastSynchronizationDate == other.lastSynchronizationDate && lastRevisionDate == other.lastRevisionDate);
-  }
-
-  @override
-  int get hashCode => Object.hash(lastSynchronizationDate, lastRevisionDate);
-
   /// Creates a new stats instance with the given values.
   Stats copyWith({
     DateTime? lastSynchronizationDate,
@@ -52,6 +40,9 @@ class Stats {
     'lastSynchronizationDate': lastSynchronizationDate?.millisecondsSinceEpoch,
     'lastRevisionDate': lastRevisionDate?.millisecondsSinceEpoch,
   };
+
+  @override
+  List<Object?> get props => [lastSynchronizationDate, lastRevisionDate];
 }
 
 /// The stats provider.
@@ -59,54 +50,26 @@ final statsProvider = AsyncNotifierProvider<StatsNotifier, Stats>(StatsNotifier.
 
 /// The stats notifier.
 class StatsNotifier extends AsyncNotifier<Stats> {
+  /// The preferences key.
+  static const String _key = 'stats';
+
   @override
   FutureOr<Stats> build() async {
-    File file = await _getStatsFile();
-    return file.existsSync() ? Stats.fromJson(jsonDecode(file.readAsStringSync())) : const Stats();
-  }
-
-  /// Returns the stats data folder.
-  Future<Directory> _getStatsDataFolder({bool create = true}) async {
-    Directory directory = await getApplicationSupportDirectory();
-    if (create && !directory.existsSync()) {
-      directory.createSync(recursive: true);
-    }
-    return directory;
-  }
-
-  /// Returns the stats file.
-  Future<File> _getStatsFile() async {
-    Directory directory = await _getStatsDataFolder();
-    return File(path.join(directory.path, 'stats.json'));
+    SharedPreferencesWithCache preferences = await ref.watch(sharedPreferencesProvider.future);
+    Map<String, dynamic>? json = preferences.getJson(_key);
+    return json == null ? const Stats() : Stats.fromJson(json);
   }
 
   /// Should be called when the questions are synchronized.
-  Future<void> onQuestionsSynchronized() async {
-    Stats stats = await future;
-    await _writeAndUpdate(
-      stats.copyWith(
-        lastSynchronizationDate: DateTime.now(),
-      ),
-    );
-  }
+  Future<void> onQuestionsSynchronized() async => _save((await future).copyWith(lastSynchronizationDate: DateTime.now()));
 
-  /// Should be called when the questions are synchronized.
-  Future<void> onQuestionsFinished() async {
-    Stats stats = await future;
-    _writeAndUpdate(
-      stats.copyWith(
-        lastRevisionDate: DateTime.now(),
-      ),
-    );
-  }
+  /// Should be called when the student finishes a series.
+  Future<void> onQuestionsFinished() async => _save((await future).copyWith(lastRevisionDate: DateTime.now()));
 
-  /// Saves the stats data.
-  Future<void> _writeAndUpdate([Stats? stats]) async {
-    stats ??= await future;
-    if (stats.lastRevisionDate != null || stats.lastSynchronizationDate != null) {
-      File file = await _getStatsFile();
-      file.writeAsStringSync(jsonEncode(stats.toJson()));
-    }
+  /// Saves the stats and updates the state.
+  Future<void> _save(Stats stats) async {
     state = AsyncData(stats);
+    SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
+    await preferences.setJson(_key, stats.toJson());
   }
 }

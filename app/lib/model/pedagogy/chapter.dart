@@ -1,3 +1,4 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
@@ -5,11 +6,11 @@ import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 /// The chapters of the current grade, in course order.
 final chapterListProvider = StreamProvider<List<Chapter>>((ref) {
   String? gradeId = ref.watch(currentGradeProvider.select((grade) => grade.value?.id));
-  return gradeId == null ? Stream.value(const []) : ref.watch(questionDatabaseProvider).watchChapters(gradeId);
+  return gradeId == null ? Stream.value(const []) : ref.watch(questionDaoProvider).watchChapters(gradeId);
 });
 
 /// Represents a chapter.
-class Chapter {
+class Chapter extends Equatable {
   /// The grade id.
   final String gradeId;
 
@@ -50,9 +51,5 @@ class Chapter {
       );
 
   @override
-  int get hashCode => Object.hash(gradeId, id, name, iconCodePoint, description, questionCount);
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) || (other is Chapter && gradeId == other.gradeId && id == other.id && name == other.name && iconCodePoint == other.iconCodePoint && description == other.description && questionCount == other.questionCount);
+  List<Object?> get props => [gradeId, id, name, iconCodePoint, description, questionCount];
 }

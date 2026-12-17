@@ -139,14 +139,14 @@ class Demo {
       flameScoreProvider.overrideWithBuild((_, _) => const FlameScoreData(value: 7)),
       clapScoreProvider.overrideWithBuild((_, _) => const ClapScoreData(value: 128)),
       currentGradeMemorizationLevelProvider.overrideWithBuild(
-        (_, _) => {
+        (_, _) => Stream.value({
           for (int i = 0; i < chapters.length; i++)
             chapters[i].id: MemorizationLevel(
               gradeId: grade.id,
               chapterId: chapters[i].id,
               newRevisionDueDate: DateTime(i % 3 == 1 ? 2000 : 2100),
             ),
-        },
+        }),
       ),
     ],
     child: child,

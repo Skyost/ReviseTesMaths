@@ -3,8 +3,8 @@ part of 'score.dart';
 /// The flame score provider.
 final flameScoreProvider = AsyncNotifierProvider<FlameScore, FlameScoreData>(FlameScore.new);
 
-/// A score incremented every consecutive day the user answers some questions.
-/// Reset if not answered in 24 hours.
+/// A score incremented every consecutive day the user finishes a series.
+/// Reset when a day is missed.
 class FlameScore extends Score<FlameScoreData> {
   /// The emoji.
   static const String emoji = '🔥';
@@ -17,41 +17,37 @@ class FlameScore extends Score<FlameScoreData> {
 
   @override
   FutureOr<FlameScoreData> build() async {
+    DateTime now = DateTime.now();
+    DateTime today = now.withoutTime();
+    // The streak is broken at midnight if the student has not revised the day before.
+    Timer midnight = Timer(today.tomorrow().difference(now), ref.invalidateSelf);
+    ref.onDispose(midnight.cancel);
+
     Map<String, dynamic> data = await _readData();
     int? lastDateMillis = data[_lastDateKey];
     DateTime? lastDate = lastDateMillis == null ? null : DateTime.fromMillisecondsSinceEpoch(lastDateMillis);
-    int value = 0;
-    if (DateTime.now().withoutTime().difference(lastDate ?? DateTime.now()).inDays <= 1 && data.containsKey(_valueKey)) {
-      value = data[_valueKey];
-    }
+    bool kept = lastDate != null && !lastDate.isBefore(today.yesterday());
     return FlameScoreData(
       lastDate: lastDate,
-      value: value,
+      value: kept ? data[_valueKey] ?? 0 : 0,
     );
   }
 
   @override
   Future<void> onQuestionsFinished(int goodAnswersCount) async {
     FlameScoreData data = await future;
-    Future<void> incrementCount() async {
-      FlameScoreData newData = data + 1;
-      await _writeData({
-        _valueKey: newData.value,
-        if (newData.lastDate != null) _lastDateKey: newData.lastDate!.millisecondsSinceEpoch,
-      });
-      state = AsyncData(newData);
+    DateTime today = DateTime.now().withoutTime();
+    if (data.lastDate == today) {
+      return;
     }
-
-    if (data.value == 0) {
-      await incrementCount();
-    } else {
-      Map<String, dynamic> data = await _readData();
-      int? lastDateMillis = data[_lastDateKey];
-      DateTime lastDate = DateTime.fromMillisecondsSinceEpoch(lastDateMillis ?? 0);
-      if (lastDate == DateTime.now().yesterday().withoutTime()) {
-        await incrementCount();
-      }
-    }
+    int value = data.value + 1;
+    await _save(
+      FlameScoreData(value: value, lastDate: today),
+      {
+        _valueKey: value,
+        _lastDateKey: today.millisecondsSinceEpoch,
+      },
+    );
   }
 
   @override
@@ -60,41 +56,18 @@ class FlameScore extends Score<FlameScoreData> {
 
 /// Allows to know the [lastDate] for flames.
 class FlameScoreData extends ScoreData {
-  /// The last revision date of the score.
+  /// The last revision day.
   final DateTime? lastDate;
 
-  /// Creates a new clap score data instance.
+  /// Creates a new flame score data instance.
   const FlameScoreData({
     this.lastDate,
     required super.value,
-    super.emoji = FlameScore.emoji,
   });
 
   @override
-  FlameScoreData operator +(int other) => copyWith(
-    value: value + other,
-    lastDate: DateTime.now().withoutTime(),
-  );
+  String get emoji => FlameScore.emoji;
 
   @override
-  FlameScoreData copyWith({
-    int? value,
-    String? emoji,
-    DateTime? lastDate,
-  }) => FlameScoreData(
-    value: value ?? this.value,
-    emoji: emoji ?? this.emoji,
-    lastDate: lastDate ?? this.lastDate,
-  );
-
-  @override
-  bool operator ==(Object other) {
-    if (other is! FlameScoreData) {
-      return super == other;
-    }
-    return identical(this, other) || (value == other.value && emoji == other.emoji && lastDate == other.lastDate);
-  }
-
-  @override
-  int get hashCode => Object.hash(value, emoji, lastDate);
+  List<Object?> get props => [value, lastDate];
 }

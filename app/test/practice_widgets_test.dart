@@ -7,7 +7,7 @@ import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:drift/native.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
+import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
@@ -53,9 +53,9 @@ Map<String, dynamic> _fluencyBundle() => {
   ],
 };
 
-Widget _app(Widget child, {QuestionDatabase? database}) => ProviderScope(
+Widget _app(Widget child, {AppDatabase? database}) => ProviderScope(
   overrides: [
-    if (database != null) questionDatabaseProvider.overrideWithValue(database),
+    if (database != null) appDatabaseProvider.overrideWithValue(database),
     currentGradeProvider.overrideWithBuild((_, _) => const Grade(id: 'seconde', name: 'Seconde', short: '2nde', chapters: [])),
     chapterListProvider.overrideWith((_) => Stream.value([])),
     statsProvider.overrideWithBuild((_, _) => const Stats()),
@@ -73,13 +73,7 @@ Widget _app(Widget child, {QuestionDatabase? database}) => ProviderScope(
     builder: (context, child) => FTheme(data: appThemes.light, child: child!),
     home: child,
     routes: {
-      QuestionsPage.routeName: (context) {
-        final args = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
-        return QuestionsPage(
-          questions: args[QuestionsPage.questionsArgument],
-          enableCounter: args[QuestionsPage.enableCounterArgument],
-        );
-      },
+      QuestionsPage.routeName: (context) => ModalRoute.settingsOf(context)!.arguments as QuestionsPage,
     },
   ),
 );
@@ -95,10 +89,10 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
     addTearDown(tester.view.reset);
-    final database = QuestionDatabase(executor: NativeDatabase.memory());
+    final database = AppDatabase(executor: NativeDatabase.memory());
     addTearDown(database.close);
     final bundle = GradeBundle.fromJson(_fluencyBundle());
-    await tester.runAsync(() => database.replaceContent(chapters: bundle.chapters, questions: bundle.questions));
+    await tester.runAsync(() => database.questionDao.replaceContent(chapters: bundle.chapters, questions: bundle.questions));
     await tester.pumpWidget(_app(const HomePage(), database: database));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Automatismes'));
@@ -135,7 +129,7 @@ void main() {
         Builder(
           builder: (context) => FButton(
             onPress: () async {
-              settings = await QuestionListSettingsSheet.configure<MentalCalculationQuestionListSettings>(context, maxQuestionCount: 20);
+              settings = await QuestionListSettingsSheet.configure(context, settings: const MentalCalculationQuestionListSettings(), maxQuestionCount: 20);
             },
             child: const Text('Configurer'),
           ),

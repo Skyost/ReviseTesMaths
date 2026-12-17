@@ -141,11 +141,11 @@ class RevisionReminders {
     }
     await (_ready ??= _initialize());
     return switch (currentPlatform) {
-      Platform.android => await _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestNotificationsPermission(),
-      Platform.iOS => await _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()?.requestPermissions(alert: true, sound: true),
-      Platform.macOS => await _plugin.resolvePlatformSpecificImplementation<MacOSFlutterLocalNotificationsPlugin>()?.requestPermissions(alert: true, sound: true),
-      _ => false,
-    } ==
+          Platform.android => await _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestNotificationsPermission(),
+          Platform.iOS => await _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()?.requestPermissions(alert: true, sound: true),
+          Platform.macOS => await _plugin.resolvePlatformSpecificImplementation<MacOSFlutterLocalNotificationsPlugin>()?.requestPermissions(alert: true, sound: true),
+          _ => false,
+        } ==
         true;
   }
 

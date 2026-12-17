@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
-import 'package:revise_tes_maths/utils/database.dart';
+import 'package:revise_tes_maths/model/database.dart';
 
 part 'database.g.dart';
 
@@ -21,16 +21,11 @@ class MemorizationLevelTable extends Table {
   Set<Column<Object>> get primaryKey => {gradeId, chapterId};
 }
 
-@DriftDatabase(tables: [MemorizationLevelTable])
-class MemorizationLevelDatabase extends _$MemorizationLevelDatabase {
-  /// The database file name.
-  static const String _kDbFileName = 'memorization';
-
-  /// Creates a new Drift storage instance.
-  MemorizationLevelDatabase({QueryExecutor? executor}) : super(executor ?? SqliteUtils.openConnection(_kDbFileName));
-
-  @override
-  int get schemaVersion => 1;
+/// Reads and saves when each chapter should be revised.
+@DriftAccessor(tables: [MemorizationLevelTable])
+class MemorizationLevelDao extends DatabaseAccessor<AppDatabase> with _$MemorizationLevelDaoMixin {
+  /// Creates a new memorization level accessor instance.
+  MemorizationLevelDao(super.attachedDatabase);
 
   /// Watches all memorization levels.
   Stream<List<MemorizationLevel>> watchMemorizationLevels(String gradeId) => _queryMemorizationLevels(gradeId).watch();
@@ -51,12 +46,8 @@ class MemorizationLevelDatabase extends _$MemorizationLevelDatabase {
   );
 }
 
-/// The memorization level database provider.
-final memorizationLevelDatabaseProvider = Provider<MemorizationLevelDatabase>((ref) {
-  MemorizationLevelDatabase storage = MemorizationLevelDatabase();
-  ref.onDispose(storage.close);
-  return storage;
-});
+/// The memorization level accessor provider.
+final memorizationLevelDaoProvider = Provider<MemorizationLevelDao>((ref) => ref.watch(appDatabaseProvider).memorizationLevelDao);
 
 /// Contains some useful methods from the generated [DriftMemorizationLevel] class.
 extension _ReviseTesMaths on DriftMemorizationLevel {

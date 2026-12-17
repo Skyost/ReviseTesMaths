@@ -1,24 +1,25 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 
 /// Watches the decks written by the student.
 final customDeckListProvider = StreamProvider.autoDispose<List<CustomDeck>>(
-  (ref) => ref.watch(customQuestionDatabaseProvider).watchDecks(),
+  (ref) => ref.watch(customQuestionDaoProvider).watchDecks(),
 );
 
 /// Watches a single deck, which becomes `null` once deleted.
 final customDeckProvider = StreamProvider.autoDispose.family<CustomDeck?, int>(
-  (ref, id) => ref.watch(customQuestionDatabaseProvider).watchDeck(id),
+  (ref, id) => ref.watch(customQuestionDaoProvider).watchDeck(id),
 );
 
 /// Watches the questions of a deck.
 final customQuestionListProvider = StreamProvider.autoDispose.family<List<CustomQuestion>, int>(
-  (ref, deckId) => ref.watch(customQuestionDatabaseProvider).watchQuestions(deckId),
+  (ref, deckId) => ref.watch(customQuestionDaoProvider).watchQuestions(deckId),
 );
 
 /// A named set of questions written by the student.
-class CustomDeck {
+class CustomDeck extends Equatable {
   /// The maximum length of a deck name.
   static const int kMaxNameLength = 60;
 
@@ -46,15 +47,7 @@ class CustomDeck {
   static String chapterIdOf(int deckId) => 'custom-$deckId';
 
   @override
-  bool operator ==(Object other) {
-    if (other is! CustomDeck) {
-      return super == other;
-    }
-    return identical(this, other) || (id == other.id && name == other.name && questionCount == other.questionCount);
-  }
-
-  @override
-  int get hashCode => Object.hash(id, name, questionCount);
+  List<Object?> get props => [id, name, questionCount];
 }
 
 /// A question written by the student.

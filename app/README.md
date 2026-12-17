@@ -36,7 +36,7 @@ Au premier démarrage, choisis une classe avec une connexion Internet. Une fois 
 
 ## Où intervenir ?
 
-[`lib/main.dart`](lib/main.dart) initialise l’application et ses routes. L’interface utilise **Forui**, les écrans observent l’état avec **Riverpod** et **Drift** conserve les questions sur l’appareil.
+[`lib/main.dart`](lib/main.dart) initialise l’application et ses routes. L’interface utilise **Forui** et les écrans observent l’état avec **Riverpod**. Sur l’appareil, une [base **Drift**](lib/model/database.dart) conserve les questions, les séries personnelles et les dates de révision. Les [préférences](lib/model/preferences.dart) gardent les réglages, la classe choisie, les statistiques et les scores.
 
 | Pour modifier… | Commence par… |
 | --- | --- |
@@ -83,7 +83,7 @@ flutter test test/question_bank_test.dart
 
 ### Mettre à jour les fichiers Drift
 
-Les fichiers `database.g.dart` sont versionnés. Après une modification des tables ou des requêtes Drift, régénère-les avec `dart run build_runner build` et vérifie leur diff avec celui des sources.
+Les fichiers `database.g.dart` sont versionnés. Chaque domaine déclare ses tables et un accesseur, réunis dans `AppDatabase`. Après une modification des tables ou des requêtes Drift, régénère-les avec `dart run build_runner build` et vérifie leur diff avec celui des sources.
 
 ## Préparer les visuels et la publication
 

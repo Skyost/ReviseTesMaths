@@ -3,6 +3,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/model/score_tier.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
 import 'package:revise_tes_maths/pages/questions/answers_review.dart';
@@ -49,7 +50,7 @@ class EndOfQuestions extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
           child: ImageWithHalftoneBackground(
             asset: 'assets/images/checkmark.svg',
-            backgroundColor: color.shade200,
+            backgroundColor: tier.color.shade200,
           ),
         ),
         Text.rich(
@@ -116,7 +117,14 @@ class EndOfQuestions extends ConsumerWidget {
           ),
         Padding(
           padding: const EdgeInsets.only(top: kSeparatorSize),
-          child: createDescription(context),
+          child: Text(
+            tier.message,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: tier.color,
+            ),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.only(top: kSeparatorSize * 2),
@@ -147,62 +155,8 @@ class EndOfQuestions extends ConsumerWidget {
     );
   }
 
-  /// Creates the description widget.
-  Widget createDescription(BuildContext context) {
-    double score = _correctAnswers / answers.length;
-    Color color = this.color;
-    if (score < 0.25) {
-      return Text(
-        'Il reste un peu de travail... 😬',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: color,
-        ),
-      );
-    } else if (score < 0.5) {
-      return Text(
-        'Un peu juste, mais on touche au but ! 😉',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: color,
-        ),
-      );
-    } else if (score < 0.75) {
-      return Text(
-        'Pas mal ! 🙂',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: color,
-        ),
-      );
-    } else {
-      return Text(
-        'Excellent ! 😎',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: color,
-        ),
-      );
-    }
-  }
-
-  /// Returns the correct answers color.
-  MaterialColor get color {
-    double score = _correctAnswers / answers.length;
-    if (score < 0.25) {
-      return Colors.red;
-    } else if (score < 0.5) {
-      return Colors.orange;
-    } else if (score < 0.75) {
-      return Colors.green;
-    } else {
-      return Colors.teal;
-    }
-  }
+  /// Returns the tier of the series.
+  ScoreTier get tier => ScoreTier.of(_correctAnswers, answers.length);
 
   /// Returns the correct answers count.
   int get _correctAnswers => answers.correctAnswers;

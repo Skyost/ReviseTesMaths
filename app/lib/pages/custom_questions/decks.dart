@@ -54,11 +54,7 @@ class CustomDecksPage extends ConsumerWidget {
                     title: Text(deck.name, softWrap: true, maxLines: 3),
                     subtitle: Text(questionCountText(deck.questionCount)),
                     suffix: const Icon(FLucideIcons.chevronRight),
-                    onPress: () => Navigator.pushNamed(
-                      context,
-                      CustomDeckPage.routeName,
-                      arguments: {CustomDeckPage.deckIdArgument: deck.id},
-                    ),
+                    onPress: () => CustomDeckPage.push(context, deck.id),
                   ),
               ],
             ),
@@ -84,13 +80,9 @@ class CustomDecksPage extends ConsumerWidget {
     if (name == null) {
       return;
     }
-    int id = await ref.read(customQuestionDatabaseProvider).createDeck(name);
+    int id = await ref.read(customQuestionDaoProvider).createDeck(name);
     if (context.mounted) {
-      Navigator.pushNamed(
-        context,
-        CustomDeckPage.routeName,
-        arguments: {CustomDeckPage.deckIdArgument: id},
-      );
+      CustomDeckPage.push(context, id);
     }
   }
 }

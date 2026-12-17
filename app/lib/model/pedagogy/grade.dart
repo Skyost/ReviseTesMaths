@@ -2,18 +2,18 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
-import 'package:path/path.dart' as path;
-import 'package:path_provider/path_provider.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
+import 'package:revise_tes_maths/model/preferences.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Downloads a document from the questions API. Bound the wait when the
 /// connection is lost during the initial grade selection or a refresh.
@@ -63,14 +63,14 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
   /// Identifies the latest request so a slow refresh cannot undo a grade change.
   int _request = 0;
 
+  /// The preferences key.
+  static const String _key = 'grade';
+
   @override
   FutureOr<Grade?> build() async {
-    File gradeFile = await Grade._getGradeFile();
-    if (!gradeFile.existsSync()) {
-      return null;
-    }
-    Map<String, dynamic> jsonGrade = jsonDecode(gradeFile.readAsStringSync());
-    return Grade.fromJson(jsonGrade);
+    SharedPreferencesWithCache preferences = await ref.watch(sharedPreferencesProvider.future);
+    Map<String, dynamic>? json = preferences.getJson(_key);
+    return json == null ? null : Grade.fromJson(json);
   }
 
   /// Refreshes the current grade without clearing the locally saved questions.
@@ -87,17 +87,17 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
     try {
       // The local list may predate the publication of some chapters.
       var (bundle, fluency) = await (GradeBundle.download(grade.id), GradeBundle.download(kFluencyGradeId)).wait;
-      File gradeFile = await Grade._getGradeFile();
+      SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
       if (!ref.mounted || request != _request) {
         return false;
       }
       await ref
-          .read(questionDatabaseProvider)
+          .read(questionDaoProvider)
           .replaceContent(
             chapters: [...bundle.chapters, ...fluency.chapters],
             questions: [...bundle.questions, ...fluency.questions],
           );
-      gradeFile.writeAsStringSync(jsonEncode(bundle.grade));
+      await preferences.setJson(_key, bundle.grade.toJson());
       state = AsyncData(bundle.grade);
       await ref.read(statsProvider.notifier).onQuestionsSynchronized();
       return true;
@@ -109,7 +109,7 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
 }
 
 /// Represents a school grade.
-class Grade {
+class Grade extends Equatable {
   /// The grade id.
   final String id;
 
@@ -147,38 +147,14 @@ class Grade {
     'chapters': _chapters,
   };
 
-  @override
-  int get hashCode => Object.hash(id, name, short, _chapters);
-
-  @override
-  bool operator ==(Object other) {
-    if (other is! Grade) {
-      return super == other;
-    }
-    return identical(this, other) || (id == other.id && name == other.name && short == other.short && listEquals(_chapters, other._chapters));
-  }
-
   /// Returns the number of chapters.
   int get chapterCount => _chapters.length;
 
   /// Returns the link to the grade on mes-cours-de-maths.fr.
   Uri get mesCoursDeMathsLink => Uri.https('mes-cours-de-maths.fr', '/cours/$id/');
 
-  /// Returns the grade data folder.
-  static Future<Directory> getGradeDataFolder({bool create = true}) async {
-    Directory directory = await getApplicationSupportDirectory();
-    directory = Directory(path.join(directory.path, 'grade'));
-    if (create && !directory.existsSync()) {
-      directory.createSync(recursive: true);
-    }
-    return directory;
-  }
-
-  /// Returns the grade file.
-  static Future<File> _getGradeFile() async {
-    Directory directory = await getGradeDataFolder();
-    return File(path.join(directory.path, 'grade.json'));
-  }
+  @override
+  List<Object?> get props => [id, name, short, _chapters];
 }
 
 /// A complete download. Check the chapter and question lists before replacing

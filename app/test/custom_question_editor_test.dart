@@ -6,6 +6,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
+import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
@@ -20,12 +21,13 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    CustomQuestionDatabase database = CustomQuestionDatabase(executor: NativeDatabase.memory());
+    AppDatabase app = AppDatabase(executor: NativeDatabase.memory());
+    CustomQuestionDao database = app.customQuestionDao;
     int deckId = (await tester.runAsync(() => database.createDeck('Puissances')))!;
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          customQuestionDatabaseProvider.overrideWithValue(database),
+          appDatabaseProvider.overrideWithValue(app),
         ],
         child: MaterialApp(
           localizationsDelegates: FLocalizations.localizationsDelegates,
@@ -69,6 +71,6 @@ void main() {
     List<CustomQuestion> questions = (await tester.runAsync(() => database.listQuestions(deckId)))!;
     expect(questions, hasLength(1));
     expect(questions.single.question, isA<InputQuestion>().having((question) => question.answer, 'answer', '9'));
-    await tester.runAsync(database.close);
+    await tester.runAsync(app.close);
   });
 }
