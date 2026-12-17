@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Dans une série ordonnée de $11$ valeurs, à quel rang se trouve la médiane ?
 answer: '6'
-explanation: Il doit y avoir cinq valeurs avant la valeur centrale et cinq après celle-ci. Elle est donc au sixième rang.
+explanation: 'Il doit y avoir autant de valeurs avant la médiane qu''après : $5$ de chaque côté. La médiane est donc au rang $6$.'

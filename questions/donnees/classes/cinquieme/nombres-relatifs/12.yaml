@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner la valeur absolue de $-12{,}5$.
 answer: 12,5
-explanation: La valeur absolue est la distance à zéro. Le point d'abscisse $-12{,}5$ se trouve à $12{,}5$ unités de l'origine.
+explanation: 'La valeur absolue d''un nombre est sa distance à zéro. Le nombre $-12{,}5$ est à $12{,}5$ unités de zéro : sa valeur absolue vaut donc $12{,}5$.'

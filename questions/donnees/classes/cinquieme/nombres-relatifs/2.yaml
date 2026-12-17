@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une profondeur de $35$ m sous le niveau de la mer correspond à quelle altitude en m ?
 answer: '-35'
-explanation: Le niveau de la mer correspond à l'altitude $0$ m. En dessous de ce niveau, les altitudes sont négatives.
+explanation: 'Le niveau de la mer correspond à l''altitude $0$ m, et les altitudes en dessous sont négatives. Une profondeur de $35$ m correspond donc à l''altitude $-35$ m.'

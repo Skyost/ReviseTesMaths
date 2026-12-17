@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Dans un calcul sans parenthèses, on effectue toujours les additions avant les soustractions.
 answer: false
-explanation: Elles ont la même priorité. On les effectue de gauche à droite.
+explanation: 'L''addition et la soustraction ont la même priorité : sans parenthèses, on les effectue de gauche à droite. Par exemple, $10 - 2 + 3 = 8 + 3 = 11$. L''affirmation est donc fausse.'

@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: Si elles étaient parallèles, ces deux angles auraient la même mesure.
+explanation: 'Si les droites étaient parallèles, les deux angles correspondants auraient la même mesure. Or, $58^\circ \neq 62^\circ$. Les droites ne sont donc pas parallèles.'

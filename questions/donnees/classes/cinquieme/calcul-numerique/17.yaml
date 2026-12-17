@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Calculer $40-[6+(8-3)]$.
-answer: '29'
-explanation: On commence par les parenthèses les plus intérieures. On obtient $40-[6+5] = 40-11 = 29$.
+variables:
+  a: 'randint(30, 50)'
+  b: 'randint(2, 9)'
+  c: 'randint(6, 12)'
+  d: 'randint(1, 5)'
+text: 'Calculer ${{a}} - [{{b}} + ({{c}} - {{d}})]$.'
+answer: '{{a - b - c + d}}'
+explanation: 'On commence par les parenthèses les plus intérieures : ${{a}} - [{{b}} + {{c - d}}] = {{a}} - {{b + c - d}} = {{a - b - c + d}}$.'

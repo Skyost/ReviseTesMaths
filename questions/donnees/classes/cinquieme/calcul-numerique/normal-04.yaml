@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Calculer le quotient de la somme de $17$ et de $19$ par la différence de $11$ et de $5$.
 answer: '6'
-explanation: Le calcul à effectuer est $(17+19)\div (11-5) = 36\div 6 = 6$.
+explanation: 'Le calcul à effectuer est $(17 + 19) \div (11 - 5) = 36 \div 6 = 6$.'

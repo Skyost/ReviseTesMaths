@@ -7,4 +7,4 @@ choices:
   - produit
 answers:
   - 1
-explanation: On divise $18$ par la différence de $7$ et de $4$. La dernière opération est une division.
+explanation: 'On calcule d''abord la différence entre parenthèses, puis on divise $18$ par ce résultat. La dernière opération est une division : l''expression est donc un quotient.'

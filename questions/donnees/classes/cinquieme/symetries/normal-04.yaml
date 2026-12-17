@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un point $A$ a pour symétrique $B$ par rapport à $O$, puis $B$ a pour symétrique $C$ par rapport à $O$. On a $AO = 6$ cm. Calculer $AC$ en cm.
 answer: '0'
-explanation: Le point $O$ est à la fois le milieu de $[AB]$ et de $[BC]$. Les points $A$ et $C$ sont donc confondus.
+explanation: 'Le point $O$ est le milieu de $[AB]$ et de $[BC]$ : les points $A$ et $C$ sont donc confondus. Alors $AC = 0$ cm.'

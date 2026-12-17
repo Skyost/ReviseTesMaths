@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Je suis un nombre négatif dont la valeur absolue est comprise entre $3$ et $4$. Mon chiffre des dixièmes est $7$ et je n'ai qu'un chiffre après la virgule. Qui suis-je ?
 answer: -3,7
-explanation: La valeur absolue cherchée est $3{,}7$. Comme le nombre est négatif, il s'agit de $-3{,}7$.
+explanation: 'La valeur absolue est comprise entre $3$ et $4$, avec $7$ pour unique chiffre après la virgule : elle vaut donc $3{,}7$. Comme le nombre est négatif, il s''agit de $-3{,}7$.'

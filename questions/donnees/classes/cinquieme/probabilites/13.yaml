@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: Une probabilité appartient à l'intervalle de $0$ à $1$, bornes comprises. On a $100$ % $= 1$ tandis que $\frac{7}{5}>1$.
+explanation: 'Une probabilité est comprise entre $0$ et $1$ (bornes comprises) : $0$, $\frac{7}{8}$ et $100$ % $= 1$ conviennent. En revanche, $\frac{7}{5} > 1$.'

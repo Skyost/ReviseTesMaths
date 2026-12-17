@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour montrer qu'une égalité n'est pas toujours vraie, un seul contre-exemple suffit.
 answer: true
-explanation: Si les deux membres ont des valeurs différentes pour une seule valeur de la lettre, l'égalité ne peut pas être vraie pour toutes les valeurs.
+explanation: 'Si les deux membres ont des valeurs différentes pour une seule valeur de la lettre, l''égalité n''est pas vraie pour toutes les valeurs. Un seul contre-exemple suffit donc : l''affirmation est vraie.'

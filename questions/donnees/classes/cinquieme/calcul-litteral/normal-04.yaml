@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Après l'addition, on obtient $x+5$. Il faut multiplier toute la somme par $3$. En développant, on obtient $3x+15$.
+explanation: 'En ajoutant $5$ au nombre $x$, on obtient $x + 5$. On multiplie ensuite toute cette somme par $3$ : $3(x + 5)$. En développant, on obtient aussi $3x + 15$.'

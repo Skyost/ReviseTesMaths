@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Un point appartient à l'axe des ordonnées. Donner son abscisse.
 answer: '0'
-explanation: Pour atteindre ce point en partant de l'origine, on se déplace uniquement sur l'axe vertical. L'abscisse reste donc nulle.
+explanation: 'Pour atteindre un point de l''axe des ordonnées depuis l''origine, on se déplace uniquement verticalement. Son abscisse vaut donc $0$.'

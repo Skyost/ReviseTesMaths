@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On additionne les longueurs des quatre côtés. On obtient $c+c+c+c = 4c$. L'expression $c^2$ donne l'aire du carré.
+explanation: 'On additionne les longueurs des quatre côtés : $c + c + c + c = 4c$. En revanche, $c^2$ donne l''aire du carré.'

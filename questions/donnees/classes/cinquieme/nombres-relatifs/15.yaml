@@ -7,4 +7,4 @@ choices:
   - gauche
 answers:
   - 1
-explanation: Sur une droite graduée ainsi orientée, les abscisses augmentent quand on se déplace vers la droite.
+explanation: 'Sur une droite graduée orientée vers la droite, les abscisses augmentent quand on se déplace vers la droite. Le plus grand des deux nombres est donc le plus à droite.'

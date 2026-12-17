@@ -11,4 +11,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: Les entiers strictement compris entre $-9$ et $-5$ sont $-8$, $-7$ et $-6$. Leurs opposés sont $8$, $7$ et $6$.
+explanation: 'Les entiers strictement compris entre $-9$ et $-5$ sont $-8$, $-7$ et $-6$. L''entier cherché est l''opposé de l''un d''eux : il peut donc valoir $8$, $7$ ou $6$.'

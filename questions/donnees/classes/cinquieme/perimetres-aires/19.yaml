@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: Un triangle a pour base $12$ cm et pour hauteur correspondante ${{a}}$ cm. Donner son aire en cm².
 answer: '{{6*a}}'
-explanation: On a $\mathcal{A} = 12\times {{a}}\div 2 = 6\times {{a}} = {{6*a}}$ cm².
+explanation: 'On a $\mathcal{A} = \frac{12 \times {{a}}}{2} = 6 \times {{a}} = {{6*a}}$. L''aire du triangle vaut donc ${{6*a}}$ cm².'

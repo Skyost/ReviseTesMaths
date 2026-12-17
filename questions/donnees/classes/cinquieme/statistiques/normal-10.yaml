@@ -9,4 +9,4 @@ text: |-
 
   Déterminer la médiane de cette série.
 answer: '2'
-explanation: Il y a $13$ élèves. On cherche la septième valeur de la série ordonnée. Les six premières sont $0$ ou $1$. La septième vaut $2$.
+explanation: 'L''effectif total vaut $2 + 4 + 5 + 2 = 13$ : la médiane est la septième valeur de la série ordonnée. Les six premières valent $0$ ou $1$, et la septième vaut $2$. La médiane vaut donc $2$.'

@@ -5,4 +5,4 @@ variables:
   b: randint(2, 5)
 text: Calculer l'aire, en cm², d'un parallélogramme de base ${{a}}$ cm et de hauteur correspondante ${{b}}$ cm.
 answer: '{{a*b}}'
-explanation: On multiplie la base par la hauteur correspondante. On obtient ${{a}}\times {{b}} = {{a*b}}$ cm².
+explanation: 'L''aire d''un parallélogramme vaut $\text{base} \times \text{hauteur}$ : ${{a}} \times {{b}} = {{a*b}}$. L''aire vaut donc ${{a*b}}$ cm².'

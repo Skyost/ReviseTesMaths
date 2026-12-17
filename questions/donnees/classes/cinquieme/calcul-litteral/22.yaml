@@ -5,4 +5,4 @@ variables:
   x: a*randint(2, 9)
 text: Trouver la solution de l'équation ${{a}}x = {{x}}$.
 answer: '{{x/a}}'
-explanation: On cherche le nombre qui, multiplié par ${{a}}$, donne ${{x}}$. On obtient $x = {{x}}\div {{a}} = {{x/a}}$.
+explanation: 'On cherche le nombre qui, multiplié par ${{a}}$, donne ${{x}}$ : $x = {{x}} \div {{a}} = {{x/a}}$. La solution est donc ${{x/a}}$.'

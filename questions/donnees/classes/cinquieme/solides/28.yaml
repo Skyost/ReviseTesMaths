@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de mL représente $1$ cm³ ?
 answer: '1'
-explanation: On sait que $1$ dm³ vaut $1$ L. On divise les deux volumes par $1\,000$ et on obtient $1$ cm³ $= 1$ mL.
+explanation: 'On sait que $1$ dm³ $= 1$ L. En divisant par $1\,000$, on obtient $1$ cm³ $= 1$ mL.'

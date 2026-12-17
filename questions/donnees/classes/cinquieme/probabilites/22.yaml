@@ -1,10 +1,5 @@
 category: quick
-type: choice
-text: Une loterie compte $20$ billets dont $5$ sont gagnants. Quelle est la probabilité de perdre en tirant un billet au hasard ?
-choices:
-  - $\frac{3}{4}$
-  - $\frac{1}{4}$
-  - $\frac{1}{5}$
-answers:
-  - 1
-explanation: Il y a $20-5 = 15$ billets perdants. La probabilité de perdre est donc $\frac{15}{20} = \frac{3}{4}$.
+type: expression
+text: 'Une loterie compte $20$ billets, dont $5$ sont gagnants. Quelle est la probabilité de perdre en tirant un billet au hasard ? Donner le résultat sous forme irréductible.'
+answer: '3/4'
+explanation: 'Il y a $20 - 5 = 15$ billets perdants. La probabilité de perdre vaut donc $\frac{15}{20} = \frac{3}{4}$.'

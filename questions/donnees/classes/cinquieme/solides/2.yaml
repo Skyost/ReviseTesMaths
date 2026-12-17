@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Les faces de ces deux solides sont des polygones. On ne peut pas décrire toute la surface d'une boule ou d'un cône à l'aide de faces planes.
+explanation: 'Les faces d''une pyramide et d''un prisme droit sont des polygones. En revanche, un cône et une boule ont une surface courbe, qu''on ne peut pas décrire à l''aide de faces planes.'

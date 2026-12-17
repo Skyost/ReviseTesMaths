@@ -4,4 +4,4 @@ variables:
   a: randint(20, 150)
 text: Deux droites parallèles sont coupées par une sécante. Deux angles sont alternes-internes. L'un mesure ${{a}}^\circ$. Donner la mesure de l'autre en degrés.
 answer: '{{a}}'
-explanation: Comme les deux droites sont parallèles, les angles alternes-internes ont la même mesure. Le second mesure donc ${{a}}^\circ$.
+explanation: 'Les deux droites sont parallèles, donc les angles alternes-internes ont la même mesure. Le second angle mesure donc ${{a}}^\circ$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On dessine un triangle d'aire $7{,}5$ cm² et ses symétriques par rapport à deux points différents. Les trois triangles ne se superposent pas. Donner l'aire totale en cm².
 answer: 22,5
-explanation: Les trois triangles ont la même aire, car les symétries centrales conservent les aires. On obtient $3\times 7{,}5 = 22{,}5$ cm².
+explanation: 'Les symétries centrales conservent les aires : les trois triangles ont donc la même aire. L''aire totale vaut $3 \times 7{,}5 = 22{,}5$ cm².'

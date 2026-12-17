@@ -8,4 +8,4 @@ choices:
   - $[AB]$
 answers:
   - 1
-explanation: Les côtés du premier angle sont $[OA)$ et $[OB)$. Ceux du second sont $[OB)$ et $[OC)$. On retrouve $[OB)$ dans les deux cas.
+explanation: 'Les côtés de $\widehat{AOB}$ sont $[OA)$ et $[OB)$, et ceux de $\widehat{BOC}$ sont $[OB)$ et $[OC)$. Leur côté commun est donc $[OB)$.'

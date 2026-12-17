@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux angles aigus peuvent être supplémentaires.
 answer: false
-explanation: La somme de deux mesures strictement inférieures à $90^\circ$ est strictement inférieure à $180^\circ$.
+explanation: 'Deux angles aigus mesurent chacun moins de $90^\circ$ : la somme de leurs mesures est donc inférieure à $180^\circ$. Ils ne peuvent pas être supplémentaires : l''affirmation est fausse.'

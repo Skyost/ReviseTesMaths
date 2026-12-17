@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $\frac{5}{6}\times 18$.
-answer: '15'
-explanation: On commence par calculer un sixième de $18$, soit $18\div 6 = 3$. On multiplie ensuite par $5$ et on obtient $15$.
+variables:
+  t: 'choice([[5, 6], [3, 4], [2, 3], [4, 5], [3, 8], [7, 10]])'
+  k: 'randint(2, 6)'
+text: 'Calculer $\frac{ {{t[0]}} }{ {{t[1]}} } \times {{t[1] * k}}$.'
+answer: '{{t[0] * k}}'
+explanation: 'On calcule d''abord ${{t[1] * k}} \div {{t[1]}} = {{k}}$, puis on multiplie par ${{t[0]}}$ : $\frac{ {{t[0]}} }{ {{t[1]}} } \times {{t[1] * k}} = {{t[0]}} \times {{k}} = {{t[0] * k}}$.'

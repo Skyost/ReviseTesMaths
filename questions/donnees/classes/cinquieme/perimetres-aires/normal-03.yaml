@@ -7,4 +7,4 @@ choices:
   - $26+6\pi$
 answers:
   - 1
-explanation: Le diamètre est à l'intérieur de la figure. On additionne donc $10+6+10 = 26$ cm et la longueur du demi-cercle, soit $3\pi$ cm.
+explanation: 'Le côté de $6$ cm qui sert de diamètre est à l''intérieur de la figure : il ne compte pas. Le contour est formé de $10 + 6 + 10 = 26$ cm de côtés et d''un demi-cercle de longueur $\frac{\pi \times 6}{2} = 3\pi$ cm. Le périmètre vaut donc $26 + 3\pi$ cm.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Deux nombres non nuls sont opposés s'ils ont la même valeur absolue et sont de signes contraires. Or, $0{,}3$ et $-3$ n'ont pas la même valeur absolue.
+explanation: 'Deux nombres non nuls sont opposés s''ils ont la même distance à zéro et des signes contraires : c''est le cas de $-5$ et $5$, et de $+2{,}1$ et $-2{,}1$. En revanche, $-4$ et $-4$ ont le même signe, et $0{,}3$ et $-3$ n''ont pas la même distance à zéro.'

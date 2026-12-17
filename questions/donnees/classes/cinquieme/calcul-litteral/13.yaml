@@ -4,4 +4,4 @@ variables:
   x: randint(2, 9)
 text: Calculer $2x+3$ pour $x={{x}}$.
 answer: '{{2*x+3}}'
-explanation: On remplace $x$ par ${{x}}$ et on rétablit le signe de la multiplication. On obtient $2\times {{x}}+3 = {{2*x+3}}$.
+explanation: 'On remplace $x$ par ${{x}}$ en rétablissant le signe $\times$ : $2 \times {{x}} + 3 = {{2*x}} + 3 = {{2*x+3}}$.'

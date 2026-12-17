@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: Son volume vaut $\pi \times 5^2\times 12 = 300\pi \approx 942$ cm³. Or $1$ L $= 1\,000$ cm³. Il ne peut donc pas contenir un litre d'eau.
+explanation: 'Le volume du cylindre vaut $\pi \times 5^2 \times 12 = 300\pi \approx 942$ cm³. Or, $1$ L $= 1\,000$ cm³ $> 942$ cm³. Le cylindre ne peut donc pas contenir un litre d''eau.'

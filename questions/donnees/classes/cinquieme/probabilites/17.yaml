@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Un événement a pour probabilité $0{,}35$. Donner la probabilité de son événement contraire.
-answer: 0,65
-explanation: La somme des deux probabilités est égale à $1$. On calcule donc $1-0{,}35 = 0{,}65$.
+variables:
+  p: 'randint(1, 99)'
+conditions:
+  - 'p % 10 != 0'
+text: 'Un événement a pour probabilité ${{p / 100}}$. Donner la probabilité de son événement contraire.'
+answer: '{{1 - p / 100}}'
+explanation: 'La somme des probabilités de deux événements contraires vaut $1$. La probabilité cherchée vaut donc $1 - {{p / 100}} = {{1 - p / 100}}$.'

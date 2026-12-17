@@ -6,4 +6,4 @@ choices:
   - Non
 answers:
   - 1
-explanation: Le deuxième angle mesure $180^\circ -108^\circ  = 72^\circ$. Les angles alternes-internes sont donc de même mesure. On en déduit que les droites sont parallèles.
+explanation: 'Le deuxième angle mesure $180^\circ - 108^\circ = 72^\circ$. Les deux angles alternes-internes ont donc la même mesure. D''après la réciproque de la propriété, les droites sont parallèles.'

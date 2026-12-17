@@ -1,10 +1,6 @@
 category: normal
-type: choice
-text: Le premier d'une suite de trois entiers consécutifs est noté $n$. Donner l'expression réduite de la somme de ces trois nombres.
-choices:
-  - $3n+3$
-  - $3n+2$
-  - $n^3$
-answers:
-  - 1
-explanation: Les trois entiers sont $n$, $n+1$ et $n+2$. Leur somme vaut $n+(n+1)+(n+2) = 3n+3$.
+type: expression
+form: developed
+text: 'Le premier d''une suite de trois entiers consécutifs est noté $n$. Donner l''expression réduite de la somme de ces trois nombres.'
+answer: '3n+3'
+explanation: 'Les trois entiers sont $n$, $n + 1$ et $n + 2$. Leur somme vaut donc $n + (n + 1) + (n + 2) = 3n + 3$.'

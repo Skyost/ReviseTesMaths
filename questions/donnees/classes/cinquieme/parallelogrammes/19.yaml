@@ -7,4 +7,4 @@ choices:
   - Losange
 answers:
   - 1
-explanation: Ces deux propriétés portent sur la même paire de côtés opposés. Elles permettent de conclure que le quadrilatère non croisé est un parallélogramme.
+explanation: 'Un quadrilatère non croisé dont deux côtés opposés sont parallèles et de même longueur est un parallélogramme. On ne peut rien affirmer de plus avec ces informations.'

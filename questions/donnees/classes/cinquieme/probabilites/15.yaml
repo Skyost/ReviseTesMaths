@@ -7,4 +7,4 @@ choices:
   - Obtenir $1$
 answers:
   - 1
-explanation: Les issues qui ne donnent pas un nombre pair sont $1$, $3$ et $5$. Elles réalisent l'événement « obtenir un nombre impair ».
+explanation: 'Les issues qui ne réalisent pas « obtenir un nombre pair » sont $1$, $3$ et $5$ : elles réalisent « obtenir un nombre impair ». C''est donc l''événement contraire.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Un cercle de périmètre $18\pi$ cm a pour rayon combien de cm ?
 answer: '9'
-explanation: Le périmètre vaut $\pi$ fois le diamètre. Le diamètre est donc de $18$ cm et le rayon de $18\div 2 = 9$ cm.
+explanation: 'Le périmètre vaut $\pi \times d$. Comme il vaut $18\pi$ cm, le diamètre vaut $18$ cm. Le rayon vaut donc $18 \div 2 = 9$ cm.'

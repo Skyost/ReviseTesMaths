@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un cylindre est un prisme droit.
 answer: false
-explanation: Les bases d'un cylindre sont des disques et non des polygones.
+explanation: 'Les bases d''un cylindre sont des disques, et non des polygones. Un cylindre n''est donc pas un prisme droit : l''affirmation est fausse.'

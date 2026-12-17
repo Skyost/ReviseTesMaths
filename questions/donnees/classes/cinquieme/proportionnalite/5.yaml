@@ -11,4 +11,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: Les quotients $5\div 2$ et $6\div 3$ sont différents.
+explanation: 'On calcule les quotients : $5 \div 2 = 2{,}5$ et $6 \div 3 = 2$. Ils sont différents : ce n''est donc pas un tableau de proportionnalité.'

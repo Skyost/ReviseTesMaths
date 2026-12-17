@@ -5,4 +5,4 @@ variables:
   b: randint(2, 12, [a])
 text: Calculer $(-{{a}})-(-{{b}})$.
 answer: '{{b-a}}'
-explanation: L'opposé de $-{{b}}$ est $+{{b}}$. Donc $(-{{a}})-(-{{b}}) = -{{a}}+{{b}} = {{b-a}}$.
+explanation: 'Soustraire $-{{b}}$ revient à ajouter son opposé, $+{{b}}$. Alors $(-{{a}}) - (-{{b}}) = -{{a}} + {{b}} = {{b-a}}$.'

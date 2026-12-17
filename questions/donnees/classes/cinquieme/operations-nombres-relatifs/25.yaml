@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Calculer $1{,}5-4+2{,}5$.
 answer: '0'
-explanation: On a $1{,}5+2{,}5 = 4$. L'expression vaut donc $4-4 = 0$.
+explanation: 'On regroupe les termes positifs : $1{,}5 + 2{,}5 = 4$. Alors $1{,}5 - 4 + 2{,}5 = 4 - 4 = 0$.'

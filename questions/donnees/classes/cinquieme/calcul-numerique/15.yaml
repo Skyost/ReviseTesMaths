@@ -6,4 +6,4 @@ variables:
   c: randint(2, 6)
 text: Calculer ${{a}}\times ({{b}}+{{c}})$.
 answer: '{{a*(b+c)}}'
-explanation: Les parenthèses imposent de calculer ${{b}}+{{c}} = {{b+c}}$ avant d'effectuer la multiplication. On obtient ${{a}}\times {{b+c}} = {{a*(b+c)}}$.
+explanation: 'Les parenthèses imposent de calculer d''abord ${{b}} + {{c}} = {{b+c}}$. Alors ${{a}} \times ({{b}} + {{c}}) = {{a}} \times {{b+c}} = {{a*(b+c)}}$.'

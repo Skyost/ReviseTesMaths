@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La somme des probabilités de deux événements contraires est égale à $1$.
 answer: true
-explanation: Les deux événements regroupent à eux deux toutes les issues sans en avoir en commun. Leur probabilité totale est donc égale à $1$.
+explanation: 'Deux événements contraires regroupent à eux deux toutes les issues, sans en avoir en commun. La somme de leurs probabilités vaut donc $1$ : l''affirmation est vraie.'

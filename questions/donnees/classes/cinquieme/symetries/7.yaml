@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si $OA = OA'$, alors $A$ et $A'$ sont nécessairement symétriques par rapport à $O$.
 answer: false
-explanation: Il faut aussi que $O$ appartienne au segment $[AA']$.
+explanation: 'Il faut aussi que $O$ appartienne au segment $[AA'']$ : deux points d''un cercle de centre $O$ vérifient $OA = OA''$ sans être symétriques. L''affirmation est donc fausse.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On choisit au hasard une carte dans un jeu de $32$ cartes. Combien d'issues réalisent l'événement « tirer un roi » ?
 answer: '4'
-explanation: Il y a un roi dans chacune des quatre familles de cartes, à savoir cœur, carreau, trèfle et pique.
+explanation: 'Un jeu de $32$ cartes contient un roi dans chacune des quatre familles (cœur, carreau, trèfle et pique). Il y a donc $4$ issues favorables.'

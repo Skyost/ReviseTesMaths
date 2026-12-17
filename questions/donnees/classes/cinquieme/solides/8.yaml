@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de sommets possède un prisme droit à base hexagonale ?
 answer: '12'
-explanation: Chacune des deux bases est un hexagone, donc possède six sommets. On en compte $2\times 6 = 12$ en tout.
+explanation: 'Chacune des deux bases est un hexagone, qui possède $6$ sommets. Le prisme possède donc $2 \times 6 = 12$ sommets.'

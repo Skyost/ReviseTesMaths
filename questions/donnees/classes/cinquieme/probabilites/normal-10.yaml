@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Lors d'un jeu, la probabilité de gagner est de $15$ % et celle de faire match nul de $35$ %. Les seules autres issues sont des défaites. Donner la probabilité de ne pas perdre en %.
 answer: '50'
-explanation: Ne pas perdre signifie gagner ou faire match nul. Ces deux possibilités ne peuvent pas se produire en même temps. On obtient $15+35 = 50$ %.
+explanation: 'Ne pas perdre, c''est gagner ou faire match nul. Ces deux issues ne peuvent pas se produire en même temps : on additionne leurs probabilités, $15 + 35 = 50$. La probabilité de ne pas perdre vaut donc $50$ %.'

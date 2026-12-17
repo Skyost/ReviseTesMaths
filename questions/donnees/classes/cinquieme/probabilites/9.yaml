@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{6}$
 answers:
   - 1
-explanation: Deux issues sont favorables, $5$ et $6$, sur les six issues équiprobables. La probabilité cherchée est $\frac{2}{6} = \frac{1}{3}$.
+explanation: 'Les issues favorables sont $5$ et $6$ : il y en a $2$ sur $6$. La probabilité vaut donc $\frac{2}{6} = \frac{1}{3}$.'

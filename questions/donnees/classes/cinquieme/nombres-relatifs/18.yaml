@@ -8,4 +8,4 @@ choices:
   - $4{,}7$
 answers:
   - 1
-explanation: Parmi les nombres négatifs proposés, $-4{,}7$ a la plus grande valeur absolue. On a $-4{,}7<-4{,}07<-0{,}47<4{,}7$.
+explanation: 'Parmi les nombres négatifs, le plus petit est celui qui est le plus éloigné de zéro : $-4{,}7 < -4{,}07 < -0{,}47 < 4{,}7$. Le plus petit nombre est donc $-4{,}7$.'

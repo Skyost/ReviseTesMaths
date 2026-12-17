@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une tablette est partagée en $24$ carrés. Paul en mange $\frac{1}{4}$ et Lila en mange $\frac{3}{8}$. Combien de carrés ont-ils mangés à eux deux ?
 answer: '15'
-explanation: Paul mange $24\div 4 = 6$ carrés et Lila $3\times (24\div 8) = 9$ carrés. Au total, ils ont mangé $15$ carrés.
+explanation: 'Paul mange $\frac{1}{4} \times 24 = 6$ carrés, et Lila $\frac{3}{8} \times 24 = 3 \times 3 = 9$ carrés. À eux deux, ils ont donc mangé $6 + 9 = 15$ carrés.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Le prix de $4$ kg de pommes est $9$ €. Quel est le prix d'un kg en euros ?
 answer: 2,25
-explanation: On effectue un retour à l'unité. Un kilogramme de pommes coûte $9\div 4 = 2{,}25$ €.
+explanation: 'On revient à l''unité : $9 \div 4 = 2{,}25$. Un kilogramme de pommes coûte donc $2{,}25$ €.'

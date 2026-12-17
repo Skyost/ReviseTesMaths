@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La moyenne d'une série est comprise entre la plus petite et la plus grande valeur de cette série.
 answer: true
-explanation: En remplaçant toutes les valeurs par la plus petite, on obtient le minimum comme moyenne. En les remplaçant par la plus grande, on obtient le maximum. La moyenne initiale est comprise entre ces deux nombres.
+explanation: 'La moyenne est toujours comprise entre la plus petite et la plus grande valeur : si toutes les valeurs valaient le minimum, la moyenne vaudrait le minimum, et de même pour le maximum. L''affirmation est donc vraie.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $(+5)-(-8)$.
-answer: '13'
-explanation: Soustraire $-8$ revient à ajouter $8$. On a $5+8 = 13$.
+variables:
+  a: 'randint(2, 12)'
+  b: 'randint(2, 12)'
+text: 'Calculer $(+{{a}}) - (-{{b}})$.'
+answer: '{{a + b}}'
+explanation: 'Soustraire $-{{b}}$ revient à ajouter ${{b}}$. Alors $(+{{a}}) - (-{{b}}) = {{a}} + {{b}} = {{a + b}}$.'

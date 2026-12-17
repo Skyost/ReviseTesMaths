@@ -7,4 +7,4 @@ choices:
   - Ses côtés consécutifs sont de même longueur.
 answers:
   - 1
-explanation: Le point $I$ est à la fois le milieu de $[VL]$ et de $[EO]$. Donc $VELO$ est un parallélogramme.
+explanation: 'Le point $I$ est à la fois le milieu de $[VL]$ et celui de $[EO]$ : les diagonales se coupent en leur milieu. Donc $VELO$ est un parallélogramme.'

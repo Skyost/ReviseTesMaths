@@ -7,4 +7,4 @@ choices:
   - $\frac{2}{13}$
 answers:
   - 1
-explanation: Les lettres M, A, T et E apparaissent chacune deux fois. Il y a donc $8$ issues favorables sur les $13$ lettres du mot.
+explanation: 'Dans MATHEMATIQUES, les lettres M, A, T et E apparaissent deux fois chacune : cela fait $8$ lettres sur $13$. La probabilité vaut donc $\frac{8}{13}$.'

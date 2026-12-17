@@ -5,4 +5,4 @@ figure:
   file: correspondants.svg
   description: Les deux droites parallèles sont horizontales. La sécante monte vers la droite. L'angle en haut à gauche de l'intersection supérieure mesure 118 degrés. On cherche la mesure de l'angle en haut à droite de l'intersection inférieure.
 answer: '62'
-explanation: L'angle adjacent et supplémentaire à celui de $118^\circ$, situé au-dessus de $(d)$, mesure $180^\circ -118^\circ  = 62^\circ$. L'angle demandé et cet angle sont correspondants. Ils ont la même mesure car $(d)$ et $(d')$ sont parallèles.
+explanation: 'L''angle adjacent à celui de $118^\circ$, situé au-dessus de $(d)$, lui est supplémentaire : il mesure $180^\circ - 118^\circ = 62^\circ$. L''angle cherché lui est correspondant. Or, $(d)$ et $(d'')$ sont parallèles : l''angle cherché mesure donc $62^\circ$.'

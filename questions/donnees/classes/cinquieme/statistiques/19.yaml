@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner la médiane de la série $2;3;6;9;12$.
 answer: '6'
-explanation: Il y a cinq valeurs déjà rangées dans l'ordre croissant. La valeur centrale est la troisième, à savoir $6$.
+explanation: 'La série compte cinq valeurs déjà rangées dans l''ordre croissant. La médiane est la troisième, c''est-à-dire $6$.'

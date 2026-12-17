@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{1}$
 answers:
   - 1
-explanation: Pour une réduction, les longueurs sont multipliées par un nombre strictement compris entre $0$ et $1$. Ici, elles sont divisées par $20$.
+explanation: 'Pour une réduction, les longueurs sont multipliées par un nombre compris entre $0$ et $1$. C''est le cas de $\frac{1}{20}$ : les longueurs sont divisées par $20$.'

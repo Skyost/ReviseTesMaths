@@ -7,4 +7,4 @@ choices:
   - Le pourcentage
 answers:
   - 1
-explanation: Ce nombre est le même pour toutes les colonnes. On le retrouve en divisant une valeur de la seconde ligne par la valeur non nulle correspondante de la première.
+explanation: 'Il s''agit du coefficient de proportionnalité : il est le même pour toutes les colonnes. On le retrouve en divisant une valeur de la seconde ligne par la valeur correspondante (non nulle) de la première.'

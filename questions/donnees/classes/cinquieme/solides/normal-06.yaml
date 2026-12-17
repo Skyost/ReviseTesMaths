@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un prisme droit possède $18$ arêtes. Combien de côtés possède chacune de ses bases ?
 answer: '6'
-explanation: Pour chaque côté d'une base, on compte un côté de l'autre base et une arête latérale. La base possède donc $18\div 3 = 6$ côtés.
+explanation: 'Si chaque base a $n$ côtés, le prisme a $n$ arêtes sur chaque base et $n$ arêtes latérales, soit $3n$ arêtes. Alors $3n = 18$, donc $n = 6$ : chaque base possède $6$ côtés.'

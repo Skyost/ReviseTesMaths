@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est le côté, en cm, d'un carré d'aire $81$ cm² ?
-answer: '9'
-explanation: On cherche le nombre positif dont le carré vaut $81$. Or, $9^2 = 81$.
+variables:
+  c: 'randint(4, 15)'
+text: 'Quel est le côté, en cm, d''un carré d''aire ${{c * c}}$ cm² ?'
+answer: '{{c}}'
+explanation: 'On cherche le nombre positif dont le carré vaut ${{c * c}}$. Or, ${{c}}^2 = {{c * c}}$. Le côté mesure donc ${{c}}$ cm.'

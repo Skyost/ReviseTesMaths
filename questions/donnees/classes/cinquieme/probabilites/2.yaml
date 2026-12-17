@@ -7,4 +7,4 @@ choices:
   - Obtenir au moins $3$
 answers:
   - 1
-explanation: « Obtenir $4$ » désigne un seul résultat. Les deux autres propositions regroupent chacune plusieurs issues.
+explanation: '« Obtenir $4$ » désigne un seul résultat : c''est une issue. Les deux autres propositions regroupent plusieurs issues : ce sont des événements.'

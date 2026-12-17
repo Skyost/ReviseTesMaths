@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Effectif | 3 | 7 | 5 |
 answer: '15'
-explanation: On additionne les nombres de la ligne « Effectif ». On obtient $3+7+5 = 15$.
+explanation: 'On additionne les nombres de la ligne « Effectif » : $3 + 7 + 5 = 15$. L''effectif total vaut donc $15$.'

@@ -7,4 +7,4 @@ choices:
   - $[AD]$
 answers:
   - 1
-explanation: Les côtés $[BC]$ et $[AD]$ ont une extrémité commune avec $[AB]$. Le seul côté opposé à $[AB]$ est donc $[CD]$.
+explanation: 'Les côtés $[BC]$ et $[AD]$ ont une extrémité commune avec $[AB]$ : ils lui sont consécutifs. Le côté opposé à $[AB]$ est donc $[CD]$.'

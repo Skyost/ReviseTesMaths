@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: On a $4x+2 = 6x$ pour tout nombre $x$.
 answer: false
-explanation: Pour $x = 0$, on obtient $2$ dans le premier membre et $0$ dans le second.
+explanation: 'Un contre-exemple suffit : pour $x = 0$, on a $4 \times 0 + 2 = 2$, alors que $6 \times 0 = 0$. L''égalité n''est donc pas vraie pour tout $x$ : l''affirmation est fausse.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La somme de deux nombres opposés est nulle.
 answer: true
-explanation: Deux nombres opposés ont la même valeur absolue. La différence de leurs valeurs absolues est donc nulle.
+explanation: 'Deux nombres opposés ont la même distance à zéro et des signes contraires : leur somme vaut donc $0$. Par exemple, $(-4) + (+4) = 0$. L''affirmation est vraie.'

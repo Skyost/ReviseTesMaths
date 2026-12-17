@@ -11,4 +11,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: On a $72 = 6\times 12 = 8\times 9$. Les nombres $6$, $8$ et $9$ sont donc des diviseurs de $72$, contrairement à $5$ et $10$.
+explanation: 'Le nombre d''équipes doit être un diviseur de $72$. Or, $72 = 6 \times 12 = 8 \times 9$ : $6$, $8$ et $9$ conviennent. En revanche, $72$ n''est divisible ni par $5$ ni par $10$.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Quelle est la somme de quatre notes de moyenne $12$ ?
-answer: '48'
-explanation: On retrouve la somme en multipliant la moyenne par le nombre de notes. On obtient $12\times 4 = 48$.
+variables:
+  n: 'randint(3, 6)'
+  m: 'randint(9, 15)'
+text: 'Quelle est la somme de ${{n}}$ notes de moyenne ${{m}}$ ?'
+answer: '{{n * m}}'
+explanation: 'La somme des notes vaut la moyenne multipliée par le nombre de notes : ${{m}} \times {{n}} = {{n * m}}$.'

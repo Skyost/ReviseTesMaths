@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner le plus grand entier strictement inférieur à $-3$.
 answer: '-4'
-explanation: On cherche l'entier situé immédiatement à gauche de $-3$ sur la droite graduée. On a $-4<-3$.
+explanation: 'On cherche l''entier situé immédiatement à gauche de $-3$ sur la droite graduée : il s''agit de $-4$, car $-4 < -3$.'

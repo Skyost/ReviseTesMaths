@@ -7,4 +7,4 @@ choices:
   - C'est un carré.
 answers:
   - 1
-explanation: Les côtés opposés ayant aussi la même longueur, les quatre côtés du parallélogramme ont la même longueur.
+explanation: 'Les côtés opposés d''un parallélogramme ont la même longueur. Si deux côtés consécutifs sont égaux, les quatre côtés le sont : c''est donc un losange.'

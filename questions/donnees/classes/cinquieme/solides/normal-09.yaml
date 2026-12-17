@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Combien de cubes de $2$ cm d'arête peut-on ranger dans une boîte de dimensions intérieures $10$ cm, $8$ cm et $6$ cm, sans laisser d'espace vide ?
 answer: '60'
-explanation: On place $5$ cubes dans la longueur, $4$ dans la largeur et $3$ dans la hauteur. On peut donc ranger $5\times 4\times 3 = 60$ cubes.
+explanation: 'On place $10 \div 2 = 5$ cubes dans la longueur, $8 \div 2 = 4$ dans la largeur et $6 \div 2 = 3$ dans la hauteur. On peut donc ranger $5 \times 4 \times 3 = 60$ cubes.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans une classe de $30$ élèves, $\frac{2}{5}$ des élèves font de la natation et $\frac{1}{3}$ font du tennis. Aucun ne pratique les deux sports. Combien d'élèves ne pratiquent aucun de ces deux sports ?
 answer: '8'
-explanation: Il y a $\frac{2}{5}\times 30 = 12$ nageurs et $\frac{1}{3}\times 30 = 10$ joueurs de tennis. Il reste $30-12-10 = 8$ élèves.
+explanation: 'Il y a $\frac{2}{5} \times 30 = 12$ nageurs et $\frac{1}{3} \times 30 = 10$ joueurs de tennis. Il reste donc $30 - 12 - 10 = 8$ élèves qui ne pratiquent aucun des deux sports.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de bases possède un prisme droit ?
 answer: '2'
-explanation: Les deux bases sont des polygones superposables situés dans des plans parallèles.
+explanation: 'Un prisme droit possède $2$ bases : deux polygones superposables situés dans des plans parallèles.'

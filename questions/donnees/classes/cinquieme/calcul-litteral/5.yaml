@@ -7,4 +7,4 @@ choices:
   - $x-7$
 answers:
   - 1
-explanation: Les deux termes de la somme sont $x$ et $7$. On les relie par le signe $+$.
+explanation: 'Les deux termes de la somme sont $x$ et $7$ : on les relie par le signe $+$. La somme s''écrit donc $x + 7$.'

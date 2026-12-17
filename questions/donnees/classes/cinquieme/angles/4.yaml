@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux angles adjacents ont toujours la même mesure.
 answer: false
-explanation: Ils peuvent par exemple mesurer $30^\circ$ et $70^\circ$.
+explanation: 'Deux angles adjacents peuvent par exemple mesurer $30^\circ$ et $70^\circ$ : ils n''ont pas forcément la même mesure. L''affirmation est donc fausse.'

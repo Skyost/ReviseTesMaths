@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On multiplie $5$ par la somme $8+2$. Les nombres $8$ et $2$ sont les termes de cette somme.
+explanation: 'On multiplie $5$ par la somme $8 + 2$ : les facteurs sont donc $5$ et $8 + 2$. Les nombres $8$ et $2$ sont les termes de cette somme, et non des facteurs du produit.'

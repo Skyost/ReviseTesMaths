@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Un parallélogramme a deux côtés consécutifs de longueurs $6$ cm et $9$ cm. Donner son périmètre en cm.
-answer: '30'
-explanation: Les côtés opposés ont la même longueur. On a $\mathcal{P} = 2\times (6+9) = 30$ cm.
+variables:
+  a: 'randint(4, 15)'
+  b: 'randint(2, 9)'
+conditions:
+  - 'a != b'
+text: 'Un parallélogramme a deux côtés consécutifs de longueurs ${{a}}$ cm et ${{b}}$ cm. Donner son périmètre, en cm.'
+answer: '{{2 * (a + b)}}'
+explanation: 'Les côtés opposés ont la même longueur. Le périmètre vaut donc $2 \times ({{a}} + {{b}}) = {{2 * (a + b)}}$ cm.'

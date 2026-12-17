@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Calculer $3\times 4+20\div 5$.
-answer: '16'
-explanation: La multiplication et la division sont prioritaires. On obtient $3\times 4+20\div 5 = 12+4 = 16$.
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(2, 6)'
+  c: 'randint(2, 5)'
+  q: 'randint(2, 6)'
+text: 'Calculer ${{a}} \times {{b}} + {{c * q}} \div {{c}}$.'
+answer: '{{a * b + q}}'
+explanation: 'La multiplication et la division sont prioritaires sur l''addition. Alors ${{a}} \times {{b}} + {{c * q}} \div {{c}} = {{a * b}} + {{q}} = {{a * b + q}}$.'

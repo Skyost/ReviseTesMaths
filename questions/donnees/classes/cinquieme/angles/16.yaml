@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux droites parallèles coupées par une sécante déterminent des angles alternes-internes de même mesure.
 answer: true
-explanation: Le demi-tour autour du milieu du segment joignant les deux points d'intersection superpose ces deux angles.
+explanation: 'C''est une propriété du cours : si deux droites parallèles sont coupées par une sécante, alors les angles alternes-internes qu''elles forment ont la même mesure. L''affirmation est donc vraie.'

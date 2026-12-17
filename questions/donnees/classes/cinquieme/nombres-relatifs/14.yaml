@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux nombres de même valeur absolue sont toujours égaux.
 answer: false
-explanation: Par exemple, $-3$ et $3$ sont différents et ont la même valeur absolue.
+explanation: 'Les nombres $-3$ et $3$ ont la même valeur absolue, mais ils sont différents. L''affirmation est donc fausse.'

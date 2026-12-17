@@ -1,10 +1,8 @@
 category: normal
-type: choice
-text: Une figure est formée d'un carré de côté $a$ et d'un rectangle de dimensions $a$ et $6$ sans superposition. Factoriser l'expression de l'aire totale.
-choices:
-  - $a(a+6)$
-  - $a(2+6)$
-  - $6(a+a)$
-answers:
-  - 1
-explanation: L'aire du carré vaut $a^2$ et celle du rectangle $6a$. On a $a^2+6a = a\times a+a\times 6 = a(a+6)$.
+type: expression
+form: factored
+variables:
+  k: 'randint(3, 9)'
+text: 'Une figure est formée d''un carré de côté $a$ et d''un rectangle de dimensions $a$ et ${{k}}$, sans superposition. Écrire l''aire totale sous forme factorisée.'
+answer: 'a(a+{{k}})'
+explanation: 'L''aire du carré vaut $a^2$ et celle du rectangle ${{k}}a$. L''aire totale vaut donc $a^2 + {{k}}a = a \times a + a \times {{k}} = a(a + {{k}})$.'

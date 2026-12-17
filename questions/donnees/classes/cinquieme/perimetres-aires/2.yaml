@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Convertir $0{,}72$ km en m.
-answer: '720'
-explanation: Un kilomètre vaut $1\,000$ m. On obtient $0{,}72\times 1\,000 = 720$ m.
+variables:
+  n: 'randint(11, 99)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Convertir ${{n / 100}}$ km en m.'
+answer: '{{10 * n}}'
+explanation: 'On a $1$ km $= 1\,000$ m. Donc ${{n / 100}}$ km $= {{n / 100}} \times 1\,000 = {{10 * n}}$ m.'

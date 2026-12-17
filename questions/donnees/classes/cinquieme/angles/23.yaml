@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Deux droites parallèles sont coupées par une perpendiculaire à l'une d'elles. Combien mesure chacun des huit angles formés, en degrés ?
 answer: '90'
-explanation: Une droite perpendiculaire à l'une de deux droites parallèles est perpendiculaire à l'autre. On obtient donc huit angles droits.
+explanation: 'Une droite perpendiculaire à l''une de deux droites parallèles est perpendiculaire à l''autre. Les huit angles formés sont donc des angles droits, qui mesurent $90^\circ$.'

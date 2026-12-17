@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Les droites $(AB)$ et $(CD)$ se coupent en $O$, point intérieur aux segments $[AB]$ et $[CD]$. On a $\widehat{AOC} = 47^\circ$. Calculer la mesure de $\widehat{BOD}$ en degrés.
 answer: '47'
-explanation: Les angles $\widehat{AOC}$ et $\widehat{BOD}$ sont opposés par le sommet. Ils ont donc la même mesure.
+explanation: 'Les angles $\widehat{AOC}$ et $\widehat{BOD}$ sont opposés par le sommet : ils ont la même mesure. Donc $\widehat{BOD} = 47^\circ$.'

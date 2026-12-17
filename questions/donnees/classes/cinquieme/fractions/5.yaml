@@ -6,4 +6,4 @@ variables:
   c: b*randint(2, 5)
 text: Compléter l'égalité $\frac{ {{a}} }{ {{b}} } = \frac{\dots}{ {{c}} }$.
 answer: '{{a*c/b}}'
-explanation: Le dénominateur est multiplié par ${{c/b}}$. On multiplie donc également le numérateur par ${{c/b}}$ et on obtient ${{a}}\times {{c/b}} = {{a*c/b}}$.
+explanation: 'Le dénominateur est multiplié par ${{c/b}}$ : on multiplie donc aussi le numérateur par ${{c/b}}$. Alors ${{a}} \times {{c/b}} = {{a*c/b}}$.'

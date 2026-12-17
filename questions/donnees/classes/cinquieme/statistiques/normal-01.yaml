@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Julie a obtenu les notes $11$, $15$, $12$, $16$ et $15$. Calculer sa moyenne.
 answer: 13,8
-explanation: La somme de ses notes vaut $69$. Il y a cinq notes. La moyenne est donc $69\div 5 = 13{,}8$.
+explanation: 'La somme des notes vaut $11 + 15 + 12 + 16 + 15 = 69$, et il y a $5$ notes. La moyenne vaut donc $69 \div 5 = 13{,}8$.'

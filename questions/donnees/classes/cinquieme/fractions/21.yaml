@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Un dénominateur commun est un multiple de $4$ et de $8$. C'est le cas de $8$ et de $16$, mais ni de $4$ ni de $12$.
+explanation: 'Un dénominateur commun doit être un multiple de $4$ et de $8$ : c''est le cas de $8$ et de $16$. En revanche, $12$ n''est pas un multiple de $8$, et $4$ non plus.'

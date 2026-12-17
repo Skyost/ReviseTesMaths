@@ -9,4 +9,4 @@ text: |-
 
   Calculer la moyenne de la classe.
 answer: 12,4
-explanation: La somme des notes vaut $2\times 8+5\times 12+3\times 16 = 124$. L'effectif total vaut $10$. La moyenne est donc $12{,}4$.
+explanation: 'La somme des notes vaut $2 \times 8 + 5 \times 12 + 3 \times 16 = 16 + 60 + 48 = 124$, et l''effectif total vaut $2 + 5 + 3 = 10$. La moyenne vaut donc $124 \div 10 = 12{,}4$.'

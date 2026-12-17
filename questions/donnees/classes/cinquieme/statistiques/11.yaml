@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: La couleur des yeux et le sport préféré sont des catégories. La taille et le nombre de frères s'expriment à l'aide de nombres.
+explanation: 'La couleur des yeux et le sport préféré sont des catégories : ce ne sont pas des données numériques. En revanche, la taille et le nombre de frères s''expriment par des nombres.'

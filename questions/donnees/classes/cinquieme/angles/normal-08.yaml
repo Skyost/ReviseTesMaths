@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $\widehat{ABD} = 124^\circ$. Quelle mesure doit avoir un angle correspondant à $\widehat{DBC}$ pour permettre de démontrer que les droites coupées sont parallèles ? Donner le résultat en degrés.
 answer: '56'
-explanation: Comme $\widehat{ABC}$ est plat, on a $\widehat{DBC} = 180^\circ -124^\circ  = 56^\circ$. Il faut que l'angle correspondant mesure également $56^\circ$.
+explanation: 'L''angle $\widehat{ABC}$ est plat, donc $\widehat{DBC} = 180^\circ - 124^\circ = 56^\circ$. D''après la réciproque de la propriété des angles correspondants, il faut que l''angle correspondant mesure aussi $56^\circ$.'

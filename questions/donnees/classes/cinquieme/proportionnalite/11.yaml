@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: L'ordonnée doit être le triple de l'abscisse. On a $2\times 3 = 6$ et $5\times 3 = 15$. Pour les abscisses $3$ et $4$, on devrait obtenir $9$ et $12$.
+explanation: 'L''ordonnée doit être le triple de l''abscisse : $2 \times 3 = 6$ et $5 \times 3 = 15$ conviennent. En revanche, pour les abscisses $3$ et $4$, on devrait obtenir $9$ et $12$.'

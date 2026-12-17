@@ -7,4 +7,4 @@ choices:
   - $P(-6{,}5;-6{,}5)$
 answers:
   - 1
-explanation: L'abscisse est l'opposé de $-6{,}5$, soit $6{,}5$. L'ordonnée est donnée dans l'énoncé.
+explanation: 'Les coordonnées sont opposées et l''ordonnée vaut $-6{,}5$ : l''abscisse vaut donc $6{,}5$. Il s''agit donc de $P(6{,}5;-6{,}5)$.'

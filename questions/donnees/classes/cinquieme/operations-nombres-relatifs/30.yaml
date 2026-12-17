@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Quelle est la distance entre les points d'abscisses $-7$ et $-2$ sur une droite graduée ?
-answer: '5'
-explanation: On soustrait la plus petite abscisse à la plus grande. On obtient $-2-(-7) = -2+7 = 5$.
+variables:
+  a: 'randint(5, 12)'
+  b: 'randint(1, 4)'
+text: 'Quelle est la distance entre les points d''abscisses $-{{a}}$ et $-{{b}}$ sur une droite graduée ?'
+answer: '{{a - b}}'
+explanation: 'On soustrait la plus petite abscisse à la plus grande : $-{{b}} - (-{{a}}) = -{{b}} + {{a}} = {{a - b}}$. La distance vaut donc ${{a - b}}$.'

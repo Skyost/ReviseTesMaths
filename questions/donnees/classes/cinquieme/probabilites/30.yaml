@@ -7,4 +7,4 @@ choices:
   - Gagner avec une probabilité de $0{,}5$
 answers:
   - 1
-explanation: On a $60$ % $= 0{,}6$. Or, $0{,}5<0{,}6<\frac{2}{3}$. C'est donc avec une probabilité de $\frac{2}{3}$ que l'on a le plus de chances de gagner.
+explanation: 'On compare les probabilités : $60$ % $= 0{,}6$ et $\frac{2}{3} \approx 0{,}67$. Or, $0{,}5 < 0{,}6 < 0{,}67$. L''événement le plus probable est donc celui de probabilité $\frac{2}{3}$.'

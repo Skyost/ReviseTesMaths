@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un sous-marin se trouve à une altitude de $-85$ m. Il descend de $27$ m, puis remonte de $54$ m. À quelle altitude se trouve-t-il, en m ?
 answer: '-58'
-explanation: On a $-85-27+54 = -112+54 = -58$. Le sous-marin se trouve à $58$ m sous la surface.
+explanation: 'On calcule $-85 - 27 + 54 = -112 + 54 = -58$. Le sous-marin se trouve donc à l''altitude $-58$ m.'

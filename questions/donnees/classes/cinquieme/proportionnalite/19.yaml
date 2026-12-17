@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: Calculer ${{a}}$ % de $300$.
 answer: '{{3*a}}'
-explanation: Comme $300$ vaut trois fois $100$, on obtient trois fois ${{a}}$, soit ${{3*a}}$.
+explanation: 'On a ${{a}}$ % de $300 = \frac{ {{a}} }{100} \times 300 = {{a}} \times 3 = {{3*a}}$.'

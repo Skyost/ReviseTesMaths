@@ -7,4 +7,4 @@ choices:
   - Obtenir plus de $4$
 answers:
   - 1
-explanation: « Au moins $4$ » inclut la valeur $4$. Le contraire regroupe donc seulement les valeurs strictement inférieures à $4$.
+explanation: '« Au moins $4$ » signifie $4$, $5$ ou $6$. L''événement contraire regroupe les autres issues, c''est-à-dire « obtenir strictement moins de $4$ ».'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Combien d'entiers relatifs sont strictement compris entre $-3{,}5$ et $2{,}5$ ?
 answer: '6'
-explanation: Il s'agit des nombres $-3$, $-2$, $-1$, $0$, $1$ et $2$. Il y en a donc $6$.
+explanation: 'Les entiers strictement compris entre $-3{,}5$ et $2{,}5$ sont $-3$, $-2$, $-1$, $0$, $1$ et $2$. Il y en a donc $6$.'

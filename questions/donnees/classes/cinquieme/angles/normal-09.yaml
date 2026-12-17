@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: La droite $(AB)$ est une sécante aux deux parallèles, de même que $(AC)$. On retrouve ainsi les angles de $48^\circ$ et de $67^\circ$ en $A$.
+explanation: 'La parallèle à $(BC)$ passant par $A$ est coupée par les sécantes $(AB)$ et $(AC)$. Par égalité des angles alternes-internes, on retrouve en $A$ un angle de $48^\circ$ et un angle de $67^\circ$.'

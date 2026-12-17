@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une recette prévue pour $6$ personnes est adaptée pour $9$ personnes. Par quel nombre multiplie-t-on les quantités ?
 answer: 1,5
-explanation: Le nombre de personnes est multiplié par $9\div 6 = 1{,}5$. Les quantités doivent être multipliées par le même nombre.
+explanation: 'Le nombre de personnes est multiplié par $9 \div 6 = 1{,}5$. On multiplie donc les quantités par $1{,}5$.'

@@ -4,4 +4,4 @@ variables:
   x: randint(4, 12)
 text: Calculer $x^2$ pour $x = {{x}}$.
 answer: '{{x*x}}'
-explanation: On remplace $x$ par ${{x}}$. On obtient ${{x}}^2 = {{x}}\times {{x}} = {{x*x}}$.
+explanation: 'On remplace $x$ par ${{x}}$ : ${{x}}^2 = {{x}} \times {{x}} = {{x*x}}$.'

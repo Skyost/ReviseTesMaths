@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est l'opposé de $0$ ?
 answer: '0'
-explanation: Le symétrique de l'origine par rapport à elle-même est l'origine. Le nombre $0$ est son propre opposé.
+explanation: 'Le nombre $0$ est situé à l''origine, à une distance nulle de zéro : il est son propre opposé. L''opposé de $0$ est donc $0$.'

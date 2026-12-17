@@ -2,4 +2,4 @@ category: normal
 type: input
 text: À $7$ h, il fait $-5{,}5$ °C. La température augmente de $8$ °C, puis baisse de $4{,}2$ °C. Donner la température finale en °C.
 answer: -1,7
-explanation: Après la hausse, il fait $-5{,}5+8 = 2{,}5$ °C. Après la baisse, il fait $2{,}5-4{,}2 = -1{,}7$ °C.
+explanation: 'Après la hausse, il fait $-5{,}5 + 8 = 2{,}5$ °C. Après la baisse, il fait $2{,}5 - 4{,}2 = -1{,}7$ °C. La température finale vaut donc $-1{,}7$ °C.'

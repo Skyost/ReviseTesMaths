@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La multiplication et la division ont le même niveau de priorité.
 answer: true
-explanation: Lorsque seules ces deux opérations interviennent et qu'il n'y a pas de parenthèses, on effectue les calculs de gauche à droite.
+explanation: 'La multiplication et la division ont la même priorité : sans parenthèses, on les effectue de gauche à droite. L''affirmation est donc vraie.'

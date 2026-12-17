@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Deux droites parallèles sont coupées par une sécante non perpendiculaire. Combien d'angles aigus obtient-on au total ?
 answer: '4'
-explanation: À chaque point d'intersection, on obtient deux angles aigus et deux angles obtus. On compte donc $2\times 2 = 4$ angles aigus.
+explanation: 'À chacun des deux points d''intersection, on obtient deux angles aigus et deux angles obtus. On compte donc $2 \times 2 = 4$ angles aigus.'

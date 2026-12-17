@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: En multipliant le numérateur et le dénominateur de $\frac{2}{3}$ par $4$, on obtient $\frac{8}{12}$. En les multipliant par $7$, on obtient $\frac{14}{21}$.
+explanation: 'En multipliant le numérateur et le dénominateur de $\frac{2}{3}$ par $4$, on obtient $\frac{8}{12}$ ; en les multipliant par $7$, on obtient $\frac{14}{21}$. En revanche, $\frac{4}{9}$ et $\frac{3}{2}$ ne sont pas égales à $\frac{2}{3}$.'

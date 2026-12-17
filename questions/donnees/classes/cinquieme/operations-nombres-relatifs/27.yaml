@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Compléter l'égalité $-6+\dots = 4$.
-answer: '10'
-explanation: Il faut ajouter $6$ pour arriver à $0$, puis $4$ pour arriver à $4$. On ajoute donc $10$ en tout.
+variables:
+  a: 'randint(2, 12)'
+  b: 'randint(1, 12)'
+text: 'Compléter l''égalité $-{{a}} + \dots = {{b}}$.'
+answer: '{{a + b}}'
+explanation: 'Il faut ajouter ${{a}}$ pour arriver à $0$, puis ${{b}}$ pour arriver à ${{b}}$. Il faut donc ajouter ${{a}} + {{b}} = {{a + b}}$.'

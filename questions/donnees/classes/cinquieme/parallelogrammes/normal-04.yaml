@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans un parallélogramme, un angle mesure le double d'un angle consécutif. Calculer la mesure du plus grand de ces deux angles en degrés.
 answer: '120'
-explanation: Ces angles sont supplémentaires. Le plus petit mesure $180^\circ \div 3 = 60^\circ$. Le plus grand mesure donc $120^\circ$.
+explanation: 'Deux angles consécutifs sont supplémentaires. Comme l''un vaut le double de l''autre, on partage $180^\circ$ en $3$ : le plus petit mesure $60^\circ$, et le plus grand $2 \times 60^\circ = 120^\circ$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si on double uniquement le dénominateur d'une fraction non nulle, sa valeur ne change pas.
 answer: false
-explanation: On divise sa valeur par $2$.
+explanation: 'Si on double uniquement le dénominateur, on partage l''unité en deux fois plus de parts : la valeur de la fraction est divisée par $2$. Par exemple, $\frac{1}{2} \neq \frac{1}{4}$. L''affirmation est donc fausse.'

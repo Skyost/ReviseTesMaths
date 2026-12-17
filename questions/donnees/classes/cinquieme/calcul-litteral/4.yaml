@@ -7,4 +7,4 @@ choices:
   - $n^3$
 answers:
   - 1
-explanation: Le triple d'un nombre s'obtient en le multipliant par $3$. On écrit $3\times n = 3n$.
+explanation: 'Le triple d''un nombre s''obtient en le multipliant par $3$ : le triple de $n$ s''écrit donc $3 \times n = 3n$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: On peut supprimer les parenthèses dans $12-(5+2)$ sans changer le résultat.
 answer: false
-explanation: On a $12-(5+2) = 5$ alors que $12-5+2 = 9$.
+explanation: 'On a $12 - (5 + 2) = 12 - 7 = 5$, alors que $12 - 5 + 2 = 7 + 2 = 9$. On ne peut donc pas supprimer ces parenthèses : l''affirmation est fausse.'

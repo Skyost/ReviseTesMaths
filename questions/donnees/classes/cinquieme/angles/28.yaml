@@ -5,4 +5,4 @@ associations:
   $25^\circ$: $155^\circ$
   $80^\circ$: $100^\circ$
   $105^\circ$: $75^\circ$
-explanation: On soustrait chaque mesure à $180^\circ$. Par exemple, l'angle supplémentaire d'un angle de $105^\circ$ mesure $180^\circ -105^\circ  = 75^\circ$.
+explanation: 'On soustrait chaque mesure à $180^\circ$ : $180^\circ - 25^\circ = 155^\circ$, $180^\circ - 80^\circ = 100^\circ$ et $180^\circ - 105^\circ = 75^\circ$.'

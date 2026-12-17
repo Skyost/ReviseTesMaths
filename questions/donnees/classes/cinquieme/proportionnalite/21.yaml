@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Un article de $60$ € est soldé à $-20$ %. Donner le montant de la réduction en euros.
-answer: '12'
-explanation: On calcule $20$ % de $60$ €. La réduction est de $0{,}2\times 60 = 12$ €. Le prix soldé serait de $48$ €.
+variables:
+  p: 'choice([10, 20, 30, 40, 50])'
+  n: '10 * randint(3, 15)'
+text: 'Un article de ${{n}}$ € est soldé à $-{{p}}$ %. Donner le montant de la réduction, en euros.'
+answer: '{{p * n / 100}}'
+explanation: 'La réduction vaut ${{p}}$ % de ${{n}}$ € : ${{p / 100}} \times {{n}} = {{p * n / 100}}$ €. (Le prix soldé vaut alors ${{n - p * n / 100}}$ €.)'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Deux droites sécantes forment quatre angles. La somme des mesures de trois d'entre eux vaut $252^\circ$. Calculer la mesure du quatrième en degrés.
 answer: '108'
-explanation: Les quatre angles forment un angle plein. On a donc $360^\circ -252^\circ  = 108^\circ$.
+explanation: 'Les quatre angles forment un tour complet, soit $360^\circ$. Le quatrième mesure donc $360^\circ - 252^\circ = 108^\circ$.'

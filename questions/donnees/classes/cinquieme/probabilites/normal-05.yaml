@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On choisit au hasard un nombre entier de $1$ à $30$ inclus. Quelle est la probabilité de choisir un nombre dont le chiffre des unités est $5$ ? Donner le résultat en %.
 answer: '10'
-explanation: Les nombres recherchés sont $5$, $15$ et $25$. La probabilité est égale à $\frac{3}{30} = \frac{1}{10}$, soit $10$ %.
+explanation: 'Les nombres qui conviennent sont $5$, $15$ et $25$. La probabilité vaut donc $\frac{3}{30} = \frac{1}{10} = \frac{10}{100}$, soit $10$ %.'

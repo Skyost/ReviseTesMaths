@@ -7,4 +7,4 @@ choices:
   - $24-3\times 4$
 answers:
   - 1
-explanation: On a $24\div (3\times 4) = 24\div 12 = 2$. Sans les parenthèses, on aurait $24\div 3\times 4 = 8\times 4 = 32$.
+explanation: 'On calcule chaque expression : $24 \div (3 \times 4) = 24 \div 12 = 2$, alors que $24 \div 3 \times 4 = 8 \times 4 = 32$ et $24 - 3 \times 4 = 12$. Seul le premier calcul donne donc $2$.'

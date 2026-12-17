@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Calculer l'étendue de la série $15;8;17;11;12$.
-answer: '9'
-explanation: Le maximum est $17$ et le minimum est $8$. On obtient $17-8 = 9$.
+variables:
+  lo: 'randint(2, 6)'
+  hi: 'randint(14, 20)'
+  l: 'shuffle([lo, randint(7, 10), randint(11, 13), hi, randint(11, 13)])'
+text: 'Calculer l''étendue de la série ${{join(l, ";")}}$.'
+answer: '{{hi - lo}}'
+explanation: 'Le maximum vaut ${{hi}}$ et le minimum ${{lo}}$. L''étendue vaut donc ${{hi}} - {{lo}} = {{hi - lo}}$.'

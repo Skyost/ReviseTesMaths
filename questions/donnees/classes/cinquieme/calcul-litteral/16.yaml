@@ -6,4 +6,4 @@ variables:
   x: randint(2, 9)
 text: Calculer ${{a}}(x+{{b}})$ pour $x = {{x}}$.
 answer: '{{a*(x+b)}}'
-explanation: On remplace $x$ par ${{x}}$. On a ${{a}}\times ({{x}}+{{b}}) = {{a}}\times {{x+b}} = {{a*(x+b)}}$.
+explanation: 'On remplace $x$ par ${{x}}$ : ${{a}} \times ({{x}} + {{b}}) = {{a}} \times {{x+b}} = {{a*(x+b)}}$.'

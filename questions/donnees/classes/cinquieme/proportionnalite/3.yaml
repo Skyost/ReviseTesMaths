@@ -1,10 +1,11 @@
 category: quick
-type: input
-text: |-
-  Compléter ce tableau de proportionnalité.
-
-  | Nombre | 4 | 8 |
-  | :---: | :---: | :---: |
-  | Prix (€) | 7 | ? |
-answer: '14'
-explanation: On passe de $4$ à $8$ en multipliant par $2$. Le prix est donc également multiplié par $2$. On obtient $14$ €.
+type: fields
+variables:
+  a: 'randint(2, 6)'
+  p: 'randint(3, 9)'
+  m: 'randint(2, 4)'
+text: 'Compléter ce tableau de proportionnalité.'
+fields:
+  - ['Nombre', '${{a}}$', '${{m * a}}$', '${{a + m * a}}$']
+  - ['Prix (€)', '${{p}}$', '[[{{m * p}}]]', '[[{{p + m * p}}]]']
+explanation: 'On passe de ${{a}}$ à ${{m * a}}$ en multipliant par ${{m}}$ : le prix est donc ${{m}} \times {{p}} = {{m * p}}$ €. Ensuite, ${{a + m * a}} = {{a}} + {{m * a}}$ : on additionne les deux premières colonnes, ${{p}} + {{m * p}} = {{p + m * p}}$ €.'

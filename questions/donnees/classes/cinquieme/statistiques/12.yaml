@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: Calculer la moyenne de $8$, $10$ et $15$.
-answer: '11'
-explanation: On calcule la somme des trois valeurs, puis on la divise par $3$. On obtient $(8+10+15)\div 3 = 33\div 3 = 11$.
+variables:
+  a: 'randint(5, 12)'
+  b: 'randint(8, 15)'
+  c: 'randint(10, 18)'
+conditions:
+  - '(a + b + c) % 3 == 0'
+text: 'Calculer la moyenne de ${{a}}$, ${{b}}$ et ${{c}}$.'
+answer: '{{(a + b + c) / 3}}'
+explanation: 'On divise la somme des valeurs par leur nombre : $({{a}} + {{b}} + {{c}}) \div 3 = {{a + b + c}} \div 3 = {{(a + b + c) / 3}}$.'

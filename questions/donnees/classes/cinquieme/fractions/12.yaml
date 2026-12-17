@@ -8,4 +8,4 @@ choices:
   - $3$
 answers:
   - 1
-explanation: Les nombres $35$ et $49$ sont tous les deux divisibles par $7$. On a $\frac{35}{49} = \frac{5}{7}$.
+explanation: 'Les nombres $35 = 5 \times 7$ et $49 = 7 \times 7$ sont tous deux divisibles par $7$. La fraction se simplifie donc par $7$ : $\frac{35}{49} = \frac{5}{7}$.'

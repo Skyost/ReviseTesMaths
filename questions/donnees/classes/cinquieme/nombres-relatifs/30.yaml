@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Sur une droite graduée, deux nombres opposés sont représentés par deux points symétriques par rapport à l'origine.
 answer: true
-explanation: Les deux points sont à la même distance de l'origine. Pour deux nombres opposés non nuls, l'origine est donc le milieu du segment qui les joint.
+explanation: 'Deux nombres opposés sont à la même distance de l''origine, de part et d''autre de celle-ci : l''origine est donc le milieu du segment qui joint leurs points. Ces points sont symétriques par rapport à l''origine : l''affirmation est vraie.'

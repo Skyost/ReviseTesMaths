@@ -4,4 +4,4 @@ variables:
   a: randint(2, 30)
 text: Donner l'opposé de $-{{a}}$.
 answer: '{{a}}'
-explanation: Le nombre cherché est situé à la même distance de zéro que $-{{a}}$, de l'autre côté de l'origine. Il s'agit de ${{a}}$.
+explanation: 'L''opposé de $-{{a}}$ est situé à la même distance de zéro, de l''autre côté de l''origine. Il s''agit donc de ${{a}}$.'

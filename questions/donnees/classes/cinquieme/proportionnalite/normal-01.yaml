@@ -14,4 +14,4 @@ choices:
   - $2$ kg
 answers:
   - 1
-explanation: Les deux premiers prix correspondent à $2{,}40$ € le kg. On devrait payer $8\times 2{,}40 = 19{,}20$ € pour $8$ kg.
+explanation: 'On calcule le prix au kilogramme : $4{,}80 \div 2 = 2{,}40$ € et $12 \div 5 = 2{,}40$ €. Pour $8$ kg, on devrait donc payer $8 \times 2{,}40 = 19{,}20$ €, et non $19{,}60$ €. C''est donc le prix de $8$ kg qui n''est pas proportionnel.'

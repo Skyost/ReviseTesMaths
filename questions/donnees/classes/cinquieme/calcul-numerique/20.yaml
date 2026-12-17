@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $7+(2\times 5) = 7+2\times 5$.
 answer: true
-explanation: La multiplication est déjà prioritaire sur l'addition. Les deux expressions valent donc $7+10 = 17$.
+explanation: 'La multiplication est déjà prioritaire sur l''addition : les parenthèses sont inutiles. Les deux expressions valent $7 + 10 = 17$ : l''affirmation est vraie.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $(+9)+(-14)$.
-answer: '-5'
-explanation: Le terme qui a la plus grande valeur absolue est $-14$. La somme est donc négative et sa valeur absolue est $14-9 = 5$.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(10, 20)'
+text: 'Calculer $(+{{a}}) + (-{{b}})$.'
+answer: '{{a - b}}'
+explanation: 'Les termes sont de signes contraires. Comme ${{b}} > {{a}}$, la somme a le signe de $-{{b}}$ et sa distance à zéro vaut ${{b}} - {{a}} = {{b - a}}$. Donc $(+{{a}}) + (-{{b}}) = {{a - b}}$.'

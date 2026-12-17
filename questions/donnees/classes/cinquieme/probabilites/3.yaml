@@ -8,4 +8,4 @@ choices:
   - tirage supplémentaire
 answers:
   - 1
-explanation: Par exemple, pour le lancer d'un dé classique, les issues $1$, $3$ et $5$ réalisent l'événement « obtenir un nombre impair ».
+explanation: 'Un ensemble d''issues forme un événement. Par exemple, pour un dé classique, les issues $1$, $3$ et $5$ réalisent l''événement « obtenir un nombre impair ».'

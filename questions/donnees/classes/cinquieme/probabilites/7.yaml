@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une expérience qui possède deux issues est forcément une situation d'équiprobabilité.
 answer: false
-explanation: On peut tirer une boule rouge ou une boule bleue dans un sac contenant trois rouges et une bleue.
+explanation: 'Dans un sac de trois boules rouges et une bleue, il y a deux issues (rouge ou bleu), mais rouge a une probabilité de $\frac{3}{4}$ et bleu de $\frac{1}{4}$. L''affirmation est donc fausse.'

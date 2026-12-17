@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $10^4$.
-answer: '10000'
-explanation: On a $10^4 = 10\times 10\times 10\times 10$. On obtient $1$ suivi de quatre zéros.
+variables:
+  n: 'randint(3, 6)'
+text: 'Calculer $10^{{n}}$.'
+answer: '{{10^n}}'
+explanation: 'La puissance $10^{{n}}$ est le produit de ${{n}}$ facteurs égaux à $10$. On obtient donc $1$ suivi de ${{n}}$ zéros : $10^{{n}} = {{10^n}}$.'

@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{2}$
 answers:
   - 1
-explanation: On écrit les trois fractions avec le dénominateur $8$. On a $\frac{1}{2} = \frac{4}{8}$ et $\frac{3}{4} = \frac{6}{8}$. Le plus grand numérateur est donc $7$.
+explanation: 'On écrit les trois fractions avec le dénominateur $8$ : $\frac{1}{2} = \frac{4}{8}$ et $\frac{3}{4} = \frac{6}{8}$. Le plus grand nombre est donc $\frac{7}{8}$.'

@@ -5,4 +5,4 @@ associations:
   Un angle droit et deux côtés inégaux: Rectangle
   Quatre côtés égaux et un angle aigu: Losange
   Quatre côtés égaux et un angle droit: Carré
-explanation: Un angle droit suffit pour obtenir un rectangle et quatre côtés égaux donnent un losange. Si les deux conditions sont réunies, on obtient un carré.
+explanation: 'Un parallélogramme qui a un angle droit est un rectangle ; s''il a quatre côtés égaux, c''est un losange ; s''il réunit les deux conditions, c''est un carré.'

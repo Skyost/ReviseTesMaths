@@ -7,4 +7,4 @@ choices:
   - $8+4\times (3-1)$
 answers:
   - 1
-explanation: On a $(8+4)\times (3-1) = 12\times 2 = 24$.
+explanation: 'On teste chaque proposition : $(8 + 4) \times (3 - 1) = 12 \times 2 = 24$, alors que $(8 + 4) \times 3 - 1 = 35$ et $8 + 4 \times (3 - 1) = 16$. Il faut donc écrire $(8 + 4) \times (3 - 1)$.'

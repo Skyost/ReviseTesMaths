@@ -5,4 +5,4 @@ associations:
   $-3-5$: $-8$
   $-3+5$: $2$
   $3-5$: $-2$
-explanation: Dans $-3-5$, on ajoute deux nombres négatifs. Les deux autres résultats sont opposés car $-3+5 = 5-3$.
+explanation: 'On a $-3 - 5 = -8$ (somme de deux nombres négatifs), $-3 + 5 = 2$ et $3 - 5 = -2$.'

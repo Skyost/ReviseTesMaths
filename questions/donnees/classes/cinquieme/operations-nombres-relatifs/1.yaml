@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $(+7)+(+5)$.
-answer: '12'
-explanation: Les deux nombres sont positifs. On additionne leurs valeurs absolues et on conserve le signe $+$.
+variables:
+  a: 'randint(2, 15)'
+  b: 'randint(2, 15)'
+text: 'Calculer $(+{{a}}) + (+{{b}})$.'
+answer: '{{a + b}}'
+explanation: 'Les deux termes sont positifs : on additionne leurs distances à zéro et on conserve le signe $+$. Alors $(+{{a}}) + (+{{b}}) = {{a + b}}$.'

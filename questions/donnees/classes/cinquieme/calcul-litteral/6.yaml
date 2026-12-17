@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $x+x+x = 2x+x = 3x$. L'expression $x^3$, elle, désigne le produit $x\times x\times x$.
+explanation: 'On a $x + x + x = 2x + x = 3x$. En revanche, $x^3$ désigne le produit $x \times x \times x$, et $x + 3$ n''est pas égal à $3x$ en général.'

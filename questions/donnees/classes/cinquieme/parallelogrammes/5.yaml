@@ -10,4 +10,4 @@ choices:
   - C'est un losange.
 answers:
   - 1
-explanation: On a $AO = OC$ et $BO = OD$. Les diagonales du quadrilatère $ABCD$ se coupent en leur milieu. C'est donc un parallélogramme.
+explanation: 'D''après le codage, $AO = OC$ et $BO = OD$ : les diagonales de $ABCD$ se coupent en leur milieu. C''est donc un parallélogramme (on ne peut rien affirmer de plus).'

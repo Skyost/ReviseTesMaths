@@ -8,4 +8,4 @@ choices:
   - pourcentage
 answers:
   - 1
-explanation: Par exemple, si quatre élèves ont obtenu la note $13$, l'effectif de la note $13$ est $4$.
+explanation: 'Le nombre de fois qu''une donnée apparaît dans une série est son effectif. Par exemple, si quatre élèves ont obtenu $13$, l''effectif de la note $13$ vaut $4$.'

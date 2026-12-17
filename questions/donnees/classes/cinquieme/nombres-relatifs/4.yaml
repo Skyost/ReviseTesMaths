@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Un nombre négatif est un nombre inférieur ou égal à $0$.
+explanation: 'Un nombre négatif est inférieur ou égal à $0$ : c''est le cas de $-2{,}5$ et de $0$, mais pas de $1$ ni de $+3$.'

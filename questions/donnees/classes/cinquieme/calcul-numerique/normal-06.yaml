@@ -7,4 +7,4 @@ choices:
   - Il a mal calculé $36\div 12$.
 answers:
   - 1
-explanation: On effectue les opérations de même priorité de gauche à droite. On a $36\div 6\times 2 = 6\times 2 = 12$.
+explanation: 'La division et la multiplication ont la même priorité : on les effectue de gauche à droite. Donc $36 \div 6 \times 2 = 6 \times 2 = 12$. L''élève a donc effectué la multiplication avant la division.'

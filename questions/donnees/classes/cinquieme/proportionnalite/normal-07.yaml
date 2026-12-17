@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{40000}$
 answers:
   - 1
-explanation: On a $24$ km $= 2\,400\,000$ cm. Un centimètre représente donc $2\,400\,000\div 6 = 400\,000$ cm.
+explanation: 'On convertit : $24$ km $= 2\,400\,000$ cm. Donc $1$ cm sur la carte représente $2\,400\,000 \div 6 = 400\,000$ cm. L''échelle vaut donc $\frac{1}{400000}$.'

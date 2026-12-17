@@ -4,4 +4,4 @@ variables:
   a: randint(2, 18)
 text: Calculer $(-{{a}})+(+{{a}})$.
 answer: '0'
-explanation: Les deux termes $-{{a}}$ et ${{a}}$ sont opposés. Leur somme est donc nulle.
+explanation: 'Les termes $-{{a}}$ et ${{a}}$ sont opposés : leur somme est donc nulle. Alors $(-{{a}}) + (+{{a}}) = 0$.'

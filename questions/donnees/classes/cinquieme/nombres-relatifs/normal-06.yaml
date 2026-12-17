@@ -7,4 +7,4 @@ choices:
   - $(2;-7)$
 answers:
   - 1
-explanation: L'abscisse est conservée et l'ordonnée est remplacée par son opposé.
+explanation: 'Le symétrique par rapport à l''axe des abscisses a la même abscisse, et une ordonnée opposée. Le symétrique de $M(-2;7)$ a donc pour coordonnées $(-2;-7)$.'

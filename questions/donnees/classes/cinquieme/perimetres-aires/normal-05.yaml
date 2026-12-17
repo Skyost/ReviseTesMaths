@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un massif circulaire a pour diamètre $6$ m. On souhaite le recouvrir de copeaux de bois. Un sac couvre $2$ m². Combien de sacs faut-il acheter au minimum ?
 answer: '15'
-explanation: Le massif a pour aire $9\pi \approx 28{,}27$ m². Avec $14$ sacs, on couvre seulement $28$ m². Il faut donc $15$ sacs.
+explanation: 'Le rayon vaut $3$ m : le massif a donc pour aire $\pi \times 3^2 = 9\pi \approx 28{,}27$ m². Or, $14$ sacs couvrent seulement $28$ m². Il faut donc acheter $15$ sacs.'

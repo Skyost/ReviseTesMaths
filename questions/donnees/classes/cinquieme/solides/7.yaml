@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner le nombre total de faces d'un prisme droit à base pentagonale.
 answer: '7'
-explanation: On compte deux bases pentagonales et cinq faces latérales rectangulaires, soit $2+5 = 7$ faces.
+explanation: 'On compte $2$ bases pentagonales et $5$ faces latérales (une par côté du pentagone) : $2 + 5 = 7$ faces.'

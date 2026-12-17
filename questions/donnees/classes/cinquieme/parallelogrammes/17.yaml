@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un quadrilatère ayant seulement deux côtés opposés parallèles est nécessairement un parallélogramme.
 answer: false
-explanation: Il faut par exemple que ces deux côtés soient également de même longueur si le quadrilatère est non croisé.
+explanation: 'Un trapèze a deux côtés opposés parallèles, mais ce n''est pas forcément un parallélogramme. L''affirmation est donc fausse : il faut par exemple que ces deux côtés aient aussi la même longueur.'

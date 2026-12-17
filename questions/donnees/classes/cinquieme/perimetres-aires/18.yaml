@@ -7,4 +7,4 @@ choices:
   - $\frac{b+h}{2}$
 answers:
   - 1
-explanation: Un triangle a pour aire la moitié de celle d'un parallélogramme de même base et de même hauteur.
+explanation: 'Un triangle a pour aire la moitié de celle d''un parallélogramme de même base et de même hauteur. Son aire vaut donc $\frac{b \times h}{2}$.'

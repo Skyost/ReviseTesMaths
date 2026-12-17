@@ -7,4 +7,4 @@ choices:
   - Une bissectrice
 answers:
   - 1
-explanation: La droite est sécante à chacune des deux autres. On peut ainsi repérer les angles formés à chacun des deux points d'intersection.
+explanation: 'Une droite qui coupe deux autres droites en deux points distincts est une sécante commune à ces deux droites.'

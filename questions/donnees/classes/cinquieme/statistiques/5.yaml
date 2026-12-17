@@ -7,4 +7,4 @@ choices:
   - L'étendue
 answers:
   - 1
-explanation: La fréquence indique la proportion de la série que représente la donnée. On calcule donc le quotient de son effectif par l'effectif total.
+explanation: 'La fréquence d''une donnée est le quotient de son effectif par l''effectif total : elle indique la proportion de la série que représente cette donnée.'

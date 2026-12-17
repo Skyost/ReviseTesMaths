@@ -7,4 +7,4 @@ choices:
   - Plat
 answers:
   - 1
-explanation: On a $90^\circ <109^\circ <180^\circ$. Cet angle est donc compris entre un angle droit et un angle plat.
+explanation: 'On a $90^\circ < 109^\circ < 180^\circ$ : l''angle est compris entre un angle droit et un angle plat. Il est donc obtus.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un triangle équilatéral possède un centre de symétrie.
 answer: false
-explanation: Un demi-tour ne le superpose pas à lui-même.
+explanation: 'Un demi-tour ne superpose pas un triangle équilatéral à lui-même : il n''a donc pas de centre de symétrie. L''affirmation est fausse.'

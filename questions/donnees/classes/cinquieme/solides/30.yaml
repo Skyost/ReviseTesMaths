@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Doubler l'arête d'un cube double son volume.
 answer: false
-explanation: On multiplie le volume par $2\times 2\times 2 = 8$.
+explanation: 'Si l''arête vaut $a$, le volume vaut $a^3$. En doublant l''arête, le volume devient $(2a)^3 = 2 \times 2 \times 2 \times a^3 = 8a^3$ : il est multiplié par $8$, et non par $2$. L''affirmation est donc fausse.'

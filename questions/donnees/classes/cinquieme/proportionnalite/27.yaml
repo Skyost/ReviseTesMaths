@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On agrandit un carré de côté $4$ cm dans le rapport $2{,}5$. Donner la longueur du nouveau côté en cm.
-answer: '10'
-explanation: Lors de l'agrandissement, toutes les longueurs sont multipliées par $2{,}5$. Le côté mesure donc $4\times 2{,}5 = 10$ cm.
+variables:
+  c: 'randint(2, 8)'
+  r: 'choice([1.5, 2.5, 3])'
+text: 'On agrandit un carré de côté ${{c}}$ cm dans le rapport ${{r}}$. Donner la longueur du nouveau côté, en cm.'
+answer: '{{c * r}}'
+explanation: 'Lors d''un agrandissement, toutes les longueurs sont multipliées par le rapport. Le nouveau côté mesure donc ${{c}} \times {{r}} = {{c * r}}$ cm.'

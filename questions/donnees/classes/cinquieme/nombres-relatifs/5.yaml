@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le nombre $0$ est à la fois positif et négatif.
 answer: true
-explanation: On a à la fois $0\ge 0$ et $0\le 0$. En revanche, $0$ n'est ni strictement positif ni strictement négatif.
+explanation: 'On a à la fois $0 \geq 0$ et $0 \leq 0$ : le nombre $0$ est donc positif et négatif. L''affirmation est vraie. (En revanche, il n''est ni strictement positif ni strictement négatif.)'

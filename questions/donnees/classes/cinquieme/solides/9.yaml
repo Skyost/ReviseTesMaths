@@ -5,4 +5,4 @@ figure:
   file: prisme.svg
   description: Un prisme droit à bases triangulaires est représenté en perspective cavalière. Les arêtes cachées sont en pointillés.
 answer: '9'
-explanation: Les deux bases triangulaires ont chacune trois arêtes. Il faut ajouter les trois arêtes latérales. On compte donc $2\times 3+3 = 9$ arêtes.
+explanation: 'Les deux bases triangulaires ont chacune $3$ arêtes, et il faut ajouter les $3$ arêtes latérales : $2 \times 3 + 3 = 9$ arêtes.'

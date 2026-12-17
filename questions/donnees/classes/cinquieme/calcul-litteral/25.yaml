@@ -1,10 +1,10 @@
 category: quick
-type: choice
-text: Développer $5(2a-1)$.
-choices:
-  - $10a-5$
-  - $10a-1$
-  - $7a-5$
-answers:
-  - 1
-explanation: On multiplie chacun des deux termes par $5$. On a $5\times 2a-5\times 1 = 10a-5$.
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 5)'
+  c: 'randint(1, 9)'
+text: 'Développer ${{a}}({{b}}a - {{c}})$.'
+answer: '{{a * b}}a-{{a * c}}'
+explanation: 'On multiplie chacun des deux termes par ${{a}}$ : ${{a}}({{b}}a - {{c}}) = {{a}} \times {{b}}a - {{a}} \times {{c}} = {{a * b}}a - {{a * c}}$.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Dans le parallélogramme $ABCD$, $\widehat{DAB} = 68^\circ$. Donner la mesure de $\widehat{BCD}$ en degrés.
-answer: '68'
-explanation: Les angles $\widehat{DAB}$ et $\widehat{BCD}$ sont opposés. Ils ont donc la même mesure.
+variables:
+  a: 'randint(25, 155)'
+text: 'Dans le parallélogramme $ABCD$, on a $\widehat{DAB} = {{a}}^\circ$. Donner la mesure de $\widehat{BCD}$, en degrés.'
+answer: '{{a}}'
+explanation: 'Les angles $\widehat{DAB}$ et $\widehat{BCD}$ sont opposés. Or, les angles opposés d''un parallélogramme ont la même mesure. Donc $\widehat{BCD} = {{a}}^\circ$.'

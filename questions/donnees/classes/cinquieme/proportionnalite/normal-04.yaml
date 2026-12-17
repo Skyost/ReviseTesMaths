@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un collège de $650$ élèves compte $52$ % de filles. Combien de garçons compte ce collège si les autres élèves sont des garçons ?
 answer: '312'
-explanation: Les garçons représentent $100-52 = 48$ % de l'effectif. On a $650\times \frac{48}{100} = 312$.
+explanation: 'Les garçons représentent $100 - 52 = 48$ % des élèves. Il y a donc $\frac{48}{100} \times 650 = 312$ garçons.'

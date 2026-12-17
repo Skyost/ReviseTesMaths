@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On peut simplifier $\frac{8}{14}$ par $2$ et $\frac{9}{21}$ par $3$. Pour chacune des deux autres fractions, le seul diviseur positif commun au numérateur et au dénominateur est $1$.
+explanation: 'On peut simplifier $\frac{8}{14}$ par $2$ et $\frac{9}{21}$ par $3$. En revanche, pour $\frac{5}{12}$ et $\frac{7}{15}$, le seul diviseur positif commun au numérateur et au dénominateur est $1$ : ces fractions sont irréductibles.'

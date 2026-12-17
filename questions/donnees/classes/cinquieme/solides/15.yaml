@@ -5,4 +5,4 @@ associations:
   Cube: $6$
   Prisme droit à base triangulaire: $5$
   Pyramide à base triangulaire: $4$
-explanation: Le cube possède six faces carrées. Le prisme a deux bases et trois faces latérales. La pyramide a une base et trois faces latérales.
+explanation: 'Le cube possède $6$ faces carrées. Le prisme à base triangulaire possède $2$ bases et $3$ faces latérales, soit $5$ faces. La pyramide à base triangulaire possède $1$ base et $3$ faces latérales, soit $4$ faces.'

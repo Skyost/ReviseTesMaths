@@ -8,4 +8,4 @@ choices:
   - un rectangle
 answers:
   - 1
-explanation: Les diagonales se coupent en leur milieu et sont perpendiculaires. Chacune est donc la médiatrice de l'autre. On en déduit que les quatre côtés ont la même longueur.
+explanation: 'Un parallélogramme dont les diagonales sont perpendiculaires est un losange : chaque diagonale est alors la médiatrice de l''autre, et les quatre côtés ont la même longueur.'

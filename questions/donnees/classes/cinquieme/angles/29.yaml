@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux angles à la fois supplémentaires et de même mesure sont droits.
 answer: true
-explanation: La somme de leurs mesures vaut $180^\circ$. Comme elles sont égales, chacune vaut $180^\circ \div 2 = 90^\circ$.
+explanation: 'La somme de leurs mesures vaut $180^\circ$, et ces mesures sont égales : chacune vaut $180^\circ \div 2 = 90^\circ$. Les deux angles sont donc droits : l''affirmation est vraie.'

@@ -7,4 +7,4 @@ choices:
   - Les angles sont opposés par le sommet.
 answers:
   - 1
-explanation: Si les droites étaient parallèles, ces angles correspondants auraient la même mesure. Or $65^\circ \ne 115^\circ$.
+explanation: 'Si les droites étaient parallèles, ces angles correspondants auraient la même mesure. Or, $65^\circ \neq 115^\circ$. Les droites coupées ne sont donc pas parallèles.'

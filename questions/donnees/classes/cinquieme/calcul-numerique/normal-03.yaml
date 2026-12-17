@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Calculer $C = 2^3+4\times 5-18\div 3$.
 answer: '22'
-explanation: On effectue d'abord le calcul de la puissance, puis la multiplication et la division. On obtient $C = 8+20-6 = 22$.
+explanation: 'On calcule d''abord la puissance, puis la multiplication et la division, et enfin l''addition et la soustraction : $C = 8 + 4 \times 5 - 18 \div 3 = 8 + 20 - 6 = 22$.'

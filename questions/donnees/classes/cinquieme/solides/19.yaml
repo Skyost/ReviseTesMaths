@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Calculer le volume d'un pavé droit de dimensions $3$ cm, $5$ cm et $7$ cm, en cm³.
-answer: '105'
-explanation: On multiplie les trois dimensions exprimées en cm. On obtient $\mathcal{V} = 3\times 5\times 7 = 105$ cm³.
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(3, 8)'
+  c: 'randint(4, 10)'
+text: 'Calculer le volume d''un pavé droit de dimensions ${{a}}$ cm, ${{b}}$ cm et ${{c}}$ cm, en cm³.'
+answer: '{{a * b * c}}'
+explanation: 'On multiplie les trois dimensions : $\mathcal{V} = {{a}} \times {{b}} \times {{c}} = {{a * b * c}}$ cm³.'

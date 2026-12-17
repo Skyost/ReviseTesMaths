@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Tout losange est un carré.
 answer: false
-explanation: Un losange n'a pas nécessairement d'angle droit.
+explanation: 'Un losange n''a pas forcément d''angle droit : ce n''est donc pas toujours un carré. L''affirmation est fausse.'

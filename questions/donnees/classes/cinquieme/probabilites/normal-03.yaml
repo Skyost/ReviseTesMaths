@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Une urne contient $4$ boules rouges, $6$ boules bleues et $5$ boules vertes. On tire une boule au hasard. Quelle est la probabilité qu'elle ne soit ni rouge ni verte ?
-choices:
-  - $\frac{2}{5}$
-  - $\frac{3}{5}$
-  - $\frac{6}{9}$
-answers:
-  - 1
-explanation: Il faut tirer une boule bleue. Il y a $6$ boules bleues sur $15$ boules. On obtient $\frac{6}{15} = \frac{2}{5}$.
+type: expression
+text: 'Une urne contient $4$ boules rouges, $6$ boules bleues et $5$ boules vertes. On tire une boule au hasard. Quelle est la probabilité qu''elle ne soit ni rouge ni verte ? Donner le résultat sous forme irréductible.'
+answer: '2/5'
+explanation: 'Une boule qui n''est ni rouge ni verte est bleue. Il y a $6$ boules bleues sur $4 + 6 + 5 = 15$ boules. La probabilité vaut donc $\frac{6}{15} = \frac{2}{5}$.'

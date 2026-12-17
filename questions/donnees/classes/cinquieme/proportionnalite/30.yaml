@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: On mélange $2$ volumes de jus et $3$ volumes d'eau. Combien de volumes d'eau faut-il pour $8$ volumes de jus en gardant les mêmes proportions ?
-answer: '12'
-explanation: La quantité de jus est multipliée par $8\div 2 = 4$. Il faut donc $3\times 4 = 12$ volumes d'eau.
+variables:
+  j: 'randint(2, 3)'
+  w: 'randint(3, 5)'
+  m: 'randint(2, 5)'
+conditions:
+  - 'j != w'
+text: 'On mélange ${{j}}$ volumes de jus et ${{w}}$ volumes d''eau. Combien de volumes d''eau faut-il pour ${{j * m}}$ volumes de jus, en gardant les mêmes proportions ?'
+answer: '{{w * m}}'
+explanation: 'La quantité de jus est multipliée par ${{j * m}} \div {{j}} = {{m}}$. Il faut donc ${{w}} \times {{m}} = {{w * m}}$ volumes d''eau.'

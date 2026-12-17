@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Cinq notes ont pour somme $65$. Donner leur moyenne.
-answer: '13'
-explanation: La moyenne est le quotient de la somme des notes par le nombre de notes. On a $65\div 5 = 13$.
+variables:
+  n: 'randint(4, 6)'
+  m: 'randint(9, 15)'
+text: '${{n}}$ notes ont pour somme ${{n * m}}$. Donner leur moyenne.'
+answer: '{{m}}'
+explanation: 'La moyenne est le quotient de la somme des notes par le nombre de notes : ${{n * m}} \div {{n}} = {{m}}$.'

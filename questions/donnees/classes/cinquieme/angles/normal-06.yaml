@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Deux parallèles sont coupées par une sécante. Un angle aigu mesure $54^\circ$. On trace la bissectrice de l'un des angles obtus formés. Donner la mesure de chacun des angles obtenus par ce partage en degrés.
 answer: '63'
-explanation: L'angle obtus mesure $180^\circ -54^\circ  = 126^\circ$. La bissectrice le partage en deux angles de $63^\circ$.
+explanation: 'Un angle obtus formé est supplémentaire de l''angle aigu : il mesure $180^\circ - 54^\circ = 126^\circ$. Sa bissectrice le partage en deux angles de $126^\circ \div 2 = 63^\circ$.'

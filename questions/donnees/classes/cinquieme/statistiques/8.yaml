@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La somme des fréquences exactes d'une série est égale à $1$.
 answer: true
-explanation: On additionne des fractions de même dénominateur, l'effectif total. La somme des numérateurs est aussi égale à l'effectif total. Le quotient vaut donc $1$.
+explanation: 'On additionne des fractions de dénominateur l''effectif total, dont la somme des numérateurs vaut aussi l''effectif total. La somme des fréquences vaut donc $1$ : l''affirmation est vraie.'

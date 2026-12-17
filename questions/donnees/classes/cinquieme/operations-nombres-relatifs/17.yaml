@@ -8,4 +8,4 @@ choices:
   - son double
 answers:
   - 1
-explanation: Pour tous nombres relatifs $a$ et $b$, on a $a-b = a+(-b)$.
+explanation: 'Soustraire un nombre relatif revient à ajouter son opposé : pour tous nombres relatifs $a$ et $b$, $a - b = a + (-b)$.'

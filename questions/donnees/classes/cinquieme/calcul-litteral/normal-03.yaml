@@ -7,4 +7,4 @@ choices:
   - $5$
 answers:
   - 1
-explanation: Pour $x = 4$, on a $A = 2\times 4+3 = 11$ et $B = 5\times 4-9 = 11$. Les deux membres sont égaux.
+explanation: 'On calcule $A$ et $B$ pour chaque valeur proposée. Pour $x = 4$ : $A = 2 \times 4 + 3 = 11$ et $B = 5 \times 4 - 9 = 11$. On a donc $A = B$ pour $x = 4$ (ce n''est pas le cas pour $2$ ni pour $5$).'

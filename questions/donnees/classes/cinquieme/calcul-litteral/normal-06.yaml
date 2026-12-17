@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Pour $0$, on obtient $2$ et $0$. Pour $3$, on obtient $11$ et $9$. En revanche, les deux expressions sont égales pour $1$ et pour $2$.
+explanation: 'Pour $x = 0$, on obtient $0^2 + 2 = 2$ et $3 \times 0 = 0$ ; pour $x = 3$, on obtient $11$ et $9$ : ces deux valeurs sont des contre-exemples. En revanche, pour $x = 1$ et $x = 2$, les deux expressions sont égales.'

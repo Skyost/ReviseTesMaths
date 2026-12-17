@@ -1,10 +1,10 @@
 category: normal
-type: choice
-text: Développer, puis réduire $E = 3(x+2)+5x$.
-choices:
-  - $8x+6$
-  - $8x+2$
-  - $3x+11$
-answers:
-  - 1
-explanation: Par distributivité, $E = 3x+6+5x$. On regroupe $3x$ et $5x$ pour obtenir $8x+6$.
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(1, 9)'
+  c: 'randint(2, 9)'
+text: 'Développer, puis réduire $E = {{a}}(x + {{b}}) + {{c}}x$.'
+answer: '{{a + c}}x+{{a * b}}'
+explanation: 'Par distributivité, $E = {{a}}x + {{a * b}} + {{c}}x$. On regroupe les termes en $x$ : $E = {{a + c}}x + {{a * b}}$.'

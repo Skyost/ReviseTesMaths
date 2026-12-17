@@ -7,4 +7,4 @@ choices:
   - Les deux donnent les mêmes chances.
 answers:
   - 1
-explanation: On a $\frac{8}{40} = \frac{16}{80}$. Or $\frac{16}{80}>\frac{14}{80}$. La première tombola est donc plus avantageuse.
+explanation: 'On compare les deux probabilités : $\frac{8}{40} = \frac{16}{80}$ et $\frac{16}{80} > \frac{14}{80}$. La première tombola donne donc le plus de chances de gagner.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Deux surfaces sans partie commune ont pour aires $12$ cm² et $8{,}5$ cm². Donner l'aire totale en cm².
 answer: 20,5
-explanation: Les deux surfaces n'ont pas de partie commune. On peut donc ajouter leurs aires, soit $12+8{,}5 = 20{,}5$ cm².
+explanation: 'Les deux surfaces n''ont pas de partie commune : on peut additionner leurs aires. L''aire totale vaut donc $12 + 8{,}5 = 20{,}5$ cm².'

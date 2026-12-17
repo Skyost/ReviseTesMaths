@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Convertir $2{,}5$ m³ en litres.
-answer: '2500'
-explanation: On a $1$ m³ $= 1\,000$ dm³ $= 1\,000$ L. On obtient donc $2{,}5\times 1\,000 = 2\,500$ L.
+variables:
+  n: 'randint(11, 99)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Convertir ${{n / 10}}$ m³ en litres.'
+answer: '{{100 * n}}'
+explanation: 'On a $1$ m³ $= 1\,000$ dm³ $= 1\,000$ L. Donc ${{n / 10}}$ m³ $= {{n / 10}} \times 1\,000 = {{100 * n}}$ L.'

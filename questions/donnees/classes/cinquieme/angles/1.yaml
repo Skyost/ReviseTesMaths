@@ -7,4 +7,4 @@ choices:
   - $F$
 answers:
   - 1
-explanation: Le sommet est le point commun aux demi-droites $[DE)$ et $[DF)$. C'est la lettre du milieu dans la notation de l'angle.
+explanation: 'Le sommet de l''angle est l''origine commune des demi-droites $[DE)$ et $[DF)$ : c''est la lettre du milieu dans la notation. Le sommet de $\widehat{EDF}$ est donc $D$.'

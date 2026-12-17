@@ -7,4 +7,4 @@ choices:
   - Un carré
 answers:
   - 1
-explanation: Deux côtés opposés sont parallèles et de même longueur. Donc $MATH$ est un parallélogramme. Comme $MA = AT$, c'est un losange.
+explanation: 'Les côtés $[MA]$ et $[TH]$ sont parallèles et de même longueur : $MATH$ est un parallélogramme. De plus, $MA = AT$ : deux côtés consécutifs sont égaux. C''est donc un losange (on ne sait rien de ses angles).'

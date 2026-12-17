@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Pour fabriquer une peinture, on mélange du bleu et du jaune dans le ratio $5:3$. On a déjà versé $45$ cL de jaune. Quel volume total de peinture obtiendra-t-on, en cL ?
 answer: '120'
-explanation: Trois parts valent $45$ cL, donc une part vaut $15$ cL. Le mélange contient $8$ parts, soit $8\times 15 = 120$ cL.
+explanation: 'Le jaune correspond à $3$ parts, qui valent $45$ cL : une part vaut donc $15$ cL. Le mélange contient $5 + 3 = 8$ parts, soit $8 \times 15 = 120$ cL de peinture.'

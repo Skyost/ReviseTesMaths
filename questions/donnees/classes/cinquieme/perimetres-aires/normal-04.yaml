@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un triangle a pour aire $42$ cm². Sa base mesure $12$ cm. Calculer la hauteur correspondante en mm.
 answer: '70'
-explanation: Le produit de la base par la hauteur vaut $2\times 42 = 84$. La hauteur mesure donc $84\div 12 = 7$ cm, soit $70$ mm.
+explanation: 'On a $\frac{12 \times h}{2} = 42$, donc $12 \times h = 84$ et $h = 84 \div 12 = 7$ cm. La hauteur mesure donc $70$ mm.'

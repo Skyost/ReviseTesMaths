@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si toutes les issues d'une expérience ont la même probabilité, on parle d'équiprobabilité.
 answer: true
-explanation: Par exemple, lors du lancer d'une pièce équilibrée, pile et face ont chacune une probabilité égale à $\frac{1}{2}$.
+explanation: 'C''est la définition de l''équiprobabilité : par exemple, pile et face ont chacune une probabilité de $\frac{1}{2}$ pour une pièce équilibrée. L''affirmation est donc vraie.'

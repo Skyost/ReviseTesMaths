@@ -8,4 +8,4 @@ choices:
   - $500$ m
 answers:
   - 1
-explanation: Une longueur de $1$ cm sur le plan correspond à $500$ cm en réalité. Or, $500$ cm $= 5$ m.
+explanation: 'À l''échelle $\frac{1}{500}$, $1$ cm sur le plan représente $500$ cm en réalité, soit $5$ m.'

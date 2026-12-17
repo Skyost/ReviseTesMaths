@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Les diagonales d'un parallélogramme sont toujours de même longueur.
 answer: false
-explanation: C'est le cas pour un rectangle, mais pas pour tous les parallélogrammes.
+explanation: 'Les diagonales d''un rectangle ont la même longueur, mais ce n''est pas le cas pour tous les parallélogrammes. L''affirmation est donc fausse.'

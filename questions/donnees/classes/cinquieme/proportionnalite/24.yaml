@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Sur une carte, $2$ cm représentent $4$ km. Combien de km représentent $7$ cm ?
-answer: '14'
-explanation: Sur la carte, $1$ cm représente $4\div 2 = 2$ km. Donc $7$ cm représentent $7\times 2 = 14$ km.
+variables:
+  a: 'randint(2, 4)'
+  k: 'randint(2, 5)'
+  n: 'randint(5, 12)'
+text: 'Sur une carte, ${{a}}$ cm représentent ${{a * k}}$ km. Combien de km représentent ${{n}}$ cm ?'
+answer: '{{n * k}}'
+explanation: 'Sur la carte, $1$ cm représente ${{a * k}} \div {{a}} = {{k}}$ km. Donc ${{n}}$ cm représentent ${{n}} \times {{k}} = {{n * k}}$ km.'

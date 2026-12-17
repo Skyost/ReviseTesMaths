@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La somme de deux nombres de signes contraires est toujours positive.
 answer: false
-explanation: On a par exemple $(-7)+(+2) = -5$.
+explanation: 'Un contre-exemple suffit : $(-7) + (+2) = -5$, qui est négatif. L''affirmation est donc fausse.'

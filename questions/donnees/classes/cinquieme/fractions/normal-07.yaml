@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un réservoir contient $36$ L d'eau, ce qui représente les $\frac{3}{5}$ de sa contenance. Combien de litres manque-t-il pour le remplir ?
 answer: '24'
-explanation: Un cinquième représente $36\div 3 = 12$ L. Il reste deux cinquièmes à remplir, soit $2\times 12 = 24$ L.
+explanation: 'Les $\frac{3}{5}$ de la contenance valent $36$ L : un cinquième vaut donc $36 \div 3 = 12$ L. Il manque deux cinquièmes, soit $2 \times 12 = 24$ L.'

@@ -5,4 +5,4 @@ variables:
   b: a+randint(2, 15)
 text: Trouver la solution de l'équation $x+{{a}} = {{b}}$.
 answer: '{{b-a}}'
-explanation: On calcule ${{b}}-{{a}} = {{b-a}}$. On vérifie que ${{b-a}}+{{a}} = {{b}}$.
+explanation: 'On cherche le nombre auquel on ajoute ${{a}}$ pour obtenir ${{b}}$ : ${{b}} - {{a}} = {{b-a}}$. On vérifie : ${{b-a}} + {{a}} = {{b}}$. La solution est donc ${{b-a}}$.'

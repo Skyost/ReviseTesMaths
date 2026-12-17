@@ -7,4 +7,4 @@ variables:
   d: randint(1, 9)
 text: Calculer ${{a}}\times ({{b}}-{{c}})+{{d}}$.
 answer: '{{a*(b-c)+d}}'
-explanation: On calcule ${{b}}-{{c}} = {{b-c}}$, puis ${{a}}\times {{b-c}} = {{a*(b-c)}}$. Il reste à ajouter ${{d}}$ et on obtient ${{a*(b-c)+d}}$.
+explanation: 'On calcule d''abord la parenthèse, puis la multiplication, puis l''addition : ${{a}} \times ({{b}} - {{c}}) + {{d}} = {{a}} \times {{b-c}} + {{d}} = {{a*(b-c)}} + {{d}} = {{a*(b-c)+d}}$.'

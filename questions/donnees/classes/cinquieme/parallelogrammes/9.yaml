@@ -4,4 +4,4 @@ variables:
   a: randint(2, 12)
 text: $ABCD$ est un parallélogramme et $AB={{a}}$ cm. Donner $CD$ en cm.
 answer: '{{a}}'
-explanation: Dans un parallélogramme, les côtés opposés ont la même longueur. Ainsi, $CD = AB = {{a}}$ cm.
+explanation: 'Dans un parallélogramme, les côtés opposés ont la même longueur. Donc $CD = AB = {{a}}$ cm.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une série a pour minimum $4$ et pour étendue $13$. Donner son maximum.
-answer: '17'
-explanation: Pour retrouver le maximum, on ajoute l'étendue au minimum. On obtient $4+13 = 17$.
+variables:
+  a: 'randint(2, 12)'
+  b: 'randint(5, 20)'
+text: 'Une série a pour minimum ${{a}}$ et pour étendue ${{b}}$. Donner son maximum.'
+answer: '{{a + b}}'
+explanation: 'L''étendue vaut maximum moins minimum. Pour retrouver le maximum, on ajoute donc l''étendue au minimum : ${{a}} + {{b}} = {{a + b}}$.'

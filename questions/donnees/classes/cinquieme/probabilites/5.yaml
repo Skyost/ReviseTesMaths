@@ -7,4 +7,4 @@ choices:
   - On obtiendra la couleur la plus représentée.
 answers:
   - 1
-explanation: Si le sac contient, par exemple, huit boules, chacune a une chance sur huit d'être tirée. Les couleurs, elles, ne sont pas forcément équiprobables.
+explanation: 'Tirer au hasard signifie que chaque boule a la même chance d''être tirée. En revanche, les couleurs n''ont pas forcément la même probabilité : elles dépendent du nombre de boules de chaque couleur.'

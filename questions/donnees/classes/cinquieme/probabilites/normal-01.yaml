@@ -7,4 +7,4 @@ choices:
   - $\frac{1}{4}$
 answers:
   - 1
-explanation: Les multiples de $4$ possibles sont $4$, $8$ et $12$. La probabilité est donc $\frac{3}{15} = \frac{1}{5}$.
+explanation: 'Les multiples de $4$ compris entre $1$ et $15$ sont $4$, $8$ et $12$. La probabilité vaut donc $\frac{3}{15} = \frac{1}{5}$.'

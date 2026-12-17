@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une symétrie centrale transforme toujours un point en un point distinct.
 answer: false
-explanation: Le centre est son propre symétrique.
+explanation: 'Le centre de symétrie est son propre symétrique : il ne bouge pas lors du demi-tour. L''affirmation est donc fausse.'

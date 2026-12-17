@@ -5,4 +5,4 @@ associations:
   $a\times b$: $ab$
   $a+a$: $2a$
   $a\times a\times a$: $a^3$
-explanation: On supprime le signe $\times$ entre deux lettres. On distingue ensuite la somme de deux termes égaux à $a$ du produit de trois facteurs égaux à $a$.
+explanation: 'On supprime le signe $\times$ entre deux lettres : $a \times b = ab$. Ensuite, $a + a$ est une somme de deux termes égaux, donc $a + a = 2a$, alors que $a \times a \times a$ est un produit de trois facteurs égaux, donc $a \times a \times a = a^3$.'

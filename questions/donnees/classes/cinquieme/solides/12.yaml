@@ -7,4 +7,4 @@ choices:
   - Un disque et un secteur de disque
 answers:
   - 1
-explanation: Les bases sont deux disques de même rayon. Lorsqu'on déroule la surface latérale, on obtient un rectangle.
+explanation: 'Les bases d''un cylindre sont deux disques de même rayon, et sa surface latérale, une fois déroulée, forme un rectangle. Le patron est donc constitué de deux disques et d''un rectangle.'

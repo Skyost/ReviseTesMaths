@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un réservoir de $2$ m de long, $1$ m de large et $50$ cm de haut a la forme d'un pavé droit. Il est rempli aux trois quarts. Calculer le volume d'eau en litres.
 answer: '750'
-explanation: Le volume du réservoir vaut $2\times 1\times 0{,}5 = 1$ m³, soit $1\,000$ L. Les trois quarts de ce volume représentent $750$ L.
+explanation: 'On convertit : $50$ cm $= 0{,}5$ m. Le réservoir a pour volume $2 \times 1 \times 0{,}5 = 1$ m³, soit $1\,000$ L. Les trois quarts représentent donc $\frac{3}{4} \times 1\,000 = 750$ L.'

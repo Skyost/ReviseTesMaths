@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un pavé droit est un prisme droit particulier.
 answer: true
-explanation: On peut choisir deux faces opposées comme bases. Ce sont deux rectangles superposables et les quatre faces latérales sont également des rectangles.
+explanation: 'On peut choisir deux faces opposées d''un pavé droit comme bases : ce sont deux rectangles superposables, et les quatre autres faces sont des rectangles. Le pavé droit est donc un prisme droit particulier : l''affirmation est vraie.'

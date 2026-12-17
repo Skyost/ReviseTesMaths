@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans une série de $25$ valeurs, la donnée $8$ a pour fréquence $0{,}32$. Son effectif augmente de $2$ lorsqu'on ajoute deux valeurs égales à $8$. Quel est son nouvel effectif ?
 answer: '10'
-explanation: L'effectif initial est $0{,}32\times 25 = 8$. En ajoutant deux occurrences, on obtient $8+2 = 10$.
+explanation: 'L''effectif initial de la donnée $8$ vaut $0{,}32 \times 25 = 8$. En ajoutant deux valeurs égales à $8$, son nouvel effectif vaut $8 + 2 = 10$.'

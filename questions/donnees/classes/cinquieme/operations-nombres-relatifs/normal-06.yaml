@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un joueur perd $12$ points, en gagne $17$, puis en perd $9$. Il termine avec $3$ points. Combien en avait-il au départ ?
 answer: '7'
-explanation: Au cours du jeu, son score a varié de $-12+17-9 = -4$ points. Il avait donc $3+4 = 7$ points.
+explanation: 'Au cours du jeu, son score a varié de $-12 + 17 - 9 = -4$ points. Il avait donc $3 + 4 = 7$ points au départ.'

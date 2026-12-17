@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une fréquence de $0{,}3$ correspond à $3$ %.
 answer: false
-explanation: On a $0{,}3 = \frac{30}{100}$, soit $30$ %.
+explanation: 'On a $0{,}3 = \frac{30}{100}$, ce qui correspond à $30$ %, et non à $3$ %. L''affirmation est donc fausse.'

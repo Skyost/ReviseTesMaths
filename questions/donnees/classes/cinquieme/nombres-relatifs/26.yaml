@@ -7,4 +7,4 @@ choices:
   - $(0;1)$
 answers:
   - 1
-explanation: L'origine est le point d'intersection des axes. Son abscisse et son ordonnée sont toutes les deux nulles.
+explanation: 'L''origine est le point d''intersection des axes : son abscisse et son ordonnée sont nulles. Ses coordonnées sont donc $(0;0)$.'

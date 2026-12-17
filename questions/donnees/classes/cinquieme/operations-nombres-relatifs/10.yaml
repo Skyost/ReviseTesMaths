@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel nombre faut-il ajouter à $-8$ pour obtenir $0$ ?
 answer: '8'
-explanation: On doit ajouter à $-8$ son opposé. On a $-8+8 = 0$.
+explanation: 'Pour obtenir $0$, on ajoute l''opposé de $-8$, c''est-à-dire $8$. En effet, $-8 + 8 = 0$.'

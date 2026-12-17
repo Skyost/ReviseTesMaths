@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si on double le rayon d'un disque, alors son aire double.
 answer: false
-explanation: Le rayon intervient au carré, donc l'aire est multipliée par $4$.
+explanation: 'Le rayon intervient au carré dans la formule $\pi r^2$ : si on double le rayon, l''aire est multipliée par $2^2 = 4$, et non par $2$. L''affirmation est donc fausse.'

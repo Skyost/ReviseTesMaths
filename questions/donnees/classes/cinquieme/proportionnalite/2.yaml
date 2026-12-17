@@ -1,10 +1,14 @@
 category: quick
 type: input
+variables:
+  k: 'randint(2, 9)'
+  a: 'randint(2, 4)'
+  b: 'randint(5, 9)'
 text: |-
   Donner le coefficient de proportionnalité permettant de passer de la première ligne à la seconde.
 
-  | Masse (kg) | 2 | 5 | 7 |
+  | Masse (kg) | {{a}} | {{b}} | {{a + b}} |
   | :---: | :---: | :---: | :---: |
-  | Prix (€) | 6 | 15 | 21 |
-answer: '3'
-explanation: On a $6\div 2 = 15\div 5 = 21\div 7 = 3$. Chaque kilogramme coûte donc $3$ €.
+  | Prix (€) | {{k * a}} | {{k * b}} | {{k * (a + b)}} |
+answer: '{{k}}'
+explanation: 'On divise chaque prix par la masse correspondante : ${{k * a}} \div {{a}} = {{k * b}} \div {{b}} = {{k}}$. Le coefficient vaut donc ${{k}}$ : chaque kilogramme coûte ${{k}}$ €.'

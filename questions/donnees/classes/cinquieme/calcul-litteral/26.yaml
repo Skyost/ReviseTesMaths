@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: Factoriser $4x+4y$.
-choices:
-  - $4(x+y)$
-  - $4(x+4y)$
-  - $8(x+y)$
-answers:
-  - 1
-explanation: Le facteur $4$ est commun aux deux termes. On le met en facteur et on obtient $4(x+y)$.
+type: expression
+form: factored
+variables:
+  k: 'randint(2, 9)'
+text: 'Factoriser ${{k}}x + {{k}}y$.'
+answer: '{{k}}(x+y)'
+explanation: 'Le facteur ${{k}}$ est commun aux deux termes : on le met en facteur. Alors ${{k}}x + {{k}}y = {{k}} \times x + {{k}} \times y = {{k}}(x + y)$.'

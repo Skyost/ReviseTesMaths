@@ -7,4 +7,4 @@ choices:
   - Aux valeurs inscrites sous les bâtons
 answers:
   - 1
-explanation: Par exemple, si l'effectif d'une donnée est le double de celui d'une autre, le bâton qui la représente est deux fois plus haut.
+explanation: 'Dans un diagramme en bâtons, les hauteurs des bâtons sont proportionnelles aux effectifs : si un effectif est le double d''un autre, son bâton est deux fois plus haut.'

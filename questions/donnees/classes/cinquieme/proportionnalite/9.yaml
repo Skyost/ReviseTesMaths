@@ -8,4 +8,4 @@ choices:
   - le point de coordonnées $(0;1)$
 answers:
   - 1
-explanation: Quand la première grandeur vaut $0$, la seconde vaut aussi $0$. Le point de coordonnées $(0;0)$ appartient donc à la droite.
+explanation: 'Lorsque la première grandeur vaut $0$, la seconde vaut aussi $0$ : le point $(0;0)$, c''est-à-dire l''origine du repère, appartient à la droite.'

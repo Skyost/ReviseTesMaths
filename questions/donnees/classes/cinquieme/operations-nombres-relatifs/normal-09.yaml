@@ -2,4 +2,4 @@ category: normal
 type: input
 text: La somme de trois nombres vaut $-6$. Les deux premiers nombres sont $-13$ et $9$. Quel est le troisième ?
 answer: '-2'
-explanation: La somme des deux premiers nombres est $-13+9 = -4$. Il manque donc $-6-(-4) = -2$.
+explanation: 'Les deux premiers nombres ont pour somme $-13 + 9 = -4$. Le troisième vaut donc $-6 - (-4) = -6 + 4 = -2$.'

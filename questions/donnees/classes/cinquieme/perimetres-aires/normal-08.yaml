@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une roue de diamètre $65$ cm effectue $100$ tours. Quelle distance parcourt-elle en m ? Arrondir à l'unité.
 answer: '204'
-explanation: En un tour, la roue parcourt $65\pi$ cm. En $100$ tours, elle parcourt donc $65\pi$ m, soit environ $204$ m.
+explanation: 'En un tour, la roue parcourt $\pi \times 65 = 65\pi$ cm. En $100$ tours, elle parcourt $6\,500\pi$ cm, soit $65\pi \approx 204{,}2$ m. Elle parcourt donc environ $204$ m.'

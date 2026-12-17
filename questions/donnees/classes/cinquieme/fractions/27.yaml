@@ -1,8 +1,8 @@
 category: quick
 type: input
 variables:
-  a: randint(1, 9)
-  b: 10*randint(2, 9)
-text: Calculer les $\frac{ {{a}} }{10}$ de ${{b}}$.
+  a: 'randint(1, 9)'
+  b: '10*randint(2, 9)'
+text: 'Calculer les $\frac{ {{a}} }{10}$ de ${{b}}$.'
 answer: '{{a*b/10}}'
-explanation: Un dixième de ${{b}}$ vaut ${{b/10}}$. Donc $\frac{ {{a}} }{10}$ de ${{b}}$ valent ${{a}}\times {{b/10}} = {{a*b/10}}$.
+explanation: 'Un dixième de ${{b}}$ vaut ${{b}} \div 10 = {{b/10}}$. Les $\frac{ {{a}} }{10}$ de ${{b}}$ valent donc ${{a}} \times {{b/10}} = {{a*b/10}}$.'

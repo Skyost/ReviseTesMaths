@@ -7,4 +7,4 @@ choices:
   - Une figure géométrique
 answers:
   - 1
-explanation: Par exemple, $2\times x+3$ est une expression littérale. Sa valeur dépend du nombre que représente la lettre $x$.
+explanation: 'Une expression dans laquelle interviennent des lettres qui représentent des nombres est une expression littérale. Par exemple, $2 \times x + 3$ est une expression littérale : sa valeur dépend du nombre que représente $x$.'

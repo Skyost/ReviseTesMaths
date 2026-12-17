@@ -9,4 +9,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: Les points sont alignés. Cependant, la droite qui passe par ces quatre points ne passe pas par l'origine du repère.
+explanation: 'Les points sont alignés, mais la droite qui les relie ne passe pas par l''origine du repère. Le graphique ne représente donc pas une situation de proportionnalité.'

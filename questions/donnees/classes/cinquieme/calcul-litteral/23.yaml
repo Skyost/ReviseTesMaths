@@ -6,4 +6,4 @@ variables:
   c: a*randint(2, 8)+b
 text: Quel nombre est solution de l'équation ${{a}}x+{{b}} = {{c}}$ ?
 answer: '{{(c-b)/a}}'
-explanation: On retranche ${{b}}$ à ${{c}}$, puis on divise le résultat par ${{a}}$. On trouve ${{(c-b)/a}}$. On vérifie que ${{a}}\times {{(c-b)/a}}+{{b}} = {{c}}$.
+explanation: 'On effectue les opérations inverses : ${{c}} - {{b}} = {{c-b}}$, puis ${{c-b}} \div {{a}} = {{(c-b)/a}}$. On vérifie : ${{a}} \times {{(c-b)/a}} + {{b}} = {{c}}$. La solution est donc ${{(c-b)/a}}$.'

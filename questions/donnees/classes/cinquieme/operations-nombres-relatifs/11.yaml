@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $5-12$.
-answer: '-7'
-explanation: On a $5-12 = 5+(-12)$. La différence est négative et sa valeur absolue est $12-5 = 7$.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(10, 20)'
+text: 'Calculer ${{a}} - {{b}}$.'
+answer: '{{a - b}}'
+explanation: 'On a ${{a}} - {{b}} = {{a}} + (-{{b}})$. La somme est négative, et sa distance à zéro vaut ${{b}} - {{a}} = {{b - a}}$. Donc ${{a}} - {{b}} = {{a - b}}$.'

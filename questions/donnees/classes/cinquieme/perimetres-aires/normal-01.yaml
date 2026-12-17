@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un terrain rectangulaire mesure $36$ m sur $24$ m. On laisse une ouverture de $4$ m et on pose trois rangées de fil sur le reste du contour. Quelle longueur de fil faut-il en m ?
 answer: '348'
-explanation: Le périmètre vaut $2\times (36+24) = 120$ m. Une rangée mesure $120-4 = 116$ m. Il faut donc $3\times 116 = 348$ m de fil.
+explanation: 'Le périmètre du terrain vaut $2 \times (36 + 24) = 120$ m. Une rangée de fil mesure donc $120 - 4 = 116$ m. Pour trois rangées, il faut $3 \times 116 = 348$ m de fil.'

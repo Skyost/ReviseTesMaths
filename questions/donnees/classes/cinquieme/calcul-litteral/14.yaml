@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Calculer $5a$ pour $a = 1{,}2$.
-answer: '6'
-explanation: Pour $a = 1{,}2$, on a $5a = 5\times 1{,}2 = 6$.
+variables:
+  k: 'randint(2, 9)'
+  n: 'randint(11, 29)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Calculer ${{k}}a$ pour $a = {{n / 10}}$.'
+answer: '{{k * n / 10}}'
+explanation: 'On remplace $a$ par ${{n / 10}}$ en rétablissant le signe $\times$ : ${{k}}a = {{k}} \times {{n / 10}} = {{k * n / 10}}$.'

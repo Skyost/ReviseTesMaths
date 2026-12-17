@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: En découpant et en réassemblant toutes les pièces d'une figure sans les superposer, on conserve son aire.
 answer: true
-explanation: L'aire totale est la somme des aires des pièces. Cette somme ne dépend pas de la façon dont les pièces sont disposées.
+explanation: 'L''aire totale est la somme des aires des pièces : elle ne dépend pas de la façon dont on les dispose. L''aire est donc conservée : l''affirmation est vraie.'

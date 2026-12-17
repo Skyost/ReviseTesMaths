@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Sur une droite graduée de $2$ en $2$, quelle graduation suit $-4$ dans le sens croissant ?
 answer: '-2'
-explanation: Pour passer à la graduation suivante, on ajoute $2$ à l'abscisse. On a $-4+2 = -2$.
+explanation: 'Pour passer à la graduation suivante, on ajoute $2$ : $-4 + 2 = -2$. La graduation qui suit $-4$ est donc $-2$.'

@@ -7,4 +7,4 @@ choices:
   - se réalise aussi
 answers:
   - 1
-explanation: À chaque réalisation de l'expérience, un seul des deux événements se produit. Par exemple, on obtient pile ou on obtient face.
+explanation: 'Deux événements sont contraires lorsque l''un se réalise exactement quand l''autre ne se réalise pas : par exemple, « obtenir pile » et « obtenir face ».'

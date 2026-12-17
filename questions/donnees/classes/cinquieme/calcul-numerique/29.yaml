@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $5^2 = 5\times 2$.
 answer: false
-explanation: On a $5^2 = 5\times 5 = 25$.
+explanation: 'On a $5^2 = 5 \times 5 = 25$, alors que $5 \times 2 = 10$. L''affirmation est donc fausse.'

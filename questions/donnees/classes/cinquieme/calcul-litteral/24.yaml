@@ -1,10 +1,9 @@
 category: quick
-type: choice
-text: Développer $3(x+4)$.
-choices:
-  - $3x+12$
-  - $3x+4$
-  - $7x$
-answers:
-  - 1
-explanation: On distribue le facteur $3$ sur les deux termes de la somme. On obtient $3\times x+3\times 4 = 3x+12$.
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+text: 'Développer ${{a}}(x + {{b}})$.'
+answer: '{{a}}x+{{a * b}}'
+explanation: 'On distribue le facteur ${{a}}$ sur chacun des termes de la somme : ${{a}}(x + {{b}}) = {{a}} \times x + {{a}} \times {{b}} = {{a}}x + {{a * b}}$.'

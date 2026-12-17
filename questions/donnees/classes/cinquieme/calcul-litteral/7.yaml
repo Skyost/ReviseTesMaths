@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: On peut écrire $3\times 5$ sous la forme $35$.
 answer: false
-explanation: Entre deux nombres écrits en chiffres, on ne supprime pas le signe de multiplication.
+explanation: 'Entre deux nombres écrits en chiffres, on ne peut pas supprimer le signe $\times$ : $3 \times 5 = 15$, alors que $35$ est un autre nombre. L''affirmation est donc fausse.'

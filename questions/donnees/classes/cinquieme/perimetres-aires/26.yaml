@@ -8,4 +8,4 @@ choices:
   - $2\pi  r+2r$
 answers:
   - 1
-explanation: Le contour est constitué d'un demi-cercle de longueur $\pi  r$ et d'un diamètre de longueur $2r$. On additionne ces deux longueurs.
+explanation: 'Le contour d''un demi-disque est formé d''un demi-cercle, de longueur $\frac{2\pi r}{2} = \pi r$, et d''un diamètre, de longueur $2r$. Le périmètre vaut donc $\pi r + 2r$.'

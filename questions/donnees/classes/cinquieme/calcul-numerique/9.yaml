@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Calculer $20-6+3$.
-answer: '17'
-explanation: L'addition et la soustraction ont la même priorité. On calcule de gauche à droite. On a $20-6+3 = 14+3 = 17$.
+variables:
+  a: 'randint(15, 30)'
+  b: 'randint(3, 12)'
+  c: 'randint(2, 9)'
+text: 'Calculer ${{a}} - {{b}} + {{c}}$.'
+answer: '{{a - b + c}}'
+explanation: 'L''addition et la soustraction ont la même priorité : on calcule de gauche à droite. Alors ${{a}} - {{b}} + {{c}} = {{a - b}} + {{c}} = {{a - b + c}}$.'

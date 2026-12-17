@@ -8,4 +8,4 @@ choices:
   - $7\times 4$
 answers:
   - 1
-explanation: Le facteur $7$ apparaît quatre fois dans le produit. L'exposant est donc $4$.
+explanation: 'Le facteur $7$ apparaît quatre fois dans le produit : l''exposant est $4$. Donc $7 \times 7 \times 7 \times 7 = 7^4$.'

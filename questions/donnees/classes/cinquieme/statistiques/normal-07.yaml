@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Sur $30$ élèves, $12$ viennent au collège à vélo. On souhaite représenter ces données par un diagramme circulaire. Donner la mesure de l'angle du secteur correspondant aux cyclistes en degrés.
 answer: '144'
-explanation: Les cyclistes représentent $\frac{12}{30}$ de l'effectif. L'angle mesure donc $\frac{12}{30}\times 360^\circ  = 144^\circ$.
+explanation: 'Les cyclistes représentent $\frac{12}{30} = \frac{2}{5}$ de l''effectif. L''angle mesure donc $\frac{2}{5} \times 360^\circ = 144^\circ$.'

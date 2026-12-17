@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux angles opposés par le sommet sont de même mesure.
 answer: true
-explanation: Les deux angles sont supplémentaires d'un même troisième angle. Leurs mesures sont donc égales.
+explanation: 'Deux angles opposés par le sommet sont tous les deux supplémentaires d''un même angle. Ils ont donc la même mesure : l''affirmation est vraie.'

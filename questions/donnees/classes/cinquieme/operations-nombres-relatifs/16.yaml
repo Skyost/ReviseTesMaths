@@ -5,4 +5,4 @@ variables:
   b: randint(3, 15)
 text: Calculer $-{{a}}-{{b}}$.
 answer: '{{0-a-b}}'
-explanation: On additionne deux nombres négatifs. On obtient $-{{a}}-{{b}} = -({{a}}+{{b}}) = {{0-a-b}}$.
+explanation: 'On additionne deux nombres négatifs : $-{{a}} - {{b}} = -({{a}} + {{b}}) = {{0-a-b}}$.'

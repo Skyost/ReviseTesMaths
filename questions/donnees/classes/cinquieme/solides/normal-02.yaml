@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une boîte cubique a pour arête $1{,}2$ dm. Calculer son volume en cm³.
 answer: '1728'
-explanation: On a $1{,}2$ dm $= 12$ cm. Le volume du cube est donc $12^3 = 1\,728$ cm³.
+explanation: 'On convertit : $1{,}2$ dm $= 12$ cm. Le volume vaut donc $12^3 = 12 \times 12 \times 12 = 1\,728$ cm³.'

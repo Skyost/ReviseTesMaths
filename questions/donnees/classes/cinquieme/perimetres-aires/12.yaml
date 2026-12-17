@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Un cercle a pour rayon $5$ cm. Donner son périmètre en cm, arrondi au dixième.
 answer: 31,4
-explanation: On a $\mathcal{P} = 2\times \pi \times 5 = 10\pi$ cm. On obtient environ $31{,}416$ cm, soit $31{,}4$ cm au dixième près.
+explanation: 'On a $\mathcal{P} = 2 \times \pi \times 5 = 10\pi \approx 31{,}416$ cm. Arrondi au dixième, le périmètre vaut donc $31{,}4$ cm.'

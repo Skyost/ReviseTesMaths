@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Sur une droite graduée, il y a $8$ intervalles de même longueur entre $-3$ et $1$. Donner l'abscisse du point situé trois graduations à droite de $-3$.
 answer: -1,5
-explanation: Les $8$ intervalles représentent $4$ unités. Une graduation correspond donc à $0{,}5$ unité. On lit successivement $-2{,}5$, $-2$ puis $-1{,}5$.
+explanation: 'Entre $-3$ et $1$, il y a $4$ unités, partagées en $8$ intervalles : chaque graduation vaut $4 \div 8 = 0{,}5$. Trois graduations à droite de $-3$, on lit donc $-3 + 3 \times 0{,}5 = -1{,}5$.'

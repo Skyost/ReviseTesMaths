@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un parallélogramme a pour base $7{,}5$ cm et pour hauteur correspondante $40$ mm. Calculer son aire en cm².
 answer: '30'
-explanation: On a $40$ mm $= 4$ cm. L'aire du parallélogramme vaut donc $7{,}5\times 4 = 30$ cm².
+explanation: 'On convertit : $40$ mm $= 4$ cm. L''aire du parallélogramme vaut donc $7{,}5 \times 4 = 30$ cm².'

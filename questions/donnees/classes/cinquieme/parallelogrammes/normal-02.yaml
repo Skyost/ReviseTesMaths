@@ -2,4 +2,4 @@ category: normal
 type: input
 text: $ABCD$ est un parallélogramme de centre $O$. On a $AC = 11$ cm et $BO = 3{,}5$ cm. Calculer la somme des longueurs de ses deux diagonales en cm.
 answer: '18'
-explanation: Les diagonales se coupent en leur milieu. Donc $BD = 2\times BO = 7$ cm, d'où $AC+BD = 18$ cm.
+explanation: 'Les diagonales se coupent en leur milieu $O$ : donc $BD = 2 \times BO = 2 \times 3{,}5 = 7$ cm. Alors $AC + BD = 11 + 7 = 18$ cm.'

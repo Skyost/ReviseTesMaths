@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $\frac{2}{5}+\frac{1}{3} = \frac{3}{8}$.
 answer: false
-explanation: On a $\frac{2}{5}+\frac{1}{3} = \frac{6}{15}+\frac{5}{15} = \frac{11}{15}$.
+explanation: 'On réduit au même dénominateur : $\frac{2}{5} + \frac{1}{3} = \frac{6}{15} + \frac{5}{15} = \frac{11}{15}$. Or, $\frac{11}{15} \neq \frac{3}{8}$ : on n''additionne pas les dénominateurs. L''affirmation est donc fausse.'

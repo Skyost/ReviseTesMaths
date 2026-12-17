@@ -1,5 +1,12 @@
 category: quick
 type: input
-text: Calculer $(-2{,}4)-(-3{,}1)$.
-answer: 0,7
-explanation: On a $(-2{,}4)-(-3{,}1) = -2{,}4+3{,}1 = 0{,}7$.
+variables:
+  a: 'randint(11, 49)'
+  b: 'randint(11, 49)'
+conditions:
+  - 'b > a'
+  - 'a % 10 != 0'
+  - 'b % 10 != 0'
+text: 'Calculer $(-{{a / 10}}) - (-{{b / 10}})$.'
+answer: '{{(b - a) / 10}}'
+explanation: 'Soustraire $-{{b / 10}}$ revient à ajouter ${{b / 10}}$. Alors $(-{{a / 10}}) - (-{{b / 10}}) = -{{a / 10}} + {{b / 10}} = {{(b - a) / 10}}$.'

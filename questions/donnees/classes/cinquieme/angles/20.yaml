@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si deux angles correspondants ont la même mesure, alors les droites coupées par la sécante sont parallèles.
 answer: true
-explanation: L'un des deux angles correspondants a la même mesure que l'angle qui lui est opposé par le sommet. On obtient ainsi deux angles alternes-internes de même mesure.
+explanation: 'C''est la réciproque de la propriété des angles correspondants : si deux angles correspondants ont la même mesure, alors les droites coupées par la sécante sont parallèles. L''affirmation est donc vraie.'

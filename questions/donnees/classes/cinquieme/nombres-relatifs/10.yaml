@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: L'opposé de l'opposé d'un nombre est ce nombre lui-même.
 answer: true
-explanation: On change deux fois de signe. Par exemple, l'opposé de $-3$ est $3$ et l'opposé de $3$ est $-3$.
+explanation: 'On change deux fois de signe, ce qui redonne le nombre de départ : par exemple, l''opposé de $-3$ est $3$, et l''opposé de $3$ est $-3$. L''affirmation est donc vraie.'

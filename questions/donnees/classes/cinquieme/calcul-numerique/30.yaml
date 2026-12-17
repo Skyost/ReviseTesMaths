@@ -5,4 +5,4 @@ associations:
   $2^3$: $8$
   $3^2$: $9$
   $2\times 3$: $6$
-explanation: On a $2^3 = 2\times 2\times 2 = 8$, alors que $3^2 = 3\times 3 = 9$. Le produit de $2$ par $3$ vaut $6$.
+explanation: 'On a $2^3 = 2 \times 2 \times 2 = 8$ et $3^2 = 3 \times 3 = 9$, alors que $2 \times 3 = 6$.'

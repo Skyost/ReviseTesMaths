@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si les diagonales d'un quadrilatère se coupent en leur milieu, alors c'est un parallélogramme.
 answer: true
-explanation: Leur point d'intersection est alors un centre de symétrie du quadrilatère. Les côtés opposés sont donc parallèles deux à deux.
+explanation: 'C''est une propriété du cours : si les diagonales d''un quadrilatère se coupent en leur milieu, alors c''est un parallélogramme. L''affirmation est donc vraie.'

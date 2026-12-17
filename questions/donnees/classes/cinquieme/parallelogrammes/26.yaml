@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Un parallélogramme a deux côtés consécutifs de longueurs $5$ cm et $3$ cm. Donner son périmètre en cm.
-answer: '16'
-explanation: Les côtés opposés ont la même longueur. Le périmètre vaut donc $2\times (5+3) = 16$ cm.
+variables:
+  a: 'randint(4, 12)'
+  b: 'randint(2, 9)'
+conditions:
+  - 'a != b'
+text: 'Un parallélogramme a deux côtés consécutifs de longueurs ${{a}}$ cm et ${{b}}$ cm. Donner son périmètre, en cm.'
+answer: '{{2 * (a + b)}}'
+explanation: 'Les côtés opposés ont la même longueur. Le périmètre vaut donc $2 \times ({{a}} + {{b}}) = 2 \times {{a + b}} = {{2 * (a + b)}}$ cm.'

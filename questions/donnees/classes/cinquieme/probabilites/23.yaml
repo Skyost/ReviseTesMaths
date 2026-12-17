@@ -3,4 +3,4 @@ type: input
 text: Écrire la probabilité $\frac{3}{5}$ sous forme décimale.
 decimalOnly: true
 answer: 0,6
-explanation: On multiplie le numérateur et le dénominateur par $2$. On obtient $\frac{3}{5} = \frac{6}{10} = 0{,}6$.
+explanation: 'On multiplie le numérateur et le dénominateur par $2$ : $\frac{3}{5} = \frac{6}{10} = 0{,}6$.'

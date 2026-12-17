@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: En perspective cavalière, deux arêtes parallèles sont représentées par des segments parallèles.
 answer: true
-explanation: La perspective cavalière conserve le parallélisme. En revanche, elle ne conserve pas toutes les longueurs.
+explanation: 'La perspective cavalière conserve le parallélisme : deux arêtes parallèles sont représentées par des segments parallèles. L''affirmation est donc vraie. (En revanche, elle ne conserve pas toutes les longueurs.)'

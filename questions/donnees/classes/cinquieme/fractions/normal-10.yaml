@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Une ficelle de $5$ m est découpée en $6$ morceaux de même longueur. Quelle est la longueur totale de quatre de ces morceaux en m, sous forme de fraction irréductible ?
-choices:
-  - $\frac{10}{3}$
-  - $\frac{4}{6}$
-  - $\frac{5}{24}$
-answers:
-  - 1
-explanation: Chaque morceau mesure $\frac{5}{6}$ m. Les quatre morceaux mesurent $4\times \frac{5}{6} = \frac{20}{6} = \frac{10}{3}$ m.
+type: expression
+text: 'Une ficelle de $5$ m est découpée en $6$ morceaux de même longueur. Quelle est la longueur totale de quatre de ces morceaux, en m ? Donner le résultat sous forme de fraction irréductible.'
+answer: '10/3'
+explanation: 'Chaque morceau mesure $\frac{5}{6}$ m. Les quatre morceaux mesurent donc $4 \times \frac{5}{6} = \frac{20}{6} = \frac{10}{3}$ m.'

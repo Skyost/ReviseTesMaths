@@ -7,4 +7,4 @@ choices:
   - Les arêtes verticales
 answers:
   - 1
-explanation: On dessine les arêtes visibles en traits pleins. Les pointillés indiquent celles que l'on ne verrait pas de ce point de vue.
+explanation: 'En perspective cavalière, on dessine en pointillés les arêtes cachées, que l''on ne verrait pas de ce point de vue.'

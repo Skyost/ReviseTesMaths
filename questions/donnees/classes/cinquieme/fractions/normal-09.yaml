@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On a $\frac{12}{18} = \frac{x}{45}$. Déterminer $x$.
 answer: '30'
-explanation: On simplifie $\frac{12}{18}$ par $6$ et on obtient $\frac{2}{3}$. Comme $45 = 3\times 15$, on a $x = 2\times 15 = 30$.
+explanation: 'On simplifie $\frac{12}{18}$ par $6$ : $\frac{12}{18} = \frac{2}{3}$. Comme $45 = 3 \times 15$, on multiplie le numérateur par $15$ : $x = 2 \times 15 = 30$.'

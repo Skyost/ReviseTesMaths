@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Un nombre strictement positif est supérieur à $0$ et différent de $0$. C'est le cas de $+4$ et de $0{,}3$.
+explanation: 'Un nombre strictement positif est supérieur à $0$ et différent de $0$ : c''est le cas de $+4$ et de $0{,}3$, mais pas de $0$ ni de $-5$.'

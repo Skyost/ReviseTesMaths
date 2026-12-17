@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Soustraire $-7$ revient à ajouter $7$. On a donc $(-3)-(-7) = -3+7 = 7-3 = 4$.
+explanation: 'Soustraire $-7$ revient à ajouter $7$ : $(-3) - (-7) = (-3) + (+7) = 7 - 3 = 4$. En revanche, $-3 - 7 = -10$ et $3 - 7 = -4$.'

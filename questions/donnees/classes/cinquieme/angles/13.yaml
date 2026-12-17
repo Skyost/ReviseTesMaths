@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux angles alternes-internes ont le même sommet.
 answer: false
-explanation: Leurs sommets sont les deux points d'intersection avec la sécante.
+explanation: 'Les sommets de deux angles alternes-internes sont les deux points d''intersection de la sécante avec les droites : ils sont distincts. L''affirmation est donc fausse.'

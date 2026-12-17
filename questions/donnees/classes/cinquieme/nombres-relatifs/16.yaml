@@ -8,4 +8,4 @@ choices:
   - $=$
 answers:
   - 1
-explanation: Parmi deux nombres négatifs, le plus grand est celui qui a la plus petite valeur absolue. Donc $-3>-8$.
+explanation: 'Entre deux nombres négatifs, le plus grand est celui qui est le plus proche de zéro. Or, $-3$ est plus proche de zéro que $-8$. Donc $-3 > -8$.'

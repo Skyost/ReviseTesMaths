@@ -1,10 +1,13 @@
 category: quick
-type: input
-text: |-
-  Quelle valeur manque-t-il dans ce tableau de proportionnalité ?
-
-  | Temps (h) | 2 | 3 | 5 |
-  | :---: | :---: | :---: | :---: |
-  | Distance (km) | 14 | 21 | ? |
-answer: '35'
-explanation: On a $2+3 = 5$. On peut ajouter les deux premières colonnes. La distance parcourue est de $14+21 = 35$ km.
+type: fields
+variables:
+  v: 'randint(4, 15)'
+  a: 'randint(1, 3)'
+  b: 'randint(2, 5)'
+conditions:
+  - 'a < b'
+text: 'À vitesse constante, la distance parcourue est proportionnelle à la durée. Compléter le tableau.'
+fields:
+  - ['Temps (h)', '${{a}}$', '${{b}}$', '${{a + b}}$']
+  - ['Distance (km)', '${{v * a}}$', '[[{{v * b}}]]', '[[{{v * (a + b)}}]]']
+explanation: 'Le coefficient vaut ${{v * a}} \div {{a}} = {{v}}$ : on parcourt ${{v}}$ km par heure. Alors ${{b}} \times {{v}} = {{v * b}}$ km, et ${{a + b}} \times {{v}} = {{v * (a + b)}}$ km (on peut aussi additionner les deux premières colonnes).'

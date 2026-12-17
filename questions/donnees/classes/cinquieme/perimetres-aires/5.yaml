@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Convertir $750$ cm² en dm².
-answer: 7,5
-explanation: Un décimètre carré vaut $100$ cm². On effectue donc $750\div 100 = 7{,}5$.
+variables:
+  n: '10 * randint(11, 99)'
+conditions:
+  - 'n % 100 != 0'
+text: 'Convertir ${{n}}$ cm² en dm².'
+answer: '{{n / 100}}'
+explanation: 'On a $1$ dm² $= 100$ cm². On divise donc par $100$ : ${{n}} \div 100 = {{n / 100}}$. Donc ${{n}}$ cm² $= {{n / 100}}$ dm².'

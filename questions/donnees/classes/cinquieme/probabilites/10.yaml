@@ -7,4 +7,4 @@ choices:
   - Obtenir plus de $1$
 answers:
   - 1
-explanation: Même le plus grand résultat possible, $6$, est strictement inférieur à $7$. Toutes les issues réalisent donc l'événement.
+explanation: 'Toutes les faces portent un nombre inférieur ou égal à $6$, donc strictement inférieur à $7$. L''événement « obtenir moins de $7$ » est donc certain.'

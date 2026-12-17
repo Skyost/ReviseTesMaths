@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Un rectangle a pour longueur $10$ m et pour aire $65$ m². Calculer sa largeur en m.
-answer: 6,5
-explanation: On divise l'aire du rectangle par sa longueur. La largeur vaut donc $65\div 10 = 6{,}5$ m.
+variables:
+  l: 'randint(5, 15)'
+  n: 'randint(11, 49)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Un rectangle a pour longueur ${{l}}$ m et pour aire ${{l * n / 10}}$ m². Calculer sa largeur, en m.'
+answer: '{{n / 10}}'
+explanation: 'On a $\text{aire} = \text{longueur} \times \text{largeur}$. La largeur vaut donc ${{l * n / 10}} \div {{l}} = {{n / 10}}$ m.'

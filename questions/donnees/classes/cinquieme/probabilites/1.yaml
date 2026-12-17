@@ -7,4 +7,4 @@ choices:
   - Un calcul dont on connaît le résultat
 answers:
   - 1
-explanation: On connaît les résultats possibles, appelés issues, sans pouvoir dire à l'avance lequel sera obtenu. C'est le cas du lancer d'un dé.
+explanation: 'Une expérience aléatoire est une expérience dont on connaît les résultats possibles (les issues), sans pouvoir prévoir avec certitude celui qui sera obtenu. C''est le cas du lancer d''un dé.'

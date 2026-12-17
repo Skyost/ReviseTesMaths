@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Sur $50$ tirs, une joueuse marque $35$ fois. Donner la fréquence de réussite en %.
-answer: '70'
-explanation: La fréquence de réussite est le quotient du nombre de tirs réussis par le nombre de tirs effectués. On a $\frac{35}{50} = \frac{70}{100}$, soit $70$ %.
+variables:
+  n: 'choice([20, 25, 50])'
+  k: 'randint(5, 18)'
+conditions:
+  - 'k < n'
+text: 'Sur ${{n}}$ tirs, une joueuse marque ${{k}}$ fois. Donner la fréquence de réussite, en %.'
+answer: '{{100 * k / n}}'
+explanation: 'La fréquence de réussite est le quotient du nombre de tirs réussis par le nombre de tirs : $\frac{ {{k}} }{ {{n}} } = \frac{ {{100 * k / n}} }{100}$, soit ${{100 * k / n}}$ %.'

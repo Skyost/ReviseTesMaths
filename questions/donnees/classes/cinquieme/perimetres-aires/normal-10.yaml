@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un parallélogramme et un triangle ont la même base de $8$ cm et la même aire de $48$ cm². De combien de cm la hauteur du triangle dépasse-t-elle celle du parallélogramme ?
 answer: '6'
-explanation: La hauteur du parallélogramme vaut $48\div 8 = 6$ cm. Celle du triangle vaut $2\times 48\div 8 = 12$ cm. L'écart est donc de $6$ cm.
+explanation: 'La hauteur du parallélogramme vaut $48 \div 8 = 6$ cm. Pour le triangle, $\frac{8 \times h}{2} = 48$, donc $h = 96 \div 8 = 12$ cm. La hauteur du triangle dépasse donc celle du parallélogramme de $12 - 6 = 6$ cm.'

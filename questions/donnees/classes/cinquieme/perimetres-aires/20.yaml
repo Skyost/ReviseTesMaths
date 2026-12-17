@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Un triangle rectangle a pour côtés de l'angle droit $5$ cm et $8$ cm. Calculer son aire en cm².
-answer: '20'
-explanation: Les côtés de l'angle droit sont perpendiculaires. Si l'un sert de base, l'autre est la hauteur correspondante. On obtient $5\times 8\div 2 = 20$ cm².
+variables:
+  a: 'randint(3, 12)'
+  b: 'randint(2, 10)'
+conditions:
+  - '(a * b) % 2 == 0'
+text: 'Un triangle rectangle a pour côtés de l''angle droit ${{a}}$ cm et ${{b}}$ cm. Calculer son aire, en cm².'
+answer: '{{a * b / 2}}'
+explanation: 'Les côtés de l''angle droit sont perpendiculaires : l''un est la hauteur relative à l''autre. L''aire vaut donc $\frac{ {{a}} \times {{b}} }{2} = \frac{ {{a * b}} }{2} = {{a * b / 2}}$ cm².'

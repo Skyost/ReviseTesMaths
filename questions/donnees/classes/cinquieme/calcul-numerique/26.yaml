@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $2^5$.
-answer: '32'
-explanation: On a $2^5 = 2\times 2\times 2\times 2\times 2 = 32$.
+variables:
+  t: 'choice([[2, 5], [2, 6], [3, 3], [3, 4], [4, 3], [5, 3], [2, 7]])'
+text: 'Calculer ${{t[0]}}^{{t[1]}}$.'
+answer: '{{t[0]^t[1]}}'
+explanation: 'La puissance ${{t[0]}}^{{t[1]}}$ est le produit de ${{t[1]}}$ facteurs égaux à ${{t[0]}}$. Donc ${{t[0]}}^{{t[1]}} = {{t[0]^t[1]}}$.'

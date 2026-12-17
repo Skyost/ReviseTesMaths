@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $24 = 12\times 2$ et $60 = 12\times 5$. Le nombre $6$ est un diviseur de $12$ et $30$ est compris strictement entre $24$ et $36$, deux multiples consécutifs de $12$.
+explanation: 'On a $24 = 12 \times 2$ et $60 = 12 \times 5$ : ce sont des multiples de $12$. En revanche, $6$ est un diviseur de $12$, et $30$ est strictement compris entre $24$ et $36$, deux multiples consécutifs de $12$.'

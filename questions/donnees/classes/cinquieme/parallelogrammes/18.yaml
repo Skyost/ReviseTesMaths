@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Ce sont deux caractérisations du parallélogramme. Des diagonales de même longueur ne suffisent pas. Elles peuvent avoir des milieux différents.
+explanation: 'Un quadrilatère non croisé dont les côtés opposés ont deux à deux la même longueur, ou dont les diagonales ont le même milieu, est un parallélogramme. En revanche, des diagonales de même longueur ne suffisent pas : elles peuvent avoir des milieux différents.'

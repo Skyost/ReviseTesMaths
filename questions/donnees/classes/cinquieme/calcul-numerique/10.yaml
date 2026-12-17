@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Calculer $24\div 6\times 2$.
-answer: '8'
-explanation: On effectue les opérations de gauche à droite. On obtient $24\div 6\times 2 = 4\times 2 = 8$.
+variables:
+  b: 'randint(2, 6)'
+  q: 'randint(2, 6)'
+  c: 'randint(2, 5)'
+text: 'Calculer ${{b * q}} \div {{b}} \times {{c}}$.'
+answer: '{{q * c}}'
+explanation: 'La division et la multiplication ont la même priorité : on calcule de gauche à droite. Alors ${{b * q}} \div {{b}} \times {{c}} = {{q}} \times {{c}} = {{q * c}}$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La moyenne est toujours une valeur de la série.
 answer: false
-explanation: La moyenne de $2$ et de $4$ est $3$.
+explanation: 'La moyenne de $2$ et de $4$ vaut $3$, qui n''est pas une valeur de la série. L''affirmation est donc fausse.'

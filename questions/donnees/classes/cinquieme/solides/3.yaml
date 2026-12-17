@@ -8,4 +8,4 @@ choices:
   - hauteur
 answers:
   - 1
-explanation: Les extrémités d'une arête sont deux sommets du polyèdre. Deux faces voisines ont cette arête en commun.
+explanation: 'Le segment commun à deux faces voisines d''un polyèdre est une arête. Ses extrémités sont deux sommets du polyèdre.'

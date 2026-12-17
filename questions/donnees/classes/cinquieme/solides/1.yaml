@@ -7,4 +7,4 @@ choices:
   - Un disque
 answers:
   - 1
-explanation: Par exemple, une pyramide à base carrée est un polyèdre. Ses faces sont un carré et quatre triangles.
+explanation: 'Un solide dont toutes les faces sont des polygones est un polyèdre. Par exemple, une pyramide à base carrée est un polyèdre : ses faces sont un carré et quatre triangles.'

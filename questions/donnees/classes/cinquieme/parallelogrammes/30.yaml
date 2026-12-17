@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une diagonale partage un parallélogramme en deux triangles de même aire.
 answer: true
-explanation: Les deux triangles sont symétriques par rapport au centre du parallélogramme. Ils ont donc la même aire.
+explanation: 'Les deux triangles sont symétriques par rapport au centre du parallélogramme : ils sont superposables et ont donc la même aire. L''affirmation est vraie.'

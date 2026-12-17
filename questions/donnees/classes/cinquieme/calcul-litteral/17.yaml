@@ -6,4 +6,4 @@ variables:
   c: randint(2, 9)
 text: Calculer $a+{{a}}b$ pour $a = {{b}}$ et $b = {{c}}$.
 answer: '{{b+a*c}}'
-explanation: On remplace chaque lettre par sa valeur. On obtient ${{b}}+{{a}}\times {{c}} = {{b}}+{{a*c}} = {{b+a*c}}$.
+explanation: 'On remplace chaque lettre par sa valeur : ${{b}} + {{a}} \times {{c}} = {{b}} + {{a*c}} = {{b+a*c}}$.'

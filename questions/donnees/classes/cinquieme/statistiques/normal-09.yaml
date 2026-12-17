@@ -7,4 +7,4 @@ choices:
   - Moyenne $11{,}5$ et étendue $9$
 answers:
   - 1
-explanation: La moyenne augmente de $2$ points. Le maximum et le minimum augmentent tous les deux de $2$, donc leur différence ne change pas.
+explanation: 'Si chaque note augmente de $2$ points, la moyenne augmente aussi de $2$ : $11{,}5 + 2 = 13{,}5$. Le maximum et le minimum augmentent tous deux de $2$ : leur différence, l''étendue, reste égale à $9$.'

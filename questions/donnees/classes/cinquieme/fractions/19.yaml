@@ -1,10 +1,9 @@
 category: quick
-type: choice
-text: Calculer $\frac{5}{13}+\frac{6}{13}$.
-choices:
-  - $\frac{11}{13}$
-  - $\frac{11}{26}$
-  - $\frac{30}{13}$
-answers:
-  - 1
-explanation: On ajoute les numérateurs et on conserve le dénominateur commun. On obtient $\frac{5+6}{13} = \frac{11}{13}$.
+type: expression
+variables:
+  d: 'choice([11, 13, 17])'
+  a: 'randint(1, 4)'
+  b: 'randint(1, 6)'
+text: 'Calculer $\frac{ {{a}} }{ {{d}} } + \frac{ {{b}} }{ {{d}} }$.'
+answer: '{{a + b}}/{{d}}'
+explanation: 'Les dénominateurs sont égaux : on additionne les numérateurs et on conserve le dénominateur commun. Alors $\frac{ {{a}} }{ {{d}} } + \frac{ {{b}} }{ {{d}} } = \frac{ {{a}} + {{b}} }{ {{d}} } = \frac{ {{a + b}} }{ {{d}} }$.'

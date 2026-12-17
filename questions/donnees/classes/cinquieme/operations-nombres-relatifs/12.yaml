@@ -5,4 +5,4 @@ variables:
   b: randint(2, 12)
 text: Calculer $(-{{a}})-(+{{b}})$.
 answer: '{{-(a+b)}}'
-explanation: On ajoute l'opposé de $+{{b}}$. On obtient $(-{{a}})+(-{{b}}) = -({{a}}+{{b}}) = -{{a+b}}$.
+explanation: 'Soustraire $+{{b}}$ revient à ajouter son opposé, $-{{b}}$. Alors $(-{{a}}) - (+{{b}}) = (-{{a}}) + (-{{b}}) = -{{a+b}}$.'

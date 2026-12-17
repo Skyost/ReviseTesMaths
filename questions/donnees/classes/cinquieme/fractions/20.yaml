@@ -1,10 +1,7 @@
 category: quick
-type: choice
-text: Calculer $\frac{8}{9}-\frac{2}{9}$ et simplifier le résultat.
-choices:
-  - $\frac{2}{3}$
-  - $\frac{1}{3}$
-  - $\frac{6}{18}$
-answers:
-  - 1
-explanation: On calcule $\frac{8}{9}-\frac{2}{9} = \frac{6}{9}$, puis on simplifie par $3$ pour obtenir $\frac{2}{3}$.
+type: expression
+variables:
+  t: 'choice([[8, 2, 9, 2, 3], [7, 1, 9, 2, 3], [11, 2, 12, 3, 4], [13, 3, 15, 2, 3], [9, 3, 10, 3, 5], [7, 3, 8, 1, 2]])'
+text: 'Calculer $\frac{ {{t[0]}} }{ {{t[2]}} } - \frac{ {{t[1]}} }{ {{t[2]}} }$. Donner le résultat sous forme irréductible.'
+answer: '{{t[3]}}/{{t[4]}}'
+explanation: 'Les dénominateurs sont égaux : $\frac{ {{t[0]}} }{ {{t[2]}} } - \frac{ {{t[1]}} }{ {{t[2]}} } = \frac{ {{t[0] - t[1]}} }{ {{t[2]}} }$. On simplifie ensuite par ${{(t[0] - t[1]) / t[3]}}$ : $\frac{ {{t[0] - t[1]}} }{ {{t[2]}} } = \frac{ {{t[3]}} }{ {{t[4]}} }$.'
