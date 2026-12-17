@@ -7,4 +7,4 @@ choices:
   - $-3$ et $3$, puis $\frac{x-3}{x+3}$
 answers:
   - 1
-explanation: 'On a $x^2 - 9 = (x - 3)(x + 3)$ : les valeurs interdites sont $-3$ et $3$. Et $x^2 + 6x + 9 = (x + 3)^2$. Pour $x \neq \pm 3$ : $D = \frac{(x + 3)^2}{(x - 3)(x + 3)} = \frac{x + 3}{x - 3}$.'
+explanation: 'On a $x^2 - 9 = (x - 3)(x + 3)$ : les valeurs interdites sont $-3$ et $3$. De plus, $x^2 + 6x + 9 = (x + 3)^2$. Pour $x \neq \pm 3$ : $D = \frac{(x + 3)^2}{(x - 3)(x + 3)} = \frac{x + 3}{x - 3}$.'

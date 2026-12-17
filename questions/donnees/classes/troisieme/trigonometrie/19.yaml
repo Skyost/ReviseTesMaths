@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Calculer $\tan(45^\circ )$.
 answer: '1'
-explanation: 'Dans un triangle rectangle isocèle, les angles aigus mesurent $45^\circ$ et les côtés de l''angle droit sont égaux. Donc $\tan(45^\circ) = 1$.'
+explanation: 'Dans un triangle rectangle isocèle, les angles aigus mesurent $45^\circ$ et les côtés de l''angle droit sont égaux : le côté opposé et le côté adjacent ont la même longueur. Donc $\tan(45^\circ) = \frac{\text{opposé}}{\text{adjacent}} = 1$.'

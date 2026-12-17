@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: 'Les nombres premiers ont exactement deux diviseurs : entre $1$ et $6$, ce sont $2$, $3$ et $5$. (Le nombre $1$ n''a qu''un seul diviseur.)'
+explanation: 'Les nombres premiers ont exactement deux diviseurs : entre $1$ et $6$, ce sont $2$, $3$ et $5$. En revanche, $1$ n''a qu''un seul diviseur : il n''est pas premier.'
