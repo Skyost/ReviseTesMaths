@@ -30,7 +30,7 @@ export function faq(grades: string): FaqEntry[] {
     },
     {
       question: 'Puis-je écrire mes propres questions ?',
-      answer: ['Oui. Dans « Questions personnalisées », crée une série puis ajoute des questions à choix, des réponses à saisir, des vrai ou faux ou des associations. Tu peux écrire des formules et une correction, puis t’entraîner comme avec un chapitre. Tes séries restent sur ton appareil.']
+      answer: ['Oui. Dans « Questions personnalisées », crée une série puis ajoute des questions à choix, des réponses à saisir, des vrai ou faux ou des associations. Tu peux écrire des formules et une correction, puis t’entraîner comme avec un chapitre. Choisis « Exporter la série » pour la partager. Pour importer un fichier ou sauvegarder toute ta progression, ouvre « Mes données » dans les paramètres.']
     },
     {
       question: 'Comment suivre mes progrès ?',
@@ -38,7 +38,7 @@ export function faq(grades: string): FaqEntry[] {
     },
     {
       question: 'À quoi servent les pastilles de couleur ?',
-      answer: ['Une pastille verte indique que ta dernière révision est encore récente. Quand elle devient rouge, c’est le moment de refaire une série. Plus tu as eu de bonnes réponses, plus l’appli attend avant de te proposer de revoir ce chapitre. Active les rappels de révision dans les paramètres pour recevoir une notification à l’heure de ton choix.']
+      answer: ['Une pastille verte indique que ta dernière révision est encore récente. Dès qu’une pastille devient rouge, la révision du jour apparaît sur l’accueil et regroupe les chapitres à revoir. Plus tu as eu de bonnes réponses, plus l’appli attend avant de te proposer de revoir ce chapitre. Active les rappels de révision dans les paramètres pour recevoir une notification à l’heure de ton choix.']
     },
     {
       question: 'Qui a créé l’appli ?',

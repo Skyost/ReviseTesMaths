@@ -31,7 +31,7 @@ export const screens = [
     image: '/images/screenshots/chapitres.webp',
     title: 'Les chapitres',
     icon: 'lucide:book-open',
-    alt: 'Accueil de seconde avec la liste des chapitres et une pastille de couleur à côté de chacun.',
+    alt: 'Accueil de seconde avec six chapitres à revoir dans la révision du jour et les pastilles de mémorisation.',
     notes: [
       {
         title: 'Garde la flamme !',
@@ -40,10 +40,10 @@ export const screens = [
         y: 3.7
       },
       {
-        title: 'Une pastille verte ?',
-        text: 'Tu viens de réviser ce chapitre. Quand elle passe au rouge, c’est le moment d’y revenir !',
-        x: 86,
-        y: 72.8
+        title: 'Ta révision du jour',
+        text: 'Retrouve les chapitres à pastille rouge dans une seule série.',
+        x: 89,
+        y: 69
       }
     ]
   },

@@ -24,7 +24,7 @@ import { site } from '~/site/meta'
     </p>
     <p>
       Tes scores et tes réglages sont enregistrés localement. Un changement d’appareil ou la suppression des données de l’appli
-      peut entraîner la perte de ta progression. Consulte la
+      peut entraîner la perte de ta progression. Avant de changer d’appareil, exporte tes données depuis les paramètres. Consulte la
       <NuxtLink to="/confidentialite/">politique de confidentialité</NuxtLink> pour en savoir plus.
     </p>
 

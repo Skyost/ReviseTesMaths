@@ -23,8 +23,13 @@ import { site } from '~/site/meta'
       L’appli utilise ces informations pour te permettre de réviser hors ligne et de retrouver ta progression.
     </p>
     <p>
-      Les questions personnalisées que tu écris, et les séries qui les regroupent, sont enregistrées sur ton appareil
-      et ne sont jamais envoyées. Si tu actives les rappels de révision, l’appli demande l’autorisation d’afficher des notifications
+      Tu peux exporter une série seule ou sauvegarder tes séries, tes scores, tes dates de révision et tes réglages dans un fichier JSON.
+      Ce fichier est lisible en clair. Tu choisis où l’enregistrer et à qui le transmettre.
+      Si tu choisis un service de stockage en ligne, ce service reçoit le fichier. L’application ne nous en envoie aucune copie.
+      Supprimer l’application ne supprime pas les fichiers que tu as exportés.
+    </p>
+    <p>
+      Si tu actives les rappels de révision, l’appli demande l’autorisation d’afficher des notifications
       et les programme sur cet appareil en fonction des chapitres à revoir.
     </p>
     <p>
