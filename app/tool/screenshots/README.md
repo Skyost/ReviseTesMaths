@@ -61,8 +61,6 @@ Les captures brutes montrent l’interface Flutter. Le cadre et les barres syst�
 
 ## Modifier le contenu
 
-Après une modification de la banque, exécutez `flutter test test/screenshots_test.dart` depuis `app/`. Le test prépare chaque scène et vérifie que les réponses de démonstration correspondent toujours au corrigé. Pour renouveler la galerie publique, suivez les [instructions du site](../../../website/README.md#renouveler-les-captures).
-
 - [campaign.dart](campaign.dart) définit les formats, les identifiants et les deux lignes de chaque titre.
 - [demo.dart](demo.dart) prépare les classes, les exercices, les dates et les scores fictifs. L’ordre des réponses est fixé pour reproduire une même capture.
 - [capture.dart](capture.dart) charge les polices et manipule les écrans de l’application. Les interactions ne modifient aucune progression enregistrée.

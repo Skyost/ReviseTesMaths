@@ -35,7 +35,7 @@
 
 **Travaillez vos automatismes.** Revoyez les fractions de sixième ou les logarithmes de terminale sans changer de classe. En calcul mental, choisissez vos opérations, ajoutez des décimaux ou des nombres négatifs et lancez le chrono si vous souhaitez gagner en vitesse.
 
-**Revenez sur vos erreurs.** À la fin de la série, comparez vos réponses au corrigé. La **révision du jour** regroupe les chapitres dont la pastille est rouge. Vous pouvez aussi programmer un rappel, créer et partager vos propres séries ou [sauvegarder votre progression](app/README.md#sauvegarder-et-partager).
+**Revenez sur vos erreurs.** À la fin de la série, comparez vos réponses au corrigé. Les pastilles indiquent les chapitres à revoir. Vous pouvez aussi programmer un rappel ou créer vos propres séries avec vos énoncés et vos corrections.
 
 ## Téléchargement
 

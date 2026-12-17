@@ -50,18 +50,6 @@ Au premier démarrage, choisissez une classe avec une connexion Internet. Une fo
 
 Les [questions des chapitres, les automatismes et le calcul mental](../questions/README.md) viennent du dépôt et partagent le même format YAML. L’application lit les questions avec [le modèle partagé](../questions/lib/question.dart), celui qui sert aussi au compilateur pour les vérifier, et évalue leurs données variables avec [le moteur du dépôt de questions](../questions/lib/template.dart). Pour le calcul mental, elle transmet les réglages de l’élève, comme la taille des nombres, aux paramètres des exercices.
 
-## Révision du jour
-
-Lorsque les pastilles sont activées, **Révision du jour** apparaît sur l’accueil dès qu’un chapitre est à revoir. Le [tirage](lib/model/pedagogy/questions/daily_revision.dart) répartit dix questions entre les chapitres à pastille rouge, sans doublons. Au-delà de dix chapitres, il propose une question par chapitre. Le bilan compte pour une seule série et chaque chapitre reçoit sa propre date de révision.
-
-## Sauvegarder et partager
-
-- Pour partager une série seule, ouvrez **Questions personnalisées**, choisissez la série puis **Exporter la série**. Le fichier contient les questions et leurs corrections, sans vos scores.
-- Pour sauvegarder vos données, ouvrez **Paramètres → Mes données → Exporter mes données**. Conservez le fichier JSON dans un emplacement de confiance. Il est lisible en clair.
-- Sur l’appareil de destination, choisissez **Paramètres → Mes données → Importer un fichier**. Une série s’ajoute à celles qui existent déjà. Une sauvegarde complète remplace les séries, les scores, les échéances de toutes les classes et les réglages après confirmation. La classe téléchargée et l’activation des notifications restent propres à l’appareil.
-
-Le [format de sauvegarde](lib/model/backup.dart) accepte les fichiers de l’application jusqu’à 16 Mio. Les exercices du dépôt se téléchargent séparément en choisissant la classe.
-
 ## Vérifier une modification
 
 Les commandes suivantes partent de `app/`.
@@ -82,9 +70,6 @@ flutter test test/practice_test.dart test/practice_widgets_test.dart
 
 # Séries personnelles, stockage et édition
 flutter test test/custom_questions_test.dart test/custom_question_editor_test.dart
-
-# Révision du jour et sauvegardes
-flutter test test/daily_revision_test.dart test/backup_test.dart
 ```
 
 ### Tester les exercices du dépôt
@@ -109,17 +94,6 @@ dart run tool/screenshots/screenshots.dart --format iphone --theme dark --scene 
 ```
 
 Sans options, la commande produit les huit scènes sur quatre formats, en clair et en sombre, ainsi que l’icône et la bannière Google Play. Ouvrez `build/screenshots/index.html` pour comparer les captures brutes et les visuels légendés.
-
-**Fiches des boutiques.** Les textes français sont dans [Google Play](play/metadata/fr-FR/) et [App Store](ios/metadata/fr-FR/). Les [instructions pour App Review](ios/metadata/review_notes.txt) décrivent le parcours sans compte. Renseignez les coordonnées privées directement dans la console.
-
-| Boutique | Dossiers à utiliser dans `build/screenshots/store/` |
-| --- | --- |
-| Google Play | `phone/light/` pour les téléphones, `tablet/light/` pour les tablettes de 7 et 10 pouces, `icon.png` et `feature_graphic.png` |
-| App Store | `iphone/light/` et `ipad/light/` |
-
-Pour les deux fiches, choisissez la catégorie **Éducation** et utilisez le [site de l’application](https://revise.mes-cours-de-maths.fr/), la [page d’assistance](https://skyost.eu/fr/#contact) et la [politique de confidentialité](https://revise.mes-cours-de-maths.fr/confidentialite/).
-
-Avant publication, vérifiez les déclarations de confidentialité dans chaque console. L’application fonctionne sans compte ni publicité. Les séries et les scores restent sur l’appareil, sauf export à l’initiative de l’élève. Les rappels sont locaux. Les téléchargements de classes et les synchronisations utilisent l’API du site, dont les hébergeurs peuvent conserver des journaux techniques.
 
 **Icônes.** Les commandes en tête de [`flutter_launcher_icons.yaml`](flutter_launcher_icons.yaml) partent du [logo du projet](../logo.svg). Les illustrations SVG de l’interface sont compilées avec `vector_graphics_compiler` selon les règles de [`pubspec.yaml`](pubspec.yaml).
 

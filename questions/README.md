@@ -12,14 +12,14 @@ Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliqu
 
 ## Trouver un chapitre
 
-| Classe | Exemple |
-| --- | --- |
-| [Sixième](donnees/classes/sixieme/) | [Calculer une heure d’arrivée](donnees/classes/sixieme/espace-temps/27.yaml) |
-| [Cinquième](donnees/classes/cinquieme/) | [Évaluer une expression](donnees/classes/cinquieme/calcul-litteral/15.yaml) |
-| [Quatrième](donnees/classes/quatrieme/) | [Associer fractions et pourcentages](donnees/classes/quatrieme/probabilites/15.yaml) |
-| [Troisième](donnees/classes/troisieme/) | [Lire des antécédents sur un graphique](donnees/classes/troisieme/fonctions/29.yaml) |
-| [Seconde](donnees/classes/seconde/) | [Factoriser une expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) |
-| [Première STMG](donnees/classes/premiere-stmg/) | [Compenser une hausse de prix](donnees/classes/premiere-stmg/proportions-evolutions/27.yaml) |
+| Classe | Chapitres | Questions | Exemple |
+| --- | ---: | ---: | --- |
+| [Sixième](donnees/classes/sixieme/) | 16 | 640 | [Calculer une heure d’arrivée](donnees/classes/sixieme/espace-temps/27.yaml) |
+| [Cinquième](donnees/classes/cinquieme/) | 14 | 560 | [Évaluer une expression](donnees/classes/cinquieme/calcul-litteral/15.yaml) |
+| [Quatrième](donnees/classes/quatrieme/) | 10 | 400 | [Associer fractions et pourcentages](donnees/classes/quatrieme/probabilites/15.yaml) |
+| [Troisième](donnees/classes/troisieme/) | 11 | 440 | [Lire des antécédents sur un graphique](donnees/classes/troisieme/fonctions/29.yaml) |
+| [Seconde](donnees/classes/seconde/) | 17 | 682 | [Factoriser une expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) |
+| [Première STMG](donnees/classes/premiere-stmg/) | 13 | 528 | [Compenser une hausse de prix](donnees/classes/premiere-stmg/proportions-evolutions/27.yaml) |
 
 Les exercices sont rangés dans [`donnees/`](donnees/). Les chapitres sont dans [`classes/`](donnees/classes/), avec un dossier par classe. Les exercices proposés à toutes les classes, les [automatismes](donnees/entrainement/automatismes/) et le [calcul mental](donnees/entrainement/calcul-mental/), sont dans [`entrainement/`](donnees/entrainement/). Le reste de `questions/` contient le moteur et le compilateur.
 

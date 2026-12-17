@@ -66,19 +66,6 @@ Avec le serveur de développement en cours d’exécution, ouvrez [l’index loc
 
 Les nombres de questions et de chapitres, ainsi que la liste des classes, sont calculés au build par [`data/bank.ts`](data/bank.ts) à partir des fichiers YAML. Les images de partage de `public/images/social/` contiennent aussi le nombre de questions. Après un ajout ou une suppression de questions, régénérez-les avec `pnpm social`. Le [générateur](scripts/social/generate.ts) écrit le texte sous le titre, sur les fonds du même dossier. Pour une page légale, changez la date `updated` à chaque modification du texte.
 
-### Renouveler les captures
-
-Depuis `website/`, utilisez le [générateur Flutter](../app/tool/screenshots/README.md) puis ImageMagick pour convertir les six écrans en WebP. La galerie affiche les captures brutes au format 1 170 × 2 412 pixels.
-
-```sh
-(cd ../app && flutter pub get && dart run tool/screenshots/screenshots.dart --format phone --theme light --capture-only)
-
-for image in 08-grades:niveaux 01-home:chapitres 02-figure:figure 07-score:bilan 06-correction:correction 04-mental:mental; do
-  magick "../app/build/screenshots/sources/phone/light/${image%:*}.png" \
-    -crop 1170x2412+0+0 +repage -quality 90 "public/images/screenshots/${image#*:}.webp"
-done
-```
-
 Les annotations de la galerie ciblent des points de l’écran en pourcentage de sa largeur et de sa hauteur. Après avoir remplacé une capture, vérifiez la position des flèches sur ordinateur et la lisibilité des notes sur téléphone.
 
 ## Vérifier la version statique
