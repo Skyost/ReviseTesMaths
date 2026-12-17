@@ -15,7 +15,8 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "lint": "eslint . && stylelint \"app/**/*.{scss,vue}\"",
-    "test": "playwright test"
+    "test": "playwright test",
+    "social": "jiti scripts/social/generate.ts"
   },
   "dependencies": {
     "nuxt": "^4.7.1",

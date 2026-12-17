@@ -1,6 +1,6 @@
 <h1 align="center">
   <a href="https://revise.mes-cours-de-maths.fr/">
-    <img src="website/public/images/social/open-graph.png" alt="Révise tes maths ! Du collège au lycée, 3 200 questions corrigées." width="780">
+    <img src="website/public/images/social/open-graph.png" alt="Révise tes maths ! Du collège au lycée, 3 250 questions corrigées." width="780">
   </a>
 </h1>
 

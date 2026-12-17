@@ -64,7 +64,7 @@ Avec le serveur de développement en cours d’exécution, ouvrez [l’index loc
 | Couleurs, polices et icônes | [Couleurs, ombres, polices et espacements](app/assets/_tokens.scss) · [Tailles d’écran](app/assets/_breakpoints.scss) · [Styles de base](app/assets/_base.scss) · [Boutons et classes communes](app/assets/_components.scss) · [Configuration Nuxt](nuxt.config.ts) · [Licences](public/licenses/) |
 | Nom du site, description, liens publics et ancres des sections | [Métadonnées du site](app/site/meta.ts) |
 
-Les nombres de questions et de chapitres, ainsi que la liste des classes, sont calculés au build par [`data/bank.ts`](data/bank.ts) à partir des fichiers YAML. Seules les images de partage, dans `public/images/social/`, affichent un nombre fixe. Refaites-les quand il change. Pour une page légale, changez la date `updated` à chaque modification du texte.
+Les nombres de questions et de chapitres, ainsi que la liste des classes, sont calculés au build par [`data/bank.ts`](data/bank.ts) à partir des fichiers YAML. Les images de partage de `public/images/social/` contiennent aussi le nombre de questions. Après un ajout ou une suppression de questions, régénérez-les avec `pnpm social`. Le [générateur](scripts/social/generate.ts) écrit le texte sous le titre, sur les fonds du même dossier. Pour une page légale, changez la date `updated` à chaque modification du texte.
 
 Les annotations de la galerie ciblent des points de l’écran en pourcentage de sa largeur et de sa hauteur. Après avoir remplacé une capture, vérifiez la position des flèches sur ordinateur et la lisibilité des notes sur téléphone.
 
