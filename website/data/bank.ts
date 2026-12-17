@@ -1,8 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { parse } from 'yaml'
-
-/** The grades of the app's question bank, read from the YAML sources. */
-const root = new URL('../../questions/donnees/classes/', import.meta.url)
+import { grades as root } from './questions'
 
 /** Fields read from each `grade.yaml`. */
 interface GradeFile {

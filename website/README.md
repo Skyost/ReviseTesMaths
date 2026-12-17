@@ -58,11 +58,11 @@ Avec le serveur de développement en cours d’exécution, ouvre [l’index loca
 
 | Élément | Sources |
 | --- | --- |
-| Présentation et FAQ | [Accueil](app/pages/index.vue) · [En-tête de la page](app/components/HomeHero.vue) · [Fonctionnalités](app/site/features.ts) · [Questions fréquentes](app/site/faq.ts) |
+| Présentation et FAQ | [Accueil](app/pages/index.vue) · [En-tête de la page](app/components/HomeHero.vue) · [Fonctionnalités](app/site/features.ts) · [Questions fréquentes](app/site/faq.ts) et [leur affichage](app/components/AppFaq.vue) · [Téléchargement](app/components/AppDownload.vue) |
 | Captures et annotations | [Galerie](app/components/AppGallery.vue) · [Écrans, textes et coordonnées](app/site/screens.ts) · [Affichage d’un écran](app/components/GalleryScreen.vue) |
 | Navigation et mentions | [Menu](app/components/SiteHeader.vue) · [Pied de page](app/components/SiteFooter.vue) · [Confidentialité](app/pages/confidentialite.vue) · [Conditions](app/pages/conditions.vue) · [Mise en page commune](app/components/LegalPage.vue) |
-| Couleurs, polices et icônes | [Styles SCSS](app/assets/app.scss) · [Configuration Nuxt](nuxt.config.ts) · [Licences](public/licenses/) |
-| Nom du site, description et liens publics | [Métadonnées du site](app/site/meta.ts) |
+| Couleurs, polices et icônes | [Couleurs, ombres, polices et espacements](app/assets/_tokens.scss) · [Tailles d’écran](app/assets/_breakpoints.scss) · [Styles de base](app/assets/_base.scss) · [Boutons et classes communes](app/assets/_components.scss) · [Configuration Nuxt](nuxt.config.ts) · [Licences](public/licenses/) |
+| Nom du site, description, liens publics et ancres des sections | [Métadonnées du site](app/site/meta.ts) |
 
 Les nombres de questions et de chapitres, ainsi que la liste des classes, sont calculés au build par [`data/bank.ts`](data/bank.ts) à partir des fichiers YAML. Seules les images de partage, dans `public/images/social/`, gardent un nombre écrit dans l’image : refais-les quand il change. Pour une page légale, change la date `updated` à chaque modification du texte.
 

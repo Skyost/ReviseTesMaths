@@ -1,0 +1,38 @@
+:root {
+  /* Palette. */
+  --ink: #17191f;
+  --paper: #fffcf4;
+  --sun: #ffda47;
+  --coral: #ff5947;
+  --salmon: #ff8977;
+  --aqua: #62dcd0;
+  --aqua-dark: #2db0ae;
+  --teal: #006562;
+  --sky: #92d3fc;
+  --lilac: #c3b4fc;
+  --lime: #b6e37a;
+  --muted: #484850;
+  --focus: #1854d3;
+  --right: #15563e;
+  --right-light: #c3f5d6;
+  --wrong: #98211b;
+  --wrong-light: #ffd8cf;
+
+  /* Outlines and hard shadows. */
+  --line: 2.5px solid var(--ink);
+  --line-thin: 2px solid var(--ink);
+  --shadow-s: 2px 2px 0 var(--ink);
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-l: 6px 6px 0 var(--ink);
+
+  /* Typography. */
+  --display: 'Luckiest Guy', sans-serif;
+  --text: 'Nunito', sans-serif;
+  --bold: 850;
+  --heavy: 950;
+
+  /* Spacing: side margins, then the vertical padding of large and small sections. */
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --space: clamp(3rem, 6vw, 5rem);
+  --space-s: clamp(2.25rem, 4vw, 3.75rem);
+}

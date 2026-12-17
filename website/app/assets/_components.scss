@@ -1,0 +1,104 @@
+@use 'breakpoints' as *;
+
+.vue-icon {
+  flex: none;
+  vertical-align: middle;
+}
+
+/* The page column. */
+.wrap {
+  width: min(100% - var(--gutter) * 2, 72rem);
+  margin-inline: auto;
+}
+
+/* Squared paper. */
+.paper {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(#215e7020 1px, transparent 1px),
+    linear-gradient(90deg, #215e7020 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center center;
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: white;
+  transform: translateY(-180%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+/* A row of actions, wrapped on small screens. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Raised buttons. `--lift` is the offset of their shadow, which grows on hover and shrinks on press. */
+.action,
+.round {
+  --lift: 4px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--line);
+  background: white;
+  box-shadow: var(--lift) var(--lift) 0 var(--ink);
+  text-decoration: none;
+  transition: box-shadow 140ms, transform 140ms;
+
+  &:hover:enabled,
+  &:is(a):hover {
+    transform: translate(-2px, -2px);
+    box-shadow: calc(var(--lift) + 2px) calc(var(--lift) + 2px) 0 var(--ink);
+  }
+
+  &:active:enabled,
+  &:is(a):active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+}
+
+.action {
+  min-height: 3.45rem;
+  padding: 0.75rem 1.3rem;
+  gap: 0.55rem;
+  border-radius: 0.85rem;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  font-weight: var(--heavy);
+
+  &.primary {
+    background-color: var(--sun);
+  }
+}
+
+/* Round icon buttons. Set `--size` to change their diameter. */
+.round {
+  --lift: 3px;
+  --size: 3rem;
+
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+
+  &:disabled {
+    box-shadow: none;
+    opacity: 0.4;
+  }
+
+  @media (width <= $mobile) {
+    --size: 2.75rem;
+  }
+}

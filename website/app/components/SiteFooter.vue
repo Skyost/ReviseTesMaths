@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { site } from '~/site/meta'
+import { anchors, site } from '~/site/meta'
 
 const year = computed(() => (new Date()).getFullYear())
 </script>
@@ -53,7 +53,7 @@ const year = computed(() => (new Date()).getFullYear())
         </div>
         <a
           class="round up"
-          href="#haut"
+          :href="`#${anchors.top}`"
           aria-label="Haut de page"
         >
           <Icon
@@ -72,14 +72,6 @@ const year = computed(() => (new Date()).getFullYear())
 </template>
 
 <style scoped lang="scss">
-.upper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-block: 2.9rem 2.8rem;
-}
-
 footer {
   border-top: var(--line);
   font-size: 1.08rem;
@@ -90,16 +82,23 @@ footer {
 
     &:hover {
       text-decoration: underline;
-      text-underline-offset: 0.2em;
     }
   }
+}
+
+.upper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: clamp(2.2rem, 4vw, 2.9rem);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
   gap: 1rem;
-  font-weight: 1000;
+  font-weight: var(--heavy);
   font-size: clamp(1.35rem, 2.1vw, 1.85rem);
   letter-spacing: -0.045em;
 
@@ -110,14 +109,11 @@ footer {
 }
 
 .sign p {
-  margin: 0.75rem 0 0;
-  line-height: 1.45;
-}
+  margin-top: 0.75rem;
 
-.sign p a {
-  text-decoration: underline;
-  text-decoration-color: #28bbab;
-  text-decoration-thickness: 3px;
+  a {
+    text-decoration: underline 3px var(--aqua-dark);
+  }
 }
 
 .pages {
@@ -128,20 +124,17 @@ footer {
     display: flex;
     gap: 0.67rem;
     align-items: center;
-    font-weight: 900;
+    font-weight: var(--heavy);
     white-space: nowrap;
   }
 }
 
 .up {
   background: var(--aqua);
-  flex-shrink: 0;
-  width: 3.2rem;
-  height: 3.2rem;
 }
 
 .bottom {
-  border-top: 2px solid;
+  border-top: var(--line-thin);
   display: flex;
   align-items: center;
   gap: 2.5rem;
@@ -153,7 +146,7 @@ footer {
   }
 }
 
-@media (width <= 59rem) {
+@media (width <= $medium) {
   .upper {
     gap: 1rem;
   }
@@ -163,13 +156,12 @@ footer {
   }
 }
 
-@media (width <= 49rem) {
+@media (width <= $small) {
   .upper {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: start;
     gap: 1.75rem 0.8rem;
-    padding-block: 2.2rem;
   }
 
   .sign {
@@ -178,7 +170,6 @@ footer {
 
     p {
       font-size: 1rem;
-      margin-top: 0.7rem;
     }
   }
 
@@ -200,11 +191,8 @@ footer {
   }
 
   .up {
-    z-index: 1;
     grid-column: 2;
     grid-row: 1;
-    width: 2.65rem;
-    height: 2.65rem;
   }
 
   .bottom {

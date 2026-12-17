@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { features } from '~/site/features'
+import { anchors } from '~/site/meta'
 
 const { bank } = useAppConfig()
 </script>
 
 <template>
   <section
-    id="fonctionnalites"
+    :id="anchors.features"
     aria-label="Fonctionnalités"
   >
     <div class="wrap">
@@ -16,7 +17,7 @@ const { bank } = useAppConfig()
       >
         <span
           class="stamp"
-          :style="{ backgroundColor: feature.color, rotate: `${feature.tilt}deg` }"
+          :style="{ backgroundColor: feature.color }"
         >
           <Icon
             :name="feature.icon"
@@ -34,7 +35,7 @@ const { bank } = useAppConfig()
 section {
   background: white;
   border-block: var(--line);
-  padding-block: clamp(2.2rem, 3.8vw, 3.65rem);
+  padding-block: var(--space-s);
 }
 
 .wrap {
@@ -43,6 +44,7 @@ section {
   gap: 2.5rem;
 }
 
+/* The stamps lean left and right in turn. */
 .stamp {
   display: inline-grid;
   place-items: center;
@@ -50,12 +52,17 @@ section {
   aspect-ratio: 1;
   border: var(--line);
   border-radius: 0.95rem;
-  box-shadow: 2px 3px var(--ink);
+  box-shadow: var(--shadow-s);
+  rotate: -6deg;
+
+  div:nth-child(even) > & {
+    rotate: 6deg;
+  }
 }
 
 h2 {
   margin-block: 1.25rem 0.45rem;
-  font: 950 1.45rem/1.2 Nunito, sans-serif;
+  font: var(--heavy) 1.45rem/1.2 var(--text);
   letter-spacing: -0.035em;
 }
 
@@ -63,13 +70,13 @@ p {
   font-size: 1.04rem;
 }
 
-@media (width <= 62rem) {
+@media (width <= $medium) {
   .wrap {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (width <= 36rem) {
+@media (width <= $mobile) {
   .wrap {
     grid-template-columns: 1fr;
     gap: 1.65rem;

@@ -1,3 +1,6 @@
+/** The size of every screenshot, in pixels. */
+export const screenSize = { width: 1170, height: 2412 }
+
 /**
  * Screenshots in navigation order. Each screen has two notes, displayed from top to bottom.
  * A note's `x` and `y` locate its arrow tip as percentages of the frame's width and

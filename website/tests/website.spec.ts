@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test'
+import { anchors, site } from '../app/site/meta'
+import { screenSize } from '../app/site/screens'
 import { bank } from '../data/bank'
 
-const domain = 'https://revise.mes-cours-de-maths.fr'
-const github = 'https://github.com/Skyost/ReviseTesMaths'
+const domain = site.url
+const github = site.github
 
 test.use({ reducedMotion: 'reduce' })
 
@@ -26,7 +28,7 @@ test('the generated page loads its fonts, icons and captures locally', async ({ 
   expect(fonts).toEqual(expect.arrayContaining(['Nunito', 'Luckiest Guy', 'Caveat']))
 
   await page.getByRole('link', { name: 'Téléchargement' }).click()
-  const download = page.locator('#telechargement')
+  const download = page.locator(`#${anchors.download}`)
   await expect(download).toBeInViewport()
   await expect(download.getByRole('heading')).toHaveText(/Bientôt disponible/)
   await expect(download.getByText('Versions GitHub')).toHaveAttribute('href', github + '/releases')
@@ -35,9 +37,9 @@ test('the generated page loads its fonts, icons and captures locally', async ({ 
   await expect(footer.getByText('Mes cours de maths')).toHaveAttribute('href', 'https://mes-cours-de-maths.fr/')
   await expect(footer.getByText('Me contacter')).toHaveAttribute('href', 'https://skyost.eu/fr/#contact')
   await footer.getByRole('link', { name: 'Haut de page' }).click()
-  await expect(page.locator('#haut')).toBeInViewport()
+  await expect(page.locator(`#${anchors.top}`)).toBeInViewport()
 
-  const gallery = page.locator('#captures')
+  const gallery = page.locator(`#${anchors.gallery}`)
   const choices = gallery.getByRole('group').getByRole('button')
   await expect(choices).toHaveCount(6)
   await expect(choices.nth(1)).toHaveAttribute('aria-pressed', 'true')
@@ -47,7 +49,7 @@ test('the generated page loads its fonts, icons and captures locally', async ({ 
     await expect(choices.nth(index)).toHaveAttribute('aria-pressed', 'true')
     await expect(capture).toHaveAttribute('href', `/images/screenshots/${image}.webp`)
     await expect(capture.locator('img')).toHaveAttribute('src', `/images/screenshots/${image}.webp`)
-    await expect(capture.locator('img')).toHaveJSProperty('naturalWidth', 1170)
+    await expect(capture.locator('img')).toHaveJSProperty('naturalWidth', screenSize.width)
     await expect(gallery.getByRole('heading', { level: 3 })).toHaveCount(2)
   }
   expect(issues).toEqual([])
@@ -95,9 +97,9 @@ test('the mobile menu, FAQ and gallery work with a narrow viewport', async ({ pa
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
   await menu.click()
   await page.getByRole('link', { name: 'Captures d’écran' }).click()
-  await expect(page.locator('#captures')).toBeInViewport()
+  await expect(page.locator(`#${anchors.gallery}`)).toBeInViewport()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
-  const gallery = page.locator('#captures')
+  const gallery = page.locator(`#${anchors.gallery}`)
   const previous = gallery.getByRole('button', { name: 'Capture précédente' })
   const next = gallery.getByRole('button', { name: 'Capture suivante' })
   await expect(gallery.getByText(/Garde la flamme/)).toBeVisible()
@@ -112,7 +114,7 @@ test('the mobile menu, FAQ and gallery work with a narrow viewport', async ({ pa
   await trigger.click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
-  await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', 1170)
+  await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', screenSize.width)
   await expect(dialog.getByText('2 / 6')).toBeVisible()
   await page.keyboard.press('ArrowRight')
   await expect(dialog.getByText('3 / 6')).toBeVisible()
@@ -129,7 +131,7 @@ test('the mobile menu, FAQ and gallery work with a narrow viewport', async ({ pa
 test('the quiz explains mistakes, scores each question once and restarts', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Essayer le quiz' }).click()
-  const quiz = page.locator('#quiz')
+  const quiz = page.locator(`#${anchors.quiz}`)
   await expect(quiz).toBeInViewport()
   await quiz.getByText('17 h 25').click()
   await expect(quiz.getByRole('status')).toContainText('17 h 15')
@@ -161,7 +163,7 @@ test('links between the site and legal pages keep the right title and canonical 
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Révise tes maths !')
   await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Révise tes maths !')
   await expect(canonical).toHaveAttribute('href', domain + '/')
-  await page.locator('#quiz').getByText('17 h 15', { exact: true }).click()
+  await page.locator(`#${anchors.quiz}`).getByText('17 h 15', { exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Bonne réponse')
 })
 

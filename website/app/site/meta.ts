@@ -16,3 +16,22 @@ export const site = {
 export function describeSite(questions: string) {
   return `Du collège au lycée, entraîne-toi avec ${questions} questions corrigées, du calcul mental et des automatismes. Même hors ligne, sans compte ni publicité.`
 }
+
+/** Anchors of the home page sections, shared by the sections, their links and the tests. */
+export const anchors = {
+  top: 'haut',
+  content: 'contenu',
+  features: 'fonctionnalites',
+  gallery: 'captures',
+  quiz: 'quiz',
+  faq: 'faq',
+  download: 'telechargement'
+}
+
+/** Sections listed in the main menu, in page order. The download link follows them. */
+export const menu = [
+  { anchor: anchors.features, label: 'Fonctionnalités' },
+  { anchor: anchors.gallery, label: 'Captures d’écran' },
+  { anchor: anchors.quiz, label: 'Mini-quiz' },
+  { anchor: anchors.faq, label: 'FAQ' }
+]

@@ -19,6 +19,7 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', href: '/images/icone.png' }
       ],
       meta: [
+        // The same yellow as `--sun`.
         { name: 'theme-color', content: '#ffda47' },
         { name: 'author', content: site.author }
       ]
@@ -36,6 +37,14 @@ export default defineNuxtConfig({
   appConfig: { bank, quiz },
   experimental: { payloadExtraction: 'client' },
   compatibilityDate: '2026-12-01',
+  vite: {
+    css: {
+      preprocessorOptions: {
+        // Shares the breakpoints with every style block.
+        scss: { additionalData: '@use "~/assets/breakpoints" as *;\n' }
+      }
+    }
+  },
   hooks: {
     /** Prevents speculative downloads of optional scripts, including Nuxt Icon’s SVG renderer. */
     'build:manifest'(manifest) {

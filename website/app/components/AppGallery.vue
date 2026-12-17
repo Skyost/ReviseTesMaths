@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { screens } from '~/site/screens'
+import { anchors } from '~/site/meta'
+import { screenSize, screens } from '~/site/screens'
 
 const viewer = useTemplateRef('viewer')
 /** The preview and the dialog share one index, initially set to the chapter list. */
@@ -38,7 +39,7 @@ function onTouchEnd(event: TouchEvent) {
 
 <template>
   <section
-    id="captures"
+    :id="anchors.gallery"
     class="paper"
     aria-labelledby="galerie"
   >
@@ -129,8 +130,7 @@ function onTouchEnd(event: TouchEvent) {
         <img
           :src="screen.image"
           :alt="screen.alt"
-          width="1170"
-          height="2412"
+          v-bind="screenSize"
         >
         <div class="arrows">
           <button
@@ -172,7 +172,7 @@ section {
   display: grid;
   grid-template-columns: 37% 63%;
   align-items: center;
-  padding-block: 4.7rem 5.2rem;
+  padding-block: var(--space);
 }
 
 h2 {
@@ -196,7 +196,7 @@ h2 {
     align-items: center;
     gap: 1rem;
     padding: 0.76rem 1rem;
-    font-weight: 850;
+    font-weight: var(--bold);
     font-size: 1.16rem;
     text-align: left;
     line-height: 1.4;
@@ -221,7 +221,7 @@ h2 {
 
   button[aria-pressed='true'] {
     background: var(--sun);
-    box-shadow: 4px 4px var(--ink);
+    box-shadow: var(--shadow);
   }
 }
 
@@ -233,7 +233,6 @@ h2 {
 }
 
 .round {
-  flex-shrink: 0;
   background: var(--sun);
 }
 
@@ -241,11 +240,7 @@ h2 {
   display: none;
 }
 
-@media (width <= 69rem) {
-  .wrap {
-    padding-block: 3.2rem;
-  }
-
+@media (width <= $large) {
   .pick p {
     font-size: 1.05rem;
   }
@@ -263,11 +258,10 @@ h2 {
   }
 }
 
-@media (width <= 58rem) {
+@media (width <= $medium) {
   .wrap {
     display: block;
     max-width: 44rem;
-    padding-block: 2.8rem;
   }
 
   h2 {
@@ -285,7 +279,7 @@ h2 {
     gap: 0.4rem;
 
     b {
-      font-weight: 950;
+      font-weight: var(--heavy);
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -293,15 +287,10 @@ h2 {
     }
 
     small {
-      font-weight: 800;
+      font-weight: var(--bold);
       font-size: 0.88rem;
-      color: #484850;
+      color: var(--muted);
       white-space: nowrap;
-    }
-
-    button {
-      width: 2.6rem;
-      height: 2.6rem;
     }
   }
 }
@@ -340,7 +329,7 @@ dialog {
 
   p {
     color: white;
-    font-weight: 850;
+    font-weight: var(--bold);
     line-height: 1.3;
   }
 
@@ -357,18 +346,7 @@ dialog {
   background: white;
 }
 
-@media (width <= 38rem) {
-  .wrap {
-    padding-block: 2.5rem 2.85rem;
-  }
-}
-
-@media (width <= 34rem) {
-  .round {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
+@media (width <= $mobile) {
   .viewer img {
     max-height: calc(100dvh - 12rem);
   }

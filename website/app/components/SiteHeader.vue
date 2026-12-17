@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { site } from '~/site/meta'
+import { anchors, menu as sections, site } from '~/site/meta'
 
 const menu = ref(false)
 const toggle = useTemplateRef('toggle')
@@ -32,7 +32,7 @@ function dismiss() {
 
 <template>
   <header
-    id="haut"
+    :id="anchors.top"
     ref="header"
     @keydown.esc="dismiss"
   >
@@ -69,13 +69,14 @@ function dismiss() {
         aria-label="Navigation principale"
         @click="menu = false"
       >
-        <a href="/#fonctionnalites">Fonctionnalités</a>
-        <a href="/#captures">Captures d’écran</a>
-        <a href="/#quiz">Mini-quiz</a>
-        <a href="/#faq">FAQ</a>
+        <a
+          v-for="section of sections"
+          :key="section.anchor"
+          :href="`/#${section.anchor}`"
+        >{{ section.label }}</a>
         <a
           class="action primary download"
-          href="/#telechargement"
+          :href="`/#${anchors.download}`"
         >
           <Icon
             name="lucide:download"
@@ -117,7 +118,7 @@ a {
 .brand {
   gap: 0.8rem;
   font-size: 1.42rem;
-  font-weight: 1000;
+  font-weight: var(--heavy);
   letter-spacing: -0.045em;
   line-height: 1;
 
@@ -138,19 +139,20 @@ nav {
 }
 
 .download {
+  --lift: 3px;
+
   margin-left: clamp(0rem, 3vw, 3rem);
   min-height: 2.8rem;
   font-size: 1rem;
   padding: 0.62rem 1.05rem;
   border-radius: 0.7rem;
-  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .toggle {
   display: none;
 }
 
-@media (width <= 72rem) {
+@media (width <= $large) {
   .brand {
     font-size: 1.24rem;
   }
@@ -165,7 +167,7 @@ nav {
   }
 }
 
-@media (width <= 62rem) {
+@media (width <= $medium) {
   .bar {
     min-height: 4.65rem;
   }
@@ -204,13 +206,9 @@ nav {
   }
 }
 
-@media (width <= 34rem) {
-  .brand {
-    font-size: 1.25rem;
-
-    img {
-      width: 2.5rem;
-    }
+@media (width <= $mobile) {
+  .brand img {
+    width: 2.5rem;
   }
 }
 </style>

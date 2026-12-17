@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
+import { grades } from './questions'
 
 /** Paths relative to the app's question bank, without the YAML extension, in quiz order. */
 const examples = [
@@ -32,7 +33,7 @@ function plain(text: string) {
  * without changing how the component checks the answer.
  */
 export const quiz = examples.map((id, index) => {
-  const file = new URL(`../../questions/donnees/classes/${id}.yaml`, import.meta.url)
+  const file = new URL(`${id}.yaml`, grades)
   const question: ChoiceQuestion = parse(readFileSync(file, 'utf8'))
   if (question.type !== 'choice' || question.answers.length !== 1) {
     throw new Error(`Expected a single-choice question in ${id}`)

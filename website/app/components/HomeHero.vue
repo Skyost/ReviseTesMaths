@@ -1,3 +1,8 @@
+<script setup lang="ts">
+import { anchors } from '~/site/meta'
+import { screenSize } from '~/site/screens'
+</script>
+
 <template>
   <section
     class="hero paper"
@@ -14,7 +19,7 @@
         </p>
         <div class="links">
           <a
-            href="#quiz"
+            :href="`#${anchors.quiz}`"
             class="action primary"
           >
             <Icon
@@ -24,7 +29,7 @@
             Essayer le quiz
           </a>
           <a
-            href="#captures"
+            :href="`#${anchors.gallery}`"
             class="action"
           >
             <Icon
@@ -40,8 +45,7 @@
           <img
             src="/images/screenshots/chapitres.webp"
             alt="Accueil de Révise tes maths en cinquième avec les chapitres et les scores."
-            width="1170"
-            height="2412"
+            v-bind="screenSize"
             fetchpriority="high"
           >
         </div>
@@ -59,7 +63,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  padding-block: clamp(2.5rem, 4vw, 4rem);
+  padding-block: var(--space-s);
 }
 
 .intro {
@@ -94,7 +98,7 @@ p {
 }
 
 strong {
-  font-weight: 950;
+  font-weight: var(--heavy);
 }
 
 .links {
@@ -111,6 +115,7 @@ strong {
   place-items: center;
 }
 
+/* A phone drawn around the screenshot. */
 .phone {
   width: 45.5%;
   position: relative;
@@ -154,7 +159,7 @@ strong {
   }
 }
 
-@media (width <= 62rem) {
+@media (width <= $medium) {
   .links {
     gap: 1rem;
     margin-top: 1.45rem;
@@ -170,7 +175,7 @@ strong {
   }
 }
 
-@media (width <= 50rem) {
+@media (width <= $small) {
   .wrap {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
@@ -186,7 +191,6 @@ strong {
 
   p {
     max-width: 28rem;
-    text-wrap: balance;
   }
 
   .links {
@@ -198,32 +202,16 @@ strong {
   }
 }
 
-@media (width <= 26rem) {
-  .action {
-    gap: 0.3rem;
-    padding: 0.5rem 0.6rem;
-    min-height: 3rem;
-    font-size: 0.95rem;
-  }
-
-  .links {
-    gap: 0.8rem;
-  }
-}
-
-@media (width <= 23.5rem) {
-  .action:not(.primary) .vue-icon {
-    display: none;
-  }
-}
-
-@media (width <= 22rem) {
+/* The buttons stack on narrow phones. */
+@media (width <= $tiny) {
   .links {
     flex-direction: column;
+    gap: 0.8rem;
   }
 
-  .action:not(.primary) .vue-icon {
-    display: inline-block;
+  .action {
+    min-height: 3rem;
+    font-size: 0.95rem;
   }
 }
 </style>

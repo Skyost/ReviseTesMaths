@@ -15,7 +15,7 @@ const updatedText = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZo
 </script>
 
 <template>
-  <article class="legal">
+  <article>
     <NuxtLink to="/">
       <Icon name="lucide:arrow-left" />
       Retour à l’accueil
@@ -25,3 +25,29 @@ const updatedText = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZo
     <slot />
   </article>
 </template>
+
+<style scoped lang="scss">
+article {
+  width: min(100% - 2 * var(--gutter), 47rem);
+  margin: var(--space) auto;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin-block: 2rem 0.8rem;
+}
+
+:slotted(h2) {
+  margin-block: 2.25rem 0.6rem;
+  font: var(--heavy) 1.5rem/1.2 var(--text);
+}
+
+:slotted(p + p) {
+  margin-top: 0.8rem;
+}
+
+a,
+:slotted(a) {
+  color: var(--teal);
+}
+</style>

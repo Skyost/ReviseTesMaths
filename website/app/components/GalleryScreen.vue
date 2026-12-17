@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import type { GalleryItem } from '~/site/screens'
+import { type GalleryItem, screenSize } from '~/site/screens'
+
+type Note = GalleryItem['notes'][number]
 
 defineProps<{ screen: GalleryItem }>()
 defineEmits<{ zoom: [] }>()
@@ -10,12 +12,22 @@ defineEmits<{ zoom: [] }>()
  * @param index Zero-based note position determining which heading the arrow starts from.
  * @returns SVG path data for the curve and arrowhead.
  */
-function arrow(note: GalleryItem['notes'][number], index: number) {
+function arrow(note: Note, index: number) {
   const x = Math.round(290 * note.x / 100)
   const y = Math.round(595 * note.y / 100)
   const start = index === 0 ? 108 : 382
   const bend = Math.round((start + y * 2) / 3) + 10
   return `M420 ${start} C410 ${bend} ${x + 80} ${y + 6} ${x} ${y} m18 -17 -18 17 21 14`
+}
+
+/**
+ * Tells whether a note points above its heading, where a plain curve would cross the
+ * heading. Its arrow then curls back instead.
+ * @param note The target of the arrow.
+ * @param index Zero-based note position.
+ */
+function curls(note: Note, index: number) {
+  return note.y < (index === 0 ? 15 : 60)
 }
 </script>
 
@@ -33,8 +45,7 @@ function arrow(note: GalleryItem['notes'][number], index: number) {
           :src="screen.image"
           :alt="screen.alt"
           loading="lazy"
-          width="1170"
-          height="2412"
+          v-bind="screenSize"
         >
         <span class="round">
           <Icon
@@ -54,7 +65,7 @@ function arrow(note: GalleryItem['notes'][number], index: number) {
           :style="{ '--x': note.x + '%', '--y': note.y + '%' }"
         >
           <svg
-            v-if="note.y < (index === 0 ? 15 : 60)"
+            v-if="curls(note, index)"
             class="curl"
             viewBox="0 0 208 100"
           >
@@ -74,7 +85,7 @@ function arrow(note: GalleryItem['notes'][number], index: number) {
             viewBox="0 0 74 40"
           >
             <path
-              v-if="note.y < (index === 0 ? 15 : 60)"
+              v-if="curls(note, index)"
               d="M71 11Q46 -9 3 35M17 33 3 35 6 21"
             />
             <path
@@ -133,7 +144,7 @@ function arrow(note: GalleryItem['notes'][number], index: number) {
     border-radius: 50%;
     background:
       linear-gradient(4deg, transparent 12%, var(--aqua) 55%, transparent 118%),
-      radial-gradient(circle, #2db0ae 2px, transparent 2.45px) 0 0 / 11px 11px var(--aqua);
+      radial-gradient(circle, var(--aqua-dark) 2px, transparent 2.45px) 0 0 / 11px 11px var(--aqua);
   }
 
   &::after {
@@ -152,7 +163,7 @@ function arrow(note: GalleryItem['notes'][number], index: number) {
   img {
     width: 100%;
     border: 3px solid var(--ink);
-    box-shadow: 5px 6px var(--ink);
+    box-shadow: var(--shadow-l);
     border-radius: 11% / 5.3%;
   }
 
@@ -174,7 +185,7 @@ function arrow(note: GalleryItem['notes'][number], index: number) {
   --marker: var(--sun);
 
   &:last-child {
-    --marker: #ff9588;
+    --marker: var(--salmon);
   }
 }
 
@@ -253,14 +264,14 @@ function arrow(note: GalleryItem['notes'][number], index: number) {
   display: none;
 }
 
-@media (width <= 58rem) {
+@media (width <= $medium) {
   .preview {
     width: 93%;
     margin-left: auto;
   }
 }
 
-@media (width <= 38rem) {
+@media (width <= $mobile) {
   .preview {
     display: block;
     width: 100%;
@@ -276,11 +287,6 @@ function arrow(note: GalleryItem['notes'][number], index: number) {
     }
   }
 
-  .screen .round {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
   .flag {
     display: inline-grid;
     place-items: center;
@@ -288,11 +294,11 @@ function arrow(note: GalleryItem['notes'][number], index: number) {
     margin: 0.15rem 0.8rem 0 0;
     width: 1.55rem;
     height: 1.55rem;
-    box-shadow: 1.5px 1.5px var(--ink);
-    border: 2px solid;
+    box-shadow: var(--shadow-s);
+    border: var(--line-thin);
     border-radius: 50%;
     background: var(--marker);
-    font-weight: 1000;
+    font-weight: var(--heavy);
     font-size: 0.965rem;
     line-height: 1;
   }

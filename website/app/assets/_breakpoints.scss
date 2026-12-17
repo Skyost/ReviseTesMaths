@@ -1,0 +1,18 @@
+// Viewport widths below which the layouts change, from the widest to the narrowest.
+// Nuxt injects this file into every component style, so `@media (width <= $mobile)` works anywhere.
+// CSS custom properties cannot be used in media queries, hence Sass variables.
+
+/** Laptops: the header and the gallery tighten. */
+$large: 72rem;
+
+/** Tablets in landscape: the menu folds and the gallery stacks. */
+$medium: 62rem;
+
+/** Tablets in portrait: two-column sections stack. */
+$small: 50rem;
+
+/** Phones. */
+$mobile: 38rem;
+
+/** Narrow phones. */
+$tiny: 26rem;

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { anchors } from '~/site/meta'
+
 const { quiz: questions } = useAppConfig()
 const position = ref(0)
 const score = ref(0)
@@ -38,7 +40,7 @@ async function next() {
 
 <template>
   <section
-    id="quiz"
+    :id="anchors.quiz"
     aria-labelledby="mini-quiz"
   >
     <div class="wrap">
@@ -160,7 +162,7 @@ section {
 .sheet {
   padding: clamp(1.3rem, 3.5vw, 2.4rem);
   border: var(--line);
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: var(--shadow-l);
   background-color: white;
   border-radius: 1.25rem;
 
@@ -187,12 +189,12 @@ section {
   justify-content: space-between;
   margin-bottom: 1.2rem;
   font-size: 0.98rem;
-  font-weight: 850;
+  font-weight: var(--bold);
 
   span {
     display: block;
     border-radius: 1rem;
-    border: 2px solid;
+    border: var(--line-thin);
     width: 1.8rem;
     height: 0.75rem;
   }
@@ -214,10 +216,12 @@ section {
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
+
+    /* The border follows the text, green or red once answered. */
     border: 2px solid;
     border-radius: 0.65rem;
     padding: 0.65rem 0.8rem;
-    font-weight: 850;
+    font-weight: var(--bold);
 
     &[aria-disabled='true'] {
       cursor: default;
@@ -225,17 +229,17 @@ section {
 
     &[aria-disabled='false']:hover {
       background: var(--paper);
-      box-shadow: 2px 2px 0 var(--ink);
+      box-shadow: var(--shadow-s);
     }
 
     &.right {
-      background: #c3f5d6;
-      color: #15563e;
+      background: var(--right-light);
+      color: var(--right);
     }
 
     &.wrong {
-      background: #ffd8cf;
-      color: #98211b;
+      background: var(--wrong-light);
+      color: var(--wrong);
     }
   }
 }
@@ -254,7 +258,7 @@ section {
   }
 }
 
-@media (width <= 50rem) {
+@media (width <= $small) {
   .wrap {
     grid-template-columns: 1fr;
     gap: 1.8rem;
@@ -266,7 +270,7 @@ section {
   }
 }
 
-@media (width <= 34rem) {
+@media (width <= $mobile) {
   .choices {
     flex-direction: column;
   }
