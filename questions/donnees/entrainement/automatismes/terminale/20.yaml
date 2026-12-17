@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  k: 'randint(2, 9)'
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+text: 'Déterminer la limite de la suite définie par $u_n = \frac{ {{k}}n + {{a}} }{n + {{b}}}$.'
+answer: '{{k}}'
+explanation: 'On factorise par $n$ : $u_n = \frac{ {{k}} + \frac{ {{a}} }{n} }{1 + \frac{ {{b}} }{n}}$. Comme $\frac{ {{a}} }{n}$ et $\frac{ {{b}} }{n}$ tendent vers $0$, la suite converge vers ${{k}}$.'

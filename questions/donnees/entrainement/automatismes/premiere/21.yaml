@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(-5, 15)'
+  r: 'randint(-6, 6)'
+conditions:
+  - 'r != 0'
+text: 'La suite arithmétique $(u_n)$ vérifie $u_3 = {{a}}$ et $u_5 = {{a + 2 * r}}$. Quelle est sa raison ?'
+answer: '{{r}}'
+explanation: 'On passe de $u_3$ à $u_5$ en ajoutant deux fois la raison $r$ : $2r = {{a + 2 * r}} - {{paren(a)}} = {{2 * r}}$. Donc $r = {{r}}$.'

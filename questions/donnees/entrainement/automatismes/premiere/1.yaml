@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   b: 'randint(2, 10)'
   c: 'randint(1, 15)'
-text: 'Quel est le discriminant de $x^2 + {{b}}x + {{c}}$ ?'
+text: 'Calculer le discriminant de $x^2 + {{b}}x + {{c}}$.'
 answer: '{{b * b - 4 * c}}'
-explanation: 'On utilise $\Delta = b^2 - 4ac$. Ici, $\Delta = {{b}}^2 - 4 \times 1 \times {{c}} = {{b * b - 4 * c}}$.'
+explanation: 'Le discriminant vaut $\Delta = b^2 - 4ac$. Ici : $\Delta = {{b}}^2 - 4 \times 1 \times {{c}} = {{b * b}} - {{4 * c}} = {{b * b - 4 * c}}$.'

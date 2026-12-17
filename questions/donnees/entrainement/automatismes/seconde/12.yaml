@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(5, 45)'
+  b: 'randint(5, 45)'
+text: 'Les événements $A$ et $B$ sont incompatibles, avec $P(A) = {{a / 100}}$ et $P(B) = {{b / 100}}$. Calculer $P(A \cup B)$.'
+answer: '{{(a + b) / 100}}'
+explanation: 'Comme $A$ et $B$ sont incompatibles, $P(A \cap B) = 0$. Donc $P(A \cup B) = P(A) + P(B) = {{a / 100}} + {{b / 100}} = {{(a + b) / 100}}$.'

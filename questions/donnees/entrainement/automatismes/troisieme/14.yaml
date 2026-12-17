@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  k: 'randint(1, 4)'
+text: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = {{3 * k}}$ cm et $BC = {{5 * k}}$ cm. Calculer $\cos(\widehat{ABC})$.'
+answer: '0,6'
+explanation: 'Dans le triangle $ABC$ rectangle en $A$, $\cos(\widehat{ABC}) = \frac{AB}{BC} = \frac{ {{3 * k}} }{ {{5 * k}} } = \frac{3}{5} = 0{,}6$.'

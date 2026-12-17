@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: 'randint(2, 9)'
   b: 'randint(1, 12)'
-text: 'Complète la factorisation. ${{a}}x + {{a * b}} = {{a}}(x + ?)$'
+text: 'Compléter : ${{a}}x + {{a * b}} = {{a}}(x + \dots)$.'
 answer: '{{b}}'
-explanation: 'Le facteur commun est {{a}}. On divise le terme constant par {{a}}. ${{a * b}} \div {{a}} = {{b}}$.'
+explanation: 'Le facteur commun est ${{a}}$. Or, ${{a * b}} = {{a}} \times {{b}}$. Donc ${{a}}x + {{a * b}} = {{a}}(x + {{b}})$.'

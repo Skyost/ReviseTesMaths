@@ -4,6 +4,8 @@ decimalOnly: true
 variables:
   a: 'randint(2, 9)'
   b: 'randint(2, 12)'
-text: 'Calcule $\frac{ {{a}} }{ {{b}} } \times {{3 * b}}$.'
+conditions:
+  - 'a != b'
+text: 'Calculer $\frac{ {{a}} }{ {{b}} } \times {{3 * b}}$.'
 answer: '{{3 * a}}'
-explanation: 'On simplifie par {{b}}. Il reste ${{a}} \times 3 = {{3 * a}}$.'
+explanation: 'On a $\frac{ {{a}} }{ {{b}} } \times {{3 * b}} = \frac{ {{a}} \times {{3 * b}} }{ {{b}} } = {{a}} \times 3 = {{3 * a}}$, car ${{3 * b}} = 3 \times {{b}}$.'

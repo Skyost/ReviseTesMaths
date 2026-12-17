@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([2, 3, 5, 7, 12, 15, 25])'
+text: 'Quel est le coefficient multiplicateur associé à une hausse de ${{p}}$ % ?'
+answer: '{{1 + p / 100}}'
+explanation: 'Augmenter de ${{p}}$ %, c''est multiplier par $1 + \frac{ {{p}} }{100} = {{1 + p / 100}}$.'

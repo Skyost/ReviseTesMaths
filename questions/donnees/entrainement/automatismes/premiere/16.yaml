@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  v: 'randint(2, 20)'
+  p: 'randint(1, 9) / 10'
+text: 'Une variable aléatoire $X$ prend la valeur $0$ avec la probabilité ${{1 - p}}$ et la valeur ${{v}}$ avec la probabilité ${{p}}$. Calculer $E(X)$.'
+answer: '{{v * p}}'
+explanation: 'On a $E(X) = 0 \times {{1 - p}} + {{v}} \times {{p}} = {{v * p}}$.'

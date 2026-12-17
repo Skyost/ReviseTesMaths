@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(3, 8)'
+text: 'Calculer $1 + 2 + 2^2 + \dots + 2^{ {{n}} }$.'
+answer: '{{2^(n + 1) - 1}}'
+explanation: 'C''est la somme des termes d''une suite géométrique de raison $2$ : $1 + 2 + \dots + 2^{ {{n}} } = \frac{2^{ {{n + 1}} } - 1}{2 - 1} = {{2^(n + 1) - 1}}$.'

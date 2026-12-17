@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: '10 * randint(2, 5)'
+  q: '10 * randint(1, 5)'
+text: 'Dans un lycée, ${{p}}$ % des élèves sont en seconde, et ${{q}}$ % d''entre eux sont internes. Quel pourcentage des élèves du lycée sont des internes de seconde ?'
+answer: '{{p * q / 100}}'
+explanation: 'On prend ${{q}}$ % de ${{p}}$ % : ${{q / 100}} \times {{p / 100}} = {{p * q / 10000}}$, soit ${{p * q / 100}}$ %.'

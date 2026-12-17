@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  x: 'randint(3, 15)'
+text: 'Un programme de calcul dit : « ajouter ${{a}}$, puis doubler ». Quel résultat obtient-on en choisissant ${{x}}$ ?'
+answer: '{{2 * (x + a)}}'
+explanation: 'On ajoute ${{a}}$ : ${{x}} + {{a}} = {{x + a}}$. Puis on double : $2 \times {{x + a}} = {{2 * (x + a)}}$. On obtient donc ${{2 * (x + a)}}$.'

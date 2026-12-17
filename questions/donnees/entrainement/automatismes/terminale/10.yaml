@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 9)'
+  c: 'choice([2, 4, 5])'
+  b: 'randint(1, 9)'
+  d: 'randint(1, 9)'
+text: 'Déterminer la limite de $\frac{ {{a}}x + {{b}} }{ {{c}}x + {{d}} }$ lorsque $x$ tend vers $+\infty$.'
+answer: '{{a / c}}'
+explanation: 'On factorise par $x$ : $\frac{ {{a}} + \frac{ {{b}} }{x} }{ {{c}} + \frac{ {{d}} }{x} }$. Les termes $\frac{ {{b}} }{x}$ et $\frac{ {{d}} }{x}$ tendent vers $0$. La limite vaut donc $\frac{ {{a}} }{ {{c}} } = {{a / c}}$.'

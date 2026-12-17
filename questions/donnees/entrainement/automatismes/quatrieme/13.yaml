@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  m: 'randint(15, 40)'
+  g: 'randint(6, 14)'
+text: 'La plus grande valeur d''une série est ${{m}}$ et son étendue vaut ${{g}}$. Quelle est la plus petite valeur ?'
+answer: '{{m - g}}'
+explanation: 'L''étendue est la différence entre la plus grande et la plus petite valeur. Donc la plus petite valeur vaut ${{m}} - {{g}} = {{m - g}}$.'

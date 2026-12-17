@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(2, 5)'
+text: 'Combien de codes de ${{n}}$ chiffres peut-on former avec les chiffres de $0$ à $9$ ?'
+answer: '{{10^n}}'
+explanation: 'Chaque chiffre peut prendre $10$ valeurs, indépendamment des autres. Il y a donc $10^{ {{n}} } = {{10^n}}$ codes.'

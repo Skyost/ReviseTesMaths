@@ -1,0 +1,12 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+  x: 'randint(-6, 6)'
+conditions:
+  - 'x != 0'
+text: 'Résoudre l''équation ${{a}}x - {{b}} = {{a * x - b}}$.'
+answer: '{{x}}'
+explanation: 'On ajoute ${{b}}$ aux deux membres : ${{a}}x = {{a * x}}$. Puis on divise par ${{a}}$ : $x = {{x}}$. La solution est donc ${{x}}$.'

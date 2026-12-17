@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   h: 'randint(1, 4)'
   m: 'randint(5, 55)'
-text: 'Combien de minutes représentent {{h}} h {{m}} min ?'
+text: 'Combien de minutes y a-t-il dans ${{h}}$ h ${{m}}$ min ?'
 answer: '{{60 * h + m}}'
-explanation: 'Une heure compte 60 minutes. ${{h}} \times 60 + {{m}} = {{60 * h + m}}$.'
+explanation: 'Une heure compte $60$ minutes. Alors : ${{h}} \times 60 + {{m}} = {{60 * h}} + {{m}} = {{60 * h + m}}$. Il y a donc ${{60 * h + m}}$ minutes.'

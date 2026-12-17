@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: '5 * randint(3, 90)'
+text: 'Convertir ${{n}}$ cL en L.'
+answer: '{{n / 100}}'
+explanation: 'Comme $1$ L $= 100$ cL, on divise par $100$ : ${{n}} \div 100 = {{n / 100}}$. Donc ${{n}}$ cL $= {{n / 100}}$ L.'

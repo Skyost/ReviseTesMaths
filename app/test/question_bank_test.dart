@@ -58,6 +58,11 @@ void main() {
       for (final context in series) {
         _checkQuestion(context, '${level.id} — ${context.parsedText}');
       }
+      for (final exercise in exercises) {
+        for (int i = 0; i < 5; i++) {
+          _checkQuestion(ChapterQuestionContext(exercise), '${level.id} — ${exercise.text}');
+        }
+      }
     }
   });
 

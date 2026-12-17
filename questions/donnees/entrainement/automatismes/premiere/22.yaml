@@ -1,0 +1,7 @@
+category: quick
+type: expression
+variables:
+  a: 'randint(2, 9)'
+text: 'Soit $f(x) = {{a}}x^2$. Déterminer $f''(x)$.'
+answer: '{{2 * a}}x'
+explanation: 'La dérivée de $x^2$ est $2x$. Donc $f''(x) = {{a}} \times 2x = {{2 * a}}x$.'

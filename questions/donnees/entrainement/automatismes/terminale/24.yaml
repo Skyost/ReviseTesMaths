@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+conditions:
+  - 'a != b'
+text: 'Calculer $\ln(e^{ {{a}} }) - \ln(e^{ {{b}} })$.'
+answer: '{{a - b}}'
+explanation: 'Pour tout réel $x$, $\ln(e^x) = x$. Donc $\ln(e^{ {{a}} }) - \ln(e^{ {{b}} }) = {{a}} - {{b}} = {{a - b}}$.'

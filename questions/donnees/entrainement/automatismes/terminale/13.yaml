@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(4, 12)'
+text: 'Calculer $\binom{ {{n}} }{2}$.'
+answer: '{{n * (n - 1) / 2}}'
+explanation: 'On a $\binom{n}{2} = \frac{n(n - 1)}{2}$. Donc $\binom{ {{n}} }{2} = \frac{ {{n}} \times {{n - 1}} }{2} = {{n * (n - 1) / 2}}$.'

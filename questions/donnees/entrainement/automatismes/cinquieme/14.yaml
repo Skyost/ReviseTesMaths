@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(21, 64)'
+  b: 'randint(15, 70)'
+text: 'Deux angles adjacents mesurent ${{a}}$° et ${{b}}$°. Combien de degrés mesure l''angle qu''ils forment ensemble ?'
+answer: '{{a + b}}'
+explanation: 'Les deux angles sont adjacents, donc leurs mesures s''additionnent : ${{a}} + {{b}} = {{a + b}}$. L''angle mesure donc ${{a + b}}$°.'

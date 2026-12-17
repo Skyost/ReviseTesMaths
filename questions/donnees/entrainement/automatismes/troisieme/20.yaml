@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+text: 'Quelle est la solution négative de l''équation $(x - {{a}})(x + {{b}}) = 0$ ?'
+answer: '{{-b}}'
+explanation: 'Un produit est nul si et seulement si l''un de ses facteurs est nul : $x - {{a}} = 0$ ou $x + {{b}} = 0$. Les solutions sont donc ${{a}}$ et $-{{b}}$. La solution négative est $-{{b}}$.'

@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: '2 * randint(15, 70)'
+text: 'Un triangle isocèle a un angle principal de ${{a}}$°. Combien de degrés mesure chacun de ses angles à la base ?'
+answer: '{{(180 - a) / 2}}'
+explanation: 'Les deux angles à la base sont égaux et la somme des trois angles vaut $180$°. Alors : $(180 - {{a}}) \div 2 = {{180 - a}} \div 2 = {{(180 - a) / 2}}$°.'

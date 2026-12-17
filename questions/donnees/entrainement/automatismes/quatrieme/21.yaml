@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(11, 99)'
+  k: 'randint(2, 4)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Calculer ${{n}} \times 10^{ -{{k}} }$.'
+answer: '{{n / 10^k}}'
+explanation: 'Multiplier par $10^{ -{{k}} }$, c''est diviser par $10^{ {{k}} }$ : on décale la virgule de ${{k}}$ rangs vers la gauche. Donc ${{n}} \times 10^{ -{{k}} } = {{n / 10^k}}$.'

@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(2, 19)'
-text: 'Parmi 20 cartes, {{n}} portent une étoile. On en tire une au hasard. Quel est le pourcentage de chances de tirer une étoile ?'
+text: 'Parmi $20$ cartes, ${{n}}$ portent une étoile. On en tire une au hasard. Quelle est la probabilité, en pourcentage, de tirer une étoile ?'
 answer: '{{5 * n}}'
-explanation: 'On rapporte la proportion à 100. $\frac{ {{n}} }{20} = \frac{ {{5 * n}} }{100}$. La probabilité est de {{5 * n}} %.'
+explanation: 'La probabilité vaut $\frac{ {{n}} }{20} = \frac{ {{5 * n}} }{100}$, soit ${{5 * n}}$ %.'

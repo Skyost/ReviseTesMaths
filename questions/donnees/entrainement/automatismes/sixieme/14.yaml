@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  b: 'choice([12, 15, 20, 25])'
+  k: 'randint(3, 8)'
+text: 'Combien de fois ${{b}}$ est-il contenu dans ${{b * k}}$ ?'
+answer: '{{k}}'
+explanation: 'On cherche le nombre qui, multiplié par ${{b}}$, donne ${{b * k}}$. Or, ${{b}} \times {{k}} = {{b * k}}$. Donc ${{b}}$ est contenu ${{k}}$ fois dans ${{b * k}}$.'

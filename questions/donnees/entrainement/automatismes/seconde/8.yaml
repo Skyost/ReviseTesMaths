@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: 'randint(2, 9)'
   b: 'randint(1, 12)'
-text: 'Quelle est la solution positive de $(x + {{a}})(x - {{b}}) = 0$ ?'
+text: 'Quelle est la solution positive de l''équation $(x + {{a}})(x - {{b}}) = 0$ ?'
 answer: '{{b}}'
-explanation: 'Un produit est nul si l’un des facteurs est nul. Les solutions sont $-{{a}}$ et ${{b}}$. On garde {{b}}.'
+explanation: 'Un produit est nul si et seulement si l''un de ses facteurs est nul : $x + {{a}} = 0$ ou $x - {{b}} = 0$. Les solutions sont donc $-{{a}}$ et ${{b}}$. La solution positive est ${{b}}$.'

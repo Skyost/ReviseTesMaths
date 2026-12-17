@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(-3, 4)'
+  b: 'randint(-3, 4)'
+  c: 'randint(-3, 4)'
+  d: 'randint(-3, 4)'
+text: 'Dans un repère orthonormé de l''espace, on donne $\overrightarrow{u}({{a}};{{b}};2)$ et $\overrightarrow{v}({{c}};{{d}};-1)$. Calculer $\overrightarrow{u} \cdot \overrightarrow{v}$.'
+answer: '{{a * c + b * d - 2}}'
+explanation: 'On a $\overrightarrow{u} \cdot \overrightarrow{v} = xx'' + yy'' + zz'' = {{a}} \times {{paren(c)}} + {{b}} \times {{paren(d)}} + 2 \times (-1) = {{a * c + b * d - 2}}$.'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(3, 12)'
+text: 'Calculer $(-{{a * b}}) \div (-{{b}})$.'
+answer: '{{a}}'
+explanation: 'Le quotient de deux nombres négatifs est positif. Or, ${{a * b}} \div {{b}} = {{a}}$. Donc $(-{{a * b}}) \div (-{{b}}) = {{a}}$.'

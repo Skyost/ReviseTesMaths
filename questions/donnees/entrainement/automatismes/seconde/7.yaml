@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   k: 'randint(2, 7)'
   n: 'randint(2, 9)'
-text: 'Trouve l’exposant $n$ dans ${{n / 10^k}} = {{n}} \times 10^n$.'
+text: 'Déterminer l''entier $n$ tel que ${{n / 10^k}} = {{n}} \times 10^n$.'
 answer: '{{-k}}'
-explanation: 'On décale la virgule de {{k}} rangs vers la droite pour obtenir {{n}}. L’exposant est donc −{{k}}.'
+explanation: 'Pour passer de ${{n}}$ à ${{n / 10^k}}$, on décale la virgule de ${{k}}$ rangs vers la gauche, c''est-à-dire qu''on divise par $10^{ {{k}} }$. Donc ${{n / 10^k}} = {{n}} \times 10^{ -{{k}} }$ et $n = -{{k}}$.'

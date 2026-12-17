@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(3, 15)'
+  k: 'randint(2, 9)'
+text: 'Quel est le coefficient de proportionnalité qui permet de passer de ${{a}}$ à ${{a * k}}$ ?'
+answer: '{{k}}'
+explanation: 'On divise la seconde valeur par la première : ${{a * k}} \div {{a}} = {{k}}$. Le coefficient vaut donc ${{k}}$.'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(3, 6)'
+  f: '[6, 24, 120, 720][n - 3]'
+text: 'Calculer ${{n}}!$.'
+answer: '{{f}}'
+explanation: 'Par définition, ${{n}}! = 1 \times 2 \times \dots \times {{n}} = {{f}}$.'

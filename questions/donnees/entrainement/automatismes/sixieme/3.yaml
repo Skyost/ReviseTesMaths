@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(12, 98)'
-text: 'Convertis {{n / 10}} m en centimètres.'
+text: 'Convertir ${{n / 10}}$ m en cm.'
 answer: '{{n * 10}}'
-explanation: 'Un mètre vaut 100 cm. On multiplie donc {{n / 10}} par 100, ce qui donne {{n * 10}} cm.'
+explanation: 'Comme $1$ m $= 100$ cm, on multiplie par $100$ : ${{n / 10}} \times 100 = {{n * 10}}$. Donc ${{n / 10}}$ m $= {{n * 10}}$ cm.'

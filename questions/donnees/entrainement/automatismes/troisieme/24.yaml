@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 5)'
+  n: 'choice([3, 4])'
+text: 'Calculer $(-{{a}})^{ {{n}} }$.'
+answer: '{{(-a)^n}}'
+explanation: 'On multiplie ${{n}}$ facteurs égaux à $-{{a}}$. Le signe est {{n == 4 ? "positif, car le nombre de facteurs négatifs est pair" : "négatif, car le nombre de facteurs négatifs est impair"}}. Donc $(-{{a}})^{ {{n}} } = {{(-a)^n}}$.'

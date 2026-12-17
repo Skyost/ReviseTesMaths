@@ -112,7 +112,7 @@ Les fonctions mathématiques de [Scriny](https://pub.dev/packages/scriny), comme
 
 ## Écrire des automatismes
 
-Les [automatismes](donnees/entrainement/automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. Ces exercices sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier numérique.
+Les [automatismes](donnees/entrainement/automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. La plupart sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier numérique. Les calculs littéraux, les fractions et les racines carrées utilisent le type `expression`.
 
 Le fichier [`grade.yaml`](donnees/entrainement/automatismes/grade.yaml) contient `listed: false`. Le dossier n’apparaît donc pas dans la liste des classes, mais l’application le télécharge avec chacune d’elles. Les identifiants de ses dossiers ne doivent pas reprendre ceux d’un chapitre.
 

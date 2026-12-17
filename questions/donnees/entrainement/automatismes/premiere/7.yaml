@@ -5,6 +5,6 @@ variables:
   a: 'randint(1, 8)'
   b: 'randint(2, 7)'
   c: 'randint(2, 6)'
-text: 'Dans un repère orthonormé, on donne $\vec u = ({{a}};{{b}})$ et $\vec v = ({{c}};-2)$. Calcule $\vec u \cdot \vec v$.'
+text: 'Dans un repère orthonormé, on donne $\overrightarrow{u}({{a}};{{b}})$ et $\overrightarrow{v}({{c}};-2)$. Calculer $\overrightarrow{u} \cdot \overrightarrow{v}$.'
 answer: '{{a * c - 2 * b}}'
-explanation: 'On additionne les produits des coordonnées correspondantes. ${{a}} \times {{c}} + {{b}} \times (-2) = {{a * c - 2 * b}}$.'
+explanation: 'Dans un repère orthonormé, $\overrightarrow{u} \cdot \overrightarrow{v} = xx'' + yy''$. Ici : ${{a}} \times {{c}} + {{b}} \times (-2) = {{a * c}} - {{2 * b}} = {{a * c - 2 * b}}$.'

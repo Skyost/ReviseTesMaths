@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(6, 40)'
+text: 'Quel est le quart de ${{4 * n}}$ ?'
+answer: '{{n}}'
+explanation: 'Prendre le quart revient à diviser par $4$, c''est-à-dire à prendre deux fois la moitié : ${{4 * n}} \div 2 = {{2 * n}}$, puis ${{2 * n}} \div 2 = {{n}}$.'

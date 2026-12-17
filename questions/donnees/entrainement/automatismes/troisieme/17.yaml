@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  k: 'randint(2, 6)'
+text: 'On agrandit une figure à l''échelle ${{k}}$. Par combien son aire est-elle multipliée ?'
+answer: '{{k * k}}'
+explanation: 'Dans un agrandissement de rapport ${{k}}$, les aires sont multipliées par ${{k}}^2 = {{k * k}}$.'

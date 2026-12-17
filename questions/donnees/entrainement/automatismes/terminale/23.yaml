@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  c: 'randint(2, 9)'
+  a: 'randint(-5, 5)'
+conditions:
+  - 'a != 0'
+text: 'Soit $f(x) = {{c}}e^{ {{a}}x }$. Calculer $f''(0)$.'
+answer: '{{c * a}}'
+explanation: 'On a $f''(x) = {{c}} \times {{a}}e^{ {{a}}x } = {{c * a}}e^{ {{a}}x }$. Donc $f''(0) = {{c * a}} \times e^0 = {{c * a}}$.'

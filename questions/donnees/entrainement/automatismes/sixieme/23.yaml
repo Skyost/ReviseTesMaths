@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  f: 'choice([[2, 3], [3, 4], [2, 5], [3, 5], [5, 6]])'
+  k: 'randint(2, 9)'
+text: 'Calculer $\frac{ {{f[0]}} }{ {{f[1]}} }$ de ${{f[1] * k}}$.'
+answer: '{{f[0] * k}}'
+explanation: 'On divise d''abord par ${{f[1]}}$ : ${{f[1] * k}} \div {{f[1]}} = {{k}}$. Puis on multiplie par ${{f[0]}}$ : ${{f[0]}} \times {{k}} = {{f[0] * k}}$.'

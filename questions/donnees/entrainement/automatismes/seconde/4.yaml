@@ -5,6 +5,6 @@ variables:
   dx: 'randint(2, 6)'
   k: 'randint(-6, 6)'
   y: 'randint(1, 8)'
-text: 'La droite passe par $A(1;{{y}})$ et $B({{dx + 1}};{{y + dx * k}})$. Quel est son coefficient directeur ?'
+text: 'Une droite passe par $A(1;{{y}})$ et $B({{dx + 1}};{{y + dx * k}})$. Quel est son coefficient directeur ?'
 answer: '{{k}}'
-explanation: 'On divise la variation des ordonnées par celle des abscisses. $\frac{ {{dx * k}} }{ {{dx}} } = {{k}}$.'
+explanation: 'Le coefficient directeur vaut $\frac{y_B - y_A}{x_B - x_A} = \frac{ {{y + dx * k}} - {{y}} }{ {{dx + 1}} - 1} = \frac{ {{dx * k}} }{ {{dx}} } = {{k}}$.'

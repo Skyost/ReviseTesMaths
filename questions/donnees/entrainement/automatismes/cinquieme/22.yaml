@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(3, 25)'
+  b: 'randint(3, 25)'
+text: 'Calculer $-{{a}} - {{b}}$.'
+answer: '{{-a - b}}'
+explanation: 'Soustraire ${{b}}$, c''est ajouter $-{{b}}$. Deux nombres négatifs ont une somme négative : $-{{a}} - {{b}} = -({{a}} + {{b}}) = {{-a - b}}$.'

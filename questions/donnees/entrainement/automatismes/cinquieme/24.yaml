@@ -1,0 +1,9 @@
+category: quick
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+text: 'Réduire ${{a}}x + {{b}}x$.'
+answer: '{{a + b}}x'
+explanation: 'On factorise par $x$ : ${{a}}x + {{b}}x = ({{a}} + {{b}})x = {{a + b}}x$.'

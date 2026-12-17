@@ -4,9 +4,6 @@ decimalOnly: true
 variables:
   n: 'randint(5, 28)'
   valeurs: 'shuffle([n - 4, n - 2, n, n + 1, n + 6])'
-text: |-
-  Quelle est la médiane de cette série ?
-
-  {{join(valeurs, " • ")}}
+text: 'Quelle est la médiane de la série ${{join(valeurs, " ; ")}}$ ?'
 answer: '{{n}}'
-explanation: 'Dans la série ordonnée ({{join(sort(valeurs), " • ")}}), la troisième valeur est {{n}}.'
+explanation: 'On range les valeurs dans l''ordre croissant : ${{join(sort(valeurs), " ; ")}}$. La série compte $5$ valeurs, donc la médiane est la troisième : ${{n}}$.'

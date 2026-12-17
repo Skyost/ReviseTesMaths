@@ -5,6 +5,6 @@ variables:
   a: 'randint(1, 6)'
   b: 'randint(2, 8)'
   d: 'randint(7, 13)'
-text: 'Complète avec le numérateur manquant. $\frac{ {{a}} }{ {{d}} } + \frac{ {{b}} }{ {{d}} } = \frac{?}{ {{d}} }$'
+text: 'Compléter : $\frac{ {{a}} }{ {{d}} } + \frac{ {{b}} }{ {{d}} } = \frac{\dots}{ {{d}} }$.'
 answer: '{{a + b}}'
-explanation: 'On garde le dénominateur {{d}} et on additionne les numérateurs. ${{a}} + {{b}} = {{a + b}}$.'
+explanation: 'Les deux fractions ont le même dénominateur. On le conserve et on additionne les numérateurs : ${{a}} + {{b}} = {{a + b}}$.'

@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([5, 10, 15, 20, 25, 30, 40])'
+text: 'Par quel nombre faut-il multiplier un prix pour le diminuer de ${{p}}$ % ?'
+answer: '{{1 - p / 100}}'
+explanation: 'Après une baisse de ${{p}}$ %, il reste $100 - {{p}} = {{100 - p}}$ % du prix, soit $\frac{ {{100 - p}} }{100} = {{1 - p / 100}}$. Le coefficient multiplicateur vaut donc ${{1 - p / 100}}$.'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  k: 'randint(1, 4)'
+  s: 'choice([-1, 1])'
+text: 'Calculer la norme du vecteur $\overrightarrow{u}({{3 * k * s}};{{4 * k}})$.'
+answer: '{{5 * k}}'
+explanation: 'On a $\|\overrightarrow{u}\| = \sqrt{ {{paren(3 * k * s)}}^2 + {{4 * k}}^2 } = \sqrt{ {{9 * k * k}} + {{16 * k * k}} } = \sqrt{ {{25 * k * k}} } = {{5 * k}}$.'

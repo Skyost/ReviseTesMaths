@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(11, 49)'
+conditions:
+  - 'a % 10 != 0'
+text: 'Quel est le double de ${{a / 10}}$ ?'
+answer: '{{a / 5}}'
+explanation: 'Le double d''un nombre s''obtient en le multipliant par $2$ : $2 \times {{a / 10}} = {{a / 5}}$.'

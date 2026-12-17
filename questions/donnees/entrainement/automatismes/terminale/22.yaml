@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 6)'
+  b: 'randint(1, 9)'
+  x: 'randint(1, 4)'
+text: 'Soit $F$ la primitive de $f(x) = {{2 * a}}x + {{b}}$ qui s''annule en $0$. Calculer $F({{x}})$.'
+answer: '{{a * x * x + b * x}}'
+explanation: 'Les primitives de $f$ sont les fonctions $x \mapsto {{a == 1 ? "" : a}}x^2 + {{b}}x + C$. Comme $F(0) = 0$, on a $C = 0$. Donc $F({{x}}) = {{a}} \times {{x * x}} + {{b}} \times {{x}} = {{a * x * x + b * x}}$.'

@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 20)'
+  b: 'randint(2, 9)'
+  c: 'randint(2, 9)'
+text: 'Calculer ${{a}} + {{b}} \times {{c}}$.'
+answer: '{{a + b * c}}'
+explanation: 'La multiplication est prioritaire sur l''addition : ${{a}} + {{b}} \times {{c}} = {{a}} + {{b * c}} = {{a + b * c}}$.'

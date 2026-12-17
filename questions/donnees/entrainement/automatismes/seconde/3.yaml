@@ -1,9 +1,14 @@
 category: quick
-type: input
-decimalOnly: true
+type: fields
 variables:
-  a: 'randint(1, 15)'
-  b: 'randint(2, 18)'
-text: 'On donne $A(2;-{{a}})$ et $B(6;{{b}})$. Quelle est l’ordonnée du milieu de $[AB]$ ?'
-answer: '{{(b - a) / 2}}'
-explanation: 'On fait la moyenne des ordonnées. $\frac{-{{a}} + {{b}}}{2} = {{(b - a) / 2}}$.'
+  a: 'randint(-6, 6)'
+  b: 'randint(-6, 6)'
+  c: 'randint(-6, 6)'
+  d: 'randint(-6, 6)'
+conditions:
+  - '(a + c) % 2 == 0'
+  - '(b + d) % 2 == 0'
+  - 'a != c'
+text: 'On donne $A({{a}};{{b}})$ et $B({{c}};{{d}})$. Donner les coordonnées du milieu $I$ de $[AB]$.'
+fields: '$I([[{{(a + c) / 2}}]];[[{{(b + d) / 2}}]])$'
+explanation: 'Les coordonnées du milieu sont les moyennes des coordonnées des extrémités : $x_I = \frac{ {{a}} + {{paren(c)}} }{2} = {{(a + c) / 2}}$ et $y_I = \frac{ {{b}} + {{paren(d)}} }{2} = {{(b + d) / 2}}$. Donc $I({{(a + c) / 2}};{{(b + d) / 2}})$.'

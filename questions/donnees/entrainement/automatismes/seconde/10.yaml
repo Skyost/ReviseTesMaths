@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(1, 4)'
+text: 'Calculer $2^{ -{{n}} }$. Donner le résultat sous forme décimale.'
+answer: '{{1 / 2^n}}'
+explanation: 'Par définition, $2^{ -{{n}} } = \frac{1}{2^{ {{n}} }} = \frac{1}{ {{2^n}} } = {{1 / 2^n}}$.'

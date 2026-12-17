@@ -1,0 +1,9 @@
+category: quick
+type: expression
+form: developed
+variables:
+  k: 'randint(2, 9)'
+  a: 'randint(1, 9)'
+text: 'Développer ${{k}}(x - {{a}})$.'
+answer: '{{k}}x-{{k * a}}'
+explanation: 'On distribue le facteur ${{k}}$ : ${{k}}(x - {{a}}) = {{k}} \times x - {{k}} \times {{a}} = {{k}}x - {{k * a}}$.'

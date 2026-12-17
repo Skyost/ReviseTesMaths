@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  t: 'choice([4, 5, 8, 10, 20, 25])'
+  r: 'randint(1, t - 1)'
+text: 'Une urne contient ${{r}}$ boules rouges et ${{t - r}}$ boules vertes. On tire une boule au hasard. Quelle est la probabilité de tirer une boule rouge ? Donner le résultat sous forme décimale.'
+answer: '{{r / t}}'
+explanation: 'Il y a ${{t}}$ boules, et chacune a la même chance d''être tirée. Donc la probabilité vaut $\frac{ {{r}} }{ {{t}} } = {{r / t}}$.'

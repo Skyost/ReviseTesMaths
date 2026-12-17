@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(4, 16)'
+  k: 'choice([15, 25, 35, 45])'
+text: 'Quelle est l''image de ${{a}}$ par le coefficient de proportionnalité ${{k / 10}}$ ?'
+answer: '{{a * k / 10}}'
+explanation: 'On multiplie par le coefficient : ${{a}} \times {{k / 10}} = {{a * k / 10}}$.'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 12)'
+  x: 'randint(1, 4)'
+text: 'Soit $f(x) = x^3 - {{a}}x$. Calculer $f''({{x}})$.'
+answer: '{{3 * x * x - a}}'
+explanation: 'On a $f''(x) = 3x^2 - {{a}}$. Donc $f''({{x}}) = 3 \times {{x * x}} - {{a}} = {{3 * x * x - a}}$.'

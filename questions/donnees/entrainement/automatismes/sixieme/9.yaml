@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(23, 68)'
+  b: 'randint(19, 49)'
+conditions:
+  - 'a % 10 + b % 10 >= 10'
+text: 'Calculer ${{a}} + {{b}}$.'
+answer: '{{a + b}}'
+explanation: 'On ajoute d''abord les dizaines, puis les unités : ${{a}} + {{b - b % 10}} = {{a + b - b % 10}}$, puis ${{a + b - b % 10}} + {{b % 10}} = {{a + b}}$.'

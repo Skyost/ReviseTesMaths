@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 6)'
+  c: 'randint(2, 5)'
+text: 'Quel est le volume, en cm³, d''un pavé droit de dimensions ${{a}}$ cm, ${{b}}$ cm et ${{c}}$ cm ?'
+answer: '{{a * b * c}}'
+explanation: 'Le volume d''un pavé droit est le produit de ses trois dimensions : ${{a}} \times {{b}} \times {{c}} = {{a * b * c}}$. Il vaut donc ${{a * b * c}}$ cm³.'

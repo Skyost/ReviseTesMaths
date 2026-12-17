@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(3, 20)'
-text: 'Calcule $\sqrt{ {{n * n}} }$.'
+text: 'Calculer $\sqrt{ {{n * n}} }$.'
 answer: '{{n}}'
-explanation: 'On cherche le nombre positif dont le carré vaut {{n * n}}. Or ${{n}}^2 = {{n * n}}$.'
+explanation: 'On cherche le nombre positif dont le carré vaut ${{n * n}}$. Or, ${{n}}^2 = {{n * n}}$. Donc $\sqrt{ {{n * n}} } = {{n}}$.'

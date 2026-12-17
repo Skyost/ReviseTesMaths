@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(4, 10)'
+text: 'Calculer $2^{ {{n}} }$.'
+answer: '{{2^n}}'
+explanation: 'On multiplie ${{n}}$ fois le nombre $2$ par lui-même : $2^{ {{n}} } = {{2^n}}$.'

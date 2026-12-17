@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  m: 'randint(8, 15)'
+  d: 'randint(1, 4)'
+  g: 'randint(1, 3)'
+text: 'Calculer la moyenne de ${{m - d}}$ ; ${{m + d + g}}$ et ${{m - g}}$.'
+answer: '{{m}}'
+explanation: 'On divise la somme des valeurs par leur nombre : $\frac{ {{m - d}} + {{m + d + g}} + {{m - g}} }{3} = \frac{ {{3 * m}} }{3} = {{m}}$.'

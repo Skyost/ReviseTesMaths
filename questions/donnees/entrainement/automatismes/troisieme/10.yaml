@@ -1,0 +1,9 @@
+category: quick
+type: expression
+form: factored
+variables:
+  k: 'randint(2, 9)'
+  a: 'randint(2, 9)'
+text: 'Factoriser ${{k}}x - {{k * a}}$.'
+answer: '{{k}}(x-{{a}})'
+explanation: 'On a ${{k * a}} = {{k}} \times {{a}}$. Le facteur commun est donc ${{k}}$ : ${{k}}x - {{k * a}} = {{k}}(x - {{a}})$.'

@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   n: 'randint(3, 20)'
   p: 'randint(1, 5)'
-text: 'Un prix passe de {{10 * n}} € à {{n * (10 + p)}} €. Quel est le pourcentage d’augmentation ?'
+text: 'Un prix passe de ${{10 * n}}$ € à ${{n * (10 + p)}}$ €. Quel est le pourcentage d''augmentation ?'
 answer: '{{10 * p}}'
-explanation: 'On divise la hausse par le prix initial. $\frac{ {{n * p}} }{ {{10 * n}} } \times 100 = {{10 * p}}$.'
+explanation: 'La hausse vaut ${{n * (10 + p)}} - {{10 * n}} = {{n * p}}$ €. On la rapporte au prix initial : $\frac{ {{n * p}} }{ {{10 * n}} } = {{p / 10}} = \frac{ {{10 * p}} }{100}$. Le prix a donc augmenté de ${{10 * p}}$ %.'

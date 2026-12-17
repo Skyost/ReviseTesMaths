@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   n: 'randint(5, 16)'
   d: 'randint(1, 4)'
-text: 'Quelle est la moyenne de {{n + d}}, {{n - d}} et {{n}} ?'
+text: 'Calculer la moyenne de ${{n + d}}$ ; ${{n - d}}$ et ${{n}}$.'
 answer: '{{n}}'
-explanation: 'On divise la somme par trois. $\frac{ {{n + d}} + {{n - d}} + {{n}} }{3} = {{n}}$.'
+explanation: 'On divise la somme des valeurs par leur nombre : $\frac{ {{n + d}} + {{n - d}} + {{n}} }{3} = \frac{ {{3 * n}} }{3} = {{n}}$.'

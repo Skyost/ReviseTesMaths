@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(15, 60)'
+  b: 'randint(4, 14)'
+text: 'Calculer $-{{a}} + {{b}}$.'
+answer: '{{b - a}}'
+explanation: 'Les deux nombres sont de signes contraires. On soustrait leurs distances à zéro, ${{a}} - {{b}} = {{a - b}}$, et on garde le signe de celui qui en est le plus éloigné. Donc $-{{a}} + {{b}} = {{b - a}}$.'

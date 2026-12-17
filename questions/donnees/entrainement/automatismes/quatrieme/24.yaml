@@ -1,0 +1,12 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  x: 'randint(-6, 6)'
+  b: 'randint(1, 9)'
+conditions:
+  - 'x != 0'
+text: 'Calculer ${{a}}x - {{b}}$ pour $x = {{x}}$.'
+answer: '{{a * x - b}}'
+explanation: 'On remplace $x$ par ${{x}}$ : ${{a}} \times {{paren(x)}} - {{b}} = {{a * x}} - {{b}} = {{a * x - b}}$.'

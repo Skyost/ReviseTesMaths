@@ -1,0 +1,12 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 6)'
+  x: 'randint(-6, 6)'
+  b: 'randint(-9, 9)'
+conditions:
+  - 'x != 0'
+text: 'Résoudre l''équation $-{{a}}x{{b < 0 ? "-" : "+"}}{{abs(b)}} = {{b - a * x}}$.'
+answer: '{{x}}'
+explanation: 'On isole $x$ : $-{{a}}x = {{b - a * x}} - {{paren(b)}} = {{-a * x}}$, donc $x = \frac{ {{-a * x}} }{-{{a}}} = {{x}}$.'

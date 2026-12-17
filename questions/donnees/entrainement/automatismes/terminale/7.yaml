@@ -5,6 +5,6 @@ variables:
   a: 'randint(2, 7)'
   b: 'randint(1, 12)'
   t: 'randint(2, 9)'
-text: 'Une droite de l’espace vérifie $x = 1 + t$, $y = 2t$ et $z = {{b}} - {{a}}t$. Quelle est la cote du point d’abscisse {{t + 1}} ?'
+text: 'Une droite de l''espace a pour représentation paramétrique $x = 1 + t$, $y = 2t$ et $z = {{b}} - {{a}}t$, avec $t \in \mathbb{R}$. Quelle est la cote du point de cette droite d''abscisse ${{t + 1}}$ ?'
 answer: '{{b - a * t}}'
-explanation: 'L’abscisse donne $t = {{t}}$. On remplace dans la troisième équation. $z = {{b}} - {{a}} \times {{t}} = {{b - a * t}}$.'
+explanation: 'L''abscisse vaut ${{t + 1}}$, donc $1 + t = {{t + 1}}$, soit $t = {{t}}$. Alors $z = {{b}} - {{a}} \times {{t}} = {{b - a * t}}$.'

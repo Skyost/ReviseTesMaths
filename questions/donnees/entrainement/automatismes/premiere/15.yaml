@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  t: 'choice([20, 25, 40, 50])'
+  a: 'randint(1, t - 1)'
+text: 'Dans un tableau croisé, une ligne a pour total ${{t}}$ et l''une de ses cases contient l''effectif ${{a}}$. Quelle est la fréquence conditionnelle correspondante ? Donner le résultat sous forme décimale.'
+answer: '{{a / t}}'
+explanation: 'On divise l''effectif par le total de la ligne : $\frac{ {{a}} }{ {{t}} } = {{a / t}}$.'

@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   k: 'randint(2, 9)'
   c: 'randint(3, 12)'
-text: 'Sur une carte, 1 cm représente {{k}} km. Quelle distance réelle en km représentent {{c}} cm ?'
+text: 'Sur une carte, $1$ cm représente ${{k}}$ km. Quelle distance réelle, en km, représentent ${{c}}$ cm ?'
 answer: '{{c * k}}'
-explanation: 'Chaque centimètre représente {{k}} km. ${{c}} \times {{k}} = {{c * k}}$.'
+explanation: 'La distance réelle est proportionnelle à la distance sur la carte : ${{c}} \times {{k}} = {{c * k}}$. Les ${{c}}$ cm représentent donc ${{c * k}}$ km.'

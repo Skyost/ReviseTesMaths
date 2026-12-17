@@ -1,0 +1,8 @@
+category: quick
+type: expression
+variables:
+  f: 'choice([[3, 4], [2, 3], [3, 5], [4, 5], [5, 6], [2, 7], [5, 8], [3, 7]])'
+  k: 'randint(2, 6)'
+text: 'Simplifier au maximum la fraction $\frac{ {{f[0] * k}} }{ {{f[1] * k}} }$.'
+answer: '{{f[0]}}/{{f[1]}}'
+explanation: 'Le numérateur et le dénominateur sont tous deux multiples de ${{k}}$ : $\frac{ {{f[0] * k}} }{ {{f[1] * k}} } = \frac{ {{f[0]}} \times {{k}} }{ {{f[1]}} \times {{k}} } = \frac{ {{f[0]}} }{ {{f[1]}} }$. Cette fraction est irréductible.'

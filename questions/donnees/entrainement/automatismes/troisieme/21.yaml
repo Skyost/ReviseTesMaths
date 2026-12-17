@@ -1,0 +1,11 @@
+category: quick
+type: expression
+form: developed
+variables:
+  a: 'randint(4, 12)'
+  b: 'randint(1, 9)'
+conditions:
+  - 'a - b >= 2'
+text: 'Réduire ${{a}}x^2 - {{b}}x^2$.'
+answer: '{{a - b}}x^2'
+explanation: 'On factorise par $x^2$ : ${{a}}x^2 - {{b}}x^2 = ({{a}} - {{b}})x^2 = {{a - b}}x^2$.'

@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: 'randint(3, 9)'
   b: 'randint(4, 12)'
-text: 'On répartit {{a * b}} cartes à parts égales entre {{a}} joueurs. Combien de cartes chacun reçoit-il ?'
+text: 'On partage ${{a * b}}$ cartes à parts égales entre ${{a}}$ joueurs. Combien de cartes chaque joueur reçoit-il ?'
 answer: '{{b}}'
-explanation: 'On cherche le facteur manquant. ${{a}} \times {{b}} = {{a * b}}$. Chaque joueur reçoit {{b}} cartes.'
+explanation: 'On calcule ${{a * b}} \div {{a}}$. Or, ${{a}} \times {{b}} = {{a * b}}$. Chaque joueur reçoit donc ${{b}}$ cartes.'

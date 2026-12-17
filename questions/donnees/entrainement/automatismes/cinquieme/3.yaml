@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: '5 * randint(5, 14)'
   b: '5 * randint(7, 17)'
-text: 'Dans un triangle, deux angles mesurent {{a}}° et {{b}}°. Combien de degrés mesure le troisième ?'
+text: 'Dans un triangle, deux angles mesurent ${{a}}$° et ${{b}}$°. Combien de degrés mesure le troisième angle ?'
 answer: '{{180 - a - b}}'
-explanation: 'La somme des angles vaut 180°. On calcule $180 - {{a}} - {{b}} = {{180 - a - b}}$.'
+explanation: 'La somme des angles d''un triangle vaut $180$° : $180 - {{a}} - {{b}} = {{180 - a - b}}$. Le troisième angle mesure donc ${{180 - a - b}}$°.'

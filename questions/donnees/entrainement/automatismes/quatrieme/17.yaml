@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  d: 'randint(12, 95)'
+text: 'Combien de minutes faut-il pour parcourir ${{d}}$ km à $60$ km/h ?'
+answer: '{{d}}'
+explanation: 'À $60$ km/h, on parcourt $60$ km en $60$ minutes, soit $1$ km par minute. Il faut donc ${{d}}$ minutes.'

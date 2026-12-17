@@ -5,6 +5,6 @@ variables:
   n: '5 * randint(4, 12)'
   a: 'randint(4, 9)'
   b: 'randint(3, 10)'
-text: 'Dans un groupe de {{n}} élèves, {{a}} jouent au tennis, {{b}} au handball et 2 aux deux sports. Combien pratiquent au moins un de ces sports ?'
+text: 'Dans un groupe de ${{n}}$ élèves, ${{a}}$ jouent au tennis, ${{b}}$ au handball et $2$ pratiquent les deux sports. Combien d''élèves pratiquent au moins un de ces deux sports ?'
 answer: '{{a + b - 2}}'
-explanation: 'Les deux élèves qui pratiquent les deux sports ont été comptés deux fois. ${{a}} + {{b}} - 2 = {{a + b - 2}}$.'
+explanation: 'En additionnant ${{a}}$ et ${{b}}$, on compte deux fois les $2$ élèves qui pratiquent les deux sports. Il y en a donc ${{a}} + {{b}} - 2 = {{a + b - 2}}$.'

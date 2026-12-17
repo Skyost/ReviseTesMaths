@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: 'randint(1, 7)'
   b: 'randint(2, 6)'
-text: 'Calcule $\int_0^{ {{b}} } {{2 * a}}x\,dx$.'
+text: 'Calculer $\int_0^{ {{b}} } {{2 * a}}x \, dx$.'
 answer: '{{a * b * b}}'
-explanation: 'Une primitive est $F(x) = {{a == 1 ? "" : a}}x^2$. Donc $F({{b}}) - F(0) = {{a}} \times {{b}}^2 = {{a * b * b}}$.'
+explanation: 'Une primitive de $x \mapsto {{2 * a}}x$ est $F(x) = {{a == 1 ? "" : a}}x^2$. Alors $\int_0^{ {{b}} } {{2 * a}}x \, dx = F({{b}}) - F(0) = {{a}} \times {{b}}^2 = {{a * b * b}}$.'

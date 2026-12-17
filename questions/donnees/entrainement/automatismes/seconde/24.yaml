@@ -1,0 +1,13 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(-9, 9)'
+  b: 'randint(-9, 9)'
+  x: 'randint(-5, 5)'
+conditions:
+  - 'a != 0'
+  - 'x != 0'
+text: 'Soit $f(x) = {{a}}x{{b < 0 ? "-" : "+"}}{{abs(b)}}$. Calculer $f({{x}})$.'
+answer: '{{a * x + b}}'
+explanation: 'On remplace $x$ par ${{x}}$ : $f({{x}}) = {{a}} \times {{paren(x)}} + {{paren(b)}} = {{a * x}} + {{paren(b)}} = {{a * x + b}}$.'

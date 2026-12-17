@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(1, 5)'
+text: 'La variable aléatoire $X$ suit la loi binomiale de paramètres $n = {{n}}$ et $p = 0{,}5$. Calculer $P(X = 0)$.'
+answer: '{{0.5^n}}'
+explanation: 'On a $P(X = 0) = (1 - p)^n = 0{,}5^{ {{n}} } = {{0.5^n}}$.'

@@ -1,0 +1,8 @@
+category: quick
+type: expression
+form: developed
+variables:
+  a: 'randint(1, 9)'
+text: 'Développer $(x + {{a}})^2$.'
+answer: 'x^2+{{2 * a}}x+{{a * a}}'
+explanation: 'On utilise l''identité remarquable $(a + b)^2 = a^2 + 2ab + b^2$ : $(x + {{a}})^2 = x^2 + 2 \times x \times {{a}} + {{a}}^2 = x^2 + {{2 * a}}x + {{a * a}}$.'

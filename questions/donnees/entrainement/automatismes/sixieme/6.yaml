@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(1, 19) * 10 + randint(1, 9)'
-text: 'Écris {{n}} dixièmes sous forme décimale.'
+text: 'Donner l''écriture décimale de ${{n}}$ dixièmes.'
 answer: '{{n / 10}}'
-explanation: 'Dix dixièmes font une unité. On divise {{n}} par 10 et on obtient {{n / 10}}.'
+explanation: 'Dix dixièmes font une unité. On divise donc ${{n}}$ par $10$ : ${{n}}$ dixièmes $= {{n / 10}}$.'

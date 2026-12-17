@@ -1,0 +1,8 @@
+category: quick
+type: expression
+variables:
+  a: 'randint(2, 6)'
+  b: 'choice([2, 3, 5])'
+text: 'Simplifier $\sqrt{ {{a * a * b}} }$.'
+answer: '{{a}}√{{b}}'
+explanation: 'On a ${{a * a * b}} = {{a * a}} \times {{b}}$, donc $\sqrt{ {{a * a * b}} } = \sqrt{ {{a * a}} } \times \sqrt{ {{b}} } = {{a}}\sqrt{ {{b}} }$.'

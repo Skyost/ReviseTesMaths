@@ -1,0 +1,8 @@
+category: quick
+type: expression
+form: factored
+variables:
+  a: 'randint(2, 9)'
+text: 'Factoriser $x^2 + {{a}}x$.'
+answer: 'x(x+{{a}})'
+explanation: 'Le facteur commun aux deux termes est $x$ : $x^2 + {{a}}x = x \times x + {{a}} \times x = x(x + {{a}})$.'

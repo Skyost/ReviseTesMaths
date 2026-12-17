@@ -4,7 +4,9 @@ decimalOnly: true
 variables:
   a: 'randint(2, 8)'
   b: 'randint(2, 12)'
-  x: 'randint(2, 9)'
-text: 'Résous ${{a}}x + {{b}} = {{a * x + b}}$.'
+  x: 'randint(-9, 9)'
+conditions:
+  - 'x != 0'
+text: 'Résoudre l''équation ${{a}}x + {{b}} = {{a * x + b}}$.'
 answer: '{{x}}'
-explanation: 'On soustrait {{b}}, puis on divise par {{a}}. $x = {{a * x}} \div {{a}} = {{x}}$.'
+explanation: 'On soustrait ${{b}}$ aux deux membres : ${{a}}x = {{a * x}}$. Puis on divise par ${{a}}$ : $x = \frac{ {{a * x}} }{ {{a}} } = {{x}}$. La solution est donc ${{x}}$.'

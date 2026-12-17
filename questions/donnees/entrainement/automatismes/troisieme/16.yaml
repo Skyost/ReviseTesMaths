@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  b: 'randint(6, 12)'
+  q: 'randint(4, 15)'
+  r: 'randint(1, b - 1)'
+text: 'Quel est le reste de la division euclidienne de ${{b * q + r}}$ par ${{b}}$ ?'
+answer: '{{r}}'
+explanation: 'On a ${{b * q + r}} = {{b}} \times {{q}} + {{r}}$, avec ${{r}} < {{b}}$. Le reste vaut donc ${{r}}$.'

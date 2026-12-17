@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: 'randint(1, 12)'
   x: 'randint(2, 9)'
-text: 'Soit $f(x) = x^2 - {{a}}$. Calcule $f(-{{x}})$.'
+text: 'Soit $f(x) = x^2 - {{a}}$. Calculer $f(-{{x}})$.'
 answer: '{{x * x - a}}'
-explanation: 'On élève le nombre négatif au carré. $(-{{x}})^2 - {{a}} = {{x * x}} - {{a}} = {{x * x - a}}$.'
+explanation: 'On remplace $x$ par $-{{x}}$ : $f(-{{x}}) = (-{{x}})^2 - {{a}} = {{x * x}} - {{a}} = {{x * x - a}}$. Attention : le carré d''un nombre négatif est positif.'

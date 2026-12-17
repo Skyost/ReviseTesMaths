@@ -1,0 +1,13 @@
+category: quick
+type: order
+variables:
+  a: 'randint(2, 9)'
+text: 'Ranger les nombres suivants dans l''ordre croissant.'
+items:
+  - '$-{{a}}$'
+  - '$-\frac{1}{ {{a}} }$'
+  - '$\frac{1}{ {{a}} }$'
+  - '$\sqrt{ {{a}} }$'
+  - '${{a}}$'
+separator: '$<$'
+explanation: 'Les nombres négatifs sont plus petits que les positifs, et $-{{a}} < -1 < -\frac{1}{ {{a}} }$. Ensuite, $\frac{1}{ {{a}} } < 1 < \sqrt{ {{a}} } < {{a}}$, car ${{a}} > 1$.'

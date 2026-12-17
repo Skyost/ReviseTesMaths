@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 15)'
+text: 'Résoudre l''équation $x^2 = {{a * a}}$. Donner la solution positive.'
+answer: '{{a}}'
+explanation: 'L''équation $x^2 = {{a * a}}$ a deux solutions : $\sqrt{ {{a * a}} } = {{a}}$ et $-{{a}}$. La solution positive est donc ${{a}}$.'

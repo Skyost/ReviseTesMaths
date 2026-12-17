@@ -5,6 +5,6 @@ variables:
   a: 'randint(2, 8)'
   b: 'randint(1, 15)'
   x: 'randint(2, 9)'
-text: 'On pose $f(x) = {{a}}x - {{b}}$. Quelle est l’image de {{x}} par $f$ ?'
+text: 'Soit $f(x) = {{a}}x - {{b}}$. Calculer l''image de ${{x}}$ par $f$.'
 answer: '{{a * x - b}}'
-explanation: 'On remplace $x$ par {{x}}. $f({{x}}) = {{a}} \times {{x}} - {{b}} = {{a * x - b}}$.'
+explanation: 'On remplace $x$ par ${{x}}$ : $f({{x}}) = {{a}} \times {{x}} - {{b}} = {{a * x}} - {{b}} = {{a * x - b}}$.'

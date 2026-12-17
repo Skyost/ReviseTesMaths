@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   n: 'randint(7, 14)'
   d: 'randint(1, 3)'
-text: 'Une note de {{n + d}} a un coefficient 2 et une note de {{n - 2 * d}} a un coefficient 1. Quelle est la moyenne pondérée ?'
+text: 'Une note de ${{n + d}}$ a pour coefficient $2$ et une note de ${{n - 2 * d}}$ a pour coefficient $1$. Calculer la moyenne pondérée.'
 answer: '{{n}}'
-explanation: 'On divise par la somme des coefficients. $\frac{2 \times {{n + d}} + {{n - 2 * d}}}{3} = {{n}}$.'
+explanation: 'On divise la somme des notes pondérées par la somme des coefficients : $\frac{2 \times {{n + d}} + {{n - 2 * d}} }{3} = \frac{ {{3 * n}} }{3} = {{n}}$.'

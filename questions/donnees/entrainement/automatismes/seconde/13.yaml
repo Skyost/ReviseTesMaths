@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 12)'
+text: 'Soit $g(x) = x^2$. Quelle est l''image de $-{{a}}$ par $g$ ?'
+answer: '{{a * a}}'
+explanation: 'On a $g(-{{a}}) = (-{{a}})^2 = {{a * a}}$. Le carré d''un nombre négatif est positif.'

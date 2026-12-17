@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  d: 'randint(7, 31)'
+text: 'Quel est le rayon, en cm, d''un cercle de diamètre ${{d}}$ cm ?'
+answer: '{{d / 2}}'
+explanation: 'Le rayon est la moitié du diamètre : ${{d}} \div 2 = {{d / 2}}$. Le rayon mesure donc ${{d / 2}}$ cm.'

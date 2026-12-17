@@ -1,0 +1,11 @@
+category: quick
+type: expression
+variables:
+  d: 'choice([5, 7, 11, 13])'
+  a: 'randint(1, d - 1)'
+  b: 'randint(1, d - 1)'
+conditions:
+  - 'a != b'
+text: 'Calculer $\frac{ {{a}} }{ {{d}} } - \frac{ {{b}} }{ {{d}} }$.'
+answer: '{{a - b}}/{{d}}'
+explanation: 'Les fractions ont le même dénominateur. On le conserve et on soustrait les numérateurs : $\frac{ {{a}} - {{b}} }{ {{d}} } = \frac{ {{a - b}} }{ {{d}} }$.'

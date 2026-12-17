@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(101, 999)'
+conditions:
+  - 'n % 100 != 50'
+  - 'n % 10 != 0'
+text: 'Arrondir ${{n / 100}}$ à l''unité.'
+answer: '{{round(n / 100)}}'
+explanation: 'Le nombre ${{n / 100}}$ est compris entre ${{floor(n / 100)}}$ et ${{floor(n / 100) + 1}}$. Son chiffre des dixièmes est ${{floor(n / 10) % 10}}$. L''arrondi à l''unité est donc ${{round(n / 100)}}$.'

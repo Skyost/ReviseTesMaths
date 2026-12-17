@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(2, 9)'
+text: 'Combien de cm² y a-t-il dans ${{n}}$ dm² ?'
+answer: '{{100 * n}}'
+explanation: 'Un carré de $1$ dm de côté est un carré de $10$ cm de côté. Donc $1$ dm² $= 10 \times 10 = 100$ cm², et ${{n}}$ dm² $= {{100 * n}}$ cm².'

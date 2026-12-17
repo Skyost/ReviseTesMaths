@@ -5,6 +5,6 @@ variables:
   a: 'randint(2, 6)'
   q: 'randint(2, 3)'
   n: 'randint(2, 4)'
-text: 'La suite géométrique $(v_n)$ vérifie $v_0 = {{a}}$ et a pour raison {{q}}. Calcule $v_{ {{n}} }$.'
+text: 'La suite géométrique $(v_n)$ a pour premier terme $v_0 = {{a}}$ et pour raison ${{q}}$. Calculer $v_{ {{n}} }$.'
 answer: '{{a * q^n}}'
-explanation: 'On multiplie {{n}} fois par la raison. $v_{ {{n}} } = {{a}} \times {{q}}^{ {{n}} } = {{a * q^n}}$.'
+explanation: 'On a $v_n = v_0 \times q^n$. Donc $v_{ {{n}} } = {{a}} \times {{q}}^{ {{n}} } = {{a}} \times {{q^n}} = {{a * q^n}}$.'

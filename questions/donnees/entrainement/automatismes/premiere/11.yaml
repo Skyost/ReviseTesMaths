@@ -1,0 +1,9 @@
+category: quick
+type: expression
+form: factored
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+text: 'Factoriser ${{a}}x^2 - {{a * b}}x$.'
+answer: '{{a}}x(x-{{b}})'
+explanation: 'Le facteur commun est ${{a}}x$ : ${{a}}x^2 - {{a * b}}x = {{a}}x \times x - {{a}}x \times {{b}} = {{a}}x(x - {{b}})$.'

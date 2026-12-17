@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(1, 9)'
+  x: 'randint(2, 6)'
+text: 'Soit $g(x) = -{{a}}x + {{b}}$. Calculer $g({{x}})$.'
+answer: '{{b - a * x}}'
+explanation: 'On remplace $x$ par ${{x}}$ : $g({{x}}) = -{{a}} \times {{x}} + {{b}} = -{{a * x}} + {{b}} = {{b - a * x}}$.'

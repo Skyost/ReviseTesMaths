@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  l: 'choice([1, 1.5, 2, 2.5, 3])'
+text: 'Une bouteille de ${{l}}$ L remplit des verres de $25$ cL. Combien de verres remplit-elle ?'
+answer: '{{4 * l}}'
+explanation: 'On a ${{l}}$ L $= {{100 * l}}$ cL. Or, ${{100 * l}} \div 25 = {{4 * l}}$. La bouteille remplit donc ${{4 * l}}$ verres.'

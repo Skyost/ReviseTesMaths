@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(12, 19)'
+  b: 'randint(3, 9)'
+text: 'Calculer ${{a}} \times {{b}}$.'
+answer: '{{a * b}}'
+explanation: 'On décompose ${{a}}$ en $10 + {{a - 10}}$ : ${{a}} \times {{b}} = 10 \times {{b}} + {{a - 10}} \times {{b}} = {{10 * b}} + {{(a - 10) * b}} = {{a * b}}$.'

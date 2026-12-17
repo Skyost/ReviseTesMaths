@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(12, 89)'
-text: 'Combien faut-il ajouter à {{n}} pour obtenir 100 ?'
+text: 'Combien faut-il ajouter à ${{n}}$ pour obtenir $100$ ?'
 answer: '{{100 - n}}'
-explanation: 'On calcule $100 - {{n}} = {{100 - n}}$.'
+explanation: 'On cherche le complément de ${{n}}$ à $100$ : $100 - {{n}} = {{100 - n}}$. Il faut donc ajouter ${{100 - n}}$.'

@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(6, 15)'
+  c: 'randint(1, 5)'
+text: 'Calculer ${{a}} \times ({{b}} - {{c}})$.'
+answer: '{{a * (b - c)}}'
+explanation: 'On effectue d''abord le calcul entre parenthèses : ${{a}} \times ({{b}} - {{c}}) = {{a}} \times {{b - c}} = {{a * (b - c)}}$.'

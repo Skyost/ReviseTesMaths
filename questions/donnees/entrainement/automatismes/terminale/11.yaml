@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(-6, 9)'
+conditions:
+  - 'a != 0'
+  - 'a != 1'
+text: 'Soit $f(x) = e^{ {{a}}x }$. Calculer $f''(0)$.'
+answer: '{{a}}'
+explanation: 'On a $f''(x) = {{a}}e^{ {{a}}x }$. Donc $f''(0) = {{a}} \times e^0 = {{a}}$.'

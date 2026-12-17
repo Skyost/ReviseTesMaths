@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+text: 'Combien d''entiers relatifs appartiennent à l''intervalle $[-{{a}};{{b}}]$ ?'
+answer: '{{a + b + 1}}'
+explanation: 'Il y a ${{a}}$ entiers négatifs non nuls, puis $0$, puis ${{b}}$ entiers positifs non nuls. Au total : ${{a}} + 1 + {{b}} = {{a + b + 1}}$.'

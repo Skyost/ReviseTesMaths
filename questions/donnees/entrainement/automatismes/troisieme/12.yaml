@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  x: 'randint(-9, 9)'
+conditions:
+  - 'x != 0'
+text: 'Soit $f(x) = {{a}}x$. Déterminer l''antécédent de ${{a * x}}$ par $f$.'
+answer: '{{x}}'
+explanation: 'On résout ${{a}}x = {{a * x}}$, donc $x = \frac{ {{a * x}} }{ {{a}} } = {{x}}$. L''antécédent de ${{a * x}}$ est donc ${{x}}$.'

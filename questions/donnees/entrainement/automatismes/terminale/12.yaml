@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+text: 'Calculer $\int_0^{ {{b}} } {{a}} \, dx$.'
+answer: '{{a * b}}'
+explanation: 'Une primitive de la constante ${{a}}$ est $x \mapsto {{a}}x$. Alors $\int_0^{ {{b}} } {{a}} \, dx = {{a}} \times {{b}} - 0 = {{a * b}}$.'

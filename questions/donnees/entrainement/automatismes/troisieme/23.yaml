@@ -1,0 +1,8 @@
+category: quick
+type: expression
+variables:
+  f: 'choice([[1, 2], [1, 3], [2, 3], [3, 4], [2, 5], [3, 5], [5, 6]])'
+  k: 'randint(2, 5)'
+text: 'Un sac contient ${{f[1] * k}}$ jetons, dont ${{f[0] * k}}$ sont rouges. On tire un jeton au hasard. Quelle est la probabilité de tirer un jeton rouge ? Donner le résultat sous forme de fraction irréductible.'
+answer: '{{f[0]}}/{{f[1]}}'
+explanation: 'Chaque jeton a la même chance d''être tiré. La probabilité vaut donc $\frac{ {{f[0] * k}} }{ {{f[1] * k}} } = \frac{ {{f[0]}} }{ {{f[1]}} }$.'

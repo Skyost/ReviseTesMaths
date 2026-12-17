@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   m: 'randint(2, 8)'
   h: 'randint(3, 12)'
-text: 'Un triangle a une base de {{2 * m}} cm et une hauteur associée de {{h}} cm. Quelle est son aire en cm² ?'
+text: 'Un triangle a une base de ${{2 * m}}$ cm et une hauteur associée de ${{h}}$ cm. Quelle est son aire, en cm² ?'
 answer: '{{m * h}}'
-explanation: 'On divise par deux le produit de la base par la hauteur. $\frac{ {{2 * m}} \times {{h}} }{2} = {{m * h}}$.'
+explanation: 'L''aire d''un triangle est égale à $\frac{\text{base} \times \text{hauteur}}{2}$. Ici : $\frac{ {{2 * m}} \times {{h}} }{2} = {{m * h}}$. L''aire vaut donc ${{m * h}}$ cm².'

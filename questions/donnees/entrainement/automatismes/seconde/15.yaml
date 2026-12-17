@@ -1,0 +1,8 @@
+category: quick
+type: expression
+variables:
+  a: 'randint(2, 5)'
+  b: 'choice([2, 3, 5, 6, 7])'
+text: 'Écrire $\sqrt{ {{a * a * b}} }$ sous la forme $a\sqrt{b}$, avec $b$ entier le plus petit possible.'
+answer: '{{a}}√{{b}}'
+explanation: 'On fait apparaître un carré : ${{a * a * b}} = {{a * a}} \times {{b}}$. Donc $\sqrt{ {{a * a * b}} } = \sqrt{ {{a * a}} } \times \sqrt{ {{b}} } = {{a}}\sqrt{ {{b}} }$.'
