@@ -59,11 +59,32 @@ http.Response _fluency() => _bundle(
 );
 
 /// The mental calculation exercises, downloaded with every grade.
-http.Response _mentalCalculation() => _bundle(
-  const Grade(id: kMentalCalculationGradeId, name: 'Calcul mental', short: 'Calcul', chapters: []),
-  'Additions',
-  chapterId: 'plus',
-);
+http.Response _mentalCalculation({int divisionVersion = 4}) {
+  const chapters = {'plus': 'Additions', 'minus': 'Soustractions', 'multiply': 'Multiplications', 'divide': 'Divisions'};
+  return http.Response.bytes(
+    utf8.encode(
+      jsonEncode({
+        'id': kMentalCalculationGradeId,
+        'name': 'Calcul mental',
+        'short': 'Calcul',
+        'chapters': [for (String id in chapters.keys) '/$kMentalCalculationGradeId/$id'],
+        'content': [
+          for (final entry in chapters.entries)
+            {
+              'id': entry.key,
+              'name': entry.value,
+              'icon': 1,
+              'questions': ['/$kMentalCalculationGradeId/${entry.key}/1.json'],
+              'content': [
+                {'type': 'input', 'text': '1 + 1 ?', 'answer': '2', 'version': entry.key == 'divide' ? divisionVersion : 4},
+              ],
+            },
+        ],
+      }),
+    ),
+    200,
+  );
+}
 
 /// Answers the requests for the exercises shared by all grades, and the other ones with [response].
 MockClient _api(FutureOr<http.Response> Function(http.Request request) response) => MockClient(
@@ -120,7 +141,7 @@ void main() {
         expect(await notifier.changeGrade(_grade), isTrue);
         expect(requests, ['/api/v1/sixieme/bundle.json']);
         expect((await database.watchChapters(kFluencyGradeId).first).single.name, 'Sixième');
-        expect((await database.watchChapters(kMentalCalculationGradeId).first).single.name, 'Additions');
+        expect((await database.watchChapters(kMentalCalculationGradeId).first).first.name, 'Additions');
         expect((await container.read(currentGradeProvider.future))?.chapterCount, 1);
         expect((await _chapters(container)).single.name, 'Calcul');
 
@@ -144,6 +165,27 @@ void main() {
       () => _api((request) {
         requests.add(request.url.path);
         return response;
+      }),
+    );
+  });
+
+  test('An incompatible operation cannot replace the last usable grade', () async {
+    final container = await _storage();
+    final notifier = container.read(currentGradeProvider.notifier);
+    int divisionVersion = 4;
+    await http.runWithClient(
+      () async {
+        expect(await notifier.changeGrade(_grade), isTrue);
+        divisionVersion = 5;
+        expect(await notifier.refreshGrade(), isFalse);
+        final questions = await container.read(questionDaoProvider).listQuestions(chapterId: 'divide');
+        expect(questions, hasLength(1));
+      },
+      () => MockClient((request) async {
+        if (request.url.path.contains(kMentalCalculationGradeId)) {
+          return _mentalCalculation(divisionVersion: divisionVersion);
+        }
+        return request.url.path.contains(kFluencyGradeId) ? _fluency() : _bundle(_grade, 'Calcul');
       }),
     );
   });

@@ -24,6 +24,12 @@ final mentalCalculationExercisesProvider = FutureProvider.autoDispose<List<Chapt
   ]),
 );
 
+/// Checks that every operation offered by the settings has a compatible exercise.
+bool hasAllOperations(List<ChapterQuestion> exercises) {
+  Set<String> chapters = exercises.map((exercise) => exercise.chapterId).toSet();
+  return Operation.values.every((operation) => chapters.contains(operation.name));
+}
+
 /// Draws a series of mental calculations from the [exercises], with the values chosen in the [settings].
 /// Every fifth calculation has two steps when chains are allowed, and every other one uses tenths
 /// when decimals are allowed.
@@ -64,8 +70,12 @@ List<ChapterQuestionContext> generateMentalCalculationQuestions(
           },
         );
       }
+      List<ChapterQuestion>? choices = chapters[operation.name];
+      if (choices == null) {
+        throw FormatException('Opération indisponible (${operation.name}).');
+      }
       return ChapterQuestionContext(
-        rng.randomElement(chapters[operation.name]!),
+        rng.randomElement(choices),
         random: rng,
         parameters: {
           ...values,

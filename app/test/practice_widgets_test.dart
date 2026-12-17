@@ -17,6 +17,7 @@ import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
 import 'package:revise_tes_maths/model/settings/show_intro.dart';
 import 'package:revise_tes_maths/model/stats.dart';
+import 'package:revise_tes_maths/pages/categories.dart';
 import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/questions/answers_review.dart';
 import 'package:revise_tes_maths/pages/questions/end.dart';
@@ -134,6 +135,53 @@ void main() {
     expect(container.read(clapScoreProvider).value?.value, 0);
     expect(container.read(flameScoreProvider).value?.value, 0);
     expect(container.read(statsProvider).value?.lastRevisionDate, isNull);
+  });
+
+  testWidgets('Missing operations show a single dialog and leave training available', (tester) async {
+    final database = AppDatabase(executor: NativeDatabase.memory());
+    addTearDown(database.close);
+    await tester.runAsync(
+      () => database.questionDao.replaceContent(
+        questions: const [InputQuestion(chapterId: 'plus', text: '1 + 1 ?', answer: '2')],
+      ),
+    );
+    await tester.pumpWidget(_app(const HomePage(), database: database));
+    await tester.pumpAndSettle();
+    final tile = find.text('Calcul mental');
+    await tester.ensureVisible(tile);
+    await tester.tap(tile);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.text('Série indisponible'), findsOneWidget);
+    await tester.tap(find.text('Fermer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Série indisponible'), findsNothing);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.text('Série indisponible'), findsOneWidget);
+  });
+
+  testWidgets('A failed draw releases the category picker for a new attempt', (tester) async {
+    final database = AppDatabase(executor: NativeDatabase.memory());
+    addTearDown(database.close);
+    await tester.runAsync(
+      () => database.questionDao.replaceContent(
+        questions: const [InputQuestion(chapterId: 'test', text: '{{missing}}', answer: '2')],
+      ),
+    );
+    await tester.pumpWidget(_app(const QuestionCategoryPickerPage(chapterId: 'test'), database: database));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Questions normales'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text("C'est parti !"));
+    await tester.tap(find.text("C'est parti !"));
+    await tester.pumpAndSettle();
+    expect(find.text('Série indisponible'), findsOneWidget);
+    await tester.tap(find.text('Fermer'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mixte'));
+    await tester.pumpAndSettle();
+    expect(find.byType(QuestionListSettingsSheet), findsOneWidget);
   });
 
   testWidgets('A fluency series can use a different level without changing the saved grade', (tester) async {

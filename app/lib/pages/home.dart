@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,13 +6,11 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
 import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
@@ -54,10 +50,7 @@ class HomePage extends ConsumerStatefulWidget {
 }
 
 /// The grade page state.
-class _HomePageState extends ConsumerState<HomePage> {
-  /// Whether to display a loading indicator.
-  bool isLoading = false;
-
+class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage> {
   @override
   void initState() {
     super.initState();
@@ -181,46 +174,43 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   /// Starts a mental calculation series.
-  Future<void> startMentalCalculation() async {
+  Future<void> startMentalCalculation() => loadSeries(() async {
     List<ChapterQuestion> exercises = await ref.readOnce(mentalCalculationExercisesProvider.future);
-    await startTraining(
+    if (!mounted) {
+      return;
+    }
+    if (!hasAllOperations(exercises)) {
+      throw const FormatException('Exercices de calcul mental incomplets.');
+    }
+    await startSeries(
+      context,
       settings: const MentalCalculationQuestionListSettings(),
-      maxQuestionCount: exercises.isEmpty ? 0 : 20,
+      maxQuestionCount: 20,
       generate: (settings) => generateMentalCalculationQuestions(exercises, settings),
     );
-  }
+  });
 
   /// Starts a fluency series, at the level of the current grade by default.
-  Future<void> startFluency() async {
+  Future<void> startFluency() => loadSeries(() async {
     List<Chapter> levels = await ref.readOnce(fluencyLevelListProvider.future);
+    if (!mounted) {
+      return;
+    }
     String? gradeId = ref.read(currentGradeProvider).value?.id;
-    await startTraining(
-      settings: FluencyQuestionListSettings(level: defaultFluencyLevel(levels, gradeId)?.id),
-      maxQuestionCount: levels.isEmpty ? 0 : 20,
+    Chapter? level = defaultFluencyLevel(levels, gradeId);
+    if (level == null) {
+      throw const FormatException('Aucun niveau disponible pour les automatismes.');
+    }
+    await startSeries(
+      context,
+      settings: FluencyQuestionListSettings(level: level.id),
+      maxQuestionCount: 20,
       generate: (settings) async => generateFluencyQuestions(
         await ref.read(questionDaoProvider).listQuestions(chapterId: settings.level),
         count: settings.count,
       ),
     );
-  }
-
-  /// Configures and starts a general training series.
-  Future<void> startTraining<T extends QuestionListSettings>({
-    required T settings,
-    int maxQuestionCount = 20,
-    required FutureOr<List<QuestionContext>> Function(T) generate,
-  }) async {
-    setState(() => isLoading = true);
-    await startSeries(
-      context,
-      settings: settings,
-      maxQuestionCount: maxQuestionCount,
-      generate: generate,
-    );
-    if (mounted) {
-      setState(() => isLoading = false);
-    }
-  }
+  });
 
   /// Applies the automatic refresh preference only at startup. Pulling down
   /// to refresh must still work when automatic downloads have been disabled.

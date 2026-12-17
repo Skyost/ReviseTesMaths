@@ -218,6 +218,16 @@ class GradeBundle {
         }
       }
     }
+    if (grade.id == kMentalCalculationGradeId && !hasAllOperations(questions)) {
+      throw const FormatException('Exercices de calcul mental incomplets.');
+    }
+    if (grade.id == kFluencyGradeId) {
+      Set<String> levels = questions.map((question) => question.chapterId).toSet();
+      chapters.removeWhere((chapter) => !levels.contains(chapter.id));
+      if (chapters.isEmpty) {
+        throw const FormatException('Aucun niveau disponible pour les automatismes.');
+      }
+    }
     return GradeBundle._(grade, chapters, questions);
   }
 }

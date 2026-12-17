@@ -67,6 +67,42 @@ class QuestionsPage extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _QuestionsPageState();
 }
 
+/// Keeps the page usable after a failed read or an incompatible exercise.
+mixin SeriesLoader<T extends StatefulWidget> on State<T> {
+  /// Whether a series is being loaded or configured.
+  bool isLoading = false;
+
+  /// Runs one request at a time, including the initial database read.
+  Future<void> loadSeries(Future<void> Function() load) async {
+    if (isLoading) {
+      return;
+    }
+    setState(() => isLoading = true);
+    try {
+      await load();
+    } catch (error, stackTrace) {
+      printException(error, stackTrace);
+      if (mounted) {
+        await showAppDialog<void>(
+          context: context,
+          title: const Text('Série indisponible'),
+          body: const Text('Impossible de préparer cette série. Réessaie après avoir synchronisé les questions dans les paramètres.'),
+          actions: [
+            FButton(
+              onPress: () => Navigator.pop(context),
+              child: const Text('Fermer'),
+            ),
+          ],
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => isLoading = false);
+      }
+    }
+  }
+}
+
 /// Asks for the settings of a series, then generates and opens it.
 /// Students come back to [returnRouteName] once it is over.
 /// Returns whether the series was started.
@@ -88,6 +124,9 @@ Future<bool> startSeries<T extends QuestionListSettings>(
   List<QuestionContext> questions = await generate(selected);
   if (!context.mounted) {
     return false;
+  }
+  if (questions.isEmpty) {
+    throw const FormatException('Aucune question disponible.');
   }
   unawaited(
     QuestionsPage.push(

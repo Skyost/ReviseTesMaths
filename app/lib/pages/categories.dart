@@ -31,10 +31,7 @@ class QuestionCategoryPickerPage extends ConsumerStatefulWidget {
 }
 
 /// The question category picker page state.
-class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPickerPage> {
-  /// Whether to display a loading indicator.
-  bool isLoading = false;
-
+class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPickerPage> with SeriesLoader<QuestionCategoryPickerPage> {
   @override
   Widget build(BuildContext context) => AppScaffold(
     header: FHeader.nested(
@@ -95,8 +92,7 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
   );
 
   /// Triggered when a question category is picked.
-  Future<void> onPicked(_QuestionCategoryPickerResult category) async {
-    setState(() => isLoading = true);
+  Future<void> onPicked(_QuestionCategoryPickerResult category) => loadSeries(() async {
     QuestionPoolParams pool = (chapterId: widget.chapterId, category: category.category);
     int chapterQuestionsCount = await ref.readOnce(questionCountProvider(pool).future);
     if (!mounted) {
@@ -108,10 +104,7 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
       settings: QuestionListSettings.drawnFrom(chapterQuestionsCount),
       generate: (settings) async => (await ref.readOnce(questionPoolProvider(pool).future)).prepare(count: settings.count),
     );
-    if (mounted) {
-      setState(() => isLoading = false);
-    }
-  }
+  });
 }
 
 /// Contains the result of the question category picker.
