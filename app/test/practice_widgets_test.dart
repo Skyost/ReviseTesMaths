@@ -19,11 +19,14 @@ import 'package:revise_tes_maths/model/settings/show_intro.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/questions/answers_review.dart';
+import 'package:revise_tes_maths/pages/questions/end.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 /// Two fluency levels, each with two exercises.
 Map<String, dynamic> _fluencyBundle() => {
@@ -63,7 +66,7 @@ Widget _app(Widget child, {AppDatabase? database}) => ProviderScope(
     showIntroSettingsEntryProvider.overrideWithBuild((_, _) => false),
     enableScoresSettingsEntryProvider.overrideWithBuild((_, _) => false),
     enableMemorizationChipsSettingsEntryProvider.overrideWithBuild((_, _) => false),
-    clapScoreProvider.overrideWithBuild((_, _) => const ClapScoreData(value: 0)),
+    clapScoreProvider.overrideWithBuild((_, _) => const ClapScoreData(value: 0, gradeId: 'seconde')),
     flameScoreProvider.overrideWithBuild((_, _) => const FlameScoreData(value: 0)),
   ],
   child: MaterialApp(
@@ -83,6 +86,39 @@ void main() {
     FontLoader loader = FontLoader('packages/forui/Inter');
     loader.addFont(rootBundle.load('packages/forui/assets/fonts/inter/Inter.ttf'));
     await loader.load();
+  });
+
+  testWidgets('A series advances exactly once per answer and reviews the correct score', (tester) async {
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+    final questions = [
+      for (int i = 1; i <= 3; i++) ChapterQuestionContext(InputQuestion(chapterId: 'maths', text: 'Combien font $i + 1 ?', answer: '${i + 1}')),
+    ];
+    await tester.pumpWidget(_app(QuestionsPage(questions: questions, enableCounter: true)));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(QuestionsPage)));
+    final chapters = container.listen(chapterListProvider, (_, _) {});
+    addTearDown(chapters.close);
+    await tester.pump(const Duration(seconds: 2));
+    for (int i = 1; i <= 3; i++) {
+      expect(find.text('Question $i/3'), findsOneWidget);
+      expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, isEmpty);
+      await tester.enterText(find.byType(EditableText), '2');
+      await tester.pumpAndSettle();
+      final submit = find.text(i == 3 ? 'Terminer' : 'Suivant');
+      await tester.tap(submit);
+      // A second tap before the next frame must not submit another answer.
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+    }
+    final end = tester.widget<EndOfQuestions>(find.byType(EndOfQuestions));
+    expect(end.answers.map((answer) => answer.isCorrect), [true, false, false]);
+    expect(end.duration!.inSeconds, greaterThanOrEqualTo(2));
+    expect(container.read(clapScoreProvider).value?.value, 1);
+    expect(container.read(flameScoreProvider).value?.value, 1);
+    await tester.ensureVisible(find.text('Voir la correction'));
+    await tester.tap(find.text('Voir la correction'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 3'), findsOneWidget);
   });
 
   testWidgets('A fluency series can use a different level without changing the saved grade', (tester) async {

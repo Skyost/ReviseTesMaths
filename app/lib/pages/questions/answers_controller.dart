@@ -15,6 +15,9 @@ class AnswersController extends ChangeNotifier {
     required this.questionCount,
   });
 
+  /// The number of questions already answered.
+  int get answerCount => _answers.length;
+
   /// Returns the answers.
   List<Answer> get answers => List.of(_answers);
 

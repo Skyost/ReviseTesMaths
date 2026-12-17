@@ -151,6 +151,7 @@ class _CountupWidgetState extends State<CountupWidget> with AutomaticKeepAliveCl
   void initState() {
     super.initState();
 
+    currentDuration = widget.countupController.currentDuration;
     widget.countupController.addListener(this);
     if (!widget.countupController.isStarted) {
       widget.countupController.start();
@@ -162,6 +163,7 @@ class _CountupWidgetState extends State<CountupWidget> with AutomaticKeepAliveCl
     super.didUpdateWidget(oldWidget);
 
     oldWidget.countupController.removeListener(this);
+    currentDuration = widget.countupController.currentDuration;
     widget.countupController.addListener(this);
   }
 

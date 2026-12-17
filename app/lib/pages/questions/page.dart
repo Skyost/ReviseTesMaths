@@ -102,9 +102,6 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
   /// The countup controller.
   late CountupController? countupController = widget.enableCounter ? CountupController() : null;
 
-  /// Whether the questions are finished.
-  bool isFinished = false;
-
   @override
   Widget build(BuildContext context) => PopScope(
     onPopInvokedWithResult: (didPop, result) async {
@@ -116,9 +113,12 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
         Navigator.pop(context, result);
       }
     },
-    child: AnimatedSwitcher(
-      duration: const Duration(milliseconds: 200),
-      child: buildChild(),
+    child: ListenableBuilder(
+      listenable: answersController,
+      builder: (context, _) => AnimatedSwitcher(
+        duration: const Duration(milliseconds: 200),
+        child: buildChild(),
+      ),
     ),
   );
 
@@ -132,7 +132,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
   /// Builds the child widget.
   Widget buildChild() {
     List<Answer> answers = answersController.answers;
-    if (isFinished) {
+    if (answersController.isFinished) {
       return EndOfQuestions(
         key: const ValueKey('question-end'),
         questions: widget.questions,
@@ -146,7 +146,12 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
       questions: widget.questions,
       answers: answers,
       countupController: countupController,
-      onAnswerSubmitted: (answer) => answersController.verifyAndAddAnswer(answer, widget.questions[answers.length]),
+      onAnswerSubmitted: (answer) {
+        // Ignore repeated taps on the outgoing question during the transition.
+        if (answers.length == answersController.answerCount) {
+          answersController.verifyAndAddAnswer(answer, widget.questions[answers.length]);
+        }
+      },
       onCancel: () async {
         if (await onCancel() && mounted) {
           Navigator.pop(context);
@@ -177,37 +182,24 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
 
   /// Called when the answers change.
   Future<void> onAnswersChanged() async {
-    if (!mounted) {
+    if (!answersController.isFinished) {
       return;
     }
-    bool isFinished = answersController.isFinished;
-    if (this.isFinished != isFinished) {
-      setState(() => this.isFinished = isFinished);
-    }
-    if (isFinished) {
-      countupController?.pause();
-      await Future.delayed(const Duration(milliseconds: 200));
-      String? chapterId = this.chapterId;
-      List<Chapter> chapters = chapterId == null ? [] : await ref.read(chapterListProvider.future);
-      Chapter? chapter = chapters.firstWhereOrNull((chapter) => chapter.id == chapterId);
-      if (mounted) {
-        List<Answer> answers = answersController.answers;
-        int correctAnswers = answers.correctAnswers;
-        await Future.wait([
-          ref.read(flameScoreProvider.notifier).onQuestionsFinished(correctAnswers),
-          ref.read(clapScoreProvider.notifier).onQuestionsFinished(correctAnswers),
-          ref.read(statsProvider.notifier).onQuestionsFinished(),
-          if (chapter != null) ref.read(currentGradeMemorizationLevelProvider.notifier).onQuestionsFinished(chapter, answers.length, correctAnswers),
-        ]);
-      }
-    }
+    countupController?.pause();
+    String? chapterId = this.chapterId;
+    Chapter? chapter = ref.read(chapterListProvider).value?.firstWhereOrNull((chapter) => chapter.id == chapterId);
+    List<Answer> answers = answersController.answers;
+    int correctAnswers = answers.correctAnswers;
+    await Future.wait([
+      ref.read(flameScoreProvider.notifier).onQuestionsFinished(correctAnswers),
+      ref.read(clapScoreProvider.notifier).onQuestionsFinished(correctAnswers),
+      ref.read(statsProvider.notifier).onQuestionsFinished(),
+      if (chapter != null) ref.read(currentGradeMemorizationLevelProvider.notifier).onQuestionsFinished(chapter, answers.length, correctAnswers),
+    ]);
   }
 
   /// Returns the chapter id, if possible.
   String? get chapterId {
-    if (!mounted) {
-      return null;
-    }
     String? result;
     for (QuestionContext questionContext in widget.questions) {
       if (questionContext is ChapterQuestionContext) {
