@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: Les droites d'équations $x = 3$ et $y = 5$ sont sécantes. Donner les coordonnées de leur point d'intersection.
-choices:
-  - $(3;5)$
-  - $(5;3)$
-  - $(3;3)$
-answers:
-  - 1
-explanation: Le point commun vérifie les deux équations. Son abscisse vaut donc $3$ et son ordonnée vaut $5$.
+type: fields
+variables:
+  a: 'randint(-9, 9)'
+  b: 'randint(-9, 9, [a])'
+text: 'Donner les coordonnées du point d''intersection $I$ des droites d''équations $x = {{a}}$ et $y = {{b}}$.'
+fields: '$I([[{{a}}]];[[{{b}}]])$'
+explanation: 'Le point $I$ vérifie les deux équations : son abscisse vaut ${{a}}$ et son ordonnée ${{b}}$. Donc $I({{a}};{{b}})$.'

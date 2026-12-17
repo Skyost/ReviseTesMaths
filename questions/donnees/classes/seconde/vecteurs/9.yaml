@@ -7,4 +7,4 @@ choices:
   - $\overrightarrow{AD}$
 answers:
   - 1
-explanation: La translation qui transforme $A$ en $B$ transforme $D$ en $C$. Attention à l'ordre des lettres. On a $\overrightarrow{AB} = \overrightarrow{DC}$.
+explanation: '$ABCD$ est un parallélogramme si et seulement si $\overrightarrow{AB} = \overrightarrow{DC}$.'

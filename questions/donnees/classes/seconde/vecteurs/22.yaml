@@ -5,4 +5,4 @@ associations:
   $-\overrightarrow{u}$: $6$
   $2\overrightarrow{u}$: $12$
   $-\frac{1}{3}\overrightarrow{u}$: $2$
-explanation: La norme est multipliée par la valeur absolue du coefficient. On calcule donc $1\times 6 = 6$, $2\times 6 = 12$ et $\frac{1}{3}\times 6 = 2$.
+explanation: 'On a $\Vert k\overrightarrow{u} \Vert = |k| \times \Vert \overrightarrow{u} \Vert$ : $1 \times 6 = 6$, $2 \times 6 = 12$ et $\frac{1}{3} \times 6 = 2$.'

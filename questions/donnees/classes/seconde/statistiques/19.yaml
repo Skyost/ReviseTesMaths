@@ -7,4 +7,4 @@ choices:
   - Sans unité
 answers:
   - 1
-explanation: Les carrés des écarts font intervenir des degrés Celsius au carré. La racine carrée permet de retrouver l'unité de départ.
+explanation: 'L''écart type est la racine carrée d''une moyenne de carrés d''écarts : il s''exprime dans la même unité que les valeurs, en °C.'

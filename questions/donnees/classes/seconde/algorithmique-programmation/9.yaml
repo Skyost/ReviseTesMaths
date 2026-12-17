@@ -1,0 +1,9 @@
+category: quick
+type: association
+text: 'Associer chaque valeur Python à son type.'
+associations:
+  '`3.5`': '`float`'
+  '`7`': '`int`'
+  '`"7"`': '`str`'
+  '`True`': '`bool`'
+explanation: '`3.5` est un nombre à virgule (`float`), `7` un entier (`int`), `"7"` une chaîne de caractères (`str`), et `True` un booléen (`bool`).'

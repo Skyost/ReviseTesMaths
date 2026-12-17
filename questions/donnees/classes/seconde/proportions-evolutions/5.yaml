@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Les $72$ élèves d'une option représentent $12$ % des élèves du lycée. Quel est l'effectif du lycée ?
-answer: '600'
-explanation: En notant $n$ l'effectif du lycée, on a $0{,}12n = 72$. On en déduit $n = 72\div 0{,}12 = 600$.
+variables:
+  n: 'choice([400, 500, 600, 800, 1000, 1200])'
+  p: 'randint(5, 30)'
+conditions:
+  - '(n * p) % 100 == 0'
+text: 'Les ${{n * p / 100}}$ élèves d''une option représentent ${{p}}$ % des élèves du lycée. Quel est l''effectif du lycée ?'
+answer: '{{n}}'
+explanation: 'On note $n$ l''effectif du lycée. Alors : ${{p / 100}} \times n = {{n * p / 100}}$, donc $n = \frac{ {{n * p / 100}} }{ {{p / 100}} } = {{n}}$.'

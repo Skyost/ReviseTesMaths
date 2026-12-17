@@ -1,0 +1,15 @@
+category: normal
+type: input
+variables:
+  b: 'randint(7, 15)'
+  a: 'randint(100, 400)'
+text: |-
+  On considère le programme suivant. Quel nombre ce programme affiche-t-il ?
+
+  ```python
+  q = {{a}} // {{b}}
+  r = {{a}} % {{b}}
+  print({{b}} * q + r)
+  ```
+answer: '{{a}}'
+explanation: '`q` et `r` sont le quotient et le reste de la division euclidienne de ${{a}}$ par ${{b}}$ : ${{a}} = {{b}} \times q + r$. Le programme affiche donc ${{a}}$.'

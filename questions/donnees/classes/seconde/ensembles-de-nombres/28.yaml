@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On cherche les nombres situés à trois unités de $0$. Il y en a un de chaque côté de l'origine, $-3$ et $3$.
+explanation: 'Les réels à une distance $3$ de $0$ sont $-3$ et $3$. Donc $\mathcal{S} = \{-3;3\}$.'

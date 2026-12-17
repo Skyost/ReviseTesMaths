@@ -1,0 +1,10 @@
+category: quick
+type: input
+variables:
+  b: 'choice([2, 4, 5, 8])'
+  a: 'randint(11, 49)'
+conditions:
+  - 'a % b != 0'
+text: 'Que renvoie l''instruction Python `{{a}} / {{b}}` ?'
+answer: '{{a / b}}'
+explanation: 'L''opérateur `/` effectue la division décimale : $\frac{ {{a}} }{ {{b}} } = {{a / b}}$.'

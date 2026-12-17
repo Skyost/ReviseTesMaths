@@ -7,4 +7,4 @@ choices:
   - Ni paire ni impaire
 answers:
   - 1
-explanation: L'ensemble de définition est symétrique par rapport à $0$. Pour tout réel $x$, $f(-x) = -3x^3+2x = -f(x)$. La fonction est donc impaire.
+explanation: '$\mathbb{R}$ est symétrique par rapport à $0$, et pour tout réel $x$ : $f(-x) = 3(-x)^3 - 2(-x) = -3x^3 + 2x = -f(x)$. La fonction $f$ est donc impaire.'

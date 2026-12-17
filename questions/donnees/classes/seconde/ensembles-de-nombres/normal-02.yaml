@@ -7,4 +7,4 @@ choices:
   - $]-1;3[$
 answers:
   - 1
-explanation: Un réel appartient aux deux intervalles si et seulement si $-1\le x\le 3$. Les deux bornes appartiennent à l'intersection.
+explanation: 'On a $x \in I$ et $x \in J$ si et seulement si $-1 \leq x \leq 3$. Donc $I \cap J = [-1;3]$.'

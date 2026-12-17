@@ -5,4 +5,4 @@ variables:
   b: randint(1, 9)
 text: Résoudre $\frac{x-{{a}} }{x+{{b}} } = 0$.
 answer: '{{a}}'
-explanation: La valeur $-{{b}}$ est interdite. Le numérateur s'annule pour $x = {{a}}$ et le dénominateur vaut alors ${{a+b}}$. L'unique solution est donc ${{a}}$.
+explanation: 'La valeur $-{{b}}$ est interdite. Un quotient est nul si et seulement si son numérateur est nul : $x - {{a}} = 0$, soit $x = {{a}}$, qui n''est pas interdite. Donc $\mathcal{S} = \{ {{a}} \}$.'

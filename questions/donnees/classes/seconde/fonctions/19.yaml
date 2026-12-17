@@ -11,4 +11,4 @@ choices:
   - $[-2;0]$
 answers:
   - 1
-explanation: La courbe est située sous l'axe des abscisses entre $-2$ et $2$. On inclut les bornes, car $f(-2) = f(2) = 0$.
+explanation: 'La courbe est sous l''axe des abscisses ou sur celui-ci entre $-2$ et $2$. Donc $\mathcal{S} = [-2;2]$.'

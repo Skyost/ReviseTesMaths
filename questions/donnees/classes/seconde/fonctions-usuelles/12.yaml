@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est l'antécédent de $-27$ par la fonction cube ?
 answer: '-3'
-explanation: On a $(-3)^3 = -27$. Comme la fonction cube est strictement croissante sur $\mathbb{R}$, il n'y a pas d'autre antécédent.
+explanation: 'On a $(-3)^3 = -27$, et la fonction cube est strictement croissante : l''antécédent de $-27$ est donc $-3$.'

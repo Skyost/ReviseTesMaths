@@ -8,4 +8,4 @@ choices:
   - nécessairement constante
 answers:
   - 1
-explanation: La condition signifie que les images de deux nombres de $I$ sont rangées dans le même ordre que ces deux nombres. On parle de croissance au sens large.
+explanation: 'Les images sont rangées dans le même ordre que les nombres : $f$ est croissante sur $I$.'

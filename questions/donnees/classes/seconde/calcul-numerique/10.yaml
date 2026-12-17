@@ -8,4 +8,4 @@ choices:
   - $7$
 answers:
   - 1
-explanation: Les puissances ont la même base. On additionne les exposants. On a $5+(-2) = 3$.
+explanation: 'On multiplie deux puissances de même base : on additionne les exposants. Donc $3^5 \times 3^{-2} = 3^{5 + (-2)} = 3^3$.'

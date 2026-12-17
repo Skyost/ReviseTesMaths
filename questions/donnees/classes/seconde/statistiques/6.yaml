@@ -1,5 +1,13 @@
 category: quick
 type: input
-text: Calculer la moyenne de $8$ et $14$ affectés respectivement des coefficients $2$ et $4$.
-answer: '12'
-explanation: On calcule $\frac{2\times 8+4\times 14}{2+4} = \frac{72}{6} = 12$.
+variables:
+  x: 'randint(5, 15)'
+  y: 'randint(5, 18)'
+  p: 'randint(1, 4)'
+  q: 'randint(1, 4)'
+conditions:
+  - '(p * x + q * y) % (p + q) == 0'
+  - 'x != y'
+text: 'Calculer la moyenne de ${{x}}$ et ${{y}}$, affectés respectivement des coefficients ${{p}}$ et ${{q}}$.'
+answer: '{{(p * x + q * y) / (p + q)}}'
+explanation: 'La moyenne pondérée vaut $\frac{ {{p}} \times {{x}} + {{q}} \times {{y}} }{ {{p}} + {{q}} } = \frac{ {{p * x + q * y}} }{ {{p + q}} } = {{(p * x + q * y) / (p + q)}}$.'

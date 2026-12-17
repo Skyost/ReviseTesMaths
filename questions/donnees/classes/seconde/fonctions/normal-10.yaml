@@ -7,4 +7,4 @@ choices:
   - $[-4;-1[\cup]3;6]$
 answers:
   - 1
-explanation: On cherche les abscisses pour lesquelles la courbe de $f$ est en dessous de celle de $g$ ou sur celle-ci. Les abscisses des points d'intersection font donc partie de l'ensemble des solutions.
+explanation: 'On cherche les abscisses où la courbe de $f$ est en dessous de celle de $g$ ou la coupe. Donc $\mathcal{S} = [-4;-1] \cup [3;6]$.'

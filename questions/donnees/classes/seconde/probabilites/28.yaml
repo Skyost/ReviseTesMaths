@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Deux tirages successifs ont lieu sans remise dans une urne de $8$ boules. Combien reste-t-il de boules dans l'urne juste avant le second tirage ?
 answer: '7'
-explanation: On retire une boule au premier tirage et on ne la remet pas dans l'urne. Il reste donc $8-1 = 7$ boules.
+explanation: 'La première boule n''est pas remise : il en reste donc $8 - 1 = 7$.'

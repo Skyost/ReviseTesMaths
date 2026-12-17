@@ -5,4 +5,4 @@ variables:
   b: randint(2, 15)
 text: On sait que $g$ est impaire et que $g(-{{a}}) = {{b}}$. Que vaut $g({{a}})$ ?
 answer: '{{-b}}'
-explanation: Comme $g$ est impaire, on a $g({{a}}) = -g(-{{a}}) = -{{b}}$.
+explanation: 'La fonction $g$ est impaire : $g({{a}}) = -g(-{{a}}) = -{{b}}$.'

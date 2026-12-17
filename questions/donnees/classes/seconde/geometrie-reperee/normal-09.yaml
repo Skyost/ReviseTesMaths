@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: Les vecteurs $\overrightarrow{AB}(4;3)$ et $\overrightarrow{CD}(6;4)$ ont pour déterminant $4\times 4-6\times 3 = -2$. Ils ne sont pas colinéaires. Les droites ne sont donc pas parallèles.
+explanation: 'On a $\overrightarrow{AB}(4;3)$ et $\overrightarrow{CD}(6;4)$, donc $\det(\overrightarrow{AB};\overrightarrow{CD}) = 4 \times 4 - 6 \times 3 = -2 \neq 0$. Les vecteurs ne sont pas colinéaires : les droites ne sont donc pas parallèles.'

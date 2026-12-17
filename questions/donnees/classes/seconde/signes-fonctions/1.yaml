@@ -8,4 +8,4 @@ choices:
   - $f(0)$
 answers:
   - 1
-explanation: Pour chaque valeur de $x$ de l'ensemble de définition de $f$, on cherche à savoir si son image est positive, négative ou nulle.
+explanation: 'Étudier le signe de $f$, c''est déterminer, pour chaque $x$, si $f(x)$ est positif, négatif ou nul.'

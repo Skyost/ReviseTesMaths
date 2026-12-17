@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une série a pour premier quartile $12$ et pour troisième quartile $19$. Calculer son écart interquartile.
 answer: '7'
-explanation: L'écart interquartile est la différence $Q_3-Q_1$. On obtient donc $19-12 = 7$.
+explanation: 'L''écart interquartile vaut $Q_3 - Q_1 = 19 - 12 = 7$.'

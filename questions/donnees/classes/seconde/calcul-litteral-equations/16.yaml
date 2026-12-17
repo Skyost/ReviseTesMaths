@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: Donner la valeur interdite de l'expression $\frac{2x+1}{x- {{a}} }$.
 answer: '{{a}}'
-explanation: Le dénominateur s'annule lorsque $x-{{a}} = 0$, soit pour $x = {{a}}$. C'est la seule valeur interdite.
+explanation: 'Le dénominateur s''annule lorsque $x - {{a}} = 0$, soit $x = {{a}}$. La valeur interdite est donc ${{a}}$.'

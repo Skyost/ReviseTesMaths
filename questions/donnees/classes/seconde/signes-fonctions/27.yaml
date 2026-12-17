@@ -7,4 +7,4 @@ choices:
   - $0{,}4^3 = 0{,}4^2$
 answers:
   - 1
-explanation: Comme $0<0{,}4<1$, multiplier $0{,}4^2$ par $0{,}4$ le diminue. Or $0{,}4^2\times 0{,}4 = 0{,}4^3$.
+explanation: 'Comme $0 < 0{,}4 < 1$, multiplier par $0{,}4$ diminue un nombre positif : $0{,}4^3 = 0{,}4^2 \times 0{,}4 < 0{,}4^2$.'

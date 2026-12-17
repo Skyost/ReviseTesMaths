@@ -1,0 +1,7 @@
+category: quick
+type: input
+variables:
+  a: 'randint(2, 15)'
+text: 'Que renvoie l''instruction Python `{{a}} ** 2` ?'
+answer: '{{a * a}}'
+explanation: 'L''opérateur `**` calcule une puissance : `{{a}} ** 2` renvoie ${{a}}^2 = {{a * a}}$.'

@@ -7,4 +7,4 @@ choices:
   - $f(x) = g(x)$
 answers:
   - 1
-explanation: À une même abscisse $x$, le point de la courbe de $f$ a une ordonnée strictement inférieure à celle du point de la courbe de $g$.
+explanation: 'Pour une même abscisse $x$, le point de la courbe de $f$ est plus bas que celui de la courbe de $g$ : $f(x) < g(x)$.'

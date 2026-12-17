@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $\sqrt{2^2+3^2} = 2+3$.
 answer: false
-explanation: On a $\sqrt{2^2+3^2} = \sqrt{13}$ et $2+3 = 5$.
+explanation: 'On a $\sqrt{2^2 + 3^2} = \sqrt{13}$, alors que $2 + 3 = 5 = \sqrt{25}$. L''affirmation est donc fausse.'

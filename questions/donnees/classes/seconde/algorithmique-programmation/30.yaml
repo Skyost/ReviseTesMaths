@@ -1,0 +1,17 @@
+category: quick
+type: input
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(1, 9)'
+  x: 'randint(-5, 9)'
+text: |-
+  On considère le programme suivant. Quel nombre ce programme affiche-t-il ?
+
+  ```python
+  def f(x):
+      return {{a}} * x + {{b}}
+
+  print(f({{x}}))
+  ```
+answer: '{{a * x + b}}'
+explanation: 'L''appel `f({{x}})` exécute la fonction avec `x = {{x}}` : elle renvoie ${{a}} \times ({{x}}) + {{b}} = {{a * x + b}}$.'

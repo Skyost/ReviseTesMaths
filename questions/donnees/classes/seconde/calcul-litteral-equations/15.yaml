@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: Simplifier $\frac{6x^2}{3x}$ pour $x\ne 0$.
-choices:
-  - $2x$
-  - $2$
-  - $3x$
-answers:
-  - 1
-explanation: Pour $x\ne 0$, on peut simplifier le quotient $\frac{3x\times 2x}{3x}$ par le facteur non nul $3x$. Il reste $2x$.
+type: expression
+variables:
+  a: 'randint(2, 5)'
+  k: 'randint(2, 5)'
+text: 'Simplifier $\frac{ {{a * k}}x^2}{ {{a}}x}$ pour $x \neq 0$.'
+answer: '{{k}}x'
+explanation: 'Pour $x \neq 0$, on simplifie par le facteur non nul ${{a}}x$ : $\frac{ {{a * k}}x^2}{ {{a}}x} = \frac{ {{a}}x \times {{k}}x}{ {{a}}x} = {{k}}x$.'

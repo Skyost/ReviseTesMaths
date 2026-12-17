@@ -7,4 +7,4 @@ choices:
   - $(1;2)$
 answers:
   - 1
-explanation: Quand l'abscisse augmente de $1$, l'ordonnée augmente de $5$. Le vecteur de coordonnées $(1;5)$ dirige donc la droite.
+explanation: 'La droite d''équation $y = mx + p$ a pour vecteur directeur $(1;m)$. Ici : $(1;5)$.'

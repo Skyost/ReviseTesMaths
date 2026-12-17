@@ -1,10 +1,5 @@
 category: quick
-type: choice
-text: Quel est le carré de l'écart type de la série $0;2;4$ ?
-choices:
-  - $\frac{8}{3}$
-  - $\frac{4}{3}$
-  - $8$
-answers:
-  - 1
-explanation: La moyenne vaut $2$. On calcule la moyenne des carrés des écarts à $2$, soit $\frac{(-2)^2+0^2+2^2}{3} = \frac{8}{3}$.
+type: expression
+text: 'Calculer la variance (carré de l''écart type) de la série $0;2;4$. Donner le résultat sous forme irréductible.'
+answer: '8/3'
+explanation: 'La moyenne vaut $2$. La variance est la moyenne des carrés des écarts à la moyenne : $\frac{(-2)^2 + 0^2 + 2^2}{3} = \frac{8}{3}$.'

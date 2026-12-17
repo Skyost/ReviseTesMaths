@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Les deux vecteurs sont colinéaires et de sens contraires. Les points $B$ et $C$ sont donc de part et d'autre de $A$ sur la même droite.
+explanation: 'Les vecteurs $\overrightarrow{AC}$ et $\overrightarrow{AB}$ sont colinéaires, de même origine : $A$, $B$ et $C$ sont alignés. Ils sont de sens contraires : $A$ est donc entre $B$ et $C$.'

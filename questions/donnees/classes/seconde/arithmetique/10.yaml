@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le produit de deux entiers impairs est impair.
 answer: true
-explanation: On a $(2k+1)(2l+1) = 2(2kl+k+l)+1$. Si $k$ et $l$ sont entiers, ce produit est donc de la forme $2p+1$ avec $p$ entier.
+explanation: 'On a $(2k + 1)(2l + 1) = 4kl + 2k + 2l + 1 = 2(2kl + k + l) + 1$, avec $2kl + k + l$ entier. Le produit est donc impair : l''affirmation est vraie.'

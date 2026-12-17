@@ -7,4 +7,4 @@ choices:
   - $[0;25]$
 answers:
   - 1
-explanation: Sur l'intervalle $[-5;-2]$, les carrés sont rangés dans l'ordre inverse. On a $(-2)^2\le x^2\le (-5)^2$, soit $4\le x^2\le 25$.
+explanation: 'La fonction carré est décroissante sur $]-\infty;0]$ : elle inverse l''ordre. Donc $(-2)^2 \leq x^2 \leq (-5)^2$, soit $x^2 \in [4;25]$.'

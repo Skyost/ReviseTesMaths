@@ -1,0 +1,18 @@
+category: quick
+type: input
+variables:
+  t: 'choice([[15, 1], [17, 1], [18, 2], [19, 2], [21, 3], [30, 3]])'
+text: |-
+  On considère le programme suivant. Quel nombre ce programme affiche-t-il ?
+
+  ```python
+  age = {{t[0]}}
+  if age < 18:
+      print(1)
+  elif age < 21:
+      print(2)
+  else:
+      print(3)
+  ```
+answer: '{{t[1]}}'
+explanation: 'Python teste les conditions dans l''ordre : `age < 18`, puis `age < 21`, puis exécute le bloc `else`. Avec `age = {{t[0]}}`, le programme affiche donc ${{t[1]}}$.'

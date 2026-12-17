@@ -6,4 +6,4 @@ variables:
   c: b*randint(1, 7)
 text: Donner la valeur interdite de $\frac{x+{{a}} }{ {{b}}x-{{c}} }$.
 answer: '{{c/b}}'
-explanation: On résout ${{b}}x-{{c}} = 0$. On a ${{b}}x = {{c}}$, soit $x = {{c/b}}$. Pour cette valeur, le quotient n'est pas défini.
+explanation: 'On résout ${{b}}x - {{c}} = 0$ : ${{b}}x = {{c}}$, soit $x = {{c/b}}$. La valeur interdite est donc ${{c/b}}$.'

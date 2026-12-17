@@ -7,4 +7,4 @@ choices:
   - $\sqrt{x+y}$
 answers:
   - 1
-explanation: On applique le théorème de Pythagore dans le repère orthonormé. On obtient $\Vert \overrightarrow{u}\Vert^2 = x^2+y^2$. La norme est positive ou nulle.
+explanation: 'Dans une base orthonormée, d''après le théorème de Pythagore : $\Vert \overrightarrow{u} \Vert = \sqrt{x^2 + y^2}$.'

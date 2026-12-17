@@ -1,14 +1,8 @@
 category: quick
-type: choice
-text: À l'aide du repère ci-dessus, déterminer les coordonnées du vecteur $\overrightarrow{AB}$.
+type: fields
+text: 'À l''aide du repère ci-dessus, déterminer les coordonnées du vecteur $\overrightarrow{AB}$.'
 figure:
-  file: coordonnees.svg
-  description: Un vecteur a pour origine A(−2 ; −2) et pour extrémité B(3 ; 2).
-choices:
-  - $(5;4)$
-  - $(-5;-4)$
-  - $(1;0)$
-  - $(3;2)$
-answers:
-  - 1
-explanation: Pour aller de $A$ à $B$, on se déplace de cinq unités vers la droite et de quatre unités vers le haut. On a $3-(-2) = 5$ et $2-(-2) = 4$.
+  file: 'coordonnees.svg'
+  description: 'Un vecteur a pour origine A(−2 ; −2) et pour extrémité B(3 ; 2).'
+fields: '$\overrightarrow{AB}([[5]];[[4]])$'
+explanation: 'On lit $A(-2;-2)$ et $B(3;2)$. Donc $\overrightarrow{AB}(3 - (-2);2 - (-2))$, soit $\overrightarrow{AB}(5;4)$.'

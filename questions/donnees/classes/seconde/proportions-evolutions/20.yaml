@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un prix passe de $50$ € à $40$ €. Donner son taux d'évolution en %, avec son signe.
-answer: '-20'
-explanation: Le prix initial est $50$ €. On a $\frac{40-50}{50} = -0{,}2$, soit un taux de $-20$ %.
+variables:
+  t: 'choice([[50, 40], [25, 20], [80, 60], [40, 30], [200, 150], [60, 51]])'
+text: 'Un prix passe de ${{t[0]}}$ € à ${{t[1]}}$ €. Donner son taux d''évolution, en %, avec son signe.'
+answer: '{{(t[1] - t[0]) * 100 / t[0]}}'
+explanation: 'Le taux d''évolution vaut $\frac{ {{t[1]}} - {{t[0]}} }{ {{t[0]}} } = \frac{ {{t[1] - t[0]}} }{ {{t[0]}} } = {{(t[1] - t[0]) / t[0]}}$, soit ${{(t[1] - t[0]) * 100 / t[0]}}$ %.'

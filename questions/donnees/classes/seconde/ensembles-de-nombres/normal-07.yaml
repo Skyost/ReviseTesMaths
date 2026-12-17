@@ -7,4 +7,4 @@ choices:
   - $[3;5]$
 answers:
   - 1
-explanation: La distance entre $x$ et $3$ est inférieure ou égale à $5$. On a donc $3-5\le x\le 3+5$, soit $x\in[-2;8]$.
+explanation: 'La distance entre $x$ et $3$ est inférieure ou égale à $5$ : $3 - 5 \leq x \leq 3 + 5$. Donc $x \in [-2;8]$.'

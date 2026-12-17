@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien le nombre $0$ a-t-il d'antécédents par la fonction carré ?
 answer: '1'
-explanation: Résoudre $x^2 = 0$ revient à résoudre $x = 0$. Les deux nombres opposés $-\sqrt{0}$ et $\sqrt{0}$ sont confondus.
+explanation: 'On a $x^2 = 0$ si et seulement si $x = 0$ : $0$ a donc $1$ seul antécédent.'

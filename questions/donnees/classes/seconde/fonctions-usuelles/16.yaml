@@ -7,4 +7,4 @@ choices:
   - $\mathbb{R}$
 answers:
   - 1
-explanation: Dans $\mathbb{R}$, le nombre dont on prend la racine carrée doit être positif ou nul. La valeur $0$ est admise.
+explanation: 'La racine carrée n''est définie que pour les réels positifs ou nuls : $[0;+\infty[$.'

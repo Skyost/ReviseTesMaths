@@ -5,4 +5,4 @@ associations:
   $x^2 = 0$: $\{0\}$
   $x^2 = 1$: $\{-1;1\}$
   $x^2 = -1$: $\emptyset$
-explanation: Seul $0$ a pour carré $0$. Les deux nombres opposés $-1$ et $1$ ont pour carré $1$. Enfin, aucun réel n'a pour carré $-1$.
+explanation: 'Seul $0$ a pour carré $0$ : $\{0\}$. Les réels $-1$ et $1$ ont pour carré $1$ : $\{-1;1\}$. Aucun réel n''a pour carré $-1$ : $\emptyset$.'

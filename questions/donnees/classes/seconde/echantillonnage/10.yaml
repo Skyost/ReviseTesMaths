@@ -1,5 +1,11 @@
 category: quick
 type: input
-text: La fréquence de pile dans un échantillon de taille $250$ est de $0{,}48$. Combien de fois a-t-on obtenu pile ?
-answer: '120'
-explanation: On multiplie la fréquence de pile par la taille de l'échantillon. On obtient $0{,}48\times 250 = 120$.
+variables:
+  n: 'choice([50, 200, 250, 400, 500])'
+  p: 'randint(30, 70)'
+  f: 'p / 100'
+conditions:
+  - '(n * p) % 100 == 0'
+text: 'La fréquence de pile dans un échantillon de taille ${{n}}$ est de ${{f}}$. Combien de fois a-t-on obtenu pile ?'
+answer: '{{n * p / 100}}'
+explanation: 'On multiplie la fréquence par la taille de l''échantillon : ${{f}} \times {{n}} = {{n * p / 100}}$. On a donc obtenu pile ${{n * p / 100}}$ fois.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La fonction $x\mapsto 2x^2-7x+1$ est définie sur $\mathbb{R}$.
 answer: true
-explanation: Le carré, le produit et la somme utilisés dans l'expression $2x^2-7x+1$ sont définis pour tout réel $x$.
+explanation: 'L''expression $2x^2 - 7x + 1$ se calcule pour tout réel $x$. L''affirmation est donc vraie.'

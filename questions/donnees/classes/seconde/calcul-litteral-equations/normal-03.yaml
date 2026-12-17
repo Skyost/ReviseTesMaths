@@ -7,4 +7,4 @@ choices:
   - $\frac{1-x}{3x}$
 answers:
   - 1
-explanation: On réduit au même dénominateur. On a $C = \frac{6-x(x+1)}{3x} = \frac{6-x^2-x}{3x}$.
+explanation: 'On réduit au même dénominateur $3x$ : $C = \frac{2 \times 3}{3x} - \frac{x(x + 1)}{3x} = \frac{6 - x^2 - x}{3x}$.'

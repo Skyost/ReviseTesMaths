@@ -5,4 +5,4 @@ variables:
   x: randint(1,10)
 text: Combien de solutions l'équation ${{a}}x = {{x}}$ possède-t-elle ?
 answer: 1
-explanation: Le coefficient de $x$ est non nul. En divisant les deux membres par ${{a}}$, on obtient l'unique solution $x = \frac{ {{x}} }{ {{a}} }$.
+explanation: 'Le coefficient de $x$ est non nul : en divisant par ${{a}}$, on obtient $x = \frac{ {{x}} }{ {{a}} }$. L''équation admet donc une unique solution.'

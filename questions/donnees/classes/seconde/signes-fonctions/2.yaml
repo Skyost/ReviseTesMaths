@@ -7,4 +7,4 @@ choices:
   - L'ordonnée d'un maximum
 answers:
   - 1
-explanation: Un point de la courbe de $f$ a pour coordonnées $(x;f(x))$. Il appartient à l'axe des abscisses si, et seulement si, son ordonnée est nulle.
+explanation: 'Le point $(x;f(x))$ appartient à l''axe des abscisses si et seulement si $f(x) = 0$. Une solution est donc l''abscisse d''un point commun à la courbe et à l''axe des abscisses.'

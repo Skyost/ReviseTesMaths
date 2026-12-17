@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une série comporte $21$ valeurs rangées dans l'ordre croissant. Donner le rang du premier quartile.
-answer: '6'
-explanation: On a $21\div 4 = 5{,}25$. Le plus petit entier supérieur ou égal à $5{,}25$ est $6$. On retient donc la sixième valeur.
+variables:
+  n: '4 * randint(3, 12) + randint(1, 3)'
+text: 'Une série comporte ${{n}}$ valeurs rangées dans l''ordre croissant. Donner le rang du premier quartile.'
+answer: '{{ceil(n / 4)}}'
+explanation: 'On a $\frac{ {{n}} }{4} = {{n / 4}}$. Le plus petit entier supérieur ou égal à ${{n / 4}}$ est ${{ceil(n / 4)}}$ : $Q_1$ est donc la ${{ceil(n / 4)}}$e valeur.'

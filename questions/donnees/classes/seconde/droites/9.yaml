@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: En multipliant les deux membres de l'équation donnée par $2$ ou par $-1$, on ne change pas l'ensemble des solutions. Il faut multiplier tous les termes par un même nombre non nul.
+explanation: 'On obtient une équation de la même droite en multipliant tous les termes par un même nombre non nul : par $2$, $2x + 4y - 6 = 0$ ; par $-1$, $-x - 2y + 3 = 0$.'

@@ -4,4 +4,4 @@ variables:
   a: randint(8, 14)
 text: Une série a pour moyenne ${{a}}$. On ajoute $3$ à toutes les valeurs. Donner la nouvelle moyenne.
 answer: '{{a+3}}'
-explanation: D'après la linéarité de la moyenne, ajouter $3$ à chaque valeur revient à ajouter $3$ à la moyenne. On obtient ${{a}}+3 = {{a+3}}$.
+explanation: 'D''après la linéarité de la moyenne, ajouter $3$ à chaque valeur ajoute $3$ à la moyenne : ${{a}} + 3 = {{a+3}}$.'

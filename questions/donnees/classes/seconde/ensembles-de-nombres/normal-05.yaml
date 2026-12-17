@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;13]$
 answers:
   - 1
-explanation: En multipliant par $3$, on obtient $2x-1\ge 3x+12$, soit $-x\ge 13$. Ainsi, $x\le -13$.
+explanation: 'On multiplie par $3 > 0$ : $2x - 1 \geq 3x + 12$, soit $-x \geq 13$, donc $x \leq -13$. Ainsi, $\mathcal{S} = ]-\infty;-13]$.'

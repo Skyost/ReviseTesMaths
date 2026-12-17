@@ -1,0 +1,17 @@
+category: normal
+type: choice
+text: |-
+  On souhaite compléter la fonction suivante, qui doit renvoyer `True` si `n` est pair et `False` sinon. Par quoi remplacer `...` ?
+
+  ```python
+  def est_pair(n):
+      return ...
+  ```
+choices:
+  - '`n % 2 == 0`'
+  - '`n // 2 == 0`'
+  - '`n / 2`'
+  - '`n % 2 = 0`'
+answers:
+  - 1
+explanation: 'Un entier est pair si et seulement si le reste de sa division euclidienne par $2$ est nul : `n % 2 == 0`. En revanche, `n // 2 == 0` n''est vrai que pour $0$ et $1$, et `=` est le symbole d''affectation.'

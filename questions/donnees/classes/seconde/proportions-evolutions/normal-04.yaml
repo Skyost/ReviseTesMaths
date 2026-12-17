@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une population passe de $2\,400$ à $2\,220$ habitants. Calculer le taux d'évolution en %, avec son signe.
 answer: -7,5
-explanation: La variation absolue est $2\,220-2\,400 = -180$. La variation relative est $\frac{-180}{2\,400} = -0{,}075$, soit $-7{,}5$ %.
+explanation: 'Le taux d''évolution vaut $\frac{2\,220 - 2\,400}{2\,400} = \frac{-180}{2\,400} = -0{,}075$, soit $-7{,}5$ %.'

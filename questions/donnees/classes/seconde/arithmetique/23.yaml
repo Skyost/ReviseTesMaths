@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Combien de facteurs premiers distincts apparaissent dans la décomposition de $360$ ?
 answer: '3'
-explanation: On a $360 = 2^3\times 3^2\times 5$. On compte chaque nombre premier une seule fois, quel que soit son exposant.
+explanation: 'On a $360 = 2^3 \times 3^2 \times 5$ : les facteurs premiers distincts sont $2$, $3$ et $5$. Il y en a donc $3$.'

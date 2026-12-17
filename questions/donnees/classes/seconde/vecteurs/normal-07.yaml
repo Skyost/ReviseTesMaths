@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: On a $\overrightarrow{AM} = 2\overrightarrow{AB}$ et $\overrightarrow{AN} = -3\overrightarrow{AB}$ avec $A\ne B$. Donner le réel $k$ tel que $\overrightarrow{MN} = k\overrightarrow{AB}$.
-answer: '-5'
-explanation: On a $\overrightarrow{MN} = \overrightarrow{MA}+\overrightarrow{AN} = -2\overrightarrow{AB}-3\overrightarrow{AB} = -5\overrightarrow{AB}$. Par conséquent, $k = -5$.
+variables:
+  a: 'randint(2, 5)'
+  b: 'randint(2, 5)'
+text: 'On a $\overrightarrow{AM} = {{a}}\overrightarrow{AB}$ et $\overrightarrow{AN} = -{{b}}\overrightarrow{AB}$, avec $A \neq B$. Donner le réel $k$ tel que $\overrightarrow{MN} = k\overrightarrow{AB}$.'
+answer: '{{0 - a - b}}'
+explanation: 'D''après la relation de Chasles : $\overrightarrow{MN} = \overrightarrow{MA} + \overrightarrow{AN} = -{{a}}\overrightarrow{AB} - {{b}}\overrightarrow{AB} = {{0 - a - b}}\overrightarrow{AB}$. Donc $k = {{0 - a - b}}$.'

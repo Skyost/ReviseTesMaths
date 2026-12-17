@@ -7,4 +7,4 @@ choices:
   - $1$, $2$, $3$ et $4$
 answers:
   - 1
-explanation: On a $0{,}3 = \frac{3}{10}$. Il faut donc choisir trois des dix entiers équiprobables, par exemple $1$, $2$ et $3$.
+explanation: 'On a $0{,}3 = \frac{3}{10}$ : il faut retenir trois des dix entiers équiprobables, par exemple $1$, $2$ et $3$.'

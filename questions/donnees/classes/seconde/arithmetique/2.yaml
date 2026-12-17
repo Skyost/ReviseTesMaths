@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: L'égalité $a = 7b$ avec $b$ entier montre que $a$ est un multiple de $7$. Par exemple, pour $b = 2$, on a $a = 14$, qui ne divise pas $7$.
+explanation: 'L''égalité $a = 7b$, avec $b$ entier, montre que $a$ est un multiple de $7$, c''est-à-dire que $7$ divise $a$. En revanche, pour $b = 2$, $a = 14$ ne divise pas $7$.'

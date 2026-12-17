@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si on lance vingt fois une pièce équilibrée, on obtient exactement dix fois pile.
 answer: false
-explanation: On peut obtenir moins ou plus de dix fois pile. La fréquence observée varie d'un échantillon à l'autre.
+explanation: 'La fréquence observée varie d''un échantillon à l''autre : on peut obtenir pile moins ou plus de dix fois. L''affirmation est donc fausse.'

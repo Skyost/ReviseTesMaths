@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour tout réel $x$, $(x+\sqrt{2})^2 = x^2+2$.
 answer: false
-explanation: Le double produit $2\sqrt{2}x$ a été oublié.
+explanation: 'On a $(x + \sqrt{2})^2 = x^2 + 2\sqrt{2}x + 2$ : le double produit a été oublié. L''affirmation est donc fausse.'

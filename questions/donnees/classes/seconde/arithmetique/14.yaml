@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est le reste de la division euclidienne du carré d'un entier impair par $2$ ?
 answer: '1'
-explanation: Le carré d'un entier impair est le produit de deux entiers impairs. Il est donc impair et s'écrit $2k+1$ avec $k$ entier naturel.
+explanation: 'Le carré d''un entier impair est le produit de deux entiers impairs : il est impair, de la forme $2k + 1$. Le reste vaut donc $1$.'

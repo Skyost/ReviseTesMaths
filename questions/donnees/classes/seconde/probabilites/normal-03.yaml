@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans un groupe de $120$ personnes, $72$ font du vélo, $45$ de la natation et $24$ pratiquent les deux activités. On choisit une personne au hasard. Donner la probabilité qu'elle ne pratique aucune de ces deux activités en %.
 answer: 22,5
-explanation: Au moins une des deux activités est pratiquée par $72+45-24 = 93$ personnes. Il reste $120-93 = 27$ personnes. La probabilité est $\frac{27}{120} = 0{,}225$, soit $22{,}5$ %.
+explanation: 'Au moins une activité est pratiquée par $72 + 45 - 24 = 93$ personnes. Il en reste $120 - 93 = 27$ : la probabilité vaut donc $\frac{27}{120} = 0{,}225$, soit $22{,}5$ %.'

@@ -3,4 +3,4 @@ type: input
 text: Écrire $C = \frac{2^{-3}\times 2^7}{(2^2)^3}$ sous la forme d'une puissance de $2$, puis donner son écriture décimale.
 decimalOnly: true
 answer: 0,25
-explanation: On a $C = 2^{-3+7-6} = 2^{-2} = \frac{1}{4} = 0{,}25$.
+explanation: 'On a $C = \frac{2^{-3 + 7}}{2^{2 \times 3}} = \frac{2^4}{2^6} = 2^{4 - 6} = 2^{-2} = \frac{1}{4} = 0{,}25$.'

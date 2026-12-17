@@ -7,4 +7,4 @@ choices:
   - $\mathbb{D}$
 answers:
   - 1
-explanation: On a $-\frac{14}{7} = -2$. Ce nombre est entier relatif, mais il n'est pas entier naturel.
+explanation: 'On a $\frac{-14}{7} = -2$ : c''est un entier relatif négatif. Le plus petit ensemble est donc $\mathbb{Z}$.'

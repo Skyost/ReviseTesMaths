@@ -7,4 +7,4 @@ choices:
   - $C$ est le milieu de $[AB]$.
 answers:
   - 1
-explanation: La relation de Chasles donne $\overrightarrow{AC} = \overrightarrow{AB}+\overrightarrow{BC} = 2\overrightarrow{AB}$. C'est la caractérisation vectorielle du milieu.
+explanation: 'D''après la relation de Chasles : $\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{BC} = 2\overrightarrow{AB}$. Donc $B$ est le milieu de $[AC]$.'

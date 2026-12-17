@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux vecteurs de même direction et de même norme sont nécessairement égaux.
 answer: false
-explanation: Ils peuvent être de sens opposés, comme $\overrightarrow{AB}$ et $\overrightarrow{BA}$ lorsque $A\ne B$.
+explanation: 'Un contre-exemple suffit : si $A \neq B$, $\overrightarrow{AB}$ et $\overrightarrow{BA}$ ont même direction et même norme, mais des sens opposés. L''affirmation est donc fausse.'

@@ -7,4 +7,4 @@ choices:
   - $5\overrightarrow{u}-9\overrightarrow{v}$
 answers:
   - 1
-explanation: On développe. On obtient $2\overrightarrow{u}-6\overrightarrow{v}-3\overrightarrow{u}-3\overrightarrow{v} = -\overrightarrow{u}-9\overrightarrow{v}$.
+explanation: 'On développe : $2\overrightarrow{u} - 6\overrightarrow{v} - 3\overrightarrow{u} - 3\overrightarrow{v} = -\overrightarrow{u} - 9\overrightarrow{v}$.'

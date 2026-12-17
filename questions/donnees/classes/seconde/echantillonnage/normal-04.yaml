@@ -10,4 +10,4 @@ text: |-
 
   Calculer la fréquence observée sur l'ensemble des essais.
 answer: 0,48
-explanation: Les nombres de succès sont $200\times 0{,}4 = 80$ et $800\times 0{,}5 = 400$. On obtient $480$ succès sur $1\,000$ essais, soit une fréquence de $0{,}48$.
+explanation: 'Les nombres de succès sont $200 \times 0{,}4 = 80$ et $800 \times 0{,}5 = 400$. Sur l''ensemble, la fréquence vaut donc $\frac{480}{1\,000} = 0{,}48$.'

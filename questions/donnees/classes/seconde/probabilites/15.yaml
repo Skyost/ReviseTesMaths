@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour tous événements $A$ et $B$, on a $P(A\cup B) = P(A)+P(B)$.
 answer: false
-explanation: Il faut retrancher $P(A\cap B)$ pour ne pas compter deux fois les issues communes.
+explanation: 'En général, $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ : l''égalité n''est vraie que si $A$ et $B$ sont incompatibles. L''affirmation est donc fausse.'

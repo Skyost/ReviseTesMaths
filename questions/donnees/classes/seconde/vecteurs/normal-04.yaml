@@ -7,4 +7,4 @@ choices:
   - $\overrightarrow{BD}$
 answers:
   - 1
-explanation: Le point $O$ est le milieu de chacune des diagonales. On a $\overrightarrow{OA}+\overrightarrow{OC} = \overrightarrow{0}$ et $\overrightarrow{OB}+\overrightarrow{OD} = \overrightarrow{0}$. La somme est donc nulle.
+explanation: '$O$ est le milieu des diagonales : $\overrightarrow{OA} + \overrightarrow{OC} = \overrightarrow{0}$ et $\overrightarrow{OB} + \overrightarrow{OD} = \overrightarrow{0}$. La somme est donc nulle.'

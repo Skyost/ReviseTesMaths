@@ -7,4 +7,4 @@ choices:
   - Nécessairement contraires
 answers:
   - 1
-explanation: Les deux événements n'ont aucune issue commune. Cette propriété s'écrit $A\cap B = \emptyset$.
+explanation: 'Deux événements qui ne peuvent pas se réaliser simultanément sont incompatibles : $A \cap B = \emptyset$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: La distance d'un point $M$ à une droite $(d)$ est de $3{,}2$ cm. On choisit $A$ sur $(d)$ tel que $AM = 8$ cm. Soit $H$ le projeté orthogonal de $M$ sur $(d)$. Calculer la mesure en degrés de $\widehat{MAH}$. Arrondir au dixième.
 answer: 23,6
-explanation: On a $MH = 3{,}2$ cm. Dans le triangle $MHA$ rectangle en $H$, $\sin(\widehat{MAH}) = \frac{3{,}2}{8} = 0{,}4$. Ainsi, $\widehat{MAH} = \arcsin(0{,}4)\approx 23{,}6^\circ$.
+explanation: 'On a $MH = 3{,}2$ cm. Dans le triangle $MHA$ rectangle en $H$ : $\sin(\widehat{MAH}) = \frac{3{,}2}{8} = 0{,}4$. Donc $\widehat{MAH} = \arcsin(0{,}4) \approx 23{,}6^\circ$.'

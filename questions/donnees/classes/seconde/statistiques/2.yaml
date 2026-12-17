@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Une série comporte $250$ valeurs. La fréquence de la valeur $8$ est $0{,}12$. Donner son effectif.
-answer: '30'
-explanation: On a $n_i = f_i\times N$. L'effectif de la valeur $8$ vaut donc $0{,}12\times 250 = 30$.
+variables:
+  n: 'choice([50, 200, 250, 400, 500])'
+  p: 'randint(2, 40)'
+conditions:
+  - '(n * p) % 100 == 0'
+text: 'Une série comporte ${{n}}$ valeurs. La fréquence de la valeur $8$ est ${{p / 100}}$. Donner son effectif.'
+answer: '{{n * p / 100}}'
+explanation: 'On a $n_i = f_i \times N = {{p / 100}} \times {{n}} = {{n * p / 100}}$.'

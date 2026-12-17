@@ -5,4 +5,4 @@ associations:
   $f(x) = 0$: $y = 0$
   $f(x) = x$: $y = x$
   $f(x) = -2$: $y = -2$
-explanation: On utilise la droite dont l'équation est donnée par le second membre. Pour $f(x) = 0$, il s'agit de l'axe des abscisses. Pour $f(x) = x$, on utilise la première bissectrice.
+explanation: 'On utilise la droite d''équation $y = \text{second membre}$ : $y = 0$ (axe des abscisses), $y = x$ et $y = -2$.'

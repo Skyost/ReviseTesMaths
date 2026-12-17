@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Quel est le plus petit nombre premier strictement supérieur à $50$ ?
 answer: '53'
-explanation: On a $51 = 3\times 17$ et $52 = 2\times 26$. Le nombre $53$ n'est divisible par aucun nombre premier inférieur ou égal à $\sqrt{53}$, à savoir $2$, $3$, $5$ et $7$.
+explanation: 'On a $51 = 3 \times 17$ et $52 = 2 \times 26$. En revanche, $53$ n''est divisible ni par $2$, ni par $3$, ni par $5$, ni par $7$, et $7 < \sqrt{53} < 8$ : il est premier. C''est donc $53$.'

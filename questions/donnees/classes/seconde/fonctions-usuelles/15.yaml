@@ -7,4 +7,4 @@ choices:
   - $]8;+\infty [$
 answers:
   - 1
-explanation: La fonction cube est strictement croissante sur $\mathbb{R}$. Comme $8 = 2^3$, l'inéquation équivaut à $x>2$.
+explanation: 'On a $8 = 2^3$, et la fonction cube est strictement croissante sur $\mathbb{R}$ : $x^3 > 8$ si et seulement si $x > 2$. Donc $\mathcal{S} = ]2;+\infty[$.'

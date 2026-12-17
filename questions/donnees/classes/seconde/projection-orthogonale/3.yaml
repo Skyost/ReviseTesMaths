@@ -7,4 +7,4 @@ choices:
   - N'importe quel point de $(d)$
 answers:
   - 1
-explanation: La perpendiculaire à $(d)$ passant par $M$ coupe alors $(d)$ au point $M$ lui-même.
+explanation: 'La perpendiculaire à $(d)$ passant par $M$ coupe $(d)$ en $M$ : le projeté de $M$ est donc $M$ lui-même.'

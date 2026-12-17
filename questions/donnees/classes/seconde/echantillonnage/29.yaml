@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $0{,}5-0{,}02 = 0{,}48$ et $0{,}5+0{,}02 = 0{,}52$. On cherche donc les fréquences appartenant à l'intervalle $[0{,}48;0{,}52]$.
+explanation: 'On a $0{,}5 - 0{,}02 = 0{,}48$ et $0{,}5 + 0{,}02 = 0{,}52$. Les fréquences cherchées sont donc celles de $[0{,}48;0{,}52]$ : $0{,}48$ et $0{,}51$.'

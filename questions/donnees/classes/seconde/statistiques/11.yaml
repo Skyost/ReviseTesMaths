@@ -7,4 +7,4 @@ choices:
   - On divise la somme des produits $f_i x_i$ par l'effectif total.
 answers:
   - 1
-explanation: Comme $f_i = \frac{n_i}{N}$, le produit $f_i x_i$ vaut $\frac{n_i x_i}{N}$. En ajoutant ces produits, on retrouve la somme pondérée divisée par l'effectif total.
+explanation: 'On a $\overline{x} = \frac{n_1x_1 + \dots + n_px_p}{N} = f_1x_1 + \dots + f_px_p$ : on additionne les produits $f_ix_i$.'

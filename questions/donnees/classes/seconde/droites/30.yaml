@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Par substitution, on exprime une inconnue en fonction de l'autre. Par combinaison, on cherche à éliminer une inconnue en additionnant des multiples des deux équations.
+explanation: 'Par substitution, on exprime une inconnue en fonction de l''autre. Par combinaison, on élimine une inconnue en ajoutant des multiples des deux équations.'

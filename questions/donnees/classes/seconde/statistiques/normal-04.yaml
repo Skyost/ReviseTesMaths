@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une série comporte $10$ valeurs égales à $6$, $15$ valeurs égales à $8$ et $n$ valeurs égales à $12$. La moyenne est $9$. Déterminer $n$.
 answer: '15'
-explanation: On a $\frac{60+120+12n}{25+n} = 9$. Ainsi, $180+12n = 225+9n$, soit $3n = 45$. On obtient $n = 15$.
+explanation: 'On a $\frac{10 \times 6 + 15 \times 8 + 12n}{25 + n} = 9$, soit $180 + 12n = 225 + 9n$. Donc $3n = 45$ et $n = 15$.'

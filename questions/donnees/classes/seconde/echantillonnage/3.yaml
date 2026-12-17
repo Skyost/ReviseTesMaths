@@ -7,4 +7,4 @@ choices:
   - On ne peut pas obtenir deux fois de suite le même résultat.
 answers:
   - 1
-explanation: Par exemple, avec une pièce équilibrée, même après avoir obtenu cinq fois pile, la probabilité d'obtenir pile au lancer suivant reste égale à $\frac{1}{2}$.
+explanation: 'Des répétitions sont indépendantes lorsque les résultats précédents ne modifient pas les probabilités des issues suivantes. Par exemple, après cinq « pile », la probabilité d''obtenir pile reste $\frac{1}{2}$.'

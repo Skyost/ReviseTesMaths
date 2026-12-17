@@ -1,0 +1,15 @@
+category: quick
+type: input
+variables:
+  x: 'randint(10, 30)'
+  y: 'randint(1, 9)'
+text: |-
+  On considère le programme suivant. Quelle est la valeur finale de `a` ?
+
+  ```python
+  a = {{x}}
+  a -= {{y}}
+  a //= 2
+  ```
+answer: '{{floor((x - y) / 2)}}'
+explanation: 'L''instruction `a -= {{y}}` équivaut à `a = a - {{y}}` : `a` vaut ${{x - y}}$. Puis `a //= 2` équivaut à `a = a // 2` : `a` vaut ${{floor((x - y) / 2)}}$.'

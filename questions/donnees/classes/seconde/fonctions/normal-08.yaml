@@ -7,4 +7,4 @@ choices:
   - Impaire
 answers:
   - 1
-explanation: Le réel $3$ appartient à l'ensemble de définition de $g$, contrairement à $-3$. L'ensemble de définition n'est donc pas symétrique par rapport à $0$.
+explanation: 'On a $3 \in [-2;3]$, mais $-3 \notin [-2;3]$ : l''ensemble de définition n''est pas symétrique par rapport à $0$. La fonction $g$ n''est donc ni paire ni impaire.'

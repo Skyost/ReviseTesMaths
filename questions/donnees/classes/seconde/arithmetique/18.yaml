@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 3
-explanation: On a $57 = 3\times 19$ et $63 = 3\times 21$. Pour $59$ et $61$, aucun des nombres premiers $2$, $3$, $5$ ou $7$ ne convient comme diviseur. Cela suffit car $\sqrt{61}<8$.
+explanation: 'On a $57 = 3 \times 19$ et $63 = 3 \times 21$. En revanche, $59$ et $61$ ne sont divisibles par aucun des nombres premiers $2$, $3$, $5$ et $7$, et $\sqrt{61} < 8$ : ils sont premiers.'

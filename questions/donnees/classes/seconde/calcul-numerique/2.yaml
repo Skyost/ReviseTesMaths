@@ -1,10 +1,5 @@
 category: quick
-type: choice
-text: Simplifier la fraction $\frac{84}{126}$ pour la rendre irréductible.
-choices:
-  - $\frac{2}{3}$
-  - $\frac{4}{6}$
-  - $\frac{7}{9}$
-answers:
-  - 1
-explanation: On a $84 = 2\times 42$ et $126 = 3\times 42$. On simplifie par $42$ pour obtenir $\frac{2}{3}$, qui est irréductible.
+type: expression
+text: 'Simplifier la fraction $\frac{84}{126}$. Donner le résultat sous forme irréductible.'
+answer: '2/3'
+explanation: 'On a $84 = 2 \times 42$ et $126 = 3 \times 42$. On simplifie par $42$ : $\frac{84}{126} = \frac{2}{3}$.'

@@ -1,10 +1,10 @@
 category: quick
-type: choice
-text: Le point $I$ est le milieu du segment $[AB]$. On a $A(-3;1)$ et $B(7;5)$. Donner les coordonnées de $I$.
-choices:
-  - $(2;3)$
-  - $(4;6)$
-  - $(5;2)$
-answers:
-  - 1
-explanation: On calcule les moyennes des coordonnées. On obtient $x_I = \frac{-3+7}{2} = 2$ et $y_I = \frac{1+5}{2} = 3$.
+type: fields
+variables:
+  a: 'randint(-9, 9)'
+  b: 'randint(-9, 9)'
+  c: 'a + 2 * randint(1, 6)'
+  d: 'b + 2 * randint(-5, 5)'
+text: 'On a $A({{a}};{{b}})$ et $B({{c}};{{d}})$. Donner les coordonnées du milieu $I$ du segment $[AB]$.'
+fields: '$I([[{{(a + c) / 2}}]];[[{{(b + d) / 2}}]])$'
+explanation: 'Les coordonnées du milieu sont les moyennes des coordonnées : $x_I = \frac{ {{a}} + ({{c}}) }{2} = {{(a + c) / 2}}$ et $y_I = \frac{ {{b}} + ({{d}}) }{2} = {{(b + d) / 2}}$. Donc $I({{(a + c) / 2}};{{(b + d) / 2}})$.'

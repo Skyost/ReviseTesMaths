@@ -1,0 +1,9 @@
+category: quick
+type: association
+text: 'Associer chaque fonction Python à son rôle.'
+associations:
+  '`str()`': 'Convertir en chaîne de caractères'
+  '`int()`': 'Convertir en nombre entier'
+  '`input()`': 'Demander une saisie'
+  '`print()`': 'Afficher un message'
+explanation: '`str()` et `int()` sont des fonctions de conversion. `input()` récupère une saisie de l''utilisateur, et `print()` affiche un message dans la console.'

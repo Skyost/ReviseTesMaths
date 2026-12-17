@@ -12,4 +12,4 @@ choices:
 answers:
   - 2
   - 3
-explanation: Un produit est nul si et seulement si l'un au moins de ses facteurs est nul. On a donc $x-{{a}} = 0$ ou $x+{{b}} = 0$. Les solutions sont ${{a}}$ et $-{{b}}$.
+explanation: 'Un produit est nul si et seulement si l''un au moins de ses facteurs est nul : $x - {{a}} = 0$ ou $x + {{b}} = 0$. Donc $\mathcal{S} = \{ {{a}} ; -{{b}} \}$.'

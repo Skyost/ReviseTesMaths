@@ -1,0 +1,8 @@
+category: quick
+type: input
+variables:
+  b: 'randint(3, 9)'
+  a: 'randint(20, 99)'
+text: 'Que renvoie l''instruction Python `{{a}} // {{b}}` ?'
+answer: '{{floor(a / b)}}'
+explanation: 'L''opérateur `//` donne le quotient de la division euclidienne : ${{a}} = {{b}} \times {{floor(a / b)}} + {{a % b}}$. L''instruction renvoie donc ${{floor(a / b)}}$.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On résout $x^2-3x-4 = 0$. On reconnaît $(x+1)(x-4) = 0$. Les solutions sont donc $-1$ et $4$.
+explanation: 'On résout $x^2 = 3x + 4$, soit $x^2 - 3x - 4 = 0$. Or, $(x + 1)(x - 4) = x^2 - 3x - 4$ : donc $x = -1$ ou $x = 4$.'

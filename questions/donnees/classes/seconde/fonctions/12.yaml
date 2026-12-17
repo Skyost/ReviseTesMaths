@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ | $1$ | $0$ | $1$ | $1$ |
 answer: '3'
-explanation: On repère les trois colonnes dans lesquelles la seconde ligne vaut $1$. Les antécédents lus sont $-3$, $0$ et $4$.
+explanation: 'On cherche les colonnes où $f(x) = 1$ : les antécédents de $1$ sont $-3$, $0$ et $4$. Il y en a donc $3$.'

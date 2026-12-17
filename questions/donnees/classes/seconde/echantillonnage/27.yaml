@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une simulation de $500$ lancers d'une pièce donne une fréquence de pile de $0{,}51$. Quelle est la fréquence de face ?
-answer: 0,49
-explanation: On obtient soit pile, soit face. La somme des deux fréquences vaut donc $1$. On a $1-0{,}51 = 0{,}49$.
+variables:
+  p: 'randint(40, 60)'
+  f: 'p / 100'
+text: 'Une simulation de $500$ lancers d''une pièce donne une fréquence de pile de ${{f}}$. Quelle est la fréquence de face ?'
+answer: '{{(100 - p) / 100}}'
+explanation: 'Chaque lancer donne pile ou face : la somme des deux fréquences vaut $1$. La fréquence de face vaut donc $1 - {{f}} = {{(100 - p) / 100}}$.'

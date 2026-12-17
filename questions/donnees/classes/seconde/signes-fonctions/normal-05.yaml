@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;-4[\cup]4;+\infty [$
 answers:
   - 1
-explanation: On factorise $x^2-16 = (x-4)(x+4)$. Les deux facteurs sont de signes contraires pour $-4<x<4$. On exclut les deux racines.
+explanation: 'On a $x^2 - 16 = (x - 4)(x + 4)$. D''après un tableau de signes, ce produit est strictement négatif sur $]-4;4[$. Donc $\mathcal{S} = ]-4;4[$.'

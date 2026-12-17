@@ -7,4 +7,4 @@ choices:
   - $2\overrightarrow{IM}$
 answers:
   - 1
-explanation: D'après la relation de Chasles, la somme vaut $\overrightarrow{MI}+\overrightarrow{IA}+\overrightarrow{MI}+\overrightarrow{IB}$. Comme $I$ est le milieu de $[AB]$, $\overrightarrow{IA}+\overrightarrow{IB} = \overrightarrow{0}$. Il reste $2\overrightarrow{MI}$.
+explanation: 'D''après la relation de Chasles : $\overrightarrow{MA} + \overrightarrow{MB} = \overrightarrow{MI} + \overrightarrow{IA} + \overrightarrow{MI} + \overrightarrow{IB}$. Or, $\overrightarrow{IA} + \overrightarrow{IB} = \overrightarrow{0}$ : donc $\overrightarrow{MA} + \overrightarrow{MB} = 2\overrightarrow{MI}$.'

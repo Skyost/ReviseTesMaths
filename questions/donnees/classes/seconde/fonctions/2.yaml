@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On applique $f$ au nombre $-4$ et on obtient $2$. Le nombre $-4$ est donc un antécédent de $2$ et $2$ est l'image de $-4$.
+explanation: 'On a $f(-4) = 2$ : $2$ est l''image de $-4$ par $f$, et $-4$ est un antécédent de $2$ par $f$.'

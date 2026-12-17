@@ -7,4 +7,4 @@ choices:
   - $(1;0)$
 answers:
   - 1
-explanation: Le vecteur nul s'écrit $0\overrightarrow{i}+0\overrightarrow{j}$ dans toute base $(\overrightarrow{i};\overrightarrow{j})$ du plan.
+explanation: 'On a $\overrightarrow{0} = 0\overrightarrow{i} + 0\overrightarrow{j}$ : ses coordonnées sont donc $(0;0)$.'

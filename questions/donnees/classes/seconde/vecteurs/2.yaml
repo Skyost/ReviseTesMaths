@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: Le point de départ d'un représentant peut changer. Il suffit de conserver la direction, le sens et la longueur de la flèche.
+explanation: 'Un vecteur non nul est caractérisé par sa direction, son sens et sa norme. Son origine, elle, peut changer d''un représentant à l''autre.'

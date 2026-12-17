@@ -7,4 +7,4 @@ choices:
   - $MP<MH$
 answers:
   - 1
-explanation: Si $M\ne H$, le triangle $MHP$ est rectangle en $H$ et $[MP]$ est son hypoténuse. Si $M = H$, on a $MH = 0$ et $MP>0$. Dans les deux cas, $MP>MH$.
+explanation: 'Le triangle $MHP$ est rectangle en $H$ : $[MP]$ est son hypoténuse, le plus long côté. Donc $MP > MH$.'

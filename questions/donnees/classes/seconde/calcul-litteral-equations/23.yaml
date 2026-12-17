@@ -7,4 +7,4 @@ choices:
   - $0$
 answers:
   - 1
-explanation: Un carré est nul si et seulement si sa base est nulle. Il faut donc que $x+1 = 0$, soit $x = -1$.
+explanation: 'Un carré est nul si et seulement si le nombre est nul : $x + 1 = 0$, soit $x = -1$. Donc $\mathcal{S} = \{-1\}$.'

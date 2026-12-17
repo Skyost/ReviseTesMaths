@@ -16,4 +16,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: La fonction est croissante sur $[-2;1]$ et décroissante sur $[1;4]$. On applique la définition sur chacun de ces deux intervalles.
+explanation: 'La fonction $f$ est croissante sur $[-2;1]$ : $f(-1) \leq f(0)$. Elle est décroissante sur $[1;4]$ : $f(2) \geq f(3)$. En revanche, $f(4) = 1 > -5 = f(-2)$ et $f(1) = 3 > f(-2)$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si une fraction est irréductible, alors son numérateur et son dénominateur sont premiers.
 answer: false
-explanation: La fraction $\frac{8}{9}$ est irréductible, pourtant ni $8$ ni $9$ ne sont premiers.
+explanation: 'Un contre-exemple suffit : $\frac{8}{9}$ est irréductible, mais ni $8$ ni $9$ ne sont premiers. L''affirmation est donc fausse.'

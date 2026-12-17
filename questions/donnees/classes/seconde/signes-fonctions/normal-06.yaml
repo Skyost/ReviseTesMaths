@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;0]\cup[1;+\infty [$
 answers:
   - 1
-explanation: On résout $x^2\le x$, c'est-à-dire $x(x-1)\le 0$. Le tableau de signes donne $\mathcal{S} = [0;1]$.
+explanation: 'On résout $x^2 \leq x$, soit $x(x - 1) \leq 0$. D''après un tableau de signes : $\mathcal{S} = [0;1]$.'

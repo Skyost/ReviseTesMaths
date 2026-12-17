@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Soient $A(1;2)$ et $B(1;-6)$ dans un repère orthonormé. Calculer $AB$.
 answer: '8'
-explanation: Les deux points ont la même abscisse. La distance $AB$ est donc égale à la valeur absolue de la différence des ordonnées, soit $\vert-6-2\vert = 8$.
+explanation: 'On a $\overrightarrow{AB}(0;-8)$. Donc $AB = \sqrt{0^2 + (-8)^2} = 8$.'

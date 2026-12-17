@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $f(a) = 3$, soit $a^2-2a+3 = 3$. On factorise et on obtient $a(a-2) = 0$, d'où $a = 0$ ou $a = 2$.
+explanation: 'On a $f(a) = 3$, soit $a^2 - 2a = 0$, c''est-à-dire $a(a - 2) = 0$. Donc $a = 0$ ou $a = 2$.'

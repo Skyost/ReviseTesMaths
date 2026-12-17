@@ -12,4 +12,4 @@ answers:
   - 2
   - 3
   - 4
-explanation: Comme $9^2<97<10^2$, on a $9<\sqrt{97}<10$. Les nombres premiers à tester sont donc $2$, $3$, $5$ et $7$.
+explanation: 'On a $9^2 = 81 < 97 < 100 = 10^2$, donc $9 < \sqrt{97} < 10$. On teste donc les nombres premiers $2$, $3$, $5$ et $7$.'

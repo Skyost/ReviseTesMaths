@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Les valeurs interdites sont $-5$ et $5$. Pour les autres réels, on résout $(3x+1)(x-1) = 0$. Les deux solutions $-\frac{1}{3}$ et $1$ conviennent.
+explanation: 'Les valeurs interdites sont $-5$ et $5$. On résout $(3x + 1)(x - 1) = 0$ : $x = -\frac{1}{3}$ ou $x = 1$, qui ne sont pas interdites. Donc $\mathcal{S} = \left\{-\frac{1}{3};1\right\}$.'

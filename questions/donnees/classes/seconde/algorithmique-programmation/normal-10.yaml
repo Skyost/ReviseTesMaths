@@ -1,0 +1,24 @@
+category: normal
+type: choice
+text: |-
+  On considère la fonction suivante. Que renvoie `mention(14)` ?
+
+  ```python
+  def mention(note):
+      if note >= 16:
+          return "Très bien"
+      elif note >= 14:
+          return "Bien"
+      elif note >= 12:
+          return "Assez bien"
+      else:
+          return "Aucune"
+  ```
+choices:
+  - '`"Bien"`'
+  - '`"Assez bien"`'
+  - '`"Très bien"`'
+  - '`"Aucune"`'
+answers:
+  - 1
+explanation: 'La condition `14 >= 16` est fausse, puis `14 >= 14` est vraie : la fonction renvoie `"Bien"`, sans tester les conditions suivantes.'

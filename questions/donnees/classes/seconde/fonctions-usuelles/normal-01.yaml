@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Soit $f$ une fonction affine telle que $f(-1) = 7$ et $f(3) = -5$. Déterminer $f(x)$.
-choices:
-  - $-3x+4$
-  - $3x+10$
-  - $-3x+7$
-answers:
-  - 1
-explanation: Le coefficient directeur vaut $\frac{-5-7}{3-(-1)} = -3$. On a $f(-1) = 3+b = 7$, donc $b = 4$. Ainsi, $f(x) = -3x+4$.
+type: expression
+text: 'Soit $f$ une fonction affine telle que $f(-1) = 7$ et $f(3) = -5$. Compléter : $f(x) = \dots$'
+answer: '-3x + 4'
+explanation: 'Le coefficient directeur vaut $a = \frac{f(3) - f(-1)}{3 - (-1)} = \frac{-5 - 7}{4} = -3$. Alors : $f(-1) = 3 + b = 7$, donc $b = 4$. Ainsi, $f(x) = -3x + 4$.'

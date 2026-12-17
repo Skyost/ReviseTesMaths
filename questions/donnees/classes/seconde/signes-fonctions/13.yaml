@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: Deux nombres strictement négatifs sont de même signe. D'après la règle des signes, leur produit est strictement positif.
+explanation: 'D''après la règle des signes, le produit de deux nombres négatifs est positif.'

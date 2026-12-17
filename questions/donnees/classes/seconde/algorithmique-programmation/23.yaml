@@ -1,0 +1,15 @@
+category: quick
+type: input
+variables:
+  n: 'randint(4, 10)'
+text: |-
+  On considère le programme suivant. Quel nombre ce programme affiche-t-il ?
+
+  ```python
+  s = 0
+  for i in range({{n}}):
+      s += i
+  print(s)
+  ```
+answer: '{{n * (n - 1) / 2}}'
+explanation: 'La variable `i` prend les valeurs $0$, $1$, …, ${{n - 1}}$. Donc `s` vaut $0 + 1 + \dots + {{n - 1}} = {{n * (n - 1) / 2}}$.'

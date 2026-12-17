@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On simule $100$ échantillons de taille $50$ et on calcule une fréquence par échantillon. Combien de fréquences obtient-on ?
 answer: '100'
-explanation: À chaque échantillon correspond une fréquence. On calcule donc autant de fréquences qu'il y a d'échantillons, soit $100$.
+explanation: 'À chaque échantillon correspond une fréquence : on en obtient donc $100$.'

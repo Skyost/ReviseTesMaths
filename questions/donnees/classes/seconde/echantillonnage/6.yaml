@@ -7,4 +7,4 @@ choices:
   - À la fréquence des $0$
 answers:
   - 1
-explanation: Chaque $1$ augmente la somme d'une unité et chaque $0$ la laisse inchangée. Il suffit donc d'additionner les valeurs pour compter les $1$.
+explanation: 'Chaque $1$ augmente la somme de $1$, et chaque $0$ ne la change pas. La somme est donc égale au nombre de $1$.'

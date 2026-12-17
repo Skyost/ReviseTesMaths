@@ -1,0 +1,17 @@
+category: normal
+type: input
+variables:
+  t: 'choice([[4728, 4], [91, 2], [100000, 6], [3070, 4], [5, 1], [123456, 6]])'
+text: |-
+  On considère la fonction suivante. Que renvoie `mystere({{t[0]}})` ?
+
+  ```python
+  def mystere(n):
+      c = 0
+      while n > 0:
+          n = n // 10
+          c += 1
+      return c
+  ```
+answer: '{{t[1]}}'
+explanation: 'À chaque tour, `n // 10` supprime le chiffre des unités de `n`, et `c` augmente de $1$. La boucle s''arrête quand `n` vaut $0$ : la fonction compte donc les chiffres de ${{t[0]}}$. Elle renvoie ${{t[1]}}$.'

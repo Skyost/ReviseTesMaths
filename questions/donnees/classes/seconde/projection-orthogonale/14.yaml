@@ -7,4 +7,4 @@ choices:
   - La médiatrice de $[BC]$
 answers:
   - 1
-explanation: La droite $(AH)$ passe par le sommet $A$ et est perpendiculaire à la droite $(BC)$ portant le côté opposé.
+explanation: 'La droite $(AH)$ passe par $A$ et est perpendiculaire à $(BC)$ : c''est la hauteur issue de $A$.'

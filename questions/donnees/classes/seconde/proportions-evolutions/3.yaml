@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Dans un lycée de $800$ élèves, $320$ étudient l'espagnol. Donner la proportion d'élèves étudiant l'espagnol en %.
-answer: '40'
-explanation: On calcule $320\div 800 = 0{,}4$. La proportion est donc de $40$ %.
+variables:
+  n: 'choice([200, 400, 500, 800, 1000])'
+  p: 'randint(5, 95)'
+conditions:
+  - '(n * p) % 100 == 0'
+text: 'Dans un lycée de ${{n}}$ élèves, ${{n * p / 100}}$ étudient l''espagnol. Donner la proportion d''élèves étudiant l''espagnol, en %.'
+answer: '{{p}}'
+explanation: 'La proportion vaut $\frac{ {{n * p / 100}} }{ {{n}} } = {{p / 100}}$, soit ${{p}}$ %.'

@@ -1,0 +1,13 @@
+category: quick
+type: input
+variables:
+  n: 'randint(3, 12)'
+text: |-
+  On considère le programme suivant. Combien de fois ce programme affiche-t-il « Bonjour » ?
+
+  ```python
+  for i in range({{n}}):
+      print("Bonjour")
+  ```
+answer: '{{n}}'
+explanation: '`range({{n}})` contient les entiers de $0$ à ${{n - 1}}$ : la boucle est donc exécutée ${{n}}$ fois.'

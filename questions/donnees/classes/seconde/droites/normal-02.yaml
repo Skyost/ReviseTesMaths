@@ -7,4 +7,4 @@ choices:
   - $5x-2y+17 = 0$
 answers:
   - 1
-explanation: Une équation est de la forme $5x-2y+c = 0$. On remplace $x$ et $y$ par les coordonnées de $A$. On obtient $15+2+c = 0$, soit $c = -17$.
+explanation: 'Un vecteur directeur $(-b;a) = (2;5)$ donne $a = 5$ et $b = -2$ : l''équation est de la forme $5x - 2y + c = 0$. Or, $A$ appartient à la droite : $15 + 2 + c = 0$, donc $c = -17$. Une équation est donc $5x - 2y - 17 = 0$.'

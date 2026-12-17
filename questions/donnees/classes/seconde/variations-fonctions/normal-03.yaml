@@ -9,4 +9,4 @@ text: |-
 
   Calculer la différence entre le maximum et le minimum de $f$ sur $[-3;5]$.
 answer: '8'
-explanation: Le maximum de $f$ est $6$, atteint en $-1$. Son minimum est $-2$, atteint en $2$. Leur différence vaut $6-(-2) = 8$.
+explanation: 'Le maximum vaut $6$ (en $-1$), et le minimum $-2$ (en $2$). Leur différence vaut donc $6 - (-2) = 8$.'

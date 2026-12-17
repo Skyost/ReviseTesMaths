@@ -1,5 +1,12 @@
 category: quick
 type: input
-text: Soit $f:x\mapsto \frac{2x+1}{x-3}$. Calculer $f(4)$.
-answer: '9'
-explanation: On a $f(4) = \frac{2\times 4+1}{4-3} = \frac{9}{1} = 9$.
+variables:
+  a: 'randint(2, 5)'
+  b: 'randint(1, 5)'
+  c: 'randint(1, 5)'
+  x: 'c + randint(1, 3)'
+conditions:
+  - '(a * x + b) % (x - c) == 0'
+text: 'Soit $f : x \mapsto \frac{ {{a}}x + {{b}} }{x - {{c}} }$. Calculer $f({{x}})$.'
+answer: '{{(a * x + b) / (x - c)}}'
+explanation: 'On remplace $x$ par ${{x}}$ : $f({{x}}) = \frac{ {{a}} \times {{x}} + {{b}} }{ {{x}} - {{c}} } = \frac{ {{a * x + b}} }{ {{x - c}} } = {{(a * x + b) / (x - c)}}$.'

@@ -7,4 +7,4 @@ choices:
   - Constante
 answers:
   - 1
-explanation: Pour $0<a<b$, on a $\frac{1}{a}-\frac{1}{b} = \frac{b-a}{ab}>0$. Ainsi, $\frac{1}{a}>\frac{1}{b}$.
+explanation: 'Pour $0 < a < b$ : $\frac{1}{a} - \frac{1}{b} = \frac{b - a}{ab} > 0$. La fonction inverse est donc strictement décroissante sur $]0;+\infty[$.'

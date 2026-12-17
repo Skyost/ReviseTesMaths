@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $\sqrt{50} = \sqrt{25\times 2} = \sqrt{25}\times \sqrt{2} = 5\sqrt{2}$. La racine carrée d'une somme n'est en général pas la somme des racines carrées.
+explanation: 'On a $\sqrt{50} = \sqrt{25 \times 2} = \sqrt{25} \times \sqrt{2} = 5\sqrt{2}$. En revanche, $\sqrt{25} + \sqrt{25} = 10$ et $10\sqrt{5} = \sqrt{500}$.'

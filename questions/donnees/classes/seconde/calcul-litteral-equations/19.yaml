@@ -7,4 +7,4 @@ variables:
   d: (a-c)*randint(3, 8)-b
 text: Résoudre dans $\mathbb{R}$ l'équation ${{a}}x-{{b}} = {{c}}x+{{d}}$.
 answer: '{{(d+b)/(a-c)}}'
-explanation: On retranche ${{c}}x$ puis on ajoute ${{b}}$ aux deux membres. On obtient ${{a-c}}x = {{d+b}}$, soit $x = {{(d+b)/(a-c)}}$.
+explanation: 'On retranche ${{c}}x$, puis on ajoute ${{b}}$ aux deux membres : ${{a-c}}x = {{d+b}}$. Donc $x = {{(d+b)/(a-c)}}$ et $\mathcal{S} = \{ {{(d+b)/(a-c)}} \}$.'

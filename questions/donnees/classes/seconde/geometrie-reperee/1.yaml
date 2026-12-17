@@ -8,4 +8,4 @@ choices:
   - égaux
 answers:
   - 1
-explanation: Si les deux vecteurs étaient colinéaires, leurs combinaisons linéaires ne permettraient pas d'obtenir tous les vecteurs du plan.
+explanation: 'Deux vecteurs forment une base du plan s''ils ne sont pas colinéaires.'

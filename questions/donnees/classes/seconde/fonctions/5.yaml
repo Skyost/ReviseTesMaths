@@ -4,4 +4,4 @@ variables:
   a: randint(2, 9)
 text: On considère $g:x\mapsto \frac{1}{x- {{a}} }$. Quel réel doit-on exclure de son ensemble de définition ?
 answer: '{{a}}'
-explanation: Il faut que le dénominateur soit non nul. On a $x-{{a}} = 0$ si et seulement si $x = {{a}}$.
+explanation: 'Le dénominateur doit être non nul. Or, $x - {{a}} = 0$ si et seulement si $x = {{a}}$ : on exclut donc ${{a}}$.'

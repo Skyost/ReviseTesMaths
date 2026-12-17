@@ -7,4 +7,4 @@ choices:
   - Il doit contenir uniquement des nombres positifs.
 answers:
   - 1
-explanation: Pour pouvoir comparer $f(x)$ et $f(-x)$, il faut que, pour tout $x$ de l'ensemble de définition, $-x$ appartienne aussi à cet ensemble.
+explanation: 'Pour comparer $f(x)$ et $f(-x)$, il faut que $-x$ appartienne à l''ensemble de définition dès que $x$ y appartient : il doit être symétrique par rapport à $0$.'

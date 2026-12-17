@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On lance $50$ fois une même pièce et on note le résultat de chaque lancer. Quelle est la taille de l'échantillon obtenu ?
 answer: '50'
-explanation: Chaque lancer fournit un résultat. On obtient donc un échantillon de taille $50$.
+explanation: 'Chaque lancer fournit un résultat : on obtient donc un échantillon de taille $50$.'

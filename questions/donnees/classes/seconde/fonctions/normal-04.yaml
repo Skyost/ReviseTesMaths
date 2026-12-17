@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On résout $(x-2)^2 = 4$. On a $x-2 = -2$ ou $x-2 = 2$. Les deux solutions $0$ et $4$ appartiennent à $[-1;5]$.
+explanation: 'On résout $(x - 2)^2 = 4$ : $x - 2 = -2$ ou $x - 2 = 2$, soit $x = 0$ ou $x = 4$. Or, ces deux valeurs appartiennent à $[-1;5]$ : ce sont donc les antécédents de $4$.'

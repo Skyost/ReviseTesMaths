@@ -8,4 +8,4 @@ choices:
   - nombres rationnels
 answers:
   - 1
-explanation: On a $\mathbb{N} = \{0;1;2;3;\dots\}$. Le premier entier naturel est donc $0$.
+explanation: '$\mathbb{N}$ désigne l''ensemble des entiers naturels : $\mathbb{N} = \{0;1;2;3;\dots\}$.'

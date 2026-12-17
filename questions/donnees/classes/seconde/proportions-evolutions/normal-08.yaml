@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Un prix a augmenté deux fois. La première hausse était de $10$ % et le taux global d'augmentation est de $32$ %. Quel est le pourcentage de la seconde hausse ?
 answer: '20'
-explanation: Le produit des deux coefficients multiplicateurs vaut $1{,}32$. Le second coefficient vaut $1{,}32\div 1{,}1 = 1{,}2$. La seconde hausse est donc de $20$ %.
+explanation: 'On note $c$ le second coefficient multiplicateur. Alors : $1{,}1 \times c = 1{,}32$, donc $c = 1{,}2$. La seconde hausse est donc de $20$ %.'

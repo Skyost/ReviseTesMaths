@@ -7,4 +7,4 @@ choices:
   - $0$
 answers:
   - 1
-explanation: La valeur $5$ est interdite. Le numérateur s'annule pour $x = -5$ ou $x = 5$. On ne garde donc que $-5$ et $\mathcal{S} = \{-5\}$.
+explanation: 'La valeur $5$ est interdite. Le numérateur $x^2 - 25 = (x - 5)(x + 5)$ s''annule pour $-5$ et $5$ : on ne garde que $-5$. Donc $\mathcal{S} = \{-5\}$.'

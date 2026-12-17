@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $\Vert -3\overrightarrow{u}\Vert$ sachant que $\Vert \overrightarrow{u}\Vert = 4$.
-answer: '12'
-explanation: On a $\Vert -3\overrightarrow{u}\Vert = \vert-3\vert\times \Vert \overrightarrow{u}\Vert = 3\times 4 = 12$.
+variables:
+  k: 'randint(-6, 6, [-1, 0, 1])'
+  n: 'randint(2, 9)'
+text: 'Calculer $\Vert {{k}}\overrightarrow{u} \Vert$, sachant que $\Vert \overrightarrow{u} \Vert = {{n}}$.'
+answer: '{{abs(k) * n}}'
+explanation: 'On a $\Vert {{k}}\overrightarrow{u} \Vert = |{{k}}| \times \Vert \overrightarrow{u} \Vert = {{abs(k)}} \times {{n}} = {{abs(k) * n}}$.'

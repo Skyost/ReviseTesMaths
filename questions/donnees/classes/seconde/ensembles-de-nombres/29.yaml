@@ -5,4 +5,4 @@ variables:
   b: a+2*randint(2, 8)
 text: Donner le centre de l'intervalle $[{{a}};{{b}}]$.
 answer: '{{(a+b)/2}}'
-explanation: Le centre est le milieu des deux bornes. Son abscisse vaut $\frac{ {{a}}+{{b}} }{2} = {{(a+b)/2}}$.
+explanation: 'Le centre de $[a;b]$ est $\frac{a + b}{2}$. Ici : $\frac{ {{a}} + {{b}} }{2} = {{(a+b)/2}}$.'

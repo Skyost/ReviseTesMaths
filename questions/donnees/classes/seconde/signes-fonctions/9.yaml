@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: La fonction affine est strictement décroissante car $a<0$. Après la valeur pour laquelle elle s'annule, ses images sont donc strictement négatives.
+explanation: 'Comme $a < 0$, la fonction est strictement décroissante : après $-\frac{b}{a}$, ses images sont strictement négatives.'

@@ -1,10 +1,12 @@
 category: quick
-type: choice
-text: Développer $(2x-1)(x+3)$.
-choices:
-  - $2x^2+5x-3$
-  - $2x^2+7x-3$
-  - $2x^2+6x-3$
-answers:
-  - 1
-explanation: Par double distributivité, on obtient $2x^2+6x-x-3 = 2x^2+5x-3$.
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 5)'
+  b: 'randint(1, 5)'
+  c: 'randint(2, 6)'
+conditions:
+  - 'a * c - b > 1'
+text: 'Développer et réduire $({{a}}x - {{b}})(x + {{c}})$.'
+answer: '{{a}}x^2 + {{a * c - b}}x - {{b * c}}'
+explanation: 'Par double distributivité : $({{a}}x - {{b}})(x + {{c}}) = {{a}}x^2 + {{a * c}}x - {{b}}x - {{b * c}} = {{a}}x^2 + {{a * c - b}}x - {{b * c}}$.'

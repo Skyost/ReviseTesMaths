@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le coefficient directeur doit être strictement négatif. Le coefficient $0$ donnerait une fonction constante et $4$ une fonction strictement croissante.
+explanation: 'Une fonction affine est strictement décroissante si son coefficient directeur est strictement négatif : $-2$ et $-0{,}1$ conviennent.'

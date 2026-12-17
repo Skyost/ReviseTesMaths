@@ -1,0 +1,13 @@
+category: quick
+type: input
+variables:
+  a: 'randint(2, 99)'
+text: |-
+  On considère le programme suivant. Quel nombre ce programme affiche-t-il ?
+
+  ```python
+  bonjour = {{a}}
+  print(bonjour)
+  ```
+answer: '{{a}}'
+explanation: 'Sans guillemets, `bonjour` désigne la variable : `print(bonjour)` affiche donc sa valeur, ${{a}}$.'

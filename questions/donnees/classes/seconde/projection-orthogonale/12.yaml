@@ -7,4 +7,4 @@ choices:
   - Rectangle en $A$
 answers:
   - 1
-explanation: Comme $H$ et $A$ sont deux points distincts de $(d)$, on a $(HA) = (d)$. Or, $(MH)\perp(d)$. L'angle $\widehat{MHA}$ est donc droit.
+explanation: 'On a $(HA) = (d)$ et $(MH) \perp (d)$ : l''angle $\widehat{MHA}$ est droit. Le triangle $MHA$ est donc rectangle en $H$.'

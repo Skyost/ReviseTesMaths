@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Multiplier un vecteur non nul par un réel strictement positif conserve son sens. Les coefficients $-3$ et $-1$ changent ce sens.
+explanation: 'Multiplier un vecteur non nul par un réel strictement positif conserve son sens : $2\overrightarrow{u}$ et $0{,}5\overrightarrow{u}$ conviennent.'

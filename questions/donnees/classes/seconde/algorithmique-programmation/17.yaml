@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: 'L''expression Python `12 > 11 and 10 <= 9` vaut `True`.'
+answer: false
+explanation: '`12 > 11` vaut `True`, mais `10 <= 9` vaut `False`. Or, `a and b` n''est vrai que si `a` et `b` sont vrais : l''expression vaut donc `False`. L''affirmation est fausse.'

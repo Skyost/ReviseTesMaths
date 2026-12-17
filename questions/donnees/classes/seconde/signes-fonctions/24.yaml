@@ -7,4 +7,4 @@ choices:
   - $x^2 = x$
 answers:
   - 1
-explanation: On multiplie les deux membres de l'inégalité $x<1$ par le nombre strictement positif $x$. On obtient $x^2<x$.
+explanation: 'On multiplie $x < 1$ par $x > 0$ : $x^2 < x$.'

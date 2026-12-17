@@ -1,0 +1,15 @@
+category: quick
+type: input
+variables:
+  t: 'choice([[20, 32], [50, 64], [100, 128], [10, 16], [200, 256], [30, 32]])'
+text: |-
+  On considère le programme suivant. Quel nombre ce programme affiche-t-il ?
+
+  ```python
+  x = 1
+  while x < {{t[0]}}:
+      x = x * 2
+  print(x)
+  ```
+answer: '{{t[1]}}'
+explanation: 'La variable `x` prend les valeurs $1$, $2$, $4$, $8$, … tant que `x < {{t[0]}}`. La boucle s''arrête à la première puissance de $2$ supérieure ou égale à ${{t[0]}}$ : le programme affiche donc ${{t[1]}}$.'

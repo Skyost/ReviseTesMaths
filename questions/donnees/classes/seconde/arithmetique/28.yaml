@@ -7,4 +7,4 @@ choices:
   - Son dénominateur est impair.
 answers:
   - 1
-explanation: Un diviseur commun strictement supérieur à $1$ permettrait de simplifier la fraction. Il faut donc que le seul diviseur positif commun soit $1$.
+explanation: 'Une fraction est irréductible lorsque son numérateur et son dénominateur sont premiers entre eux : leur seul diviseur positif commun est $1$.'

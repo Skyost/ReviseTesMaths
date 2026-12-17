@@ -7,4 +7,4 @@ choices:
   - $f(x)\times g(x)$
 answers:
   - 1
-explanation: Si $f(x)-g(x)>0$, alors $f(x)>g(x)$. Si la différence est négative, alors $f(x)\le g(x)$. Elle est nulle lorsque les deux images sont égales.
+explanation: 'On étudie le signe de $f(x) - g(x)$ : s''il est positif, $f(x) \geq g(x)$ ; sinon, $f(x) \leq g(x)$.'

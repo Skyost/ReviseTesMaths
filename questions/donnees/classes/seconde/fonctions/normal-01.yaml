@@ -7,4 +7,4 @@ choices:
   - $\mathbb{R}\setminus\{-0{,}5\}$
 answers:
   - 1
-explanation: Le dénominateur s'annule lorsque $x^2 = 9$, c'est-à-dire pour $x = -3$ ou $x = 3$. On exclut ces deux valeurs de $\mathbb{R}$.
+explanation: 'Le dénominateur s''annule lorsque $x^2 = 9$, soit $x = -3$ ou $x = 3$. L''ensemble de définition est donc $\mathbb{R} \setminus \{-3;3\}$.'

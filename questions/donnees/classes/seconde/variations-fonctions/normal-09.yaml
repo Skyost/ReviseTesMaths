@@ -7,4 +7,4 @@ choices:
   - $6\le f(x)\le 8$
 answers:
   - 1
-explanation: Le minimum est atteint en $0$ et vaut $-3$. Le maximum est la plus grande des images des deux bornes, soit $8$.
+explanation: 'Le minimum vaut $f(0) = -3$. Le maximum est la plus grande des images des bornes : $8 > 6$. Donc $-3 \leq f(x) \leq 8$.'

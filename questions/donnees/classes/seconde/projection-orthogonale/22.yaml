@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: On a $AH = 4$ cm et $AM = 5$ cm dans le triangle $MHA$ rectangle en $H$. Calculer $\cos(\widehat{MAH})$.
-answer: 0,8
-explanation: On a $\cos(\widehat{MAH}) = \frac{AH}{AM} = \frac{4}{5} = 0{,}8$.
+variables:
+  a: 'randint(1, 9)'
+  m: 'choice([2, 4, 5, 10])'
+conditions:
+  - 'a < m'
+text: 'Dans le triangle $MHA$ rectangle en $H$, on a $AH = {{a}}$ cm et $AM = {{m}}$ cm. Calculer $\cos(\widehat{MAH})$.'
+answer: '{{a / m}}'
+explanation: 'Le côté adjacent à l''angle en $A$ est $[AH]$ : $\cos(\widehat{MAH}) = \frac{AH}{AM} = \frac{ {{a}} }{ {{m}} } = {{a / m}}$.'

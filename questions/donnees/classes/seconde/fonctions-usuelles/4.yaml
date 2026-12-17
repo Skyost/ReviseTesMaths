@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Soit $f:x\mapsto 2-5x$. Donner l'antécédent de $-8$ par $f$.
-answer: '2'
-explanation: On résout $2-5x = -8$. On obtient $-5x = -10$, puis $x = 2$.
+variables:
+  b: 'randint(1, 9)'
+  a: 'randint(2, 6)'
+  x: 'randint(-4, 5, [0])'
+text: 'Soit $f : x \mapsto {{b}} - {{a}}x$. Donner l''antécédent de ${{b - a * x}}$ par $f$.'
+answer: '{{x}}'
+explanation: 'On résout ${{b}} - {{a}}x = {{b - a * x}}$ : $-{{a}}x = {{0 - a * x}}$, donc $x = {{x}}$. L''antécédent est donc ${{x}}$.'

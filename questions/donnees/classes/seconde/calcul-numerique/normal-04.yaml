@@ -7,4 +7,4 @@ choices:
   - $16\times 10^{-3}$
 answers:
   - 1
-explanation: On a $D = \frac{6\times 8}{3}\times 10^{4-7-2} = 16\times 10^{-5}$. En écriture scientifique, $D = 1{,}6\times 10^{-4}$.
+explanation: 'On a $D = \frac{6 \times 8}{3} \times 10^{4 - 7 - 2} = 16 \times 10^{-5} = 1{,}6 \times 10^1 \times 10^{-5} = 1{,}6 \times 10^{-4}$.'

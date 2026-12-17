@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Deux engrenages ont respectivement $24$ et $36$ dents. On repère deux dents qui sont en contact. Combien de tours complets doit effectuer la roue de $24$ dents avant que ces deux dents se retrouvent en contact pour la première fois ?
 answer: '3'
-explanation: Le plus petit multiple strictement positif commun à $24$ et à $36$ est $72$. Il faut donc que $72$ dents défilent. La roue de $24$ dents effectue $72\div 24 = 3$ tours.
+explanation: 'On a $24 = 2^3 \times 3$ et $36 = 2^2 \times 3^2$ : leur plus petit multiple commun vaut $2^3 \times 3^2 = 72$. La roue de $24$ dents effectue donc $72 \div 24 = 3$ tours.'

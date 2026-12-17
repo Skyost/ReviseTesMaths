@@ -7,4 +7,4 @@ choices:
   - $\emptyset$
 answers:
   - 1
-explanation: Tout réel est inférieur ou égal à $2$ ou supérieur ou égal à $1$. Les deux intervalles se recouvrent même sur $[1;2]$.
+explanation: 'Tout réel est inférieur ou égal à $2$ ou supérieur ou égal à $1$. Donc $]-\infty;2] \cup [1;+\infty[ = \mathbb{R}$.'

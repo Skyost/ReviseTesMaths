@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Si une quantité est multipliée par $1{,}25$, par quel nombre doit-on multiplier le résultat pour retrouver la quantité initiale ?
 answer: 0,8
-explanation: Le produit des deux coefficients doit valoir $1$. On calcule donc $1\div 1{,}25 = 0{,}8$.
+explanation: 'Le coefficient réciproque est l''inverse : $\frac{1}{1{,}25} = 0{,}8$.'

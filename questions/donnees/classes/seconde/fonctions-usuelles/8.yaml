@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $\sqrt{0{,}25} = 0{,}5$. Les solutions de $x^2 = 0{,}25$ sont donc $-0{,}5$ et $0{,}5$.
+explanation: 'On a $0{,}25 > 0$ : l''équation $x^2 = 0{,}25$ a deux solutions, $-\sqrt{0{,}25} = -0{,}5$ et $\sqrt{0{,}25} = 0{,}5$.'

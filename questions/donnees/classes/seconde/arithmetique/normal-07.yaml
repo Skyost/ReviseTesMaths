@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Soient $a = 2^3\times 3^2\times 5$ et $b = 2^2\times 3\times 7$. Déterminer le plus grand diviseur commun à $a$ et $b$.
 answer: '12'
-explanation: On garde chaque facteur premier commun avec le plus petit des deux exposants. On obtient $2^2\times 3 = 12$.
+explanation: 'On garde chaque facteur premier commun, avec le plus petit exposant : $2^2 \times 3 = 12$.'

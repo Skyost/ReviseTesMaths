@@ -1,0 +1,16 @@
+category: normal
+type: choice
+text: |-
+  On souhaite compléter la fonction suivante, qui doit renvoyer la moyenne des nombres `a` et `b`. Par quoi remplacer `...` ?
+
+  ```python
+  def moyenne(a, b):
+      ...
+  ```
+choices:
+  - '`return (a + b) / 2`'
+  - '`return a + b / 2`'
+  - '`print((a + b) / 2)`'
+answers:
+  - 1
+explanation: 'Les priorités de calcul s''appliquent en Python : `a + b / 2` calcule $a + \frac{b}{2}$, il faut donc des parenthèses. Et `print` affiche le résultat sans le renvoyer : c''est `return` qui renvoie une valeur.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Tout repère orthogonal est orthonormé.
 answer: false
-explanation: Les vecteurs de la base peuvent avoir des normes différentes.
+explanation: 'Dans un repère orthogonal, les vecteurs de base peuvent avoir des normes différentes. L''affirmation est donc fausse.'

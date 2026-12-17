@@ -7,4 +7,4 @@ choices:
   - Elle disparaît dès $100$ essais.
 answers:
   - 1
-explanation: Plus les échantillons sont grands, plus les fréquences observées ont tendance à se regrouper autour de la probabilité de l'événement étudié.
+explanation: 'Plus les échantillons sont grands, plus les fréquences se regroupent autour de la probabilité : la fluctuation diminue.'

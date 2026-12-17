@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans un lycée, $45$ % des élèves sont en seconde. Parmi ceux-ci, $60$ % sont demi-pensionnaires. Quel pourcentage des élèves du lycée sont des élèves de seconde demi-pensionnaires ?
 answer: '27'
-explanation: On calcule une proportion de proportion. Le produit $0{,}45\times 0{,}6 = 0{,}27$ donne la proportion cherchée, soit $27$ %.
+explanation: 'C''est une proportion de proportion : $0{,}45 \times 0{,}6 = 0{,}27$, soit $27$ %.'

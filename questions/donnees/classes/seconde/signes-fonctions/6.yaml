@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: Si $x>3$, alors $2x>6$. En soustrayant $6$ aux deux membres, on obtient $2x-6>0$.
+explanation: 'Si $x > 3$, alors $2x > 6$, donc $2x - 6 > 0$ : c''est strictement positif.'

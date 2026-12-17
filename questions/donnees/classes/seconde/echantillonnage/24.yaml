@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Sur $1\,000$ essais, un événement se produit $612$ fois. Donner une estimation de sa probabilité.
-answer: 0,612
-explanation: On estime la probabilité de cet événement à l'aide de sa fréquence observée. On obtient $\frac{612}{1\,000} = 0{,}612$.
+variables:
+  k: 'randint(101, 899)'
+text: 'Sur $1\,000$ essais, un événement se produit ${{k}}$ fois. Donner une estimation de sa probabilité.'
+answer: '{{k / 1000}}'
+explanation: 'On estime la probabilité par la fréquence observée : $\frac{ {{k}} }{1\,000} = {{k / 1000}}$.'

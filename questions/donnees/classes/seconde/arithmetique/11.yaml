@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La somme de deux entiers impairs est impaire.
 answer: false
-explanation: On a $(2k+1)+(2p+1) = 2(k+p+1)$.
+explanation: 'On a $(2k + 1) + (2p + 1) = 2(k + p + 1)$ : la somme de deux entiers impairs est paire. L''affirmation est donc fausse.'

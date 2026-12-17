@@ -7,4 +7,4 @@ choices:
   - Elles sont sécantes en un unique point.
 answers:
   - 1
-explanation: En multipliant la seconde équation par $-2$, on retrouve la première. Les deux équations ont le même ensemble de solutions.
+explanation: 'En multipliant la seconde équation par $-2$, on obtient la première : les deux équations ont les mêmes solutions. Les droites sont donc confondues.'

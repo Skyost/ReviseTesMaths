@@ -7,4 +7,4 @@ choices:
   - Une droite
 answers:
   - 1
-explanation: La courbe d'équation $y = \frac{1}{x}$ possède deux branches, l'une pour $x<0$ et l'autre pour $x>0$.
+explanation: 'La courbe représentative de la fonction inverse est une hyperbole.'

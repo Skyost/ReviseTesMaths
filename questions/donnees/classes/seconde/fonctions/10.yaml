@@ -4,4 +4,4 @@ variables:
   a: randint(1, 6)
 text: On a $f(x) = x^2-x$. Calculer $f(-{{a}})$.
 answer: '{{a*a+a}}'
-explanation: En remplaçant $x$ par $-{{a}}$, on obtient $f(-{{a}}) = (-{{a}})^2-(-{{a}}) = {{a*a}}+{{a}} = {{a*a+a}}$.
+explanation: 'On remplace $x$ par $-{{a}}$ : $f(-{{a}}) = (-{{a}})^2 - (-{{a}}) = {{a*a}} + {{a}} = {{a*a+a}}$.'

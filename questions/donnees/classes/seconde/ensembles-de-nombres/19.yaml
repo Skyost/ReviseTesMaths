@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: L'intersection de $[0;2[$ et de $[2;4]$ est vide.
 answer: true
-explanation: Seule la borne $2$ pourrait être commune aux deux intervalles. Or, elle est exclue du premier.
+explanation: 'Seul $2$ pourrait appartenir aux deux intervalles. Or, il est exclu de $[0;2[$ : l''intersection est vide. L''affirmation est donc vraie.'

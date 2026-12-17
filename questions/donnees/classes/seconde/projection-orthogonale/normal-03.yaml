@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Dans un repère orthonormé, on considère $A(1;7)$ et la droite $(d)$ d'équation $y = x$. Son projeté orthogonal sur $(d)$ est $H(4;4)$. Donner la valeur exacte de la distance de $A$ à $(d)$.
-choices:
-  - $3\sqrt{2}$
-  - $6$
-  - $18$
-answers:
-  - 1
-explanation: On calcule $AH = \sqrt{(4-1)^2+(4-7)^2} = \sqrt{18} = 3\sqrt{2}$. La distance cherchée est $AH$.
+type: expression
+text: 'Dans un repère orthonormé, on considère $A(1;7)$ et la droite $(d)$ d''équation $y = x$. Le projeté orthogonal de $A$ sur $(d)$ est $H(4;4)$. Donner la valeur exacte de la distance de $A$ à $(d)$.'
+answer: '3√2'
+explanation: 'La distance de $A$ à $(d)$ vaut $AH = \sqrt{(4 - 1)^2 + (4 - 7)^2} = \sqrt{18} = \sqrt{9 \times 2} = 3\sqrt{2}$.'

@@ -7,4 +7,4 @@ choices:
   - $\frac{AB}{AC}$
 answers:
   - 1
-explanation: Le côté opposé à l'angle en $C$ est $[AB]$ et l'hypoténuse est $[BC]$. On divise la longueur du premier par celle de la seconde.
+explanation: 'Dans le triangle $ABC$ rectangle en $A$, le côté opposé à l''angle en $C$ est $[AB]$ et l''hypoténuse est $[BC]$. Donc $\sin(\widehat{ACB}) = \frac{AB}{BC}$.'

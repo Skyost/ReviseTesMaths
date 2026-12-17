@@ -9,4 +9,4 @@ text: |-
 
   Déterminer la probabilité manquante.
 answer: 0,22
-explanation: La somme des trois probabilités est égale à $1$. La probabilité manquante vaut donc $1-0{,}28-0{,}5 = 0{,}22$.
+explanation: 'La somme des probabilités vaut $1$ : la probabilité manquante vaut donc $1 - 0{,}28 - 0{,}5 = 0{,}22$.'

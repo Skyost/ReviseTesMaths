@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le contraire de $A\cap B$ est $\overline{A}\cap\overline{B}$.
 answer: false
-explanation: Pour que $A\cap B$ ne soit pas réalisé, il suffit qu'au moins l'un des deux événements ne soit pas réalisé.
+explanation: 'Le contraire de $A \cap B$ est « au moins l''un des deux n''est pas réalisé » : $\overline{A} \cup \overline{B}$. L''affirmation est donc fausse.'

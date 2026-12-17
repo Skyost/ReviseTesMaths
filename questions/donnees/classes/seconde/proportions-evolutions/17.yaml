@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Une population passe de $450$ à $420$ individus. Donner sa variation absolue.
-answer: '-30'
-explanation: On retranche la valeur initiale à la valeur finale. La variation absolue vaut donc $420-450 = -30$ individus.
+variables:
+  a: 'randint(300, 600)'
+  b: 'randint(250, 650)'
+conditions:
+  - 'a != b'
+text: 'Une population passe de ${{a}}$ à ${{b}}$ individus. Donner sa variation absolue.'
+answer: '{{b - a}}'
+explanation: 'La variation absolue vaut $V_1 - V_0 = {{b}} - {{a}} = {{b - a}}$.'

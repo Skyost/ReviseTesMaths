@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Ajouter un même nombre à toutes les valeurs d'une série ne modifie pas son écart type.
 answer: true
-explanation: Si on ajoute $a$ à toutes les valeurs, la moyenne augmente aussi de $a$. Les écarts à la moyenne, et donc leurs carrés, ne changent pas.
+explanation: 'Si on ajoute $a$ à chaque valeur, la moyenne augmente aussi de $a$ : les écarts à la moyenne ne changent pas. L''affirmation est donc vraie.'

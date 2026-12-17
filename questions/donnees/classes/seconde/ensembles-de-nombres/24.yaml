@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;3]$
 answers:
   - 1
-explanation: On divise les deux membres par $-2$, qui est strictement négatif. On change donc le sens de l'inégalité et on obtient $x\le -3$.
+explanation: 'On divise par $-2 < 0$ : on change le sens de l''inégalité. Alors : $x \leq -3$, donc $\mathcal{S} = ]-\infty;-3]$.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Pour $x = 0$, on obtient $(-1)\times 2 = -2$ et $3\times (-4) = -12$. Les deux autres produits valent $(-1)\times (-3) = 3$ et $0\times 4 = 0$.
+explanation: 'Pour $x = 0$ : $(-1) \times 2 = -2$ et $3 \times (-4) = -12$ sont strictement négatifs. En revanche, $(-1) \times (-3) = 3$ et $0 \times 4 = 0$.'

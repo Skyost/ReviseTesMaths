@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner l'image de $-0{,}2$ par la fonction inverse.
 answer: '-5'
-explanation: On a $\frac{1}{-0{,}2} = \frac{10}{-2} = -5$.
+explanation: 'On a $\frac{1}{-0{,}2} = -\frac{10}{2} = -5$.'

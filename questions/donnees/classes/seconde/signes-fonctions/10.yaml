@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si $a>0$, alors $ax+b$ est strictement négatif à gauche de $-\frac{b}{a}$.
 answer: true
-explanation: Comme $a>0$, la fonction affine est strictement croissante. Si $x<-\frac{b}{a}$, alors $ax+b<0$.
+explanation: 'Comme $a > 0$, la fonction est strictement croissante : si $x < -\frac{b}{a}$, alors $ax + b < 0$. L''affirmation est donc vraie.'

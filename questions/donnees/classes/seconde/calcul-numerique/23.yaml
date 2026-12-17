@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour tous réels positifs $a$ et $b$, $\sqrt{a}\times \sqrt{b} = \sqrt{ab}$.
 answer: true
-explanation: Le produit $\sqrt{a}\times \sqrt{b}$ est positif ou nul et son carré vaut $ab$. Il s'agit donc de la racine carrée de $ab$.
+explanation: 'Le produit $\sqrt{a} \times \sqrt{b}$ est positif, et son carré vaut $ab$ : c''est donc $\sqrt{ab}$. L''affirmation est vraie.'

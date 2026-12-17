@@ -8,4 +8,4 @@ choices:
   - $P(\overline{A})$
 answers:
   - 1
-explanation: En additionnant $P(A)$ et $P(B)$, on compte deux fois la probabilité de l'intersection. Il faut donc retrancher une fois $P(A\cap B)$.
+explanation: 'On a $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ : on retranche l''intersection, comptée deux fois.'

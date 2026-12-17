@@ -1,0 +1,8 @@
+category: quick
+type: input
+variables:
+  a: 'randint(10, 50)'
+  b: 'randint(2, 9)'
+text: 'Que renvoie l''instruction Python `int("{{a}}") + {{b}}` ?'
+answer: '{{a + b}}'
+explanation: 'La fonction `int()` convertit la chaîne `"{{a}}"` en l''entier ${{a}}$. On obtient donc ${{a}} + {{b}} = {{a + b}}$.'

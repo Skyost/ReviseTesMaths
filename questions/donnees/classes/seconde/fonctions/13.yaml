@@ -8,4 +8,4 @@ choices:
   - $a = b$
 answers:
   - 1
-explanation: Sur la courbe représentative de $f$, l'ordonnée de chaque point est l'image de son abscisse par $f$.
+explanation: 'Un point appartient à la courbe de $f$ si son ordonnée est l''image de son abscisse : $f(a) = b$.'

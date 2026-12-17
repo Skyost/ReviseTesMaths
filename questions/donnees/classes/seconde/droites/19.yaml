@@ -4,4 +4,4 @@ variables:
   y: randint(2, 9)
 text: Donner la pente de la droite d'équation $y= {{y}} x-1$.
 answer: '{{y}}'
-explanation: L'équation est déjà sous forme réduite. La pente est le coefficient de $x$, soit ${{y}}$.
+explanation: 'Dans l''équation réduite $y = mx + p$, la pente est $m$. Ici, $m = {{y}}$.'

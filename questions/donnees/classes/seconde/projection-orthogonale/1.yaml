@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le point $H$ se trouve sur la droite donnée. Pour le construire, on trace la perpendiculaire à cette droite passant par $M$. Elle coupe $(d)$ en $H$.
+explanation: 'Le projeté orthogonal $H$ de $M$ sur $(d)$ vérifie $H \in (d)$ et $(MH) \perp (d)$.'

@@ -7,4 +7,4 @@ choices:
   - Le carré de $a$
 answers:
   - 1
-explanation: On note ce nombre $\sqrt{a}$. Il vérifie à la fois $(\sqrt{a})^2 = a$ et $\sqrt{a}\ge 0$.
+explanation: 'La racine carrée de $a \geq 0$ est le réel positif ou nul dont le carré vaut $a$. On la note $\sqrt{a}$.'

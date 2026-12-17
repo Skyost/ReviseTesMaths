@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Quelle valeur est interdite pour la fonction $x\mapsto \frac{x+1}{2x-8}$ ?
-answer: '4'
-explanation: Un quotient n'est défini que si son dénominateur est non nul. Or $2x-8 = 0$ si, et seulement si, $x = 4$.
+variables:
+  a: 'randint(2, 5)'
+  v: 'randint(-6, 6, [0])'
+  b: 'randint(1, 9)'
+text: 'Quelle valeur est interdite pour la fonction $x \mapsto \frac{x + {{b}} }{ {{a}}x {{a * v > 0 ? "-" : "+"}} {{abs(a * v)}} }$ ?'
+answer: '{{v}}'
+explanation: 'Le dénominateur doit être non nul. Or, ${{a}}x {{a * v > 0 ? "-" : "+"}} {{abs(a * v)}} = 0$ si et seulement si $x = {{v}}$. La valeur interdite est donc ${{v}}$.'

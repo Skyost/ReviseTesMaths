@@ -1,0 +1,16 @@
+category: quick
+type: input
+variables:
+  x: 'randint(2, 9)'
+  y: 'randint(10, 19)'
+text: |-
+  On considère le programme suivant. Quelle est la valeur finale de `b` ?
+
+  ```python
+  a = {{x}}
+  b = {{y}}
+  a = b
+  b = a
+  ```
+answer: '{{y}}'
+explanation: 'Après `a = b`, `a` vaut ${{y}}$ : l''ancienne valeur de `a` est perdue. Puis `b = a` affecte ${{y}}$ à `b`. La valeur finale de `b` est donc ${{y}}$ : ce programme n''échange pas les valeurs.'

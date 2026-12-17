@@ -7,4 +7,4 @@ choices:
   - $7(3p+2q+1)$
 answers:
   - 1
-explanation: On a $3a+2b = 3\times 7p+2\times 7q = 7(3p+2q)$. Comme $3p+2q$ est un entier naturel, $3a+2b$ est un multiple de $7$.
+explanation: 'On a $3a + 2b = 3 \times 7p + 2 \times 7q = 7(3p + 2q)$, avec $3p + 2q$ entier. Donc $3a + 2b$ est un multiple de $7$.'

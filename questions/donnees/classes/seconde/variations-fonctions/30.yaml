@@ -7,4 +7,4 @@ choices:
   - Oui, on a toujours $f(-2)<f(2)$.
 answers:
   - 1
-explanation: Les deux nombres n'appartiennent pas au même intervalle de monotonie. On ne sait pas si $f$ est paire.
+explanation: 'Les nombres $-2$ et $2$ n''appartiennent pas au même intervalle de monotonie : on ne peut donc pas comparer leurs images.'

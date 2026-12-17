@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Soit $H$ le projeté orthogonal de $M$ sur une droite $(d)$ et $A$ un point de cette droite. On a $MA = 17$ cm et $HA = 15$ cm. Calculer la distance de $M$ à $(d)$ en cm.
 answer: '8'
-explanation: Le triangle $MHA$ est rectangle en $H$. D'après le théorème de Pythagore, $MH^2 = 17^2-15^2 = 64$. La distance cherchée est donc $MH = 8$ cm.
+explanation: 'Le triangle $MHA$ est rectangle en $H$. D''après le théorème de Pythagore : $MH^2 = MA^2 - HA^2 = 17^2 - 15^2 = 289 - 225 = 64$. Donc $MH = 8$ cm.'

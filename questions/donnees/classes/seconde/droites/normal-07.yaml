@@ -6,4 +6,4 @@ choices:
   - Non
 answers:
   - 1
-explanation: La droite $(AB)$ a pour pente $(8-2)\div (4-1) = 2$. Comme $A(1;2)$ appartient à la droite, son équation est $y = 2x$. Or $-4 = 2\times (-2)$.
+explanation: 'La droite $(AB)$ a pour pente $\frac{8 - 2}{4 - 1} = 2$, et $2 = 2 \times 1 + p$ donne $p = 0$ : $(AB) : y = 2x$. Or, $2 \times (-2) = -4$ : $C$ appartient donc à $(AB)$.'

@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Comme $30 = 2\times 3\times 5$, il faut éliminer tout entier divisible par $2$, $3$ ou $5$. Or, $7$ et $49 = 7^2$ n'ont que $7$ comme facteur premier.
+explanation: 'On a $30 = 2 \times 3 \times 5$. Or, $7$ et $49 = 7^2$ ne sont divisibles ni par $2$, ni par $3$, ni par $5$ : ils sont premiers avec $30$. En revanche, $15$ et $21$ sont divisibles par $3$.'

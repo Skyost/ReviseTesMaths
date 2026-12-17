@@ -5,4 +5,4 @@ variables:
   b: randint(2, 12)
 text: Calculer la distance entre $-{{a}}$ et ${{b}}$ sur une droite graduée.
 answer: '{{a+b}}'
-explanation: La distance vaut $\vert-{{a}}-{{b}}\vert = \vert-{{a+b}}\vert = {{a+b}}$.
+explanation: 'La distance vaut $|-{{a}} - {{b}}| = |-{{a+b}}| = {{a+b}}$.'

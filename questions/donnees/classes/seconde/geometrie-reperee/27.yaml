@@ -6,4 +6,4 @@ choices:
   - Non
 answers:
   - 1
-explanation: On a $-9 = -3\times 3$ et $6 = -3\times (-2)$. Ainsi, $\overrightarrow{v} = -3\overrightarrow{u}$. Les vecteurs sont colinéaires.
+explanation: 'On a $\det(\overrightarrow{u};\overrightarrow{v}) = 3 \times 6 - (-9) \times (-2) = 18 - 18 = 0$. Les vecteurs sont donc colinéaires.'

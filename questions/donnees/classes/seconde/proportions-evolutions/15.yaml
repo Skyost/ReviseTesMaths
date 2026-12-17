@@ -4,4 +4,4 @@ variables:
   a: randint(2, 45)
 text: Augmenter $200$ de ${{a}}$ %.
 answer: '{{200+2*a}}'
-explanation: La hausse est de $\frac{ {{a}} }{100}\times 200 = {{2*a}}$. La nouvelle valeur vaut donc $200+{{2*a}} = {{200+2*a}}$.
+explanation: 'Le coefficient multiplicateur vaut $1 + \frac{ {{a}} }{100}$. Donc $200 \times \left(1 + \frac{ {{a}} }{100}\right) = 200 + {{2*a}} = {{200+2*a}}$.'

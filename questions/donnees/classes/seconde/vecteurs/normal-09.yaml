@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $\overrightarrow{MN} = -3\overrightarrow{AB}+3\overrightarrow{AC} = 3(\overrightarrow{BA}+\overrightarrow{AC}) = 3\overrightarrow{BC}$. Les vecteurs sont colinéaires et les droites sont donc parallèles.
+explanation: 'On a $\overrightarrow{MN} = \overrightarrow{MA} + \overrightarrow{AN} = -3\overrightarrow{AB} + 3\overrightarrow{AC} = 3(\overrightarrow{BA} + \overrightarrow{AC}) = 3\overrightarrow{BC}$. Les vecteurs sont colinéaires : $(MN) \parallel (BC)$.'

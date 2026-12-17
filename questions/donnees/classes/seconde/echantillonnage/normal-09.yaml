@@ -7,4 +7,4 @@ choices:
   - Les deux étendues sont égales.
 answers:
   - 1
-explanation: La première étendue est $0{,}68-0{,}32 = 0{,}36$ et la deuxième $0{,}54-0{,}46 = 0{,}08$. La deuxième série présente la plus faible dispersion au sens de l'étendue.
+explanation: 'Les étendues valent $0{,}68 - 0{,}32 = 0{,}36$ et $0{,}54 - 0{,}46 = 0{,}08$. La plus petite est donc celle de la deuxième série.'

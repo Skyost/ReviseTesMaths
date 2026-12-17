@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Calculer $B = \frac{1-\frac{2}{5}}{1+\frac{2}{5}}$.
-choices:
-  - $\frac{3}{7}$
-  - $\frac{7}{3}$
-  - $-1$
-answers:
-  - 1
-explanation: Le numérateur vaut $\frac{3}{5}$ et le dénominateur $\frac{7}{5}$. Donc $B = \frac{3}{5}\div \frac{7}{5} = \frac{3}{5}\times \frac{5}{7} = \frac{3}{7}$.
+type: expression
+text: 'Calculer $B = \frac{1 - \frac{2}{5}}{1 + \frac{2}{5}}$. Donner le résultat sous forme irréductible.'
+answer: '3/7'
+explanation: 'Le numérateur vaut $\frac{3}{5}$ et le dénominateur $\frac{7}{5}$. Donc $B = \frac{3}{5} \times \frac{5}{7} = \frac{3}{7}$.'

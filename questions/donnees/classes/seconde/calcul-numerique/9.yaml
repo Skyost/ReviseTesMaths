@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: $2^{-3} = -8$.
 answer: false
-explanation: On a $2^{-3} = \frac{1}{2^3} = \frac{1}{8}$.
+explanation: 'On a $2^{-3} = \frac{1}{2^3} = \frac{1}{8}$, et non $-8$. L''affirmation est donc fausse.'

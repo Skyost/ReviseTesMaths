@@ -8,4 +8,4 @@ choices:
   - opposés
 answers:
   - 1
-explanation: Si $\overrightarrow{u} = k\overrightarrow{v}$ avec $k$ réel, les deux vecteurs sont colinéaires. Lorsqu'ils sont non nuls, ils ont la même direction.
+explanation: 'Si $\overrightarrow{u} = k\overrightarrow{v}$, alors $\overrightarrow{u}$ et $\overrightarrow{v}$ sont colinéaires.'

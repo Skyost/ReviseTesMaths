@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Effectif | 2 | 5 | 2 |
 answer: '2'
-explanation: La moyenne est $8$. La moyenne pondérée des carrés des écarts vaut $\frac{2\times 9+5\times 0+2\times 9}{9} = 4$. L'écart type vaut donc $\sqrt{4} = 2$.
+explanation: 'La moyenne vaut $\frac{10 + 40 + 22}{9} = 8$. La moyenne des carrés des écarts vaut $\frac{2 \times 9 + 5 \times 0 + 2 \times 9}{9} = 4$. L''écart type vaut donc $\sqrt{4} = 2$.'

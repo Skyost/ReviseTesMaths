@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: 'Quelle boucle utilise-t-on lorsque l''on ne connaît pas à l''avance le nombre de répétitions ?'
+choices:
+  - '`while`'
+  - '`for`'
+  - '`if`'
+answers:
+  - 1
+explanation: 'La boucle conditionnelle `while` répète un bloc tant qu''une condition est vérifiée. En revanche, la boucle bornée `for` s''exécute un nombre de fois connu à l''avance.'

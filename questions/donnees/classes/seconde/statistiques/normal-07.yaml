@@ -9,4 +9,4 @@ text: |-
 
   Calculer l'écart interquartile de cette série.
 answer: '1'
-explanation: On obtient les effectifs cumulés croissants $6$, $20$, $32$, $37$ et $40$. Les quartiles $Q_1$ et $Q_3$ sont les dixième et trentième valeurs, soit $2$ et $3$. L'écart interquartile est $3-2 = 1$.
+explanation: 'Les effectifs cumulés croissants sont $6$, $20$, $32$, $37$ et $40$. Or, $\frac{40}{4} = 10$ et $\frac{3 \times 40}{4} = 30$ : $Q_1$ est la dixième valeur, $2$, et $Q_3$ la trentième, $3$. L''écart interquartile vaut donc $3 - 2 = 1$.'

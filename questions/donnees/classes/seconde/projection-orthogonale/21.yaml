@@ -8,4 +8,4 @@ choices:
   - $AM$
 answers:
   - 1
-explanation: Le cosinus est le quotient de la longueur du côté adjacent par celle de l'hypoténuse. Ici, ces côtés sont $[AH]$ et $[AM]$.
+explanation: 'Dans le triangle $MHA$ rectangle en $H$, le côté adjacent à l''angle en $A$ est $[AH]$. Donc $\cos(\widehat{MAH}) = \frac{AH}{AM}$.'

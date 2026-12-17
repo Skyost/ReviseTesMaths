@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: La condition est $-2\le x<3$. La borne $-2$ est incluse, la borne $3$ est exclue et $-2{,}1<-2$.
+explanation: 'On a $x \in [-2;3[$ si et seulement si $-2 \leq x < 3$. Donc $-2$ et $2{,}9$ conviennent, mais pas $3$ (exclu) ni $-2{,}1 < -2$.'

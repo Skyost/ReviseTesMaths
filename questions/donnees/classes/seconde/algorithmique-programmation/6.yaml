@@ -1,0 +1,15 @@
+category: quick
+type: input
+variables:
+  x: 'randint(2, 9)'
+  y: 'randint(2, 9)'
+text: |-
+  On considère le programme suivant. Quelle est la valeur finale de `a` ?
+
+  ```python
+  a = {{x}}
+  b = a + {{y}}
+  a = b * 2
+  ```
+answer: '{{2 * (x + y)}}'
+explanation: 'Ligne par ligne : `a` vaut ${{x}}$, puis `b` vaut ${{x}} + {{y}} = {{x + y}}$, puis `a` vaut ${{x + y}} \times 2 = {{2 * (x + y)}}$. La valeur finale de `a` est donc ${{2 * (x + y)}}$.'

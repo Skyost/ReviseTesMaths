@@ -7,4 +7,4 @@ choices:
   - $]-1;2[\cup]2;+\infty [$
 answers:
   - 1
-explanation: Le numérateur est positif ou nul. Il s'annule en $2$, qui est solution. Le dénominateur est strictement positif pour $x>-1$. La valeur $-1$ est interdite.
+explanation: 'La valeur $-1$ est interdite. Le numérateur est positif ou nul, et le dénominateur est strictement positif si et seulement si $x > -1$. Donc $\mathcal{S} = ]-1;+\infty[$.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $\sqrt{\frac{49}{16}}$.
-answer: 1,75
-explanation: On a $\sqrt{\frac{49}{16}} = \frac{\sqrt{49}}{\sqrt{16}} = \frac{7}{4} = 1{,}75$.
+variables:
+  t: 'choice([[49, 16, 7, 4], [9, 4, 3, 2], [25, 4, 5, 2], [1, 16, 1, 4], [81, 25, 9, 5], [121, 4, 11, 2]])'
+text: 'Calculer $\sqrt{\frac{ {{t[0]}} }{ {{t[1]}} }}$.'
+answer: '{{t[2] / t[3]}}'
+explanation: 'On a $\sqrt{\frac{ {{t[0]}} }{ {{t[1]}} }} = \frac{\sqrt{ {{t[0]}} }}{\sqrt{ {{t[1]}} }} = \frac{ {{t[2]}} }{ {{t[3]}} } = {{t[2] / t[3]}}$.'

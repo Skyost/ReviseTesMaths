@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;0]$
 answers:
   - 1
-explanation: Le numérateur est strictement positif. Le quotient est donc strictement négatif lorsque le dénominateur $x$ est strictement négatif.
+explanation: 'Le numérateur $1$ est positif : $\frac{1}{x} < 0$ si et seulement si $x < 0$. Donc $]-\infty;0[$.'

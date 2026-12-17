@@ -7,4 +7,4 @@ choices:
   - Du milieu de $[MN]$ vers $M$
 answers:
   - 1
-explanation: La première lettre indique l'origine de la flèche et la seconde son extrémité. Le vecteur $\overrightarrow{NM}$ a le sens contraire.
+explanation: 'La première lettre est l''origine, la seconde l''extrémité : le sens de $\overrightarrow{MN}$ est de $M$ vers $N$.'

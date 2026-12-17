@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: Les trois couples qui conviennent s'obtiennent en multipliant les deux coordonnées par $2$, $-1$ ou $0$. Pour $(5;2)$, on a $2\times 2-5\times 5 = -21\ne 0$.
+explanation: 'On a $(4;10) = 2(2;5)$, $(-2;-5) = -(2;5)$ et $(0;0) = 0(2;5)$. En revanche, $2 \times 2 - 5 \times 5 = -21 \neq 0$ pour $(5;2)$.'

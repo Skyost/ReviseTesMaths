@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une place adulte et deux places enfants coûtent $22$ €. Deux places adultes et une place enfant coûtent $29$ €. Quel est le prix d'une place adulte, en euros ?
 answer: '12'
-explanation: On note $x$ le prix d'une place adulte et $y$ celui d'une place enfant. On a $x+2y = 22$ et $2x+y = 29$. En doublant la seconde équation et en retranchant la première, on obtient $3x = 36$. Donc $x = 12$.
+explanation: 'On note $x$ le prix d''une place adulte et $y$ celui d''une place enfant : $x + 2y = 22$ et $2x + y = 29$. En doublant la seconde et en retranchant la première : $3x = 36$. Une place adulte coûte donc $12$ €.'

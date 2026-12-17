@@ -1,10 +1,5 @@
 category: quick
-type: choice
-text: Pour un angle aigu $\alpha$, on a $\cos(\alpha) = 0{,}6$ et $\sin(\alpha) = 0{,}8$. Donner la valeur exacte de $\tan(\alpha)$.
-choices:
-  - $\frac{4}{3}$
-  - $\frac{3}{4}$
-  - $\frac{7}{5}$
-answers:
-  - 1
-explanation: On a $\tan(\alpha) = \frac{\sin(\alpha)}{\cos(\alpha)} = \frac{0{,}8}{0{,}6} = \frac{8}{6} = \frac{4}{3}$.
+type: expression
+text: 'Pour un angle aigu $\alpha$, on a $\cos(\alpha) = 0{,}6$ et $\sin(\alpha) = 0{,}8$. Donner la valeur exacte de $\tan(\alpha)$. Donner le résultat sous forme irréductible.'
+answer: '4/3'
+explanation: 'On a $\tan(\alpha) = \frac{\sin(\alpha)}{\cos(\alpha)} = \frac{0{,}8}{0{,}6} = \frac{8}{6} = \frac{4}{3}$.'

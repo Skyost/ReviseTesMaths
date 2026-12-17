@@ -3,4 +3,4 @@ type: input
 text: Donner l'écriture décimale de $4{,}2\times 10^{-3}$.
 decimalOnly: true
 answer: 0,0042
-explanation: Multiplier par $10^{-3}$ revient à diviser par $1\,000$. On obtient $4{,}2\div 1\,000 = 0{,}0042$.
+explanation: 'Multiplier par $10^{-3}$, c''est diviser par $1\,000$ : $4{,}2 \times 10^{-3} = 0{,}0042$.'

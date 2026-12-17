@@ -7,4 +7,4 @@ choices:
   - $\overrightarrow{CA}$
 answers:
   - 1
-explanation: On a $\overrightarrow{AD} = \overrightarrow{BC}$. D'après la relation de Chasles, $\overrightarrow{AB}+\overrightarrow{AD} = \overrightarrow{AB}+\overrightarrow{BC} = \overrightarrow{AC}$.
+explanation: '$ABCD$ est un parallélogramme : $\overrightarrow{AD} = \overrightarrow{BC}$. Donc $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$.'

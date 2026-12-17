@@ -5,4 +5,4 @@ variables:
   b: randint(1, 7)
 text: $A$ a pour abscisse $-{{a}}$ et $B$ a pour abscisse ${{b}}$. Calculer la première coordonnée de $\overrightarrow{AB}$.
 answer: '{{a+b}}'
-explanation: La première coordonnée vaut $x_B-x_A = {{b}}-(-{{a}}) = {{b}}+{{a}} = {{a+b}}$.
+explanation: 'On a $x_B - x_A = {{b}} - (-{{a}}) = {{b}} + {{a}} = {{a+b}}$.'

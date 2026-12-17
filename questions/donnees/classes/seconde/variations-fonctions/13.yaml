@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Toute fonction définie sur $\mathbb{R}$ admet un maximum.
 answer: false
-explanation: La fonction $x\mapsto x$ n'admet pas de maximum sur $\mathbb{R}$.
+explanation: 'Un contre-exemple suffit : $x \mapsto x$ n''admet pas de maximum sur $\mathbb{R}$. L''affirmation est donc fausse.'

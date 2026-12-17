@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un prix passe de $40$ € à $50$ €. Donner son taux d'évolution en %.
-answer: '25'
-explanation: La hausse est de $10$ € pour un prix initial de $40$ €. Le taux est donc $10\div 40 = 0{,}25$, soit $25$ %.
+variables:
+  t: 'choice([[40, 50], [20, 25], [80, 100], [50, 60], [25, 30], [40, 46], [60, 75]])'
+text: 'Un prix passe de ${{t[0]}}$ € à ${{t[1]}}$ €. Donner son taux d''évolution, en %.'
+answer: '{{(t[1] - t[0]) * 100 / t[0]}}'
+explanation: 'Le taux d''évolution vaut $\frac{ {{t[1]}} - {{t[0]}} }{ {{t[0]}} } = \frac{ {{t[1] - t[0]}} }{ {{t[0]}} } = {{(t[1] - t[0]) / t[0]}}$, soit ${{(t[1] - t[0]) * 100 / t[0]}}$ %.'

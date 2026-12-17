@@ -5,4 +5,4 @@ associations:
   $0{,}072$: $7{,}2\times 10^{-2}$
   $720$: $7{,}2\times 10^2$
   $0{,}00072$: $7{,}2\times 10^{-4}$
-explanation: Dans les trois cas, le nombre compris entre $1$ inclus et $10$ exclu est $7{,}2$. On choisit ensuite l'exposant de $10$ pour retrouver le nombre initial.
+explanation: 'On écrit chaque nombre sous la forme $a \times 10^n$ avec $1 \leq a < 10$ : $0{,}072 = 7{,}2 \times 10^{-2}$, $720 = 7{,}2 \times 10^2$ et $0{,}00072 = 7{,}2 \times 10^{-4}$.'

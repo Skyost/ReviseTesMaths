@@ -1,5 +1,7 @@
 category: quick
-type: input
-text: On a $\overrightarrow{u} = -4\overrightarrow{v}$ et $\overrightarrow{v}\ne \overrightarrow{0}$. Déterminer $k$ tel que $\overrightarrow{v} = k\overrightarrow{u}$.
-answer: -0,25
-explanation: On multiplie l'égalité par $-\frac{1}{4}$. On obtient $\overrightarrow{v} = -\frac{1}{4}\overrightarrow{u}$. Ainsi, $k = -0{,}25$.
+type: expression
+variables:
+  k: 'randint(2, 9)'
+text: 'On a $\overrightarrow{u} = -{{k}}\overrightarrow{v}$, avec $\overrightarrow{v} \neq \overrightarrow{0}$. Déterminer le réel $k''$ tel que $\overrightarrow{v} = k''\overrightarrow{u}$. Donner le résultat sous forme irréductible.'
+answer: '-1/{{k}}'
+explanation: 'On divise par $-{{k}}$ : $\overrightarrow{v} = -\frac{1}{ {{k}} }\overrightarrow{u}$. Donc $k'' = -\frac{1}{ {{k}} }$.'

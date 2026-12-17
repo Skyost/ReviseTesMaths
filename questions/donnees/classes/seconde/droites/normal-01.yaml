@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Soient les points $A(-2;3)$ et $B(4;-9)$. Déterminer l'équation réduite de la droite $(AB)$.
-choices:
-  - $y = -2x-1$
-  - $y = -2x+1$
-  - $y = 2x+7$
-answers:
-  - 1
-explanation: La pente est $\frac{-9-3}{4-(-2)} = -2$. On a $y = -2x+p$. Le point $A$ appartient à la droite, donc $3 = 4+p$. Ainsi, $p = -1$.
+type: expression
+text: 'Soient les points $A(-2;3)$ et $B(4;-9)$. Compléter l''équation réduite de la droite $(AB)$ : $y = \dots$'
+answer: '-2x - 1'
+explanation: 'La pente vaut $\frac{-9 - 3}{4 - (-2)} = \frac{-12}{6} = -2$ : $y = -2x + p$. Or, $A$ appartient à la droite : $3 = -2 \times (-2) + p$, donc $p = -1$. L''équation réduite est donc $y = -2x - 1$.'

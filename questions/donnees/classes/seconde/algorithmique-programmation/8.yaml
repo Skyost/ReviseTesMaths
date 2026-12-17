@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: 'En Python, le symbole `=` permet de tester si deux valeurs sont égales.'
+answer: false
+explanation: 'Le symbole `=` sert à affecter une valeur à une variable. Pour tester une égalité, on utilise `==`. L''affirmation est donc fausse.'

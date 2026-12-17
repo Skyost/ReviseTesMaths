@@ -5,4 +5,4 @@ variables:
   a: (y-1)*randint(1, 6)
 text: Donner l'abscisse du point d'intersection des droites d'équations $y = {{y}}x$ et $y = x+{{a}}$.
 answer: '{{a/(y-1)}}'
-explanation: On résout $x+{{a}} = {{y}}x$. On obtient ${{y-1}}x = {{a}}$, puis $x = {{a/(y-1)}}$. L'ordonnée du point d'intersection est ${{y*a/(y-1)}}$.
+explanation: 'On résout $x + {{a}} = {{y}}x$ : ${{y-1}}x = {{a}}$, donc $x = {{a/(y-1)}}$.'

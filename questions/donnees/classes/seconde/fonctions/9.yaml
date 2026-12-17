@@ -7,4 +7,4 @@ choices:
   - $9$
 answers:
   - 1
-explanation: On a $(-3)^2 = 9$ mais $-3$ n'appartient pas à l'ensemble de définition de $g$.
+explanation: 'On a $3^2 = 9$ et $(-3)^2 = 9$. Or, $-3 \notin [-2;5]$ : le seul antécédent de $9$ par $g$ est donc $3$.'

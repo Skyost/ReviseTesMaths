@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: Quelles sont les coordonnées du vecteur opposé à $\overrightarrow{u}(-7;4)$ ?
-choices:
-  - $(7;-4)$
-  - $(-7;-4)$
-  - $(4;-7)$
-answers:
-  - 1
-explanation: On prend l'opposé de chacune des deux coordonnées. On a $-(-7) = 7$ et l'opposé de $4$ est $-4$.
+type: fields
+variables:
+  a: 'randint(-9, 9, [0])'
+  b: 'randint(-9, 9, [0])'
+text: 'Donner les coordonnées du vecteur opposé à $\overrightarrow{u}({{a}};{{b}})$.'
+fields: '$-\overrightarrow{u}([[{{-a}}]];[[{{-b}}]])$'
+explanation: 'On prend l''opposé de chaque coordonnée : $-\overrightarrow{u}({{-a}};{{-b}})$.'

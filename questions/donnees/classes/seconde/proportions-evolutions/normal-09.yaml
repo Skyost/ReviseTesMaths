@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Dans une entreprise, la proportion de salariés venant à vélo passe de $15$ % à $18$ %. Calculer le taux d'évolution en % de cette proportion.
 answer: '20'
-explanation: La proportion augmente de $3$ points de pourcentage. Son taux d'évolution est $\frac{18-15}{15} = 0{,}2$, soit $20$ %.
+explanation: 'Le taux d''évolution vaut $\frac{18 - 15}{15} = 0{,}2$, soit $20$ %.'

@@ -7,4 +7,4 @@ choices:
   - $x^2<x<x^3$
 answers:
   - 1
-explanation: Multiplier un nombre strictement positif par un nombre strictement supérieur à $1$ l'augmente. Ainsi, $x<x\times x<x^2\times x$.
+explanation: 'Pour $x > 1$, multiplier par $x$ augmente un nombre positif : $x < x^2 < x^3$.'

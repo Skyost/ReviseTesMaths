@@ -7,4 +7,4 @@ choices:
   - $\overrightarrow{AD}$
 answers:
   - 1
-explanation: On change l'ordre des termes pour appliquer la relation de Chasles. On obtient $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DE} = \overrightarrow{AE}$.
+explanation: 'On réordonne : $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CD} + \overrightarrow{DE} = \overrightarrow{AE}$, d''après la relation de Chasles.'

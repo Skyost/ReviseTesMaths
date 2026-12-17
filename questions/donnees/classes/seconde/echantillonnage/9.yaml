@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Sur $80$ essais, on a observé $28$ succès. Calculer la fréquence des succès.
-answer: 0,35
-explanation: La fréquence des succès est égale à $\frac{28}{80} = 0{,}35$.
+variables:
+  n: 'choice([20, 40, 50, 80, 200])'
+  k: 'randint(1, n - 1)'
+conditions:
+  - '(100 * k) % n == 0'
+text: 'Sur ${{n}}$ essais, on a observé ${{k}}$ succès. Calculer la fréquence des succès.'
+answer: '{{k / n}}'
+explanation: 'La fréquence des succès vaut $\frac{ {{k}} }{ {{n}} } = {{k / n}}$.'

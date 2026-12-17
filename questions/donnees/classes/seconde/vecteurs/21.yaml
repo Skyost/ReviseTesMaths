@@ -7,4 +7,4 @@ choices:
   - $-\frac{1}{2}\overrightarrow{AB}$
 answers:
   - 1
-explanation: Comme $I$ est le milieu de $[AB]$, on a $\overrightarrow{AI} = \overrightarrow{IB}$. Ainsi, $\overrightarrow{AB} = 2\overrightarrow{AI}$.
+explanation: '$I$ est le milieu de $[AB]$ : $\overrightarrow{AI} = \frac{1}{2}\overrightarrow{AB}$.'

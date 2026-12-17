@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une proportion passe de $30$ % à $36$ %. De combien de points de pourcentage a-t-elle augmenté ?
 answer: '6'
-explanation: On soustrait les deux pourcentages. La hausse est de $36-30 = 6$ points. Le taux d'évolution de la proportion serait, lui, de $6\div 30 = 0{,}2$, soit $20$ %.
+explanation: 'La hausse vaut $36 - 30 = 6$ points de pourcentage. (Le taux d''évolution, lui, vaut $\frac{6}{30} = 20$ %.)'

@@ -7,4 +7,4 @@ choices:
   - La somme de $x$ et de $5$
 answers:
   - 1
-explanation: La distance entre deux points d'abscisses $a$ et $b$ est $\vert a-b\vert$. On prend ici $a = x$ et $b = 5$.
+explanation: 'La distance entre $a$ et $b$ vaut $|a - b|$. Donc $|x - 5|$ est la distance entre $x$ et $5$.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si on multiplie tous les coefficients d'une moyenne pondérée par $5$, la moyenne ne change pas.
 answer: true
-explanation: Le numérateur et le dénominateur de la moyenne pondérée sont alors tous les deux multipliés par $5$. Leur quotient reste inchangé.
+explanation: 'Le numérateur et le dénominateur sont tous deux multipliés par $5$ : le quotient ne change pas. L''affirmation est donc vraie.'

@@ -7,4 +7,4 @@ choices:
   - $1\le 5-2x<11$
 answers:
   - 1
-explanation: En multipliant par $-2$, on obtient $-6<-2x\le 4$. Il suffit ensuite d'ajouter $5$ aux trois membres. Ainsi, $-1<5-2x\le 9$.
+explanation: 'On multiplie par $-2 < 0$ : $-6 < -2x \leq 4$. Puis on ajoute $5$ : $-1 < 5 - 2x \leq 9$.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner le seul entier naturel pair qui soit premier.
 answer: '2'
-explanation: Tout entier pair strictement supérieur à $2$ possède $2$ comme diviseur distinct de $1$ et de lui-même. Le nombre $2$ n'a que deux diviseurs positifs.
+explanation: 'Tout entier pair supérieur à $2$ est divisible par $2$ : il n''est pas premier. Le seul entier pair premier est donc $2$.'

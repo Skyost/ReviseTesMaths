@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: La probabilité de leur réunion vaudrait alors $1{,}4$, ce qui est impossible.
+explanation: 'S''ils étaient incompatibles, on aurait $P(A \cup B) = 0{,}8 + 0{,}6 = 1{,}4 > 1$, ce qui est impossible. Ils ne peuvent donc pas être incompatibles.'

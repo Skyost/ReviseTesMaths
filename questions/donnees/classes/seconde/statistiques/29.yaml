@@ -7,4 +7,4 @@ choices:
   - La moyenne vaut $42$.
 answers:
   - 1
-explanation: Le troisième quartile est la plus petite valeur de la série pour laquelle la fréquence cumulée croissante atteint ou dépasse $75$ %.
+explanation: 'Par définition du troisième quartile, au moins $75$ % des valeurs sont inférieures ou égales à $Q_3 = 42$.'

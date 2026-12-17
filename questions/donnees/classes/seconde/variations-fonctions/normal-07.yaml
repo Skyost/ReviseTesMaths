@@ -7,4 +7,4 @@ choices:
   - $m\le 1{,}5$
 answers:
   - 1
-explanation: Le coefficient directeur doit être strictement positif. On résout $3-2m>0$, soit $-2m>-3$. On obtient $m<1{,}5$.
+explanation: 'La fonction est strictement croissante si $3 - 2m > 0$, soit $-2m > -3$. On divise par $-2 < 0$ : $m < 1{,}5$.'

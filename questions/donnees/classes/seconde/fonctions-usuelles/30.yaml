@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour tout réel positif $x$, on a $(\sqrt{x})^2 = x$.
 answer: true
-explanation: Par définition, $\sqrt{x}$ est le nombre positif ou nul dont le carré est $x$. Il faut distinguer cette expression de $\sqrt{x^2}$ qui vaut $\vert x\vert$ pour tout réel $x$.
+explanation: 'Par définition, $\sqrt{x}$ est le réel positif dont le carré vaut $x$ : $(\sqrt{x})^2 = x$. L''affirmation est donc vraie.'

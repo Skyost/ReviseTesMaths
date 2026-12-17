@@ -18,4 +18,4 @@ answers:
   - 1
   - 2
   - 3
-explanation: On compare les deux images dans chaque colonne. Il y a égalité pour $0$ et $3$. Pour $1$, on a $0<3$. Pour $-2$, on a $5>2$.
+explanation: 'On compare les images dans chaque colonne : $1 \leq 1$, $0 \leq 3$ et $4 \leq 4$. En revanche, $5 > 2$ en $-2$. Les solutions sont donc $0$, $1$ et $3$.'

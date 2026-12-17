@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une fonction constante sur un intervalle $I$ est à la fois croissante et décroissante sur $I$ au sens large.
 answer: true
-explanation: Pour tous réels $x$ et $y$ de $I$, on a $f(x) = f(y)$. On a donc à la fois $f(x)\le f(y)$ et $f(x)\ge f(y)$.
+explanation: 'Pour tous $x$ et $y$ de $I$, $f(x) = f(y)$ : on a à la fois $f(x) \leq f(y)$ et $f(x) \geq f(y)$. L''affirmation est donc vraie.'

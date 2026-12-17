@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Pour tout réel $a$, on a $\sqrt{a^2} = a$.
 answer: false
-explanation: Pour $a = -3$, on a $\sqrt{a^2} = \sqrt{9} = 3$.
+explanation: 'Un contre-exemple suffit : pour $a = -3$, $\sqrt{a^2} = \sqrt{9} = 3 \neq -3$. L''affirmation est donc fausse.'

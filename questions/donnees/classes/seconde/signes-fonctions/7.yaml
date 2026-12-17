@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;2{,}5]$
 answers:
   - 1
-explanation: On a $5-2x>0$ si, et seulement si, $-2x>-5$. En divisant par $-2$, on change le sens de l'inégalité. D'où $x<2{,}5$.
+explanation: 'On a $5 - 2x > 0$ si et seulement si $-2x > -5$. On divise par $-2 < 0$ : $x < 2{,}5$. Donc $\mathcal{S} = ]-\infty;2{,}5[$.'

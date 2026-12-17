@@ -7,4 +7,4 @@ choices:
   - Lorsque les deux vecteurs ont la même direction
 answers:
   - 1
-explanation: Dans une base orthogonale, on peut choisir deux représentants de même origine portés par deux droites perpendiculaires. Les normes peuvent être différentes.
+explanation: 'Une base est orthogonale lorsque les directions de ses deux vecteurs sont perpendiculaires (leurs normes peuvent être différentes).'

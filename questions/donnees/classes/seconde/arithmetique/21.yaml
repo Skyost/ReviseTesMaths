@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est le plus petit diviseur premier de $143$ ?
-answer: '11'
-explanation: On a $143 = 11\times 13$ avec $11$ et $13$ premiers. Le plus petit diviseur premier est donc $11$.
+variables:
+  t: 'choice([[143, 11, 13], [221, 13, 17], [91, 7, 13], [119, 7, 17], [187, 11, 17], [209, 11, 19]])'
+text: 'Quel est le plus petit diviseur premier de ${{t[0]}}$ ?'
+answer: '{{t[1]}}'
+explanation: 'On a ${{t[0]}} = {{t[1]}} \times {{t[2]}}$, avec ${{t[1]}}$ et ${{t[2]}}$ premiers. Le plus petit diviseur premier est donc ${{t[1]}}$.'

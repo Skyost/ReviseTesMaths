@@ -7,4 +7,4 @@ choices:
   - '`[0, 1, 1]`'
 answers:
   - 1
-explanation: Il faut une liste contenant cinq valeurs égales à $0$ ou à $1$. Par exemple, la liste `[1, 0, 0, 1, 0]` indique qu'on a obtenu $1$ aux premier et quatrième lancers.
+explanation: 'Il faut une liste de cinq valeurs, toutes égales à $0$ ou à $1$ : c''est donc `[1, 0, 0, 1, 0]`.'

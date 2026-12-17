@@ -1,10 +1,8 @@
 category: normal
-type: choice
-text: Développer et réduire $G = (2+\sqrt{3})^2$.
-choices:
-  - $7+4\sqrt{3}$
-  - $7$
-  - $7+2\sqrt{3}$
-answers:
-  - 1
-explanation: On a $G = 2^2+2\times 2\times \sqrt{3}+(\sqrt{3})^2$. On obtient donc $G = 4+4\sqrt{3}+3 = 7+4\sqrt{3}$.
+type: expression
+variables:
+  a: 'randint(1, 5)'
+  r: 'choice([2, 3, 5, 7])'
+text: 'Développer et réduire $G = ({{a}} + \sqrt{ {{r}} })^2$.'
+answer: '{{a * a + r}} + {{2 * a}}√{{r}}'
+explanation: 'D''après l''identité remarquable $(a + b)^2 = a^2 + 2ab + b^2$ : $G = {{a}}^2 + 2 \times {{a}} \times \sqrt{ {{r}} } + (\sqrt{ {{r}} })^2 = {{a * a}} + {{2 * a}}\sqrt{ {{r}} } + {{r}} = {{a * a + r}} + {{2 * a}}\sqrt{ {{r}} }$.'

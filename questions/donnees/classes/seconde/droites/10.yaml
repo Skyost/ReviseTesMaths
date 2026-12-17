@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: Donner l'équation réduite de la droite d'équation $2x-y+4 = 0$.
-choices:
-  - $y = 2x+4$
-  - $y = -2x+4$
-  - $y = 2x-4$
-answers:
-  - 1
-explanation: On ajoute $y$ aux deux membres. On a donc $2x+4 = y$, soit $y = 2x+4$.
+type: expression
+variables:
+  a: 'randint(2, 6)'
+  c: 'randint(1, 9)'
+text: 'La droite $(d)$ a pour équation ${{a}}x - y + {{c}} = 0$. Compléter son équation réduite : $y = \dots$'
+answer: '{{a}}x + {{c}}'
+explanation: 'On ajoute $y$ aux deux membres : ${{a}}x + {{c}} = y$. L''équation réduite est donc $y = {{a}}x + {{c}}$.'

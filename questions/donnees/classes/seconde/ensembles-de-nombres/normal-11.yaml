@@ -1,0 +1,11 @@
+category: normal
+type: order
+text: 'Ranger les nombres suivants dans l''ordre croissant.'
+items:
+  - '$-\frac{9}{4}$'
+  - '$-\sqrt{5}$'
+  - '$\frac{\pi}{2}$'
+  - '$\frac{5}{3}$'
+  - '$\sqrt{3}$'
+separator: '$<$'
+explanation: 'On a $-\sqrt{5} \approx -2{,}236$, $-\frac{9}{4} = -2{,}25$, $\frac{\pi}{2} \approx 1{,}571$, $\frac{5}{3} \approx 1{,}667$ et $\sqrt{3} \approx 1{,}732$. Donc $-\frac{9}{4} < -\sqrt{5} < \frac{\pi}{2} < \frac{5}{3} < \sqrt{3}$.'

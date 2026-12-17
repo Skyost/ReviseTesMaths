@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $(-x)^2+1 = x^2+1$ et la fonction constante a toujours la même image. Les deux autres fonctions donnent des images différentes en $1$ et en $-1$.
+explanation: 'On a $(-x)^2 + 1 = x^2 + 1$, et une fonction constante est paire. En revanche, $x \mapsto x^3$ et $x \mapsto x + 1$ ont des images différentes en $1$ et en $-1$.'

@@ -7,4 +7,4 @@ choices:
   - $\frac{N}{n_i}$
 answers:
   - 1
-explanation: On rapporte l'effectif de la valeur $x_i$ à l'effectif total de la série. Ainsi, $f_i = \frac{n_i}{N}$.
+explanation: 'La fréquence de $x_i$ est son effectif rapporté à l''effectif total : $f_i = \frac{n_i}{N}$.'

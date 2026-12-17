@@ -7,4 +7,4 @@ choices:
   - $2\overrightarrow{AB}$
 answers:
   - 1
-explanation: D'après la relation de Chasles, les deux premiers vecteurs ont pour somme $\overrightarrow{AC}$. Il reste $\overrightarrow{AC}+\overrightarrow{CA} = \overrightarrow{0}$.
+explanation: 'D''après la relation de Chasles : $\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CA} = \overrightarrow{AC} + \overrightarrow{CA} = \overrightarrow{0}$.'

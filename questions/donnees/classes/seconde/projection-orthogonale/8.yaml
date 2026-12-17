@@ -10,4 +10,4 @@ choices:
   - $C$
 answers:
   - 1
-explanation: Le point $A$ appartient à l'axe des abscisses et la droite $(MA)$ lui est perpendiculaire.
+explanation: 'Le point $A$ appartient à l''axe des abscisses, et $(MA)$ lui est perpendiculaire. Le projeté de $M$ est donc $A$.'

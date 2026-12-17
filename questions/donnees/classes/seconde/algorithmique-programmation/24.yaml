@@ -1,0 +1,14 @@
+category: quick
+type: input
+variables:
+  n: 'randint(5, 15)'
+text: |-
+  On considère le programme suivant. Quel est le dernier nombre affiché ?
+
+  ```python
+  for i in range({{n}}):
+      print(i)
+  print(i)
+  ```
+answer: '{{n - 1}}'
+explanation: 'À la fin de la boucle, `i` existe toujours et contient sa dernière valeur, ${{n - 1}}$. Le dernier `print(i)` affiche donc ${{n - 1}}$.'

@@ -1,10 +1,8 @@
 category: quick
-type: choice
-text: Si $\overrightarrow{u} = 3\overrightarrow{i}-2\overrightarrow{j}$, donner les coordonnées de $\overrightarrow{u}$ dans la base $(\overrightarrow{i};\overrightarrow{j})$.
-choices:
-  - $(3;-2)$
-  - $(-2;3)$
-  - $(3;2)$
-answers:
-  - 1
-explanation: Les coordonnées sont les coefficients de $\overrightarrow{i}$ et $\overrightarrow{j}$ dans cet ordre. Le second coefficient est $-2$.
+type: fields
+variables:
+  a: 'randint(-9, 9, [0, 1])'
+  b: 'randint(2, 9)'
+text: 'On a $\overrightarrow{u} = {{a}}\overrightarrow{i} - {{b}}\overrightarrow{j}$. Donner les coordonnées de $\overrightarrow{u}$ dans la base $(\overrightarrow{i};\overrightarrow{j})$.'
+fields: '$\overrightarrow{u}([[{{a}}]];[[{{-b}}]])$'
+explanation: 'Les coordonnées sont les coefficients de $\overrightarrow{i}$ et de $\overrightarrow{j}$ : $\overrightarrow{u}({{a}};-{{b}})$.'

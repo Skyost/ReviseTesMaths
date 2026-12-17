@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si deux vecteurs ont les mêmes coordonnées dans une même base, alors ils sont égaux.
 answer: true
-explanation: Les deux vecteurs s'écrivent alors comme la même combinaison linéaire des deux vecteurs de base.
+explanation: 'Les deux vecteurs s''écrivent $x\overrightarrow{i} + y\overrightarrow{j}$ avec les mêmes $x$ et $y$ : ils sont égaux. L''affirmation est donc vraie.'

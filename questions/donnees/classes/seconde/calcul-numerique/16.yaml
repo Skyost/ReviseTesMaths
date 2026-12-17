@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: On a $(-5)^{-7} = \frac{1}{(-5)^7}$. La puissance au dénominateur est strictement négative car $7$ est impair.
+explanation: 'On a $(-5)^{-7} = \frac{1}{(-5)^7}$. Or, $7$ est impair : $(-5)^7 < 0$. Donc $(-5)^{-7}$ est strictement négatif.'

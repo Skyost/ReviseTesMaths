@@ -3,4 +3,4 @@ type: input
 text: Simplifier $H = \frac{\sqrt{98}}{\sqrt{8}}$ et donner son écriture décimale.
 decimalOnly: true
 answer: 3,5
-explanation: On a $\sqrt{98} = 7\sqrt{2}$ et $\sqrt{8} = 2\sqrt{2}$. En simplifiant par $\sqrt{2}$, on obtient $H = \frac{7}{2} = 3{,}5$.
+explanation: 'On a $\sqrt{98} = 7\sqrt{2}$ et $\sqrt{8} = 2\sqrt{2}$. Donc $H = \frac{7\sqrt{2}}{2\sqrt{2}} = \frac{7}{2} = 3{,}5$.'

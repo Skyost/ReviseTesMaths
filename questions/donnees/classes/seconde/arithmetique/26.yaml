@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux entiers naturels consécutifs sont premiers entre eux.
 answer: true
-explanation: Tout diviseur positif commun à $n$ et à $n+1$ divise leur différence $(n+1)-n = 1$. Ce diviseur est donc nécessairement $1$.
+explanation: 'Tout diviseur commun à $n$ et $n + 1$ divise leur différence $1$ : c''est donc $1$. Les deux entiers sont premiers entre eux : l''affirmation est vraie.'

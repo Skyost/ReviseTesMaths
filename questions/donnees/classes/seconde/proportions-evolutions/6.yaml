@@ -3,4 +3,4 @@ type: input
 text: Écrire $0{,}7$ % sous forme décimale.
 decimalOnly: true
 answer: 0,007
-explanation: Pour passer d'un pourcentage à une écriture décimale, on divise par $100$. Ainsi, $0{,}7\div 100 = 0{,}007$.
+explanation: 'On divise par $100$ : $0{,}7$ % $= \frac{0{,}7}{100} = 0{,}007$.'

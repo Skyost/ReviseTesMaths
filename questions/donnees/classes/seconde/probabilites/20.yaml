@@ -4,4 +4,4 @@ variables:
   a: randint(15, 85)
 text: Soit $A$ un événement de probabilité ${{a}}$ %. Calculer la probabilité de son contraire en %.
 answer: '{{100-a}}'
-explanation: La somme des probabilités d'un événement et de son contraire vaut $100$ %. On calcule $100-{{a}} = {{100-a}}$.
+explanation: 'On a $P(\overline{A}) = 1 - P(A)$, soit $100 - {{a}} = {{100-a}}$ %.'

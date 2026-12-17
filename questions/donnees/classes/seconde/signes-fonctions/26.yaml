@@ -11,4 +11,4 @@ choices:
   - $]0;2[$
 answers:
   - 1
-explanation: On cherche les abscisses des points de la courbe situés strictement au-dessus de l'axe des abscisses. On obtient $-1<x<3$.
+explanation: 'La courbe est strictement au-dessus de l''axe des abscisses pour $-1 < x < 3$. Donc $\mathcal{S} = ]-1;3[$.'

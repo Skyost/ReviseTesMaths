@@ -7,4 +7,4 @@ choices:
   - $x\ge 4$
 answers:
   - 1
-explanation: Il n'y a pas de borne inférieure réelle et la borne supérieure $4$ est incluse. On obtient donc tous les réels inférieurs ou égaux à $4$.
+explanation: 'La borne $4$ est incluse, et il n''y a pas de borne inférieure : $x \leq 4$.'

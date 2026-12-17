@@ -8,4 +8,4 @@ choices:
   - coefficient
 answers:
   - 1
-explanation: La taille d'un échantillon correspond au nombre de répétitions de l'expérience. Ici, on recueille $n$ résultats.
+explanation: 'Les $n$ résultats obtenus constituent un échantillon de taille $n$.'

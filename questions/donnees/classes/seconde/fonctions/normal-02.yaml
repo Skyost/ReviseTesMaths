@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;2{,}5[$
 answers:
   - 1
-explanation: Il faut et il suffit que $5-2x\ge 0$, soit $-2x\ge -5$. En divisant par $-2$, on obtient $x\le 2{,}5$.
+explanation: 'Il faut $5 - 2x \geq 0$, soit $-2x \geq -5$. On divise par $-2 < 0$ : $x \leq 2{,}5$. L''ensemble de définition est donc $]-\infty;2{,}5]$.'

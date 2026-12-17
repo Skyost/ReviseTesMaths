@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Écrire la fraction $\frac{1\,386}{1\,980}$ sous forme irréductible.
-choices:
-  - $\frac{7}{10}$
-  - $\frac{14}{20}$
-  - $\frac{21}{40}$
-answers:
-  - 1
-explanation: On a $1\,386 = 2\times 3^2\times 7\times 11$ et $1\,980 = 2^2\times 3^2\times 5\times 11$. On simplifie par $2\times 3^2\times 11 = 198$. La fraction irréductible obtenue est $\frac{7}{10}$.
+type: expression
+text: 'Écrire la fraction $\frac{1\,386}{1\,980}$ sous forme irréductible.'
+answer: '7/10'
+explanation: 'On a $1\,386 = 2 \times 3^2 \times 7 \times 11$ et $1\,980 = 2^2 \times 3^2 \times 5 \times 11$. On simplifie par $2 \times 3^2 \times 11 = 198$ : $\frac{1\,386}{1\,980} = \frac{7}{10}$.'

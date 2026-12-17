@@ -8,4 +8,4 @@ choices:
   - $\overrightarrow{MM}$
 answers:
   - 1
-explanation: Si $M(x;y)$, on a, par définition, $\overrightarrow{OM} = x\overrightarrow{i}+y\overrightarrow{j}$.
+explanation: 'Par définition, $M(x;y)$ signifie que $\overrightarrow{OM} = x\overrightarrow{i} + y\overrightarrow{j}$ : ce sont les coordonnées de $\overrightarrow{OM}$.'

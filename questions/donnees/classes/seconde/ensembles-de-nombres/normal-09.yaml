@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On cherche les réels $x$ tels que $\vert x+2\vert = 3{,}5$. Les deux abscisses sont $-2-3{,}5 = -5{,}5$ et $-2+3{,}5 = 1{,}5$.
+explanation: 'On résout $|x - (-2)| = 3{,}5$ : $x = -2 - 3{,}5 = -5{,}5$ ou $x = -2 + 3{,}5 = 1{,}5$.'

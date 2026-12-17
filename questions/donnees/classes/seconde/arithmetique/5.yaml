@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si un entier est divisible par $4$ et par $6$, alors il est divisible par $24$.
 answer: false
-explanation: Le nombre $12$ est divisible par $4$ et par $6$, mais pas par $24$.
+explanation: 'Un contre-exemple suffit : $12$ est divisible par $4$ et par $6$, mais pas par $24$. L''affirmation est donc fausse.'

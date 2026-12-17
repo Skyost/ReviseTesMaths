@@ -7,4 +7,4 @@ choices:
   - $]-2;4[$
 answers:
   - 1
-explanation: La valeur $-2$ est interdite et le numérateur s'annule en $4$. Le quotient est strictement négatif sur $]-2;4[$. On inclut $4$ car l'inégalité est large.
+explanation: 'La valeur $-2$ est interdite, et le numérateur s''annule en $4$. D''après un tableau de signes, le quotient est strictement négatif sur $]-2;4[$ et nul en $4$. Donc $\mathcal{S} = ]-2;4]$.'

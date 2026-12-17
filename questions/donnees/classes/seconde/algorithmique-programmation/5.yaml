@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: 'Quel opérateur Python permet d''obtenir le reste d''une division euclidienne ?'
+choices:
+  - '`%`'
+  - '`//`'
+  - '`/`'
+answers:
+  - 1
+explanation: 'L''opérateur `%` (modulo) donne le reste de la division euclidienne. En revanche, `//` donne le quotient et `/` effectue la division décimale.'

@@ -1,10 +1,7 @@
 category: quick
-type: choice
-text: Simplifier $\sqrt{48}$ en écrivant le résultat sous la forme $a\sqrt{b}$ avec $a$ et $b$ entiers positifs et $b$ le plus petit possible.
-choices:
-  - $4\sqrt{3}$
-  - $2\sqrt{12}$
-  - $3\sqrt{4}$
-answers:
-  - 1
-explanation: On fait apparaître le plus grand carré parfait divisant $48$. On obtient $\sqrt{48} = \sqrt{16\times 3} = 4\sqrt{3}$.
+type: expression
+variables:
+  t: 'choice([[4, 3], [2, 3], [3, 2], [2, 5], [5, 2], [3, 5], [2, 7], [4, 2], [3, 3], [2, 6]])'
+text: 'Écrire $\sqrt{ {{t[0] * t[0] * t[1]}} }$ sous la forme $a\sqrt{b}$, avec $a$ et $b$ entiers et $b$ le plus petit possible.'
+answer: '{{t[0]}}√{{t[1]}}'
+explanation: 'On fait apparaître le plus grand carré qui divise ${{t[0] * t[0] * t[1]}}$ : $\sqrt{ {{t[0] * t[0] * t[1]}} } = \sqrt{ {{t[0] * t[0]}} \times {{t[1]}} } = \sqrt{ {{t[0] * t[0]}} } \times \sqrt{ {{t[1]}} } = {{t[0]}}\sqrt{ {{t[1]}} }$.'

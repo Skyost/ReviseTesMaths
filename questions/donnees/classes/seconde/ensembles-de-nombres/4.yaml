@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Tout entier relatif est un nombre décimal.
 answer: true
-explanation: Tout entier relatif $n$ peut s'écrire $\frac{10n}{10}$. Il possède donc une écriture décimale finie.
+explanation: 'Tout entier relatif $n$ s''écrit $\frac{n}{10^0}$ : il a une écriture décimale finie. L''affirmation est donc vraie.'

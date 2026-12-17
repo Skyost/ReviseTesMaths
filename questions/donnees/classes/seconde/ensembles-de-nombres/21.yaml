@@ -7,4 +7,4 @@ choices:
   - $3a>3b$
 answers:
   - 1
-explanation: Multiplier les deux membres d'une inégalité par un nombre strictement négatif change le sens de cette inégalité.
+explanation: 'Multiplier par un nombre strictement négatif change le sens de l''inégalité : $-3a > -3b$.'

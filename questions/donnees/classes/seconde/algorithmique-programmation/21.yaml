@@ -1,0 +1,16 @@
+category: quick
+type: input
+variables:
+  t: 'choice([[6, 3], [10, 5], [7, 22], [9, 28], [12, 6], [5, 16]])'
+text: |-
+  On considère le programme suivant. Quel nombre ce programme affiche-t-il ?
+
+  ```python
+  n = {{t[0]}}
+  if n % 2 == 0:
+      print(n // 2)
+  else:
+      print(3 * n + 1)
+  ```
+answer: '{{t[1]}}'
+explanation: 'La condition `n % 2 == 0` teste si `n` est pair. Avec `n = {{t[0]}}`, le programme affiche donc ${{t[1]}}$.'

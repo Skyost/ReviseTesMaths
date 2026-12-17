@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On simule $30$ échantillons de taille $100$. Combien d'expériences élémentaires simule-t-on en tout ?
 answer: '3000'
-explanation: Chacun des $30$ échantillons nécessite $100$ répétitions de l'expérience. On simule donc $30\times 100 = 3\,000$ expériences.
+explanation: 'Chaque échantillon nécessite $100$ expériences : on en simule donc $30 \times 100 = 3\,000$.'

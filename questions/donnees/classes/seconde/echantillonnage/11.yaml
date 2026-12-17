@@ -10,4 +10,4 @@ answers:
   - 1
   - 2
   - 4
-explanation: Sur $20$ essais, les fréquences $0{,}05$, $0{,}35$ et $1$ correspondent à $1$, $7$ et $20$ succès. Or $0{,}12\times 20 = 2{,}4$ n'est pas un nombre entier.
+explanation: 'Sur $20$ essais, $0{,}05$, $0{,}35$ et $1$ correspondent à $1$, $7$ et $20$ succès. En revanche, $0{,}12 \times 20 = 2{,}4$ n''est pas un entier.'

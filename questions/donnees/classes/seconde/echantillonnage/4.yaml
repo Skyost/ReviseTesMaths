@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Lorsqu'on lance un dé à six faces et qu'on note uniquement si on obtient six ou non, on étudie une expérience à deux issues.
 answer: true
-explanation: On distingue seulement les résultats « obtenir six » et « ne pas obtenir six ». Les cinq autres faces sont donc regroupées en une seule issue.
+explanation: 'On ne distingue que deux issues : « obtenir six » et « ne pas obtenir six ». L''affirmation est donc vraie.'

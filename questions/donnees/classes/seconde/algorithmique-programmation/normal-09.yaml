@@ -1,0 +1,20 @@
+category: normal
+type: input
+variables:
+  t: 'choice([[6, 8], [7, 16], [3, 7], [5, 5], [12, 9], [10, 6]])'
+text: |-
+  On considère le programme suivant. Quel nombre ce programme affiche-t-il ?
+
+  ```python
+  n = {{t[0]}}
+  c = 0
+  while n != 1:
+      if n % 2 == 0:
+          n = n // 2
+      else:
+          n = 3 * n + 1
+      c += 1
+  print(c)
+  ```
+answer: '{{t[1]}}'
+explanation: 'À chaque tour, `n` est divisé par $2$ s''il est pair, et remplacé par $3n + 1$ sinon. La variable `c` compte les tours nécessaires pour atteindre $1$ en partant de ${{t[0]}}$ : le programme affiche donc ${{t[1]}}$.'

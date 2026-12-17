@@ -7,4 +7,4 @@ choices:
   - Nul
 answers:
   - 1
-explanation: Si $1<x<4$, alors $x-1>0$ et $x-4<0$. Les deux facteurs sont de signes contraires.
+explanation: 'Si $1 < x < 4$, alors $x - 1 > 0$ et $x - 4 < 0$ : d''après la règle des signes, le produit est strictement négatif.'

@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: 'L''expression Python `12 > 11 or 10 <= 9` vaut `True`.'
+answer: true
+explanation: '`12 > 11` vaut `True`. Or, `a or b` est vrai dès que l''un des deux est vrai : l''expression vaut donc `True`. L''affirmation est vraie.'

@@ -1,10 +1,7 @@
 category: quick
-type: choice
-text: Soit $x\ne -3$. Simplifier $\frac{x^2-9}{x+3}$.
-choices:
-  - $x-3$
-  - $x+3$
-  - $x^2-3$
-answers:
-  - 1
-explanation: On a $x^2-9 = (x-3)(x+3)$. Comme $x\ne -3$, le facteur $x+3$ est non nul. On peut simplifier par ce facteur et il reste $x-3$.
+type: expression
+variables:
+  a: 'randint(2, 9)'
+text: 'Soit $x \neq -{{a}}$. Simplifier $\frac{x^2 - {{a * a}}}{x + {{a}}}$.'
+answer: 'x - {{a}}'
+explanation: 'On a $x^2 - {{a * a}} = (x - {{a}})(x + {{a}})$. Comme $x \neq -{{a}}$, on simplifie par $x + {{a}}$ : il reste $x - {{a}}$.'

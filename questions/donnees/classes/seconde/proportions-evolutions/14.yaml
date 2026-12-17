@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une quantité est multipliée par $0{,}72$. Donner le taux d'évolution en %, avec son signe.
-answer: '-28'
-explanation: Le taux est égal au coefficient multiplicateur diminué de $1$. On obtient $0{,}72-1 = -0{,}28$, soit $-28$ %.
+variables:
+  c: 'randint(40, 98)'
+text: 'Une quantité est multipliée par ${{c / 100}}$. Donner le taux d''évolution, en %, avec son signe.'
+answer: '{{c - 100}}'
+explanation: 'Le taux vaut ${{c / 100}} - 1 = {{(c - 100) / 100}}$, soit ${{c - 100}}$ %.'

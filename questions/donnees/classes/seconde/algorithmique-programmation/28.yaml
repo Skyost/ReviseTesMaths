@@ -1,0 +1,15 @@
+category: quick
+type: input
+variables:
+  k: 'randint(3, 8)'
+text: |-
+  On considère le programme suivant. Quel est le dernier nombre affiché ?
+
+  ```python
+  for nombre in range(10):
+      if nombre == {{k}}:
+          break
+      print(nombre)
+  ```
+answer: '{{k - 1}}'
+explanation: 'L''instruction `break` interrompt la boucle dès que `nombre` vaut ${{k}}$, avant l''affichage. Le dernier nombre affiché est donc ${{k - 1}}$.'

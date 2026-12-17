@@ -8,4 +8,4 @@ choices:
   - ensemble d'images
 answers:
   - 1
-explanation: Un réel $x$ appartient à l'ensemble de définition de $f$ si et seulement si $x$ possède une image par $f$.
+explanation: 'L''ensemble des réels qui ont une image par $f$ est son ensemble de définition.'

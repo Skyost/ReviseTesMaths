@@ -1,10 +1,17 @@
 category: quick
 type: input
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+  c: 'randint(1, 9)'
+  d: 'randint(1, 9)'
 text: |-
-  Donner l'effectif cumulé croissant correspondant à $7$.
+  On considère la série statistique suivante.
 
   | Valeur | 3 | 5 | 7 | 9 |
   | :---: | :---: | :---: | :---: | :---: |
-  | Effectif | 4 | 8 | 3 | 5 |
-answer: '15'
-explanation: On additionne les effectifs des valeurs $3$, $5$ et $7$. On obtient $4+8+3 = 15$.
+  | Effectif | {{a}} | {{b}} | {{c}} | {{d}} |
+
+  Donner l'effectif cumulé croissant correspondant à $7$.
+answer: '{{a + b + c}}'
+explanation: 'On additionne les effectifs des valeurs $3$, $5$ et $7$ : ${{a}} + {{b}} + {{c}} = {{a + b + c}}$.'

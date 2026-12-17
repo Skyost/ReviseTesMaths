@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Une pièce équilibrée est lancée trois fois de manière indépendante. On note $A$ l'événement « obtenir exactement une fois pile » et $B$ l'événement « le premier lancer donne face ». Calculer $P(A\cap B)$.
-choices:
-  - $\frac{1}{4}$
-  - $\frac{3}{8}$
-  - $\frac{1}{2}$
-answers:
-  - 1
-explanation: Parmi les huit issues équiprobables, deux réalisent les deux événements, FPF et FFP. On obtient $P(A\cap B) = \frac{2}{8} = \frac{1}{4}$.
+type: expression
+text: 'On lance trois fois une pièce équilibrée. On note $A$ l''événement « obtenir exactement une fois pile » et $B$ l''événement « le premier lancer donne face ». Calculer $P(A \cap B)$. Donner le résultat sous forme irréductible.'
+answer: '1/4'
+explanation: 'Parmi les $8$ issues équiprobables, deux réalisent $A \cap B$ : $FPF$ et $FFP$. Donc $P(A \cap B) = \frac{2}{8} = \frac{1}{4}$.'

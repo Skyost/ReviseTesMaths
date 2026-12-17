@@ -5,4 +5,4 @@ associations:
   $\overrightarrow{u}+\overrightarrow{v}$: $(1;4)$
   $\overrightarrow{u}-\overrightarrow{v}$: $(3;2)$
   $2\overrightarrow{u}$: $(4;6)$
-explanation: On effectue les opérations coordonnée par coordonnée. Pour la différence, par exemple, on calcule $2-(-1) = 3$ et $3-1 = 2$.
+explanation: 'On calcule coordonnée par coordonnée : $\overrightarrow{u} + \overrightarrow{v}(2 - 1;3 + 1) = (1;4)$, $\overrightarrow{u} - \overrightarrow{v}(2 + 1;3 - 1) = (3;2)$ et $2\overrightarrow{u}(4;6)$.'

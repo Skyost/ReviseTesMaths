@@ -7,4 +7,4 @@ choices:
   - $[3;+\infty [$
 answers:
   - 1
-explanation: Les réels dont le carré est supérieur ou égal à $9$ sont ceux dont la distance à $0$ est supérieure ou égale à $3$. On a donc $x\le -3$ ou $x\ge 3$.
+explanation: 'On a $x^2 \geq 9 = 3^2$ si et seulement si $x \leq -3$ ou $x \geq 3$. Donc $\mathcal{S} = ]-\infty;-3] \cup [3;+\infty[$.'

@@ -4,7 +4,7 @@
 
 # La banque de questions
 
-**3 200 questions corrigées · 80 chapitres · 6 classes**
+**3 242 questions corrigées · 81 chapitres · 6 classes**
 
 Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliquer une étape de calcul, retrouvez le chapitre et modifiez ce fichier.
 
@@ -18,7 +18,7 @@ Chaque exercice tient dans un fichier YAML. Pour corriger un énoncé ou expliqu
 | [Cinquième](donnees/classes/cinquieme/) | 14 | 560 | [Évaluer une expression](donnees/classes/cinquieme/calcul-litteral/15.yaml) |
 | [Quatrième](donnees/classes/quatrieme/) | 10 | 400 | [Associer fractions et pourcentages](donnees/classes/quatrieme/probabilites/15.yaml) |
 | [Troisième](donnees/classes/troisieme/) | 11 | 440 | [Lire des antécédents sur un graphique](donnees/classes/troisieme/fonctions/29.yaml) |
-| [Seconde](donnees/classes/seconde/) | 16 | 640 | [Factoriser une expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) |
+| [Seconde](donnees/classes/seconde/) | 17 | 682 | [Factoriser une expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) |
 | [Première STMG](donnees/classes/premiere-stmg/) | 13 | 520 | [Compenser une hausse de prix](donnees/classes/premiere-stmg/proportions-evolutions/27.yaml) |
 
 Les exercices sont rangés dans [`donnees/`](donnees/). Les chapitres sont dans [`classes/`](donnees/classes/), avec un dossier par classe. Les exercices proposés à toutes les classes, les [automatismes](donnees/entrainement/automatismes/) et le [calcul mental](donnees/entrainement/calcul-mental/), sont dans [`entrainement/`](donnees/entrainement/). Le reste de `questions/` contient le moteur et le compilateur.
@@ -69,8 +69,8 @@ explanation: On peut regrouper quatre des facteurs négatifs deux par deux. Il r
 | [Réponse à saisir](donnees/classes/quatrieme/probabilites/20.yaml) | `type: input` et `answer`. Pour les nombres, `0,3`, `0.3` et `3/10` sont équivalents. Ajoutez `decimalOnly: true` pour exclure les fractions. |
 | [Vrai ou faux](donnees/classes/premiere-stmg/loi-bernoulli/29.yaml) | `type: yesNo` avec `answer: true` ou `answer: false`. |
 | [Expression](donnees/classes/seconde/calcul-litteral-equations/1.yaml) | `type: expression` et `answer`, écrite comme au clavier mathématique : `3x+12`, `(x+1)(x-2)`, `2√3` ou `3/4`. Ajoutez `form: developed` pour exiger une forme développée et réduite, ou `form: factored` pour une forme factorisée. |
-| [Plusieurs champs](donnees/classes/seconde/geometrie-reperee/2.yaml) | `type: fields`. Dans `fields`, écrivez une ligne comme `'$I([[3]];[[-1]])$'` ou un tableau, sous forme de liste de lignes. Chaque case `[[…]]` contient sa réponse. |
-| [Rangement](donnees/classes/seconde/ensembles-de-nombres/3.yaml) | `type: order` et les éléments dans l’ordre attendu sous `items`. Le champ facultatif `separator`, comme `'$<$'`, s’affiche entre deux éléments. |
+| [Plusieurs champs](donnees/classes/seconde/geometrie-reperee/12.yaml) | `type: fields`. Dans `fields`, écrivez une ligne comme `'$I([[3]];[[-1]])$'` ou un tableau, sous forme de liste de lignes. Chaque case `[[…]]` contient sa réponse. |
+| [Rangement](donnees/classes/seconde/ensembles-de-nombres/9.yaml) | `type: order` et les éléments dans l’ordre attendu sous `items`. Le champ facultatif `separator`, comme `'$<$'`, s’affiche entre deux éléments. |
 
 ### Saisir une expression
 

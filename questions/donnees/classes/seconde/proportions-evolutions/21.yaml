@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Un taux d'évolution ne peut pas dépasser $100$ %.
 answer: false
-explanation: Une quantité qui triple augmente de $200$ %.
+explanation: 'Un contre-exemple suffit : une quantité qui triple augmente de $200$ %. L''affirmation est donc fausse.'

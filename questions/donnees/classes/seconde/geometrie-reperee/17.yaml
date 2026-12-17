@@ -1,10 +1,9 @@
 category: quick
-type: choice
-text: On a $\overrightarrow{v}(2;-5)$. Donner les coordonnées de $-3\overrightarrow{v}$.
-choices:
-  - $(-6;15)$
-  - $(-6;-15)$
-  - $(6;-15)$
-answers:
-  - 1
-explanation: On multiplie chaque coordonnée par $-3$. On obtient $-3\times 2 = -6$ et $-3\times (-5) = 15$.
+type: fields
+variables:
+  k: 'randint(-5, 5, [-1, 0, 1])'
+  a: 'randint(-9, 9, [0])'
+  b: 'randint(-9, 9, [0])'
+text: 'On a $\overrightarrow{v}({{a}};{{b}})$. Donner les coordonnées de ${{k}}\overrightarrow{v}$.'
+fields: '${{k}}\overrightarrow{v}([[{{k * a}}]];[[{{k * b}}]])$'
+explanation: 'On multiplie chaque coordonnée par ${{k}}$ : ${{k}} \times ({{a}}) = {{k * a}}$ et ${{k}} \times ({{b}}) = {{k * b}}$.'

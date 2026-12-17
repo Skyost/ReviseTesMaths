@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une même droite admet une infinité de vecteurs directeurs.
 answer: true
-explanation: Si $\overrightarrow{u}$ dirige une droite, alors tous les vecteurs $k\overrightarrow{u}$, avec $k$ réel non nul, dirigent aussi cette droite.
+explanation: 'Si $\overrightarrow{u}$ dirige une droite, alors tout vecteur $k\overrightarrow{u}$, avec $k \neq 0$, la dirige aussi. L''affirmation est donc vraie.'

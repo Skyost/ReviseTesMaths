@@ -7,4 +7,4 @@ choices:
   - $\{2\}$
 answers:
   - 1
-explanation: La réunion contient tous les réels strictement inférieurs à $2$ et tous ceux strictement supérieurs à $2$. Seul le réel $2$ est exclu.
+explanation: 'La réunion contient tous les réels, sauf $2$. Donc $I \cup J = \mathbb{R} \setminus \{2\}$.'

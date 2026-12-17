@@ -7,4 +7,4 @@ choices:
   - $\arctan$
 answers:
   - 1
-explanation: Le rapport donné est le sinus de l'angle. Pour retrouver sa mesure, on utilise la fonction $\arcsin$.
+explanation: 'Le rapport donné est le sinus de l''angle : on utilise donc $\arcsin$.'

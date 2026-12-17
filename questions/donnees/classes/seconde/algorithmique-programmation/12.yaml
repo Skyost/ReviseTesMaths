@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: 'Que contient la variable `resultat` après l''instruction `resultat = "Je" + " " + "code"` ?'
+choices:
+  - '`"Je code"`'
+  - '`"Jecode"`'
+  - '`"Je + code"`'
+answers:
+  - 1
+explanation: 'L''opérateur `+` concatène les chaînes, c''est-à-dire les met bout à bout : `"Je" + " " + "code"` donne `"Je code"`.'

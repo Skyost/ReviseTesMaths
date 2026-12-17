@@ -1,11 +1,11 @@
 category: quick
-type: choice
-text: Compléter $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{D}\subset\dots\subset\mathbb{R}$.
-fillBlank: true
-choices:
-  - $\mathbb{Q}$
-  - $\mathbb{N}$
-  - $\mathbb{Z}$
-answers:
-  - 1
-explanation: Tout nombre décimal est le quotient d'un entier par une puissance de $10$. C'est donc un rationnel. On a $\mathbb{D}\subset\mathbb{Q}\subset\mathbb{R}$.
+type: order
+text: 'Ranger les ensembles suivants, du plus petit au plus grand au sens de l''inclusion.'
+items:
+  - '$\mathbb{N}$'
+  - '$\mathbb{Z}$'
+  - '$\mathbb{D}$'
+  - '$\mathbb{Q}$'
+  - '$\mathbb{R}$'
+separator: '$\subset$'
+explanation: 'Tout entier naturel est un entier relatif, tout entier relatif est décimal, tout décimal est rationnel et tout rationnel est réel. Donc $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \mathbb{R}$.'

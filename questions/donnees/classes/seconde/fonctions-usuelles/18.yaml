@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Donner l'antécédent de $7$ par la fonction racine carrée.
 answer: '49'
-explanation: On cherche $x\ge 0$ tel que $\sqrt{x} = 7$. En élevant au carré, on obtient $x = 7^2 = 49$.
+explanation: 'On cherche $x \geq 0$ tel que $\sqrt{x} = 7$ : $x = 7^2 = 49$.'

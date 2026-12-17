@@ -7,4 +7,4 @@ choices:
   - $]0{,}5;+\infty [$
 answers:
   - 1
-explanation: Si $x<0$, son inverse est négatif. Si $x>0$, on peut multiplier l'inégalité par $x$ et on obtient $1>2x$. Finalement, $0<x<0{,}5$.
+explanation: 'Si $x < 0$, $\frac{1}{x} < 0 < 2$ : pas de solution. Si $x > 0$, on multiplie par $x > 0$ : $1 > 2x$, soit $x < 0{,}5$. Donc $\mathcal{S} = ]0;0{,}5[$.'

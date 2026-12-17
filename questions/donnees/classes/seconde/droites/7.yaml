@@ -1,10 +1,9 @@
 category: quick
-type: choice
-text: Donner un vecteur directeur de la droite d'équation $3x-2y+5 = 0$.
-choices:
-  - $(2;3)$
-  - $(3;-2)$
-  - $(-2;3)$
-answers:
-  - 1
-explanation: On a $a = 3$ et $b = -2$. Un vecteur directeur a pour coordonnées $(-b;a)$, soit $(2;3)$.
+type: fields
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(2, 6)'
+  c: 'randint(1, 9)'
+text: 'Donner un vecteur directeur de la droite d''équation ${{a}}x - {{b}}y + {{c}} = 0$, à l''aide de la formule du cours.'
+fields: '$\overrightarrow{u}([[{{b}}]];[[{{a}}]])$'
+explanation: 'Ici, $a = {{a}}$ et $b = -{{b}}$. Le vecteur $(-b;a)$ est un vecteur directeur : $\overrightarrow{u}({{b}};{{a}})$.'

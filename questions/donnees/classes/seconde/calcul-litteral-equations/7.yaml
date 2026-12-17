@@ -8,4 +8,4 @@ choices:
   - $(a-b)^2$
 answers:
   - 1
-explanation: En développant le produit, les deux termes en $ab$ s'annulent. Il reste $a^2-b^2$.
+explanation: 'En développant, les termes en $ab$ s''annulent : $(a + b)(a - b) = a^2 - ab + ab - b^2 = a^2 - b^2$.'

@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: 'Que renvoie l''instruction Python `"2" + "3"` ?'
+choices:
+  - '`"23"`'
+  - '`5`'
+  - '`"5"`'
+answers:
+  - 1
+explanation: 'Les guillemets indiquent des chaînes de caractères : `+` les concatène. On obtient donc `"23"`.'

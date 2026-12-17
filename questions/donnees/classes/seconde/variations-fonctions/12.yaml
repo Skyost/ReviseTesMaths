@@ -13,4 +13,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: L'ordonnée la plus grande est $3$. Elle est atteinte pour deux abscisses, $-3$ et $3$.
+explanation: 'La plus grande ordonnée est $3$, atteinte pour $x = -3$ et $x = 3$.'

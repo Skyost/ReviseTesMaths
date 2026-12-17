@@ -1,10 +1,5 @@
 category: quick
-type: choice
-text: Calculer $\frac{7}{12}\div \frac{14}{3}$.
-choices:
-  - $\frac{1}{8}$
-  - $8$
-  - $\frac{49}{18}$
-answers:
-  - 1
-explanation: On multiplie par l'inverse de la seconde fraction. On a $\frac{7}{12}\times \frac{3}{14} = \frac{7\times 3}{4\times 3\times 2\times 7} = \frac{1}{8}$.
+type: expression
+text: 'Calculer $\frac{7}{12} \div \frac{14}{3}$. Donner le résultat sous forme irréductible.'
+answer: '1/8'
+explanation: 'On multiplie par l''inverse : $\frac{7}{12} \times \frac{3}{14} = \frac{7 \times 3}{4 \times 3 \times 2 \times 7} = \frac{1}{8}$.'

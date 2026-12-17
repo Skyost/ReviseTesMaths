@@ -7,4 +7,4 @@ choices:
   - $5^4$
 answers:
   - 1
-explanation: Les exposants sont identiques. On peut donc écrire $2^4\times 3^4 = (2\times 3)^4 = 6^4$.
+explanation: 'Les exposants sont égaux : $2^4 \times 3^4 = (2 \times 3)^4 = 6^4$.'

@@ -7,4 +7,4 @@ choices:
   - Constante
 answers:
   - 1
-explanation: Pour tous réels $a$ et $b$ tels que $0\le a<b$, on a $\sqrt{a}<\sqrt{b}$. Les racines carrées sont rangées dans le même ordre.
+explanation: 'Pour $0 \leq a < b$, $\sqrt{a} < \sqrt{b}$ : la fonction racine carrée est strictement croissante.'

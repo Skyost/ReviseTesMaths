@@ -7,4 +7,4 @@ choices:
   - $2x-1 = -x+7$
 answers:
   - 1
-explanation: Au point d'intersection, les deux expressions donnent la même ordonnée pour une même abscisse $x$. On peut donc les égaler.
+explanation: 'Le point d''intersection appartient aux deux droites : ses coordonnées vérifient les deux équations. On résout donc $2x + 1 = -x + 7$.'

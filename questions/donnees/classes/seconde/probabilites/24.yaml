@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On effectue trois lancers successifs d'une pièce. Combien de suites de résultats sont possibles ?
 answer: '8'
-explanation: Pour chaque lancer, deux résultats sont possibles. On obtient donc $2\times 2\times 2 = 8$ suites de résultats.
+explanation: 'Chaque lancer a deux résultats possibles : il y a donc $2 \times 2 \times 2 = 8$ suites.'

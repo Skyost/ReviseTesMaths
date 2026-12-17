@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;3]$
 answers:
   - 1
-explanation: Une racine carrée est définie lorsque le nombre sous le radical est positif ou nul. Il faut donc $x-3\ge 0$, c'est-à-dire $x\ge 3$.
+explanation: 'La racine carrée est définie lorsque $x - 3 \geq 0$, soit $x \geq 3$. L''ensemble de définition est donc $[3;+\infty[$.'

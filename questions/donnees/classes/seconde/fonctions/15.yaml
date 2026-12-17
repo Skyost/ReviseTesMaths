@@ -6,4 +6,4 @@ variables:
   c: randint(2, 9)
 text: Soit $f:x\mapsto {{a}}x-{{b}}$. Quelle est l'ordonnée du point d'abscisse ${{c}}$ de sa courbe ?
 answer: '{{a*c-b}}'
-explanation: L'ordonnée cherchée est l'image de ${{c}}$. On a $f({{c}}) = {{a}}\times {{c}}-{{b}} = {{a*c-b}}$.
+explanation: 'L''ordonnée cherchée est l''image de ${{c}}$ : $f({{c}}) = {{a}} \times {{c}} - {{b}} = {{a*c-b}}$.'

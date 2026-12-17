@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Le dénominateur ne doit pas s'annuler. On a $x^2-16 = (x-4)(x+4)$. Les deux valeurs interdites sont donc $4$ et $-4$.
+explanation: 'On a $x^2 - 16 = (x - 4)(x + 4)$, qui s''annule pour $x = 4$ ou $x = -4$. Les valeurs interdites sont donc $-4$ et $4$.'

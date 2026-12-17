@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Le premier quartile est la plus petite valeur de la série telle qu'au moins quel pourcentage des valeurs lui sont inférieures ou égales ?
 answer: '25'
-explanation: Le rang de $Q_1$ est le premier pour lequel on atteint ou on dépasse le quart de l'effectif total, soit $25$ % de cet effectif.
+explanation: 'Le premier quartile $Q_1$ est la plus petite valeur telle qu''au moins $25$ % des valeurs lui sont inférieures ou égales.'

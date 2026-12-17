@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Le couple $(1;2)$ est solution du système formé par $x+y = 3$ et $2x-y = 1$.
 answer: false
-explanation: Le couple vérifie la première équation. En revanche, $2\times 1-2 = 0\ne 1$.
+explanation: 'On a $1 + 2 = 3$, mais $2 \times 1 - 2 = 0 \neq 1$ : la seconde équation n''est pas vérifiée. L''affirmation est donc fausse.'

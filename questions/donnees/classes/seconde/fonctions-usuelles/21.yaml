@@ -8,4 +8,4 @@ choices:
   - $-1$
 answers:
   - 1
-explanation: L'image de $x$ serait $\frac{1}{x}$. Ce quotient est défini si et seulement si $x\ne 0$.
+explanation: 'L''image de $x$ est $\frac{1}{x}$, définie si et seulement si $x \neq 0$. Le seul réel sans image est donc $0$.'

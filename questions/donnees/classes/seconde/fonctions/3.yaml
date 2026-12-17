@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Tout réel admet un antécédent par la fonction $x\mapsto x^2$.
 answer: false
-explanation: Un carré est positif. Le réel $-1$ n'a donc pas d'antécédent.
+explanation: 'Un contre-exemple suffit : un carré est positif, donc $-1$ n''a pas d''antécédent. L''affirmation est donc fausse.'

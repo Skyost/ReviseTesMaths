@@ -9,4 +9,4 @@ text: |-
 
   Déterminer le troisième quartile en minutes.
 answer: '11'
-explanation: On calcule $0{,}75\times 18 = 13{,}5$. Le troisième quartile est donc la quatorzième valeur. Les effectifs cumulés croissants sont $2$, $6$, $9$, $14$ et $18$. Donc $Q_3 = 11$ min.
+explanation: 'On a $0{,}75 \times 18 = 13{,}5$ : $Q_3$ est la quatorzième valeur. Les effectifs cumulés croissants sont $2$, $6$, $9$, $14$ et $18$. Donc $Q_3 = 11$ min.'

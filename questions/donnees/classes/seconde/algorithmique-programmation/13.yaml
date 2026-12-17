@@ -1,0 +1,5 @@
+category: quick
+type: yesNo
+text: 'L''instruction `print("J''ai " + 15 + " ans")` provoque une erreur.'
+answer: true
+explanation: 'On ne peut concaténer que des chaînes de caractères : il faut écrire `str(15)`. L''affirmation est donc vraie.'

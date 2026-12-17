@@ -7,4 +7,4 @@ choices:
   - $0$ et $9$
 answers:
   - 1
-explanation: La fonction carré décroît jusqu'à $0$ puis croît. Son minimum est donc $0$. Aux bornes, on a $(-4)^2 = 16$ et $3^2 = 9$. Le maximum vaut $16$.
+explanation: 'La fonction carré décroît sur $[-4;0]$ puis croît sur $[0;3]$ : son minimum vaut $0$. Or, $(-4)^2 = 16 > 3^2 = 9$ : son maximum vaut $16$.'

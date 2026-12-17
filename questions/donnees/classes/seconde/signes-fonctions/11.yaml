@@ -7,4 +7,4 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ |   | $\mathord{+}$ | $0$ | $\mathord{-}$ |   |
 answer: '-2'
-explanation: Le $0$ de la ligne de $f(x)$ se trouve dans la colonne de $-2$. On a donc $f(-2) = 0$.
+explanation: 'Le $0$ est dans la colonne de $-2$ : $f(-2) = 0$.'

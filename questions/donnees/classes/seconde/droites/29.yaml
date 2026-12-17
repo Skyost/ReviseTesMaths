@@ -7,4 +7,4 @@ choices:
   - $x+2y = 9$
 answers:
   - 1
-explanation: Les termes $y$ et $-y$ s'annulent. Il reste $2x+x = 8+1$, soit $3x = 9$.
+explanation: 'Les termes $y$ et $-y$ s''annulent : $2x + x = 8 + 1$, soit $3x = 9$.'

@@ -1,0 +1,15 @@
+category: quick
+type: input
+variables:
+  k: 'randint(2, 8)'
+text: |-
+  On considère le programme suivant. Combien de nombres ce programme affiche-t-il ?
+
+  ```python
+  for nombre in range(10):
+      if nombre == {{k}}:
+          continue
+      print(nombre)
+  ```
+answer: '9'
+explanation: 'L''instruction `continue` passe directement au tour suivant : seul ${{k}}$ n''est pas affiché. Le programme affiche donc $10 - 1 = 9$ nombres.'

@@ -6,4 +6,4 @@ choices:
   - Oui
 answers:
   - 1
-explanation: L'image de $-2$ est $1-4 = -3$.
+explanation: 'On a $1 - (-2)^2 = 1 - 4 = -3 \neq 5$ : $A$ n''appartient donc pas à la courbe.'

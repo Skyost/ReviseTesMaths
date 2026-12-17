@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: Les probabilités sont positives ou nulles et leur somme vaut $1$. Elles sont donc toutes inférieures ou égales à $1$. Rien n'impose qu'elles soient égales entre elles.
+explanation: 'Les probabilités des issues sont comprises entre $0$ et $1$, et leur somme vaut $1$. En revanche, rien n''impose qu''elles soient égales.'

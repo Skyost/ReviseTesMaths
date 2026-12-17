@@ -1,10 +1,5 @@
 category: normal
-type: choice
-text: Un carré a pour côté $(\sqrt{7}-2)$ cm. Donner la valeur exacte de son aire en cm².
-choices:
-  - $11-4\sqrt{7}$
-  - $3$
-  - $11-2\sqrt{7}$
-answers:
-  - 1
-explanation: L'aire du carré vaut $(\sqrt{7}-2)^2$ en cm². On développe et on obtient $7-4\sqrt{7}+4 = 11-4\sqrt{7}$.
+type: expression
+text: 'Un carré a pour côté $(\sqrt{7} - 2)$ cm. Donner la valeur exacte de son aire, en cm².'
+answer: '11 - 4√7'
+explanation: 'L''aire vaut $(\sqrt{7} - 2)^2$. D''après l''identité remarquable $(a - b)^2 = a^2 - 2ab + b^2$ : $7 - 4\sqrt{7} + 4 = 11 - 4\sqrt{7}$ cm².'

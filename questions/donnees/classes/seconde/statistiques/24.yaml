@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est le rang du troisième quartile d'une série ordonnée de $15$ valeurs ?
-answer: '12'
-explanation: On a $0{,}75\times 15 = 11{,}25$. Il faut retenir le premier rang entier supérieur ou égal à $11{,}25$, soit le douzième.
+variables:
+  n: '4 * randint(3, 12) + randint(1, 3)'
+text: 'Quel est le rang du troisième quartile d''une série ordonnée de ${{n}}$ valeurs ?'
+answer: '{{ceil(3 * n / 4)}}'
+explanation: 'On a $\frac{3 \times {{n}} }{4} = {{3 * n / 4}}$. Le plus petit entier supérieur ou égal est ${{ceil(3 * n / 4)}}$ : $Q_3$ est donc la ${{ceil(3 * n / 4)}}$e valeur.'

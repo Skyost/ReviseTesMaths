@@ -7,4 +7,4 @@ choices:
   - $12\times \cos(40^\circ )$
 answers:
   - 1
-explanation: On multiplie chaque membre de l'égalité par $12$. Il vient $MH = 12\times \sin(40^\circ )$.
+explanation: 'On multiplie les deux membres par $12$ : $MH = 12 \times \sin(40^\circ)$.'

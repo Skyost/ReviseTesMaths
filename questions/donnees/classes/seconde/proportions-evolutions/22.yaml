@@ -8,4 +8,4 @@ choices:
   - laisser inchangée
 answers:
   - 1
-explanation: Le coefficient multiplicateur vaut $1+\frac{100}{100} = 2$. La quantité est donc multipliée par $2$.
+explanation: 'Le coefficient multiplicateur vaut $1 + \frac{100}{100} = 2$ : la quantité double.'

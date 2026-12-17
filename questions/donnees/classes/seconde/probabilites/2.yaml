@@ -2,4 +2,4 @@ category: quick
 type: input
 text: On lance deux dés distincts numérotés de $1$ à $6$ et on relève les deux résultats dans l'ordre. Donner le nombre d'éléments de l'univers.
 answer: '36'
-explanation: Le résultat est un couple. Pour chacune des six valeurs du premier dé, il y a six valeurs possibles du second, soit $6\times 6 = 36$ couples.
+explanation: 'Pour chacune des $6$ valeurs du premier dé, il y a $6$ valeurs du second : l''univers contient donc $6 \times 6 = 36$ couples.'

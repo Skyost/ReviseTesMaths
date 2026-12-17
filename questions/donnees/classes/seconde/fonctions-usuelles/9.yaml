@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Si $a<b$, alors $a^2<b^2$ pour tous réels $a$ et $b$.
 answer: false
-explanation: On a $-3<-2$ et pourtant $(-3)^2>(-2)^2$.
+explanation: 'Un contre-exemple suffit : $-3 < -2$, mais $(-3)^2 = 9 > 4 = (-2)^2$. L''affirmation est donc fausse.'

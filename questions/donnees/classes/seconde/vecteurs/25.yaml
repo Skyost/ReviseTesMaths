@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux vecteurs non nuls de sens opposés ne peuvent pas être colinéaires.
 answer: false
-explanation: Par exemple, $\overrightarrow{u}$ et $-2\overrightarrow{u}$ sont colinéaires.
+explanation: 'Un contre-exemple suffit : $\overrightarrow{u}$ et $-2\overrightarrow{u}$ sont de sens opposés et colinéaires. L''affirmation est donc fausse.'

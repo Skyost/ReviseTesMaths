@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une série a pour moyenne $12$. Quelle est la moyenne des valeurs obtenues en les multipliant toutes par $-2$ ?
 answer: '-24'
-explanation: La somme des valeurs est multipliée par $-2$ et l'effectif total reste le même. La moyenne vaut donc $-2\times 12 = -24$.
+explanation: 'D''après la linéarité de la moyenne, la nouvelle moyenne vaut $-2 \times 12 = -24$.'

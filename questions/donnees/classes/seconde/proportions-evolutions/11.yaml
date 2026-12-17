@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est le coefficient multiplicateur associé à une hausse de $18$ % ?
-answer: 1,18
-explanation: On ajoute le taux d'évolution à $1$. Le coefficient multiplicateur vaut $1+0{,}18 = 1{,}18$.
+variables:
+  t: 'randint(1, 60)'
+text: 'Quel est le coefficient multiplicateur associé à une hausse de ${{t}}$ % ?'
+answer: '{{1 + t / 100}}'
+explanation: 'Le coefficient multiplicateur vaut $1 + \frac{ {{t}} }{100} = {{1 + t / 100}}$.'

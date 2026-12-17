@@ -7,4 +7,4 @@ choices:
   - Rectangle en $A$
 answers:
   - 1
-explanation: On calcule $AB^2 = 3^2+4^2 = 25$ et $BC^2 = 4^2+(-3)^2 = 25$. De plus, $AC^2 = 7^2+1^2 = 50$. Comme $AC^2 = AB^2+BC^2$, le triangle est rectangle en $B$. Il est aussi isocèle en $B$.
+explanation: 'On a $AB^2 = 3^2 + 4^2 = 25$, $BC^2 = 4^2 + (-3)^2 = 25$ et $AC^2 = 7^2 + 1^2 = 50$. Donc $AB = BC$ et $AC^2 = AB^2 + BC^2$ : d''après la réciproque du théorème de Pythagore, $ABC$ est rectangle isocèle en $B$.'

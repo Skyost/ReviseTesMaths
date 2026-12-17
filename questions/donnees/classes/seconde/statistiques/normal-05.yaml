@@ -2,4 +2,4 @@ category: normal
 type: input
 text: On considère la série $2;4;4;6$. Calculer son écart type. Arrondir au centième.
 answer: 1,41
-explanation: La moyenne vaut $4$. Les carrés des écarts à la moyenne valent $4$, $0$, $0$ et $4$. L'écart type vaut donc $\sqrt{\frac{4+0+0+4}{4}} = \sqrt{2}\approx 1{,}41$.
+explanation: 'La moyenne vaut $4$, et les carrés des écarts valent $4$, $0$, $0$ et $4$. L''écart type vaut donc $\sqrt{\frac{8}{4}} = \sqrt{2} \approx 1{,}41$.'

@@ -5,4 +5,4 @@ associations:
   $30$: $0{,}15$
   $80$: $0{,}4$
   $150$: $0{,}75$
-explanation: On divise chaque nombre de succès par $200$. On obtient $\frac{30}{200} = 0{,}15$, $\frac{80}{200} = 0{,}4$ et $\frac{150}{200} = 0{,}75$.
+explanation: 'On divise chaque nombre de succès par $200$ : $\frac{30}{200} = 0{,}15$, $\frac{80}{200} = 0{,}4$ et $\frac{150}{200} = 0{,}75$.'

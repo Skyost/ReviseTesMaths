@@ -8,4 +8,4 @@ choices:
   - carré
 answers:
   - 1
-explanation: Si $b\ne 0$, on a $\frac{a}{b} = a\times \frac{1}{b}$. Le nombre $\frac{1}{b}$ est l'inverse de $b$.
+explanation: 'Si $b \neq 0$, $\frac{a}{b} = a \times \frac{1}{b}$ : diviser par $b$ revient à multiplier par son inverse $\frac{1}{b}$.'

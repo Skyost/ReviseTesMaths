@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Soit $f:x\mapsto 7-2x$. Donner le minimum de $f$ sur $[-3;5]$.
 answer: '-3'
-explanation: Le coefficient directeur vaut $-2$. La fonction est donc strictement décroissante. Son minimum sur l'intervalle est $f(5) = 7-2\times 5 = -3$.
+explanation: 'Le coefficient directeur vaut $-2 < 0$ : $f$ est strictement décroissante. Son minimum sur $[-3;5]$ vaut donc $f(5) = 7 - 10 = -3$.'

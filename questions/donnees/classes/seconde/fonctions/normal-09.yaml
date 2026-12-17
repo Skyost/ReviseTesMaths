@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Soit $f$ une fonction paire définie sur $\mathbb{R}$ dont la courbe passe par $A(-3;2)$ et $B(1;-4)$. Calculer $f(3)-f(-1)$.
 answer: '6'
-explanation: La fonction est paire, donc $f(3) = f(-3) = 2$ et $f(-1) = f(1) = -4$. Ainsi, $f(3)-f(-1) = 2-(-4) = 6$.
+explanation: 'La fonction $f$ est paire : $f(3) = f(-3) = 2$ et $f(-1) = f(1) = -4$. Donc $f(3) - f(-1) = 2 - (-4) = 6$.'

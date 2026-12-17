@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;-2[\cup]3;+\infty [$
 answers:
   - 1
-explanation: Le dénominateur s'annule en $-2$ et le numérateur en $3$. Le quotient est strictement positif lorsque $x>-2$ et $x<3$. Ailleurs, les facteurs ne sont pas strictement de même signe.
+explanation: 'Le dénominateur s''annule en $-2$, le numérateur en $3$. D''après un tableau de signes, le quotient est strictement positif sur $]-2;3[$. Donc $\mathcal{S} = ]-2;3[$.'

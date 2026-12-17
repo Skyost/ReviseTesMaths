@@ -7,4 +7,4 @@ choices:
   - $]-\infty ;1[\cup]2;+\infty [$
 answers:
   - 1
-explanation: Les facteurs s'annulent en $1$ et $2$. Ils sont tous deux strictement positifs entre $1$ et $2$ et de signes contraires à l'extérieur de cet intervalle. Les bornes sont exclues.
+explanation: 'Les facteurs s''annulent en $1$ et $2$. Sur $]1;2[$, $x - 1 > 0$ et $2 - x > 0$ : le produit est strictement positif. Ailleurs, les facteurs sont de signes contraires. Donc $\mathcal{S} = ]1;2[$.'

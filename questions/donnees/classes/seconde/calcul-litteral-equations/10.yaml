@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: On a $4x^2-9 = (2x)^2-3^2 = (2x-3)(2x+3)$. Le carré de $2x-3$ ferait apparaître un terme en $x$ et $4(x^2-9) = 4x^2-36$.
+explanation: 'On a $4x^2 - 9 = (2x)^2 - 3^2 = (2x - 3)(2x + 3)$. En revanche, $(2x - 3)^2$ contient un terme en $x$ et $4(x^2 - 9) = 4x^2 - 36$.'

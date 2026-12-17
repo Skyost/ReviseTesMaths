@@ -8,4 +8,4 @@ choices:
   - $0{,}542$
 answers:
   - 1
-explanation: Pour une pièce équilibrée, la probabilité de pile est $0{,}5$. Le nombre $247$ est le plus proche de $250$. La fréquence correspondante est $247\div 500 = 0{,}494$.
+explanation: 'La probabilité de pile vaut $0{,}5$, ce qui correspond à $250$ piles sur $500$. Le nombre le plus proche est $247$ : la fréquence la plus proche est donc $\frac{247}{500} = 0{,}494$.'

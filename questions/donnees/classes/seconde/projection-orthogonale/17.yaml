@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Dans un triangle $MHA$ rectangle en $H$, on donne $MA = 10$ cm et $HA = 6$ cm. Calculer $MH$ en cm.
-answer: '8'
-explanation: D'après le théorème de Pythagore, $MH^2 = MA^2-HA^2 = 100-36 = 64$. On a donc $MH = 8$ cm.
+variables:
+  t: 'choice([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20]])'
+text: 'Dans un triangle $MHA$ rectangle en $H$, on donne $MA = {{t[2]}}$ cm et $HA = {{t[0]}}$ cm. Calculer $MH$, en cm.'
+answer: '{{t[1]}}'
+explanation: 'D''après le théorème de Pythagore : $MH^2 = MA^2 - HA^2 = {{t[2] * t[2]}} - {{t[0] * t[0]}} = {{t[1] * t[1]}}$. Donc $MH = {{t[1]}}$ cm.'

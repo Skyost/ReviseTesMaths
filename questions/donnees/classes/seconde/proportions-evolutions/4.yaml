@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Une association compte $250$ adhérents dont $36$ % de mineurs. Combien d'adhérents sont mineurs ?
-answer: '90'
-explanation: On cherche $36$ % de l'effectif total. On obtient $0{,}36\times 250 = 90$ adhérents mineurs.
+variables:
+  n: 'choice([150, 200, 250, 300, 400])'
+  p: 'randint(5, 60)'
+conditions:
+  - '(n * p) % 100 == 0'
+text: 'Une association compte ${{n}}$ adhérents, dont ${{p}}$ % de mineurs. Combien d''adhérents sont mineurs ?'
+answer: '{{n * p / 100}}'
+explanation: 'On calcule ${{p}}$ % de ${{n}}$ : ${{p / 100}} \times {{n}} = {{n * p / 100}}$. Il y a donc ${{n * p / 100}}$ adhérents mineurs.'

@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: La fonction nulle définie sur $\mathbb{R}$ est à la fois paire et impaire.
 answer: true
-explanation: Pour tout réel $x$, on a $f(-x) = 0 = f(x)$ et $f(-x) = 0 = -f(x)$. Les deux conditions sont donc vérifiées.
+explanation: 'Pour tout réel $x$ : $f(-x) = 0 = f(x)$ et $f(-x) = 0 = -f(x)$. L''affirmation est donc vraie.'

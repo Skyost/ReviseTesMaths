@@ -1,0 +1,10 @@
+category: quick
+type: choice
+text: 'Quel opérateur Python signifie « différent de » ?'
+choices:
+  - '`!=`'
+  - '`<>`'
+  - '`=!`'
+answers:
+  - 1
+explanation: 'En Python, « différent de » s''écrit `!=`, et « égal à » s''écrit `==`.'

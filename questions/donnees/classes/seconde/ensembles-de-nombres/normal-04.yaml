@@ -7,4 +7,4 @@ choices:
   - $[-2;+\infty [$
 answers:
   - 1
-explanation: On a $-5x<10$. On divise les deux membres par $-5$, qui est strictement négatif. On change donc le sens de l'inégalité et on obtient $x>-2$.
+explanation: 'On a $5 - 3x < 2x + 15$, soit $-5x < 10$. On divise par $-5 < 0$ : $x > -2$. Donc $\mathcal{S} = ]-2;+\infty[$.'

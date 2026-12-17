@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: La moyenne du second est plus petite. En revanche, les temps du premier sont moins dispersés autour de leur moyenne car $1{,}8<2{,}3$. On ne connaît pas les minima.
+explanation: 'La moyenne du second est plus petite : il est plus rapide en moyenne. Or, $1{,}8 < 2{,}3$ : les temps du premier sont plus réguliers. En revanche, on ne connaît pas les meilleurs temps.'

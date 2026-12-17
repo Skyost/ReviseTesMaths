@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Donner le maximum de la fonction cube sur $[-3;2]$.
-answer: '8'
-explanation: La fonction cube est strictement croissante sur $[-3;2]$. Le maximum est atteint en $2$ et vaut $2^3 = 8$.
+variables:
+  a: 'randint(1, 4)'
+  b: 'randint(1, 4)'
+text: 'Donner le maximum de la fonction cube sur $[-{{a}};{{b}}]$.'
+answer: '{{b * b * b}}'
+explanation: 'La fonction cube est strictement croissante : son maximum sur $[-{{a}};{{b}}]$ vaut ${{b}}^3 = {{b * b * b}}$.'

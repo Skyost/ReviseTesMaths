@@ -3,4 +3,4 @@ type: input
 text: Si l'univers $\Omega$ comporte $25$ issues équiprobables, donner la probabilité d'une issue sous forme décimale.
 decimalOnly: true
 answer: 0,04
-explanation: En situation d'équiprobabilité, la probabilité d'une issue vaut l'inverse du nombre d'issues. On a $\frac{1}{25} = 0{,}04$.
+explanation: 'En situation d''équiprobabilité, chaque issue a pour probabilité $\frac{1}{25} = 0{,}04$.'

@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une machine produit des pièces. Sur $1\,200$ pièces choisies au hasard, $18$ sont défectueuses. À partir de cet échantillon, estimer le nombre de pièces défectueuses dans une production de $20\,000$ pièces.
 answer: '300'
-explanation: La fréquence observée est $18\div 1\,200 = 0{,}015$. En utilisant cette estimation, on prévoit environ $20\,000\times 0{,}015 = 300$ pièces défectueuses.
+explanation: 'La fréquence observée vaut $\frac{18}{1\,200} = 0{,}015$. On estime donc à $20\,000 \times 0{,}015 = 300$ le nombre de pièces défectueuses.'

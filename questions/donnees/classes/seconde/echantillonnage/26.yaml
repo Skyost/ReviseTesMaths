@@ -7,4 +7,4 @@ choices:
   - Pour que toutes les couleurs deviennent équiprobables
 answers:
   - 1
-explanation: Après la remise de la boule, l'urne retrouve sa composition initiale. La probabilité de tirer une boule de chaque couleur reste donc la même.
+explanation: 'Après remise, l''urne retrouve sa composition initiale : les proportions de couleurs sont conservées à chaque tirage.'

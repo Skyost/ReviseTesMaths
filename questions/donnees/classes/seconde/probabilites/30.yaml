@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Une fréquence observée sur un grand nombre d'essais peut servir à proposer un modèle de probabilité.
 answer: true
-explanation: D'après la loi des grands nombres, la fréquence d'un événement tend à se stabiliser autour de sa probabilité lorsque le nombre d'essais indépendants augmente. On peut donc utiliser cette fréquence pour proposer une valeur approchée.
+explanation: 'D''après la loi des grands nombres, la fréquence se stabilise autour de la probabilité : elle peut servir à proposer un modèle. L''affirmation est donc vraie.'

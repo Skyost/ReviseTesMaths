@@ -5,4 +5,4 @@ associations:
   $a+a$: $2a$
   $a \times a$: $a^2$
   $a \times b$: $ab$
-explanation: On distingue la somme de deux termes égaux, $a+a = 2a$, du produit de deux facteurs égaux, $a\times a = a^2$. Le signe $\times$ peut être omis entre deux lettres.
+explanation: 'On a $a + a = 2a$ (somme de deux termes égaux), $a \times a = a^2$ (produit de deux facteurs égaux) et $a \times b = ab$.'

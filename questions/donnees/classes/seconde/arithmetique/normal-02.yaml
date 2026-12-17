@@ -7,4 +7,4 @@ choices:
   - $n^2 = 2(k^2+k)+1$
 answers:
   - 1
-explanation: On développe $n^2 = (2k+1)^2 = 4k^2+4k+1$. En mettant $2$ en facteur dans les deux premiers termes, on obtient $2(2k^2+2k)+1$.
+explanation: 'On développe : $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$, avec $2k^2 + 2k$ entier. Donc $n^2$ est impair.'

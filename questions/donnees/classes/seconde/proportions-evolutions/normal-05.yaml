@@ -2,4 +2,4 @@ category: normal
 type: input
 text: Une quantité augmente de $12$ % puis diminue de $15$ %. Calculer le taux d'évolution global en %, avec son signe.
 answer: -4,8
-explanation: Le coefficient multiplicateur global vaut $1{,}12\times 0{,}85 = 0{,}952$. Le taux global vaut donc $0{,}952-1 = -0{,}048$, soit $-4{,}8$ %.
+explanation: 'Le coefficient multiplicateur global vaut $1{,}12 \times 0{,}85 = 0{,}952$. Le taux global vaut donc $0{,}952 - 1 = -0{,}048$, soit $-4{,}8$ %.'

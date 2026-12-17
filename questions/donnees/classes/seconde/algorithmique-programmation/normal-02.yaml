@@ -1,0 +1,15 @@
+category: normal
+type: input
+variables:
+  n: 'randint(4, 12)'
+text: |-
+  On considère la fonction récursive suivante. Que renvoie `somme({{n}})` ?
+
+  ```python
+  def somme(n):
+      if n == 0:
+          return 0
+      return n + somme(n - 1)
+  ```
+answer: '{{n * (n + 1) / 2}}'
+explanation: 'La fonction s''appelle elle-même : `somme({{n}})` $= {{n}} + $ `somme({{n - 1}})`, et ainsi de suite jusqu''à `somme(0)` $= 0$. Elle renvoie donc $1 + 2 + \dots + {{n}} = \frac{ {{n}} \times {{n + 1}} }{2} = {{n * (n + 1) / 2}}$.'

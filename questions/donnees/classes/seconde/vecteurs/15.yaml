@@ -7,4 +7,4 @@ choices:
   - $\overrightarrow{CA}$
 answers:
   - 1
-explanation: On ajoute l'opposé de $\overrightarrow{AC}$. On obtient $\overrightarrow{AB}+\overrightarrow{CA} = \overrightarrow{CA}+\overrightarrow{AB} = \overrightarrow{CB}$.
+explanation: 'On a $\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{CA} = \overrightarrow{CA} + \overrightarrow{AB} = \overrightarrow{CB}$.'

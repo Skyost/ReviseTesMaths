@@ -7,4 +7,4 @@ choices:
   - $[0;3[$
 answers:
   - 1
-explanation: On doit avoir $x\ge 0$. Comme la fonction racine carrée est strictement croissante et que $\sqrt{9} = 3$, on obtient $0\le x<9$.
+explanation: 'Il faut $x \geq 0$. La fonction racine carrée est strictement croissante, et $\sqrt{9} = 3$ : $\sqrt{x} < 3$ si et seulement si $0 \leq x < 9$. Donc $\mathcal{S} = [0;9[$.'

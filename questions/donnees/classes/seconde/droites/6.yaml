@@ -7,4 +7,4 @@ choices:
   - $(b;a)$
 answers:
   - 1
-explanation: On vérifie que $a\times (-b)+b\times a = 0$. À partir d'un point de la droite, le déplacement de coordonnées $(-b;a)$ donne donc encore un point de cette droite.
+explanation: 'On a $a \times (-b) + b \times a = 0$ : le vecteur $(-b;a)$ est donc un vecteur directeur de $(d)$.'

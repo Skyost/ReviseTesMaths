@@ -1,10 +1,10 @@
 category: quick
-type: choice
-text: Soient $\overrightarrow{u}(3;-1)$ et $\overrightarrow{v}(-5;4)$. Calculer les coordonnées de $\overrightarrow{u}+\overrightarrow{v}$.
-choices:
-  - $(-2;3)$
-  - $(8;-5)$
-  - $(-2;-5)$
-answers:
-  - 1
-explanation: On additionne les abscisses d'une part, les ordonnées d'autre part. On a $3+(-5) = -2$ et $-1+4 = 3$.
+type: fields
+variables:
+  a: 'randint(-9, 9)'
+  b: 'randint(-9, 9)'
+  c: 'randint(-9, 9)'
+  d: 'randint(-9, 9)'
+text: 'Soient $\overrightarrow{u}({{a}};{{b}})$ et $\overrightarrow{v}({{c}};{{d}})$. Calculer les coordonnées de $\overrightarrow{u} + \overrightarrow{v}$.'
+fields: '$\overrightarrow{u} + \overrightarrow{v}([[{{a + c}}]];[[{{b + d}}]])$'
+explanation: 'On additionne les coordonnées : ${{a}} + ({{c}}) = {{a + c}}$ et ${{b}} + ({{d}}) = {{b + d}}$. Donc $\overrightarrow{u} + \overrightarrow{v}({{a + c}};{{b + d}})$.'

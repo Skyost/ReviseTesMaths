@@ -8,4 +8,4 @@ choices:
   - $I\subset J$
 answers:
   - 1
-explanation: L'intersection correspond au mot « et ». La réunion $I\cup J$ correspond au mot « ou ».
+explanation: 'L''ensemble des réels appartenant à $I$ et à $J$ est l''intersection $I \cap J$.'

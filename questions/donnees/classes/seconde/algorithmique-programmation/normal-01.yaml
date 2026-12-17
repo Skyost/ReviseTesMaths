@@ -1,0 +1,20 @@
+category: normal
+type: input
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+  c: 'randint(1, 9)'
+text: |-
+  On considère le programme suivant. Quel nombre ce programme affiche-t-il ?
+
+  ```python
+  def plus(a, b):
+      return a + b
+
+  def double(x):
+      return 2 * x
+
+  print(double(plus({{a}}, {{b}})) + plus({{c}}, 1))
+  ```
+answer: '{{2 * (a + b) + c + 1}}'
+explanation: 'On évalue de l''intérieur vers l''extérieur : `plus({{a}}, {{b}})` renvoie ${{a + b}}$, donc `double(...)` renvoie ${{2 * (a + b)}}$. Et `plus({{c}}, 1)` renvoie ${{c + 1}}$. Le programme affiche donc ${{2 * (a + b)}} + {{c + 1}} = {{2 * (a + b) + c + 1}}$.'

@@ -2,4 +2,4 @@ category: quick
 type: input
 text: Une issue a pour probabilité $0{,}28$. Autour de quelle valeur s'attend-on à voir se stabiliser sa fréquence ?
 answer: 0,28
-explanation: D'après la loi des grands nombres, la fréquence de cette issue tend à se stabiliser autour de sa probabilité, c'est-à-dire $0{,}28$.
+explanation: 'D''après la loi des grands nombres, la fréquence se stabilise autour de la probabilité, soit $0{,}28$.'

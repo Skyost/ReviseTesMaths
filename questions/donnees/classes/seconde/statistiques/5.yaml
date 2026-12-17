@@ -7,4 +7,4 @@ choices:
   - $c_1\times \dots\times c_p$
 answers:
   - 1
-explanation: Dans une moyenne pondérée, le dénominateur est la somme des coefficients. Il vaut $p$ lorsque tous les coefficients sont égaux à $1$.
+explanation: 'Dans une moyenne pondérée, on divise la somme pondérée par la somme des coefficients $c_1 + \dots + c_p$.'
