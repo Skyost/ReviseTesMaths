@@ -76,7 +76,7 @@ flutter test test/custom_questions_test.dart test/custom_question_editor_test.da
 
 ### Tester les exercices du dépôt
 
-Le test de la banque lit les fichiers JSON locaux. Il ignore les classes si l’index manque. Pour vérifier une modification des YAML ou des SVG, recompile la banque avant de relancer le test.
+Le [workflow de test Flutter](../.github/workflows/app.yml) compile la banque avant de lancer l’analyse et les tests pour chaque modification de l’application ou des questions. En local, le test de la banque lit les fichiers JSON compilés. Il ignore les classes si l’index manque. Pour vérifier une modification des YAML ou des SVG, recompile la banque avant de relancer le test.
 
 ```sh
 (cd ../questions && dart pub get --enforce-lockfile && dart run bin/compile_questions.dart)
