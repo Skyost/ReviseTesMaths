@@ -25,11 +25,13 @@ interface PageHead {
  *   description: 'Les conditions d’utilisation de l’application.'
  * })
  */
-export function usePageHead({ title, description = describeSite(useAppConfig().bank.questions) }: PageHead = {}) {
+export function usePageHead(options: PageHead = {}) {
+  const { questions } = useAppConfig().bank
+  const { title, description = describeSite(questions) } = options
   const route = useRoute()
   const canonical = computed(() => new URL(route.path.endsWith('/') ? route.path : route.path + '/', site.url).href)
   const pageTitle = title ? `${title} | ${site.name}` : `${site.name} !`
-  const imageAlt = 'Révise tes maths ! 3 200 questions corrigées du collège au lycée. Un téléphone affiche les chapitres de cinquième.'
+  const imageAlt = `Révise tes maths ! ${questions} questions corrigées du collège au lycée. Un téléphone affiche les chapitres de cinquième.`
 
   useHead({
     link: [{ rel: 'canonical', href: canonical }],

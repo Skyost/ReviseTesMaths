@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { bank } from '../data/bank'
 
 const domain = 'https://revise.mes-cours-de-maths.fr'
 const github = 'https://github.com/Skyost/ReviseTesMaths'
@@ -72,7 +73,7 @@ test('social cards are available without JavaScript and reference correctly size
       await expect(meta('description')).toHaveAttribute('content', description!)
       await expect(meta('url')).toHaveAttribute('content', domain + path)
       await expect(meta('image')).toHaveAttribute('content', `${domain}/images/social/${image}`)
-      await expect(meta('image:alt')).toHaveAttribute('content', /Révise tes maths/)
+      await expect(meta('image:alt')).toHaveAttribute('content', new RegExp(`Révise tes maths ! ${bank.questions} questions corrigées`))
     }
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
   }
