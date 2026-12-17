@@ -157,9 +157,9 @@ void main() {
     final app = AppDatabase(executor: NativeDatabase.memory());
     addTearDown(app.close);
     final database = app.memorizationLevelDao;
-    await database.updateMemorizationLevel(MemorizationLevel(gradeId: '6e', chapterId: 'sums', newRevisionDueDate: DateTime(2026)));
+    await database.updateMemorizationLevels([MemorizationLevel(gradeId: '6e', chapterId: 'sums', newRevisionDueDate: DateTime(2026))]);
     final next = DateTime(2027, 1, 2);
-    await database.updateMemorizationLevel(MemorizationLevel(gradeId: '6e', chapterId: 'sums', newRevisionDueDate: next));
+    await database.updateMemorizationLevels([MemorizationLevel(gradeId: '6e', chapterId: 'sums', newRevisionDueDate: next)]);
     expect((await database.listMemorizationLevels('6e')).single.newRevisionDueDate, next);
     expect(await database.listMemorizationLevels('5e'), isEmpty);
   });

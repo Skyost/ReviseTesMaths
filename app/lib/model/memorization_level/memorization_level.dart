@@ -27,18 +27,17 @@ class CurrentGradeMemorizationLevelNotifier extends StreamNotifier<Map<String, M
         );
   }
 
-  /// Plans the next revision of [chapter] according to the result of a series.
-  Future<void> onQuestionsFinished(Chapter chapter, int questionCount, int goodAnswersCount) async {
-    ScoreTier tier = ScoreTier.of(goodAnswersCount, questionCount);
-    await ref
-        .read(memorizationLevelDaoProvider)
-        .updateMemorizationLevel(
-          MemorizationLevel(
-            gradeId: chapter.gradeId,
-            chapterId: chapter.id,
-            newRevisionDueDate: DateTime.now().add(Duration(days: tier.daysBeforeNextRevision)),
-          ),
-        );
+  /// Plans each chapter's next revision using only its own answers.
+  Future<void> onQuestionsFinished(Map<Chapter, ScoreTier> results) {
+    DateTime now = DateTime.now();
+    return ref.read(memorizationLevelDaoProvider).updateMemorizationLevels([
+      for (final entry in results.entries)
+        MemorizationLevel(
+          gradeId: entry.key.gradeId,
+          chapterId: entry.key.id,
+          newRevisionDueDate: now.add(Duration(days: entry.value.daysBeforeNextRevision)),
+        ),
+    ]);
   }
 }
 

@@ -5,6 +5,7 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/daily_revision.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
@@ -85,6 +86,7 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
   List<Widget> createBodyWidgets(List<Chapter> chapters) {
     bool enableMemorizationChips = ref.watch(enableMemorizationChipsSettingsEntryProvider).value == true;
     Map<String, MemorizationLevel>? memorizationLevels = enableMemorizationChips ? ref.watch(currentGradeMemorizationLevelProvider).value : null;
+    List<Chapter> due = enableMemorizationChips ? ref.watch(dueChaptersProvider) : [];
     return [
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -104,6 +106,13 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
           ),
         ],
       ),
+      if (due.isNotEmpty)
+        NavigationTile(
+          prefix: const Icon(FLucideIcons.calendarCheck),
+          title: const Text('Révision du jour'),
+          subtitle: Text(due.length == 1 ? due.single.name : '${due.length} chapitres à revoir', maxLines: 3),
+          onPress: isLoading ? null : () => startDailyRevision(due),
+        ),
       if (chapters.isNotEmpty)
         FTileGroup(
           label: const Text('Entraînement spécifique'),
@@ -157,6 +166,19 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
       ),
     ];
   }
+
+  /// Opens a mixed series from the chapters with a red chip.
+  Future<void> startDailyRevision(List<Chapter> due) => loadSeries(() async {
+    List<ChapterQuestion> questions = await ref.read(questionDaoProvider).listQuestionsInChapters(due.map((chapter) => chapter.id));
+    if (!mounted) {
+      return;
+    }
+    final series = prepareDailyRevision(due, questions);
+    if (series.isEmpty) {
+      throw const FormatException('Aucune question à réviser.');
+    }
+    await QuestionsPage.push(context, questions: series);
+  });
 
   /// Starts a mental calculation series.
   Future<void> startMentalCalculation() => loadSeries(() async {

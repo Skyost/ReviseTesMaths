@@ -7,6 +7,7 @@ import 'package:revise_tes_maths/model/memorization_level/memorization_level.dar
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
+import 'package:revise_tes_maths/model/score_tier.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/home.dart';
@@ -234,31 +235,24 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
     if (widget.preview) {
       return;
     }
-    String? chapterId = this.chapterId;
-    Chapter? chapter = ref.read(chapterListProvider).value?.firstWhereOrNull((chapter) => chapter.id == chapterId);
     List<Answer> answers = answersController.answers;
     int correctAnswers = answers.correctAnswers;
+    // A daily revision counts as one series, but each chapter keeps its own result.
+    Map<String, List<Answer>> byChapter = {};
+    for (final (index, question) in widget.questions.indexed) {
+      if (question is ChapterQuestionContext) {
+        byChapter.putIfAbsent(question.question.chapterId, () => []).add(answers[index]);
+      }
+    }
+    Map<Chapter, ScoreTier> results = {
+      for (Chapter chapter in ref.read(chapterListProvider).value ?? const <Chapter>[])
+        if (byChapter[chapter.id] case final result?) chapter: ScoreTier.of(result.correctAnswers, result.length),
+    };
     await Future.wait([
       ref.read(flameScoreProvider.notifier).onQuestionsFinished(correctAnswers),
       ref.read(clapScoreProvider.notifier).onQuestionsFinished(correctAnswers),
       ref.read(statsProvider.notifier).onQuestionsFinished(),
-      if (chapter != null) ref.read(currentGradeMemorizationLevelProvider.notifier).onQuestionsFinished(chapter, answers.length, correctAnswers),
+      if (results.isNotEmpty) ref.read(currentGradeMemorizationLevelProvider.notifier).onQuestionsFinished(results),
     ]);
-  }
-
-  /// Returns the chapter id, if possible.
-  String? get chapterId {
-    String? result;
-    for (QuestionContext questionContext in widget.questions) {
-      if (questionContext is ChapterQuestionContext) {
-        String candidate = questionContext.question.chapterId;
-        if (result == null) {
-          result = candidate;
-        } else if (result != candidate) {
-          return null;
-        }
-      }
-    }
-    return result;
   }
 }

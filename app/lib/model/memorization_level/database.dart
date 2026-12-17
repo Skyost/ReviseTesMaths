@@ -39,11 +39,14 @@ class MemorizationLevelDao extends DatabaseAccessor<AppDatabase> with _$Memoriza
     return query.map((memorizationLevel) => memorizationLevel.asMemorizationLevel);
   }
 
-  /// Updates the memorization level.
-  Future<void> updateMemorizationLevel(MemorizationLevel level) async => await into(memorizationLevelTable).insert(
-    level.asDriftMemorizationLevel,
-    mode: InsertMode.insertOrReplace,
-  );
+  /// Replaces all the dates of a series at once, so reminders are rescheduled only once.
+  Future<void> updateMemorizationLevels(List<MemorizationLevel> levels) => batch((batch) {
+    batch.insertAll(
+      memorizationLevelTable,
+      [for (MemorizationLevel level in levels) level.asDriftMemorizationLevel],
+      mode: InsertMode.insertOrReplace,
+    );
+  });
 }
 
 /// The memorization level accessor provider.
