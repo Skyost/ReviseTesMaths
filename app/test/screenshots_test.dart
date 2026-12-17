@@ -1,9 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import '../tool/screenshots/campaign.dart';
+import '../tool/screenshots/demo.dart';
 
 void main() {
   Campaign parse(List<String> arguments) => Campaign(Campaign.parser.parse(arguments));
+
+  test('Every scene can still be prepared from the current question bank', () {
+    Demo demo = Demo();
+    for (Scene scene in Scene.values) {
+      expect(() => demo.page(scene), returnsNormally, reason: scene.id);
+    }
+    expect(demo.answers, hasLength(demo.questions.length));
+    for (int i = 0; i < demo.questions.length; i++) {
+      expect(demo.questions[i].verify(demo.answers[i].object), demo.answers[i].isCorrect, reason: 'Question ${i + 1}');
+    }
+  });
 
   test('Every screenshot has a unique source and poster for each theme and device', () {
     Campaign campaign = parse([]);

@@ -57,12 +57,13 @@ class Demo {
   ];
 
   /// The real exercises used for the screenshots.
-  late final InputQuestionContext figure = ChapterQuestionContext(_question('troisieme/fonctions/29')) as InputQuestionContext;
+  late final InputQuestionContext figure = _context('troisieme/fonctions/29');
+  late final ChoiceQuestionContext choice = _choice();
   late final AssociationQuestionContext pairs = _pairs();
 
   /// The result of a ten-question session with a single mistake.
   late final List<QuestionContext> questions = [
-    _choice(),
+    choice,
     ...generateFluencyQuestions(
       [
         for (File file in Directory('${_folder(kFluencyGradeId)}/seconde').listSync().whereType<File>().toList()..sort((a, b) => a.path.compareTo(b.path)))
@@ -75,7 +76,7 @@ class Demo {
 
   /// The first answer is incorrect. All others use the expected result.
   late final List<Answer> answers = [
-    const Answer<Set<int>>(object: {1}),
+    Answer<Set<int>>(object: {choice.parsedChoices.asMap().keys.firstWhere((index) => !choice.targetChoices.contains(index))}),
     for (TypedAnswerContext context in questions.whereType<TypedAnswerContext>()) Answer<String>(object: context.expectedAnswer, isCorrect: true),
   ];
 
@@ -115,9 +116,18 @@ class Demo {
     return ChapterQuestion.fromJson(path.basename(file.parent.path), readQuestion(file))!;
   }
 
+  /// Identify the exercise to replace when the bank changes a question type.
+  static T _context<T extends ChapterQuestionContext>(String id) {
+    final context = ChapterQuestionContext(_question(id));
+    if (context is! T) {
+      throw FormatException('Exercice $id incompatible avec cette capture (${context.runtimeType} au lieu de $T).');
+    }
+    return context;
+  }
+
   /// Restores a fixed order after the normal random shuffle.
   static ChoiceQuestionContext _choice() {
-    ChoiceQuestionContext context = ChapterQuestionContext(_question('seconde/calcul-litteral-equations/8')) as ChoiceQuestionContext;
+    ChoiceQuestionContext context = _context('seconde/calcul-litteral-equations/8');
     context.parsedChoices.setAll(0, context.question.choices);
     context.targetChoices
       ..clear()
@@ -127,7 +137,7 @@ class Demo {
 
   /// Keeps the first match visible and the two remaining choices in reverse order.
   static AssociationQuestionContext _pairs() {
-    AssociationQuestionContext context = ChapterQuestionContext(_question('quatrieme/probabilites/15')) as AssociationQuestionContext;
+    AssociationQuestionContext context = _context('quatrieme/probabilites/15');
     context.parsedQuestions.setAll(0, context.question.associations.keys);
     context.parsedAnswers.setAll(0, context.question.associations.values.toList().reversed);
     for (int i = 0; i < context.parsedQuestions.length; i++) {
