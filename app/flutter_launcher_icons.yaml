@@ -1,4 +1,4 @@
-# Run tool/icons.sh to regenerate the app, store and website icons from ../logo.svg.
+# Run ./tool/icons.sh with librsvg and ImageMagick to regenerate the icons from ../logo.svg.
 # flutter_launcher_icons is installed globally because it conflicts with vector_graphics_compiler.
 flutter_launcher_icons:
   image_path: assets/icon/icon.png
