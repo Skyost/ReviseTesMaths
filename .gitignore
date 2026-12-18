@@ -34,6 +34,7 @@ idée.txt
 .pub/
 /app/build/
 /app/pubspec.lock
+/app/.env
 
 # Symbolication related
 app.*.symbols

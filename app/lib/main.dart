@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths/model/error_reporting.dart';
 import 'package:revise_tes_maths/model/reminders/revision_reminders.dart';
 import 'package:revise_tes_maths/pages/about.dart';
 import 'package:revise_tes_maths/pages/categories.dart';
@@ -30,6 +31,7 @@ class _ReviseTesMathsApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(errorReportingSettingsProvider);
     // Reschedules the reminders whenever a memorization chip or a setting changes.
     ref.listen(revisionRemindersSchedulerProvider, (_, _) {});
     final theme = ref.watch(appearanceProvider(MediaQuery.platformBrightnessOf(context)));

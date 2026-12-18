@@ -55,6 +55,7 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
   equatable: ^3.0.0
+  sentry_flutter: ^10.8.0
 
 dev_dependencies:
   flutter_test:

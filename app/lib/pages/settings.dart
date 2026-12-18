@@ -2,10 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
+import 'package:revise_tes_maths/model/error_reporting.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/reminders/revision_reminders.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
+import 'package:revise_tes_maths/model/settings/enable_error_reporting.dart';
 import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
 import 'package:revise_tes_maths/model/settings/enable_scores.dart';
 import 'package:revise_tes_maths/model/settings/entry.dart';
@@ -149,6 +151,13 @@ class SettingsPage extends ConsumerWidget {
         subtitle: const Text("Mettre à jour les questions à l'ouverture de l'application", maxLines: 4),
       ),
       if (ref.watch(currentGradeProvider).value != null) _SynchronizeGradeTile(),
+      if (ref.watch(errorReportingProvider).isConfigured)
+        _SettingsSwitchTile(
+          provider: enableErrorReportingSettingsEntryProvider,
+          icon: FLucideIcons.bug,
+          title: const Text('Rapports d’erreurs'),
+          subtitle: const Text('Envoyer des informations techniques pour aider à corriger les bugs.', maxLines: 4),
+        ),
       const BackupActions(),
     ],
   );
