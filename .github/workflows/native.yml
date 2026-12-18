@@ -1,30 +1,46 @@
-name: Build iOS app
+name: Build Apple and Windows apps
 
 on:
   push:
     branches: [main]
     paths:
       - 'app/ios/**'
+      - 'app/macos/**'
+      - 'app/windows/**'
       - 'app/pubspec.yaml'
-      - '.github/workflows/ios.yml'
+      - '.github/workflows/native.yml'
   pull_request:
     branches: [main]
     paths:
       - 'app/ios/**'
+      - 'app/macos/**'
+      - 'app/windows/**'
       - 'app/pubspec.yaml'
-      - '.github/workflows/ios.yml'
+      - '.github/workflows/native.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ios-${{ github.ref }}
+  group: native-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: macos-26
+    name: Build ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ios
+            runner: macos-26
+            options: --no-codesign
+          - platform: macos
+            runner: macos-26
+          - platform: windows
+            runner: windows-latest
+    runs-on: ${{ matrix.runner }}
     defaults:
       run:
         working-directory: app
@@ -38,8 +54,9 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: dart run build_runner build
-      - run: flutter build ios --release --no-codesign --no-pub
-      - name: Check the application identifier and version
+      - run: flutter build ${{ matrix.platform }} --release --no-pub ${{ matrix.options }}
+      - name: Check the iOS application identifier and version
+        if: matrix.platform == 'ios'
         run: |
           plist=build/ios/iphoneos/Runner.app/Info.plist
           test "$(plutil -extract CFBundleIdentifier raw "$plist")" = fr.skyost.revisetesmaths
