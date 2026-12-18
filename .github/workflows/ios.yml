@@ -1,0 +1,48 @@
+name: Build iOS app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/ios/**'
+      - 'app/pubspec.yaml'
+      - '.github/workflows/ios.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/ios/**'
+      - 'app/pubspec.yaml'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run build_runner build
+      - run: flutter build ios --release --no-codesign --no-pub
+      - name: Check the application identifier and version
+        run: |
+          plist=build/ios/iphoneos/Runner.app/Info.plist
+          test "$(plutil -extract CFBundleIdentifier raw "$plist")" = fr.skyost.revisetesmaths
+          version=$(plutil -extract CFBundleShortVersionString raw "$plist")
+          build=$(plutil -extract CFBundleVersion raw "$plist")
+          test "$version+$build" = "$(awk '/^version:/ {print $2}' pubspec.yaml)"
