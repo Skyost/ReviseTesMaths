@@ -14,10 +14,12 @@ import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
 import 'package:revise_tes_maths/utils/appearance.dart';
+import 'package:revise_tes_maths/utils/font_licenses.dart';
 
 /// Main method.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  registerFontLicenses();
   runApp(
     const ProviderScope(
       child: _ReviseTesMathsApp(),
