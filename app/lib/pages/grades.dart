@@ -162,7 +162,7 @@ class _GradeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     AppPalette palette = context.palette;
     TextStyle small = context.theme.typography.body.xs.copyWith(color: context.theme.colors.mutedForeground, fontWeight: FontWeight.w700);
-    BorderRadius radius = BorderRadius.circular(16);
+    BorderRadius radius = BorderRadius.circular(kLargeRadius);
     return Semantics(
       button: true,
       selected: current,
@@ -175,13 +175,28 @@ class _GradeCard extends StatelessWidget {
               child: DecoratedBox(
                 decoration: ShapeDecoration(
                   color: context.theme.colors.card,
-                  shape: RoundedRectangleBorder(side: palette.side, borderRadius: radius),
+                  shape: RoundedRectangleBorder(
+                    side: current && palette.byGrade ? BorderSide(color: context.theme.colors.primary, width: 2) : palette.side,
+                    borderRadius: radius,
+                  ),
                   shadows: palette.shadow(states.contains(FTappableVariant.pressed) ? 1 : (current ? 5 : 3)),
                 ),
               ),
             ),
             child!,
-            if (current)
+            if (current && palette.byGrade)
+              Positioned(
+                top: 8,
+                right: 8,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: context.theme.colors.card),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Icon(FLucideIcons.circleCheck, size: 20, color: context.theme.colors.primary, semanticLabel: 'Ma classe'),
+                  ),
+                ),
+              )
+            else if (current)
               Positioned(
                 top: -10,
                 right: -6,
@@ -192,7 +207,7 @@ class _GradeCard extends StatelessWidget {
                       color: AppPalette.sun,
                       shape: RoundedRectangleBorder(
                         side: const BorderSide(color: AppPalette.ink, width: 2),
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(kSmallRadius),
                       ),
                       shadows: const [BoxShadow(color: AppPalette.ink, offset: Offset(2, 2))],
                     ),
@@ -200,7 +215,7 @@ class _GradeCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
-                        spacing: 4,
+                        spacing: kTinySpacing,
                         children: [
                           const Icon(FLucideIcons.check, size: 14, color: AppPalette.ink),
                           Text(
@@ -235,7 +250,7 @@ class _GradeCard extends StatelessWidget {
                   Text(grade.name, style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w900, height: 1.25)),
                   if (downloading)
                     Row(
-                      spacing: 6,
+                      spacing: kSmallSpacing,
                       children: [
                         const FCircularProgress(style: .delta(iconStyle: .delta(size: 14))),
                         Flexible(child: Text('Téléchargement…', style: small)),

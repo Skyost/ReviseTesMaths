@@ -51,10 +51,7 @@ class _ExpressionQuestionWidgetState extends State<ExpressionQuestionWidget> {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-          child: QuestionTextWidget(
-            text: widget.questionContext.parsedText,
-            textAlign: TextAlign.center,
-          ),
+          child: QuestionTextWidget.prompt(widget.questionContext.parsedText),
         ),
         MathField(
           controller: controller,

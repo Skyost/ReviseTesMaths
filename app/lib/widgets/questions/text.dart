@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:forui/forui.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 
 /// A widget that displays the question text.
 class QuestionTextWidget extends StatelessWidget {
@@ -14,21 +15,30 @@ class QuestionTextWidget extends StatelessWidget {
   /// The text color.
   final Color? textColor;
 
+  final bool _prompt;
+
+  const QuestionTextWidget.prompt(this.text, {super.key}) : textColor = null, textAlign = TextAlign.center, _prompt = true;
+
   /// Creates a new question text widget instance.
   const QuestionTextWidget({
     super.key,
     required this.text,
     this.textAlign,
     this.textColor,
-  });
+  }) : _prompt = false;
 
   @override
   Widget build(BuildContext context) {
+    final style = _prompt && context.palette.byGrade
+        ? context.theme.typography.body.lg.copyWith(fontSize: MediaQuery.sizeOf(context).width < 360 ? 18 : 20, fontWeight: .w700, height: 1.35, letterSpacing: -0.5)
+        : textColor == null
+        ? null
+        : context.theme.typography.body.md.copyWith(color: textColor);
     // Markdown may interpret isolated operators such as $<$ as punctuation.
     // Send standalone math answers directly to the formula renderer.
     RegExpMatch? formula = RegExp(r'^\$([^$]+)\$$').firstMatch(text);
     if (formula != null) {
-      return _buildFormula(context, formula[1]!, DefaultTextStyle.of(context).style);
+      return _buildFormula(context, formula[1]!, style ?? DefaultTextStyle.of(context).style);
     }
     String markdown = text.replaceAllMapped(RegExp(r'(\()?\$([^$]*)\$(\)?(?:[.,]| [?:;])?)'), (match) {
       // Keep isolated operators from being read as Markdown punctuation.
@@ -55,7 +65,7 @@ class QuestionTextWidget extends StatelessWidget {
         markdown,
         textAlign: textAlign,
         useDollarSignsForLatex: true,
-        style: textColor == null ? null : context.theme.typography.body.md.copyWith(color: textColor),
+        style: style,
         // Let each column take only the space needed by its numbers and arrows.
         // Longer tables remain scrollable without splitting signs from their values.
         styleSheet: GptMarkdownStyleSheet(
@@ -82,7 +92,7 @@ class QuestionTextWidget extends StatelessWidget {
       options: MathOptions(
         sizeUnderTextStyle: MathSize.large,
         color: textColor ?? context.theme.colors.foreground,
-        fontSize: context.theme.typography.body.md.fontSize,
+        fontSize: _prompt && context.palette.byGrade ? textStyle.fontSize : context.theme.typography.body.md.fontSize,
       ),
     );
     // A table can scroll horizontally and its cells should each retain a

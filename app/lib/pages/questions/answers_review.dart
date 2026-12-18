@@ -1,16 +1,15 @@
-import 'package:flutter/gestures.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/pages/questions/series_panel.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
-import 'package:revise_tes_maths/widgets/sheet_title.dart';
 
 /// The answers review sheet.
-class AnswersReview extends StatelessWidget {
+class AnswersReview extends StatefulWidget {
   /// The questions.
   final List<QuestionContext> questions;
 
@@ -28,79 +27,63 @@ class AnswersReview extends StatelessWidget {
     this.scrollController,
   });
 
+  static Future<void> show(BuildContext context, List<QuestionContext> questions, List<Answer> answers) => showSeriesPanel<void>(
+    context,
+    builder: (controller) => AnswersReview(questions: questions, answers: answers, scrollController: controller),
+  );
+
   @override
-  Widget build(BuildContext context) => ListView(
-    controller: scrollController,
-    padding: kListPadding,
+  State<AnswersReview> createState() => _AnswersReviewState();
+}
+
+class _AnswersReviewState extends State<AnswersReview> {
+  @override
+  Widget build(BuildContext context) => SeriesPanel(
+    title: 'Correction',
+    spacing: 0,
+    controller: widget.scrollController,
     children: [
-      const SheetTitle('Correction'),
-      FAccordion(
+      FAccordion(children: [for (int i = 0; i < widget.questions.length; i++) _item(i)]),
+    ],
+  );
+
+  FAccordionItem _item(int i) {
+    final answers = widget.answers;
+    final questions = widget.questions;
+    return FAccordionItem(
+      title: Row(
+        spacing: kSeparatorSize,
         children: [
-          for (int i = 0; i < questions.length; i++)
-            FAccordionItem(
-              title: Row(
-                spacing: kSeparatorSize,
-                children: [
-                  Icon(
-                    answers[i].isCorrect ? FLucideIcons.circleCheck : FLucideIcons.circleX,
-                    color: answers[i].isCorrect ? context.palette.right : context.palette.wrong,
-                    semanticLabel: answers[i].isCorrect ? 'Bonne réponse' : 'Mauvaise réponse',
-                  ),
-                  Text(
-                    'Question ${i + 1}',
-                    style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w900),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  QuestionWidget(
-                    questionContext: questions[i],
-                    answer: answers[i],
-                    displayFeedback: true,
-                  ),
-                  if (questions[i] case QuestionContext(explanation: final explanation?))
-                    Padding(
-                      padding: const EdgeInsets.only(top: kSeparatorSize * 1.5),
-                      child: NotebookPage(
-                        child: QuestionTextWidget(text: explanation),
-                      ),
-                    ),
-                ],
+          Icon(
+            answers[i].isCorrect ? FLucideIcons.circleCheck : FLucideIcons.circleX,
+            color: answers[i].isCorrect ? context.palette.right : context.palette.wrong,
+            semanticLabel: answers[i].isCorrect ? 'Bonne réponse' : 'Mauvaise réponse',
+          ),
+          Text(
+            'Question ${i + 1}',
+            style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w900),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          QuestionWidget(
+            questionContext: questions[i],
+            answer: answers[i],
+            displayFeedback: true,
+          ),
+          if (questions[i] case QuestionContext(explanation: final explanation?))
+            Padding(
+              padding: const EdgeInsets.only(top: kSeparatorSize * 1.5),
+              child: NotebookPage(
+                child: QuestionTextWidget(text: explanation),
               ),
             ),
         ],
       ),
-    ],
-  );
-
-  /// Asks the user for the settings for the questions.
-  static Future<void> show(BuildContext context, List<QuestionContext> questions, List<Answer> answers) => showFSheet(
-    context: context,
-    side: FLayout.btt,
-    mainAxisMaxRatio: null,
-    useSafeArea: true,
-    builder: (context) => DraggableScrollableSheet(
-      builder: (context, scrollController) => ScrollConfiguration(
-        behavior: ScrollConfiguration.of(context).copyWith(
-          dragDevices: {
-            PointerDeviceKind.touch,
-            PointerDeviceKind.mouse,
-            PointerDeviceKind.trackpad,
-          },
-        ),
-        child: ColoredBox(
-          color: context.theme.colors.background,
-          child: AnswersReview(
-            questions: questions,
-            answers: answers,
-            scrollController: scrollController,
-          ),
-        ),
-      ),
-    ),
-  );
+    );
+  }
 }
 
 /// A page of a squared school notebook, with its red margin, holding the explanation.
@@ -117,14 +100,34 @@ class NotebookPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppPalette palette = context.palette;
+    if (palette.byGrade) {
+      final accent = context.theme.colors.primary;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: kSmallSpacing,
+        children: [
+          Row(
+            spacing: kSmallSpacing,
+            children: [
+              Icon(FLucideIcons.lightbulb, color: accent, size: 18),
+              Text(
+                'Corrigé',
+                style: context.theme.typography.body.md.copyWith(color: accent, fontWeight: .w700),
+              ),
+            ],
+          ),
+          child,
+        ],
+      );
+    }
     return DecoratedBox(
       decoration: BoxDecoration(
         color: context.theme.colors.card,
         border: Border.all(color: context.theme.colors.foreground.withValues(alpha: 0.25), width: 1.5),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(kSmallRadius),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(9),
+        borderRadius: BorderRadius.circular(kSmallRadius - 1),
         child: CustomPaint(
           painter: _NotebookPainter(grid: palette.grid, margin: palette.margin),
           child: Padding(

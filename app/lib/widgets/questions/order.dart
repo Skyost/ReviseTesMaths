@@ -42,10 +42,7 @@ class OrderQuestionWidget extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-          child: QuestionTextWidget(
-            text: questionContext.parsedText,
-            textAlign: TextAlign.center,
-          ),
+          child: QuestionTextWidget.prompt(questionContext.parsedText),
         ),
         ReorderableListView(
           shrinkWrap: true,

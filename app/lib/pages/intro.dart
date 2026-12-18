@@ -8,8 +8,8 @@ import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/settings/show_intro.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
-import 'package:revise_tes_maths/widgets/animations/scale_in.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/light_bulb.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 /// The intro page.
@@ -28,7 +28,14 @@ class IntroPage extends ConsumerWidget {
       spacing: kSeparatorSize,
       children: [
         Center(child: _LightBulb()),
-        const _Title(),
+        if (context.palette.byGrade)
+          Text(
+            'Révise tes maths !',
+            textAlign: TextAlign.center,
+            style: context.theme.typography.display.xl2.copyWith(fontWeight: .w800),
+          )
+        else
+          const _Title(),
         const Text.rich(
           TextSpan(
             children: [
@@ -155,7 +162,7 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
                       child: SizedBox.expand(),
                     ),
                   ),
-                  OverflowBox(maxWidth: circle * 1.3, maxHeight: circle * 1.3, child: dots(AppPalette.aqua)),
+                  OverflowBox(maxWidth: circle * 1.3, maxHeight: circle * 1.3, child: dots(palette.byGrade ? context.theme.colors.primary : AppPalette.aqua)),
                 ],
               ),
             ),
@@ -173,25 +180,7 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
           ),
           SizedBox.square(
             dimension: bulb,
-            child: VectorGraphic(
-              loader: const AssetBytesLoader('assets/images/intro/lightbulb-empty.svg'),
-              height: bulb,
-              imageBuilder: (context, child) => ScaleInWidget(
-                curve: Curves.ease,
-                duration: const Duration(milliseconds: 300),
-                child: child,
-              ),
-            ),
-          ),
-          SizedBox.square(
-            dimension: bulb,
-            child: FadeTransition(
-              opacity: winkAnimationController,
-              child: VectorGraphic(
-                loader: const AssetBytesLoader('assets/images/intro/lightbulb-light.svg'),
-                height: bulb,
-              ),
-            ),
+            child: LightBulb(light: winkAnimationController),
           ),
         ],
       ),
@@ -253,7 +242,7 @@ class _Title extends StatelessWidget {
                   color: AppPalette.sun,
                   shape: RoundedRectangleBorder(
                     side: BorderSide(color: context.palette.line, width: 2.5),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(kSmallRadius),
                   ),
                   shadows: context.palette.shadow(4),
                 ),

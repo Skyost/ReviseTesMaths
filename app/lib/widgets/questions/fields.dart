@@ -59,7 +59,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
             Wrap(
               alignment: WrapAlignment.center,
               crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 4,
+              spacing: kTinySpacing,
               runSpacing: 6,
               children: [
                 for (FieldSegment segment in cell)
@@ -74,10 +74,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-          child: QuestionTextWidget(
-            text: widget.questionContext.parsedText,
-            textAlign: TextAlign.center,
-          ),
+          child: QuestionTextWidget.prompt(widget.questionContext.parsedText),
         ),
         if (widget.questionContext.question.isTable) buildTable(context, cells) else Center(child: cells.single.single),
         const SizedBox(height: kSeparatorSize),

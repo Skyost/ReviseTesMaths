@@ -33,7 +33,7 @@ class ScoreBadgeWidget extends StatelessWidget {
               child: FadeTransition(opacity: animation, child: child),
             ),
             child: Text(
-              '${score.value} ${score.emoji}',
+              '${score.value}\u00A0${score.emoji}',
               key: ValueKey(score.value),
               style: context.theme.typography.body.xs.copyWith(fontWeight: FontWeight.w900, height: 1.3),
             ),

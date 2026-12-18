@@ -7,6 +7,7 @@ import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/preferences.dart';
 import 'package:revise_tes_maths/model/settings/revision_reminders.dart';
+import 'package:revise_tes_maths/model/settings/theme.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -138,6 +139,7 @@ class AppBackup {
   }
 
   static Map<String, Object> _readPreferences(SharedPreferencesWithCache preferences) => {
+    interfaceStyleKey: preferences.getString(interfaceStyleKey) ?? InterfaceStyle.notebook.name,
     'theme': preferences.getString('theme') ?? 'system',
     'enableScores': preferences.getBool('enableScores') ?? true,
     'enableMemorizationChips': preferences.getBool('enableMemorizationChips') ?? true,
@@ -158,6 +160,10 @@ class AppBackup {
     int flames = streak['value'];
     int hour = data['revisionReminderHour'];
     String theme = data['theme'];
+    // Backups predating the style selector keep the installation's current style.
+    if (data.containsKey(interfaceStyleKey) && !InterfaceStyle.values.asNameMap().containsKey(data[interfaceStyleKey])) {
+      throw const FormatException('Style d’interface incorrect.');
+    }
     if (!ThemeMode.values.asNameMap().containsKey(theme) || !kRevisionReminderHours.contains(hour) || claps < 0 || flames < 0) {
       throw const FormatException('Paramètres incorrects.');
     }
@@ -165,6 +171,7 @@ class AppBackup {
       DateTime.fromMillisecondsSinceEpoch(date);
     }
     return {
+      if (data.containsKey(interfaceStyleKey)) interfaceStyleKey: data[interfaceStyleKey] as String,
       'theme': theme,
       'enableScores': data['enableScores'] as bool,
       'enableMemorizationChips': data['enableMemorizationChips'] as bool,

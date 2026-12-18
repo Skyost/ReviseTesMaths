@@ -36,10 +36,7 @@ class AssociationQuestionWidget extends StatelessWidget {
     children: [
       Padding(
         padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: QuestionTextWidget(
-          text: questionContext.parsedText,
-          textAlign: TextAlign.center,
-        ),
+        child: QuestionTextWidget.prompt(questionContext.parsedText),
       ),
       Padding(
         padding: const EdgeInsets.only(bottom: kSeparatorSize),
@@ -137,8 +134,7 @@ class AssociationQuestionWidget extends StatelessWidget {
       suffix: selected ? const Icon(FLucideIcons.undo2) : null,
       onPress: () => _toggleAnswer(i),
       child: Flexible(
-        // Selected answers are yellow in both themes.
-        child: QuestionTextWidget(text: questionContext.parsedAnswers[i], textAlign: TextAlign.center, textColor: selected ? AppPalette.ink : null),
+        child: QuestionTextWidget(text: questionContext.parsedAnswers[i], textAlign: TextAlign.center, textColor: selected ? context.selectedButtonText : null),
       ),
     );
     if (selected) {

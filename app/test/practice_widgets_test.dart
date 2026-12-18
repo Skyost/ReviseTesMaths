@@ -28,6 +28,7 @@ import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/utils/grade_colors.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -60,7 +61,7 @@ Map<String, dynamic> _fluencyBundle() => {
   ],
 };
 
-Widget _app(Widget child, {AppDatabase? database}) => ProviderScope(
+Widget _app(Widget child, {AppDatabase? database, FThemeData? theme}) => ProviderScope(
   overrides: [
     if (database != null) appDatabaseProvider.overrideWithValue(database),
     currentGradeProvider.overrideWithBuild((_, _) => const Grade(id: 'seconde', name: 'Seconde', short: '2nde', chapters: [])),
@@ -76,8 +77,8 @@ Widget _app(Widget child, {AppDatabase? database}) => ProviderScope(
   child: MaterialApp(
     localizationsDelegates: FLocalizations.localizationsDelegates,
     supportedLocales: FLocalizations.supportedLocales,
-    theme: appThemes.light.toApproximateMaterialTheme(),
-    builder: (context, child) => FTheme(data: appThemes.light, child: child!),
+    theme: (theme ?? appThemes.light).toApproximateMaterialTheme(),
+    builder: (context, child) => FTheme(data: theme ?? appThemes.light, child: child!),
     home: child,
     routes: {
       QuestionsPage.routeName: (context) => ModalRoute.settingsOf(context)!.arguments as QuestionsPage,
@@ -90,6 +91,64 @@ void main() {
     FontLoader loader = FontLoader('packages/forui/Inter');
     loader.addFont(rootBundle.load('packages/forui/assets/fonts/inter/Inter.ttf'));
     await loader.load();
+  });
+
+  testWidgets('The grade style follows the same series flow as the notebook style', (tester) async {
+    final database = AppDatabase(executor: NativeDatabase.memory());
+    addTearDown(database.close);
+    await tester.runAsync(
+      () => database.questionDao.replaceContent(
+        questions: const [
+          InputQuestion(chapterId: 'maths', text: '1 + 1', answer: '2'),
+          InputQuestion(chapterId: 'maths', text: '1 + 2', answer: '3'),
+        ],
+      ),
+    );
+    final theme = buildAppTheme(Brightness.light, gradeColor: GradeColors.second.background);
+    await tester.pumpWidget(
+      _app(
+        const QuestionCategoryPickerPage(chapterId: 'maths'),
+        database: database,
+        theme: theme,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Questions normales'));
+    await tester.pumpAndSettle();
+    expect(find.text('Paramètres de la série'), findsOneWidget);
+    await tester.tap(find.text("C'est parti !"));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1/2'), findsOneWidget);
+    await tester.tap(find.byIcon(FLucideIcons.x));
+    await tester.pumpAndSettle();
+    expect(find.text('Série en cours'), findsOneWidget);
+    await tester.tap(find.text('Oui'));
+    await tester.pumpAndSettle();
+    expect(find.text('Quel type de questions souhaites-tu faire ?'), findsOneWidget);
+    // Release the live question-count stream before closing the in-memory database.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('The grade style shows the same results and correction as the notebook style', (tester) async {
+    final theme = buildAppTheme(Brightness.dark, gradeColor: GradeColors.second.background);
+    final questions = [
+      for (int i = 1; i <= 2; i++) ChapterQuestionContext(InputQuestion(chapterId: 'maths', text: 'Combien font $i + 1 ?', answer: '${i + 1}')),
+    ];
+    const answers = [Answer(object: '2', isCorrect: true), Answer(object: '4')];
+    await tester.pumpWidget(
+      _app(
+        EndOfQuestions(questions: questions, answers: answers, onDone: () {}),
+        theme: theme,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Fin des questions'), findsOneWidget);
+    await tester.tap(find.text('Voir la correction'));
+    await tester.pumpAndSettle();
+    expect(find.text('Correction'), findsOneWidget);
+    expect(find.text('Question 1'), findsOneWidget);
+    expect(find.text('Question 2'), findsOneWidget);
   });
 
   testWidgets('A series advances exactly once per answer and reviews the correct score', (tester) async {
@@ -189,6 +248,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     final tile = find.text('Calcul mental');
+    // The list builds its children lazily: the first scroll only reveals the real extent.
+    await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
     await tester.ensureVisible(tile);
     await tester.tap(tile);
     await tester.tap(tile);

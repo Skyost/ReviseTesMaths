@@ -44,6 +44,8 @@ class EndOfQuestions extends ConsumerWidget {
     bool enableScores = ref.watch(enableScoresSettingsEntryProvider).value == true;
     ScoreData? flames = ref.watch(flameScoreProvider).value;
     ScoreData? claps = ref.watch(clapScoreProvider).value;
+    final byGrade = context.palette.byGrade;
+    final errors = answers.length - _correctAnswers;
     return AppScaffold(
       header: const FHeader.nested(
         title: Text('Fin des questions'),
@@ -51,7 +53,7 @@ class EndOfQuestions extends ConsumerWidget {
       children: [
         ImageWithHalftoneBackground(
           asset: 'assets/images/checkmark.svg',
-          backgroundColor: tier.color,
+          backgroundColor: byGrade ? context.palette.action : tier.color,
           // On short screens, the illustration shrinks so that the buttons stay visible.
           backgroundMaxWidth: math.min(300, MediaQuery.sizeOf(context).height * 0.3),
           imageMaxWidth: math.min(170, MediaQuery.sizeOf(context).height * 0.17),
@@ -60,21 +62,27 @@ class EndOfQuestions extends ConsumerWidget {
           spacing: kSeparatorSize,
           children: [
             _Score(correct: _correctAnswers, total: answers.length, duration: duration),
-            // The appreciation is handwritten, like a teacher's note on a test.
-            Transform.rotate(
-              angle: -0.05,
-              child: Text(
+            if (byGrade)
+              Text(
                 tier.message,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: kHandwritingFontFamily,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 30,
-                  height: 1.2,
-                  color: context.palette.margin,
+                style: context.theme.typography.display.xl.copyWith(fontWeight: .w800),
+              )
+            else
+              Transform.rotate(
+                angle: -0.05,
+                child: Text(
+                  tier.message,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: kHandwritingFontFamily,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 30,
+                    height: 1.2,
+                    color: context.palette.margin,
+                  ),
                 ),
               ),
-            ),
             if (enableScores)
               Wrap(
                 alignment: WrapAlignment.center,
@@ -98,18 +106,18 @@ class EndOfQuestions extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: kSeparatorSize * 1.5,
           children: [
-            for (bool review in _correctAnswers < answers.length ? [true, false] : [false, true])
+            for (bool review in errors > 0 ? [true, false] : [false, true])
               if (review)
                 FButton(
                   prefix: const Icon(FLucideIcons.messageCircleWarning),
-                  variant: _correctAnswers < answers.length ? .primary : .outline,
+                  variant: errors > 0 ? .primary : .outline,
                   onPress: () => AnswersReview.show(context, questions, answers),
                   child: const Text('Voir la correction'),
                 )
               else
                 FButton(
                   prefix: const Icon(FLucideIcons.checkCheck),
-                  variant: _correctAnswers < answers.length ? .outline : .primary,
+                  variant: errors > 0 ? .outline : .primary,
                   onPress: onDone,
                   child: const Text('Terminer'),
                 ),
@@ -147,44 +155,51 @@ class _Score extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String sentence = 'Tu as obtenu $correct sur $total${duration == null ? '' : ' en ${duration!.hms}'}.';
-    TextStyle display = TextStyle(fontFamily: kDisplayFontFamily, color: context.theme.colors.foreground, height: 1);
+    final byGrade = context.palette.byGrade;
+    TextStyle display = byGrade ? context.theme.typography.display.xl.copyWith(fontWeight: .w800, height: 1) : TextStyle(fontFamily: kDisplayFontFamily, color: context.theme.colors.foreground, height: 1);
     return Semantics(
       label: sentence,
       excludeSemantics: true,
       child: Column(
         spacing: kSeparatorSize,
         children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            spacing: 6,
-            children: [
-              Stack(
-                children: [
-                  // The outline and the shadow are drawn under the yellow letters.
-                  Text(
-                    '$correct',
-                    style: display.copyWith(
-                      fontSize: 96,
-                      foreground: Paint()
-                        ..style = PaintingStyle.stroke
-                        ..strokeWidth = 8
-                        ..strokeJoin = StrokeJoin.round
-                        ..color = AppPalette.ink,
-                      shadows: const [Shadow(color: AppPalette.ink, offset: Offset(5, 5))],
-                    ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              spacing: kSmallSpacing,
+              children: [
+                if (byGrade)
+                  Text('$correct', style: display.copyWith(fontSize: 78, color: context.theme.colors.primary))
+                else
+                  Stack(
+                    children: [
+                      // The outline and the shadow are drawn under the yellow letters.
+                      Text(
+                        '$correct',
+                        style: display.copyWith(
+                          fontSize: 96,
+                          foreground: Paint()
+                            ..style = PaintingStyle.stroke
+                            ..strokeWidth = 8
+                            ..strokeJoin = StrokeJoin.round
+                            ..color = AppPalette.ink,
+                          shadows: const [Shadow(color: AppPalette.ink, offset: Offset(5, 5))],
+                        ),
+                      ),
+                      Text('$correct', style: display.copyWith(fontSize: 96, color: AppPalette.sun)),
+                    ],
                   ),
-                  Text('$correct', style: display.copyWith(fontSize: 96, color: AppPalette.sun)),
-                ],
-              ),
-              Text('/$total', style: display.copyWith(fontSize: 36)),
-            ],
+                Text('/$total', style: display.copyWith(fontSize: 36)),
+              ],
+            ),
           ),
           if (duration != null)
             Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: 6,
+              spacing: kSmallSpacing,
               children: [
                 Icon(FLucideIcons.timer, size: 18, color: context.theme.colors.mutedForeground),
                 Text(

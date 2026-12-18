@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart' show ThemeExtension;
+import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/utils/platform.dart';
 
-/// The colors of the logo and of the website, and the way they are combined in each brightness.
-class AppPalette {
+/// Colors and surfaces shared by the notebook and grade styles.
+class AppPalette extends ThemeExtension<AppPalette> {
   /// The ink of the outlines and of the text on a light background.
   static const Color ink = Color(0xFF17191F);
 
@@ -52,6 +54,15 @@ class AppPalette {
   /// The lines of squared paper.
   final Color grid;
 
+  /// The grade's original ink, shared with the grade picker.
+  final Color? gradeColor;
+
+  bool get byGrade => gradeColor != null;
+
+  /// Large fills stay close to the artwork. Small text uses FColors.primary.
+  final Color action;
+  final Color onAction;
+
   /// The light palette.
   static const AppPalette light = AppPalette._(
     dark: false,
@@ -81,6 +92,9 @@ class AppPalette {
   );
 
   const AppPalette._({
+    this.gradeColor,
+    this.action = sun,
+    this.onAction = ink,
     required this.dark,
     required this.line,
     required this.shade,
@@ -93,14 +107,94 @@ class AppPalette {
     required this.grid,
   });
 
-  /// Returns the palette matching the current theme.
-  static AppPalette of(BuildContext context) => context.theme.colors.brightness == Brightness.dark ? darkPalette : light;
+  @override
+  AppPalette copyWith({Color? gradeColor}) {
+    final color = gradeColor ?? this.gradeColor;
+    return color == null ? this : forGrade(color);
+  }
 
-  /// The outline of cards, buttons and fields.
-  BorderSide get side => BorderSide(color: line, width: 2);
+  /// Builds the palette of the grade style, accented with [color].
+  AppPalette forGrade(Color color) {
+    final lightText = color.computeLuminance() < 0.25;
+    final foreground = lightText ? const Color(0xFFFFFFFF) : ink;
+    return AppPalette._(
+      dark: dark,
+      gradeColor: color,
+      action: _contrastingInk(color, foreground),
+      onAction: foreground,
+      line: dark ? const Color(0xFF303C53) : const Color(0xFFDFE5EF),
+      shade: dark ? const Color(0x26000000) : const Color(0x0D162039),
+      raised: dark ? const Color(0xFF232F45) : const Color(0xFFEDF1F8),
+      right: dark ? const Color(0xFF65DEC1) : const Color(0xFF00725B),
+      rightBackground: dark ? const Color(0xFF133C39) : const Color(0xFFE5F3EF),
+      wrong: dark ? const Color(0xFFFFA1AE) : const Color(0xFFB91C38),
+      wrongBackground: dark ? const Color(0xFF462532) : const Color(0xFFFAE9EC),
+      margin: margin,
+      grid: grid,
+    );
+  }
 
-  /// A hard shadow, offset by [offset] pixels to the bottom right.
-  List<BoxShadow> shadow([double offset = 3]) => [BoxShadow(color: shade, offset: Offset(offset, offset))];
+  @override
+  AppPalette lerp(AppPalette? other, double t) => t < 0.5 || other == null ? this : other;
+
+  /// The app surfaces, text and semantic actions in Forui's color system.
+  FColors get colors {
+    final neutral = dark ? FColors.neutralDark : FColors.neutralLight;
+    final error = dark ? wrong : const Color(0xFFB42A1F);
+    final base = neutral.copyWith(
+      muted: raised,
+      border: line,
+      destructive: error,
+      destructiveForeground: dark ? ink : neutral.destructiveForeground,
+      error: error,
+      errorForeground: dark ? ink : neutral.errorForeground,
+    );
+    final color = gradeColor;
+    if (color == null) {
+      final foreground = dark ? paper : ink;
+      return base.copyWith(
+        background: dark ? const Color(0xFF16181D) : paper,
+        foreground: foreground,
+        card: dark ? const Color(0xFF22252D) : const Color(0xFFFFFFFF),
+        primary: foreground,
+        primaryForeground: dark ? ink : paper,
+        secondary: raised,
+        secondaryForeground: foreground,
+        mutedForeground: dark ? const Color(0xFFB9B4A8) : const Color(0xFF55555E),
+      );
+    }
+    final background = dark ? const Color(0xFF101521) : const Color(0xFFF6F8FC);
+    final tint = Color.lerp(background, color, dark ? 0.16 : 0.11)!;
+    final accent = _contrastingInk(color, tint);
+    return base.copyWith(
+      background: background,
+      foreground: dark ? const Color(0xFFF0F4FF) : const Color(0xFF162039),
+      card: dark ? const Color(0xFF1A2233) : const Color(0xFFFFFFFF),
+      primary: accent,
+      primaryForeground: background,
+      secondary: tint,
+      secondaryForeground: accent,
+      mutedForeground: dark ? const Color(0xFFABB9D1) : const Color(0xFF576581),
+    );
+  }
+
+  BorderSide get side => BorderSide(color: line, width: byGrade ? 1 : 2);
+
+  List<BoxShadow> shadow([double offset = 3]) => [
+    BoxShadow(color: shade, offset: Offset(byGrade ? 0 : offset, offset), blurRadius: byGrade ? offset * 2 : 0),
+  ];
+}
+
+/// Shift only as far as necessary for a contrast ratio of at least 4.5:1.
+Color _contrastingInk(Color color, Color surface) {
+  final background = surface.computeLuminance() + 0.05;
+  final target = background < 0.23 ? const Color(0xFFFFFFFF) : const Color(0xFF000000);
+  for (int step = 0; step < 20; step++) {
+    final candidate = Color.lerp(color, target, step / 20)!;
+    final luminance = candidate.computeLuminance() + 0.05;
+    if (luminance / background >= 4.5 || background / luminance >= 4.5) return candidate;
+  }
+  return target;
 }
 
 /// The font used for titles and scores.
@@ -120,99 +214,81 @@ final appThemes = (
 
 /// Builds the theme of a [brightness], for touch screens unless [touch] is `false`.
 /// The [fontFamilyFallback] completes the text font.
-FThemeData buildAppTheme(Brightness brightness, {bool? touch, List<String> fontFamilyFallback = const []}) {
+FThemeData buildAppTheme(Brightness brightness, {bool? touch, Color? gradeColor, List<String> fontFamilyFallback = const []}) {
   touch ??= !currentPlatform.isDesktop;
-  bool dark = brightness == Brightness.dark;
-  AppPalette palette = dark ? AppPalette.darkPalette : AppPalette.light;
-  FColors colors = dark
-      ? FColors.neutralDark.copyWith(
-          background: const Color(0xFF16181D),
-          foreground: AppPalette.paper,
-          card: const Color(0xFF22252D),
-          primary: AppPalette.paper,
-          primaryForeground: AppPalette.ink,
-          secondary: palette.raised,
-          secondaryForeground: AppPalette.paper,
-          muted: palette.raised,
-          mutedForeground: const Color(0xFFB9B4A8),
-          destructive: palette.wrong,
-          destructiveForeground: AppPalette.ink,
-          error: palette.wrong,
-          errorForeground: AppPalette.ink,
-          border: palette.line,
-        )
-      : FColors.neutralLight.copyWith(
-          background: AppPalette.paper,
-          foreground: AppPalette.ink,
-          card: const Color(0xFFFFFFFF),
-          primary: AppPalette.ink,
-          primaryForeground: AppPalette.paper,
-          secondary: palette.raised,
-          secondaryForeground: AppPalette.ink,
-          muted: palette.raised,
-          mutedForeground: const Color(0xFF55555E),
-          destructive: const Color(0xFFB42A1F),
-          error: const Color(0xFFB42A1F),
-          border: palette.line,
-        );
+  final dark = brightness == Brightness.dark;
+  final notebook = dark ? AppPalette.darkPalette : AppPalette.light;
+  final palette = gradeColor == null ? notebook : notebook.forGrade(gradeColor);
+  final colors = palette.colors;
   FTypeface typeface = FTypeface.inherit(
     colors: colors,
     touch: touch,
-    fontFamily: kTextFontFamily,
-    fontFamilyFallback: [...fontFamilyFallback, FTypeface.defaultFontFamily],
+    fontFamily: palette.byGrade ? FTypeface.defaultFontFamily : kTextFontFamily,
+    fontFamilyFallback: [...fontFamilyFallback, if (!palette.byGrade) FTypeface.defaultFontFamily],
   );
   FTypography typography = FTypography(display: typeface, body: typeface);
   FStyle base = FStyle.inherit(colors: colors, typography: typography, touch: touch);
   FStyle style = FStyle(
     formFieldStyle: FFormFieldStyle.inherit(colors: colors, typography: typography, touch: touch),
-    focusedOutlineStyle: FFocusedOutlineStyle(color: AppPalette.sun, borderRadius: base.borderRadius.md, width: 3),
+    focusedOutlineStyle: FFocusedOutlineStyle(color: palette.byGrade ? colors.primary : AppPalette.sun, borderRadius: base.borderRadius.md, width: 3),
     sizes: base.sizes,
     iconStyle: base.iconStyle,
     tappableStyle: base.tappableStyle,
-    borderWidth: 2,
+    borderWidth: palette.side.width,
     shadow: palette.shadow(),
     pagePadding: base.pagePadding,
   );
   return FThemeData(
+    extensions: [palette],
     touch: touch,
     colors: colors,
     typography: typography,
     style: style,
     buttonStyles: _buttonStyles(colors, typography, style, palette, touch),
-    headerStyles: _headerStyles(colors, typography, style, touch),
-    switchStyle: _switchStyle(colors, style),
+    headerStyles: _headerStyles(colors, typography, style, palette, touch),
+    switchStyle: _switchStyle(colors, style, palette),
   ).copyWith(
     cardStyle: .delta(decoration: .shapeDelta(shadows: palette.shadow())),
     tileGroupStyle: .delta(
       decoration: .shapeDelta(shadows: palette.shadow()),
       dividerColor: .delta([.all(colors.foreground.withValues(alpha: 0.14))]),
-      dividerWidth: 1.5,
-      // Section titles use the font of the logo, which has a single weight.
-      labelTextStyle: .delta([.all(const .delta(fontFamily: kDisplayFontFamily, fontWeight: FontWeight.w400, fontSize: 19, letterSpacing: 0.5, height: 1.3))]),
-      labelPadding: const .value(EdgeInsets.only(bottom: 8)),
+      dividerWidth: palette.byGrade ? 1 : 1.5,
+      // The notebook title font has a single weight.
+      labelTextStyle: .delta([
+        .all(
+          .delta(
+            fontFamily: palette.byGrade ? FTypeface.defaultFontFamily : kDisplayFontFamily,
+            fontWeight: palette.byGrade ? FontWeight.w800 : FontWeight.w400,
+            fontSize: kSectionTitleFontSize,
+            letterSpacing: palette.byGrade ? -0.5 : 0.5,
+            height: 1.3,
+          ),
+        ),
+      ]),
+      labelPadding: const .value(EdgeInsets.only(bottom: kLabelSpacing)),
     ),
   );
 }
 
-/// Switches turn yellow when they are on, like the main buttons.
-FSwitchStyle _switchStyle(FColors colors, FStyle style) {
+FSwitchStyle _switchStyle(FColors colors, FStyle style, AppPalette palette) {
+  final active = palette.byGrade ? colors.primary : AppPalette.sun;
   FLabelStyles labels = FLabelStyles.inherit(style: style);
   return FSwitchStyle(
-    focusColor: AppPalette.sun,
+    focusColor: active,
     // Turned off, the track stays visible on cards in both themes.
     trackColor: FVariants(
       colors.mutedForeground.withValues(alpha: 0.4),
       variants: {
         [.disabled]: colors.disable(colors.mutedForeground.withValues(alpha: 0.4)),
         //
-        [.selected]: AppPalette.sun,
-        [.selected.and(.disabled)]: colors.disable(AppPalette.sun),
+        [.selected]: active,
+        [.selected.and(.disabled)]: colors.disable(active),
       },
     ),
     thumbColor: FVariants(
       colors.card,
       variants: {
-        [.selected]: AppPalette.ink,
+        [.selected]: palette.byGrade ? colors.primaryForeground : AppPalette.ink,
       },
     ),
     leadingLabelStyle: labels.horizontalLeadingStyle,
@@ -221,17 +297,19 @@ FSwitchStyle _switchStyle(FColors colors, FStyle style) {
 }
 
 /// The root header shows the app name in the font of the logo. Nested headers stay in the text font.
-FHeaderStyles _headerStyles(FColors colors, FTypography typography, FStyle style, bool touch) {
+FHeaderStyles _headerStyles(FColors colors, FTypography typography, FStyle style, AppPalette palette, bool touch) {
   BoxConstraints constraints = BoxConstraints(minHeight: touch ? 62 : 54);
   FHeaderStyle root = FHeaderStyle(
     systemOverlayStyle: colors.systemOverlayStyle,
-    titleTextStyle: TextStyle(
-      fontFamily: kDisplayFontFamily,
-      fontSize: 26,
-      height: 1.2,
-      letterSpacing: 0.5,
-      color: colors.foreground,
-    ),
+    titleTextStyle: palette.byGrade
+        ? typography.display.xl.copyWith(fontSize: 22, fontWeight: .w800, letterSpacing: -0.9)
+        : TextStyle(
+            fontFamily: kDisplayFontFamily,
+            fontSize: 26,
+            height: 1.2,
+            letterSpacing: 0.5,
+            color: colors.foreground,
+          ),
     actionStyle: .inherit(colors: colors, style: style, size: typography.display.xl2.fontSize ?? 30, padding: const .all(7)),
     padding: style.pagePadding.copyWith(bottom: 10),
     constraints: constraints,
@@ -253,8 +331,7 @@ FHeaderStyles _headerStyles(FColors colors, FTypography typography, FStyle style
   );
 }
 
-/// Buttons are outlined in ink and cast a hard shadow, which shrinks when they are pressed.
-/// The main action is yellow, like on the website.
+/// Shared button sizes and states for both interface styles.
 FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style, AppPalette palette, bool touch) {
   FButtonSizeStyles variant({
     required Color color,
@@ -262,6 +339,9 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
     Color? selected,
     bool outlined = true,
   }) {
+    // A selected button is filled with the accent, so that it stands out without relying on a subtle tint.
+    final selectedFill = selected ?? (palette.byGrade ? palette.action : AppPalette.sun);
+    final selectedText = palette.byGrade ? palette.onAction : AppPalette.ink;
     FVariants<FTappableVariantConstraint, FTappableVariant, Decoration, DecorationDelta> decoration(BorderRadiusGeometry radius) => .from(
       ShapeDecoration(
         shape: RoundedRectangleBorder(side: outlined ? palette.side : BorderSide.none, borderRadius: radius),
@@ -274,8 +354,8 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
         //
         [.disabled]: .shapeDelta(color: outlined ? colors.muted : null, shadows: const []),
         //
-        [.selected]: .shapeDelta(color: selected ?? AppPalette.sun, shadows: outlined ? palette.shadow(1) : null),
-        [.selected.and(.disabled)]: .shapeDelta(color: colors.disable(selected ?? AppPalette.sun), shadows: const []),
+        [.selected]: .shapeDelta(color: selectedFill, shadows: outlined ? palette.shadow(1) : null),
+        [.selected.and(.disabled)]: .shapeDelta(color: colors.disable(selectedFill), shadows: const []),
       },
     );
     FButtonStyle size({
@@ -297,14 +377,14 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
             textStyle.copyWith(color: foreground, fontWeight: .w800, height: 1),
             variants: {
               [.disabled]: .delta(color: disabled),
-              [.selected]: const .delta(color: AppPalette.ink),
+              [.selected]: .delta(color: selectedText),
             },
           ),
           iconStyle: .from(
             IconThemeData(color: foreground, size: textStyle.fontSize),
             variants: {
               [.disabled]: .delta(color: disabled),
-              [.selected]: const .delta(color: AppPalette.ink),
+              [.selected]: .delta(color: selectedText),
             },
           ),
           circularProgressStyle: .from(
@@ -332,7 +412,7 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
       );
     }
 
-    BorderRadiusGeometry radius = BorderRadius.circular(14);
+    BorderRadiusGeometry radius = BorderRadius.circular(kRadius);
     FButtonStyle md = size(
       radius: radius,
       textStyle: touch ? typography.body.md : typography.body.sm,
@@ -346,7 +426,7 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
         md,
         variants: {
           [.xs]: size(
-            radius: BorderRadius.circular(10),
+            radius: BorderRadius.circular(kSmallRadius),
             textStyle: typography.body.xs,
             minHeight: 32,
             padding: const .symmetric(horizontal: 10, vertical: 8),
@@ -354,7 +434,7 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
             iconPadding: const .all(7),
           ),
           [.sm]: size(
-            radius: BorderRadius.circular(12),
+            radius: BorderRadius.circular(kRadius - 2),
             textStyle: typography.body.sm,
             minHeight: 40,
             padding: const .symmetric(horizontal: 14, vertical: 11),
@@ -375,14 +455,14 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
     );
   }
 
-  FButtonSizeStyles primary = variant(color: AppPalette.sun, foreground: AppPalette.ink, selected: const Color(0xFFFFC61A));
+  FButtonSizeStyles primary = variant(color: palette.action, foreground: palette.onAction, selected: palette.byGrade ? Color.lerp(palette.action, palette.onAction, 0.2) : const Color(0xFFFFC61A));
   FButtonSizeStyles outline = variant(color: colors.card, foreground: colors.foreground);
   return FButtonStyles(
     FVariants(
       primary,
       variants: {
         [.primary]: primary,
-        [.secondary]: outline,
+        [.secondary]: palette.byGrade ? variant(color: colors.secondary, foreground: colors.secondaryForeground) : outline,
         [.outline]: outline,
         [.destructive]: variant(color: palette.wrongBackground, foreground: palette.wrong),
         [.ghost]: variant(color: const Color(0x00000000), foreground: colors.foreground, outlined: false),
@@ -393,6 +473,9 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
 
 /// Gives access to the palette of the current theme.
 extension AppPaletteContext on BuildContext {
+  /// Text in a selected button, including math rendered outside DefaultTextStyle.
+  Color get selectedButtonText => palette.byGrade ? palette.onAction : AppPalette.ink;
+
   /// The palette matching the current theme.
-  AppPalette get palette => AppPalette.of(this);
+  AppPalette get palette => theme.extension<AppPalette>();
 }

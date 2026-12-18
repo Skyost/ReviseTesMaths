@@ -41,7 +41,31 @@ class SettingsPage extends ConsumerWidget {
     center: false,
     spacing: kSeparatorSize,
     children: [
-      _ChangeThemeTile(),
+      _AppearanceTile(
+        provider: interfaceStyleProvider,
+        title: 'Style de l’interface',
+        options: InterfaceStyle.values,
+        label: (style) => switch (style) {
+          InterfaceStyle.notebook => 'Cahier',
+          InterfaceStyle.grade => 'Couleurs de la classe',
+        },
+        icon: (style) => style == InterfaceStyle.notebook ? FLucideIcons.notebookPen : FLucideIcons.palette,
+      ),
+      _AppearanceTile(
+        provider: themeSettingsEntryProvider,
+        title: "Thème de l'application",
+        options: ThemeMode.values,
+        label: (theme) => switch (theme) {
+          ThemeMode.light => 'Lumineux',
+          ThemeMode.dark => 'Sombre',
+          ThemeMode.system => 'Système',
+        },
+        icon: (theme) => switch (theme) {
+          ThemeMode.light => FLucideIcons.sun,
+          ThemeMode.dark => FLucideIcons.moon,
+          ThemeMode.system => FLucideIcons.eclipse,
+        },
+      ),
       _SettingsSwitchTile(
         provider: enableScoresSettingsEntryProvider,
         icon: FLucideIcons.flame,
@@ -51,8 +75,8 @@ class SettingsPage extends ConsumerWidget {
       _SettingsSwitchTile(
         provider: enableMemorizationChipsSettingsEntryProvider,
         icon: FLucideIcons.lightbulb,
-        title: const Text('Pastilles de mémorisation'),
-        subtitle: const Text('Activer les pastilles de mémorisation'),
+        title: const Text('Pastilles de mémorisation', maxLines: 2),
+        subtitle: const Text('Activer les pastilles de mémorisation', maxLines: 2),
       ),
       Align(
         alignment: Alignment.centerRight,
@@ -264,26 +288,26 @@ class _SettingsSwitchTile extends ConsumerWidget {
   );
 }
 
-/// The tile that allows to change the theme.
-class _ChangeThemeTile extends ConsumerWidget {
+/// A single-choice menu backed by a saved enum preference.
+class _AppearanceTile<T extends Enum> extends ConsumerWidget {
+  final SettingsEntryProvider<T> provider;
+  final String title;
+  final List<T> options;
+  final String Function(T) label;
+  final IconData Function(T) icon;
+
+  const _AppearanceTile({required this.provider, required this.title, required this.options, required this.label, required this.icon});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ThemeMode? theme = ref.watch(themeSettingsEntryProvider).value;
-    return SelectMenuTile<ThemeMode>(
-      title: const Text('Thème de l\'application'),
-      options: ThemeMode.values,
-      label: (theme) => switch (theme) {
-        ThemeMode.light => 'Lumineux',
-        ThemeMode.dark => 'Sombre',
-        ThemeMode.system => 'Système',
-      },
-      optionIcon: (theme) => switch (theme) {
-        ThemeMode.light => FLucideIcons.sun,
-        ThemeMode.dark => FLucideIcons.moon,
-        ThemeMode.system => FLucideIcons.eclipse,
-      },
-      value: theme == null ? null : {theme},
-      onChange: (selection) => ref.read(themeSettingsEntryProvider.notifier).changeValue(selection.first),
+    final selected = ref.watch(provider).value;
+    return SelectMenuTile<T>(
+      title: Text(title),
+      options: options,
+      label: label,
+      optionIcon: icon,
+      value: selected == null ? null : {selected},
+      onChange: (selection) => ref.read(provider.notifier).changeValue(selection.single),
     );
   }
 }

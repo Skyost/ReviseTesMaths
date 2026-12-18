@@ -19,13 +19,15 @@ class SheetTitle extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: kSeparatorSize),
     child: Text(
       text,
-      style: TextStyle(
-        fontFamily: kDisplayFontFamily,
-        fontSize: 28,
-        height: 1.3,
-        letterSpacing: 0.5,
-        color: context.theme.colors.foreground,
-      ),
+      style: context.palette.byGrade
+          ? context.theme.typography.display.xl.copyWith(fontWeight: .w800)
+          : TextStyle(
+              fontFamily: kDisplayFontFamily,
+              fontSize: 28,
+              height: 1.3,
+              letterSpacing: 0.5,
+              color: context.theme.colors.foreground,
+            ),
     ),
   );
 }
@@ -48,17 +50,19 @@ class SheetSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: 8,
+    spacing: kLabelSpacing,
     children: [
       Text(
         title,
-        style: TextStyle(
-          fontFamily: kDisplayFontFamily,
-          fontSize: 19,
-          height: 1.3,
-          letterSpacing: 0.5,
-          color: context.theme.colors.foreground,
-        ),
+        style: context.palette.byGrade
+            ? context.theme.typography.display.lg.copyWith(fontWeight: .w700)
+            : TextStyle(
+                fontFamily: kDisplayFontFamily,
+                fontSize: kSectionTitleFontSize,
+                height: 1.3,
+                letterSpacing: 0.5,
+                color: context.theme.colors.foreground,
+              ),
       ),
       child,
     ],

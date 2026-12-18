@@ -12,32 +12,27 @@ import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
-import 'package:revise_tes_maths/utils/app_theme.dart';
-import 'package:revise_tes_maths/utils/brightness_listener.dart';
+import 'package:revise_tes_maths/utils/appearance.dart';
 
 /// Main method.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
-    ProviderScope(
+    const ProviderScope(
       child: _ReviseTesMathsApp(),
     ),
   );
 }
 
 /// The main app class.
-class _ReviseTesMathsApp extends ConsumerStatefulWidget {
-  @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _ReviseTesMathsAppState();
-}
+class _ReviseTesMathsApp extends ConsumerWidget {
+  const _ReviseTesMathsApp();
 
-/// The main app widget state.
-class _ReviseTesMathsAppState extends ConsumerState<_ReviseTesMathsApp> with BrightnessListener<_ReviseTesMathsApp> {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     // Reschedules the reminders whenever a memorization chip or a setting changes.
     ref.listen(revisionRemindersSchedulerProvider, (_, _) {});
-    final theme = currentBrightness == Brightness.dark ? appThemes.dark : appThemes.light;
+    final theme = ref.watch(appearanceProvider(MediaQuery.platformBrightnessOf(context)));
     return MaterialApp(
       title: 'Révise tes maths !',
       localizationsDelegates: FLocalizations.localizationsDelegates,

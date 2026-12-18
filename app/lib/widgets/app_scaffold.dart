@@ -127,11 +127,7 @@ class AppScaffold extends ConsumerWidget {
           ?header,
         ],
       ),
-      child: center
-          ? Center(
-              child: child,
-            )
-          : child,
+      child: center ? Center(child: child) : child,
     );
   }
 }

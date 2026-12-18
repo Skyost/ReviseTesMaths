@@ -1,20 +1,10 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:revise_tes_maths/model/settings/entry.dart';
 
-/// The theme settings entry provider.
-final themeSettingsEntryProvider = AsyncNotifierProvider.autoDispose<ThemeSettingsEntry, ThemeMode>(ThemeSettingsEntry.new);
+/// The interface style is independent of the system, light or dark theme.
+enum InterfaceStyle { notebook, grade }
 
-/// A settings entry that allows to change the theme.
-class ThemeSettingsEntry extends EnumSettingsEntry<ThemeMode> {
-  /// Creates a new theme settings entry instance.
-  ThemeSettingsEntry()
-    : super(
-        key: 'theme',
-        defaultValue: ThemeMode.system,
-      );
+const interfaceStyleKey = 'interfaceStyle';
 
-  @override
-  @protected
-  List<ThemeMode> get values => ThemeMode.values;
-}
+final interfaceStyleProvider = enumSettingsEntry(interfaceStyleKey, InterfaceStyle.notebook, InterfaceStyle.values);
+final themeSettingsEntryProvider = enumSettingsEntry('theme', ThemeMode.system, ThemeMode.values);

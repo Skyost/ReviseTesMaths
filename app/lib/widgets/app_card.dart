@@ -21,7 +21,7 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => FCard(
     builder: (context, style, _) {
-      BorderRadius radius = BorderRadius.circular(12);
+      BorderRadius radius = BorderRadius.circular(kRadius);
       return Padding(
         padding: style.padding,
         child: Column(

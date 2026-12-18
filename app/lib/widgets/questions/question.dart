@@ -98,10 +98,7 @@ class QuestionWidget<T> extends StatelessWidget {
       answer: answer as Answer<List<int>>,
       displayFeedback: displayFeedback,
     ),
-    _ => QuestionTextWidget(
-      text: questionContext.parsedText,
-      textAlign: TextAlign.center,
-    ),
+    _ => QuestionTextWidget.prompt(questionContext.parsedText),
   };
 }
 

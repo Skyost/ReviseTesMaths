@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/model/preferences.dart';
+import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The provider of a settings entry.
@@ -70,26 +70,27 @@ class SettingsEntry<T> extends AsyncNotifier<T> {
   }
 }
 
-/// Allows to easily use enums in settings entry.
-abstract class EnumSettingsEntry<T extends Enum> extends SettingsEntry<T> {
+/// Enum preferences store names so reordering the menu does not change a saved choice.
+SettingsEntryProvider<T> enumSettingsEntry<T extends Enum>(String key, T defaultValue, List<T> values) => AsyncNotifierProvider.autoDispose(() => EnumSettingsEntry<T>(key: key, defaultValue: defaultValue, values: values));
+
+class EnumSettingsEntry<T extends Enum> extends SettingsEntry<T> {
+  final List<T> values;
+
   /// Creates a new enum settings entry instance.
   EnumSettingsEntry({
     required super.key,
     required super.defaultValue,
+    required this.values,
   });
 
   @override
   Future<T> loadFromPreferences(SharedPreferencesWithCache preferences) async {
     String? value = preferences.getString(key);
-    return values.firstWhereOrNull((theme) => theme.name == value) ?? defaultValue;
+    return values.firstWhereOrNull((option) => option.name == value) ?? defaultValue;
   }
 
   @override
   Future<void> saveToPreferences(SharedPreferencesWithCache preferences, T value) async {
     await preferences.setString(key, value.name);
   }
-
-  /// Should return the enum values.
-  @protected
-  List<T> get values;
 }

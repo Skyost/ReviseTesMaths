@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths_questions/expression.dart';
 
 /// The text of a math field and its caret, edited with the [MathKeyboard].
@@ -196,44 +197,52 @@ class MathKeyboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final byGrade = context.palette.byGrade;
+    final compact = byGrade && MediaQuery.sizeOf(context).height < 640;
+    final operatorColor = byGrade ? context.theme.colors.primary : context.theme.colors.foreground;
     Widget formula(String tex) => Math.tex(
       tex,
       mathStyle: MathStyle.text,
       textScaleFactor: 1,
       options: MathOptions(
         sizeUnderTextStyle: MathSize.large,
-        color: context.theme.colors.foreground,
+        color: operatorColor,
         fontSize: context.theme.typography.body.lg.fontSize,
       ),
     );
-    Widget text(String label) => Text(label, style: context.theme.typography.body.xl.copyWith(fontWeight: FontWeight.w600));
-    Widget key(Widget label, VoidCallback onPress, {required String semantics, FButtonVariant variant = .outline, int flex = 1}) => Expanded(
+    Widget text(String label, {bool digit = false}) => Text(
+      label,
+      style: context.theme.typography.body.xl.copyWith(fontWeight: FontWeight.w600, color: digit ? context.theme.colors.foreground : operatorColor),
+    );
+    Widget key(Widget label, VoidCallback onPress, {required String semantics, FButtonVariant? variant, int flex = 1}) => Expanded(
       flex: flex,
       child: Padding(
         padding: const EdgeInsets.all(3),
         child: SizedBox(
-          height: 46,
+          height: compact ? 41 : 46,
           child: FButton.raw(
-            variant: variant,
+            variant: variant ?? (byGrade ? .secondary : .outline),
             semanticsLabel: semantics,
             onPress: () {
               HapticFeedback.selectionClick();
               onPress();
             },
-            child: Center(child: label),
+            child: Center(
+              child: FittedBox(fit: BoxFit.scaleDown, child: label),
+            ),
           ),
         ),
       ),
     );
-    Widget digit(String value) => key(text(value), () => controller.insert([value]), semantics: value, flex: value == '0' && variables.isEmpty ? 2 : 1);
+    Widget digit(String value) => key(text(value, digit: true), () => controller.insert([value]), semantics: value, variant: .outline, flex: value == '0' && variables.isEmpty ? 2 : 1);
     Widget variable(String name) => key(formula(name), () => controller.insert([name]), semantics: name);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: context.theme.colors.muted,
+        color: byGrade ? null : context.theme.colors.muted,
         borderRadius: context.theme.style.borderRadius.lg,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(5),
+        padding: byGrade ? EdgeInsets.zero : const EdgeInsets.all(5),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -264,19 +273,29 @@ class MathKeyboard extends StatelessWidget {
             Row(
               children: [
                 digit('0'),
-                key(text(','), () => controller.insert([',']), semantics: 'Virgule'),
+                key(text(',', digit: true), () => controller.insert([',']), semantics: 'Virgule', variant: .outline),
                 if (variables.isNotEmpty) variable(variables.first),
                 key(text('+'), () => controller.insert(['+']), semantics: 'Plus'),
-                key(const Icon(FLucideIcons.chevronLeft), () {
+                key(
+                  const Icon(FLucideIcons.chevronLeft),
+                  () {
                     if (!controller.move(-1)) {
                       onPrevious?.call();
                     }
-                  }, semantics: 'Vers la gauche', variant: .ghost),
-                key(const Icon(FLucideIcons.chevronRight), () {
+                  },
+                  semantics: 'Vers la gauche',
+                  variant: .ghost,
+                ),
+                key(
+                  const Icon(FLucideIcons.chevronRight),
+                  () {
                     if (!controller.move(1)) {
                       onNext?.call();
                     }
-                  }, semantics: 'Vers la droite', variant: .ghost),
+                  },
+                  semantics: 'Vers la droite',
+                  variant: .ghost,
+                ),
               ],
             ),
           ],

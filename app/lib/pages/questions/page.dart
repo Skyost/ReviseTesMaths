@@ -122,7 +122,17 @@ Future<bool> startSeries<T extends QuestionListSettings>(
   if (selected == null || !context.mounted) {
     return false;
   }
-  List<QuestionContext> questions = await generate(selected);
+  return startConfiguredSeries(context, settings: selected, generate: generate, returnRouteName: returnRouteName);
+}
+
+/// Opens a series once its settings have been confirmed, either inline or in a sheet.
+Future<bool> startConfiguredSeries<T extends QuestionListSettings>(
+  BuildContext context, {
+  required T settings,
+  required FutureOr<List<QuestionContext>> Function(T settings) generate,
+  String returnRouteName = HomePage.routeName,
+}) async {
+  List<QuestionContext> questions = await generate(settings);
   if (!context.mounted) {
     return false;
   }
@@ -133,7 +143,7 @@ Future<bool> startSeries<T extends QuestionListSettings>(
     QuestionsPage.push(
       context,
       questions: questions,
-      enableCounter: selected.chronometer,
+      enableCounter: settings.chronometer,
       returnRouteName: returnRouteName,
     ),
   );

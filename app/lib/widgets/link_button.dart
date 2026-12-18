@@ -12,6 +12,7 @@ class LinkButton extends StatefulWidget {
 
   /// The button variant.
   final FButtonVariant variant;
+  final FButtonSizeVariant size;
 
   /// The label.
   final Widget child;
@@ -22,6 +23,7 @@ class LinkButton extends StatefulWidget {
     required this.url,
     this.icon,
     this.variant = .primary,
+    this.size = .md,
     required this.child,
   });
 
@@ -47,6 +49,7 @@ class _LinkButtonState extends State<LinkButton> {
     future: canLaunch,
     builder: (context, snapshot) => FButton(
       variant: widget.variant,
+      size: widget.size,
       prefix: widget.icon == null ? null : Icon(widget.icon),
       onPress: snapshot.data == true ? () => launchUrl(widget.url) : null,
       child: widget.child,

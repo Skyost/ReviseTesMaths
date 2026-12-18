@@ -154,8 +154,11 @@ class SelectMenuTile<T> extends StatelessWidget with FTileMixin {
       selectControl: .lifted(
         value: value ?? {},
         onChange: (selection) {
-          if (selection.isNotEmpty) {
-            onChange(selection);
+          // A lifted Forui menu adds the tapped option to the current set.
+          // In single-choice mode keep only the new option, regardless of order.
+          final next = multiple ? selection : selection.difference(value ?? {});
+          if (next.isNotEmpty) {
+            onChange(next);
           }
         },
       ),

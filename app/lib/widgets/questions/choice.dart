@@ -36,10 +36,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
     children: [
       Padding(
         padding: const EdgeInsets.only(bottom: kSeparatorSize * 2),
-        child: QuestionTextWidget(
-          text: _prompt,
-          textAlign: TextAlign.center,
-        ),
+        child: QuestionTextWidget.prompt(_prompt),
       ),
       if (questionContext.question.fillBlank && !displayFeedback)
         Wrap(
@@ -55,7 +52,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
                 prefix: answer.object.contains(i) ? const Icon(FLucideIcons.check) : null,
                 onPress: () => _updateAnswer(i),
                 child: Flexible(
-                  child: QuestionTextWidget(text: questionContext.parsedChoices[i], textAlign: TextAlign.center, textColor: answer.object.contains(i) ? AppPalette.ink : null),
+                  child: QuestionTextWidget(text: questionContext.parsedChoices[i], textAlign: TextAlign.center, textColor: answer.object.contains(i) ? context.selectedButtonText : null),
                 ),
               ),
           ],
@@ -86,6 +83,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
                 )
               else
                 FTile(
+                  prefix: context.palette.byGrade ? _ChoiceLetter(index: i, selected: answer.object.contains(i)) : null,
                   suffix: _single
                       ? FRadio(value: answer.object.contains(i), onChange: (_) => _updateAnswer(i))
                       : FCheckbox(
@@ -141,5 +139,29 @@ class ChoiceQuestionWidget extends StatelessWidget {
       answers.remove(index);
     }
     onAnswerUpdated?.call(answers);
+  }
+}
+
+class _ChoiceLetter extends StatelessWidget {
+  final int index;
+  final bool selected;
+
+  const _ChoiceLetter({required this.index, required this.selected});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.theme.colors;
+    return Container(
+      padding: const EdgeInsets.all(9),
+      decoration: BoxDecoration(color: selected ? context.palette.action : colors.muted, borderRadius: BorderRadius.circular(kSmallRadius)),
+      child: Text(
+        String.fromCharCode(65 + index),
+        style: context.theme.typography.body.sm.copyWith(
+          color: selected ? context.palette.onAction : colors.mutedForeground,
+          fontWeight: .w800,
+          height: 1,
+        ),
+      ),
+    );
   }
 }
