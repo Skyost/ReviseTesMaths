@@ -107,8 +107,14 @@ class _ErrorWidgetState extends State<ErrorWidget> with SingleTickerProviderStat
     super.dispose();
   }
 
-  /// The issues URL.
-  Uri get reportIssueUrl => Uri.parse('$kGithubUrl/issues?labels=bug&title=${Uri.encodeComponent('`${widget.error}`')}&body=${Uri.encodeComponent(widget.stackTrace.toString())}');
+  /// Opens a prefilled issue. GitHub rejects long URLs, so only the start of the stack trace is sent.
+  Uri get reportIssueUrl => Uri.parse('$kGithubUrl/issues/new').replace(
+    queryParameters: {
+      'labels': 'bug',
+      'title': '`${widget.error}`',
+      'body': widget.stackTrace.toString().split('\n').take(30).join('\n'),
+    },
+  );
 
   /// Toggles the stacktrace.
   void toggleStackTrace([bool? value]) {
