@@ -1,0 +1,12 @@
+targets:
+  $default:
+    # Track .env changes in incremental builds and watch mode.
+    sources:
+      - $package$
+      - pubspec.*
+      - .env
+      - assets/**
+      - lib/**
+      - test/**
+      - tool/**
+      - web/**

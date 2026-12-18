@@ -26,10 +26,13 @@ Utilisez **Flutter 3.50 ou plus récent** avec **Dart 3.14** au minimum. Depuis 
 ```sh
 cd app
 flutter pub get
+dart run build_runner build
 flutter run
 ```
 
 Au premier démarrage, choisissez une classe avec une connexion Internet. Une fois le téléchargement terminé, coupez la connexion et lancez une série. Vous devez pouvoir lire les figures et consulter le corrigé jusqu’à la dernière question.
+
+**Rapports d’erreurs.** Sans DSN, Sentry reste désactivé. Pour l’activer, copiez [`.env.example`](.env.example) dans `.env` et renseignez `SENTRY_DSN`. Relancez `dart run build_runner build` après avoir créé, modifié ou supprimé le fichier. Les compilations suivantes reprennent cette configuration sans option supplémentaire.
 
 > [!TIP]
 > Pour actualiser les exercices, ouvrez **Paramètres → Synchroniser maintenant**. L’adresse de l’API est définie par `kApiUrl` dans [`lib/constants.dart`](lib/constants.dart). Compiler les questions en local ne change pas cette adresse.
@@ -83,7 +86,7 @@ flutter test test/question_bank_test.dart
 
 ### Mettre à jour les fichiers Drift
 
-Les fichiers `database.g.dart` sont versionnés. Chaque domaine déclare ses tables et un accesseur, réunis dans `AppDatabase`. Après une modification des tables ou des requêtes Drift, régénérez-les avec `dart run build_runner build` et vérifiez leur diff avec celui des sources.
+Les fichiers `database.g.dart` sont versionnés. Chaque domaine déclare ses tables et un accesseur, réunis dans `AppDatabase`. Après une modification des tables ou des requêtes Drift, régénérez-les avec `dart run build_runner build`. Si la génération modifie la mise en forme, appliquez `dart format` aux fichiers générés avant de vérifier les différences.
 
 ## Préparer les visuels et la publication
 

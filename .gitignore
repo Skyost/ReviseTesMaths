@@ -35,6 +35,7 @@ idée.txt
 /app/build/
 /app/pubspec.lock
 /app/.env
+/app/lib/env.g.dart
 
 # Symbolication related
 app.*.symbols

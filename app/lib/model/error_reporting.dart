@@ -1,12 +1,13 @@
 import 'dart:developer' as developer;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:revise_tes_maths/env.dart';
 import 'package:revise_tes_maths/model/settings/enable_error_reporting.dart';
 import 'package:revise_tes_maths/utils/platform.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 /// A build without a public DSN has neither an SDK instance nor a switch.
-final errorReportingProvider = Provider((ref) => ErrorReporting(const String.fromEnvironment('SENTRY_DSN')));
+final errorReportingProvider = Provider((ref) => ErrorReporting(Env.sentryDsn));
 
 /// Wait for the saved choice without delaying the first frame.
 final errorReportingSettingsProvider = Provider<void>((ref) {

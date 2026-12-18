@@ -47,5 +47,6 @@ jobs:
           dart run bin/compile_questions.dart
           test -s ../website/public/api/v1/index.json
       - run: flutter pub get
+      - run: dart run build_runner build
       - run: flutter analyze --no-pub
       - run: flutter test --no-pub

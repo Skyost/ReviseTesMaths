@@ -5,6 +5,7 @@ Depuis la racine du dépôt, ces commandes génèrent les captures et les visuel
 ```sh
 cd app
 flutter pub get
+dart run build_runner build
 dart run tool/screenshots/screenshots.dart
 ```
 
