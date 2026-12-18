@@ -375,24 +375,28 @@ class _Sticker extends StatelessWidget {
       child: Container(
         width: 76,
         height: 76,
+        padding: const EdgeInsets.all(kSeparatorSize),
         decoration: ShapeDecoration(
           color: byGrade ? context.theme.colors.card : const Color(0xFFFFFFFF),
           shape: byGrade ? const CircleBorder() : const CircleBorder(side: BorderSide(color: AppPalette.ink, width: 2)),
           shadows: byGrade ? palette.shadow() : const [BoxShadow(color: AppPalette.ink, offset: Offset(3, 3))],
         ),
         alignment: Alignment.center,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '$count',
-              style: byGrade ? TextStyle(fontSize: 28, fontWeight: .w800, height: 1.1, color: color) : const TextStyle(fontFamily: kDisplayFontFamily, fontSize: 30, height: 1.1, color: AppPalette.ink),
-            ),
-            Text(
-              count == 1 ? 'chapitre' : 'chapitres',
-              style: context.theme.typography.body.xs.copyWith(fontSize: 11, fontWeight: FontWeight.w900, color: color, height: 1),
-            ),
-          ],
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '$count',
+                style: byGrade ? TextStyle(fontSize: 28, fontWeight: .w800, height: 1.1, color: color) : const TextStyle(fontFamily: kDisplayFontFamily, fontSize: 30, height: 1.1, color: AppPalette.ink),
+              ),
+              Text(
+                count == 1 ? 'chapitre' : 'chapitres',
+                style: context.theme.typography.body.xs.copyWith(fontSize: 11, fontWeight: FontWeight.w900, color: color, height: 1),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -426,18 +430,36 @@ class _CurrentGrade extends ConsumerWidget {
                 variant: .outline,
                 icon: FLucideIcons.book,
                 child: const Flexible(
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: kTinySpacing,
-                    children: [
-                      Text('Voir sur'),
-                      Text('mes-cours-de-maths.fr', textAlign: TextAlign.center),
-                    ],
-                  ),
+                  child: LayoutBuilder(builder: _courseLabel),
                 ),
               ),
             ),
           );
+  }
+
+  /// Uses the longest label that fits beside the book icon at the current text size.
+  static Widget _courseLabel(BuildContext context, BoxConstraints constraints) {
+    const fullLabel = 'Voir sur mes-cours-de-maths.fr';
+    final style = DefaultTextStyle.of(context).style.copyWith(
+      fontWeight: MediaQuery.boldTextOf(context) ? FontWeight.bold : null,
+      letterSpacing: MediaQuery.maybeLetterSpacingOverrideOf(context),
+      wordSpacing: MediaQuery.maybeWordSpacingOverrideOf(context),
+    );
+    for (final label in const [fullLabel, 'Voir en ligne']) {
+      double width = TextPainter.computeWidth(
+        text: TextSpan(text: label, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        locale: Localizations.localeOf(context),
+      );
+      if (width <= constraints.maxWidth) {
+        return Text(label, maxLines: 1, semanticsLabel: fullLabel);
+      }
+    }
+    return const FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text('Voir', maxLines: 1, semanticsLabel: fullLabel),
+    );
   }
 }
 

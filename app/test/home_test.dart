@@ -16,23 +16,24 @@ import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 
-/// Checks the chapter list on small screens and the initial navigation.
+/// Checks the home page layout and the initial navigation.
 void main() {
-  testWidgets('The title and both polynomial chapters remain readable with scores on a narrow phone', (tester) async {
-    tester.view.physicalSize = const Size(340, 1400);
+  const grade = Grade(id: 'premiere-stmg', name: 'Première STMG', short: '1ère STMG', chapters: ['/premiere-stmg/second', '/premiere-stmg/troisieme']);
+  final chapters = [
+    for (final degree in ['second', 'troisième'])
+      Chapter(
+        gradeId: grade.id,
+        id: degree,
+        name: 'Fonctions polynômiales du $degree degré',
+        iconCodePoint: 1,
+      ),
+  ];
+
+  Future<void> showGrade(WidgetTester tester, double width) async {
+    tester.view.physicalSize = Size(width, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    const grade = Grade(id: 'premiere-stmg', name: 'Première STMG', short: '1ère STMG', chapters: ['/premiere-stmg/second', '/premiere-stmg/troisieme']);
-    final chapters = [
-      for (final degree in ['second', 'troisième'])
-        Chapter(
-          gradeId: grade.id,
-          id: degree,
-          name: 'Fonctions polynômiales du $degree degré',
-          iconCodePoint: 1,
-        ),
-    ];
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -56,6 +57,29 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('The course link fits on one line and keeps its accessible name when resized', (tester) async {
+    const fullLabel = 'Voir sur mes-cours-de-maths.fr';
+    await showGrade(tester, 380);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final (width, scale, label) in [
+      (380.0, 1.0, 'Voir en ligne'),
+      (380.0, 1.6, 'Voir'),
+      (800.0, 1.0, fullLabel),
+    ]) {
+      tester.view.physicalSize = Size(width, 1400);
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      await tester.pumpAndSettle();
+      final text = tester.renderObject<RenderParagraph>(find.descendant(of: find.text(label), matching: find.byType(RichText)));
+      expect(text.maxLines, 1);
+      expect(text.didExceedMaxLines, isFalse);
+      expect(find.bySemanticsLabel(fullLabel), findsOneWidget);
+    }
+  });
+
+  testWidgets('The title and both polynomial chapters remain readable with scores on a narrow phone', (tester) async {
+    await showGrade(tester, 340);
     // The title shares its row with the two score badges.
     final header = tester.renderObject<RenderParagraph>(find.text('Révise tes maths !'));
     expect(header.didExceedMaxLines, isFalse);
