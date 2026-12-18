@@ -76,25 +76,32 @@ Future<void> compose(Shot shot, File source, File output) async {
 Future<void> createPlayAssets(Campaign campaign) async {
   ui.Image logo = await _read(File('tool/screenshots/assets/logo.png'));
   try {
-    final source = Rect.fromLTWH(0, 0, logo.width.toDouble(), logo.height.toDouble());
     await _write(campaign.file('store/icon.png'), 512, 512, (canvas) {
       canvas.drawColor(_paper, BlendMode.src);
-      canvas.drawImageRect(logo, source, const Rect.fromLTWH(0, 0, 512, 512), Paint());
+      canvas.drawImage(logo, Offset.zero, Paint());
     });
+  } finally {
+    logo.dispose();
+  }
+
+  // The banner already has its own diagonal and halftone dots.
+  ui.Image foreground = await _read(File('assets/icon/foreground.png'));
+  try {
+    final source = Rect.fromLTWH(0, 0, foreground.width.toDouble(), foreground.height.toDouble());
     await _write(campaign.file('store/feature_graphic.png'), 1024, 500, (canvas) {
       canvas.scale(1.024);
       _background(canvas, 500 / 1.024, false);
       canvas.save();
       canvas.translate(219, 244);
       canvas.rotate(-0.075);
-      canvas.drawImageRect(logo, source, const Rect.fromLTWH(-168, -168, 336, 336), Paint()..filterQuality = FilterQuality.high);
+      canvas.drawImageRect(foreground, source, const Rect.fromLTWH(-168, -168, 336, 336), Paint()..filterQuality = FilterQuality.high);
       canvas.restore();
       _headline(canvas, 'Révise', 'tes maths !', const Offset(677, 240), 126, 490, false);
       _star(canvas, const Offset(868, 90), 34);
       _star(canvas, const Offset(472, 382), 24);
     });
   } finally {
-    logo.dispose();
+    foreground.dispose();
   }
 }
 
