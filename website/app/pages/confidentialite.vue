@@ -5,8 +5,8 @@ import { site } from '~/site/meta'
 <template>
   <LegalPage
     title="Politique de confidentialité"
-    description="Quelles données restent sur ton appareil et quelles informations circulent quand tu visites le site ou télécharges une classe."
-    updated="2026-12-17"
+    description="Découvre quelles données restent sur ton appareil, à quoi servent les rapports d’erreurs et comment les désactiver."
+    updated="2026-12-18"
   >
     <h2>Qui s’occupe de tes données&#8239;?</h2>
     <p>
@@ -47,6 +47,23 @@ import { site } from '~/site/meta'
       L’appli consulte la liste des classes et télécharge les exercices de la classe choisie, avec les automatismes et le calcul mental, sur {{ site.url }}.
       L’adresse du fichier demandé indique donc le niveau scolaire. Une connexion est nécessaire pour le premier téléchargement et les mises à jour.
       Tu peux désactiver le rafraîchissement automatique et lancer la synchronisation toi-même.
+    </p>
+
+    <h2>En cas de bug dans l’appli</h2>
+    <p>
+      Si l’appli rencontre une erreur, elle peut envoyer un rapport technique à {{ site.author }} pour l’aider à repérer et à corriger le bug.
+      L’appli utilise Sentry pour transmettre ce rapport au serveur GlitchTip de l’auteur, sur <strong>glitch.skyost.eu</strong>.
+    </p>
+    <p>
+      Le rapport peut indiquer l’heure de l’erreur, la version de l’appli, le système de ton appareil,
+      le type d’erreur et les parties du code concernées. L’appli ne joint ni capture d’écran ni enregistrement de ta session.
+      Le serveur reçoit ton adresse IP lors de la connexion.
+    </p>
+    <p>
+      L’envoi est activé par défaut dans les versions qui proposent cette option.
+      Pour l’arrêter, ouvre les <strong>Paramètres</strong> de l’appli et désactive <strong>Rapports d’erreurs</strong>.
+      Ton choix prend effet immédiatement et reste enregistré sur cet appareil, même si tu restaures une sauvegarde.
+      Si l’option n’apparaît pas, ta version de l’appli n’envoie pas de rapport.
     </p>
 
     <h2>Quand tu visites le site</h2>
