@@ -5,7 +5,7 @@ import 'package:window_manager/window_manager.dart';
 
 /// The app has a single window, shared by every route.
 final desktopWindowProvider = FutureProvider<Window?>((ref) async {
-  // The Windows runner shows its window when Flutter renders the first frame.
+  // The Linux and Windows runners show their window on the first frame.
   await WidgetsBinding.instance.waitUntilFirstFrameRasterized;
   final manager = WindowManager.instance;
   final window = manager.getCurrent() ?? manager.getAll().singleOrNull;
