@@ -2,12 +2,13 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/widgets.dart' show Characters;
-import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/preferences.dart';
-import 'package:revise_tes_maths/model/settings/revision_reminders.dart';
-import 'package:revise_tes_maths/model/settings/theme.dart';
+import 'package:revise_tes_maths/model/scores/score.dart';
+import 'package:revise_tes_maths/model/settings/entry.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
+import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -139,66 +140,50 @@ class AppBackup {
   }
 
   static Map<String, Object> _readPreferences(SharedPreferencesWithCache preferences) => {
-    interfaceStyleKey: preferences.getString(interfaceStyleKey) ?? InterfaceStyle.notebook.name,
-    'theme': preferences.getString('theme') ?? 'system',
-    'enableScores': preferences.getBool('enableScores') ?? true,
-    'enableMemorizationChips': preferences.getBool('enableMemorizationChips') ?? true,
-    'autoRefreshCurrentGrade': preferences.getBool('autoRefreshCurrentGrade') ?? true,
-    'revisionReminderHour': preferences.getInt('revisionReminderHour') ?? 17,
-    'scores.claps': preferences.getJson('scores.claps') ?? {'value': 0},
-    'scores.flames': preferences.getJson('scores.flames') ?? {'value': 0, 'lastDate': null},
-    'stats': {'lastRevisionDate': preferences.getJson('stats')?['lastRevisionDate']},
+    for (Setting setting in kBackedUpSettings) setting.key: setting.toPreference(setting.read(preferences)),
+    ClapScore.key: preferences.getJson(ClapScore.key) ?? {Score.valueKey: 0},
+    FlameScore.key: preferences.getJson(FlameScore.key) ?? {Score.valueKey: 0, FlameScore.lastDateKey: null},
+    StatsNotifier.key: {Stats.lastRevisionDateKey: preferences.getJson(StatsNotifier.key)?[Stats.lastRevisionDateKey]},
   };
 
   static Map<String, Object> _validatePreferences(Map<String, dynamic> data) {
-    Map<String, dynamic> streak = data['scores.flames'];
-    Map<String, dynamic> score = data['scores.claps'];
-    Map<String, dynamic> stats = data['stats'];
-    int? lastDate = streak['lastDate'];
-    int? revision = stats['lastRevisionDate'];
-    int claps = score['value'];
-    int flames = streak['value'];
-    int hour = data['revisionReminderHour'];
-    String theme = data['theme'];
-    // Backups predating the style selector keep the installation's current style.
-    if (data.containsKey(interfaceStyleKey) && !InterfaceStyle.values.asNameMap().containsKey(data[interfaceStyleKey])) {
-      throw const FormatException('Style d’interface incorrect.');
+    Map<String, Object> settings = {};
+    for (Setting setting in kBackedUpSettings) {
+      // Backups predating the style selector keep the installation's current style.
+      if (setting == interfaceStyleSetting && !data.containsKey(setting.key)) {
+        continue;
+      }
+      Object? value = setting.fromPreference(data[setting.key]);
+      if (value == null) {
+        throw FormatException('Réglage incorrect (${setting.key}).');
+      }
+      settings[setting.key] = setting.toPreference(value);
     }
-    if (!ThemeMode.values.asNameMap().containsKey(theme) || !kRevisionReminderHours.contains(hour) || claps < 0 || flames < 0) {
-      throw const FormatException('Paramètres incorrects.');
+    Map<String, dynamic> score = data[ClapScore.key];
+    Map<String, dynamic> streak = data[FlameScore.key];
+    Map<String, dynamic> stats = data[StatsNotifier.key];
+    int claps = score[Score.valueKey];
+    int flames = streak[Score.valueKey];
+    int? lastDate = streak[FlameScore.lastDateKey];
+    int? revision = stats[Stats.lastRevisionDateKey];
+    if (claps < 0 || flames < 0) {
+      throw const FormatException('Scores incorrects.');
     }
     for (int date in [?lastDate, ?revision]) {
       DateTime.fromMillisecondsSinceEpoch(date);
     }
     return {
-      if (data.containsKey(interfaceStyleKey)) interfaceStyleKey: data[interfaceStyleKey] as String,
-      'theme': theme,
-      'enableScores': data['enableScores'] as bool,
-      'enableMemorizationChips': data['enableMemorizationChips'] as bool,
-      'autoRefreshCurrentGrade': data['autoRefreshCurrentGrade'] as bool,
-      'revisionReminderHour': hour,
-      'scores.claps': {'value': claps},
-      'scores.flames': {'value': flames, 'lastDate': lastDate},
-      'stats': {'lastRevisionDate': revision},
+      ...settings,
+      ClapScore.key: {Score.valueKey: claps},
+      FlameScore.key: {Score.valueKey: flames, FlameScore.lastDateKey: lastDate},
+      StatsNotifier.key: {Stats.lastRevisionDateKey: revision},
     };
   }
 
   /// Keep the synchronization date of the local question bank.
   static Future<void> _writePreferences(SharedPreferencesWithCache preferences, Map<String, Object> data) async {
-    for (final entry in data.entries) {
-      switch (entry.value) {
-        case bool value:
-          await preferences.setBool(entry.key, value);
-        case int value:
-          await preferences.setInt(entry.key, value);
-        case String value:
-          await preferences.setString(entry.key, value);
-        case Map<String, dynamic> value:
-          await preferences.setJson(entry.key, {
-            if (entry.key == 'stats') 'lastSynchronizationDate': preferences.getJson('stats')?['lastSynchronizationDate'],
-            ...value,
-          });
-      }
+    for (final MapEntry(:key, :value) in data.entries) {
+      await preferences.setValue(key, key == StatsNotifier.key ? {...?preferences.getJson(key), ...value as Map<String, dynamic>} : value);
     }
   }
 

@@ -13,16 +13,6 @@ extension RandomUtils on Random {
 
 /// Contains some useful color methods.
 extension ColorUtils on Color {
-  /// Returns a darker version of this color.
-  Color darken([double amount = .1]) {
-    assert(amount >= 0 && amount <= 1);
-
-    HSLColor hsl = HSLColor.fromColor(this);
-    HSLColor hslDark = hsl.withLightness((hsl.lightness - amount).clamp(0.0, 1.0));
-
-    return hslDark.toColor();
-  }
-
   /// Returns a lighter version of this color.
   Color lighten([double amount = .1]) {
     assert(amount >= 0 && amount <= 1);

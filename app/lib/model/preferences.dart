@@ -10,8 +10,8 @@ final sharedPreferencesProvider = FutureProvider<SharedPreferencesWithCache>(
   ),
 );
 
-/// Stores small documents as JSON.
-extension JsonPreferences on SharedPreferencesWithCache {
+/// Stores small documents as JSON, and values whose type is only known at runtime.
+extension PreferenceValues on SharedPreferencesWithCache {
   /// Reads the document saved under [key], if any.
   Map<String, dynamic>? getJson(String key) {
     String? value = getString(key);
@@ -20,4 +20,13 @@ extension JsonPreferences on SharedPreferencesWithCache {
 
   /// Saves the document [value] under [key].
   Future<void> setJson(String key, Map<String, dynamic> value) => setString(key, jsonEncode(value));
+
+  /// Saves a [value] under [key], according to its type.
+  Future<void> setValue(String key, Object value) => switch (value) {
+    bool value => setBool(key, value),
+    int value => setInt(key, value),
+    String value => setString(key, value),
+    Map<String, dynamic> value => setJson(key, value),
+    _ => throw ArgumentError.value(value, key, 'Unsupported preference type'),
+  };
 }

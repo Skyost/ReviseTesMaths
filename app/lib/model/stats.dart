@@ -7,6 +7,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Contains some stats about the app usage.
 class Stats extends Equatable {
+  /// The JSON key of the last synchronization date.
+  static const String lastSynchronizationDateKey = 'lastSynchronizationDate';
+
+  /// The JSON key of the last revision date.
+  static const String lastRevisionDateKey = 'lastRevisionDate';
+
   /// The last time a synchronization was done.
   final DateTime? lastSynchronizationDate;
 
@@ -22,8 +28,8 @@ class Stats extends Equatable {
   /// Creates a new stats instance from a JSON map.
   Stats.fromJson(Map<String, dynamic> json)
     : this(
-        lastSynchronizationDate: json['lastSynchronizationDate'] == null ? null : DateTime.fromMillisecondsSinceEpoch(json['lastSynchronizationDate']),
-        lastRevisionDate: json['lastRevisionDate'] == null ? null : DateTime.fromMillisecondsSinceEpoch(json['lastRevisionDate']),
+        lastSynchronizationDate: json[lastSynchronizationDateKey] == null ? null : DateTime.fromMillisecondsSinceEpoch(json[lastSynchronizationDateKey]),
+        lastRevisionDate: json[lastRevisionDateKey] == null ? null : DateTime.fromMillisecondsSinceEpoch(json[lastRevisionDateKey]),
       );
 
   /// Creates a new stats instance with the given values.
@@ -37,8 +43,8 @@ class Stats extends Equatable {
 
   /// Converts the stats instance to a JSON map.
   Map<String, dynamic> toJson() => {
-    'lastSynchronizationDate': lastSynchronizationDate?.millisecondsSinceEpoch,
-    'lastRevisionDate': lastRevisionDate?.millisecondsSinceEpoch,
+    lastSynchronizationDateKey: lastSynchronizationDate?.millisecondsSinceEpoch,
+    lastRevisionDateKey: lastRevisionDate?.millisecondsSinceEpoch,
   };
 
   @override
@@ -51,12 +57,12 @@ final statsProvider = AsyncNotifierProvider<StatsNotifier, Stats>(StatsNotifier.
 /// The stats notifier.
 class StatsNotifier extends AsyncNotifier<Stats> {
   /// The preferences key.
-  static const String _key = 'stats';
+  static const String key = 'stats';
 
   @override
   FutureOr<Stats> build() async {
     SharedPreferencesWithCache preferences = await ref.watch(sharedPreferencesProvider.future);
-    Map<String, dynamic>? json = preferences.getJson(_key);
+    Map<String, dynamic>? json = preferences.getJson(key);
     return json == null ? const Stats() : Stats.fromJson(json);
   }
 
@@ -70,6 +76,6 @@ class StatsNotifier extends AsyncNotifier<Stats> {
   Future<void> _save(Stats stats) async {
     state = AsyncData(stats);
     SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
-    await preferences.setJson(_key, stats.toJson());
+    await preferences.setJson(key, stats.toJson());
   }
 }

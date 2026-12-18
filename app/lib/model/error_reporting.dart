@@ -2,7 +2,7 @@ import 'dart:developer' as developer;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/env.dart';
-import 'package:revise_tes_maths/model/settings/enable_error_reporting.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/utils/platform.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 

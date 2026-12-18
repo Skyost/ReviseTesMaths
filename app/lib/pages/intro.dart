@@ -5,7 +5,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
-import 'package:revise_tes_maths/model/settings/show_intro.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';

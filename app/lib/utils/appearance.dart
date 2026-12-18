@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
-import 'package:revise_tes_maths/model/settings/theme.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/grade_colors.dart';
 

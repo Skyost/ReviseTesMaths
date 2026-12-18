@@ -13,10 +13,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/que
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
-import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
-import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
-import 'package:revise_tes_maths/model/settings/enable_scores.dart';
-import 'package:revise_tes_maths/model/settings/show_intro.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/pages/home.dart';

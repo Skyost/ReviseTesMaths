@@ -15,14 +15,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// The yellow of the main actions and of the highlights.
   static const Color sun = Color(0xFFFFDA47);
 
-  /// The coral of the logo.
-  static const Color coral = Color(0xFFFF5947);
-
   /// The aqua of the halftone dots.
   static const Color aqua = Color(0xFF62DCD0);
-
-  /// The lilac of the secondary accents.
-  static const Color lilac = Color(0xFFC3B4FC);
 
   /// Whether the palette is used on a dark background.
   final bool dark;

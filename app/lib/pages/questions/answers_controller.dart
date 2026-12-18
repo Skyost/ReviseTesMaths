@@ -21,28 +21,9 @@ class AnswersController extends ChangeNotifier {
   /// Returns the answers.
   List<Answer> get answers => List.of(_answers);
 
-  /// Adds an answer to the list.
-  void addAnswer(Answer answer) {
-    _answers.add(answer);
-    notifyListeners();
-  }
-
   /// Verifies and adds an answer to the list.
-  void verifyAndAddAnswer(Answer answer, QuestionContext questionContext) => addAnswer(
-    answer.copyWith(
-      isCorrect: questionContext.verify(answer.object),
-    ),
-  );
-
-  /// Removes an answer from the list.
-  void removeAnswer(Answer answer) {
-    _answers.remove(answer);
-    notifyListeners();
-  }
-
-  /// Clears the answers.
-  void clearAnswers() {
-    _answers.clear();
+  void verifyAndAddAnswer(Answer answer, QuestionContext questionContext) {
+    _answers.add(answer.copyWith(isCorrect: questionContext.verify(answer.object)));
     notifyListeners();
   }
 

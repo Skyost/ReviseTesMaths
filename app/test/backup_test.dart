@@ -84,6 +84,9 @@ void main() {
       (data) => data['preferences']['theme'] = 'green',
       (data) => data['preferences']['interfaceStyle'] = 'unrecognized',
       (data) => data['preferences']['scores.flames'] = null,
+      (data) => data['preferences']['scores.claps'] = {'value': -1},
+      (data) => data['preferences']['revisionReminderHour'] = 3,
+      (data) => data['preferences'].remove('enableScores'),
       (data) => data['revisions'].add(data['revisions'].first),
     ]) {
       final data = jsonDecode(utf8.decode(bytes));

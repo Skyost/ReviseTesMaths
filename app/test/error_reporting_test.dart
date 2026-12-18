@@ -11,7 +11,7 @@ import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/error_reporting.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/preferences.dart';
-import 'package:revise_tes_maths/model/settings/enable_error_reporting.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';

@@ -8,8 +8,8 @@ class ClapScore extends Score<ClapScoreData> {
   /// The emoji.
   static const String emoji = '👏';
 
-  /// The value JSON key.
-  static const String _valueKey = 'value';
+  /// The preferences key.
+  static const String key = 'scores.claps';
 
   @override
   FutureOr<ClapScoreData> build() async {
@@ -19,7 +19,7 @@ class ClapScore extends Score<ClapScoreData> {
     }
     Map<String, dynamic> data = await _readData();
     return ClapScoreData(
-      value: data[_valueKey] ?? 0,
+      value: data[Score.valueKey] ?? 0,
       gradeId: grade.id,
     );
   }
@@ -31,11 +31,11 @@ class ClapScore extends Score<ClapScoreData> {
       return;
     }
     int value = data.value + goodAnswersCount;
-    await _save(ClapScoreData(value: value, gradeId: data.gradeId), {_valueKey: value});
+    await _save(ClapScoreData(value: value, gradeId: data.gradeId), {Score.valueKey: value});
   }
 
   @override
-  String get _name => 'claps';
+  String get _key => key;
 }
 
 /// Allows to know the current [gradeId] for claps.

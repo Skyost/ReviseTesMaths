@@ -39,6 +39,25 @@ Future<T?> showAppDialog<T>({
   ),
 );
 
+/// Shows a message with a single button to close it.
+Future<void> showMessageDialog({
+  required BuildContext context,
+  required Widget title,
+  required Widget body,
+}) => showAppDialog<void>(
+  context: context,
+  title: title,
+  body: body,
+  actions: [
+    Builder(
+      builder: (context) => FButton(
+        onPress: () => Navigator.pop(context),
+        child: const Text('Fermer'),
+      ),
+    ),
+  ],
+);
+
 /// Asks the user to confirm an action. Returns `true` only if confirmed.
 Future<bool> showConfirmationDialog({
   required BuildContext context,
