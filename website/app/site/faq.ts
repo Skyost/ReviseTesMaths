@@ -37,8 +37,8 @@ export function faq(grades: string): FaqEntry[] {
       answer: ['À la fin de chaque série, tu peux relire chaque correction. Les applaudissements comptent tes bonnes réponses et les flammes indiquent combien de jours de suite tu as révisé. Tu peux masquer ces scores dans les paramètres.']
     },
     {
-      question: 'À quoi servent les pastilles de couleur ?',
-      answer: ['Une pastille verte indique que ta dernière révision est encore récente. Dès qu’une pastille devient rouge, la révision du jour apparaît sur l’accueil et regroupe les chapitres à revoir. Plus tu as eu de bonnes réponses, plus l’appli attend avant de te proposer de revoir ce chapitre. Active les rappels de révision dans les paramètres pour recevoir une notification à l’heure de ton choix.']
+      question: 'Comment savoir quels chapitres réviser ?',
+      answer: ['Une coche indique que tu as révisé un chapitre récemment. Quand il est temps de le retravailler, la mention « À revoir » remplace la coche. Sur l’accueil, la révision du jour regroupe ces chapitres dans une seule série. Plus tu réussis, plus les révisions s’espacent. Tu peux aussi activer un rappel à l’heure de ton choix dans les paramètres.']
     },
     {
       question: 'Qui a créé l’appli ?',

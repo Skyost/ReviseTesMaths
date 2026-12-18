@@ -6,7 +6,7 @@ Une série à ton rythme
 Choisis ton chapitre, le nombre de questions et le type d’exercice. Alterne questions de cours et problèmes, complète des tableaux, lis des graphiques et utilise le clavier mathématique pour écrire des fractions, des puissances et des racines carrées. Dans de nombreux exercices, les nombres changent quand tu recommences.
 
 Une correction pour comprendre
-À la fin de chaque série, compare ta réponse à la solution et reprends le raisonnement étape par étape. Les pastilles de couleur te montrent quand revoir un chapitre. La révision du jour réunit dans une même série les chapitres dont la pastille est rouge.
+À la fin de chaque série, compare tes réponses au corrigé et reprends le raisonnement étape par étape. Tes résultats déterminent quand retravailler chaque chapitre. Sur l’accueil, la révision du jour regroupe les chapitres marqués « À revoir » dans une seule série.
 
 Du calcul mental et des automatismes
 Choisis tes opérations et la taille des nombres. Ajoute des décimaux, essaie les nombres négatifs ou lance le chronomètre. Entraîne-toi aussi sur les automatismes de la sixième à la terminale, quel que soit ton niveau habituel.
