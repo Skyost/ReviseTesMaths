@@ -73,13 +73,10 @@ class _BackupActionsState extends ConsumerState<BackupActions> {
     }
     setState(() => busy = false);
     if (message != null) {
-      await showAppDialog<void>(
+      await showMessageDialog(
         context: context,
         title: Text(success ? 'Mes données' : 'Opération impossible'),
         body: Text(message),
-        actions: [
-          FButton(onPress: () => Navigator.pop(context), child: const Text('Fermer')),
-        ],
       );
     }
   }

@@ -5,7 +5,7 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
-import 'package:revise_tes_maths/pages/questions/page.dart';
+import 'package:revise_tes_maths/pages/questions/series.dart';
 import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/chapter_list.dart';

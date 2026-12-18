@@ -5,7 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
-import 'package:revise_tes_maths/model/settings/revision_reminders.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/utils/platform.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:timezone/timezone.dart' as tz;

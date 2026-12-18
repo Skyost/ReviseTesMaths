@@ -9,11 +9,11 @@ class FlameScore extends Score<FlameScoreData> {
   /// The emoji.
   static const String emoji = '🔥';
 
-  /// The value JSON key.
-  static const String _valueKey = 'value';
+  /// The preferences key.
+  static const String key = 'scores.flames';
 
   /// The last date JSON key.
-  static const String _lastDateKey = 'lastDate';
+  static const String lastDateKey = 'lastDate';
 
   @override
   FutureOr<FlameScoreData> build() async {
@@ -24,12 +24,12 @@ class FlameScore extends Score<FlameScoreData> {
     ref.onDispose(midnight.cancel);
 
     Map<String, dynamic> data = await _readData();
-    int? lastDateMillis = data[_lastDateKey];
+    int? lastDateMillis = data[lastDateKey];
     DateTime? lastDate = lastDateMillis == null ? null : DateTime.fromMillisecondsSinceEpoch(lastDateMillis);
     bool kept = lastDate != null && !lastDate.isBefore(today.yesterday());
     return FlameScoreData(
       lastDate: lastDate,
-      value: kept ? data[_valueKey] ?? 0 : 0,
+      value: kept ? data[Score.valueKey] ?? 0 : 0,
     );
   }
 
@@ -44,14 +44,14 @@ class FlameScore extends Score<FlameScoreData> {
     await _save(
       FlameScoreData(value: value, lastDate: today),
       {
-        _valueKey: value,
-        _lastDateKey: today.millisecondsSinceEpoch,
+        Score.valueKey: value,
+        lastDateKey: today.millisecondsSinceEpoch,
       },
     );
   }
 
   @override
-  String get _name => 'flames';
+  String get _key => key;
 }
 
 /// Allows to know the [lastDate] for flames.

@@ -6,13 +6,8 @@ import 'package:revise_tes_maths/model/error_reporting.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/reminders/revision_reminders.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
-import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
-import 'package:revise_tes_maths/model/settings/enable_error_reporting.dart';
-import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
-import 'package:revise_tes_maths/model/settings/enable_scores.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/model/settings/entry.dart';
-import 'package:revise_tes_maths/model/settings/revision_reminders.dart';
-import 'package:revise_tes_maths/model/settings/theme.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/backup.dart';
@@ -83,7 +78,7 @@ class SettingsPage extends ConsumerWidget {
       Align(
         alignment: Alignment.centerRight,
         child: GestureDetector(
-          onTap: () => showAppDialog<void>(
+          onTap: () => showMessageDialog(
             context: context,
             title: const Text('Pastilles de mémorisation'),
             body: const Text.rich(
@@ -129,12 +124,6 @@ class SettingsPage extends ConsumerWidget {
                 ],
               ),
             ),
-            actions: [
-              FButton(
-                onPress: () => Navigator.pop(context),
-                child: const Text('Fermer'),
-              ),
-            ],
           ),
           child: const HintText(
             'À quoi ça sert ?',
@@ -247,16 +236,10 @@ class _RevisionRemindersTile extends ConsumerWidget {
   Future<void> changeValue(BuildContext context, WidgetRef ref, bool value) async {
     if (value && !await ref.read(revisionRemindersProvider).requestPermission()) {
       if (context.mounted) {
-        await showAppDialog<void>(
+        await showMessageDialog(
           context: context,
           title: const Text('Notifications bloquées'),
           body: const Text('Pour recevoir les rappels, autorise les notifications de Révise tes maths dans les réglages de ton appareil.'),
-          actions: [
-            FButton(
-              onPress: () => Navigator.pop(context),
-              child: const Text('Fermer'),
-            ),
-          ],
         );
       }
       return;
@@ -308,15 +291,12 @@ class _AppearanceTile<T extends Enum> extends ConsumerWidget {
   const _AppearanceTile({required this.provider, required this.title, required this.options, required this.label, required this.icon});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final selected = ref.watch(provider).value;
-    return SelectMenuTile<T>(
-      title: Text(title),
-      options: options,
-      label: label,
-      optionIcon: icon,
-      value: selected == null ? null : {selected},
-      onChange: (selection) => ref.read(provider.notifier).changeValue(selection.single),
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => SelectMenuTile<T>(
+    title: Text(title),
+    options: options,
+    label: label,
+    icon: icon,
+    value: ref.watch(provider).value,
+    onChange: (value) => ref.read(provider.notifier).changeValue(value),
+  );
 }

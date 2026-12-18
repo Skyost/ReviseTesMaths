@@ -1,21 +1,15 @@
-import 'dart:async';
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/model/score_tier.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/stats.dart';
-import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/questions/answers_controller.dart';
 import 'package:revise_tes_maths/pages/questions/end.dart';
 import 'package:revise_tes_maths/pages/questions/question_display.dart';
-import 'package:revise_tes_maths/pages/questions/settings.dart';
-import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/chronometer.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
@@ -34,8 +28,8 @@ class QuestionsPage extends ConsumerStatefulWidget {
   /// Whether this is an editor preview that should leave progress unchanged.
   final bool preview;
 
-  /// The route to go back to once the series is over.
-  final String returnRouteName;
+  /// The route to go back to once the series is over, or `null` for the first page of the app.
+  final String? returnRouteName;
 
   /// Creates a new questions page.
   const QuestionsPage({
@@ -43,7 +37,7 @@ class QuestionsPage extends ConsumerStatefulWidget {
     required this.questions,
     this.enableCounter = false,
     this.preview = false,
-    this.returnRouteName = HomePage.routeName,
+    this.returnRouteName,
   });
 
   /// Opens a series of [questions].
@@ -52,7 +46,7 @@ class QuestionsPage extends ConsumerStatefulWidget {
     required List<QuestionContext> questions,
     bool enableCounter = false,
     bool preview = false,
-    String returnRouteName = HomePage.routeName,
+    String? returnRouteName,
   }) => Navigator.pushNamed(
     context,
     routeName,
@@ -66,88 +60,6 @@ class QuestionsPage extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _QuestionsPageState();
-}
-
-/// Keeps the page usable after a failed read or an incompatible exercise.
-mixin SeriesLoader<T extends StatefulWidget> on State<T> {
-  /// Whether a series is being loaded or configured.
-  bool isLoading = false;
-
-  /// Runs one request at a time, including the initial database read.
-  Future<void> loadSeries(Future<void> Function() load) async {
-    if (isLoading) {
-      return;
-    }
-    setState(() => isLoading = true);
-    try {
-      await load();
-    } catch (error, stackTrace) {
-      printException(error, stackTrace);
-      if (mounted) {
-        await showAppDialog<void>(
-          context: context,
-          title: const Text('Série indisponible'),
-          body: const Text('Impossible de préparer cette série. Réessaie après avoir synchronisé les questions dans les paramètres.'),
-          actions: [
-            FButton(
-              onPress: () => Navigator.pop(context),
-              child: const Text('Fermer'),
-            ),
-          ],
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => isLoading = false);
-      }
-    }
-  }
-}
-
-/// Asks for the settings of a series, then generates and opens it.
-/// Students come back to [returnRouteName] once it is over.
-/// Returns whether the series was started.
-Future<bool> startSeries<T extends QuestionListSettings>(
-  BuildContext context, {
-  required T settings,
-  required int maxQuestionCount,
-  required FutureOr<List<QuestionContext>> Function(T settings) generate,
-  String returnRouteName = HomePage.routeName,
-}) async {
-  T? selected = await QuestionListSettingsSheet.configure<T>(
-    context,
-    settings: settings,
-    maxQuestionCount: maxQuestionCount,
-  );
-  if (selected == null || !context.mounted) {
-    return false;
-  }
-  return startConfiguredSeries(context, settings: selected, generate: generate, returnRouteName: returnRouteName);
-}
-
-/// Opens a series once its settings have been confirmed, either inline or in a sheet.
-Future<bool> startConfiguredSeries<T extends QuestionListSettings>(
-  BuildContext context, {
-  required T settings,
-  required FutureOr<List<QuestionContext>> Function(T settings) generate,
-  String returnRouteName = HomePage.routeName,
-}) async {
-  List<QuestionContext> questions = await generate(settings);
-  if (!context.mounted) {
-    return false;
-  }
-  if (questions.isEmpty) {
-    throw const FormatException('Aucune question disponible.');
-  }
-  unawaited(
-    QuestionsPage.push(
-      context,
-      questions: questions,
-      enableCounter: settings.chronometer,
-      returnRouteName: returnRouteName,
-    ),
-  );
-  return true;
 }
 
 /// The questions page state.
@@ -190,7 +102,10 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
         key: const ValueKey('question-end'),
         questions: widget.questions,
         answers: answers,
-        onDone: () => Navigator.popUntil(context, ModalRoute.withName(widget.returnRouteName)),
+        onDone: () => Navigator.popUntil(
+          context,
+          (route) => widget.returnRouteName == null ? route.isFirst : route.settings.name == widget.returnRouteName,
+        ),
         duration: chronometer?.value,
       );
     }

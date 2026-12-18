@@ -11,10 +11,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
-import 'package:revise_tes_maths/model/settings/auto_refresh_current_grade.dart';
-import 'package:revise_tes_maths/model/settings/enable_memorization_chips.dart';
-import 'package:revise_tes_maths/model/settings/enable_scores.dart';
-import 'package:revise_tes_maths/model/settings/show_intro.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/about.dart';
 import 'package:revise_tes_maths/pages/categories.dart';
@@ -22,14 +19,15 @@ import 'package:revise_tes_maths/pages/custom_questions/decks.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
+import 'package:revise_tes_maths/pages/questions/series.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
-import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/chapter_list.dart';
+import 'package:revise_tes_maths/widgets/daily_revision_card.dart';
 import 'package:revise_tes_maths/widgets/grade.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/link_button.dart';
@@ -122,7 +120,7 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
         ],
       ),
       if (due.isNotEmpty)
-        _DailyRevisionCard(
+        DailyRevisionCard(
           due: due,
           onPress: isLoading ? null : () => startDailyRevision(due),
         ),
@@ -240,16 +238,10 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
     if (mounted) {
       bool success = await ref.read(currentGradeProvider.notifier).refreshGrade();
       if (mounted && !automatic && !success) {
-        await showAppDialog<void>(
+        await showMessageDialog(
           context: context,
           title: const Text('Synchronisation impossible'),
           body: const Text('Tu peux continuer à réviser avec les questions déjà téléchargées.'),
-          actions: [
-            FButton(
-              onPress: () => Navigator.pop(context),
-              child: const Text('Fermer'),
-            ),
-          ],
         );
       }
     }
@@ -289,116 +281,6 @@ class _Header extends ConsumerWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// Invites the student to revise the chapters that are due.
-class _DailyRevisionCard extends StatelessWidget {
-  /// The chapters to revise.
-  final List<Chapter> due;
-
-  /// Starts the daily revision, or `null` while a series is loading.
-  final VoidCallback? onPress;
-
-  /// Creates a new daily revision card instance.
-  const _DailyRevisionCard({
-    required this.due,
-    required this.onPress,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    AppPalette palette = context.palette;
-    final byGrade = palette.byGrade;
-    final text = context.theme.typography.body.sm.copyWith(color: palette.onAction, fontWeight: .w700);
-    final button = FButton(
-      variant: .outline,
-      size: .sm,
-      mainAxisSize: .min,
-      suffix: const Icon(FLucideIcons.arrowRight),
-      onPress: onPress,
-      child: const Flexible(child: Text("C'est parti !")),
-    );
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        color: byGrade ? null : palette.action,
-        gradient: byGrade ? LinearGradient(colors: [palette.action, palette.action, Color.lerp(palette.action, const Color(0xFFFFFFFF), 0.26)!], stops: const [0, 0.58, 1]) : null,
-        shape: RoundedRectangleBorder(
-          side: byGrade ? BorderSide.none : const BorderSide(color: AppPalette.ink, width: 2),
-          borderRadius: BorderRadius.circular(kLargeRadius),
-        ),
-        shadows: palette.shadow(),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 14, 16),
-        child: Row(
-          spacing: kSeparatorSize,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Révision du jour',
-                    style: byGrade ? text.copyWith(fontSize: 22, fontWeight: .w800, letterSpacing: -0.8, height: 1.3) : const TextStyle(fontFamily: kDisplayFontFamily, fontSize: 22, height: 1.25, color: AppPalette.ink),
-                  ),
-                  Text(due.length == 1 ? due.single.name : 'Une série sur les chapitres à revoir.', style: text, maxLines: 3),
-                  const SizedBox(height: kSeparatorSize * 1.5),
-                  byGrade ? button : FTheme(data: appThemes.light, child: button),
-                ],
-              ),
-            ),
-            _Sticker(count: due.length),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A round sticker showing how many chapters are due.
-class _Sticker extends StatelessWidget {
-  /// The number of chapters.
-  final int count;
-
-  /// Creates a new sticker instance.
-  const _Sticker({required this.count});
-
-  @override
-  Widget build(BuildContext context) {
-    AppPalette palette = context.palette;
-    final byGrade = palette.byGrade;
-    final color = byGrade ? context.theme.colors.primary : AppPalette.ink;
-    return Transform.rotate(
-      angle: byGrade ? 0 : 0.1,
-      child: Container(
-        width: 76,
-        height: 76,
-        padding: const EdgeInsets.all(kSeparatorSize),
-        decoration: ShapeDecoration(
-          color: byGrade ? context.theme.colors.card : const Color(0xFFFFFFFF),
-          shape: byGrade ? const CircleBorder() : const CircleBorder(side: BorderSide(color: AppPalette.ink, width: 2)),
-          shadows: byGrade ? palette.shadow() : const [BoxShadow(color: AppPalette.ink, offset: Offset(3, 3))],
-        ),
-        alignment: Alignment.center,
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '$count',
-                style: byGrade ? TextStyle(fontSize: 28, fontWeight: .w800, height: 1.1, color: color) : const TextStyle(fontFamily: kDisplayFontFamily, fontSize: 30, height: 1.1, color: AppPalette.ink),
-              ),
-              Text(
-                count == 1 ? 'chapitre' : 'chapitres',
-                style: context.theme.typography.body.xs.copyWith(fontSize: 11, fontWeight: FontWeight.w900, color: color, height: 1),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

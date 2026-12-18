@@ -4,7 +4,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/preferences.dart';
-import 'package:revise_tes_maths/model/settings/theme.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/appearance.dart';
@@ -83,7 +83,7 @@ void main() {
 
     await select('Couleurs de la classe');
     expect(palette().gradeColor, AppPalette.sun);
-    expect(preferences.getString(interfaceStyleKey), 'grade');
+    expect(preferences.getString(interfaceStyleSetting.key), 'grade');
     for (final label in ['6ème', '3ème', '1ère STMG']) {
       current = _grade(label);
       container.invalidate(currentGradeProvider);
@@ -96,7 +96,7 @@ void main() {
     expect(palette().byGrade, isTrue);
     await select('Cahier');
     expect(palette().byGrade, isFalse);
-    expect(preferences.getString(interfaceStyleKey), 'notebook');
+    expect(preferences.getString(interfaceStyleSetting.key), 'notebook');
     expect(preferences.getString('theme'), isNull);
     await tester.tap(find.text("Thème de l'application"));
     await tester.pumpAndSettle();
@@ -104,6 +104,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(preferences.getString('theme'), 'light');
     expect(palette().dark, isFalse);
-    expect(preferences.getString(interfaceStyleKey), 'notebook');
+    expect(preferences.getString(interfaceStyleSetting.key), 'notebook');
   });
 }

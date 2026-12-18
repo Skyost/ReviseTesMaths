@@ -9,7 +9,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/pages/custom_questions/decks.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor.dart';
 import 'package:revise_tes_maths/pages/custom_questions/question_type.dart';
-import 'package:revise_tes_maths/pages/questions/page.dart';
+import 'package:revise_tes_maths/pages/questions/series.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/backup.dart';

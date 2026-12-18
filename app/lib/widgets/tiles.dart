@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
-import 'package:revise_tes_maths/constants.dart';
 
 /// A tile that opens another screen or starts a series, with a chevron on its end.
 class NavigationTile extends StatelessWidget with FTileMixin {
@@ -81,12 +80,8 @@ class SwitchTile extends StatelessWidget with FTileMixin {
   );
 }
 
-/// A tile that opens a menu of options, such as the theme or the operations of mental calculation.
-/// Its subtitle lists the selected options, or shows their icons when several can be selected.
+/// A tile that opens a menu to choose one option, such as the theme.
 class SelectMenuTile<T> extends StatelessWidget with FTileMixin {
-  /// The leading icon. Defaults to the icon of the first selected option.
-  final IconData? icon;
-
   /// The title.
   final Widget title;
 
@@ -96,76 +91,50 @@ class SelectMenuTile<T> extends StatelessWidget with FTileMixin {
   /// The label of an option.
   final String Function(T option) label;
 
-  /// The icon of an option, if any.
-  final IconData Function(T option)? optionIcon;
+  /// The icon of an option.
+  final IconData Function(T option) icon;
 
-  /// The selected options, or `null` while they are loading.
-  final Set<T>? value;
+  /// The selected option, or `null` while it is loading.
+  final T? value;
 
-  /// Whether several options can be selected. At least one option stays selected.
-  final bool multiple;
-
-  /// Triggered when the selection changes.
-  final ValueChanged<Set<T>> onChange;
+  /// Triggered when another option is selected.
+  final ValueChanged<T> onChange;
 
   /// Creates a new select menu tile instance.
   const SelectMenuTile({
     super.key,
-    this.icon,
     required this.title,
     required this.options,
     required this.label,
-    this.optionIcon,
+    required this.icon,
     required this.value,
-    this.multiple = false,
     required this.onChange,
   });
 
   @override
   Widget build(BuildContext context) {
-    List<T> selected = [
-      for (T option in options)
-        if (value?.contains(option) == true) option,
-    ];
-    IconData? prefix = icon ?? (selected.isEmpty ? null : optionIcon?.call(selected.first));
+    T? value = this.value;
     return FSelectMenuTile<T>(
       enabled: value != null,
-      autoHide: !multiple,
-      prefix: prefix == null ? null : Icon(prefix),
+      autoHide: true,
+      prefix: value == null ? null : Icon(icon(value)),
       title: title,
-      subtitle: multiple && optionIcon != null
-          ? Padding(
-              padding: const EdgeInsets.only(top: kSeparatorSize),
-              child: Wrap(
-                spacing: kSeparatorSize * 2,
-                runSpacing: kSeparatorSize,
-                children: [
-                  for (T option in selected)
-                    Icon(
-                      optionIcon!(option),
-                      size: context.theme.typography.body.sm.fontSize,
-                      semanticLabel: label(option),
-                    ),
-                ],
-              ),
-            )
-          : Text(selected.map(label).join(', ')),
+      subtitle: Text(value == null ? '' : label(value)),
       suffix: const Icon(FLucideIcons.chevronDown),
       selectControl: .lifted(
-        value: value ?? {},
+        value: {?value},
         onChange: (selection) {
-          // A lifted Forui menu adds the tapped option to the current set.
-          // In single-choice mode keep only the new option, regardless of order.
-          final next = multiple ? selection : selection.difference(value ?? {});
+          // A lifted Forui menu adds the tapped option to the current set. Keep only the new one.
+          final next = selection.difference({?value});
           if (next.isNotEmpty) {
-            onChange(next);
+            onChange(next.single);
           }
         },
       ),
       menu: [
         for (T option in options)
           FSelectTile<T>.suffix(
-            prefix: optionIcon == null ? null : Icon(optionIcon!(option)),
+            prefix: Icon(icon(option)),
             title: Text(label(option)),
             value: option,
           ),
