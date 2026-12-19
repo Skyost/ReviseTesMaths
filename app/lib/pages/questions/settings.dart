@@ -7,7 +7,7 @@ import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
-import 'package:revise_tes_maths/pages/questions/series_panel.dart';
+import 'package:revise_tes_maths/widgets/app_sheet.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/link_button.dart';
 import 'package:revise_tes_maths/widgets/sheet_title.dart';
@@ -41,7 +41,7 @@ class QuestionListSettingsSheet extends StatefulWidget {
     required T settings,
     required int maxQuestionCount,
   }) {
-    return showSeriesPanel<T>(
+    return showAppSheet<T>(
       context,
       sheetHeight: settings.sheetHeight,
       builder: (controller) => QuestionListSettingsSheet(scrollController: controller, maxQuestionCount: maxQuestionCount, settings: settings),
@@ -57,7 +57,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
   @override
   Widget build(BuildContext context) {
     final empty = widget.maxQuestionCount == 0;
-    return SeriesPanel(
+    return AppSheet(
       controller: widget.scrollController,
       title: empty ? 'Pas de questions disponibles' : 'Paramètres de la série',
       action: empty ? null : StartSeriesButton(onPress: () => Navigator.pop(context, settings)),

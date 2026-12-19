@@ -15,20 +15,17 @@ class SheetTitle extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: kSeparatorSize),
-    child: Text(
-      text,
-      style: context.palette.byGrade
-          ? context.theme.typography.display.xl.copyWith(fontWeight: .w800)
-          : TextStyle(
-              fontFamily: kDisplayFontFamily,
-              fontSize: 28,
-              height: 1.3,
-              letterSpacing: 0.5,
-              color: context.theme.colors.foreground,
-            ),
-    ),
+  Widget build(BuildContext context) => Text(
+    text,
+    style: context.palette.byGrade
+        ? context.theme.typography.display.xl.copyWith(fontWeight: .w800)
+        : TextStyle(
+            fontFamily: kDisplayFontFamily,
+            fontSize: 28,
+            height: 1.3,
+            letterSpacing: 0.5,
+            color: context.theme.colors.foreground,
+          ),
   );
 }
 
