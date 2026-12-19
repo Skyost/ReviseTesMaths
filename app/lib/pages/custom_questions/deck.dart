@@ -65,25 +65,20 @@ class CustomDeckPage extends ConsumerWidget {
         context: context,
         value: ref.watch(customQuestionListProvider(deckId)),
         builder: (context, questions) => [
-          Wrap(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: kSeparatorSize,
-            runSpacing: kSeparatorSize,
-            alignment: WrapAlignment.center,
             children: [
-              IntrinsicWidth(
-                child: FButton(
-                  prefix: const Icon(FLucideIcons.play),
-                  onPress: questions.isEmpty ? null : () => train(context, questions),
-                  child: const Text('S\'entraîner'),
-                ),
+              FButton(
+                prefix: const Icon(FLucideIcons.play),
+                onPress: questions.isEmpty ? null : () => train(context, questions),
+                child: const Text('S\'entraîner'),
               ),
-              IntrinsicWidth(
-                child: FButton(
-                  variant: .outline,
-                  prefix: const Icon(FLucideIcons.plus),
-                  onPress: () => CustomQuestionEditorPage.push(context, deckId: deckId),
-                  child: const Text('Ajouter une question'),
-                ),
+              FButton(
+                variant: .outline,
+                prefix: const Icon(FLucideIcons.plus),
+                onPress: () => CustomQuestionEditorPage.push(context, deckId: deckId),
+                child: const Text('Ajouter une question'),
               ),
               BackupActions(deckId: deckId),
             ],

@@ -50,8 +50,8 @@ mixin TypedAnswerContext on QuestionContext<String> {
   bool verify(String userAnswer) {
     ExactNumber? target = ExactNumber.tryParse(expectedAnswer, decimalOnly: decimalOnly);
     if (target == null) {
-      // Text answers still use the spelling given by the author.
-      return !decimalOnly && userAnswer.trim() == expectedAnswer.trim();
+      // Phone keyboards often capitalize the first letter. The rest of the spelling is the one given by the author.
+      return !decimalOnly && userAnswer.trim().toLowerCase() == expectedAnswer.trim().toLowerCase();
     }
     return target == ExactNumber.tryParse(userAnswer, decimalOnly: decimalOnly);
   }
@@ -301,10 +301,7 @@ class OrderQuestionContext extends ChapterQuestionContext<List<int>> {
   OrderQuestionContext._(OrderQuestion question, QuestionRenderer render) : this._items(question, render, [for (String item in question.items) render(item)]);
 
   /// Shuffles the [expectedItems], so that they are not already in order.
-  OrderQuestionContext._items(OrderQuestion super.question, super.render, this.expectedItems)
-    : parsedItems = _shuffle(expectedItems),
-      separator = question.separator == null ? null : render(question.separator!),
-      super._();
+  OrderQuestionContext._items(OrderQuestion super.question, super.render, this.expectedItems) : parsedItems = _shuffle(expectedItems), separator = question.separator == null ? null : render(question.separator!), super._();
 
   /// Returns the [items] in another order.
   static List<String> _shuffle(List<String> items) {

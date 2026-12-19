@@ -14,6 +14,9 @@ class MathFieldController extends ChangeNotifier {
   /// Opens a group that the next closing parenthesis ends.
   static const Set<String> _openers = {'(', '√(', '^('};
 
+  /// Ends an operand, such as a digit or a closing parenthesis.
+  static final RegExp _operandEnd = RegExp(r'^[\w),.²³]$');
+
   /// The tokens of the text.
   final List<String> _tokens;
 
@@ -35,7 +38,7 @@ class MathFieldController extends ChangeNotifier {
   bool get isAtEnd => _caret == _tokens.length;
 
   /// Whether the token before the caret ends an operand, such as a digit or a closing parenthesis.
-  bool get _followsOperand => _caret > 0 && RegExp(r'^[\w),.²³]$').hasMatch(_tokens[_caret - 1]);
+  bool get _followsOperand => _caret > 0 && _operandEnd.hasMatch(_tokens[_caret - 1]);
 
   /// Writes the field in TeX, with a caret of the given [caretColor] when the field is focused.
   String toTex({Color? caretColor}) {
@@ -67,16 +70,106 @@ class MathFieldController extends ChangeNotifier {
   /// Inserts a fraction. The previous operand becomes its numerator, otherwise the numerator is empty.
   void insertFraction() => _followsOperand ? insert(['/', '(', ')'], caretOffset: 2) : insert(['(', ')', '/', '(', ')'], caretOffset: 1);
 
-  /// Removes the token before the caret, and the closing parenthesis of a group left empty.
+  /// Removes the token before the caret. Fractions, exponents and square roots have parentheses that the
+  /// student does not see: they are skipped from the right, and removed with the structure from the left.
   void backspace() {
     if (_caret == 0) {
       return;
     }
-    String removed = _tokens.removeAt(--_caret);
-    if (_openers.contains(removed) && _caret < _tokens.length && _tokens[_caret] == ')') {
-      _tokens.removeAt(_caret);
+    int? opener = _openerOf(_caret - 1);
+    if (opener != null && _isStructure(opener)) {
+      _caret--;
+      backspace();
+      return;
+    }
+    int removed = --_caret;
+    int? closer = _closerOf(removed);
+    if (closer == null) {
+      _tokens.removeAt(removed);
+    } else if (_isStructure(removed)) {
+      _removeStructure(removed, closer);
+    } else {
+      // Parentheses typed by the student are removed one at a time, unless they are empty.
+      if (closer == removed + 1) {
+        _tokens.removeAt(closer);
+      }
+      _tokens.removeAt(removed);
     }
     notifyListeners();
+  }
+
+  /// Removes the structure between [opener] and [closer], but keeps its content.
+  void _removeStructure(int opener, int closer) {
+    if (opener > 0 && _tokens[opener] == '(' && _tokens[opener - 1] == '/') {
+      // From the denominator, also remove the bar and the parentheses of the numerator.
+      int? numerator = _openerOf(opener - 2);
+      _tokens.removeAt(closer);
+      _tokens.removeRange(opener - 1, opener + 1);
+      _caret--;
+      if (numerator != null && _isStart(numerator)) {
+        _tokens
+          ..removeAt(opener - 2)
+          ..removeAt(numerator);
+        _caret -= 2;
+      }
+      return;
+    }
+    if (_tokens[opener] == '(') {
+      // From the numerator, also remove the bar and the parentheses of the denominator.
+      int? end = _closerOf(closer + 2);
+      if (end != null) {
+        _tokens
+          ..removeAt(end)
+          ..removeAt(closer + 2);
+      }
+      _tokens.removeAt(closer + 1);
+    }
+    _tokens
+      ..removeAt(closer)
+      ..removeAt(opener);
+  }
+
+  /// Whether the parentheses opened at [index] are displayed as an exponent, a square root or a part of a fraction.
+  bool _isStructure(int index) {
+    if (_tokens[index] != '(') {
+      return true;
+    }
+    if (index > 0 && _tokens[index - 1] == '/') {
+      return true;
+    }
+    int? closer = _closerOf(index);
+    return closer != null && closer + 1 < _tokens.length && _tokens[closer + 1] == '/' && _isStart(index);
+  }
+
+  /// Whether the group opened at [index] is a whole numerator, and not the last factor of a product.
+  bool _isStart(int index) => _tokens[index] == '(' && (index == 0 || !_operandEnd.hasMatch(_tokens[index - 1]));
+
+  /// Returns the index of the parenthesis closing the group opened at [index], if any.
+  int? _closerOf(int index) {
+    if (index >= _tokens.length || !_openers.contains(_tokens[index])) {
+      return null;
+    }
+    int depth = 0;
+    for (int i = index; i < _tokens.length; i++) {
+      depth += _openers.contains(_tokens[i]) ? 1 : (_tokens[i] == ')' ? -1 : 0);
+      if (depth == 0) {
+        return i;
+      }
+    }
+    return null;
+  }
+
+  /// Returns the index of the token opening the group closed at [index], if any.
+  int? _openerOf(int index) {
+    if (index < 0 || _tokens[index] != ')') {
+      return null;
+    }
+    for (int i = index - 1; i >= 0; i--) {
+      if (_closerOf(i) == index) {
+        return i;
+      }
+    }
+    return null;
   }
 
   /// Adds or removes the minus sign in front of the field, wherever the caret is.

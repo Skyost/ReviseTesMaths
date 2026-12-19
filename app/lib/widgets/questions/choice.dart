@@ -154,12 +154,16 @@ class _ChoiceLetter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.theme.colors;
+    final textStyle = context.theme.typography.body.sm;
     return Container(
-      padding: const EdgeInsets.all(9),
+      // A square, so that the choices stay aligned whatever the width of the letter.
+      width: MediaQuery.textScalerOf(context).scale(textStyle.fontSize ?? 14) + 18,
+      padding: const EdgeInsets.symmetric(vertical: 9),
+      alignment: Alignment.center,
       decoration: BoxDecoration(color: selected ? context.palette.action : colors.muted, borderRadius: BorderRadius.circular(kSmallRadius)),
       child: Text(
         String.fromCharCode(65 + index),
-        style: context.theme.typography.body.sm.copyWith(
+        style: textStyle.copyWith(
           color: selected ? context.palette.onAction : colors.mutedForeground,
           fontWeight: .w800,
           height: 1,

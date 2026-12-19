@@ -60,6 +60,12 @@ void main() {
     expect(tex('2x'), '2x');
     expect(tex('(x+1)/(2)'), r'\frac{x+1}{2}');
     expect(tex('3$kCaret x'), '3|x');
+    expect(tex('1${kCaret}1'), '1|1');
+    expect(tex('${kCaret}11'), '|11');
+    expect(tex('11$kCaret'), '11|');
+    expect(tex('1$kCaret,5'), '1|{,}5');
+    expect(tex('1,${kCaret}5'), '1{,}|5');
+    expect(tex('3/(1${kCaret}2)'), r'\frac{3}{1|2}');
     expect(tex(''), r'\square');
     expect(Expression.tryParseDraft('3++)'), isNull);
   });

@@ -40,7 +40,8 @@ class _ReviseTesMathsApp extends ConsumerWidget {
     return MaterialApp(
       title: 'Révise tes maths !',
       localizationsDelegates: FLocalizations.localizationsDelegates,
-      supportedLocales: FLocalizations.supportedLocales,
+      // The whole app is in French, including the labels read by screen readers.
+      supportedLocales: const [Locale('fr')],
       theme: theme.toApproximateMaterialTheme(),
       builder: (context, child) => FTheme(
         data: theme,

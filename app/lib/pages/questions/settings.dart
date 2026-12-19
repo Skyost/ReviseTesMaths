@@ -283,6 +283,8 @@ class QuestionCountTile extends StatelessWidget {
                     initial: FSliderValue(max: (initial.clamp(1, max) - 1) / (max - 1)),
                     onChange: (value) => onChange?.call(countFromOffset(value.max)),
                   ),
+                  semanticFormatterCallback: (value) => countFromOffset(value.max).toString(),
+                  semanticValueFormatterCallback: (value) => countFromOffset(value).toString(),
                   tooltipBuilder: (_, value) => Text(countFromOffset(value).toString()),
                   marks: [
                     for (int count = 1; count <= max; count++)

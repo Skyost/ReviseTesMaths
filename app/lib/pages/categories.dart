@@ -65,7 +65,7 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
               NavigationTile(
                 prefix: Icon(item.icon),
                 title: Text(item.title),
-                subtitle: Text(item.description, maxLines: 3),
+                subtitle: Text(item.description, maxLines: 10),
                 onPress: isLoading ? null : () => onPicked(item),
               ),
           ],
