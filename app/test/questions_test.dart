@@ -275,6 +275,24 @@ void main() {
     expect(punctuation, containsAll(['(', ')', '.', ',', '?']));
   });
 
+  testWidgets('The minus sign of an interval is not a subtraction', (tester) async {
+    double width(String tex) => tester.getSize(find.byWidgetPredicate((widget) => widget is QuestionTextWidget && widget.text == tex)).width;
+    const french = r'$]-3;1[$';
+    const closed = r'$[-3;1]$';
+    await tester.pumpWidget(
+      _app(
+        const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            QuestionTextWidget(text: french),
+            QuestionTextWidget(text: closed),
+          ],
+        ),
+      ),
+    );
+    expect(width(french), closeTo(width(closed), 0.5));
+  });
+
   testWidgets('A standalone comparison sign renders as math', (tester) async {
     await tester.pumpWidget(_app(const QuestionTextWidget(text: r'$<$')));
     expect(find.byType(Math), findsWidgets);

@@ -3,6 +3,16 @@ import 'package:revise_tes_maths_questions/question.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Gaps at the edge of a formula leave no delimiter in the text', () {
+    List<String> texts(String cell) => [
+      for (final FieldSegment segment in FieldsQuestion.split(cell))
+        if (segment.answer == null) segment.text else '?',
+    ];
+    expect(texts(r'$[[-3]]$ et $[[1]]$'), ['?', ' et ', '?']);
+    expect(texts(r'Maximum : $[[3]]$, atteint en $x = [[1]]$'), ['Maximum : ', '?', r', atteint en $x = $', '?']);
+    expect(texts(r'$I([[3]];[[-1]])$'), [r'$I($', '?', r'$;$', '?', r'$)$']);
+  });
+
   bool accepts(
     String expected,
     String answer, [

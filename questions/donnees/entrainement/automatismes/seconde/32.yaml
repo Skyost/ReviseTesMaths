@@ -6,6 +6,6 @@ variables:
   b: 'randint(2, 9)'
 conditions:
   - 'gcd(n * b, a) == 1'
-text: 'Calculer $\frac{ {{n}} }{ \frac{ {{a}} }{ {{b}} } }$. Donner le résultat sous forme de fraction irréductible.'
+text: 'Calculer $\frac{\quad {{n}} \quad}{ \dfrac{ {{a}} }{ {{b}} } }$. Donner le résultat sous forme de fraction irréductible.'
 answer: '{{n * b}}/{{a}}'
 explanation: 'Diviser par $\frac{ {{a}} }{ {{b}} }$ revient à multiplier par $\frac{ {{b}} }{ {{a}} }$ : ${{n}} \times \frac{ {{b}} }{ {{a}} } = \frac{ {{n * b}} }{ {{a}} }$.'
