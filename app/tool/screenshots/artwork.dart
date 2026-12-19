@@ -54,7 +54,7 @@ Future<void> compose(Shot shot, File source, File output) async {
   final Device device = shot.device;
   final ui.Image screen = await _read(source);
   try {
-    if (screen.width != (device.width * device.ratio).round() || screen.height != (device.height * device.ratio).round()) {
+    if (screen.width != device.pixelWidth || screen.height != device.pixelHeight) {
       throw FormatException('Dimensions inattendues pour ${source.path}. Régénère cette capture.');
     }
     await _write(output, device.posterWidth, device.posterHeight, (canvas) {
@@ -210,7 +210,7 @@ void _star(Canvas canvas, Offset center, double radius) {
 /// Draws a bezel, a status bar and the gesture indicator outside the raw image.
 void _device(Canvas canvas, Shot shot, ui.Image screen, double height) {
   final Device device = shot.device;
-  final double width = device.width.toDouble();
+  final double width = device.width;
   final double top = device.apple && !device.isTablet ? 48 : 28;
   final double bottom = device.isTablet ? 18 : 24;
   final double bezel = device.isTablet ? 17 : 10;
@@ -238,7 +238,7 @@ void _device(Canvas canvas, Shot shot, ui.Image screen, double height) {
   canvas.clipRRect(inner);
   canvas.drawRRect(inner, Paint()..color = dark ? const Color(0xff09090b) : const Color(0xffffffff));
   final Rect source = Rect.fromLTWH(0, 0, screen.width.toDouble(), screen.height.toDouble());
-  canvas.drawImageRect(screen, source, Rect.fromLTWH(0, top, width, device.height.toDouble()), Paint()..filterQuality = FilterQuality.high);
+  canvas.drawImageRect(screen, source, Rect.fromLTWH(0, top, width, device.height), Paint()..filterQuality = FilterQuality.high);
   _status(canvas, device, top, fg);
   canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(width / 2, total - 9), width: width * 0.32, height: 4), const Radius.circular(4)), Paint()..color = fg);
   canvas.restore();
@@ -246,7 +246,7 @@ void _device(Canvas canvas, Shot shot, ui.Image screen, double height) {
 
 /// The status bar is drawn only in the store artwork.
 void _status(Canvas canvas, Device device, double height, Color foreground) {
-  final double width = device.width.toDouble();
+  final double width = device.width;
   final double y = height * 0.56;
   final Paint paint = Paint()..color = foreground;
   final TextPainter clock = TextPainter(
