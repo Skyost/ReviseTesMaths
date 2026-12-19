@@ -137,7 +137,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls, ['start']);
     final tile = find.text('Rapports d’erreurs');
-    await tester.ensureVisible(tile);
+    await tester.scrollUntilVisible(tile, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     await tester.tap(tile);
     await tester.pumpAndSettle();
     expect(calls, ['start', 'stop']);

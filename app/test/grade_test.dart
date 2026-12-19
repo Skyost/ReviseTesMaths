@@ -280,8 +280,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Synchroniser maintenant'));
-    await tester.tap(find.text('Synchroniser maintenant'));
+    final tile = find.text('Synchroniser maintenant');
+    await tester.scrollUntilVisible(tile, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(tile);
     await tester.pump();
     notifier._pending.complete(true);
     await tester.pumpAndSettle();
