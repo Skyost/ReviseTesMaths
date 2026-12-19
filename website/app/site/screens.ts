@@ -17,13 +17,13 @@ export const screens = [
         title: 'Un niveau à la fois',
         text: 'Choisis ta classe pour télécharger tous ses chapitres.',
         x: 83,
-        y: 23
+        y: 20
       },
       {
         title: 'Même hors ligne',
         text: 'Une fois les questions téléchargées, tu peux réviser sans connexion.',
         x: 91,
-        y: 73
+        y: 66.5
       }
     ]
   },
@@ -36,14 +36,14 @@ export const screens = [
       {
         title: 'Garde la flamme !',
         text: 'Elle indique combien de jours de suite tu as révisé.',
-        x: 67,
+        x: 70,
         y: 6.2
       },
       {
         title: 'Ta révision du jour',
         text: 'Retrouve les chapitres « À revoir » dans une seule série.',
         x: 94,
-        y: 75
+        y: 66
       }
     ]
   },
@@ -51,18 +51,18 @@ export const screens = [
     image: '/images/screenshots/figure.webp',
     title: 'Les questions',
     icon: 'lucide:list-checks',
-    alt: 'Question de lecture graphique sur le nombre d’antécédents de 0 par une fonction représentée dans un repère.',
+    alt: 'Lecture graphique du nombre d’antécédents de 0 avec le clavier mathématique ouvert.',
     notes: [
       {
         title: 'Un graphique à lire',
         text: 'Touche la loupe pour agrandir la figure.',
-        x: 89,
-        y: 30
+        x: 81,
+        y: 19
       },
       {
         title: 'À toi de jouer !',
-        text: 'Repère les points de la courbe situés sur l’axe des abscisses.',
-        x: 90,
+        text: 'Compte les intersections avec l’axe des abscisses, puis saisis ta réponse.',
+        x: 95,
         y: 66
       }
     ]
@@ -103,7 +103,7 @@ export const screens = [
         title: 'Gare au facteur 2 !',
         text: 'Le double produit vaut 2 × 3x × 4 = 24x, et non 12x.',
         x: 94,
-        y: 71
+        y: 65
       }
     ]
   },
@@ -116,14 +116,14 @@ export const screens = [
       {
         title: 'À toi de choisir',
         text: 'Règle le nombre de questions et les opérations à travailler.',
-        x: 93,
-        y: 26
+        x: 89,
+        y: 21
       },
       {
         title: 'Un défi de plus ?',
         text: 'Active les calculs enchaînés pour combiner plusieurs opérations.',
-        x: 93,
-        y: 69
+        x: 96,
+        y: 73
       }
     ]
   }
