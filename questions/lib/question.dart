@@ -525,8 +525,10 @@ class FieldsQuestion extends ChapterQuestion {
   static List<FieldSegment> split(String cell) {
     final List<FieldSegment> segments = [];
     void addText(String text) {
-      if (text.trim().isNotEmpty && text != r'$$') {
-        segments.add((text: text, answer: null));
+      // A gap at the start or at the end of a formula leaves empty delimiters.
+      final String content = text.replaceAll(r'$$', '');
+      if (content.trim().isNotEmpty) {
+        segments.add((text: content, answer: null));
       }
     }
 

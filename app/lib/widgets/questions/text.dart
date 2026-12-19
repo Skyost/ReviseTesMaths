@@ -46,7 +46,7 @@ class QuestionTextWidget extends StatelessWidget {
       final formula = Padding(
         padding: const EdgeInsets.symmetric(vertical: 1),
         child: Math.tex(
-          tex,
+          _orientBrackets(tex),
           displayMode: true,
           block: false,
           wrap: true,
@@ -71,23 +71,28 @@ class QuestionTextWidget extends StatelessWidget {
       final Widget math = buildFormula(formula[1]!);
       return textAlign == TextAlign.center ? Center(widthFactor: 1, heightFactor: 1, child: math) : math;
     }
-    final String markdown = text.replaceAllMapped(RegExp(r'(\()?\$([^$]*)\$(\)?(?:[.,]| [?:;])?)'), (match) {
-      // Keep isolated operators from being read as Markdown punctuation.
-      String tex = match[2]!;
-      if (const {'=', '+', '<', '>', '-'}.contains(tex)) {
-        tex = '\\mathord{$tex}';
-      }
-      // Flutter can wrap immediately before or after an inline widget, even
-      // inside parentheses or before a full stop. Keep these marks on the same
-      // line as the formula.
-      if (match[1] != null) {
-        tex = '\\text{(}$tex';
-      }
-      if (match[3]!.isNotEmpty) {
-        tex += '\\text{${match[3]}}';
-      }
-      return '\$$tex\$';
-    });
+    final String markdown = text.splitMapJoin(
+      RegExp(r'(\()?\$([^$]*)\$(\)?(?:[.,]| [?:;])?)'),
+      onMatch: (match) {
+        // Keep isolated operators from being read as Markdown punctuation.
+        String tex = match[2]!;
+        if (const {'=', '+', '<', '>', '-'}.contains(tex)) {
+          tex = '\\mathord{$tex}';
+        }
+        // Flutter can wrap immediately before or after an inline widget, even
+        // inside parentheses or before a full stop. Keep these marks on the same
+        // line as the formula.
+        if (match[1] != null) {
+          tex = '\\text{(}$tex';
+        }
+        if (match[3]!.isNotEmpty) {
+          tex += '\\text{${match[3]}}';
+        }
+        return '\$$tex\$';
+      },
+      // French punctuation never starts a line.
+      onNonMatch: (plain) => plain.replaceAll(RegExp(r' (?=[?!:;»](\s|$))'), '\u00A0'),
+    );
     // Tiles default to single-line titles. Keep the text legible even when
     // a choice spans multiple lines or contains inline formulas.
     final content = DefaultTextStyle(
@@ -114,4 +119,10 @@ class QuestionTextWidget extends StatelessWidget {
     // A short prompt does not fill the width, so the text alignment alone would leave it on the left.
     return _prompt ? Center(heightFactor: 1, child: content) : content;
   }
+
+  /// Spaces French intervals such as `]-3;1[` properly. TeX takes `]` for a closing bracket,
+  /// and would read the minus sign that follows as a subtraction.
+  static String _orientBrackets(String tex) => tex
+      .replaceAllMapped(RegExp(r'(^|=|\\in|\\cup|\\cap)((?:\s|\\ )*)\]'), (match) => '${match[1]}${match[2]}\\mathopen{]}')
+      .replaceAllMapped(RegExp(r'\[(?=(?:\s|\\ )*\\c[ua]p)'), (match) => r'\mathclose{[}');
 }
