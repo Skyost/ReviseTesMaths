@@ -1,4 +1,3 @@
-import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
@@ -63,7 +62,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
               runSpacing: 6,
               children: [
                 for (FieldSegment segment in cell)
-                  if (segment.answer == null) QuestionTextWidget(text: segment.text, textAlign: TextAlign.center, tableCell: widget.questionContext.question.isTable) else buildGap(context, gap++),
+                  if (segment.answer == null) QuestionTextWidget(text: segment.text, textAlign: TextAlign.center) else buildGap(context, gap++),
               ],
             ),
         ],
@@ -151,15 +150,10 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
       spacing: 2,
       children: [
         field,
-        Math.tex(
+        MathInputFormula(
           Expression.parse(widget.questionContext.expectedAnswers[index]).toTex(),
-          mathStyle: MathStyle.text,
-          textScaleFactor: 1,
-          options: MathOptions(
-            sizeUnderTextStyle: MathSize.large,
-            color: context.palette.right,
-            fontSize: context.theme.typography.body.sm.fontSize,
-          ),
+          style: context.theme.typography.body.sm.copyWith(color: context.palette.right),
+          compact: true,
         ),
       ],
     );

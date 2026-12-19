@@ -14,6 +14,7 @@ import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:val_latex_flutter/val_latex_flutter.dart';
 
 import 'campaign.dart';
 import 'demo.dart';
@@ -28,6 +29,8 @@ Future<void> loadFonts() async {
     }
     await loader.load();
   }
+  // Register the math glyphs before the first capture so the fonts never change mid-frame.
+  await Future.wait([MathPainter.preloadFont(MathFont.latinModern), MathPainter.preloadFont(MathFont.stixTwo)]);
   // SVG axis labels explicitly request the system sans-serif font.
   FontLoader sans = FontLoader('sans-serif');
   sans.addFont(rootBundle.load('packages/forui/assets/fonts/inter/Inter.ttf'));

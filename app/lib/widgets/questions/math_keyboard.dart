@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths_questions/expression.dart';
+import 'package:val_latex_flutter/val_latex_flutter.dart';
 
 /// The text of a math field and its caret, edited with the [MathKeyboard].
 /// Square roots and exponents open a group, so that the arrows can leave it.
@@ -196,6 +196,35 @@ class MathFieldController extends ChangeNotifier {
   }
 }
 
+/// A single-line formula for the keyboard, answer fields and their corrections.
+class MathInputFormula extends StatelessWidget {
+  /// The formula in TeX.
+  final String tex;
+
+  /// The size and color of the formula.
+  final TextStyle style;
+
+  /// Uses smaller fractions in a line of text or a table cell.
+  final bool compact;
+
+  /// The raw input to show if the formula cannot be rendered while typing.
+  final String? fallback;
+
+  const MathInputFormula(this.tex, {super.key, required this.style, this.compact = false, this.fallback});
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.withNoTextScaling(
+    child: Math.tex(
+      tex,
+      displayMode: !compact,
+      block: false,
+      textStyle: style.apply(fontSizeFactor: 1.2),
+      speechLanguage: .french,
+      onError: fallback == null ? null : (_, _) => Text(fallback!, style: style),
+    ),
+  );
+}
+
 /// Displays a math field, rendered as a formula with its caret.
 class MathField extends StatelessWidget {
   /// The field controller.
@@ -239,19 +268,15 @@ class MathField extends StatelessWidget {
             )
           : FittedBox(
               fit: BoxFit.scaleDown,
-              child: Math.tex(
+              child: MathInputFormula(
                 controller.toTex(caretColor: focused ? colors.primary : null),
-                mathStyle: compact ? MathStyle.text : MathStyle.display,
-                textScaleFactor: 1,
-                options: MathOptions(
-                  sizeUnderTextStyle: MathSize.large,
-                  color: color ?? colors.foreground,
-                  fontSize: context.theme.typography.body.lg.fontSize,
-                ),
-                onErrorFallback: (_) => Text(controller.text),
+                style: context.theme.typography.body.lg.copyWith(color: color ?? colors.foreground),
+                compact: compact,
+                fallback: controller.text,
               ),
             );
       return Semantics(
+        excludeSemantics: true,
         textField: true,
         focused: focused,
         label: hint,
@@ -415,13 +440,9 @@ class _MathKeyboardState extends State<MathKeyboard> {
     final byGrade = context.palette.byGrade;
     final compact = byGrade && MediaQuery.sizeOf(context).height < 640;
     final operatorColor = byGrade ? context.theme.colors.primary : context.theme.colors.foreground;
-    Widget formula(String tex) => Math.tex(
+    Widget formula(String tex) => MathInputFormula(
       tex,
-      options: MathOptions(
-        sizeUnderTextStyle: MathSize.large,
-        color: operatorColor,
-        fontSize: context.theme.typography.body.lg.fontSize,
-      ),
+      style: context.theme.typography.body.lg.copyWith(color: operatorColor),
     );
     Widget text(String label, {bool digit = false}) => Text(
       label,
