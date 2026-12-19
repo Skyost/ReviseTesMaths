@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Je pense à un nombre. Je lui ajoute $5$, je multiplie le résultat par $3$ et je trouve le double du nombre de départ. À quel nombre ai-je pensé ?
-answer: '-15'
-explanation: 'On note $x$ le nombre cherché. Alors : $3(x + 5) = 2x$, soit $3x + 15 = 2x$. Donc $3x - 2x = -15$, c''est-à-dire $x = -15$. On a donc pensé à $-15$.'
+variables:
+  a: 'randint(2, 12)'
+text: 'Je pense à un nombre. Je lui ajoute ${{a}}$, je multiplie le résultat par $3$ et je trouve le double du nombre de départ. À quel nombre ai-je pensé ?'
+answer: '-{{3 * a}}'
+explanation: 'On note $x$ le nombre cherché. Alors : $3(x + {{a}}) = 2x$, soit $3x + {{3 * a}} = 2x$. Donc $3x - 2x = -{{3 * a}}$, c''est-à-dire $x = -{{3 * a}}$. On a donc pensé à $-{{3 * a}}$.'

@@ -1,10 +1,12 @@
 category: quick
 type: choice
-text: Simplifier $((-3)^2)^4$.
+variables:
+  a: 'randint(2, 8)'
+text: 'Simplifier $((-{{a}})^2)^4$.'
 choices:
-  - $(-3)^8$
-  - $(-3)^6$
-  - $-3^8$
+  - '$(-{{a}})^8$'
+  - '$(-{{a}})^6$'
+  - '$-{{a}}^8$'
 answers:
   - 1
-explanation: 'Pour élever une puissance à une puissance, on multiplie les exposants : $((-3)^2)^4 = (-3)^{2 \times 4} = (-3)^8$.'
+explanation: 'Pour élever une puissance à une puissance, on multiplie les exposants : $((-{{a}})^2)^4 = (-{{a}})^{2 \times 4} = (-{{a}})^8$.'

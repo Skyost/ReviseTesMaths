@@ -1,5 +1,7 @@
 category: normal
 type: input
+variables:
+  a: 'randint(2, 16)'
 text: |-
   Une boutique expédie chaque jour de $1$ à $3$ colis. On note $X$ le nombre de colis expédiés.
 
@@ -7,6 +9,6 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | $\mathord{P(X = x_i)}$ | 0,2 | 0,5 | 0,3 |
 
-  Chaque envoi coûte $6$ €. Quel est le coût moyen journalier des envois en euros selon ce modèle ?
-answer: 12,6
-explanation: 'On a $E(X) = 1 \times 0{,}2 + 2 \times 0{,}5 + 3 \times 0{,}3 = 2{,}1$. Le coût moyen vaut donc $6 \times 2{,}1 = 12{,}6$ €.'
+  Chaque envoi coûte ${{a}}$ €. Quel est le coût moyen journalier des envois en euros selon ce modèle ?
+answer: '{{2.1 * a}}'
+explanation: 'On a $E(X) = 1 \times 0{,}2 + 2 \times 0{,}5 + 3 \times 0{,}3 = 2{,}1$. Le coût moyen vaut donc ${{a}} \times 2{,}1 = {{2.1 * a}}$ €.'

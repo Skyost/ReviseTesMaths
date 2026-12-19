@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Sur $100$ lancers, on a obtenu $47$ fois face. Combien de fois a-t-on obtenu pile ?
-answer: '53'
-explanation: 'Les lancers qui n''ont pas donné face ont donné pile : $100 - 47 = 53$. On a donc obtenu $53$ fois pile.'
+variables:
+  a: 'randint(36, 65)'
+text: 'Sur $100$ lancers, on a obtenu ${{a}}$ fois face. Combien de fois a-t-on obtenu pile ?'
+answer: '{{100 - a}}'
+explanation: 'Les lancers qui n''ont pas donné face ont donné pile : $100 - {{a}} = {{100 - a}}$. On a donc obtenu ${{100 - a}}$ fois pile.'

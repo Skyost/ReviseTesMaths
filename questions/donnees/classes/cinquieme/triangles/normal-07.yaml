@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: $ABC$ est isocèle en $A$. La hauteur issue de $A$ coupe $[BC]$ en $H$. On a $BH = 3{,}5$ cm et $AB = 6$ cm. Calculer le périmètre de $ABC$ en cm.
-answer: '19'
-explanation: 'Dans un triangle isocèle en $A$, la hauteur issue de $A$ est aussi une médiane : $H$ est le milieu de $[BC]$. Donc $BC = 2 \times 3{,}5 = 7$ cm, et le périmètre vaut $6 + 6 + 7 = 19$ cm.'
+variables:
+  a: 'randint(2, 5) + 0.5'
+  b: 'randint(6, 11)'
+text: '$ABC$ est isocèle en $A$. La hauteur issue de $A$ coupe $[BC]$ en $H$. On a $BH = {{a}}$ cm et $AB = {{b}}$ cm. Calculer le périmètre de $ABC$ en cm.'
+answer: '{{2 * b + 2 * a}}'
+explanation: 'Dans un triangle isocèle en $A$, la hauteur issue de $A$ est aussi une médiane : $H$ est le milieu de $[BC]$. Donc $BC = 2 \times {{a}} = {{2 * a}}$ cm, et le périmètre vaut ${{b}} + {{b}} + {{2 * a}} = {{2 * b + 2 * a}}$ cm.'

@@ -1,5 +1,8 @@
 category: quick
 type: expression
-text: 'Simplifier le plus possible la fraction $\frac{24}{42}$. Donner le résultat sous forme irréductible.'
-answer: '4/7'
-explanation: 'Le plus grand diviseur commun à $24$ et $42$ est $6$ : $\frac{24}{42} = \frac{24 \div 6}{42 \div 6} = \frac{4}{7}$.'
+variables:
+  a: 'randint(2, 12)'
+  b: 'randint(2, 6)'
+text: 'Simplifier le plus possible la fraction $\frac{ {{a * b}} }{ {{7 * a}} }$. Donner le résultat sous forme irréductible.'
+answer: '{{b}}/7'
+explanation: 'Le plus grand diviseur commun à ${{a * b}}$ et ${{7 * a}}$ est ${{a}}$ : $\frac{ {{a * b}} }{ {{7 * a}} } = \frac{ {{a * b}} \div {{a}} }{ {{7 * a}} \div {{a}} } = \frac{ {{b}} }{7}$.'

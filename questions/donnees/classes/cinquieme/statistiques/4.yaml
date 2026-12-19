@@ -1,10 +1,14 @@
 category: quick
 type: input
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(3, 12)'
+  c: 'randint(3, 10)'
 text: |-
   Donner l'effectif total de cette série.
 
   | Note | 8 | 10 | 12 |
   | :---: | :---: | :---: | :---: |
-  | Effectif | 3 | 7 | 5 |
-answer: '15'
-explanation: 'On additionne les nombres de la ligne « Effectif » : $3 + 7 + 5 = 15$. L''effectif total vaut donc $15$.'
+  | Effectif | {{a}} | {{b}} | {{c}} |
+answer: '{{a + b + c}}'
+explanation: 'On additionne les nombres de la ligne « Effectif » : ${{a}} + {{b}} + {{c}} = {{a + b + c}}$. L''effectif total vaut donc ${{a + b + c}}$.'

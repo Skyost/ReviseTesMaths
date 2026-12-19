@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un rectangle a pour dimensions $(x+3)$ cm et $(x-3)$ cm avec $x>3$. Son aire vaut $55$ cm². Déterminer $x$.
-answer: '8'
-explanation: 'On a $(x + 3)(x - 3) = 55$, soit $x^2 - 9 = 55$, donc $x^2 = 64$. Les solutions sont $8$ et $-8$. Or, $x > 3$ : donc $x = 8$.'
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(7, 13)'
+text: 'Un rectangle a pour dimensions $(x+{{a}})$ cm et $(x-{{a}})$ cm avec $x>{{a}}$. Son aire vaut ${{b * b - a * a}}$ cm². Déterminer $x$.'
+answer: '{{b}}'
+explanation: 'On a $(x + {{a}})(x - {{a}}) = {{b * b - a * a}}$, soit $x^2 - {{a * a}} = {{b * b - a * a}}$, donc $x^2 = {{b * b}}$. Les solutions sont ${{b}}$ et $-{{b}}$. Or, $x > {{a}}$ : donc $x = {{b}}$.'

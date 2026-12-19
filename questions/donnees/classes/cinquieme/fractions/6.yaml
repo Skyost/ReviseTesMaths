@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Compléter l'égalité $\frac{18}{24} = \frac{3}{\dots}$.
-answer: '4'
-explanation: 'Pour passer de $18$ à $3$, on divise par $6$. On divise donc aussi le dénominateur par $6$ : $24 \div 6 = 4$.'
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(4, 9)'
+text: 'Compléter l''égalité $\frac{ {{3 * a}} }{ {{a * b}} } = \frac{3}{\dots}$.'
+answer: '{{b}}'
+explanation: 'Pour passer de ${{3 * a}}$ à $3$, on divise par ${{a}}$. On divise donc aussi le dénominateur par ${{a}}$ : ${{a * b}} \div {{a}} = {{b}}$.'

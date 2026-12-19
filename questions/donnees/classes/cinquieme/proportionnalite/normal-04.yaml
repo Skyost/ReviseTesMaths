@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un collège de $650$ élèves compte $52$ % de filles. Combien de garçons compte ce collège si les autres élèves sont des garçons ?
-answer: '312'
-explanation: 'Les garçons représentent $100 - 52 = 48$ % des élèves. Il y a donc $\frac{48}{100} \times 650 = 312$ garçons.'
+variables:
+  a: 'randint(8, 19)'
+  b: 'randint(21, 29)'
+text: 'Un collège de ${{a * 50}}$ élèves compte ${{2 * b}}$ % de filles. Combien de garçons compte ce collège si les autres élèves sont des garçons ?'
+answer: '{{a * (50 - b)}}'
+explanation: 'Les garçons représentent $100 - {{2 * b}} = {{100 - 2 * b}}$ % des élèves. Il y a donc $\frac{ {{100 - 2 * b}} }{100} \times {{a * 50}} = {{a * (50 - b)}}$ garçons.'

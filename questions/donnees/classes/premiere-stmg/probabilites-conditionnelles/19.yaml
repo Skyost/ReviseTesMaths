@@ -1,13 +1,15 @@
 category: quick
 type: input
+variables:
+  a: 'randint(3, 17)'
 text: |-
   On choisit un élève au hasard.
 
   | Option | Oui | Non |
   | :---: | :---: | :---: |
-  | A | 15 | 5 |
+  | A | {{a}} | {{20 - a}} |
   | B | 12 | 18 |
 
   Sachant qu'il est en classe A, quelle est la probabilité qu'il ait choisi l'option ?
-answer: 0,75
-explanation: 'La classe A compte $15 + 5 = 20$ élèves, dont $15$ ont choisi l''option : $\frac{15}{20} = 0{,}75$.'
+answer: '{{a / 20}}'
+explanation: 'La classe A compte ${{a}} + {{20 - a}} = 20$ élèves, dont ${{a}}$ ont choisi l''option : $\frac{ {{a}} }{20} = {{a / 20}}$.'

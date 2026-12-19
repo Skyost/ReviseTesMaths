@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une suite de motifs comporte successivement $4$, $7$, $10$ et $13$ carreaux. Combien ajoute-t-on de carreaux à chaque étape ?
-answer: '3'
-explanation: 'On calcule l''écart entre deux nombres consécutifs : $7 - 4 = 3$, $10 - 7 = 3$ et $13 - 10 = 3$. On ajoute donc $3$ carreaux à chaque étape.'
+variables:
+  a: 'randint(2, 11)'
+  b: 'randint(2, 8)'
+text: 'Une suite de motifs comporte successivement ${{a}}$, ${{a + b}}$, ${{a + 2 * b}}$ et ${{a + 3 * b}}$ carreaux. Combien ajoute-t-on de carreaux à chaque étape ?'
+answer: '{{b}}'
+explanation: 'On calcule l''écart entre deux nombres consécutifs : ${{a + b}} - {{a}} = {{b}}$, ${{a + 2 * b}} - {{a + b}} = {{b}}$ et ${{a + 3 * b}} - {{a + 2 * b}} = {{b}}$. On ajoute donc ${{b}}$ carreaux à chaque étape.'

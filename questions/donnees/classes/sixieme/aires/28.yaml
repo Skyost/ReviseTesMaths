@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On retire un carré d'aire $4$ cm² d'une figure d'aire $13$ cm². Donner l'aire restante en cm².
-answer: '9'
-explanation: 'On soustrait l''aire du carré à celle de la figure initiale : $13 - 4 = 9$. L''aire restante vaut donc $9$ cm².'
+variables:
+  a: 'randint(2, 5)'
+  b: 'randint(6, 19)'
+text: 'On retire un carré d''aire ${{a * a}}$ cm² d''une figure d''aire ${{a * a + b}}$ cm². Donner l''aire restante en cm².'
+answer: '{{b}}'
+explanation: 'On soustrait l''aire du carré à celle de la figure initiale : ${{a * a + b}} - {{a * a}} = {{b}}$. L''aire restante vaut donc ${{b}}$ cm².'

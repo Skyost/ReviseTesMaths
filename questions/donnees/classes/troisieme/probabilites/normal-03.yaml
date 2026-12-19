@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une urne contient deux boules blanches et trois boules noires. On tire au hasard deux boules successivement en remettant la première dans l'urne. Donner la probabilité d'obtenir deux boules blanches en %.
-answer: '16'
-explanation: 'À chaque tirage, la probabilité de tirer une boule blanche vaut $\frac{2}{5}$. Alors : $\frac{2}{5} \times \frac{2}{5} = \frac{4}{25} = \frac{16}{100}$, soit $16$ %.'
+variables:
+  a: 'randint(2, 8)'
+text: 'Une urne contient ${{a}}$ boules blanches et ${{10 - a}}$ boules noires. On tire au hasard deux boules successivement en remettant la première dans l''urne. Donner la probabilité d''obtenir deux boules blanches en %.'
+answer: '{{a * a}}'
+explanation: 'À chaque tirage, la probabilité de tirer une boule blanche vaut $\frac{ {{a}} }{ 10 }$. Alors : $\frac{ {{a}} }{ 10 } \times \frac{ {{a}} }{ 10 } = \frac{ {{a * a}} }{100}$, soit ${{a * a}}$ %.'

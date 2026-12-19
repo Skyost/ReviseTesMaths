@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Soit $f:x\mapsto 12-0{,}5x$. Donner le coefficient directeur de $f$.
-answer: -0,5
-explanation: 'On a $f(x) = -0{,}5x + 12$ : le coefficient directeur vaut $-0{,}5$.'
+variables:
+  a: 'randint(1, 9) / 10'
+text: 'Soit $f:x\mapsto 12-{{a}}x$. Donner le coefficient directeur de $f$.'
+answer: '-{{a}}'
+explanation: 'On a $f(x) = -{{a}}x + 12$ : le coefficient directeur vaut $-{{a}}$.'

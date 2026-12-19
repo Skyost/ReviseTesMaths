@@ -1,10 +1,12 @@
 category: quick
 type: input
+variables:
+  a: 'randint(8, 10)'
 text: |-
   Quelle valeur a le plus grand effectif ?
 
-  | Valeur | 5 | 7 | 9 | 11 |
+  | Valeur | 5 | 7 | {{a}} | 11 |
   | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 3 | 6 | 8 | 2 |
-answer: '9'
-explanation: 'Le plus grand effectif vaut $8$ : la valeur correspondante est $9$.'
+answer: '{{a}}'
+explanation: 'Le plus grand effectif vaut $8$ : la valeur correspondante est ${{a}}$.'

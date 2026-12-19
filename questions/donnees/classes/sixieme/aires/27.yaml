@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On assemble sans les superposer deux figures d'aires $3{,}5$ m² et $2$ m². Donner l'aire obtenue en m².
-answer: 5,5
-explanation: 'Les deux figures ne se superposent pas : l''aire de la figure obtenue est donc la somme de leurs aires, $3{,}5 + 2 = 5{,}5$ m².'
+variables:
+  a: 'randint(2, 10) + 0.5'
+  b: 'randint(2, 9)'
+text: 'On assemble sans les superposer deux figures d''aires ${{a}}$ m² et ${{b}}$ m². Donner l''aire obtenue en m².'
+answer: '{{a + b}}'
+explanation: 'Les deux figures ne se superposent pas : l''aire de la figure obtenue est donc la somme de leurs aires, ${{a}} + {{b}} = {{a + b}}$ m².'

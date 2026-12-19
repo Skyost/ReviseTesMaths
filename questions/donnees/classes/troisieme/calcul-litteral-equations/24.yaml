@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Combien de solutions distinctes l'équation $(x+2)(x+2) = 0$ admet-elle ?
+variables:
+  a: 'randint(2, 11)'
+text: 'Combien de solutions distinctes l''équation $(x+{{a}})(x+{{a}}) = 0$ admet-elle ?'
 answer: '1'
-explanation: 'Les deux facteurs sont identiques : on résout $x + 2 = 0$, soit $x = -2$. L''équation admet donc une seule solution.'
+explanation: 'Les deux facteurs sont identiques : on résout $x + {{a}} = 0$, soit $x = -{{a}}$. L''équation admet donc une seule solution.'

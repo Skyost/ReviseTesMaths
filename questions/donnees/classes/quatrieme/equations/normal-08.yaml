@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: La somme de trois nombres entiers consécutifs vaut $96$. Quel est le plus petit de ces trois nombres ?
-answer: '31'
-explanation: 'On note $n$ le plus petit. Alors : $n + (n + 1) + (n + 2) = 96$, soit $3n + 3 = 96$. Donc $3n = 93$ et $n = 31$. Le plus petit nombre est donc $31$.'
+variables:
+  a: 'randint(12, 75)'
+text: 'La somme de trois nombres entiers consécutifs vaut ${{3 * a + 3}}$. Quel est le plus petit de ces trois nombres ?'
+answer: '{{a}}'
+explanation: 'On note $n$ le plus petit. Alors : $n + (n + 1) + (n + 2) = {{3 * a + 3}}$, soit $3n + 3 = {{3 * a + 3}}$. Donc $3n = {{3 * a}}$ et $n = {{a}}$. Le plus petit nombre est donc ${{a}}$.'

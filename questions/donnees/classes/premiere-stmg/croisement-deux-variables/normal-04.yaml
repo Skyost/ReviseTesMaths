@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un club compte $180$ membres répartis en deux catégories. Les juniors sont deux fois plus nombreux que les seniors. Un tiers des juniors et la moitié des seniors participent aux compétitions. Combien de membres ne participent pas aux compétitions ?
-answer: '110'
-explanation: 'On note $s$ le nombre de seniors. Alors : $s + 2s = 180$, donc $s = 60$ et il y a $120$ juniors. Les participants sont $\frac{120}{3} + \frac{60}{2} = 70$. Donc $180 - 70 = 110$ membres ne participent pas.'
+variables:
+  a: 'randint(4, 20)'
+text: 'Un club compte ${{18 * a}}$ membres répartis en deux catégories. Les juniors sont deux fois plus nombreux que les seniors. Un tiers des juniors et la moitié des seniors participent aux compétitions. Combien de membres ne participent pas aux compétitions ?'
+answer: '{{11 * a}}'
+explanation: 'On note $s$ le nombre de seniors. Alors : $s + 2s = {{18 * a}}$, donc $s = {{6 * a}}$ et il y a ${{12 * a}}$ juniors. Les participants sont $\frac{ {{12 * a}} }{3} + \frac{ {{6 * a}} }{2} = {{7 * a}}$. Donc ${{18 * a}} - {{7 * a}} = {{11 * a}}$ membres ne participent pas.'

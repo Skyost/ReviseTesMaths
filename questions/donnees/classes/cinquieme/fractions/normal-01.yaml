@@ -1,5 +1,7 @@
 category: normal
 type: expression
-text: 'On considère $A = \frac{5}{6} + \frac{1}{3}$. Calculer $A$ et donner le résultat sous forme irréductible.'
-answer: '7/6'
-explanation: 'On écrit $\frac{1}{3} = \frac{2}{6}$. Alors $A = \frac{5}{6} + \frac{2}{6} = \frac{7}{6}$, qui est irréductible.'
+variables:
+  a: 'randint(2, 9)'
+text: 'On considère $A = \frac{ {{6 * a - 1}} }{6} + \frac{1}{3}$. Calculer $A$ et donner le résultat sous forme irréductible.'
+answer: '{{6 * a + 1}}/6'
+explanation: 'On écrit $\frac{1}{3} = \frac{2}{6}$. Alors $A = \frac{ {{6 * a - 1}} }{6} + \frac{2}{6} = \frac{ {{6 * a + 1}} }{6}$, qui est irréductible.'

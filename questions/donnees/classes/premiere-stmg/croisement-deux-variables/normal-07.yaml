@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un lycée compte $600$ élèves. Les internes représentent $15$ % des élèves. Parmi les internes, $40$ % sont en première. Déterminer le nombre d'internes qui ne sont pas en première.
-answer: '54'
-explanation: 'Il y a $600 \times 0{,}15 = 90$ internes, dont $90 \times 0{,}4 = 36$ en première. Donc $90 - 36 = 54$ internes ne sont pas en première.'
+variables:
+  a: 'randint(4, 16)'
+text: 'Un lycée compte ${{100 * a}}$ élèves. Les internes représentent $15$ % des élèves. Parmi les internes, $40$ % sont en première. Déterminer le nombre d''internes qui ne sont pas en première.'
+answer: '{{9 * a}}'
+explanation: 'Il y a ${{100 * a}} \times 0{,}15 = {{15 * a}}$ internes, dont ${{15 * a}} \times 0{,}4 = {{6 * a}}$ en première. Donc ${{15 * a}} - {{6 * a}} = {{9 * a}}$ internes ne sont pas en première.'

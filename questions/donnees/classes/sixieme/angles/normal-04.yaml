@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Le rapporteur indique $55^\circ$ sur une graduation et $125^\circ$ sur l'autre. On sait que l'angle mesuré est obtus. Donner sa mesure en degrés.
-answer: '125'
-explanation: 'Un angle obtus mesure entre $90^\circ$ et $180^\circ$. Parmi les deux lectures, seule $125^\circ$ convient : l''angle mesure donc $125^\circ$.'
+variables:
+  a: 'randint(16, 78)'
+text: 'Le rapporteur indique ${{a}}^\circ$ sur une graduation et ${{180 - a}}^\circ$ sur l''autre. On sait que l''angle mesuré est obtus. Donner sa mesure en degrés.'
+answer: '{{180 - a}}'
+explanation: 'Un angle obtus mesure entre $90^\circ$ et $180^\circ$. Parmi les deux lectures, seule ${{180 - a}}^\circ$ convient : l''angle mesure donc ${{180 - a}}^\circ$.'

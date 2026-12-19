@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Calculer $B = (-4)\times [7-(-2)]\div (-6)$.
-answer: '6'
-explanation: 'On commence par les crochets : $7 - (-2) = 9$. Alors : $B = (-4) \times 9 \div (-6) = (-36) \div (-6) = 6$.'
+variables:
+  a: '2 * randint(1, 4)'
+  b: '3 * randint(2, 5)'
+text: 'Calculer $B = (-{{a}})\times [{{b - 2}}-(-2)]\div (-6)$.'
+answer: '{{a * b / 6}}'
+explanation: 'On commence par les crochets : ${{b - 2}} - (-2) = {{b}}$. Alors $B = (-{{a}}) \times {{b}} \div (-6) = (-{{a * b}}) \div (-6) = {{a * b / 6}}$.'

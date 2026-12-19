@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Donner l'exposant de $5$ dans $(5^{-2})^3$.
-answer: '-6'
-explanation: 'Pour une puissance de puissance, on multiplie les exposants : $(5^{-2})^3 = 5^{(-2) \times 3} = 5^{-6}$. L''exposant vaut donc $-6$.'
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(2, 7)'
+text: 'Donner l''exposant de $5$ dans $(5^{-{{a}} })^{ {{b}} }$.'
+answer: '-{{a * b}}'
+explanation: 'Pour une puissance de puissance, on multiplie les exposants : $(5^{-{{a}} })^{ {{b}} } = 5^{(-{{a}}) \times {{b}} } = 5^{-{{a * b}} }$. L''exposant vaut donc $-{{a * b}}$.'

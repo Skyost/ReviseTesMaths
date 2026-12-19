@@ -1,5 +1,10 @@
 category: normal
 type: input
-text: Julie a obtenu les notes $11$, $15$, $12$, $16$ et $15$. Calculer sa moyenne.
-answer: 13,8
-explanation: 'La somme des notes vaut $11 + 15 + 12 + 16 + 15 = 69$, et il y a $5$ notes. La moyenne vaut donc $69 \div 5 = 13{,}8$.'
+variables:
+  a: 'randint(7, 14)'
+  b: 'randint(11, 17)'
+  c: 'randint(9, 15)'
+  d: 'randint(12, 19)'
+text: 'Julie a obtenu les notes ${{a}}$, ${{b}}$, ${{c}}$, ${{d}}$ et ${{b}}$. Calculer sa moyenne.'
+answer: '{{(a + 2 * b + c + d) / 5}}'
+explanation: 'La somme des notes vaut ${{a}} + {{b}} + {{c}} + {{d}} + {{b}} = {{a + 2 * b + c + d}}$, et il y a $5$ notes. La moyenne vaut donc ${{a + 2 * b + c + d}} \div 5 = {{(a + 2 * b + c + d) / 5}}$.'

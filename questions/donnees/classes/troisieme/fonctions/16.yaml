@@ -1,10 +1,12 @@
 category: quick
 type: input
+variables:
+  a: 'randint(1, 12)'
 text: |-
   Déterminer $f(1)$ à l'aide du tableau.
 
   | $x$ | $-2$ | $0$ | $1$ | $3$ |
   | :---: | :---: | :---: | :---: | :---: |
-  | $f(x)$ | $4$ | $2$ | $-3$ | $0$ |
-answer: '-3'
-explanation: 'On repère $1$ sur la ligne des $x$ : en dessous, on lit $-3$. Donc $f(1) = -3$.'
+  | $f(x)$ | $4$ | $2$ | $-{{a}}$ | $0$ |
+answer: '-{{a}}'
+explanation: 'On repère $1$ sur la ligne des $x$ : en dessous, on lit $-{{a}}$. Donc $f(1) = -{{a}}$.'

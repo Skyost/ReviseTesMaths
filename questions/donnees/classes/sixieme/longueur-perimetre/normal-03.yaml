@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un triangle isocèle a pour périmètre $31$ cm. Sa base mesure $9$ cm. Calculer la longueur, en cm, de chacun des deux autres côtés.
-answer: '11'
-explanation: 'Les deux côtés de même longueur mesurent à eux deux $31 - 9 = 22$ cm. Chacun mesure donc $22 \div 2 = 11$ cm.'
+variables:
+  a: 'randint(6, 18)'
+  b: 'randint(4, 11)'
+text: 'Un triangle isocèle a pour périmètre ${{2 * a + b}}$ cm. Sa base mesure ${{b}}$ cm. Calculer la longueur, en cm, de chacun des deux autres côtés.'
+answer: '{{a}}'
+explanation: 'Les deux côtés de même longueur mesurent à eux deux ${{2 * a + b}} - {{b}} = {{2 * a}}$ cm. Chacun mesure donc ${{2 * a}} \div 2 = {{a}}$ cm.'

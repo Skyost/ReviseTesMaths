@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Deux points $A$ et $B$ sont situés sur le même méridien. Leurs latitudes sont $25^\circ$ N et $40^\circ$ S. Quelle est la mesure en degrés de l'angle $\widehat{AOB}$ où $O$ est le centre de la Terre ?
-answer: '65'
-explanation: 'Les points sont de part et d''autre de l''équateur, sur le même méridien : on additionne leurs latitudes. Donc $\widehat{AOB} = 25^\circ + 40^\circ = 65^\circ$.'
+variables:
+  a: 'randint(10, 62)'
+  b: 'randint(10, 75)'
+text: 'Deux points $A$ et $B$ sont situés sur le même méridien. Leurs latitudes sont ${{a}}^\circ$ N et ${{b}}^\circ$ S. Quelle est la mesure en degrés de l''angle $\widehat{AOB}$ où $O$ est le centre de la Terre ?'
+answer: '{{a + b}}'
+explanation: 'Les points sont de part et d''autre de l''équateur, sur le même méridien : on additionne leurs latitudes. Donc $\widehat{AOB} = {{a}}^\circ + {{b}}^\circ = {{a + b}}^\circ$.'

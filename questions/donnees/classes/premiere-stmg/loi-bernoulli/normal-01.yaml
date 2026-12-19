@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une urne contient $5$ boules rouges, $3$ boules bleues et $2$ boules vertes. On tire une boule au hasard. On gagne $1$ € si elle n'est pas rouge et rien sinon. Calculer l'espérance du gain en euros.
-answer: 0,5
-explanation: 'Le succès « la boule n''est pas rouge » a pour probabilité $\frac{3 + 2}{10} = 0{,}5$. Le gain suit une loi de Bernoulli de paramètre $0{,}5$ : son espérance vaut donc $0{,}5$ €.'
+variables:
+  a: 'randint(2, 5)'
+  b: 'randint(2, 3)'
+text: 'Une urne contient ${{10 - a - b}}$ boules rouges, ${{a}}$ boules bleues et ${{b}}$ boules vertes. On tire une boule au hasard. On gagne $1$ € si elle n''est pas rouge et rien sinon. Calculer l''espérance du gain en euros.'
+answer: '{{(a + b) / 10}}'
+explanation: 'Le succès « la boule n''est pas rouge » a pour probabilité $\frac{ {{a}} + {{b}} }{10} = {{(a + b) / 10}}$. Le gain suit une loi de Bernoulli de paramètre ${{(a + b) / 10}}$ : son espérance vaut donc ${{(a + b) / 10}}$ €.'

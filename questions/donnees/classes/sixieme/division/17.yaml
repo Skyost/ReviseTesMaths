@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est le reste de la division euclidienne d'un multiple de $9$ par $9$ ?
+variables:
+  a: 'randint(3, 16)'
+text: 'Quel est le reste de la division euclidienne d''un multiple de ${{a}}$ par ${{a}}$ ?'
 answer: '0'
-explanation: 'Un multiple de $9$ s''écrit $9 \times k$, où $k$ est un entier : la division tombe juste. Le reste vaut donc $0$.'
+explanation: 'Un multiple de ${{a}}$ s''écrit ${{a}} \times k$, où $k$ est un entier : la division tombe juste. Le reste vaut donc $0$.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Les points $A$ et $B$ ont pour abscisses $4$ et $9$. Calculer l'abscisse du milieu de $[AB]$.
-answer: 6,5
-explanation: 'L''abscisse du milieu vaut $\frac{4 + 9}{2} = \frac{13}{2} = 6{,}5$.'
+variables:
+  a: 'randint(1, 6)'
+  b: 'randint(7, 15)'
+text: 'Les points $A$ et $B$ ont pour abscisses ${{a}}$ et ${{b}}$. Calculer l''abscisse du milieu de $[AB]$.'
+answer: '{{(a + b) / 2}}'
+explanation: 'L''abscisse du milieu vaut $\frac{ {{a}} + {{b}} }{2} = \frac{ {{a + b}} }{2} = {{(a + b) / 2}}$.'

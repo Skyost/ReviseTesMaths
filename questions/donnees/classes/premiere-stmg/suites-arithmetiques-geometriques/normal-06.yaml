@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une entreprise compte $2\,000$ abonnés au début de l'année $2025$. Leur nombre augmente de $5$ % par an. Selon ce modèle, combien d'abonnés comptera-t-elle au début de l'année $2028$ ? Arrondir à l'unité.
-answer: '2315'
-explanation: 'Le nombre d''abonnés est géométrique de raison $1{,}05$. Donc $u_3 = 2\,000 \times 1{,}05^3 = 2\,315{,}25$, soit environ $2\,315$ abonnés.'
+variables:
+  a: 'randint(3, 16)'
+text: 'Une entreprise compte $2\,000$ abonnés au début de l''année $2025$. Leur nombre augmente de ${{a}}$ % par an. Selon ce modèle, combien d''abonnés comptera-t-elle au début de l''année $2028$ ? Arrondir à l''unité.'
+answer: '{{round(2000 * (1 + a / 100) ^ 3)}}'
+explanation: 'Le nombre d''abonnés est géométrique de raison ${{1 + a / 100}}$. Donc $u_3 = 2\,000 \times {{1 + a / 100}}^3 = {{2000 * (1 + a / 100) ^ 3}}$, soit environ ${{round(2000 * (1 + a / 100) ^ 3)}}$ abonnés.'

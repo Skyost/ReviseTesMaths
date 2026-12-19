@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Lors d'un contrôle, les $12$ élèves d'un groupe ont obtenu $11$ de moyenne et les $18$ élèves d'un autre groupe $14$ de moyenne. Calculer la moyenne des $30$ élèves.
-answer: 12,8
-explanation: 'La somme des notes vaut $12 \times 11 + 18 \times 14 = 132 + 252 = 384$. La moyenne vaut donc $384 \div 30 = 12{,}8$.'
+variables:
+  a: 'randint(8, 12)'
+  b: 'randint(13, 17)'
+text: 'Lors d''un contrôle, les $12$ élèves d''un groupe ont obtenu ${{a}}$ de moyenne et les $18$ élèves d''un autre groupe ${{b}}$ de moyenne. Calculer la moyenne des $30$ élèves.'
+answer: '{{(12 * a + 18 * b) / 30}}'
+explanation: 'La somme des notes vaut $12 \times {{a}} + 18 \times {{b}} = {{12 * a}} + {{18 * b}} = {{12 * a + 18 * b}}$. La moyenne vaut donc ${{12 * a + 18 * b}} \div 30 = {{(12 * a + 18 * b) / 30}}$.'

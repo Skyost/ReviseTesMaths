@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Donner l'écriture décimale de $-\frac{7}{4}$.
+variables:
+  a: '2 * randint(2, 14) + 1'
+text: 'Donner l''écriture décimale de $-\frac{ {{a}} }{4}$.'
 decimalOnly: true
-answer: -1,75
-explanation: 'On a $7 \div 4 = 1{,}75$. Donc $-\frac{7}{4} = -1{,}75$.'
+answer: '-{{a / 4}}'
+explanation: 'On a ${{a}} \div 4 = {{a / 4}}$. Donc $-\frac{ {{a}} }{4} = -{{a / 4}}$.'

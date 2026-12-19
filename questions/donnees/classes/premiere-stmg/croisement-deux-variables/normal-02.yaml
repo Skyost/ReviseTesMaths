@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Dans un lycée, $105$ élèves de première STMG et $75$ élèves de première générale ont choisi chacun un atelier. Parmi eux, $63$ élèves de première STMG et $54$ élèves de première générale ont choisi le théâtre. Combien d'élèves ont choisi un autre atelier ?
-answer: '63'
-explanation: 'En STMG, $105 - 63 = 42$ élèves ont choisi un autre atelier ; en générale, $75 - 54 = 21$. Au total : $42 + 21 = 63$ élèves.'
+variables:
+  a: 'randint(80, 127)'
+  b: 'randint(61, 95)'
+text: 'Dans un lycée, ${{a}}$ élèves de première STMG et ${{b}}$ élèves de première générale ont choisi chacun un atelier. Parmi eux, $63$ élèves de première STMG et $54$ élèves de première générale ont choisi le théâtre. Combien d''élèves ont choisi un autre atelier ?'
+answer: '{{a + b - 117}}'
+explanation: 'En STMG, ${{a}} - 63 = {{a - 63}}$ élèves ont choisi un autre atelier ; en générale, ${{b}} - 54 = {{b - 54}}$. Au total : ${{a - 63}} + {{b - 54}} = {{a + b - 117}}$ élèves.'

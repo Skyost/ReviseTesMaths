@@ -1,10 +1,13 @@
 category: quick
 type: choice
-text: Quel est le signe d'un produit de cinq facteurs strictement négatifs ?
+variables:
+  n: 'randint(3, 23)'
+  pair: 'n % 2 == 0'
+text: 'Quel est le signe d''un produit de ${{n}}$ facteurs strictement négatifs ?'
 choices:
-  - Négatif
-  - Positif
-  - Nul
+  - '{{pair ? "Positif" : "Négatif"}}'
+  - '{{pair ? "Négatif" : "Positif"}}'
+  - 'Nul'
 answers:
   - 1
-explanation: 'Un produit non nul est négatif lorsqu''il comporte un nombre impair de facteurs négatifs. Or, $5$ est impair : le produit est donc négatif.'
+explanation: 'Un produit non nul est positif si le nombre de facteurs négatifs est pair, négatif si ce nombre est impair. Ici, ${{n}}$ est {{pair ? "pair" : "impair"}}. Le résultat est donc {{pair ? "positif" : "négatif"}}.'

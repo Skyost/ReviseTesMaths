@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner le plus grand entier strictement inférieur à $-3$.
-answer: '-4'
-explanation: 'On cherche l''entier situé immédiatement à gauche de $-3$ sur la droite graduée : il s''agit de $-4$, car $-4 < -3$.'
+variables:
+  a: 'randint(2, 25)'
+text: 'Donner le plus grand entier strictement inférieur à $-{{a}}$.'
+answer: '-{{a + 1}}'
+explanation: 'On cherche l''entier situé immédiatement à gauche de $-{{a}}$ sur la droite graduée : il s''agit de $-{{a + 1}}$, car $-{{a + 1}} < -{{a}}$.'

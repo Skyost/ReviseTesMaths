@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quelle est la valeur du chiffre $3$ dans $3\,042\,100$ ?
-answer: '3000000'
-explanation: 'Le chiffre $3$ est le chiffre des unités de millions. Il vaut donc $3 \times 1\,000\,000 = 3\,000\,000$.'
+variables:
+  a: 'choice([3, 5, 6, 7, 8, 9])'
+text: 'Quelle est la valeur du chiffre ${{a}}$ dans ${{a * 1000000 + 42100}}$ ?'
+answer: '{{a * 1000000}}'
+explanation: 'Le chiffre ${{a}}$ est le chiffre des unités de millions. Il vaut donc ${{a}} \times 1\,000\,000 = {{a * 1000000}}$.'

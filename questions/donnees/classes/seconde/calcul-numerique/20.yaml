@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $\sqrt{0{,}81}$.
-answer: 0,9
-explanation: 'On a $0{,}9^2 = 0{,}81$ et $0{,}9 \geq 0$. Donc $\sqrt{0{,}81} = 0{,}9$.'
+variables:
+  a: 'randint(2, 9) / 10'
+text: 'Calculer $\sqrt{ {{a * a}} }$.'
+answer: '{{a}}'
+explanation: 'On a ${{a}}^2 = {{a * a}}$ et ${{a}} \geq 0$. Donc $\sqrt{ {{a * a}} } = {{a}}$.'

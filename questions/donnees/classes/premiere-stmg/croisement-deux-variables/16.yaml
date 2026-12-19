@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Dans une entreprise de $500$ employés, $125$ travaillent à temps partiel. Donner la fréquence marginale du temps partiel en %.
-answer: '25'
-explanation: 'La fréquence marginale vaut $\frac{125}{500} = 0{,}25$, soit $25$ %.'
+variables:
+  a: 'randint(9, 75)'
+text: 'Dans une entreprise de $500$ employés, ${{5 * a}}$ travaillent à temps partiel. Donner la fréquence marginale du temps partiel en %.'
+answer: '{{a}}'
+explanation: 'La fréquence marginale vaut $\frac{ {{5 * a}} }{500} = {{a / 100}}$, soit ${{a}}$ %.'

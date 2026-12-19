@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $(8+2)\times 5$.
-answer: '50'
-explanation: 'On effectue d''abord le calcul entre parenthèses : $(8 + 2) \times 5 = 10 \times 5 = 50$.'
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(3, 9)'
+text: 'Calculer $({{a}}+{{10 - a}})\times {{b}}$.'
+answer: '{{10 * b}}'
+explanation: 'On effectue d''abord le calcul entre parenthèses : $({{a}} + {{10 - a}}) \times {{b}} = 10 \times {{b}} = {{10 * b}}$.'

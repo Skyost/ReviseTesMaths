@@ -1,5 +1,7 @@
 category: quick
 type: yesNo
-text: $(-4)^2 = -4^2$.
+variables:
+  a: 'randint(2, 12)'
+text: '$(-{{a}})^2 = -{{a}}^2$.'
 answer: false
-explanation: 'On a $(-4)^2 = (-4) \times (-4) = 16$, alors que $-4^2 = -(4 \times 4) = -16$. L''affirmation est donc fausse.'
+explanation: 'On a $(-{{a}})^2 = (-{{a}}) \times (-{{a}}) = {{a * a}}$, alors que $-{{a}}^2 = -({{a}} \times {{a}}) = -{{a * a}}$. L''affirmation est donc fausse.'

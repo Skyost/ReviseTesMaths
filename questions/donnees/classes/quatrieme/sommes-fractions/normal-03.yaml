@@ -1,5 +1,7 @@
 category: normal
 type: expression
-text: 'Soient $a = -\frac{5}{8}$ et $b = -\frac{3}{4}$. Calculer $a - b$. Donner le résultat sous forme irréductible.'
-answer: '1/8'
-explanation: 'Soustraire $b$ revient à ajouter son opposé : $a - b = -\frac{5}{8} + \frac{3}{4} = -\frac{5}{8} + \frac{6}{8} = \frac{1}{8}$.'
+variables:
+  a: 'choice([1, 3, 5])'
+text: 'Soient $a = -\frac{ {{a}} }{8}$ et $b = -\frac{3}{4}$. Calculer $a - b$. Donner le résultat sous forme irréductible.'
+answer: '{{6 - a}}/8'
+explanation: 'Soustraire $b$ revient à ajouter son opposé : $a - b = -\frac{ {{a}} }{8} + \frac{3}{4} = -\frac{ {{a}} }{8} + \frac{6}{8} = \frac{ {{6 - a}} }{8}$.'

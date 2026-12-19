@@ -1,12 +1,15 @@
 category: normal
 type: input
+variables:
+  a: 'randint(5, 10)'
+  b: 'randint(15, 20)'
 text: |-
   Voici les notes obtenues par un groupe.
 
-  | Note | 8 | 11 | 14 | 17 |
+  | Note | {{a}} | 11 | 14 | {{b}} |
   | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 2 | 4 | 3 | 1 |
 
   Calculer la moyenne pondérée de cette série.
-answer: 11,9
-explanation: 'La somme pondérée vaut $8 \times 2 + 11 \times 4 + 14 \times 3 + 17 \times 1 = 119$, pour $10$ notes. La moyenne vaut donc $\frac{119}{10} = 11{,}9$.'
+answer: '{{(2 * a + 86 + b) / 10}}'
+explanation: 'La somme pondérée vaut ${{a}} \times 2 + 11 \times 4 + 14 \times 3 + {{b}} \times 1 = {{2 * a + 86 + b}}$, pour $10$ notes. La moyenne vaut donc $\frac{ {{2 * a + 86 + b}} }{10} = {{(2 * a + 86 + b) / 10}}$.'

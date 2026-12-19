@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Calculer $C = 2^3+4\times 5-18\div 3$.
-answer: '22'
-explanation: 'On calcule d''abord la puissance, puis la multiplication et la division, et enfin l''addition et la soustraction : $C = 8 + 4 \times 5 - 18 \div 3 = 8 + 20 - 6 = 22$.'
+variables:
+  a: 'randint(3, 8)'
+  b: 'randint(3, 9)'
+text: 'Calculer $C = 2^3+{{a}}\times {{b}}-18\div 3$.'
+answer: '{{a * b + 2}}'
+explanation: 'On calcule d''abord la puissance, puis la multiplication et la division, et enfin l''addition et la soustraction : $C = 8 + {{a}} \times {{b}} - 18 \div 3 = 8 + {{a * b}} - 6 = {{a * b + 2}}$.'

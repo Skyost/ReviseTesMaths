@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On donne $g(-2) = 5$ et $g'(-2) = -4$. Calculer l'ordonnée à l'origine de la tangente à $\mathcal{C}_g$ en $-2$.
-answer: '-3'
-explanation: 'On a $y = g''(-2)(x + 2) + g(-2) = -4(x + 2) + 5 = -4x - 3$. L''ordonnée à l''origine vaut donc $-3$.'
+variables:
+  a: 'randint(1, 7)'
+text: 'On donne $g(-2) = {{a}}$ et $g''(-2) = -4$. Calculer l''ordonnée à l''origine de la tangente à $\mathcal{C}_g$ en $-2$.'
+answer: '-{{8 - a}}'
+explanation: 'On a $y = g''(-2)(x + 2) + g(-2) = -4(x + 2) + {{a}} = -4x - {{8 - a}}$. L''ordonnée à l''origine vaut donc $-{{8 - a}}$.'

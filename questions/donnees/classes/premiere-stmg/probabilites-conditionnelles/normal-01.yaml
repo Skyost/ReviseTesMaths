@@ -1,13 +1,16 @@
 category: normal
 type: input
+variables:
+  a: 'randint(90, 144)'
+  b: 'randint(209, 329)'
 text: |-
   Dans un cinéma, on note $M$ l'événement « venir le matin » et $D$ l'événement « bénéficier d'une réduction ». On choisit un spectateur au hasard.
 
   | Tarif | Réduit | Plein |
   | :---: | :---: | :---: |
-  | Matin | 91 | 103 |
-  | Soir | 126 | 280 |
+  | Matin | 91 | {{a}} |
+  | Soir | 126 | {{b}} |
 
   Calculer $P_{\overline{D}}(M)$. Arrondir au centième.
-answer: 0,27
-explanation: 'Parmi les $103 + 280 = 383$ spectateurs au plein tarif, $103$ sont venus le matin : $P_{\overline{D}}(M) = \frac{103}{383} \approx 0{,}27$.'
+answer: '{{round(100 * a / (a + b)) / 100}}'
+explanation: 'Parmi les ${{a}} + {{b}} = {{a + b}}$ spectateurs au plein tarif, ${{a}}$ sont venus le matin : $P_{\overline{D}}(M) = \frac{ {{a}} }{ {{a + b}} } \approx {{round(100 * a / (a + b)) / 100}}$.'

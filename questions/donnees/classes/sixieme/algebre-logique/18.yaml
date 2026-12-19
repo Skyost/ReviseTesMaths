@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Paul a deux fois plus de cartes que Julie. Julie en a $7$. Combien Paul en a-t-il ?
-answer: '14'
-explanation: 'Paul a deux fois plus de cartes que Julie : on calcule le double de $7$, soit $2 \times 7 = 14$. Paul a donc $14$ cartes.'
+variables:
+  a: 'randint(4, 23)'
+text: 'Paul a deux fois plus de cartes que Julie. Julie en a ${{a}}$. Combien Paul en a-t-il ?'
+answer: '{{2 * a}}'
+explanation: 'Paul a deux fois plus de cartes que Julie : on calcule le double de ${{a}}$, soit $2 \times {{a}} = {{2 * a}}$. Paul a donc ${{2 * a}}$ cartes.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une demi-droite est graduée de dixième en dixième. Quelle graduation suit $3{,}9$ ?
-answer: '4'
-explanation: 'On ajoute un dixième : $3{,}9 + 0{,}1 = 4$. La graduation suivante est donc $4$.'
+variables:
+  a: 'randint(1, 19)'
+text: 'Une demi-droite est graduée de dixième en dixième. Quelle graduation suit ${{a + 0.9}}$ ?'
+answer: '{{a + 1}}'
+explanation: 'On ajoute un dixième : ${{a + 0.9}} + 0{,}1 = {{a + 1}}$. La graduation suivante est donc ${{a + 1}}$.'

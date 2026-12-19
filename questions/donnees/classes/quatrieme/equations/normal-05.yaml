@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Résoudre l'équation $\frac{2x-1}{5} = 3$.
-answer: '8'
-explanation: 'On multiplie les deux membres par $5$ : $2x - 1 = 15$. Donc $2x = 16$ et $x = 8$. La solution de l''équation est donc $8$.'
+variables:
+  a: 'randint(2, 7)'
+text: 'Résoudre l''équation $\frac{2x-1}{5} = {{2 * a - 1}}$.'
+answer: '{{5 * a - 2}}'
+explanation: 'On multiplie les deux membres par $5$ : $2x - 1 = {{5 * (2 * a - 1)}}$. Donc $2x = {{5 * (2 * a - 1) + 1}}$ et $x = {{5 * a - 2}}$. La solution de l''équation est donc ${{5 * a - 2}}$.'

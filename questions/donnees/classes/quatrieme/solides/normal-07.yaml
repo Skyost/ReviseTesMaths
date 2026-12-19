@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un aquarium a la forme d'un pavé droit de dimensions intérieures $60$ cm, $30$ cm et $40$ cm. On le remplit aux trois quarts. Combien de litres d'eau contient-il ?
-answer: '54'
-explanation: 'Le volume vaut $60 \times 30 \times 40 = 72\,000$ cm³, soit $72$ L. Les trois quarts représentent donc $\frac{3}{4} \times 72 = 54$ L.'
+variables:
+  a: 'randint(4, 12)'
+text: 'Un aquarium a la forme d''un pavé droit de dimensions intérieures ${{10 * a}}$ cm, $30$ cm et $40$ cm. On le remplit aux trois quarts. Combien de litres d''eau contient-il ?'
+answer: '{{9 * a}}'
+explanation: 'Le volume vaut ${{10 * a}} \times 30 \times 40 = {{12000 * a}}$ cm³, soit ${{12 * a}}$ L. Les trois quarts représentent donc $\frac{3}{4} \times {{12 * a}} = {{9 * a}}$ L.'

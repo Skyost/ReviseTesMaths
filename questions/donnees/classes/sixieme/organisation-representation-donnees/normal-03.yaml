@@ -1,12 +1,15 @@
 category: normal
 type: input
+variables:
+  a: 'randint(115, 154)'
+  b: 'randint(175, 225)'
 text: |-
   On a relevé le nombre d'entrées à la piscine.
 
   | Jour | Lun. | Mar. | Mer. |
   | :---: | :---: | :---: | :---: |
-  | Entrées | 145 | 128 | 201 |
+  | Entrées | 145 | {{a}} | {{b}} |
 
   Combien y a-t-il eu d'entrées de plus mercredi que mardi ?
-answer: '73'
-explanation: 'On calcule la différence entre les entrées du mercredi et celles du mardi : $201 - 128 = 73$. Il y a donc eu $73$ entrées de plus mercredi.'
+answer: '{{b - a}}'
+explanation: 'On calcule la différence entre les entrées du mercredi et celles du mardi : ${{b}} - {{a}} = {{b - a}}$. Il y a donc eu ${{b - a}}$ entrées de plus mercredi.'

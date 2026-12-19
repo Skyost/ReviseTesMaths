@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On lance $200$ fois un dé. Le six est apparu $38$ fois. Quelle est la fréquence de l'événement « ne pas obtenir six » en % ?
-answer: '81'
-explanation: 'On n''a pas obtenu six lors de $200 - 38 = 162$ lancers. La fréquence vaut donc $\frac{162}{200} = \frac{81}{100}$, soit $81$ %.'
+variables:
+  a: 'randint(11, 25)'
+text: 'On lance $200$ fois un dé. Le six est apparu ${{2 * a}}$ fois. Quelle est la fréquence de l''événement « ne pas obtenir six » en % ?'
+answer: '{{100 - a}}'
+explanation: 'On n''a pas obtenu six lors de $200 - {{2 * a}} = {{200 - 2 * a}}$ lancers. La fréquence vaut donc $\frac{ {{200 - 2 * a}} }{200} = \frac{ {{100 - a}} }{100}$, soit ${{100 - a}}$ %.'

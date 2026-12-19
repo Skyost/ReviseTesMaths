@@ -1,11 +1,13 @@
 category: quick
 type: input
+variables:
+  a: 'randint(2, 8)'
 text: |-
   Parmi les clients satisfaits, quelle est la fréquence des clients du magasin A en % ?
 
   | Avis | A | B |
   | :---: | :---: | :---: |
-  | Satisfaits | 30 | 20 |
+  | Satisfaits | {{5 * a}} | {{50 - 5 * a}} |
   | Déçus | 10 | 40 |
-answer: '60'
-explanation: 'Il y a $30 + 20 = 50$ clients satisfaits, dont $30$ du magasin A : $\frac{30}{50} = 0{,}6$, soit $60$ %.'
+answer: '{{10 * a}}'
+explanation: 'Il y a ${{5 * a}} + {{50 - 5 * a}} = 50$ clients satisfaits, dont ${{5 * a}}$ du magasin A : $\frac{ {{5 * a}} }{50} = {{a / 10}}$, soit ${{10 * a}}$ %.'

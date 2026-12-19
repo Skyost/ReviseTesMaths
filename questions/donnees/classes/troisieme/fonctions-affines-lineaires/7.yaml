@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Soit $h:x\mapsto 5-x$. Donner le coefficient directeur de $h$.
+variables:
+  a: 'randint(2, 17)'
+text: 'Soit $h:x\mapsto {{a}}-x$. Donner le coefficient directeur de $h$.'
 answer: '-1'
-explanation: 'On écrit $5 - x = (-1) \times x + 5$ : le coefficient directeur vaut donc $-1$.'
+explanation: 'On écrit ${{a}} - x = (-1) \times x + {{a}}$ : le coefficient directeur vaut donc $-1$.'

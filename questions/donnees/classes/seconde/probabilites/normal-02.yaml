@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Soient deux événements $A$ et $B$. On donne $P(A) = 0{,}65$, $P(B) = 0{,}48$ et $P(A\cup B) = 0{,}8$. Calculer $P(A\cap B)$.
-answer: 0,33
-explanation: 'On a $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. Donc $P(A \cap B) = 0{,}65 + 0{,}48 - 0{,}8 = 0{,}33$.'
+variables:
+  a: 'randint(45, 68) / 100'
+  b: 'randint(38, 59) / 100'
+text: 'Soient deux événements $A$ et $B$. On donne $P(A) = {{a}}$, $P(B) = {{b}}$ et $P(A\cup B) = 0{,}8$. Calculer $P(A\cap B)$.'
+answer: '{{a + b - 0.8}}'
+explanation: 'On a $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. Donc $P(A \cap B) = {{a}} + {{b}} - 0{,}8 = {{a + b - 0.8}}$.'

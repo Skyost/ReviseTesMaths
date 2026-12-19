@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: L'écart interquartile vaut $8$ et $Q_1 = 14$. Déterminer $Q_3$.
-answer: '22'
-explanation: 'On a $Q_3 - Q_1 = 8$, donc $Q_3 = 14 + 8 = 22$.'
+variables:
+  a: 'randint(3, 16)'
+  b: 'randint(5, 21)'
+text: 'L''écart interquartile vaut ${{a}}$ et $Q_1 = {{b}}$. Déterminer $Q_3$.'
+answer: '{{a + b}}'
+explanation: 'On a $Q_3 - Q_1 = {{a}}$, donc $Q_3 = {{b}} + {{a}} = {{a + b}}$.'

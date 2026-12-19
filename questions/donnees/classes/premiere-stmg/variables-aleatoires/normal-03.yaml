@@ -1,12 +1,15 @@
 category: normal
 type: input
+variables:
+  a: 'randint(1, 5) / 20'
+  b: 'randint(4, 8) / 20'
 text: |-
   On note $X$ le nombre d'articles achetés par un client.
 
   | $x_i$ | 0 | 1 | 2 | 3 |
   | :---: | :---: | :---: | :---: | :---: |
-  | $\mathord{P(X = x_i)}$ | 0,15 | 0,35 | 0,3 | ? |
+  | $\mathord{P(X = x_i)}$ | {{a}} | {{b}} | 0,3 | ? |
 
   Donner la probabilité qu'un client achète au moins deux articles.
-answer: 0,5
-explanation: 'On a $P(X = 3) = 1 - 0{,}15 - 0{,}35 - 0{,}3 = 0{,}2$. Donc $P(X \geq 2) = 0{,}3 + 0{,}2 = 0{,}5$.'
+answer: '{{1 - a - b}}'
+explanation: 'On a $P(X = 3) = 1 - {{a}} - {{b}} - 0{,}3 = {{0.7 - a - b}}$. Donc $P(X \geq 2) = 0{,}3 + {{0.7 - a - b}} = {{1 - a - b}}$.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: À vitesse constante, une voiture parcourt $90$ km en une heure. Combien de km parcourt-elle en $20$ min ?
-answer: '30'
-explanation: 'Vingt minutes représentent le tiers d''une heure. La voiture parcourt donc le tiers de $90$ km : $90 \div 3 = 30$ km.'
+variables:
+  a: 'randint(15, 35)'
+text: 'À vitesse constante, une voiture parcourt ${{3 * a}}$ km en une heure. Combien de km parcourt-elle en $20$ min ?'
+answer: '{{a}}'
+explanation: 'Vingt minutes représentent le tiers d''une heure. La voiture parcourt donc le tiers de ${{3 * a}}$ km : ${{3 * a}} \div 3 = {{a}}$ km.'

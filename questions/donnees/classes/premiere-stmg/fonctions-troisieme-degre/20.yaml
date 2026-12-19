@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Combien de racines distinctes admet $f:x\mapsto (x-5)^2(x+2)$ ?
+variables:
+  a: 'randint(2, 14)'
+text: 'Combien de racines distinctes admet $f:x\mapsto (x-{{a}})^2(x+2)$ ?'
 answer: '2'
-explanation: 'On a $f(x) = (x - 5)(x - 5)(x + 2)$ : les racines distinctes sont $5$ et $-2$. Il y en a donc $2$.'
+explanation: 'On a $f(x) = (x - {{a}})(x - {{a}})(x + 2)$ : les racines distinctes sont ${{a}}$ et $-2$. Il y en a donc $2$.'

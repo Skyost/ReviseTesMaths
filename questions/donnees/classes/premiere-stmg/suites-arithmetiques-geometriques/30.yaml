@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On a $u_5 = 18$ et $u_6 = 12$. Si la suite est arithmétique, quelle est sa raison ?
-answer: '-6'
-explanation: 'On a $r = u_6 - u_5 = 12 - 18 = -6$.'
+variables:
+  a: 'randint(5, 16)'
+  b: 'randint(2, 10)'
+text: 'On a $u_5 = {{a + b}}$ et $u_6 = {{a}}$. Si la suite est arithmétique, quelle est sa raison ?'
+answer: '-{{b}}'
+explanation: 'On a $r = u_6 - u_5 = {{a}} - {{a + b}} = -{{b}}$.'

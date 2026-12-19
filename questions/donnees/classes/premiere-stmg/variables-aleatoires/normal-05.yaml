@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un jeu permet de recevoir $12$ € avec une probabilité de $\frac{1}{4}$ et $4$ € avec une probabilité de $\frac{1}{2}$. On ne reçoit rien sinon. Quelle mise en euros rend le jeu équitable ?
-answer: '5'
-explanation: 'L''espérance de la somme reçue vaut $12 \times \frac{1}{4} + 4 \times \frac{1}{2} = 5$ €. Le jeu est donc équitable pour une mise de $5$ €.'
+variables:
+  a: 'randint(2, 8)'
+text: 'Un jeu permet de recevoir ${{4 * a}}$ € avec une probabilité de $\frac{1}{4}$ et $4$ € avec une probabilité de $\frac{1}{2}$. On ne reçoit rien sinon. Quelle mise en euros rend le jeu équitable ?'
+answer: '{{a + 2}}'
+explanation: 'L''espérance de la somme reçue vaut ${{4 * a}} \times \frac{1}{4} + 4 \times \frac{1}{2} = {{a + 2}}$ €. Le jeu est donc équitable pour une mise de ${{a + 2}}$ €.'

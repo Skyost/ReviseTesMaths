@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Les points $A$ et $B$ sont symétriques par rapport à $(d)$. On place un point $P$ sur $(d)$. On a $PA = 3{,}7$ cm et $AB = 5$ cm. Calculer le périmètre du triangle $APB$ en cm.
-answer: 12,4
-explanation: 'Le point $P$ appartient à $(d)$, qui est la médiatrice de $[AB]$. On a donc $PB = PA = 3{,}7$ cm. Le périmètre du triangle $APB$ vaut alors $3{,}7 + 3{,}7 + 5 = 12{,}4$ cm.'
+variables:
+  a: 'randint(31, 65)'
+text: 'Les points $A$ et $B$ sont symétriques par rapport à $(d)$. On place un point $P$ sur $(d)$. On a $PA = {{a / 10}}$ cm et $AB = 5$ cm. Calculer le périmètre du triangle $APB$ en cm.'
+answer: '{{a / 5 + 5}}'
+explanation: 'Le point $P$ appartient à $(d)$, qui est la médiatrice de $[AB]$. On a donc $PB = PA = {{a / 10}}$ cm. Le périmètre du triangle $APB$ vaut alors ${{a / 10}} + {{a / 10}} + 5 = {{a / 5 + 5}}$ cm.'

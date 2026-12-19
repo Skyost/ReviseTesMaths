@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: On donne $P(A) = 0{,}25$, $P_A(B) = 0{,}8$ et $P(B) = 0{,}5$. Déterminer $P_B(A)$.
-answer: 0,4
-explanation: 'On a $P(A \cap B) = P(A) \times P_A(B) = 0{,}25 \times 0{,}8 = 0{,}2$. Donc $P_B(A) = \frac{0{,}2}{0{,}5} = 0{,}4$.'
+variables:
+  a: 'randint(1, 4) / 10'
+  b: 'randint(3, 9) / 10'
+text: 'On donne $P(A) = {{a}}$, $P_A(B) = {{b}}$ et $P(B) = 0{,}5$. Déterminer $P_B(A)$.'
+answer: '{{2 * a * b}}'
+explanation: 'On a $P(A \cap B) = P(A) \times P_A(B) = {{a}} \times {{b}} = {{a * b}}$. Donc $P_B(A) = \frac{ {{a * b}} }{0{,}5} = {{2 * a * b}}$.'

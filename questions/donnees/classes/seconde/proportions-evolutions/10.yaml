@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Parmi des fruits, $40$ % sont des pommes. La moitié des pommes sont rouges. Quel pourcentage des fruits sont des pommes rouges ?
-answer: '20'
-explanation: 'C''est une proportion de proportion : $0{,}5 \times 0{,}4 = 0{,}2$, soit $20$ % des fruits.'
+variables:
+  a: 'randint(6, 43)'
+text: 'Parmi des fruits, ${{2 * a}}$ % sont des pommes. La moitié des pommes sont rouges. Quel pourcentage des fruits sont des pommes rouges ?'
+answer: '{{a}}'
+explanation: 'C''est une proportion de proportion : $0{,}5 \times {{a / 50}} = {{a / 100}}$, soit ${{a}}$ % des fruits.'

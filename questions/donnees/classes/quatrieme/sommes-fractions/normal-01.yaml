@@ -1,5 +1,7 @@
 category: normal
 type: expression
-text: 'Calculer $A = \frac{5}{6} - \frac{7}{9}$. Donner le résultat sous forme irréductible.'
-answer: '1/18'
-explanation: 'On réduit au même dénominateur $18$ : $A = \frac{15}{18} - \frac{14}{18} = \frac{1}{18}$.'
+variables:
+  a: 'choice([1, 2, 4, 5, 7])'
+text: 'Calculer $A = \frac{5}{6} - \frac{ {{a}} }{9}$. Donner le résultat sous forme irréductible.'
+answer: '{{15 - 2 * a}}/18'
+explanation: 'On réduit au même dénominateur $18$ : $A = \frac{15}{18} - \frac{ {{2 * a}} }{18} = \frac{ {{15 - 2 * a}} }{18}$.'

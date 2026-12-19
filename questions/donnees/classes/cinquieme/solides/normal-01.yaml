@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: Un aquarium en forme de pavé droit a pour dimensions intérieures $60$ cm, $30$ cm et $40$ cm. Combien de litres d'eau peut-il contenir au maximum ?
-answer: '72'
-explanation: 'Le volume de l''aquarium vaut $60 \times 30 \times 40 = 72\,000$ cm³. Or, $1\,000$ cm³ $= 1$ L. L''aquarium peut donc contenir $72$ L d''eau.'
+variables:
+  a: 'randint(4, 10)'
+  b: 'randint(3, 6)'
+  c: 'randint(3, 6)'
+text: 'Un aquarium en forme de pavé droit a pour dimensions intérieures ${{10 * a}}$ cm, ${{10 * b}}$ cm et ${{10 * c}}$ cm. Combien de litres d''eau peut-il contenir au maximum ?'
+answer: '{{a * b * c}}'
+explanation: 'Le volume de l''aquarium vaut ${{10 * a}} \times {{10 * b}} \times {{10 * c}} = {{1000 * a * b * c}}$ cm³. Or, $1\,000$ cm³ $= 1$ L. L''aquarium peut donc contenir ${{a * b * c}}$ L d''eau.'

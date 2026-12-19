@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une suite $(u_n)$ vérifie $u_{n+1} = 0{,}8u_n+12$ pour tout entier naturel $n$. On sait que $u_3 = 52$. Calculer $u_2$.
-answer: '50'
-explanation: 'Pour $n = 2$ : $52 = 0{,}8u_2 + 12$. Alors : $0{,}8u_2 = 40$, donc $u_2 = \frac{40}{0{,}8} = 50$.'
+variables:
+  a: 'randint(5, 24)'
+text: 'Une suite $(u_n)$ vérifie $u_{n+1} = 0{,}8u_n+12$ pour tout entier naturel $n$. On sait que $u_3 = {{4 * a + 12}}$. Calculer $u_2$.'
+answer: '{{5 * a}}'
+explanation: 'Pour $n = 2$ : ${{4 * a + 12}} = 0{,}8u_2 + 12$. Alors : $0{,}8u_2 = {{4 * a}}$, donc $u_2 = \frac{ {{4 * a}} }{0{,}8} = {{5 * a}}$.'

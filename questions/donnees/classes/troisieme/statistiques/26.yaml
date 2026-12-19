@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Quelle est l'amplitude de la classe $[20;35[$ ?
-answer: '15'
-explanation: 'L''amplitude est la différence entre les bornes : $35 - 20 = 15$.'
+variables:
+  a: 'randint(10, 40)'
+  b: 'randint(6, 25)'
+text: 'Quelle est l''amplitude de la classe $[{{a}};{{a + b}}[$ ?'
+answer: '{{b}}'
+explanation: 'L''amplitude est la différence entre les bornes : ${{a + b}} - {{a}} = {{b}}$.'

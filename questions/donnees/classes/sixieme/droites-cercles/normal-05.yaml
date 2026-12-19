@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On a $AB = 5$ cm. Combien y a-t-il de points situés à la fois à $3$ cm de $A$ et à $4$ cm de $B$ ?
+variables:
+  a: 'randint(3, 10)'
+text: 'On a $AB = {{a + 2}}$ cm. Combien y a-t-il de points situés à la fois à ${{a}}$ cm de $A$ et à ${{a + 1}}$ cm de $B$ ?'
 answer: '2'
-explanation: 'Les points cherchés sont sur le cercle de centre $A$ et de rayon $3$ cm, et sur celui de centre $B$ et de rayon $4$ cm. Comme $4 - 3 < 5 < 3 + 4$, ces deux cercles se coupent en $2$ points.'
+explanation: 'Les points cherchés sont sur le cercle de centre $A$ et de rayon ${{a}}$ cm, et sur celui de centre $B$ et de rayon ${{a + 1}}$ cm. Comme ${{a + 1}} - {{a}} < {{a + 2}} < {{a}} + {{a + 1}}$, ces deux cercles se coupent en $2$ points.'

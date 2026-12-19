@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: La parabole représentant $f$ a pour axe de symétrie la droite d'équation $x = 3$. On a $f(1) = 7$. Calculer $f(5)$.
-answer: '7'
-explanation: 'Les nombres $1$ et $5$ sont symétriques par rapport à $3$. Donc $f(5) = f(1) = 7$.'
+variables:
+  a: 'randint(2, 16)'
+text: 'La parabole représentant $f$ a pour axe de symétrie la droite d''équation $x = 3$. On a $f(1) = {{a}}$. Calculer $f(5)$.'
+answer: '{{a}}'
+explanation: 'Les nombres $1$ et $5$ sont symétriques par rapport à $3$. Donc $f(5) = f(1) = {{a}}$.'

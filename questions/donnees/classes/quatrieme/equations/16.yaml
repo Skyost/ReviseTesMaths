@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Résoudre $5x = -12$.
-answer: -2,4
-explanation: 'On divise les deux membres par $5$ : $x = \frac{-12}{5} = -2{,}4$. La solution de l''équation est donc $-2{,}4$.'
+variables:
+  a: 'randint(7, 39)'
+conditions:
+  - 'a % 5 != 0'
+text: 'Résoudre $5x = -{{a}}$.'
+answer: '-{{a / 5}}'
+explanation: 'On divise les deux membres par $5$ : $x = \frac{-{{a}} }{5} = -{{a / 5}}$. La solution de l''équation est donc $-{{a / 5}}$.'

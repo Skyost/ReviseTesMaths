@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $0{,}5\times 14$.
-answer: '7'
-explanation: 'Multiplier par $0{,}5$ revient à prendre la moitié d''un nombre (car $0{,}5 = \frac{1}{2}$). Or, la moitié de $14$ est $7$. Donc $0{,}5 \times 14 = 7$.'
+variables:
+  a: 'randint(4, 35)'
+text: 'Calculer $0{,}5\times {{2 * a}}$.'
+answer: '{{a}}'
+explanation: 'Multiplier par $0{,}5$ revient à prendre la moitié d''un nombre (car $0{,}5 = \frac{1}{2}$). Or, la moitié de ${{2 * a}}$ est ${{a}}$. Donc $0{,}5 \times {{2 * a}} = {{a}}$.'

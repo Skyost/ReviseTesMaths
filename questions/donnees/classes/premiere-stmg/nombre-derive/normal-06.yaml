@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Soit $f:x\mapsto x^2$. Déterminer $f'(3)$ en utilisant le taux de variation entre $3$ et $3+h$.
-answer: '6'
-explanation: 'Pour $h \neq 0$ : $\frac{(3 + h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h$. Quand $h$ tend vers $0$, ce taux tend vers $6$. Donc $f''(3) = 6$.'
+variables:
+  a: 'randint(2, 12)'
+text: 'Soit $f:x\mapsto x^2$. Déterminer $f''({{a}})$ en utilisant le taux de variation entre ${{a}}$ et ${{a}}+h$.'
+answer: '{{2 * a}}'
+explanation: 'Pour $h \neq 0$ : $\frac{({{a}} + h)^2 - {{a * a}} }{h} = \frac{ {{2 * a}}h + h^2}{h} = {{2 * a}} + h$. Quand $h$ tend vers $0$, ce taux tend vers ${{2 * a}}$. Donc $f''({{a}}) = {{2 * a}}$.'

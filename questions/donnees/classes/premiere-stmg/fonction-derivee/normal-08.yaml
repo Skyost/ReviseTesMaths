@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: La recette d'un spectacle est modélisée en euros par $R(x) = -5x^2+200x$ pour un prix du billet $x$ compris entre $0$ et $40$ €. Calculer la recette maximale en euros.
-answer: '2000'
-explanation: 'On a $R''(x) = -10x + 200$ : positive avant $20$, négative après. La recette maximale vaut donc $R(20) = -2\,000 + 4\,000 = 2\,000$ €.'
+variables:
+  a: 'randint(16, 29)'
+text: 'La recette d''un spectacle est modélisée en euros par $R(x) = -5x^2+{{10 * a}}x$ pour un prix du billet $x$ compris entre $0$ et ${{2 * a}}$ €. Calculer la recette maximale en euros.'
+answer: '{{5 * a * a}}'
+explanation: 'On a $R''(x) = -10x + {{10 * a}}$ : positive avant ${{a}}$, négative après. La recette maximale vaut donc $R({{a}}) = -{{5 * a * a}} + {{10 * a * a}} = {{5 * a * a}}$ €.'

@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un réservoir cubique a un volume de $3\,375$ L. Calculer la longueur d'une arête de ce réservoir en dm.
-answer: '15'
-explanation: 'On a $3\,375$ L $= 3\,375$ dm³. L''arête mesure donc $\sqrt[3]{3\,375} = 15$ dm.'
+variables:
+  a: 'randint(11, 21)'
+text: 'Un réservoir cubique a un volume de ${{a * a * a}}$ L. Calculer la longueur d''une arête de ce réservoir en dm.'
+answer: '{{a}}'
+explanation: 'On a ${{a * a * a}}$ L $= {{a * a * a}}$ dm³. L''arête mesure donc $\sqrt[3]{ {{a * a * a}} } = {{a}}$ dm.'

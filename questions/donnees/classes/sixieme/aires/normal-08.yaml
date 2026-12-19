@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un jardin de $15$ m sur $10$ m est partagé en deux parcelles de même aire. On réserve $12$ m² de la première aux fleurs. Quelle aire reste-t-il dans cette parcelle, en m² ?
-answer: '63'
-explanation: 'Le jardin a pour aire $15 \times 10 = 150$ m², donc chaque parcelle mesure $150 \div 2 = 75$ m². Il reste alors $75 - 12 = 63$ m² dans la première parcelle.'
+variables:
+  a: 'randint(12, 22)'
+  b: 'randint(8, 24)'
+text: 'Un jardin de ${{a}}$ m sur $10$ m est partagé en deux parcelles de même aire. On réserve ${{b}}$ m² de la première aux fleurs. Quelle aire reste-t-il dans cette parcelle, en m² ?'
+answer: '{{5 * a - b}}'
+explanation: 'Le jardin a pour aire ${{a}} \times 10 = {{a * 10}}$ m², donc chaque parcelle mesure ${{a * 10}} \div 2 = {{a * 5}}$ m². Il reste alors ${{a * 5}} - {{b}} = {{5 * a - b}}$ m² dans la première parcelle.'

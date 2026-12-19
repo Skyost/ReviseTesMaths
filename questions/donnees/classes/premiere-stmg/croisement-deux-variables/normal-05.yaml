@@ -1,13 +1,15 @@
 category: normal
 type: input
+variables:
+  a: 'randint(9, 19)'
 text: |-
   Une agence a interrogé ses clients à leur retour de voyage.
 
   | Avis | Madrid | Berlin | Rome |
   | :---: | :---: | :---: | :---: |
-  | Satisfaits | 120 | 96 | 72 |
-  | Déçus | 80 | 24 | 8 |
+  | Satisfaits | 120 | 96 | {{4 * a}} |
+  | Déçus | 80 | 24 | {{80 - 4 * a}} |
 
   Donner la fréquence des clients satisfaits parmi ceux qui sont partis à Rome en %.
-answer: '90'
-explanation: 'Il y a $72 + 8 = 80$ clients partis à Rome, dont $72$ satisfaits : $\frac{72}{80} = 0{,}9$, soit $90$ %.'
+answer: '{{5 * a}}'
+explanation: 'Il y a ${{4 * a}} + {{80 - 4 * a}} = 80$ clients partis à Rome, dont ${{4 * a}}$ satisfaits : $\frac{ {{4 * a}} }{80} = {{a / 20}}$, soit ${{5 * a}}$ %.'

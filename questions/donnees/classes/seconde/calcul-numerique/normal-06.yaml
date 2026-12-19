@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Calculer $F = (3\sqrt{2}-5)(3\sqrt{2}+5)$.
-answer: '-7'
-explanation: 'D''après l''identité remarquable $(a - b)(a + b) = a^2 - b^2$ : $F = (3\sqrt{2})^2 - 5^2 = 18 - 25 = -7$.'
+variables:
+  a: 'randint(5, 12)'
+text: 'Calculer $F = (3\sqrt{2}-{{a}})(3\sqrt{2}+{{a}})$.'
+answer: '-{{a * a - 18}}'
+explanation: 'D''après l''identité remarquable $(a - b)(a + b) = a^2 - b^2$ : $F = (3\sqrt{2})^2 - {{a}}^2 = 18 - {{a * a}} = -{{a * a - 18}}$.'

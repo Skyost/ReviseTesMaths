@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Si toutes les longueurs d'un triangle sont multipliées par $4$, par combien son aire est-elle multipliée ?
-answer: '16'
-explanation: 'La base et la hauteur sont multipliées par $4$ : l''aire est donc multipliée par $4 \times 4 = 16$.'
+variables:
+  a: 'randint(2, 11)'
+text: 'Si toutes les longueurs d''un triangle sont multipliées par ${{a}}$, par combien son aire est-elle multipliée ?'
+answer: '{{a * a}}'
+explanation: 'La base et la hauteur sont multipliées par ${{a}}$ : l''aire est donc multipliée par ${{a}} \times {{a}} = {{a * a}}$.'

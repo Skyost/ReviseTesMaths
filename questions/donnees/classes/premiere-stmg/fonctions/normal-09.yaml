@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une fonction $f$ est strictement croissante sur $[0;4]$ et strictement décroissante sur $[4;10]$. On a $f(0) = 8$, $f(4) = 25$ et $f(10) = 5$. Déterminer le minimum de $f$ sur $[0;10]$.
-answer: '5'
-explanation: 'Le minimum est atteint à une borne : $f(0) = 8$ et $f(10) = 5$. Il vaut donc $5$.'
+variables:
+  a: 'randint(2, 7)'
+text: 'Une fonction $f$ est strictement croissante sur $[0;4]$ et strictement décroissante sur $[4;10]$. On a $f(0) = 8$, $f(4) = 25$ et $f(10) = {{a}}$. Déterminer le minimum de $f$ sur $[0;10]$.'
+answer: '{{a}}'
+explanation: 'Le minimum est atteint à une borne : $f(0) = 8$ et $f(10) = {{a}}$. Il vaut donc ${{a}}$.'

@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Donner l'écriture décimale de $\frac{0}{8}$.
+variables:
+  a: 'randint(2, 17)'
+text: 'Donner l''écriture décimale de $\frac{0}{ {{a}} }$.'
 decimalOnly: true
 answer: '0'
-explanation: 'On cherche le nombre qui, multiplié par $8$, donne $0$ : c''est $0$. Donc $\frac{0}{8} = 0$.'
+explanation: 'On cherche le nombre qui, multiplié par ${{a}}$, donne $0$ : c''est $0$. Donc $\frac{0}{ {{a}} } = 0$.'

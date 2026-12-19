@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un plan coupe une sphère de rayon $13$ cm suivant un cercle de rayon $5$ cm. À quelle distance du centre de la sphère, en cm, se trouve ce plan ?
-answer: '12'
-explanation: 'Le rayon de la sphère est l''hypoténuse d''un triangle rectangle dont un côté est un rayon de la section. D''après le théorème de Pythagore, la distance vaut $\sqrt{13^2 - 5^2} = \sqrt{144} = 12$ cm.'
+variables:
+  a: 'choice([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]])'
+text: 'Un plan coupe une sphère de rayon ${{a[2]}}$ cm suivant un cercle de rayon ${{a[0]}}$ cm. À quelle distance du centre de la sphère, en cm, se trouve ce plan ?'
+answer: '{{a[1]}}'
+explanation: 'Le rayon de la sphère est l''hypoténuse d''un triangle rectangle dont un côté est un rayon de la section. D''après le théorème de Pythagore, la distance vaut $\sqrt{ {{a[2]}}^2 - {{a[0]}}^2} = \sqrt{ {{a[1] * a[1]}} } = {{a[1]}}$ cm.'

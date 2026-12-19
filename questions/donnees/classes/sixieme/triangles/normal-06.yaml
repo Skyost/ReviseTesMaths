@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On a $AB = AC = 5$ cm et $BC = 6$ cm. La médiatrice de $[BC]$ coupe $[BC]$ en $I$. Calculer le périmètre du triangle $ABI$ en cm sachant que $AI = 4$ cm.
-answer: '12'
-explanation: 'La médiatrice de $[BC]$ coupe ce segment en son milieu $I$ : donc $BI = 6 \div 2 = 3$ cm. Le périmètre du triangle $ABI$ vaut alors $AB + BI + IA = 5 + 3 + 4 = 12$ cm.'
+variables:
+  a: 'randint(1, 5)'
+text: 'On a $AB = AC = {{5 * a}}$ cm et $BC = {{6 * a}}$ cm. La médiatrice de $[BC]$ coupe $[BC]$ en $I$. Calculer le périmètre du triangle $ABI$ en cm sachant que $AI = {{4 * a}}$ cm.'
+answer: '{{12 * a}}'
+explanation: 'La médiatrice de $[BC]$ coupe ce segment en son milieu $I$ : donc $BI = {{6 * a}} \div 2 = {{3 * a}}$ cm. Le périmètre du triangle $ABI$ vaut alors $AB + BI + IA = {{5 * a}} + {{3 * a}} + {{4 * a}} = {{12 * a}}$ cm.'

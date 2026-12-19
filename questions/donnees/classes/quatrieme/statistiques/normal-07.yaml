@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une enquête a été réalisée auprès de $150$ personnes. Dans le diagramme circulaire obtenu, le secteur correspondant aux cyclistes mesure $84^\circ$. Combien de personnes circulent à vélo ?
-answer: '35'
-explanation: 'Un angle de $360^\circ$ représente $150$ personnes. Par proportionnalité, $84^\circ$ représentent $\frac{84 \times 150}{360} = 35$ personnes.'
+variables:
+  a: 'randint(3, 14)'
+text: 'Une enquête a été réalisée auprès de $150$ personnes. Dans le diagramme circulaire obtenu, le secteur correspondant aux cyclistes mesure ${{12 * a}}^\circ$. Combien de personnes circulent à vélo ?'
+answer: '{{5 * a}}'
+explanation: 'Un angle de $360^\circ$ représente $150$ personnes. Par proportionnalité, ${{12 * a}}^\circ$ représentent $\frac{ {{12 * a}} \times 150}{360} = {{5 * a}}$ personnes.'

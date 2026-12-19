@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Soit $ABC$ un triangle tel que $AB = 5$ cm et $AC = 8$ cm. Son périmètre vaut $24$ cm. Quelle est la longueur de son plus grand côté en cm ?
-answer: '11'
-explanation: 'On a $BC = 24 - 5 - 8 = 11$ cm. C''est le plus grand côté, et $11 < 5 + 8$ : le triangle existe bien. Le plus grand côté mesure donc $11$ cm.'
+variables:
+  a: 'randint(4, 9)'
+  b: 'randint(10, 14)'
+text: 'Soit $ABC$ un triangle tel que $AB = {{a}}$ cm et $AC = {{b}}$ cm. Son périmètre vaut ${{2 * (a + b) - 2}}$ cm. Quelle est la longueur de son plus grand côté en cm ?'
+answer: '{{a + b - 2}}'
+explanation: 'On a $BC = {{2 * (a + b) - 2}} - {{a}} - {{b}} = {{a + b - 2}}$ cm. C''est le plus grand côté, et ${{a + b - 2}} < {{a}} + {{b}}$ : le triangle existe bien. Le plus grand côté mesure donc ${{a + b - 2}}$ cm.'

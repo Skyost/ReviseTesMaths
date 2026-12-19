@@ -1,12 +1,15 @@
 category: normal
 type: input
+variables:
+  a: 'randint(2, 6) / 20'
+  b: 'randint(4, 8) / 20'
 text: |-
   Une roue a quatre secteurs de couleurs différentes. Voici les probabilités d'obtenir chaque couleur.
 
   | Couleur | Bleu | Vert | Jaune | Rouge |
   | :---: | :---: | :---: | :---: | :---: |
-  | Probabilité | 0,2 | 0,35 | ? | 0,15 |
+  | Probabilité | {{a}} | {{b}} | ? | 0,15 |
 
   Donner la probabilité d'obtenir du jaune ou du rouge.
-answer: 0,45
-explanation: 'La probabilité du jaune vaut $1 - (0{,}2 + 0{,}35 + 0{,}15) = 1 - 0{,}7 = 0{,}3$. La probabilité d''obtenir du jaune ou du rouge vaut donc $0{,}3 + 0{,}15 = 0{,}45$.'
+answer: '{{1 - a - b}}'
+explanation: 'La probabilité du jaune vaut $1 - ({{a}} + {{b}} + 0{,}15) = 1 - {{a + b + 0.15}} = {{0.85 - a - b}}$. La probabilité d''obtenir du jaune ou du rouge vaut donc ${{0.85 - a - b}} + 0{,}15 = {{1 - a - b}}$.'

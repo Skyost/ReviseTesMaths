@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Calculer $A = 25-3\times (8-2)+4$.
-answer: '11'
-explanation: 'On calcule d''abord la parenthèse, puis la multiplication, puis on effectue les additions et soustractions de gauche à droite : $A = 25 - 3 \times 6 + 4 = 25 - 18 + 4 = 7 + 4 = 11$.'
+variables:
+  a: 'randint(20, 45)'
+  b: 'randint(2, 9)'
+text: 'Calculer $A = {{a}}-3\times (8-2)+{{b}}$.'
+answer: '{{a - 18 + b}}'
+explanation: 'On calcule d''abord la parenthèse, puis la multiplication, puis on effectue les additions et soustractions de gauche à droite : $A = {{a}} - 3 \times 6 + {{b}} = {{a}} - 18 + {{b}} = {{a - 18}} + {{b}} = {{a - 18 + b}}$.'

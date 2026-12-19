@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Pour $8$ personnes, il faut $300$ g de riz. On dispose de $825$ g de riz. Pour combien de personnes peut-on préparer ce plat ?
-answer: '22'
-explanation: 'Pour une personne, il faut $300 \div 8 = 37{,}5$ g de riz. Avec $825$ g, on peut donc préparer le plat pour $825 \div 37{,}5 = 22$ personnes.'
+variables:
+  a: 'randint(5, 17)'
+text: 'Pour $8$ personnes, il faut $300$ g de riz. On dispose de ${{75 * a}}$ g de riz. Pour combien de personnes peut-on préparer ce plat ?'
+answer: '{{2 * a}}'
+explanation: 'Pour une personne, il faut $300 \div 8 = 37{,}5$ g de riz. Avec ${{75 * a}}$ g, on peut donc préparer le plat pour ${{75 * a}} \div 37{,}5 = {{2 * a}}$ personnes.'

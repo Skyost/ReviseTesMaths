@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner le plus petit diviseur strictement positif de $42$.
+variables:
+  a: 'randint(15, 99)'
+text: 'Donner le plus petit diviseur strictement positif de ${{a}}$.'
 answer: '1'
-explanation: 'Le nombre $1$ divise tout entier : $42 = 1 \times 42$. C''est donc le plus petit diviseur strictement positif de $42$.'
+explanation: 'Le nombre $1$ divise tout entier : ${{a}} = 1 \times {{a}}$. C''est donc le plus petit diviseur strictement positif de ${{a}}$.'

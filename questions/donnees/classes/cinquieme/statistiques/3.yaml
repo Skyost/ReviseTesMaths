@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est l'effectif de la note $15$ dans la série $11;15;12;16;15$ ?
+variables:
+  a: 'randint(8, 19, [11, 12, 16])'
+text: 'Quel est l''effectif de la note ${{a}}$ dans la série $11;{{a}};12;16;{{a}}$ ?'
 answer: '2'
-explanation: 'La note $15$ apparaît en deuxième et en cinquième positions. Son effectif vaut donc $2$.'
+explanation: 'La note ${{a}}$ apparaît en deuxième et en cinquième positions. Son effectif vaut donc $2$.'

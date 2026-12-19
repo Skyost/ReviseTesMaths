@@ -1,13 +1,15 @@
 category: normal
 type: input
+variables:
+  a: 'randint(22, 42)'
 text: |-
   Voici les résultats d'une enquête.
 
   | Achat | Oui | Non |
   | :---: | :---: | :---: |
-  | Abonné | 96 | 24 |
-  | Non abonné | 54 | 26 |
+  | Abonné | {{3 * a}} | 24 |
+  | Non abonné | {{150 - 3 * a}} | 26 |
 
   On choisit une personne au hasard. Sachant qu'elle a réalisé un achat, quelle est la probabilité qu'elle soit abonnée ?
-answer: 0,64
-explanation: 'Il y a $96 + 54 = 150$ acheteurs, dont $96$ abonnés : la probabilité vaut $\frac{96}{150} = 0{,}64$.'
+answer: '{{a / 50}}'
+explanation: 'Il y a ${{3 * a}} + {{150 - 3 * a}} = 150$ acheteurs, dont ${{3 * a}}$ abonnés : la probabilité vaut $\frac{ {{3 * a}} }{150} = {{a / 50}}$.'

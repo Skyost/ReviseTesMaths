@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Dans une entreprise, le salaire mensuel moyen des $9$ employés est de $1\,850$ €. Le directeur gagne $4\,350$ € par mois. Calculer le salaire mensuel moyen des dix personnes, en euros.
-answer: '2100'
-explanation: 'La somme des dix salaires vaut $9 \times 1\,850 + 4\,350 = 16\,650 + 4\,350 = 21\,000$ €. La moyenne vaut donc $21\,000 \div 10 = 2\,100$ €.'
+variables:
+  a: 'randint(15, 24) * 100'
+  b: 'randint(35, 51) * 100'
+text: 'Dans une entreprise, le salaire mensuel moyen des $9$ employés est de ${{a}}$ €. Le directeur gagne ${{b}}$ € par mois. Calculer le salaire mensuel moyen des dix personnes, en euros.'
+answer: '{{(9 * a + b) / 10}}'
+explanation: 'La somme des dix salaires vaut $9 \times {{a}} + {{b}} = {{9 * a}} + {{b}} = {{9 * a + b}}$ €. La moyenne vaut donc ${{9 * a + b}} \div 10 = {{(9 * a + b) / 10}}$ €.'

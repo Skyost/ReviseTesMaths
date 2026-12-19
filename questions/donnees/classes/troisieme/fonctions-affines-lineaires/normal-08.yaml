@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une veste coûte $68$ € après une réduction de $15$ %. Quel était son prix en euros avant la réduction ?
-answer: '80'
-explanation: 'Une réduction de $15$ % correspond à la fonction $x \mapsto 0{,}85x$. On résout $0{,}85x = 68$ : $x = 68 \div 0{,}85 = 80$. La veste coûtait donc $80$ €.'
+variables:
+  a: 'randint(2, 9)'
+text: 'Une veste coûte ${{17 * a}}$ € après une réduction de $15$ %. Quel était son prix en euros avant la réduction ?'
+answer: '{{20 * a}}'
+explanation: 'Une réduction de $15$ % correspond à la fonction $x \mapsto 0{,}85x$. On résout $0{,}85x = {{17 * a}}$ : $x = {{17 * a}} \div 0{,}85 = {{20 * a}}$. La veste coûtait donc ${{20 * a}}$ €.'

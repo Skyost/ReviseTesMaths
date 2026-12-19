@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une tablette est partagée en $24$ carrés. Paul en mange $\frac{1}{4}$ et Lila en mange $\frac{3}{8}$. Combien de carrés ont-ils mangés à eux deux ?
-answer: '15'
-explanation: 'Paul mange $\frac{1}{4} \times 24 = 6$ carrés, et Lila $\frac{3}{8} \times 24 = 3 \times 3 = 9$ carrés. À eux deux, ils ont donc mangé $6 + 9 = 15$ carrés.'
+variables:
+  a: 'randint(2, 8)'
+text: 'Une tablette est partagée en ${{8 * a}}$ carrés. Paul en mange $\frac{1}{4}$ et Lila en mange $\frac{3}{8}$. Combien de carrés ont-ils mangés à eux deux ?'
+answer: '{{5 * a}}'
+explanation: 'Paul mange $\frac{1}{4} \times {{8 * a}} = {{2 * a}}$ carrés, et Lila $\frac{3}{8} \times {{8 * a}} = 3 \times {{a}} = {{3 * a}}$ carrés. À eux deux, ils ont donc mangé ${{2 * a}} + {{3 * a}} = {{5 * a}}$ carrés.'

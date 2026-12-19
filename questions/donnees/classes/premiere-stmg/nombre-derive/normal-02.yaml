@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: La tangente à $\mathcal{C}_f$ au point $A(-2;5)$ passe par $B(4;-4)$. Calculer $f'(-2)$.
-answer: -1,5
-explanation: 'Le nombre dérivé est le coefficient directeur de $(AB)$ : $f''(-2) = \frac{-4 - 5}{4 - (-2)} = -\frac{9}{6} = -1{,}5$.'
+variables:
+  a: 'randint(1, 4)'
+text: 'La tangente à $\mathcal{C}_f$ au point $A(-2;{{6 * a - 1}})$ passe par $B(4;-4)$. Calculer $f''(-2)$.'
+answer: '-{{a + 0.5}}'
+explanation: 'Le nombre dérivé est le coefficient directeur de $(AB)$ : $f''(-2) = \frac{-4 - {{6 * a - 1}} }{4 - (-2)} = -\frac{ {{6 * a + 3}} }{6} = -{{a + 0.5}}$.'

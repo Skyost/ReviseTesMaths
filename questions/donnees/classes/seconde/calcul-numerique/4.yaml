@@ -1,5 +1,8 @@
 category: quick
 type: expression
-text: 'Calculer $-\frac{3}{7} \times \frac{14}{9}$. Donner le résultat sous forme irréductible.'
-answer: '-2/3'
-explanation: 'On a $-\frac{3}{7} \times \frac{14}{9} = -\frac{3 \times 2 \times 7}{7 \times 3 \times 3} = -\frac{2}{3}$.'
+variables:
+  a: 'choice([5, 7, 11, 13])'
+  b: 'choice([2, 4, 5, 7, 8])'
+text: 'Calculer $-\frac{3}{ {{a}} } \times \frac{ {{b * a}} }{9}$. Donner le résultat sous forme irréductible.'
+answer: '-{{b}}/3'
+explanation: 'On a $-\frac{3}{ {{a}} } \times \frac{ {{b * a}} }{9} = -\frac{3 \times {{b}} \times {{a}} }{ {{a}} \times 3 \times 3} = -\frac{ {{b}} }{3}$.'

@@ -1,13 +1,16 @@
 category: normal
 type: input
+variables:
+  a: 'randint(4, 15)'
+  b: 'randint(5, 14)'
 text: |-
   Voici le nombre d'élèves inscrits à deux activités. Chaque élève ne pratique qu'une activité.
 
   | Classe | Judo | Danse |
   | :---: | :---: | :---: |
-  | 6e A | 8 | 7 |
-  | 6e B | 6 | 9 |
+  | 6e A | 8 | {{a}} |
+  | 6e B | 6 | {{b}} |
 
   Combien d'élèves pratiquent la danse en tout ?
-answer: '16'
-explanation: 'On additionne les deux nombres de la colonne « Danse » : $7 + 9 = 16$. Il y a donc $16$ élèves qui pratiquent la danse.'
+answer: '{{a + b}}'
+explanation: 'On additionne les deux nombres de la colonne « Danse » : ${{a}} + {{b}} = {{a + b}}$. Il y a donc ${{a + b}}$ élèves qui pratiquent la danse.'

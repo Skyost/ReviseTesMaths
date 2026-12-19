@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On choisit un nombre, on lui ajoute $3$, on multiplie le résultat par $4$ puis on retranche le quadruple du nombre de départ. Quel résultat obtient-on ?
-answer: '12'
-explanation: 'On note $x$ le nombre choisi. On obtient $4(x + 3) - 4x = 4x + 12 - 4x = 12$. Le résultat vaut donc toujours $12$.'
+variables:
+  a: 'randint(2, 9)'
+text: 'On choisit un nombre, on lui ajoute ${{a}}$, on multiplie le résultat par $4$ puis on retranche le quadruple du nombre de départ. Quel résultat obtient-on ?'
+answer: '{{4 * a}}'
+explanation: 'On note $x$ le nombre choisi. On obtient $4(x + {{a}}) - 4x = 4x + {{4 * a}} - 4x = {{4 * a}}$. Le résultat vaut donc toujours ${{4 * a}}$.'

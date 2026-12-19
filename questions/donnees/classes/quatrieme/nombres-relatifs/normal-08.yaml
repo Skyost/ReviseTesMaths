@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Simplifier $G = \frac{(3^2)^4}{3^5}$, puis donner sa valeur.
-answer: '27'
-explanation: 'On a $(3^2)^4 = 3^{2 \times 4} = 3^8$. Alors : $G = \frac{3^8}{3^5} = 3^{8 - 5} = 3^3 = 27$.'
+variables:
+  n: 'randint(3, 6)'
+  p: 'randint(2, 4)'
+text: 'Simplifier $G = \frac{(3^2)^{ {{n}} }}{3^{ {{2 * n - p}} }}$, puis donner sa valeur.'
+answer: '{{3 ^ p}}'
+explanation: 'On a $(3^2)^{ {{n}} } = 3^{2 \times {{n}} } = 3^{ {{2 * n}} }$. Alors : $G = \frac{3^{ {{2 * n}} }}{3^{ {{2 * n - p}} }} = 3^{ {{2 * n}} - {{2 * n - p}} } = 3^{ {{p}} } = {{3 ^ p}}$.'

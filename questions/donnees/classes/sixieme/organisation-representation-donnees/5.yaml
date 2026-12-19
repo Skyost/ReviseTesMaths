@@ -1,10 +1,16 @@
 category: quick
 type: input
+variables:
+  a: 'randint(10, 29)'
+  b: 'randint(10, 29)'
+  c: 'randint(10, 29)'
+conditions:
+  - 'a != b && b != c'
 text: |-
   Combien de livres a-t-on empruntés mardi ?
 
   | Jour | Lun. | Mar. | Mer. |
   | :---: | :---: | :---: | :---: |
-  | Livres | 12 | 18 | 15 |
-answer: '18'
-explanation: 'On repère la colonne « Mar. », puis on lit le nombre situé sur la ligne « Livres ». On a donc emprunté $18$ livres mardi.'
+  | Livres | {{a}} | {{b}} | {{c}} |
+answer: '{{b}}'
+explanation: 'On repère la colonne « Mar. », puis on lit le nombre situé sur la ligne « Livres ». On a donc emprunté ${{b}}$ livres mardi.'

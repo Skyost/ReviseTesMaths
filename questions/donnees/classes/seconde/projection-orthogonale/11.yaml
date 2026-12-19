@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Dans un repère orthonormé, quelle est la distance du point $A(3;-2)$ à la droite d'équation $y = 4$ ?
-answer: '6'
-explanation: 'Le projeté de $A$ sur la droite d''équation $y = 4$ est le point $(3;4)$. La distance vaut donc $|4 - (-2)| = 6$.'
+variables:
+  a: 'randint(1, 10)'
+  b: 'randint(1, 9)'
+text: 'Dans un repère orthonormé, quelle est la distance du point $A(3;-{{a}})$ à la droite d''équation $y = {{b}}$ ?'
+answer: '{{a + b}}'
+explanation: 'Le projeté de $A$ sur la droite d''équation $y = {{b}}$ est le point $(3;{{b}})$. La distance vaut donc $|{{b}} - (-{{a}})| = {{a + b}}$.'

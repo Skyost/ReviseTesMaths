@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: La courbe d'une fonction impaire $h$ passe par les points $A(-2;5)$ et $B(4;3)$. Calculer $h(2)+h(-4)$.
-answer: '-8'
-explanation: 'La fonction $h$ est impaire : $h(2) = -h(-2) = -5$ et $h(-4) = -h(4) = -3$. Donc $h(2) + h(-4) = -8$.'
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+text: 'La courbe d''une fonction impaire $h$ passe par les points $A(-2;{{a}})$ et $B(4;{{b}})$. Calculer $h(2)+h(-4)$.'
+answer: '-{{a + b}}'
+explanation: 'La fonction $h$ est impaire : $h(2) = -h(-2) = -{{a}}$ et $h(-4) = -h(4) = -{{b}}$. Donc $h(2) + h(-4) = -{{a + b}}$.'

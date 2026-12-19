@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quelle est la raison de la suite géométrique définie par $v_{n+1} = 0{,}92v_n$ et $v_0 = 100$ ?
-answer: 0,92
-explanation: 'On a $v_{n + 1} = 0{,}92 \times v_n$ : la raison vaut $0{,}92$.'
+variables:
+  a: 'randint(71, 99)'
+text: 'Quelle est la raison de la suite géométrique définie par $v_{n+1} = {{a / 100}}v_n$ et $v_0 = 100$ ?'
+answer: '{{a / 100}}'
+explanation: 'On a $v_{n + 1} = {{a / 100}} \times v_n$ : la raison vaut ${{a / 100}}$.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un cylindre de révolution de rayon $5$ cm et de hauteur $12$ cm est coupé par un plan contenant son axe. Calculer l'aire de la section en cm².
-answer: '120'
-explanation: 'La section est un rectangle, de dimensions la hauteur $12$ cm et le diamètre $2 \times 5 = 10$ cm. Son aire vaut donc $12 \times 10 = 120$ cm².'
+variables:
+  a: 'randint(2, 10)'
+  b: 'randint(7, 17)'
+text: 'Un cylindre de révolution de rayon ${{a}}$ cm et de hauteur ${{b}}$ cm est coupé par un plan contenant son axe. Calculer l''aire de la section en cm².'
+answer: '{{2 * a * b}}'
+explanation: 'La section est un rectangle, de dimensions la hauteur ${{b}}$ cm et le diamètre $2 \times {{a}} = {{2 * a}}$ cm. Son aire vaut donc ${{b}} \times {{2 * a}} = {{2 * a * b}}$ cm².'

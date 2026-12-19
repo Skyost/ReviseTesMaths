@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $-2{,}5\times (-4)$.
-answer: '10'
-explanation: 'Les deux facteurs sont négatifs : le produit est positif. Donc $-2{,}5 \times (-4) = 2{,}5 \times 4 = 10$.'
+variables:
+  a: 'randint(1, 6) + 0.5'
+  b: '2 * randint(1, 5)'
+text: 'Calculer $-{{a}}\times (-{{b}})$.'
+answer: '{{a * b}}'
+explanation: 'Les deux facteurs sont négatifs : le produit est positif. Donc $-{{a}} \times (-{{b}}) = {{a}} \times {{b}} = {{a * b}}$.'

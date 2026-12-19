@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Combien de nombres relatifs ont pour valeur absolue $6$ ?
+variables:
+  a: 'randint(2, 30)'
+text: 'Combien de nombres relatifs ont pour valeur absolue ${{a}}$ ?'
 answer: '2'
-explanation: 'Les nombres $-6$ et $6$ sont tous les deux à six unités de zéro. Il y a donc $2$ nombres relatifs dont la valeur absolue vaut $6$.'
+explanation: 'Les nombres $-{{a}}$ et ${{a}}$ sont tous les deux à ${{a}}$ unités de zéro. Il y a donc $2$ nombres relatifs dont la valeur absolue vaut ${{a}}$.'

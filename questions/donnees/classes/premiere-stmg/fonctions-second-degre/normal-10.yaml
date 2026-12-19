@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On clôture un terrain rectangulaire de périmètre $60$ m. On note $x$ la longueur d'un de ses côtés en mètres. Quelle est l'aire maximale possible en m² ?
-answer: '225'
-explanation: 'L''autre côté mesure $30 - x$ m, donc $A(x) = x(30 - x)$, de racines $0$ et $30$. La parabole est tournée vers le bas : le maximum est atteint en $x = 15$ et vaut $15 \times 15 = 225$ m².'
+variables:
+  a: 'randint(8, 25)'
+text: 'On clôture un terrain rectangulaire de périmètre ${{4 * a}}$ m. On note $x$ la longueur d''un de ses côtés en mètres. Quelle est l''aire maximale possible en m² ?'
+answer: '{{a * a}}'
+explanation: 'L''autre côté mesure ${{2 * a}} - x$ m, donc $A(x) = x({{2 * a}} - x)$, de racines $0$ et ${{2 * a}}$. La parabole est tournée vers le bas : le maximum est atteint en $x = {{a}}$ et vaut ${{a}} \times {{a}} = {{a * a}}$ m².'

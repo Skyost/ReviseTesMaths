@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une boîte contient $12$ crayons. Jules en achète $8$ boîtes et distribue $3$ crayons à chacun de ses $27$ camarades. Combien lui en reste-t-il ?
-answer: '15'
-explanation: 'Jules achète $8 \times 12 = 96$ crayons et en distribue $27 \times 3 = 81$. Il lui en reste donc $96 - 81 = 15$.'
+variables:
+  a: 'randint(8, 12)'
+  b: 'randint(22, 30)'
+text: 'Une boîte contient $12$ crayons. Jules en achète ${{a}}$ boîtes et distribue $3$ crayons à chacun de ses ${{b}}$ camarades. Combien lui en reste-t-il ?'
+answer: '{{12 * a - 3 * b}}'
+explanation: 'Jules achète ${{a}} \times 12 = {{12 * a}}$ crayons et en distribue ${{b}} \times 3 = {{3 * b}}$. Il lui en reste donc ${{12 * a}} - {{3 * b}} = {{12 * a - 3 * b}}$.'

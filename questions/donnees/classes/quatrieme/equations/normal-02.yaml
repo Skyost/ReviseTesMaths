@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Résoudre l'équation $2-5x = 3x+18$.
-answer: '-2'
-explanation: On a $2-8x = 18$, puis $-8x = 16$. On divise les deux membres par $-8$ et on obtient $x = -2$.
+variables:
+  a: 'randint(2, 8)'
+text: 'Résoudre l''équation $2-5x = 3x+{{2 + 8 * a}}$.'
+answer: '{{-a}}'
+explanation: 'On a $2-8x = {{2 + 8 * a}}$, puis $-8x = {{8 * a}}$. On divise les deux membres par $-8$ et on obtient $x = -{{a}}$.'

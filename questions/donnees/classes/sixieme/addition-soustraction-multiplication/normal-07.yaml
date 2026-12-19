@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Calculer $B = 25-2{,}5\times (6{,}4-1{,}2)$.
-answer: '12'
-explanation: 'On effectue d''abord le calcul entre parenthèses, puis la multiplication : $B = 25 - 2{,}5 \times 5{,}2 = 25 - 13 = 12$.'
+variables:
+  a: 'randint(18, 35)'
+text: 'Calculer $B = {{a}}-2{,}5\times (6{,}4-1{,}2)$.'
+answer: '{{a - 13}}'
+explanation: 'On effectue d''abord le calcul entre parenthèses, puis la multiplication : $B = {{a}} - 2{,}5 \times 5{,}2 = {{a}} - 13 = {{a - 13}}$.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un parallélogramme a pour périmètre $38$ cm. Un de ses côtés mesure $7{,}5$ cm. Quelle est la longueur, en cm, d'un côté consécutif ?
-answer: 11,5
-explanation: 'Les côtés opposés ont la même longueur : deux côtés consécutifs mesurent donc à eux deux $38 \div 2 = 19$ cm. Le côté consécutif mesure donc $19 - 7{,}5 = 11{,}5$ cm.'
+variables:
+  a: 'randint(18, 29)'
+  b: 'randint(4, 9) + 0.5'
+text: 'Un parallélogramme a pour périmètre ${{2 * a}}$ cm. Un de ses côtés mesure ${{b}}$ cm. Quelle est la longueur, en cm, d''un côté consécutif ?'
+answer: '{{a - b}}'
+explanation: 'Les côtés opposés ont la même longueur : deux côtés consécutifs mesurent donc à eux deux ${{2 * a}} \div 2 = {{a}}$ cm. Le côté consécutif mesure donc ${{a}} - {{b}} = {{a - b}}$ cm.'

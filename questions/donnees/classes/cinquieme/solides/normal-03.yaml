@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: La base d'un prisme droit est un triangle rectangle dont les côtés de l'angle droit mesurent $6$ cm et $4$ cm. La hauteur du prisme mesure $9$ cm. Donner son volume en cm³.
-answer: '108'
-explanation: 'La base a pour aire $\frac{6 \times 4}{2} = 12$ cm². Le volume du prisme vaut donc $12 \times 9 = 108$ cm³.'
+variables:
+  a: 'randint(3, 8)'
+  b: 'randint(3, 7)'
+  c: 'randint(4, 10)'
+text: 'La base d''un prisme droit est un triangle rectangle dont les côtés de l''angle droit mesurent ${{2 * a}}$ cm et ${{b}}$ cm. La hauteur du prisme mesure ${{c}}$ cm. Donner son volume en cm³.'
+answer: '{{a * b * c}}'
+explanation: 'La base a pour aire $\frac{ {{2 * a}} \times {{b}} }{2} = {{a * b}}$ cm². Le volume du prisme vaut donc ${{a * b}} \times {{c}} = {{a * b * c}}$ cm³.'

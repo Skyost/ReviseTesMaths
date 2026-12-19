@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une urne contient $4$ boules vertes et $8$ boules rouges. Combien de boules vertes faut-il ajouter pour que les deux couleurs soient équiprobables lors d'un tirage au hasard ?
-answer: '4'
-explanation: 'Il faut autant de boules vertes que de boules rouges, c''est-à-dire $8$. Il faut donc ajouter $8 - 4 = 4$ boules vertes.'
+variables:
+  a: 'randint(2, 12)'
+text: 'Une urne contient ${{a}}$ boules vertes et ${{2 * a}}$ boules rouges. Combien de boules vertes faut-il ajouter pour que les deux couleurs soient équiprobables lors d''un tirage au hasard ?'
+answer: '{{a}}'
+explanation: 'Il faut autant de boules vertes que de boules rouges, c''est-à-dire ${{2 * a}}$. Il faut donc ajouter ${{2 * a}} - {{a}} = {{a}}$ boules vertes.'

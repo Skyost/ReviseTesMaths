@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: Calculer astucieusement $B = -7{,}4+12{,}8+7{,}4-2{,}8$.
-answer: '10'
-explanation: 'On regroupe astucieusement les termes : $B = (-7{,}4 + 7{,}4) + (12{,}8 - 2{,}8) = 0 + 10 = 10$.'
+variables:
+  a: 'randint(1, 8) + randint(1, 9) / 10'
+  b: 'randint(6, 19)'
+  c: 'randint(2, 6) + randint(1, 9) / 10'
+text: 'Calculer astucieusement $B = -{{a}}+{{b + c}}+{{a}}-{{c}}$.'
+answer: '{{b}}'
+explanation: 'On regroupe astucieusement les termes : $B = (-{{a}} + {{a}}) + ({{b + c}} - {{c}}) = 0 + {{b}} = {{b}}$.'

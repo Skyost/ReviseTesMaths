@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: La somme de trois nombres vaut $-6$. Les deux premiers nombres sont $-13$ et $9$. Quel est le troisième ?
-answer: '-2'
-explanation: 'Les deux premiers nombres ont pour somme $-13 + 9 = -4$. Le troisième vaut donc $-6 - (-4) = -6 + 4 = -2$.'
+variables:
+  a: 'randint(6, 14)'
+text: 'La somme de trois nombres vaut $-{{a}}$. Les deux premiers nombres sont $-13$ et $9$. Quel est le troisième ?'
+answer: '-{{a - 4}}'
+explanation: 'Les deux premiers nombres ont pour somme $-13 + 9 = -4$. Le troisième vaut donc $-{{a}} - (-4) = -{{a}} + 4 = -{{a - 4}}$.'

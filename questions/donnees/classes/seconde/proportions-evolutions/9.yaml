@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $25$ % de $60$ %. Donner le résultat en %.
-answer: '15'
-explanation: 'On a $0{,}25 \times 0{,}6 = 0{,}15$, soit $15$ %.'
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(3, 9)'
+text: 'Calculer ${{5 * a}}$ % de ${{10 * b}}$ %. Donner le résultat en %.'
+answer: '{{a * b / 2}}'
+explanation: 'On a ${{a / 20}} \times {{b / 10}} = {{a * b / 200}}$, soit ${{a * b / 2}}$ %.'

@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Quel entier est égal à $4\times \frac{9}{4}$ ?
-answer: '9'
-explanation: 'Par définition, $\frac{9}{4}$ est le nombre qui, multiplié par $4$, donne $9$. Donc $4 \times \frac{9}{4} = 9$.'
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(7, 19)'
+conditions:
+  - 'b % a != 0'
+text: 'Quel entier est égal à ${{a}}\times \frac{ {{b}} }{ {{a}} }$ ?'
+answer: '{{b}}'
+explanation: 'Par définition, $\frac{ {{b}} }{ {{a}} }$ est le nombre qui, multiplié par ${{a}}$, donne ${{b}}$. Donc ${{a}} \times \frac{ {{b}} }{ {{a}} } = {{b}}$.'

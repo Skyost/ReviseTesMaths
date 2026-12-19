@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Le prix de $4$ kg de pommes est $9$ €. Quel est le prix d'un kg en euros ?
-answer: 2,25
-explanation: 'On revient à l''unité : $9 \div 4 = 2{,}25$. Un kilogramme de pommes coûte donc $2{,}25$ €.'
+variables:
+  a: 'randint(7, 15)'
+text: 'Le prix de $4$ kg de pommes est ${{a}}$ €. Quel est le prix d''un kg en euros ?'
+answer: '{{a / 4}}'
+explanation: 'On revient à l''unité : ${{a}} \div 4 = {{a / 4}}$. Un kilogramme de pommes coûte donc ${{a / 4}}$ €.'

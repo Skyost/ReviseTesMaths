@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: On partage un angle plat en trois angles adjacents de mesures $38^\circ$, $57^\circ$ et $x^\circ$. Déterminer $x$.
-answer: '85'
-explanation: 'Les trois angles forment un angle plat, donc leurs mesures ont pour somme $180^\circ$. Or, $38 + 57 = 95$. Alors $x = 180 - 95 = 85$.'
+variables:
+  a: 'randint(22, 60)'
+  b: 'randint(40, 78)'
+text: 'On partage un angle plat en trois angles adjacents de mesures ${{a}}^\circ$, ${{b}}^\circ$ et $x^\circ$. Déterminer $x$.'
+answer: '{{180 - a - b}}'
+explanation: 'Les trois angles forment un angle plat, donc leurs mesures ont pour somme $180^\circ$. Or, ${{a}} + {{b}} = {{a + b}}$. Alors $x = 180 - {{a + b}} = {{180 - a - b}}$.'

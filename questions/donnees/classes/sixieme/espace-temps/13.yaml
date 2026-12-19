@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un cube est formé de $2$ couches de $4$ cubes identiques. Combien contient-il de petits cubes ?
-answer: '8'
-explanation: 'Chaque couche contient $4$ petits cubes. Avec $2$ couches, on en compte $2 \times 4 = 8$.'
+variables:
+  a: 'randint(2, 6)'
+text: 'Un cube est formé de ${{a}}$ couches de ${{a * a}}$ cubes identiques. Combien contient-il de petits cubes ?'
+answer: '{{a * a * a}}'
+explanation: 'Chaque couche contient ${{a * a}}$ petits cubes. Avec ${{a}}$ couches, on en compte ${{a}} \times {{a * a}} = {{a * a * a}}$.'

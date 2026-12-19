@@ -1,5 +1,7 @@
 category: quick
 type: yesNo
-text: $(-1)^{101} = -1$.
+variables:
+  n: 'randint(10, 99)'
+text: '$(-1)^{ {{2 * n + 1}} } = -1$.'
 answer: true
-explanation: 'On regroupe $100$ des facteurs en $50$ paires, de produit $1$ : il reste un facteur égal à $-1$. Donc $(-1)^{101} = -1$ : l''affirmation est vraie.'
+explanation: 'On regroupe ${{2 * n}}$ des facteurs en ${{n}}$ paires, de produit $1$ : il reste un facteur égal à $-1$. Donc $(-1)^{ {{2 * n + 1}} } = -1$ : l''affirmation est vraie.'

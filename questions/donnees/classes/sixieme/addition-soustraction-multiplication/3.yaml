@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Dans le calcul $15{,}6-4{,}2 = 11{,}4$, quelle est la différence ?
-answer: 11,4
-explanation: 'La différence est le résultat d''une soustraction. Ici, $15{,}6$ et $4{,}2$ sont les termes, et la différence vaut donc $11{,}4$.'
+variables:
+  a: 'randint(11, 21) + randint(1, 9) / 10'
+  b: 'randint(2, 8) + randint(1, 9) / 10'
+text: 'Dans le calcul ${{a}}-{{b}} = {{a - b}}$, quelle est la différence ?'
+answer: '{{a - b}}'
+explanation: 'La différence est le résultat d''une soustraction. Ici, ${{a}}$ et ${{b}}$ sont les termes, et la différence vaut donc ${{a - b}}$.'

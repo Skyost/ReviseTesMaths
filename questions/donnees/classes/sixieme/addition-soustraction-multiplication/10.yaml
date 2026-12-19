@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Quel nombre faut-il retrancher à $20$ pour obtenir $12{,}5$ ?
-answer: 7,5
-explanation: 'On cherche le nombre qui, retranché à $20$, donne $12{,}5$ : il s''agit de la différence $20 - 12{,}5 = 7{,}5$. Il faut donc retrancher $7{,}5$.'
+variables:
+  a: 'randint(15, 30)'
+  b: 'randint(6, 13) + 0.5'
+text: 'Quel nombre faut-il retrancher à ${{a}}$ pour obtenir ${{b}}$ ?'
+answer: '{{a - b}}'
+explanation: 'On cherche le nombre qui, retranché à ${{a}}$, donne ${{b}}$ : il s''agit de la différence ${{a}} - {{b}} = {{a - b}}$. Il faut donc retrancher ${{a - b}}$.'

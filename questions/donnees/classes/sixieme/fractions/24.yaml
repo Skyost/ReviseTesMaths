@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $\frac{3}{8}+\frac{5}{8}$.
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(3, 8)'
+text: 'Calculer $\frac{ {{a}} }{ {{a + b}} }+\frac{ {{b}} }{ {{a + b}} }$.'
 answer: '1'
-explanation: 'Les fractions ont le même dénominateur : on additionne les numérateurs. Alors $\frac{3}{8} + \frac{5}{8} = \frac{8}{8} = 1$.'
+explanation: 'Les fractions ont le même dénominateur : on additionne les numérateurs. Alors $\frac{ {{a}} }{ {{a + b}} } + \frac{ {{b}} }{ {{a + b}} } = \frac{ {{a + b}} }{ {{a + b}} } = 1$.'

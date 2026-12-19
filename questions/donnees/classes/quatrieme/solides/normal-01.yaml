@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: Un prisme droit a pour base un triangle rectangle dont les côtés de l'angle droit mesurent $5$ cm et $8$ cm. La hauteur du prisme mesure $7$ cm. Calculer son volume en cm³.
-answer: '140'
-explanation: 'La base a pour aire $\frac{5 \times 8}{2} = 20$ cm². Le volume du prisme vaut donc $\mathcal{V} = 20 \times 7 = 140$ cm³.'
+variables:
+  a: 'randint(3, 9)'
+  b: 'randint(2, 6)'
+  c: 'randint(4, 12)'
+text: 'Un prisme droit a pour base un triangle rectangle dont les côtés de l''angle droit mesurent ${{a}}$ cm et ${{2 * b}}$ cm. La hauteur du prisme mesure ${{c}}$ cm. Calculer son volume en cm³.'
+answer: '{{a * b * c}}'
+explanation: 'La base a pour aire $\frac{ {{a}} \times {{2 * b}} }{2} = {{a * b}}$ cm². Le volume du prisme vaut donc $\mathcal{V} = {{a * b}} \times {{c}} = {{a * b * c}}$ cm³.'

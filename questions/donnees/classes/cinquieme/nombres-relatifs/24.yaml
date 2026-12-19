@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Dans un repère, donner l'ordonnée du point $B(2;-7)$.
-answer: '-7'
-explanation: 'L''ordonnée est la seconde coordonnée. L''ordonnée de $B(2;-7)$ est donc $-7$ (et son abscisse est $2$).'
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+text: 'Dans un repère, donner l''ordonnée du point $B({{a}};-{{b}})$.'
+answer: '-{{b}}'
+explanation: 'L''ordonnée est la seconde coordonnée. L''ordonnée de $B({{a}};-{{b}})$ est donc $-{{b}}$ (et son abscisse est ${{a}}$).'

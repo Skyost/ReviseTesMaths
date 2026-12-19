@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une homothétie de rapport positif transforme une figure d'aire $75$ cm² en une figure d'aire $12$ cm². Déterminer son rapport.
-answer: 0,4
-explanation: 'Le carré du rapport vaut $\frac{12}{75} = 0{,}16$. Le rapport étant positif, il vaut $\sqrt{0{,}16} = 0{,}4$.'
+variables:
+  a: 'randint(1, 4)'
+text: 'Une homothétie de rapport positif transforme une figure d''aire $75$ cm² en une figure d''aire ${{3 * a * a}}$ cm². Déterminer son rapport.'
+answer: '{{a / 5}}'
+explanation: 'Le carré du rapport vaut $\frac{ {{3 * a * a}} }{75} = {{a * a / 25}}$. Le rapport étant positif, il vaut $\sqrt{ {{a * a / 25}} } = {{a / 5}}$.'

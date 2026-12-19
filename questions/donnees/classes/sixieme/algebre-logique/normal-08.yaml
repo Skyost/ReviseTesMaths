@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: La somme de trois nombres entiers consécutifs vaut $72$. Donner le plus grand de ces nombres.
-answer: '25'
-explanation: 'Trois entiers consécutifs s''écrivent « le nombre du milieu moins $1$ », « le nombre du milieu » et « le nombre du milieu plus $1$ ». Leur somme vaut donc trois fois le nombre du milieu : $72 \div 3 = 24$. Les nombres sont $23$, $24$ et $25$ : le plus grand est $25$.'
+variables:
+  a: 'randint(12, 49)'
+text: 'La somme de trois nombres entiers consécutifs vaut ${{3 * a}}$. Donner le plus grand de ces nombres.'
+answer: '{{a + 1}}'
+explanation: 'Trois entiers consécutifs s''écrivent « le nombre du milieu moins $1$ », « le nombre du milieu » et « le nombre du milieu plus $1$ ». Leur somme vaut donc trois fois le nombre du milieu : ${{3 * a}} \div 3 = {{a}}$. Les nombres sont ${{a - 1}}$, ${{a}}$ et ${{a + 1}}$ : le plus grand est ${{a + 1}}$.'

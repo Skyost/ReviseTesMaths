@@ -1,12 +1,14 @@
 category: normal
 type: input
+variables:
+  a: 'randint(3, 12)'
 text: |-
   Voici le tableau de variations du prix $P(t)$ d'un article en euros, $t$ désignant le nombre de mois écoulés.
 
   | $t$ | 0 |   | 4 |   | 10 |
   | :---: | :---: | :---: | :---: | :---: | :---: |
-  | $P(t)$ | 80 | $\searrow$ | 56 | $\nearrow$ | 70 |
+  | $P(t)$ | 80 | $\searrow$ | {{80 - 4 * a}} | $\nearrow$ | 70 |
 
   De quel pourcentage le prix a-t-il baissé entre le début et le moment où il est minimal ?
-answer: '30'
-explanation: 'Le prix passe de $80$ € à $56$ €. Le taux d''évolution vaut $\frac{56 - 80}{80} = -0{,}3$ : le prix a donc baissé de $30$ %.'
+answer: '{{a * 5}}'
+explanation: 'Le prix passe de $80$ € à ${{80 - 4 * a}}$ €. Le taux d''évolution vaut $\frac{ {{80 - 4 * a}} - 80}{80} = -{{a / 20}}$ : le prix a donc baissé de ${{a * 5}}$ %.'

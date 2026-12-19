@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Sur une demi-droite graduée, l'intervalle entre $2{,}3$ et $2{,}4$ est partagé en $10$ intervalles de même longueur. Donner l'abscisse du septième trait après $2{,}3$.
-answer: 2,37
-explanation: 'L''intervalle de $0{,}1$ est partagé en $10$ : chaque graduation correspond à un centième. Le septième trait a donc pour abscisse $2{,}3 + 0{,}07 = 2{,}37$.'
+variables:
+  a: 'randint(1, 12) + randint(1, 8) / 10'
+text: 'Sur une demi-droite graduée, l''intervalle entre ${{a}}$ et ${{a + 0.1}}$ est partagé en $10$ intervalles de même longueur. Donner l''abscisse du septième trait après ${{a}}$.'
+answer: '{{a + 0.07}}'
+explanation: 'L''intervalle de $0{,}1$ est partagé en $10$ : chaque graduation correspond à un centième. Le septième trait a donc pour abscisse ${{a}} + 0{,}07 = {{a + 0.07}}$.'

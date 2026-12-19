@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Dans une série ordonnée de $11$ valeurs, à quel rang se trouve la médiane ?
-answer: '6'
-explanation: 'Il doit y avoir autant de valeurs avant la médiane qu''après : $5$ de chaque côté. La médiane est donc au rang $6$.'
+variables:
+  a: 'randint(3, 18)'
+text: 'Dans une série ordonnée de ${{2 * a + 1}}$ valeurs, à quel rang se trouve la médiane ?'
+answer: '{{a + 1}}'
+explanation: 'Il doit y avoir autant de valeurs avant la médiane qu''après : ${{a}}$ de chaque côté. La médiane est donc au rang ${{a + 1}}$.'

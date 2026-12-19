@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un jardin de $20$ m sur $12$ m comporte une allée de $1$ m de large tout autour, à l'intérieur du jardin. Calculer l'aire de l'allée en m².
-answer: '60'
-explanation: 'Le rectangle intérieur à l''allée mesure $20 - 2 = 18$ m sur $12 - 2 = 10$ m. L''aire de l''allée vaut donc $20 \times 12 - 18 \times 10 = 240 - 180 = 60$ m².'
+variables:
+  a: 'randint(15, 28)'
+  b: 'randint(7, 13)'
+text: 'Un jardin de ${{a}}$ m sur ${{b}}$ m comporte une allée de $1$ m de large tout autour, à l''intérieur du jardin. Calculer l''aire de l''allée en m².'
+answer: '{{2 * (a + b) - 4}}'
+explanation: 'Le rectangle intérieur à l''allée mesure ${{a}} - 2 = {{a - 2}}$ m sur ${{b}} - 2 = {{b - 2}}$ m. L''aire de l''allée vaut donc ${{a}} \times {{b}} - {{a - 2}} \times {{b - 2}} = {{a * b}} - {{(a - 2) * (b - 2)}} = {{2 * (a + b) - 4}}$ m².'

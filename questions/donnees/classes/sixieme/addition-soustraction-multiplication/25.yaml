@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $1{,}75+6{,}3+0{,}25$.
-answer: 8,3
-explanation: 'On regroupe les termes dont la somme est un nombre entier : $1{,}75 + 0{,}25 = 2$. Il reste alors à calculer $2 + 6{,}3 = 8{,}3$.'
+variables:
+  a: 'randint(3, 9) + randint(1, 9) / 10'
+text: 'Calculer $1{,}75+{{a}}+0{,}25$.'
+answer: '{{a + 2}}'
+explanation: 'On regroupe les termes dont la somme est un nombre entier : $1{,}75 + 0{,}25 = 2$. Il reste alors à calculer $2 + {{a}} = {{a + 2}}$.'

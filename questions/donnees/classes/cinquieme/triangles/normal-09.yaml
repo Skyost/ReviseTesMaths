@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: $A$, $B$ et $C$ sont alignés dans cet ordre. On a $\widehat{ABD} = 110^\circ$ et $\widehat{BDC} = 55^\circ$. Donner la mesure de $\widehat{BCD}$ en degrés.
-answer: '55'
-explanation: 'Les angles $\widehat{ABD}$ et $\widehat{DBC}$ sont supplémentaires : $\widehat{DBC} = 180^\circ - 110^\circ = 70^\circ$. Dans le triangle $BCD$ : $\widehat{BCD} = 180^\circ - 70^\circ - 55^\circ = 55^\circ$.'
+variables:
+  a: 'randint(47, 75)'
+text: '$A$, $B$ et $C$ sont alignés dans cet ordre. On a $\widehat{ABD} = {{2 * a}}^\circ$ et $\widehat{BDC} = {{a}}^\circ$. Donner la mesure de $\widehat{BCD}$ en degrés.'
+answer: '{{a}}'
+explanation: 'Les angles $\widehat{ABD}$ et $\widehat{DBC}$ sont supplémentaires : $\widehat{DBC} = 180^\circ - {{2 * a}}^\circ = {{180 - 2 * a}}^\circ$. Dans le triangle $BCD$ : $\widehat{BCD} = 180^\circ - {{180 - 2 * a}}^\circ - {{a}}^\circ = {{a}}^\circ$.'

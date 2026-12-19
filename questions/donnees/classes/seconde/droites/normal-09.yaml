@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une place adulte et deux places enfants coûtent $22$ €. Deux places adultes et une place enfant coûtent $29$ €. Quel est le prix d'une place adulte, en euros ?
-answer: '12'
-explanation: 'On note $x$ le prix d''une place adulte et $y$ celui d''une place enfant : $x + 2y = 22$ et $2x + y = 29$. En doublant la seconde et en retranchant la première : $3x = 36$. Une place adulte coûte donc $12$ €.'
+variables:
+  a: 'randint(9, 16)'
+  b: 'randint(4, 8)'
+text: 'Une place adulte et deux places enfants coûtent ${{a + 2 * b}}$ €. Deux places adultes et une place enfant coûtent ${{2 * a + b}}$ €. Quel est le prix d''une place adulte, en euros ?'
+answer: '{{a}}'
+explanation: 'On note $x$ le prix d''une place adulte et $y$ celui d''une place enfant : $x + 2y = {{a + 2 * b}}$ et $2x + y = {{2 * a + b}}$. En doublant la seconde et en retranchant la première : $3x = {{3 * a}}$. Une place adulte coûte donc ${{a}}$ €.'

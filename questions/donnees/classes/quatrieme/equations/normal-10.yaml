@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un père a $42$ ans et son fils a $12$ ans. Dans combien d'années le père aura-t-il le double de l'âge de son fils ?
-answer: '18'
-explanation: 'Dans $x$ années, le père aura $42 + x$ ans et le fils $12 + x$ ans. Alors : $42 + x = 2(12 + x)$, soit $42 + x = 24 + 2x$. Donc $x = 18$ : ce sera dans $18$ ans.'
+variables:
+  a: 'randint(36, 49)'
+  b: 'randint(8, 14)'
+text: 'Un père a ${{a}}$ ans et son fils a ${{b}}$ ans. Dans combien d''années le père aura-t-il le double de l''âge de son fils ?'
+answer: '{{a - 2 * b}}'
+explanation: 'Dans $x$ années, le père aura ${{a}} + x$ ans et le fils ${{b}} + x$ ans. Alors : ${{a}} + x = 2({{b}} + x)$, soit ${{a}} + x = {{2 * b}} + 2x$. Donc $x = {{a - 2 * b}}$ : ce sera dans ${{a - 2 * b}}$ ans.'

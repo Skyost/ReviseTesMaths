@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Soit $f:x\mapsto 8$. Donner $f'(3)$.
+variables:
+  a: 'randint(2, 19)'
+  b: 'randint(1, 9)'
+text: 'Soit $f:x\mapsto {{a}}$. Donner $f''({{b}})$.'
 answer: '0'
-explanation: 'La dérivée d''une fonction constante est nulle : $f''(3) = 0$.'
+explanation: 'La dérivée d''une fonction constante est nulle : $f''({{b}}) = 0$.'

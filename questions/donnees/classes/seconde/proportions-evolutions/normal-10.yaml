@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un magasin propose deux remises successives de $20$ % puis de $10$ % sur un article à $150$ €. Un second magasin propose le même article à $150$ € avec une remise de $30$ %. Quelle est la différence de prix en euros entre les deux offres après remises ?
-answer: '3'
-explanation: 'Le premier prix vaut $150 \times 0{,}8 \times 0{,}9 = 108$ €, et le second $150 \times 0{,}7 = 105$ €. La différence est donc de $3$ €.'
+variables:
+  a: 'randint(2, 12)'
+text: 'Un magasin propose deux remises successives de $20$ % puis de $10$ % sur un article à ${{50 * a}}$ €. Un second magasin propose le même article à ${{50 * a}}$ € avec une remise de $30$ %. Quelle est la différence de prix en euros entre les deux offres après remises ?'
+answer: '{{a}}'
+explanation: 'Le premier prix vaut ${{50 * a}} \times 0{,}8 \times 0{,}9 = {{36 * a}}$ €, et le second ${{50 * a}} \times 0{,}7 = {{35 * a}}$ €. La différence est donc de ${{a}}$ €.'

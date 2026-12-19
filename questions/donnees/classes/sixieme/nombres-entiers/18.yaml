@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Sur une demi-droite graduée de $100$ en $100$, quelle graduation suit $2\,700$ ?
-answer: '2800'
-explanation: 'D''une graduation à la suivante, on ajoute $100$ : $2\,700 + 100 = 2\,800$.'
+variables:
+  a: 'randint(11, 78)'
+text: 'Sur une demi-droite graduée de $100$ en $100$, quelle graduation suit ${{100 * a}}$ ?'
+answer: '{{100 * (a + 1)}}'
+explanation: 'D''une graduation à la suivante, on ajoute $100$ : ${{100 * a}} + 100 = {{100 * (a + 1)}}$.'

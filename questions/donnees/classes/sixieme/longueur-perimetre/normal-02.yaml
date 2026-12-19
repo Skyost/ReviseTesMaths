@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un rectangle a pour périmètre $54$ cm et pour longueur $17$ cm. Calculer sa largeur en cm.
-answer: '10'
-explanation: 'Le demi-périmètre (longueur + largeur) vaut $54 \div 2 = 27$ cm. La largeur vaut donc $27 - 17 = 10$ cm.'
+variables:
+  a: 'randint(13, 26)'
+  b: 'randint(4, 12)'
+text: 'Un rectangle a pour périmètre ${{2 * (a + b)}}$ cm et pour longueur ${{a}}$ cm. Calculer sa largeur en cm.'
+answer: '{{b}}'
+explanation: 'Le demi-périmètre (longueur + largeur) vaut ${{2 * (a + b)}} \div 2 = {{a + b}}$ cm. La largeur vaut donc ${{a + b}} - {{a}} = {{b}}$ cm.'

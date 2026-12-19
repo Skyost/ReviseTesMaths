@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une ficelle de $6{,}3$ m est découpée en $7$ morceaux de même longueur. Combien mesure chaque morceau, en cm ?
-answer: '90'
-explanation: 'On convertit : $6{,}3$ m $= 630$ cm. Chaque morceau mesure donc $630 \div 7 = 90$ cm.'
+variables:
+  a: 'randint(3, 9)'
+  b: 'randint(4, 14)'
+text: 'Une ficelle de ${{a * b / 10}}$ m est découpée en ${{a}}$ morceaux de même longueur. Combien mesure chaque morceau, en cm ?'
+answer: '{{10 * b}}'
+explanation: 'On convertit : ${{a * b / 10}}$ m $= {{10 * a * b}}$ cm. Chaque morceau mesure donc ${{10 * a * b}} \div {{a}} = {{10 * b}}$ cm.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Soit $(u_n)$ une suite arithmétique telle que $u_3 = 14$ et $u_9 = 38$. Déterminer sa raison.
-answer: '4'
-explanation: 'On a $u_9 = u_3 + 6r$ : $38 = 14 + 6r$. Donc $r = \frac{24}{6} = 4$.'
+variables:
+  a: 'randint(6, 18)'
+  b: 'randint(2, 8)'
+text: 'Soit $(u_n)$ une suite arithmétique telle que $u_3 = {{a}}$ et $u_9 = {{a + 6 * b}}$. Déterminer sa raison.'
+answer: '{{b}}'
+explanation: 'On a $u_9 = u_3 + 6r$ : ${{a + 6 * b}} = {{a}} + 6r$. Donc $r = \frac{ {{6 * b}} }{6} = {{b}}$.'

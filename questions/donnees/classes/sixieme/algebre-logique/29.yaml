@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Un motif de rang $5$ comporte $5$ groupes de $3$ points et un point isolé. Combien compte-t-il de points ?
-answer: '16'
-explanation: 'Les cinq groupes contiennent $5 \times 3 = 15$ points. En ajoutant le point isolé, on obtient $15 + 1 = 16$ points.'
+variables:
+  a: 'randint(3, 12)'
+  b: 'randint(2, 6)'
+text: 'Un motif de rang ${{a}}$ comporte ${{a}}$ groupes de ${{b}}$ points et un point isolé. Combien compte-t-il de points ?'
+answer: '{{a * b + 1}}'
+explanation: 'Les ${{a}}$ groupes contiennent ${{a}} \times {{b}} = {{a * b}}$ points. En ajoutant le point isolé, on obtient ${{a * b}} + 1 = {{a * b + 1}}$ points.'

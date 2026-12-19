@@ -1,13 +1,18 @@
 category: normal
 type: input
+variables:
+  a: 'randint(2, 7) / 10'
+  b: 'randint(2, 7) / 10'
+conditions:
+  - 'a != b'
 text: |-
   On réalise deux échantillons dans les mêmes conditions.
 
   | Échantillon | A | B |
   | :---: | :---: | :---: |
   | Taille | 200 | 800 |
-  | Fréquence | 0,4 | 0,5 |
+  | Fréquence | {{a}} | {{b}} |
 
   Calculer la fréquence observée sur l'ensemble des essais.
-answer: 0,48
-explanation: 'Les nombres de succès sont $200 \times 0{,}4 = 80$ et $800 \times 0{,}5 = 400$. Sur l''ensemble, la fréquence vaut donc $\frac{480}{1\,000} = 0{,}48$.'
+answer: '{{(a + 4 * b) / 5}}'
+explanation: 'Les nombres de succès sont $200 \times {{a}} = {{200 * a}}$ et $800 \times {{b}} = {{800 * b}}$. Sur l''ensemble, la fréquence vaut donc $\frac{ {{200 * a + 800 * b}} }{1\,000} = {{(a + 4 * b) / 5}}$.'

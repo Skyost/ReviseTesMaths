@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Calculer $A = 2a^2-3b$ pour $a = -4$ et $b = -5$.
-answer: '47'
-explanation: 'On remplace les lettres, sans oublier les parenthèses : $A = 2 \times (-4)^2 - 3 \times (-5) = 2 \times 16 + 15 = 32 + 15 = 47$.'
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(2, 7)'
+text: 'Calculer $A = 2a^2-3b$ pour $a = -{{a}}$ et $b = -{{b}}$.'
+answer: '{{2 * a * a + 3 * b}}'
+explanation: 'On remplace les lettres, sans oublier les parenthèses : $A = 2 \times (-{{a}})^2 - 3 \times (-{{b}}) = 2 \times {{a * a}} + {{3 * b}} = {{2 * a * a}} + {{3 * b}} = {{2 * a * a + 3 * b}}$.'

@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un feu est vert avec une probabilité de $0{,}6$ à l'arrivée d'un automobiliste. On suppose que les passages sont indépendants. Sur quatre passages, quelle est la probabilité que le feu soit vert pour la première fois au quatrième passage ?
-answer: 0,0384
-explanation: 'Un seul chemin convient, $EEES$ : sa probabilité vaut $0{,}4^3 \times 0{,}6 = 0{,}0384$.'
+variables:
+  a: 'randint(2, 8) / 10'
+text: 'Un feu est vert avec une probabilité de ${{a}}$ à l''arrivée d''un automobiliste. On suppose que les passages sont indépendants. Sur quatre passages, quelle est la probabilité que le feu soit vert pour la première fois au quatrième passage ?'
+answer: '{{(1 - a) ^ 3 * a}}'
+explanation: 'Un seul chemin convient, $EEES$ : sa probabilité vaut ${{1 - a}}^3 \times {{a}} = {{(1 - a) ^ 3 * a}}$.'

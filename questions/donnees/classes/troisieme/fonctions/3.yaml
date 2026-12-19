@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On sait que $g(-2) = 5$. Donner un antécédent de $5$ par $g$.
-answer: '-2'
-explanation: 'On a $g(-2) = 5$ : le nombre $-2$ est donc un antécédent de $5$ par $g$.'
+variables:
+  a: 'randint(1, 13)'
+  b: 'randint(2, 12)'
+text: 'On sait que $g(-{{a}}) = {{b}}$. Donner un antécédent de ${{b}}$ par $g$.'
+answer: '-{{a}}'
+explanation: 'On a $g(-{{a}}) = {{b}}$ : le nombre $-{{a}}$ est donc un antécédent de ${{b}}$ par $g$.'

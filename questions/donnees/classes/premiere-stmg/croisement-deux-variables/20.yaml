@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Dans un groupe de $80$ clients, $50$ possèdent une carte et $20$ de ces derniers sont étudiants. Pour calculer la fréquence des étudiants parmi les détenteurs de la carte, par quel nombre divise-t-on $20$ ?
-answer: '50'
-explanation: 'La population de référence est celle des détenteurs de la carte : on divise donc par $50$.'
+variables:
+  a: 'randint(36, 69)'
+  b: 'randint(11, 29)'
+text: 'Dans un groupe de $80$ clients, ${{a}}$ possèdent une carte et ${{b}}$ de ces derniers sont étudiants. Pour calculer la fréquence des étudiants parmi les détenteurs de la carte, par quel nombre divise-t-on ${{b}}$ ?'
+answer: '{{a}}'
+explanation: 'La population de référence est celle des détenteurs de la carte : on divise donc par ${{a}}$.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Déterminer $m$ pour que les vecteurs $\overrightarrow{u}(m;6)$ et $\overrightarrow{v}(5;2)$ soient colinéaires.
-answer: '15'
-explanation: 'Les vecteurs sont colinéaires si et seulement si $\det(\overrightarrow{u};\overrightarrow{v}) = 0$, soit $2m - 5 \times 6 = 0$. Donc $m = 15$.'
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(2, 11)'
+text: 'Déterminer $m$ pour que les vecteurs $\overrightarrow{u}(m;{{2 * a}})$ et $\overrightarrow{v}({{b}};2)$ soient colinéaires.'
+answer: '{{a * b}}'
+explanation: 'Les vecteurs sont colinéaires si et seulement si $\det(\overrightarrow{u};\overrightarrow{v}) = 0$, soit $2m - {{b}} \times {{2 * a}} = 0$. Donc $m = {{a * b}}$.'

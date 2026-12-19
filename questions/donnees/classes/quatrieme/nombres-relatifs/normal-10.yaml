@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: On choisit $-4$, on l'élève au carré, on soustrait $20$ puis on divise le résultat par $-2$. Quel nombre obtient-on ?
-answer: '2'
-explanation: 'On a $(-4)^2 = 16$, puis $16 - 20 = -4$, et enfin $(-4) \div (-2) = 2$. On obtient donc $2$.'
+variables:
+  a: 'randint(3, 9)'
+  b: 'randint(2, 8)'
+text: 'On choisit $-{{a}}$, on l''élève au carré, on soustrait ${{a * a + 2 * b}}$ puis on divise le résultat par $-2$. Quel nombre obtient-on ?'
+answer: '{{b}}'
+explanation: 'On a $(-{{a}})^2 = {{a * a}}$, puis ${{a * a}} - {{a * a + 2 * b}} = -{{2 * b}}$, et enfin $(-{{2 * b}}) \div (-2) = {{b}}$. On obtient donc ${{b}}$.'

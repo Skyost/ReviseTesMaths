@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Trois boîtes identiques et une masse de $50$ g équilibrent une masse de $410$ g. Quelle est la masse d'une boîte en g ?
-answer: '120'
-explanation: 'On retire $50$ g sur chaque plateau : les trois boîtes pèsent alors $410 - 50 = 360$ g. Une boîte pèse donc $360 \div 3 = 120$ g.'
+variables:
+  a: 'randint(8, 24)'
+  b: 'randint(3, 9)'
+text: 'Trois boîtes identiques et une masse de ${{10 * b}}$ g équilibrent une masse de ${{30 * a + 10 * b}}$ g. Quelle est la masse d''une boîte en g ?'
+answer: '{{10 * a}}'
+explanation: 'On retire ${{10 * b}}$ g sur chaque plateau : les trois boîtes pèsent alors ${{30 * a + 10 * b}} - {{10 * b}} = {{30 * a}}$ g. Une boîte pèse donc ${{30 * a}} \div 3 = {{10 * a}}$ g.'

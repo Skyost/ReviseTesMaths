@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Sur un plan à l'échelle $\frac{1}{200}$, à combien de mètres dans la réalité correspond $1$ cm sur le plan ?
-answer: '2'
-explanation: 'À l''échelle $\frac{1}{200}$, les longueurs réelles sont $200$ fois plus grandes : $1$ cm représente $200$ cm, soit $2$ m.'
+variables:
+  a: 'randint(2, 12)'
+text: 'Sur un plan à l''échelle $\frac{1}{ {{a * 100}} }$, à combien de mètres dans la réalité correspond $1$ cm sur le plan ?'
+answer: '{{a}}'
+explanation: 'À l''échelle $\frac{1}{ {{a * 100}} }$, les longueurs réelles sont ${{a * 100}}$ fois plus grandes : $1$ cm représente ${{a * 100}}$ cm, soit ${{a}}$ m.'

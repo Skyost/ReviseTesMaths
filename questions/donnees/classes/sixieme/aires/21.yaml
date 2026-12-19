@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Combien de carreaux entiers représentent $6$ demi-carreaux ?
-answer: '3'
-explanation: 'Deux demi-carreaux forment un carreau entier. Donc $6$ demi-carreaux représentent $6 \div 2 = 3$ carreaux entiers.'
+variables:
+  a: 'randint(2, 15)'
+text: 'Combien de carreaux entiers représentent ${{2 * a}}$ demi-carreaux ?'
+answer: '{{a}}'
+explanation: 'Deux demi-carreaux forment un carreau entier. Donc ${{2 * a}}$ demi-carreaux représentent ${{2 * a}} \div 2 = {{a}}$ carreaux entiers.'

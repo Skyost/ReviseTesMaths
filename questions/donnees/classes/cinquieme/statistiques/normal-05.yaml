@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Dans un club de $80$ adhérents, $35$ % font du tennis. Combien d'adhérents ne font pas de tennis ?
-answer: '52'
-explanation: 'Les adhérents qui ne font pas de tennis représentent $100 - 35 = 65$ %. Il y en a donc $\frac{65}{100} \times 80 = 52$.'
+variables:
+  a: 'randint(3, 12)'
+  b: 'randint(3, 16)'
+text: 'Dans un club de ${{20 * a}}$ adhérents, ${{5 * b}}$ % font du tennis. Combien d''adhérents ne font pas de tennis ?'
+answer: '{{a * (20 - b)}}'
+explanation: 'Les adhérents qui ne font pas de tennis représentent $100 - {{5 * b}} = {{100 - 5 * b}}$ %. Il y en a donc $\frac{ {{100 - 5 * b}} }{100} \times {{20 * a}} = {{a * (20 - b)}}$.'

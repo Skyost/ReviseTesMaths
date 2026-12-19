@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Voici les tailles, en cm, de sept élèves. $151;158;149;162;154;153;156$. Déterminer la taille médiane en cm.
-answer: '154'
-explanation: 'On range les tailles dans l''ordre croissant : $149;151;153;154;156;158;162$. Il y a $7$ valeurs : la médiane est la quatrième, c''est-à-dire $154$ cm.'
+variables:
+  a: 'randint(145, 171)'
+text: 'Voici les tailles, en cm, de sept élèves. ${{a - 3}};{{a + 4}};{{a - 5}};{{a + 8}};{{a}};{{a - 1}};{{a + 2}}$. Déterminer la taille médiane en cm.'
+answer: '{{a}}'
+explanation: 'On range les tailles dans l''ordre croissant : ${{a - 5}};{{a - 3}};{{a - 1}};{{a}};{{a + 2}};{{a + 4}};{{a + 8}}$. Il y a $7$ valeurs : la médiane est la quatrième, c''est-à-dire ${{a}}$ cm.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un rectangle de $8$ cm sur $5$ cm est agrandi. Sa nouvelle longueur est $12$ cm. Donner son nouveau périmètre en cm.
-answer: '39'
-explanation: 'Le coefficient d''agrandissement vaut $12 \div 8 = 1{,}5$. La nouvelle largeur vaut donc $5 \times 1{,}5 = 7{,}5$ cm, et le nouveau périmètre $2 \times (12 + 7{,}5) = 39$ cm.'
+variables:
+  a: 'randint(4, 8)'
+  b: 'randint(3, 7)'
+text: 'Un rectangle de ${{2 * a}}$ cm sur ${{b}}$ cm est agrandi. Sa nouvelle longueur est ${{3 * a}}$ cm. Donner son nouveau périmètre en cm.'
+answer: '{{6 * a + 3 * b}}'
+explanation: 'Le coefficient d''agrandissement vaut ${{3 * a}} \div {{2 * a}} = 1{,}5$. La nouvelle largeur vaut donc ${{b}} \times 1{,}5 = {{b * 1.5}}$ cm, et le nouveau périmètre $2 \times ({{3 * a}} + {{b * 1.5}}) = {{6 * a + 3 * b}}$ cm.'

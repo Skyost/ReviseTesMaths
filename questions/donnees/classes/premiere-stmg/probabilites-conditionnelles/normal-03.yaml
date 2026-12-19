@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On a $P(A) = 0{,}6$, $P(B) = 0{,}4$ et $P(A\cup B) = 0{,}75$. Déterminer $P_A(B)$. Arrondir au centième.
-answer: 0,42
-explanation: 'On a $P(A \cap B) = P(A) + P(B) - P(A \cup B) = 0{,}6 + 0{,}4 - 0{,}75 = 0{,}25$. Donc $P_A(B) = \frac{0{,}25}{0{,}6} \approx 0{,}42$.'
+variables:
+  a: 'randint(66, 89) / 100'
+text: 'On a $P(A) = 0{,}6$, $P(B) = 0{,}4$ et $P(A\cup B) = {{a}}$. Déterminer $P_A(B)$. Arrondir au centième.'
+answer: '{{round(100 * (1 - a) / 0.6) / 100}}'
+explanation: 'On a $P(A \cap B) = P(A) + P(B) - P(A \cup B) = 0{,}6 + 0{,}4 - {{a}} = {{1 - a}}$. Donc $P_A(B) = \frac{ {{1 - a}} }{0{,}6} \approx {{round(100 * (1 - a) / 0.6) / 100}}$.'

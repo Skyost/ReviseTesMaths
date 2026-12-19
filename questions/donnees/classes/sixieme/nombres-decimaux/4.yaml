@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quelle est la valeur du chiffre $7$ dans $3{,}072$ ?
-answer: 0,07
-explanation: 'Dans $3{,}072$, le chiffre $7$ occupe le rang des centièmes. Il vaut donc $\frac{7}{100} = 0{,}07$.'
+variables:
+  a: 'randint(1, 9, [2, 3])'
+text: 'Quelle est la valeur du chiffre ${{a}}$ dans ${{3 + a / 100 + 0.002}}$ ?'
+answer: '{{a / 100}}'
+explanation: 'Dans ${{3 + a / 100 + 0.002}}$, le chiffre ${{a}}$ occupe le rang des centièmes. Il vaut donc $\frac{ {{a}} }{100} = {{a / 100}}$.'

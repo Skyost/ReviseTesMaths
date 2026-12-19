@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un sac contient huit jetons numérotés de $1$ à $8$. On tire un jeton au hasard. La variable $X$ vaut $-2$ si le numéro est impair, $3$ s'il est pair et strictement inférieur à $8$, et $10$ si le numéro est $8$. Calculer l'espérance de $X$.
-answer: 1,375
-explanation: 'Il y a quatre numéros impairs, trois pairs inférieurs à $8$ et le $8$. Donc $E(X) = \frac{-2 \times 4 + 3 \times 3 + 10}{8} = \frac{11}{8} = 1{,}375$.'
+variables:
+  a: 'randint(9, 18)'
+text: 'Un sac contient huit jetons numérotés de $1$ à $8$. On tire un jeton au hasard. La variable $X$ vaut $-2$ si le numéro est impair, $3$ s''il est pair et strictement inférieur à $8$, et ${{a}}$ si le numéro est $8$. Calculer l''espérance de $X$.'
+answer: '{{(a + 1) / 8}}'
+explanation: 'Il y a quatre numéros impairs, trois pairs inférieurs à $8$ et le $8$. Donc $E(X) = \frac{-2 \times 4 + 3 \times 3 + {{a}} }{8} = \frac{ {{a + 1}} }{8} = {{(a + 1) / 8}}$.'

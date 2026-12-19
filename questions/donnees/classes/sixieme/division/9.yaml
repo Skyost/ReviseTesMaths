@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On divise $6$ par $9$. Quel est le quotient entier de cette division euclidienne ?
+variables:
+  a: 'randint(2, 7)'
+  b: 'randint(8, 14)'
+text: 'On divise ${{a}}$ par ${{b}}$. Quel est le quotient entier de cette division euclidienne ?'
 answer: '0'
-explanation: 'On ne peut pas retirer $9$ de $6$ : on a $6 = 9 \times 0 + 6$, avec $6 < 9$. Le quotient vaut donc $0$ (et le reste vaut $6$).'
+explanation: 'On ne peut pas retirer ${{b}}$ de ${{a}}$ : on a ${{a}} = {{b}} \times 0 + {{a}}$, avec ${{a}} < {{b}}$. Le quotient vaut donc $0$ (et le reste vaut ${{a}}$).'

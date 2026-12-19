@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une commande est livrée à temps avec une probabilité de $0{,}9$. On considère deux commandes dont les livraisons sont indépendantes. Quelle est la probabilité qu'une seule des deux soit livrée à temps ?
-answer: 0,18
-explanation: 'Deux chemins conviennent, chacun de probabilité $0{,}9 \times 0{,}1 = 0{,}09$. Donc la probabilité vaut $0{,}09 + 0{,}09 = 0{,}18$.'
+variables:
+  a: 'randint(2, 9) / 10'
+text: 'Une commande est livrée à temps avec une probabilité de ${{a}}$. On considère deux commandes dont les livraisons sont indépendantes. Quelle est la probabilité qu''une seule des deux soit livrée à temps ?'
+answer: '{{2 * a * (1 - a)}}'
+explanation: 'Deux chemins conviennent, chacun de probabilité ${{a}} \times {{1 - a}} = {{a * (1 - a)}}$. Donc la probabilité vaut ${{a * (1 - a)}} + {{a * (1 - a)}} = {{2 * a * (1 - a)}}$.'

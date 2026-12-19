@@ -1,5 +1,7 @@
 category: normal
 type: expression
-text: 'Calculer $B = 2 - \frac{3}{4} - \frac{1}{8}$. Donner le résultat sous forme irréductible.'
-answer: '9/8'
-explanation: 'On écrit tous les nombres avec le dénominateur $8$ : $B = \frac{16}{8} - \frac{6}{8} - \frac{1}{8} = \frac{9}{8}$.'
+variables:
+  a: 'randint(2, 8)'
+text: 'Calculer $B = {{a}} - \frac{3}{4} - \frac{1}{8}$. Donner le résultat sous forme irréductible.'
+answer: '{{8 * a - 7}}/8'
+explanation: 'On écrit tous les nombres avec le dénominateur $8$ : $B = \frac{ {{8 * a}} }{8} - \frac{6}{8} - \frac{1}{8} = \frac{ {{8 * a - 7}} }{8}$.'

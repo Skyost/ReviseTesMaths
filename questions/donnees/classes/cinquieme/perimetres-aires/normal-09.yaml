@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un champ de $2{,}5$ ha est partagé en trois parcelles. Les deux premières ont pour aires $8\,000$ m² et $9\,500$ m². Donner l'aire de la troisième en m².
-answer: '7500'
-explanation: 'On convertit : $2{,}5$ ha $= 25\,000$ m². L''aire de la troisième parcelle vaut donc $25\,000 - 8\,000 - 9\,500 = 7\,500$ m².'
+variables:
+  a: 'randint(21, 39) / 10'
+text: 'Un champ de ${{a}}$ ha est partagé en trois parcelles. Les deux premières ont pour aires $8\,000$ m² et $9\,500$ m². Donner l''aire de la troisième en m².'
+answer: '{{10000 * a - 17500}}'
+explanation: 'On convertit : ${{a}}$ ha $= {{10000 * a}}$ m². L''aire de la troisième parcelle vaut donc ${{10000 * a}} - 8\,000 - 9\,500 = {{10000 * a - 17500}}$ m².'

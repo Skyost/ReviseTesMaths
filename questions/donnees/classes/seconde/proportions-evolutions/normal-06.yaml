@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une ville comptait $12\,500$ habitants. Sa population a diminué de $4$ % puis a augmenté de $3$ %. Combien d'habitants compte-t-elle à présent ?
-answer: '12360'
-explanation: 'On a $12\,500 \times 0{,}96 \times 1{,}03 = 12\,360$. La ville compte donc $12\,360$ habitants.'
+variables:
+  a: 'randint(3, 12)'
+text: 'Une ville comptait ${{2500 * a}}$ habitants. Sa population a diminué de $4$ % puis a augmenté de $3$ %. Combien d''habitants compte-t-elle à présent ?'
+answer: '{{2472 * a}}'
+explanation: 'On a ${{2500 * a}} \times 0{,}96 \times 1{,}03 = {{2472 * a}}$. La ville compte donc ${{2472 * a}}$ habitants.'

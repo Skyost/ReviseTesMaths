@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Sur $400$ lancers d'une pièce, on obtient $192$ fois pile. Combien de fois doit-on obtenir pile lors des $100$ lancers suivants pour que la fréquence globale soit exactement $0{,}5$ ?
-answer: '58'
-explanation: 'Pour une fréquence de $0{,}5$ sur $500$ lancers, il faut $250$ piles. Il en manque $250 - 192 = 58$.'
+variables:
+  a: 'randint(175, 222)'
+text: 'Sur $400$ lancers d''une pièce, on obtient ${{a}}$ fois pile. Combien de fois doit-on obtenir pile lors des $100$ lancers suivants pour que la fréquence globale soit exactement $0{,}5$ ?'
+answer: '{{250 - a}}'
+explanation: 'Pour une fréquence de $0{,}5$ sur $500$ lancers, il faut $250$ piles. Il en manque $250 - {{a}} = {{250 - a}}$.'

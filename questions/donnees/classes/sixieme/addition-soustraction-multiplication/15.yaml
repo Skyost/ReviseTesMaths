@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $8{,}5\times 0{,}01$.
-answer: 0,085
-explanation: 'Multiplier par $0{,}01$ revient à diviser par $100$ : on décale la virgule de deux rangs vers la gauche. Donc $8{,}5 \times 0{,}01 = 0{,}085$.'
+variables:
+  a: 'randint(1, 9) + randint(1, 9) / 10'
+text: 'Calculer ${{a}}\times 0{,}01$.'
+answer: '{{a / 100}}'
+explanation: 'Multiplier par $0{,}01$ revient à diviser par $100$ : on décale la virgule de deux rangs vers la gauche. Donc ${{a}} \times 0{,}01 = {{a / 100}}$.'

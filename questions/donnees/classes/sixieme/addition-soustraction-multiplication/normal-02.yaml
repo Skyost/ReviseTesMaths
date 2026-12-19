@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un cahier coûte $2{,}35$ € et un stylo coûte $1{,}20$ €. Tom achète trois cahiers et deux stylos. Combien lui rend-on sur un billet de $10$ €, en euros ?
-answer: 0,55
-explanation: 'Tom dépense $3 \times 2{,}35 + 2 \times 1{,}20 = 7{,}05 + 2{,}40 = 9{,}45$ €. On lui rend donc $10 - 9{,}45 = 0{,}55$ €.'
+variables:
+  a: 'randint(180, 235) / 100'
+text: 'Un cahier coûte ${{a}}$ € et un stylo coûte $1{,}20$ €. Tom achète trois cahiers et deux stylos. Combien lui rend-on sur un billet de $10$ €, en euros ?'
+answer: '{{7.6 - 3 * a}}'
+explanation: 'Tom dépense $3 \times {{a}} + 2 \times 1{,}20 = {{3 * a}} + 2{,}40 = {{3 * a + 2.4}}$ €. On lui rend donc $10 - {{3 * a + 2.4}} = {{7.6 - 3 * a}}$ €.'

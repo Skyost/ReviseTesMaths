@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Exprimer $1$ h $30$ min en heures, en écriture décimale.
+variables:
+  a: 'randint(1, 8)'
+text: 'Exprimer ${{a}}$ h $30$ min en heures, en écriture décimale.'
 decimalOnly: true
-answer: 1,5
-explanation: 'Une demi-heure correspond à $0{,}5$ h : donc $30$ min $= 0{,}5$ h. Alors $1$ h $30$ min $= 1 + 0{,}5 = 1{,}5$ h.'
+answer: '{{a + 0.5}}'
+explanation: 'Une demi-heure correspond à $0{,}5$ h : donc $30$ min $= 0{,}5$ h. Alors ${{a}}$ h $30$ min $= {{a}} + 0{,}5 = {{a + 0.5}}$ h.'

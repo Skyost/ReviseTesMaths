@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Combien de minutes séparent $23$ h $40$ de minuit ?
-answer: '20'
-explanation: 'Minuit correspond à $24$ h. De $23$ h $40$ à $24$ h, il s''écoule $60 - 40 = 20$ min.'
+variables:
+  a: 'randint(12, 55)'
+text: 'Combien de minutes séparent $23$ h ${{a}}$ de minuit ?'
+answer: '{{60 - a}}'
+explanation: 'Minuit correspond à $24$ h. De $23$ h ${{a}}$ à $24$ h, il s''écoule $60 - {{a}} = {{60 - a}}$ min.'

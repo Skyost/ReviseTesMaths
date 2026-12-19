@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une droite a pour vecteur directeur $\overrightarrow{u}(4;-6)$. Calculer sa pente.
-answer: -1,5
-explanation: 'La pente vaut $\frac{-6}{4} = -1{,}5$.'
+variables:
+  a: 'randint(1, 8)'
+text: 'Une droite a pour vecteur directeur $\overrightarrow{u}(4;-{{4 * a + 2}})$. Calculer sa pente.'
+answer: '-{{a + 0.5}}'
+explanation: 'La pente vaut $\frac{-{{4 * a + 2}} }{4} = -{{a + 0.5}}$.'

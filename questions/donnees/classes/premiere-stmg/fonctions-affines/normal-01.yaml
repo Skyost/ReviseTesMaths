@@ -1,5 +1,7 @@
 category: normal
 type: expression
-text: 'Déterminer l''expression de la fonction affine $f$ vérifiant $f(2) = 11$ et $f(6) = 3$. Compléter : $f(x) = \dots$'
-answer: '-2x + 15'
-explanation: 'Le coefficient directeur vaut $\frac{3 - 11}{6 - 2} = -2$ : $f(x) = -2x + b$. Or, $f(2) = 11$ : $-4 + b = 11$, donc $b = 15$. Ainsi, $f(x) = -2x + 15$.'
+variables:
+  a: 'randint(1, 11)'
+text: 'Déterminer l''expression de la fonction affine $f$ vérifiant $f(2) = {{a + 8}}$ et $f(6) = {{a}}$. Compléter : $f(x) = \dots$'
+answer: '-2x + {{a + 12}}'
+explanation: 'Le coefficient directeur vaut $\frac{ {{a}} - {{a + 8}} }{6 - 2} = -2$ : $f(x) = -2x + b$. Or, $f(2) = {{a + 8}}$ : $-4 + b = {{a + 8}}$, donc $b = {{a + 12}}$. Ainsi, $f(x) = -2x + {{a + 12}}$.'

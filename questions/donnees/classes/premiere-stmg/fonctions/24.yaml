@@ -1,10 +1,12 @@
 category: quick
 type: input
+variables:
+  a: 'randint(5, 35)'
 text: |-
   Lire la valeur qui annule $f$ dans le tableau de signes suivant.
 
-  | $x$ | $0$ |   | $15$ |   | $40$ |
+  | $x$ | $0$ |   | ${{a}}$ |   | $40$ |
   | :---: | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ | $\mathord{-}$ | $\mathord{-}$ | $0$ | $\mathord{+}$ | $\mathord{+}$ |
-answer: '15'
-explanation: 'Le $0$ est dans la colonne de $15$ : $f(15) = 0$.'
+answer: '{{a}}'
+explanation: 'Le $0$ est dans la colonne de ${{a}}$ : $f({{a}}) = 0$.'

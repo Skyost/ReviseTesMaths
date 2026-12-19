@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Soit $f$ une fonction telle que $f(12) = 80$. Donner l'image de $12$ par $f$.
-answer: '80'
-explanation: 'L''image de $12$ par $f$ est $f(12) = 80$.'
+variables:
+  a: 'randint(2, 25)'
+  b: 'randint(15, 99)'
+text: 'Soit $f$ une fonction telle que $f({{a}}) = {{b}}$. Donner l''image de ${{a}}$ par $f$.'
+answer: '{{b}}'
+explanation: 'L''image de ${{a}}$ par $f$ est $f({{a}}) = {{b}}$.'

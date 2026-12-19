@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Lors d'un sondage, $48$ personnes ont répondu « oui ». Dans le diagramme circulaire, cette réponse est représentée par un secteur de $144^\circ$. Combien de personnes ont été interrogées ?
-answer: '120'
-explanation: 'La fréquence de « oui » vaut $\frac{144}{360} = 0{,}4$. L''effectif total vaut donc $48 \div 0{,}4 = 120$ personnes.'
+variables:
+  a: 'randint(12, 38)'
+text: 'Lors d''un sondage, ${{2 * a}}$ personnes ont répondu « oui ». Dans le diagramme circulaire, cette réponse est représentée par un secteur de $144^\circ$. Combien de personnes ont été interrogées ?'
+answer: '{{5 * a}}'
+explanation: 'La fréquence de « oui » vaut $\frac{144}{360} = 0{,}4$. L''effectif total vaut donc ${{2 * a}} \div 0{,}4 = {{5 * a}}$ personnes.'

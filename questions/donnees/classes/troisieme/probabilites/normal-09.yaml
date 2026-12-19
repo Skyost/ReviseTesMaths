@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un simulateur donne $186$ succès lors de $600$ essais, puis $130$ succès lors de $400$ nouveaux essais. Quelle est la fréquence des succès sur l'ensemble des essais, en % ?
-answer: 31,6
-explanation: 'Il y a eu $186 + 130 = 316$ succès en $600 + 400 = 1\,000$ essais. La fréquence vaut donc $\frac{316}{1\,000} = 0{,}316$, soit $31{,}6$ %.'
+variables:
+  a: 'randint(152, 223)'
+  b: 'randint(96, 144)'
+text: 'Un simulateur donne ${{a}}$ succès lors de $600$ essais, puis ${{b}}$ succès lors de $400$ nouveaux essais. Quelle est la fréquence des succès sur l''ensemble des essais, en % ?'
+answer: '{{(a + b) / 10}}'
+explanation: 'Il y a eu ${{a}} + {{b}} = {{a + b}}$ succès en $600 + 400 = 1\,000$ essais. La fréquence vaut donc $\frac{ {{a + b}} }{1\,000} = {{(a + b) / 1000}}$, soit ${{(a + b) / 10}}$ %.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une classe de $20$ élèves obtient $13{,}4$ de moyenne et une autre de $30$ élèves obtient $11{,}9$. Calculer la moyenne de l'ensemble des élèves.
-answer: 12,5
-explanation: 'On pondère chaque moyenne par l''effectif de la classe : $\frac{20 \times 13{,}4 + 30 \times 11{,}9}{50} = \frac{625}{50} = 12{,}5$.'
+variables:
+  a: 'randint(101, 155) / 10'
+  b: 'randint(85, 141) / 10'
+text: 'Une classe de $20$ élèves obtient ${{a}}$ de moyenne et une autre de $30$ élèves obtient ${{b}}$. Calculer la moyenne de l''ensemble des élèves.'
+answer: '{{(2 * a + 3 * b) / 5}}'
+explanation: 'On pondère chaque moyenne par l''effectif de la classe : $\frac{20 \times {{a}} + 30 \times {{b}} }{50} = \frac{ {{20 * a + 30 * b}} }{50} = {{(2 * a + 3 * b) / 5}}$.'

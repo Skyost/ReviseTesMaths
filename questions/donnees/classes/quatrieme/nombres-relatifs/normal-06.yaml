@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Calculer $E = (-3)^2-2\times (-2)^3$.
-answer: '25'
-explanation: 'On calcule d''abord les puissances : $(-3)^2 = 9$ et $(-2)^3 = -8$. Alors : $E = 9 - 2 \times (-8) = 9 + 16 = 25$.'
+variables:
+  a: 'randint(2, 9)'
+text: 'Calculer $E = (-{{a}})^2-2\times (-2)^3$.'
+answer: '{{a * a + 16}}'
+explanation: 'On calcule d''abord les puissances : $(-{{a}})^2 = {{a * a}}$ et $(-2)^3 = -8$. Alors : $E = {{a * a}} - 2 \times (-8) = {{a * a}} + 16 = {{a * a + 16}}$.'

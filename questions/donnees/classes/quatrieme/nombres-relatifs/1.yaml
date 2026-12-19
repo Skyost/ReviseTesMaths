@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner l'opposé de $-8{,}3$.
-answer: 8,3
-explanation: 'Deux nombres opposés ont pour somme $0$. Or, $-8{,}3 + 8{,}3 = 0$ : l''opposé de $-8{,}3$ est donc $8{,}3$.'
+variables:
+  a: 'choice([-1, 1]) * (randint(0, 9) + randint(1, 9) / 10)'
+text: 'Donner l''opposé de ${{a}}$.'
+answer: '{{-a}}'
+explanation: 'Deux nombres opposés ont pour somme $0$. Or, ${{a}} + {{paren(-a)}} = 0$. L''opposé de ${{a}}$ est donc ${{-a}}$.'

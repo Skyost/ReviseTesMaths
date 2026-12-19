@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On considère le programme de calcul suivant. Choisir un nombre, ajouter $4$, multiplier le résultat par le nombre de départ, puis soustraire $3$. Quelle est l'image de $-2$ par la fonction associée à ce programme ?
-answer: '-7'
-explanation: 'La fonction associée est $f : x \mapsto (x + 4) \times x - 3$. Alors : $f(-2) = (-2 + 4) \times (-2) - 3 = 2 \times (-2) - 3 = -7$.'
+variables:
+  a: 'randint(2, 9)'
+text: 'On considère le programme de calcul suivant. Choisir un nombre, ajouter $4$, multiplier le résultat par le nombre de départ, puis soustraire ${{a}}$. Quelle est l''image de $-2$ par la fonction associée à ce programme ?'
+answer: '-{{4 + a}}'
+explanation: 'La fonction associée est $f : x \mapsto (x + 4) \times x - {{a}}$. Alors : $f(-2) = (-2 + 4) \times (-2) - {{a}} = 2 \times (-2) - {{a}} = -{{4 + a}}$.'

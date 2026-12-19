@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Calculer $C = -5-(-8+3)$.
+variables:
+  a: 'randint(3, 12)'
+  b: 'randint(2, 8)'
+text: 'Calculer $C = -{{a}}-(-{{a + b}}+{{b}})$.'
 answer: '0'
-explanation: 'On commence par les parenthèses : $-8 + 3 = -5$. Alors $C = -5 - (-5) = -5 + 5 = 0$.'
+explanation: 'On commence par les parenthèses : $-{{a + b}} + {{b}} = -{{a}}$. Alors $C = -{{a}} - (-{{a}}) = -{{a}} + {{a}} = 0$.'

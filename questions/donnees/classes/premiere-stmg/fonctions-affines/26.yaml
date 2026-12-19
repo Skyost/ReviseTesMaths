@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une fonction linéaire $g$ vérifie $g(3) = 8$. Calculer $g(12)$.
-answer: '32'
-explanation: 'La fonction $g$ est linéaire : les images sont proportionnelles aux antécédents. Or, $12 = 4 \times 3$ : donc $g(12) = 4 \times 8 = 32$.'
+variables:
+  a: 'randint(2, 14)'
+text: 'Une fonction linéaire $g$ vérifie $g(3) = {{a}}$. Calculer $g(12)$.'
+answer: '{{4 * a}}'
+explanation: 'La fonction $g$ est linéaire : les images sont proportionnelles aux antécédents. Or, $12 = 4 \times 3$ : donc $g(12) = 4 \times {{a}} = {{4 * a}}$.'

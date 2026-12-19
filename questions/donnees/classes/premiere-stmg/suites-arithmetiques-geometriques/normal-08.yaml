@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une salle de spectacle comporte $18$ rangées. La première compte $24$ places. Chaque rangée suivante possède deux places de plus que la précédente. Combien de places y a-t-il dans la dernière rangée ?
-answer: '58'
-explanation: 'La suite est arithmétique de raison $2$ : $u_{18} = u_1 + 17 \times 2 = 24 + 34 = 58$ places.'
+variables:
+  a: 'randint(11, 28)'
+  b: 'randint(12, 31)'
+text: 'Une salle de spectacle comporte ${{a}}$ rangées. La première compte ${{b}}$ places. Chaque rangée suivante possède deux places de plus que la précédente. Combien de places y a-t-il dans la dernière rangée ?'
+answer: '{{b + 2 * (a - 1)}}'
+explanation: 'La suite est arithmétique de raison $2$ : $u_{ {{a}} } = u_1 + {{a - 1}} \times 2 = {{b}} + {{2 * (a - 1)}} = {{b + 2 * (a - 1)}}$ places.'

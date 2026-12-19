@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une population passe de $2\,400$ à $2\,220$ habitants. Calculer le taux d'évolution en %, avec son signe.
-answer: -7,5
-explanation: 'Le taux d''évolution vaut $\frac{2\,220 - 2\,400}{2\,400} = \frac{-180}{2\,400} = -0{,}075$, soit $-7{,}5$ %.'
+variables:
+  a: 'randint(5, 23)'
+  b: 'randint(7, 35)'
+text: 'Une population passe de ${{200 * a}}$ à ${{(200 - b) * a}}$ habitants. Calculer le taux d''évolution en %, avec son signe.'
+answer: '-{{b / 2}}'
+explanation: 'Le taux d''évolution vaut $\frac{ {{(200 - b) * a}} - {{200 * a}} }{ {{200 * a}} } = \frac{-{{a * b}} }{ {{200 * a}} } = -{{b / 200}}$, soit $-{{b / 2}}$ %.'

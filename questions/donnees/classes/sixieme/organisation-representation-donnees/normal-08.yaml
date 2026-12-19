@@ -1,12 +1,14 @@
 category: normal
 type: input
+variables:
+  a: 'randint(6, 10)'
 text: |-
   Lors d'une course, on relève la distance parcourue depuis le départ.
 
   | Durée (min) | 5 | 10 | 15 |
   | :---: | :---: | :---: | :---: |
-  | Distance (m) | 800 | 1 500 | 2 100 |
+  | Distance (m) | {{100 * a}} | 1 500 | 2 100 |
 
   Quelle distance, en m, a été parcourue entre la cinquième et la quinzième minute ?
-answer: '1300'
-explanation: 'Au bout de $5$ min, on a parcouru $800$ m ; au bout de $15$ min, $2\,100$ m. Entre les deux, on a donc parcouru $2\,100 - 800 = 1\,300$ m.'
+answer: '{{2100 - 100 * a}}'
+explanation: 'Au bout de $5$ min, on a parcouru ${{100 * a}}$ m ; au bout de $15$ min, $2\,100$ m. Entre les deux, on a donc parcouru $2\,100 - {{100 * a}} = {{2100 - 100 * a}}$ m.'

@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: Dans une division euclidienne, le diviseur vaut $13$, le quotient vaut $24$ et le reste vaut $6$. Retrouver le dividende.
-answer: '318'
-explanation: 'D''après l''égalité de la division euclidienne, $\text{dividende} = \text{diviseur} \times \text{quotient} + \text{reste}$. Donc le dividende vaut $13 \times 24 + 6 = 312 + 6 = 318$.'
+variables:
+  a: 'randint(11, 19)'
+  b: 'randint(13, 29)'
+  c: 'randint(1, 9)'
+text: 'Dans une division euclidienne, le diviseur vaut ${{a}}$, le quotient vaut ${{b}}$ et le reste vaut ${{c}}$. Retrouver le dividende.'
+answer: '{{a * b + c}}'
+explanation: 'D''après l''égalité de la division euclidienne, $\text{dividende} = \text{diviseur} \times \text{quotient} + \text{reste}$. Donc le dividende vaut ${{a}} \times {{b}} + {{c}} = {{a * b}} + {{c}} = {{a * b + c}}$.'

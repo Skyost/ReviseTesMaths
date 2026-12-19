@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On partage le segment compris entre les graduations $1\,200$ et $2\,000$ en $8$ parties égales. Donner l'abscisse du troisième trait après $1\,200$.
-answer: '1500'
-explanation: 'Chaque intervalle correspond à $(2\,000 - 1\,200) \div 8 = 800 \div 8 = 100$. Le troisième trait a donc pour abscisse $1\,200 + 3 \times 100 = 1\,500$.'
+variables:
+  a: 'randint(11, 49)'
+text: 'On partage le segment compris entre les graduations ${{100 * a}}$ et ${{100 * (a + 8)}}$ en $8$ parties égales. Donner l''abscisse du troisième trait après ${{100 * a}}$.'
+answer: '{{100 * (a + 3)}}'
+explanation: 'Chaque intervalle correspond à $({{100 * (a + 8)}} - {{100 * a}}) \div 8 = 800 \div 8 = 100$. Le troisième trait a donc pour abscisse ${{100 * a}} + 3 \times 100 = {{100 * (a + 3)}}$.'

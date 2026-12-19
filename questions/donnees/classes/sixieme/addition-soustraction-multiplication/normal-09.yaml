@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Pour calculer $4{,}8\times 99$, Alice écrit $4{,}8\times 100-1$. Quel nombre aurait-elle dû soustraire à $4{,}8\times 100$ ?
-answer: 4,8
-explanation: 'D''après la distributivité, $4{,}8 \times 99 = 4{,}8 \times (100 - 1) = 4{,}8 \times 100 - 4{,}8 \times 1$. Alice aurait donc dû soustraire $4{,}8$, et non $1$.'
+variables:
+  a: 'randint(2, 8) + randint(1, 9) / 10'
+text: 'Pour calculer ${{a}}\times 99$, Alice écrit ${{a}}\times 100-1$. Quel nombre aurait-elle dû soustraire à ${{a}}\times 100$ ?'
+answer: '{{a}}'
+explanation: 'D''après la distributivité, ${{a}} \times 99 = {{a}} \times (100 - 1) = {{a}} \times 100 - {{a}} \times 1$. Alice aurait donc dû soustraire ${{a}}$, et non $1$.'

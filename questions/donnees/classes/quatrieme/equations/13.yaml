@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Par quel nombre peut-on diviser les deux membres de $-4x = 20$ pour isoler $x$ en une seule étape ?
-answer: '-4'
-explanation: 'Le coefficient de $x$ vaut $-4$. En divisant les deux membres par $-4$, on obtient $x = 20 \div (-4) = -5$. On divise donc par $-4$.'
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 8)'
+text: 'Par quel nombre peut-on diviser les deux membres de $-{{a}}x = {{a * b}}$ pour isoler $x$ en une seule étape ?'
+answer: '-{{a}}'
+explanation: 'Le coefficient de $x$ vaut $-{{a}}$. En divisant les deux membres par $-{{a}}$, on obtient $x = {{a * b}} \div (-{{a}}) = -{{b}}$. On divise donc par $-{{a}}$.'

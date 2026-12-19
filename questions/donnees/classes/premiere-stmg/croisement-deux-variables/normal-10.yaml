@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Dans une entreprise, $30$ % des salariés se déplacent à vélo et $12$ % des salariés sont à la fois cyclistes et abonnés au restaurant d'entreprise. Quel pourcentage des cyclistes est abonné au restaurant d'entreprise ?
-answer: '40'
-explanation: 'On divise la fréquence du couple par la fréquence marginale des cyclistes : $\frac{0{,}12}{0{,}30} = 0{,}4$, soit $40$ %.'
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(2, 8)'
+text: 'Dans une entreprise, ${{10 * a}}$ % des salariés se déplacent à vélo et ${{a * b}}$ % des salariés sont à la fois cyclistes et abonnés au restaurant d''entreprise. Quel pourcentage des cyclistes est abonné au restaurant d''entreprise ?'
+answer: '{{10 * b}}'
+explanation: 'On divise la fréquence du couple par la fréquence marginale des cyclistes : $\frac{ {{a * b / 100}} }{ {{a / 10}} } = {{b / 10}}$, soit ${{10 * b}}$ %.'

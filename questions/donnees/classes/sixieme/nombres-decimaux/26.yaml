@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Donner l'arrondi au centième de $5{,}678$.
-answer: 5,68
-explanation: 'Le chiffre des millièmes est $8$. Comme $8 \geq 5$, on augmente de $1$ le chiffre des centièmes. L''arrondi au centième est donc $5{,}68$.'
+variables:
+  a: 'randint(1, 9) + randint(1, 9) / 10'
+  b: 'randint(1, 8)'
+  c: 'randint(5, 9)'
+text: 'Donner l''arrondi au centième de ${{a + b / 100 + c / 1000}}$.'
+answer: '{{a + (b + 1) / 100}}'
+explanation: 'Le chiffre des millièmes est ${{c}}$. Comme ${{c}} \geq 5$, on augmente de $1$ le chiffre des centièmes. L''arrondi au centième est donc ${{a + (b + 1) / 100}}$.'

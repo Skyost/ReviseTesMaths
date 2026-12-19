@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une fréquence vaut $0{,}18$ dans une population de $300$ personnes. Calculer l'effectif correspondant.
-answer: '54'
-explanation: 'On a $0{,}18 \times 300 = 54$ personnes.'
+variables:
+  a: 'randint(11, 79)'
+  b: 'randint(2, 9)'
+text: 'Une fréquence vaut ${{a / 100}}$ dans une population de ${{100 * b}}$ personnes. Calculer l''effectif correspondant.'
+answer: '{{a * b}}'
+explanation: 'On a ${{a / 100}} \times {{100 * b}} = {{a * b}}$ personnes.'

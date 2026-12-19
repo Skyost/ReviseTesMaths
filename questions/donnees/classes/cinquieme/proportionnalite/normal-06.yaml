@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une maquette de bateau de $48$ cm de longueur est réalisée à l'échelle $\frac{1}{150}$. Calculer la longueur réelle du bateau en m.
-answer: '72'
-explanation: 'À l''échelle $\frac{1}{150}$, les longueurs réelles sont $150$ fois plus grandes : $48 \times 150 = 7\,200$ cm, soit $72$ m.'
+variables:
+  a: 'randint(15, 45)'
+text: 'Une maquette de bateau de ${{2 * a}}$ cm de longueur est réalisée à l''échelle $\frac{1}{150}$. Calculer la longueur réelle du bateau en m.'
+answer: '{{3 * a}}'
+explanation: 'À l''échelle $\frac{1}{150}$, les longueurs réelles sont $150$ fois plus grandes : ${{2 * a}} \times 150 = {{300 * a}}$ cm, soit ${{3 * a}}$ m.'

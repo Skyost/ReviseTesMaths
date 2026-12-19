@@ -1,12 +1,15 @@
 category: quick
 type: input
+variables:
+  a: 'randint(5, 12)'
+  b: 'randint(3, 9)'
 text: |-
   Voici les résultats d'une enquête.
 
   | Durée (min) | 5 | 10 | 15 | 20 |
   | :---: | :---: | :---: | :---: | :---: |
-  | Effectif | 4 | 8 | 11 | 7 |
+  | Effectif | 4 | 8 | {{a}} | {{b}} |
 
   Quel est l'effectif des durées strictement supérieures à $10$ min ?
-answer: '18'
-explanation: 'On retient les durées de $15$ et de $20$ min ($10$ min est exclue) : $11 + 7 = 18$.'
+answer: '{{a + b}}'
+explanation: 'On retient les durées de $15$ et de $20$ min ($10$ min est exclue) : ${{a}} + {{b}} = {{a + b}}$.'

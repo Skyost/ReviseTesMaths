@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Deux triangles semblables ont des périmètres respectifs de $24$ cm et $60$ cm. Un côté du premier mesure $7{,}2$ cm. Calculer la longueur du côté correspondant du second triangle en cm.
-answer: '18'
-explanation: 'Le rapport d''agrandissement vaut $60 \div 24 = 2{,}5$. Le côté correspondant mesure donc $7{,}2 \times 2{,}5 = 18$ cm.'
+variables:
+  a: 'randint(40, 110) / 10'
+text: 'Deux triangles semblables ont des périmètres respectifs de $24$ cm et $60$ cm. Un côté du premier mesure ${{a}}$ cm. Calculer la longueur du côté correspondant du second triangle en cm.'
+answer: '{{2.5 * a}}'
+explanation: 'Le rapport d''agrandissement vaut $60 \div 24 = 2{,}5$. Le côté correspondant mesure donc ${{a}} \times 2{,}5 = {{2.5 * a}}$ cm.'

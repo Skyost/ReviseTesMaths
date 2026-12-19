@@ -1,5 +1,10 @@
 category: normal
 type: input
-text: On a $37\times 46 = 1\,702$. En déduire, sans poser le calcul, le résultat de $3{,}7\times 0{,}46$.
-answer: 1,702
-explanation: 'On a $3{,}7 = 37 \times 0{,}1$ et $0{,}46 = 46 \times 0{,}01$. Le produit est donc $1\,702 \times 0{,}1 \times 0{,}01 = 1\,702 \times 0{,}001 = 1{,}702$ (on décale la virgule de trois rangs vers la gauche).'
+variables:
+  a: 'randint(21, 78)'
+  b: 'randint(24, 86)'
+conditions:
+  - 'a % 10 != 0 && b % 10 != 0'
+text: 'On a ${{a}}\times {{b}} = {{a * b}}$. En déduire, sans poser le calcul, le résultat de ${{a / 10}}\times {{b / 100}}$.'
+answer: '{{a * b / 1000}}'
+explanation: 'On a ${{a / 10}} = {{a}} \times 0{,}1$ et ${{b / 100}} = {{b}} \times 0{,}01$. Le produit est donc ${{a * b}} \times 0{,}1 \times 0{,}01 = {{a * b}} \times 0{,}001 = {{a * b / 1000}}$ (on décale la virgule de trois rangs vers la gauche).'

@@ -1,5 +1,7 @@
 category: normal
 type: expression
-text: 'La droite $(d)$ passe par $A(-1;4)$ et est parallèle à la droite d''équation $3x + y - 2 = 0$. Compléter l''équation réduite de $(d)$ : $y = \dots$'
-answer: '-3x + 1'
-explanation: 'On a $3x + y - 2 = 0$ si et seulement si $y = -3x + 2$ : les droites parallèles ont pour coefficient directeur $-3$. Donc $(d) : y = -3x + p$. Or, $A \in (d)$ : $4 = 3 + p$, donc $p = 1$. L''équation réduite est donc $y = -3x + 1$.'
+variables:
+  a: 'randint(5, 12)'
+text: 'La droite $(d)$ passe par $A(-1;{{a}})$ et est parallèle à la droite d''équation $3x + y - 2 = 0$. Compléter l''équation réduite de $(d)$ : $y = \dots$'
+answer: '-3x + {{a - 3}}'
+explanation: 'On a $3x + y - 2 = 0$ si et seulement si $y = -3x + 2$ : les droites parallèles ont pour coefficient directeur $-3$. Donc $(d) : y = -3x + p$. Or, $A \in (d)$ : ${{a}} = 3 + p$, donc $p = {{a - 3}}$. L''équation réduite est donc $y = -3x + {{a - 3}}$.'

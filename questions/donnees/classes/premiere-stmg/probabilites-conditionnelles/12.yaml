@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Si $P_A(B) = 0{,}7$, que vaut $P_A(\overline{B})$ ?
-answer: 0,3
-explanation: 'Sachant $A$, les événements $B$ et $\overline{B}$ sont contraires : $P_A(\overline{B}) = 1 - 0{,}7 = 0{,}3$.'
+variables:
+  a: 'randint(12, 94) / 100'
+text: 'Si $P_A(B) = {{a}}$, que vaut $P_A(\overline{B})$ ?'
+answer: '{{1 - a}}'
+explanation: 'Sachant $A$, les événements $B$ et $\overline{B}$ sont contraires : $P_A(\overline{B}) = 1 - {{a}} = {{1 - a}}$.'

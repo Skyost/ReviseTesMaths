@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Les droites d'équations $y = 3x-4$ et $y = 3x+2$ ont combien de points communs ?
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+text: 'Les droites d''équations $y = {{a}}x-{{b}}$ et $y = {{a}}x+2$ ont combien de points communs ?'
 answer: '0'
-explanation: 'Les deux droites ont le même coefficient directeur $3$, mais des ordonnées à l''origine différentes : elles sont strictement parallèles. Elles n''ont donc aucun point commun.'
+explanation: 'Les deux droites ont le même coefficient directeur ${{a}}$, mais des ordonnées à l''origine différentes : elles sont strictement parallèles. Elles n''ont donc aucun point commun.'

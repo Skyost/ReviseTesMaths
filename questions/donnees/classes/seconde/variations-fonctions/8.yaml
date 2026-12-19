@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On a $f(4) = 7$ et, pour tout réel $x$, $f(x)\le 7$. Quelle est la valeur du maximum de $f$ sur $\mathbb{R}$ ?
-answer: '7'
-explanation: 'On a $f(x) \leq 7$ pour tout réel $x$, et $7 = f(4)$ est atteint. Le maximum de $f$ vaut donc $7$.'
+variables:
+  a: 'randint(2, 18)'
+  b: 'randint(1, 12)'
+text: 'On a $f({{a}}) = {{b}}$ et, pour tout réel $x$, $f(x)\le {{b}}$. Quelle est la valeur du maximum de $f$ sur $\mathbb{R}$ ?'
+answer: '{{b}}'
+explanation: 'On a $f(x) \leq {{b}}$ pour tout réel $x$, et ${{b}} = f({{a}})$ est atteint. Le maximum de $f$ vaut donc ${{b}}$.'

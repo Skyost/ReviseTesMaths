@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Sur un plan à l'échelle $\frac{1}{100}$, à combien de cm dans la réalité correspond $1$ cm sur le plan ?
-answer: '100'
-explanation: 'À l''échelle $\frac{1}{100}$, les longueurs réelles sont $100$ fois plus grandes que sur le plan. Donc $1$ cm sur le plan correspond à $100$ cm dans la réalité.'
+variables:
+  a: 'randint(2, 12)'
+text: 'Sur un plan à l''échelle $\frac{1}{ {{100 * a}} }$, à combien de cm dans la réalité correspond $1$ cm sur le plan ?'
+answer: '{{100 * a}}'
+explanation: 'À l''échelle $\frac{1}{ {{100 * a}} }$, les longueurs réelles sont ${{100 * a}}$ fois plus grandes que sur le plan. Donc $1$ cm sur le plan correspond à ${{100 * a}}$ cm dans la réalité.'

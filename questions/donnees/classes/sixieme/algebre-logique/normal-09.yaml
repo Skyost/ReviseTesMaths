@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un rectangle a pour périmètre $50$ cm. Sa longueur dépasse sa largeur de $5$ cm. Calculer sa largeur en cm.
-answer: '10'
-explanation: 'Le demi-périmètre vaut $50 \div 2 = 25$ cm : c''est la somme de la longueur et de la largeur. On retire les $5$ cm d''écart et on partage le reste en deux : $(25 - 5) \div 2 = 10$. La largeur vaut donc $10$ cm.'
+variables:
+  a: 'randint(6, 25)'
+  b: 'randint(2, 9)'
+text: 'Un rectangle a pour périmètre ${{4 * a + 2 * b}}$ cm. Sa longueur dépasse sa largeur de ${{b}}$ cm. Calculer sa largeur en cm.'
+answer: '{{a}}'
+explanation: 'Le demi-périmètre vaut ${{4 * a + 2 * b}} \div 2 = {{2 * a + b}}$ cm : c''est la somme de la longueur et de la largeur. On retire les ${{b}}$ cm d''écart et on partage le reste en deux : $({{2 * a + b}} - {{b}}) \div 2 = {{a}}$. La largeur vaut donc ${{a}}$ cm.'

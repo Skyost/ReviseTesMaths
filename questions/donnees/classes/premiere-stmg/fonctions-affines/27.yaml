@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est le coefficient directeur de la fonction qui associe à un prix son montant après une remise de $12$ % ?
-answer: 0,88
-explanation: 'Une remise de $12$ % revient à multiplier par $1 - 0{,}12 = 0{,}88$ : le coefficient directeur vaut $0{,}88$.'
+variables:
+  a: 'randint(5, 49)'
+text: 'Quel est le coefficient directeur de la fonction qui associe à un prix son montant après une remise de ${{a}}$ % ?'
+answer: '{{1 - a / 100}}'
+explanation: 'Une remise de ${{a}}$ % revient à multiplier par $1 - {{a / 100}} = {{1 - a / 100}}$ : le coefficient directeur vaut ${{1 - a / 100}}$.'

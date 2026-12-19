@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: La moyenne de huit nombres est $15$. On retire un nombre et la moyenne des sept nombres restants devient $16$. Quel nombre a-t-on retiré ?
-answer: '8'
-explanation: 'La somme des huit nombres vaut $8 \times 15 = 120$, et celle des sept restants $7 \times 16 = 112$. On a donc retiré $120 - 112 = 8$.'
+variables:
+  a: 'randint(11, 25)'
+text: 'La moyenne de huit nombres est ${{a}}$. On retire un nombre et la moyenne des sept nombres restants devient ${{a + 1}}$. Quel nombre a-t-on retiré ?'
+answer: '{{a - 7}}'
+explanation: 'La somme des huit nombres vaut $8 \times {{a}} = {{8 * a}}$, et celle des sept restants $7 \times {{a + 1}} = {{7 * (a + 1)}}$. On a donc retiré ${{8 * a}} - {{7 * (a + 1)}} = {{a - 7}}$.'

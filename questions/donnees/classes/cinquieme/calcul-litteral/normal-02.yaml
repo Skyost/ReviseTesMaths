@@ -1,6 +1,8 @@
 category: normal
 type: expression
 form: developed
-text: 'Un rectangle a pour largeur $x$ cm et pour longueur $(x + 3)$ cm. Exprimer son périmètre, en cm, en fonction de $x$, sous forme réduite.'
-answer: '4x+6'
-explanation: 'On additionne les longueurs des quatre côtés : $x + x + (x + 3) + (x + 3) = 4x + 6$. Le périmètre vaut donc $4x + 6$ cm.'
+variables:
+  a: 'randint(2, 12)'
+text: 'Un rectangle a pour largeur $x$ cm et pour longueur $(x + {{a}})$ cm. Exprimer son périmètre, en cm, en fonction de $x$, sous forme réduite.'
+answer: '4x+{{2 * a}}'
+explanation: 'On additionne les longueurs des quatre côtés : $x + x + (x + {{a}}) + (x + {{a}}) = 4x + {{2 * a}}$. Le périmètre vaut donc $4x + {{2 * a}}$ cm.'

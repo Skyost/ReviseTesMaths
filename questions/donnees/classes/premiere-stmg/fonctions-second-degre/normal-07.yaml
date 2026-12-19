@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une entreprise a pour bénéfice en euros $B(x) = -4(x-20)(x-80)$ pour $0\le x\le 100$. Calculer le bénéfice maximal en euros.
-answer: '3600'
-explanation: 'Le sommet a pour abscisse $\frac{20 + 80}{2} = 50$, et la parabole est tournée vers le bas. Le maximum vaut donc $B(50) = -4 \times 30 \times (-30) = 3\,600$ €.'
+variables:
+  a: 'randint(12, 39)'
+text: 'Une entreprise a pour bénéfice en euros $B(x) = -4(x-{{50 - a}})(x-{{50 + a}})$ pour $0\le x\le 100$. Calculer le bénéfice maximal en euros.'
+answer: '{{4 * a * a}}'
+explanation: 'Le sommet a pour abscisse $\frac{ {{50 - a}} + {{50 + a}} }{2} = 50$, et la parabole est tournée vers le bas. Le maximum vaut donc $B(50) = -4 \times {{a}} \times (-{{a}}) = {{4 * a * a}}$ €.'

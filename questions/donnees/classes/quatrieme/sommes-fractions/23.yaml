@@ -1,5 +1,7 @@
 category: quick
 type: expression
-text: 'Calculer $\frac{1}{2} + \frac{5}{6}$. Donner le résultat sous forme irréductible.'
-answer: '4/3'
-explanation: 'On a $\frac{1}{2} = \frac{3}{6}$. Alors : $\frac{3}{6} + \frac{5}{6} = \frac{8}{6} = \frac{4}{3}$.'
+variables:
+  a: 'choice([2, 4, 5, 7, 8])'
+text: 'Calculer $\frac{1}{2} + \frac{ {{2 * a - 3}} }{6}$. Donner le résultat sous forme irréductible.'
+answer: '{{a}}/3'
+explanation: 'On a $\frac{1}{2} = \frac{3}{6}$. Alors : $\frac{3}{6} + \frac{ {{2 * a - 3}} }{6} = \frac{ {{2 * a}} }{6} = \frac{ {{a}} }{3}$.'

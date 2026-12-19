@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Combien de paquets de $10$ cartes peut-on faire avec $86$ cartes ?
-answer: '8'
-explanation: 'On a $86 = 8 \times 10 + 6$. On peut donc faire $8$ paquets : les $6$ cartes restantes ne suffisent pas pour en former un de plus.'
+variables:
+  a: 'randint(3, 16)'
+  b: 'randint(2, 9)'
+text: 'Combien de paquets de $10$ cartes peut-on faire avec ${{10 * a + b}}$ cartes ?'
+answer: '{{a}}'
+explanation: 'On a ${{10 * a + b}} = {{a}} \times 10 + {{b}}$. On peut donc faire ${{a}}$ paquets : les ${{b}}$ cartes restantes ne suffisent pas pour en former un de plus.'

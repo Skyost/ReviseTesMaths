@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une quantité augmente de $10$ %. Quel pourcentage de la quantité initiale obtient-on ?
-answer: '110'
-explanation: 'La quantité initiale représente $100$ %. On y ajoute $10$ % : on obtient $100 + 10 = 110$ % de la quantité initiale.'
+variables:
+  a: 'randint(5, 80)'
+text: 'Une quantité augmente de ${{a}}$ %. Quel pourcentage de la quantité initiale obtient-on ?'
+answer: '{{100 + a}}'
+explanation: 'La quantité initiale représente $100$ %. On y ajoute ${{a}}$ % : on obtient $100 + {{a}} = {{100 + a}}$ % de la quantité initiale.'

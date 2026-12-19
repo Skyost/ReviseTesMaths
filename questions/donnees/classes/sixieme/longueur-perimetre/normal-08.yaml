@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AC = 12$ cm et $AB = 35$ mm. Calculer $BC$ en cm.
-answer: 8,5
-explanation: 'On convertit : $AB = 35$ mm $= 3{,}5$ cm. Comme $B$ appartient à $[AC]$, on a $BC = AC - AB = 12 - 3{,}5 = 8{,}5$ cm.'
+variables:
+  a: 'randint(10, 20)'
+  b: 'randint(21, 88)'
+text: 'Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AC = {{a}}$ cm et $AB = {{b}}$ mm. Calculer $BC$ en cm.'
+answer: '{{a - b / 10}}'
+explanation: 'On convertit : $AB = {{b}}$ mm $= {{b / 10}}$ cm. Comme $B$ appartient à $[AC]$, on a $BC = AC - AB = {{a}} - {{b / 10}} = {{a - b / 10}}$ cm.'

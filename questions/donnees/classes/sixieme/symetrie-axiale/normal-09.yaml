@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un rectangle de $6$ cm sur $4$ cm est accolé à son symétrique par rapport à l'un de ses côtés de longueur $6$ cm. Calculer le périmètre du grand rectangle obtenu en cm.
-answer: '28'
-explanation: 'Le côté de $6$ cm est commun aux deux rectangles : le grand rectangle mesure donc $6$ cm sur $4 + 4 = 8$ cm. Son périmètre vaut $2 \times (6 + 8) = 28$ cm.'
+variables:
+  a: 'randint(6, 13)'
+  b: 'randint(2, 5)'
+text: 'Un rectangle de ${{a}}$ cm sur ${{b}}$ cm est accolé à son symétrique par rapport à l''un de ses côtés de longueur ${{a}}$ cm. Calculer le périmètre du grand rectangle obtenu en cm.'
+answer: '{{2 * (a + 2 * b)}}'
+explanation: 'Le côté de ${{a}}$ cm est commun aux deux rectangles : le grand rectangle mesure donc ${{a}}$ cm sur ${{b}} + {{b}} = {{2 * b}}$ cm. Son périmètre vaut $2 \times ({{a}} + {{2 * b}}) = {{2 * (a + 2 * b)}}$ cm.'

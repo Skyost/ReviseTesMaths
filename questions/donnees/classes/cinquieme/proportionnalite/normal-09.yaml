@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On partage $84$ € entre deux personnes dans le ratio $3:4$. Quelle somme, en euros, reçoit la personne qui a la plus grande part ?
-answer: '48'
-explanation: 'On partage $84$ € en $3 + 4 = 7$ parts égales, de $84 \div 7 = 12$ € chacune. La plus grande part vaut donc $4 \times 12 = 48$ €.'
+variables:
+  a: 'randint(4, 24)'
+text: 'On partage ${{7 * a}}$ € entre deux personnes dans le ratio $3:4$. Quelle somme, en euros, reçoit la personne qui a la plus grande part ?'
+answer: '{{4 * a}}'
+explanation: 'On partage ${{7 * a}}$ € en $3 + 4 = 7$ parts égales, de ${{7 * a}} \div 7 = {{a}}$ € chacune. La plus grande part vaut donc $4 \times {{a}} = {{4 * a}}$ €.'

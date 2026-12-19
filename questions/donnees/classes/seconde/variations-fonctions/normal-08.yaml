@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On considère $g:x\mapsto (x-2)^2+3$. Déterminer le minimum de $g$ sur $\mathbb{R}$.
-answer: '3'
-explanation: 'Pour tout réel $x$, $(x - 2)^2 \geq 0$, donc $g(x) \geq 3$. Or, $g(2) = 3$ : le minimum de $g$ vaut donc $3$.'
+variables:
+  a: 'randint(1, 9)'
+text: 'On considère $g:x\mapsto (x-2)^2+{{a}}$. Déterminer le minimum de $g$ sur $\mathbb{R}$.'
+answer: '{{a}}'
+explanation: 'Pour tout réel $x$, $(x - 2)^2 \geq 0$, donc $g(x) \geq {{a}}$. Or, $g(2) = {{a}}$ : le minimum de $g$ vaut donc ${{a}}$.'

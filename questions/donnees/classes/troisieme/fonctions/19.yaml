@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On considère le point $A(-4;7)$ dans un repère. Donner son abscisse.
-answer: '-4'
-explanation: 'Dans les coordonnées d''un point, on écrit d''abord l''abscisse, puis l''ordonnée. L''abscisse de $A$ est donc $-4$.'
+variables:
+  a: 'randint(1, 10)'
+  b: 'randint(1, 11)'
+text: 'On considère le point $A(-{{a}};{{b}})$ dans un repère. Donner son abscisse.'
+answer: '-{{a}}'
+explanation: 'Dans les coordonnées d''un point, on écrit d''abord l''abscisse, puis l''ordonnée. L''abscisse de $A$ est donc $-{{a}}$.'

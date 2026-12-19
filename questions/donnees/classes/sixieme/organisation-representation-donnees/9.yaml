@@ -1,11 +1,15 @@
 category: quick
 type: input
+variables:
+  a: 'randint(9, 16)'
+conditions:
+  - 'a != 12 && a != 10'
 text: |-
   Combien y a-t-il de filles en $6$e A ?
 
   | Classe | Filles | Garçons |
   | :---: | :---: | :---: |
-  | 6e A | 13 | 11 |
+  | 6e A | {{a}} | {{24 - a}} |
   | 6e B | 10 | 15 |
-answer: '13'
-explanation: 'On se place sur la ligne « 6e A » et on lit la colonne « Filles » : il y a $13$ filles en $6$e A. (Le nombre $11$ correspond aux garçons.)'
+answer: '{{a}}'
+explanation: 'On se place sur la ligne « 6e A » et on lit la colonne « Filles » : il y a ${{a}}$ filles en $6$e A. (Le nombre ${{24 - a}}$ correspond aux garçons.)'

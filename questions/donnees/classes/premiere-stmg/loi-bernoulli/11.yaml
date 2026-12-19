@@ -1,10 +1,12 @@
 category: quick
 type: input
+variables:
+  a: 'randint(14, 88) / 100'
 text: |-
   Lire le paramètre de la loi de Bernoulli suivie par $X$.
 
   | $x_i$ | $0$ | $1$ |
   | :---: | :---: | :---: |
-  | $\mathord{P(X = x_i)}$ | 0,63 | 0,37 |
-answer: 0,37
-explanation: 'Le paramètre est $P(X = 1)$ : on lit $0{,}37$.'
+  | $\mathord{P(X = x_i)}$ | {{1 - a}} | {{a}} |
+answer: '{{a}}'
+explanation: 'Le paramètre est $P(X = 1)$ : on lit ${{a}}$.'

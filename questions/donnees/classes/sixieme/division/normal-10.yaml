@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un robinet laisse couler $18{,}5$ L d'eau en $5$ minutes, à débit constant. Combien de litres d'eau s'écoulent en $8$ minutes ?
-answer: 29,6
-explanation: 'On calcule d''abord le volume écoulé en une minute : $18{,}5 \div 5 = 3{,}7$ L. En $8$ minutes, il s''écoule donc $3{,}7 \times 8 = 29{,}6$ L.'
+variables:
+  a: 'randint(2, 6) + randint(1, 9) / 10'
+  b: 'randint(6, 12)'
+text: 'Un robinet laisse couler ${{5 * a}}$ L d''eau en $5$ minutes, à débit constant. Combien de litres d''eau s''écoulent en ${{b}}$ minutes ?'
+answer: '{{a * b}}'
+explanation: 'On calcule d''abord le volume écoulé en une minute : ${{5 * a}} \div 5 = {{a}}$ L. En ${{b}}$ minutes, il s''écoule donc ${{a}} \times {{b}} = {{a * b}}$ L.'

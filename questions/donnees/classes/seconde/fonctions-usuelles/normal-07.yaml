@@ -1,5 +1,7 @@
 category: normal
 type: fields
-text: 'Déterminer les coordonnées du point $M$ commun à l''hyperbole d''équation $y = \frac{1}{x}$ et à la droite d''équation $y = -2$.'
-fields: '$M([[-0,5]];[[-2]])$'
-explanation: 'On résout $\frac{1}{x} = -2$ avec $x \neq 0$ : $1 = -2x$, donc $x = -0{,}5$. Le point commun est donc $M(-0{,}5;-2)$.'
+variables:
+  a: 'choice([2, 4, 5, 8, 10, 20])'
+text: 'Déterminer les coordonnées du point $M$ commun à l''hyperbole d''équation $y = \frac{1}{x}$ et à la droite d''équation $y = -{{a}}$.'
+fields: '$M([[-1/{{a}}]];[[-{{a}}]])$'
+explanation: 'On résout $\frac{1}{x} = -{{a}}$ avec $x \neq 0$ : $1 = -{{a}}x$, donc $x = -{{1 / a}}$. Le point commun est donc $M(-{{1 / a}};-{{a}})$.'

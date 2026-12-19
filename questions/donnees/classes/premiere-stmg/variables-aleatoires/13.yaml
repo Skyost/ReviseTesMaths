@@ -1,10 +1,13 @@
 category: quick
 type: input
+variables:
+  a: 'randint(5, 39) / 100'
+  b: 'randint(2, 5) / 10'
 text: |-
   Compléter la loi de probabilité suivante.
 
   | $x_i$ | $0$ | $1$ | $2$ |
   | :---: | :---: | :---: | :---: |
-  | $\mathord{P(X = x_i)}$ | 0,25 | ? | 0,4 |
-answer: 0,35
-explanation: 'La somme des probabilités vaut $1$ : $P(X = 1) = 1 - 0{,}25 - 0{,}4 = 0{,}35$.'
+  | $\mathord{P(X = x_i)}$ | {{a}} | ? | {{b}} |
+answer: '{{1 - a - b}}'
+explanation: 'La somme des probabilités vaut $1$ : $P(X = 1) = 1 - {{a}} - {{b}} = {{1 - a - b}}$.'

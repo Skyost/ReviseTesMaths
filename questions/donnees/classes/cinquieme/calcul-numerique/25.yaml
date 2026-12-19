@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Dans $3^5$, quel est l'exposant ?
-answer: '5'
-explanation: 'Dans $3^5$, on multiplie cinq facteurs égaux à $3$ : la base est $3$ et l''exposant est $5$.'
+variables:
+  a: 'randint(2, 9)'
+  n: 'randint(2, 9)'
+conditions:
+  - 'a != n'
+text: 'Dans ${{a}}^{ {{n}} }$, quel est l''exposant ?'
+answer: '{{n}}'
+explanation: 'Dans ${{a}}^{ {{n}} }$, on multiplie ${{n}}$ facteurs égaux à ${{a}}$ : la base est ${{a}}$ et l''exposant est ${{n}}$.'

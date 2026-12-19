@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une quantité double puis diminue de $25$ %. Quel est le taux d'évolution global en % ?
-answer: '50'
-explanation: 'Le coefficient global vaut $2 \times 0{,}75 = 1{,}5 = 1 + 0{,}5$ : c''est donc une hausse de $50$ %.'
+variables:
+  a: 'randint(5, 43)'
+text: 'Une quantité double puis diminue de ${{a}}$ %. Quel est le taux d''évolution global en % ?'
+answer: '{{100 - 2 * a}}'
+explanation: 'Le coefficient global vaut $2 \times {{1 - a / 100}} = {{2 - a / 50}} = 1 + {{1 - a / 50}}$ : c''est donc une hausse de ${{100 - 2 * a}}$ %.'

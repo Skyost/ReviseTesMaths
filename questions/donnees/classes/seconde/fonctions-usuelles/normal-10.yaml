@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un cube a pour volume $125$ cm³. On augmente la longueur de son arête de $2$ cm. Calculer le volume du nouveau cube en cm³.
-answer: '343'
-explanation: 'L''arête initiale mesure $\sqrt[3]{125} = 5$ cm, et la nouvelle $7$ cm. Le volume du nouveau cube vaut donc $7^3 = 343$ cm³.'
+variables:
+  a: 'randint(3, 9)'
+  b: 'randint(1, 4)'
+text: 'Un cube a pour volume ${{a * a * a}}$ cm³. On augmente la longueur de son arête de ${{b}}$ cm. Calculer le volume du nouveau cube en cm³.'
+answer: '{{(a + b) ^ 3}}'
+explanation: 'L''arête initiale mesure $\sqrt[3]{ {{a * a * a}} } = {{a}}$ cm, et la nouvelle ${{a + b}}$ cm. Le volume du nouveau cube vaut donc ${{a + b}}^3 = {{(a + b) ^ 3}}$ cm³.'

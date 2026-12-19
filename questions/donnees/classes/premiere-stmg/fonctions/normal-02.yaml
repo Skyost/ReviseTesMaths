@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: La recette d'un spectacle est donnée en euros par $R(x) = 18x$ où $x$ désigne le nombre de billets vendus. Combien de billets ont été vendus si la recette est de $2\,430$ € ?
-answer: '135'
-explanation: 'On cherche l''antécédent de $2\,430$ : $18x = 2\,430$, donc $x = \frac{2\,430}{18} = 135$ billets.'
+variables:
+  a: 'randint(12, 29)'
+  b: 'randint(75, 160)'
+text: 'La recette d''un spectacle est donnée en euros par $R(x) = {{a}}x$ où $x$ désigne le nombre de billets vendus. Combien de billets ont été vendus si la recette est de ${{a * b}}$ € ?'
+answer: '{{b}}'
+explanation: 'On cherche l''antécédent de ${{a * b}}$ : ${{a}}x = {{a * b}}$, donc $x = \frac{ {{a * b}} }{ {{a}} } = {{b}}$ billets.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Au cours d'une épreuve, une candidate obtient $14$ à l'écrit de coefficient $3$ et $9$ à l'oral de coefficient $2$. Quelle note doit-elle obtenir en pratique, de coefficient $1$, pour avoir $12$ de moyenne ?
-answer: '12'
-explanation: 'La somme pondérée doit valoir $12 \times (3 + 2 + 1) = 72$. L''écrit et l''oral apportent $14 \times 3 + 9 \times 2 = 60$ points. Il lui faut donc $72 - 60 = 12$.'
+variables:
+  a: 'randint(12, 15)'
+  b: 'randint(8, 12)'
+text: 'Au cours d''une épreuve, une candidate obtient ${{a}}$ à l''écrit de coefficient $3$ et ${{b}}$ à l''oral de coefficient $2$. Quelle note doit-elle obtenir en pratique, de coefficient $1$, pour avoir $12$ de moyenne ?'
+answer: '{{72 - 3 * a - 2 * b}}'
+explanation: 'La somme pondérée doit valoir $12 \times (3 + 2 + 1) = 72$. L''écrit et l''oral apportent ${{a}} \times 3 + {{b}} \times 2 = {{3 * a + 2 * b}}$ points. Il lui faut donc $72 - {{3 * a + 2 * b}} = {{72 - 3 * a - 2 * b}}$.'

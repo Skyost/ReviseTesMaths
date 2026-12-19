@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Quelle est l'ordonnée à l'origine de la droite d'équation $y = 7-3x$ ?
-answer: '7'
-explanation: 'Pour $x = 0$ : $y = 7 - 3 \times 0 = 7$. L''ordonnée à l''origine vaut donc $7$.'
+variables:
+  a: 'randint(1, 16)'
+  b: 'randint(2, 9)'
+text: 'Quelle est l''ordonnée à l''origine de la droite d''équation $y = {{a}}-{{b}}x$ ?'
+answer: '{{a}}'
+explanation: 'Pour $x = 0$ : $y = {{a}} - {{b}} \times 0 = {{a}}$. L''ordonnée à l''origine vaut donc ${{a}}$.'

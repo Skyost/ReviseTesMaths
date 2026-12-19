@@ -1,6 +1,8 @@
 category: normal
 type: expression
 form: developed
-text: 'Développer et réduire $A = (2x - 3)^2 - (x + 5)(x - 5)$.'
-answer: '3x^2 - 12x + 34'
-explanation: 'D''après les identités remarquables, $(2x - 3)^2 = 4x^2 - 12x + 9$ et $(x + 5)(x - 5) = x^2 - 25$. Donc $A = 4x^2 - 12x + 9 - x^2 + 25 = 3x^2 - 12x + 34$.'
+variables:
+  a: 'randint(2, 11)'
+text: 'Développer et réduire $A = (2x - 3)^2 - (x + {{a}})(x - {{a}})$.'
+answer: '3x^2 - 12x + {{9 + a * a}}'
+explanation: 'D''après les identités remarquables, $(2x - 3)^2 = 4x^2 - 12x + 9$ et $(x + {{a}})(x - {{a}}) = x^2 - {{a * a}}$. Donc $A = 4x^2 - 12x + 9 - x^2 + {{a * a}} = 3x^2 - 12x + {{9 + a * a}}$.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Donner l'arrondi à l'unité de $12{,}76$.
-answer: '13'
-explanation: 'On a $12 < 12{,}76 < 13$. Or, la distance de $12{,}76$ à $13$ vaut $0{,}24$, alors que sa distance à $12$ vaut $0{,}76$. L''arrondi à l''unité est donc $13$.'
+variables:
+  a: 'randint(3, 65)'
+  b: 'randint(51, 99) / 100'
+text: 'Donner l''arrondi à l''unité de ${{a + b}}$.'
+answer: '{{a + 1}}'
+explanation: 'On a ${{a}} < {{a + b}} < {{a + 1}}$. Or, la distance de ${{a + b}}$ à ${{a + 1}}$ vaut ${{1 - b}}$, alors que sa distance à ${{a}}$ vaut ${{b}}$. L''arrondi à l''unité est donc ${{a + 1}}$.'
