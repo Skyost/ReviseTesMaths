@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/animations/fade_in.dart';
 import 'package:revise_tes_maths/widgets/animations/scale_in.dart';
+import 'package:revise_tes_maths/widgets/halftone.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 /// An animated illustration over a halftone or a disc tinted by the current grade.
@@ -33,7 +34,8 @@ class AppIllustration extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final backgroundSize = math.min(width, backgroundMaxWidth);
     final imageSize = math.min(width, imageMaxWidth);
-    final gradeColor = context.palette.gradeColor;
+    final palette = context.palette;
+    final gradeColor = palette.gradeColor;
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -42,13 +44,7 @@ class AppIllustration extends StatelessWidget {
           child: FadeInWidget(
             delay: const Duration(milliseconds: 500),
             duration: const Duration(milliseconds: 2000),
-            child: gradeColor == null
-                ? VectorGraphic(
-                    loader: const AssetBytesLoader('assets/images/halftone-background.svg'),
-                    width: backgroundSize,
-                    colorFilter: ColorFilter.mode(halftoneColor, BlendMode.srcATop),
-                  )
-                : _GradeDisc(color: gradeColor),
+            child: gradeColor == null ? CustomPaint(painter: HalftonePainter(halftoneColor, original: palette.original), isComplex: true) : _GradeDisc(color: gradeColor),
           ),
         ),
         SizedBox.square(

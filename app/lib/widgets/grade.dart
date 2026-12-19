@@ -4,7 +4,7 @@ import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/grade_colors.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/animations/scale_in.dart';
-import 'package:vector_graphics/vector_graphics.dart';
+import 'package:revise_tes_maths/widgets/halftone.dart';
 
 /// A widget that displays a grade.
 class GradeWidget extends StatefulWidget {
@@ -106,7 +106,7 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
           SizedBox(
             height: widget.height,
             width: widget.width,
-            child: _GradeBackground(colors: colors, height: widget.height),
+            child: _GradeBackground(colors: colors),
           ),
           Positioned.fill(
             child: Center(
@@ -154,21 +154,15 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
 class _GradeBackground extends StatelessWidget {
   final GradeColors colors;
 
-  final double height;
-
-  const _GradeBackground({required this.colors, required this.height});
+  const _GradeBackground({required this.colors});
 
   @override
   Widget build(BuildContext context) {
-    if (!context.palette.modern) {
+    final palette = context.palette;
+    if (!palette.modern) {
       return ColoredBox(
         color: colors.background,
-        child: VectorGraphic(
-          loader: const AssetBytesLoader('assets/images/grades.svg'),
-          height: height,
-          colorFilter: ColorFilter.mode(colors.dots, BlendMode.srcATop),
-          transitionDuration: const Duration(milliseconds: 200),
-        ),
+        child: CustomPaint(painter: HalftonePainter.grade(colors.dots, original: palette.original), isComplex: true),
       );
     }
     return DecoratedBox(
