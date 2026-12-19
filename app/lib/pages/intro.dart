@@ -9,6 +9,7 @@ import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/app_title.dart';
 import 'package:revise_tes_maths/widgets/light_bulb.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
@@ -25,35 +26,17 @@ class IntroPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => _GradeListEagerInitialization(
     child: AppScaffold(
-      spacing: kSeparatorSize,
       children: [
-        Center(child: _LightBulb()),
-        if (context.palette.byGrade)
-          Text(
-            'Révise tes maths !',
-            textAlign: TextAlign.center,
-            style: context.theme.typography.display.xl2.copyWith(fontWeight: .w800),
-          )
-        else
-          const _Title(),
-        const Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(
-                text: 'Bienvenue ! ',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              TextSpan(
-                text: 'Cette petite application, conçue et développée intégralement par un professeur de mathématiques sur son temps libre, te permettra de réviser tes mathématiques, quelle que soit ta classe ou ton niveau.\n',
-              ),
-              TextSpan(text: 'Les exercices sont regroupés par chapitre et sont en accord avec les programmes de l\'Éducation Nationale.\n'),
-            ],
+        const Center(child: _LightBulb()),
+        const AppTitle(),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: const Text(
+              'Révise à ton rythme, chapitre par chapitre. Les exercices ont été conçus par un professeur de maths et suivent le programme de ta classe.',
+              textAlign: TextAlign.center,
+            ),
           ),
-        ),
-        Text(
-          'Choisis ta classe pour commencer 👇',
-          style: context.theme.typography.display.lg.copyWith(fontWeight: FontWeight.bold, color: context.theme.colors.primary),
-          textAlign: TextAlign.center,
         ),
         FButton(
           prefix: const Icon(FLucideIcons.cornerDownRight),
@@ -73,55 +56,34 @@ class IntroPage extends ConsumerWidget {
 
 /// The light bulb widget.
 class _LightBulb extends StatefulWidget {
+  const _LightBulb();
+
   @override
   State<StatefulWidget> createState() => _LightBulbState();
 }
 
 /// The light bulb widget state.
-class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMixin<_LightBulb>, TickerProviderStateMixin {
-  /// The wink animation controller.
-  late final AnimationController winkAnimationController = AnimationController(vsync: this);
-
-  /// The light animation controller.
-  late final AnimationController lightAnimationController = AnimationController(vsync: this);
+class _LightBulbState extends State<_LightBulb> with SingleTickerProviderStateMixin {
+  late final AnimationController controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
 
   @override
-  void initState() {
-    super.initState();
-    startWinkAnimation();
-    startLightAnimation();
-  }
-
-  /// Starts the wink animation.
-  Future<void> startWinkAnimation() async {
-    await Future.delayed(const Duration(milliseconds: 500));
-    if (!mounted) {
-      return;
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      controller.value = 1;
+    } else if (controller.isDismissed) {
+      controller.forward();
     }
-    await winkAnimationController.animateTo(0.5, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
-    await winkAnimationController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
-    await Future.delayed(const Duration(milliseconds: 500));
-    if (!mounted) {
-      return;
-    }
-    await winkAnimationController.animateTo(1, duration: const Duration(milliseconds: 800), curve: Curves.easeInOut);
-  }
-
-  /// Starts the light animation.
-  Future<void> startLightAnimation() async {
-    await Future.delayed(const Duration(milliseconds: 2500));
-    if (!mounted) {
-      return;
-    }
-    await lightAnimationController.animateTo(1, duration: const Duration(milliseconds: 2000));
-    lightAnimationController.repeat(min: 0.25, max: 1, period: const Duration(milliseconds: 1500), reverse: true);
   }
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
+    final entrance = controller.drive(CurveTween(curve: const Interval(0, 0.6, curve: Curves.easeOutBack)));
+    final light = controller.drive(CurveTween(curve: const Interval(0.3, 0.7, curve: Curves.easeInOut)));
+    final rays = controller.drive(CurveTween(curve: const Interval(0.55, 1, curve: Curves.easeOut)));
     AppPalette palette = context.palette;
-    final size = math.min(MediaQuery.sizeOf(context).width, 280.0);
+    final screen = MediaQuery.sizeOf(context);
+    final size = math.min(screen.height * 0.34, (screen.width - kListPadding.horizontal).clamp(0.0, 280.0));
     final circle = size * 0.78;
     final bulb = size * 0.62;
     Widget dots(Color color) => VectorGraphic(
@@ -131,71 +93,77 @@ class _LightBulbState extends State<_LightBulb> with AutomaticKeepAliveClientMix
       fit: BoxFit.cover,
       colorFilter: ColorFilter.mode(color, BlendMode.srcATop),
     );
-    return SizedBox.square(
-      dimension: size,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Container(
-            width: circle,
-            height: circle,
-            decoration: ShapeDecoration(
-              color: context.theme.colors.card,
-              shape: CircleBorder(side: BorderSide(color: palette.line, width: 2.5)),
-              shadows: palette.shadow(5),
-            ),
-            child: ClipOval(
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // The light glows behind the dots, which stay aqua.
-                  FadeTransition(
-                    opacity: lightAnimationController,
-                    child: const DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: RadialGradient(
-                          center: Alignment(0, -0.2),
-                          colors: [AppPalette.sun, AppPalette.sun, Color(0x00FFDA47)],
-                          stops: [0, 0.45, 1],
+    // The top ray extends above the circular illustration.
+    return Padding(
+      padding: EdgeInsets.only(top: size * 0.075),
+      child: SizedBox.square(
+        dimension: size,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: circle,
+              height: circle,
+              decoration: ShapeDecoration(
+                color: context.theme.colors.card,
+                shape: CircleBorder(side: BorderSide(color: palette.line, width: 2.5)),
+                shadows: palette.shadow(5),
+              ),
+              child: ClipOval(
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // The light glows behind the dots, which stay aqua.
+                    FadeTransition(
+                      opacity: light,
+                      child: const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: RadialGradient(
+                            center: Alignment(0, -0.2),
+                            colors: [AppPalette.sun, AppPalette.sun, Color(0x00FFDA47)],
+                            stops: [0, 0.45, 1],
+                          ),
                         ),
+                        child: SizedBox.expand(),
                       ),
-                      child: SizedBox.expand(),
                     ),
-                  ),
-                  OverflowBox(maxWidth: circle * 1.3, maxHeight: circle * 1.3, child: dots(palette.byGrade ? context.theme.colors.primary : AppPalette.aqua)),
-                ],
+                    OverflowBox(maxWidth: circle * 1.3, maxHeight: circle * 1.3, child: dots(palette.byGrade ? context.theme.colors.primary : AppPalette.aqua)),
+                  ],
+                ),
               ),
             ),
-          ),
-          // Comic rays and glints appear once the bulb is lit.
-          FadeTransition(
-            opacity: winkAnimationController,
-            child: ScaleTransition(
-              scale: Tween(begin: 0.85, end: 1.0).animate(winkAnimationController),
-              child: CustomPaint(
-                size: Size.square(size),
-                painter: _RaysPainter(ink: palette.line, glint: context.theme.colors.card),
+            // Comic rays and glints appear once the bulb is lit.
+            FadeTransition(
+              opacity: rays,
+              child: ScaleTransition(
+                scale: Tween(begin: 0.85, end: 1.0).animate(rays),
+                child: CustomPaint(
+                  size: Size.square(size),
+                  painter: _RaysPainter(ink: palette.byGrade ? context.theme.colors.primary : palette.line, glint: context.theme.colors.card),
+                ),
               ),
             ),
-          ),
-          SizedBox.square(
-            dimension: bulb,
-            child: LightBulb(light: winkAnimationController),
-          ),
-        ],
+            SizedBox.square(
+              dimension: bulb,
+              child: ScaleTransition(
+                scale: Tween(begin: 0.75, end: 1.0).animate(entrance),
+                child: RotationTransition(
+                  turns: Tween(begin: -0.035, end: 0.0).animate(entrance),
+                  child: LightBulb(light: light),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   @override
   void dispose() {
-    winkAnimationController.dispose();
-    lightAnimationController.dispose();
+    controller.dispose();
     super.dispose();
   }
-
-  @override
-  bool get wantKeepAlive => true;
 }
 
 /// Eager initialization of the grade list.
@@ -212,53 +180,6 @@ class _GradeListEagerInitialization extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(gradeListProvider);
     return child;
-  }
-}
-
-/// The name of the app, with "maths" highlighted in yellow like on the website.
-class _Title extends StatelessWidget {
-  const _Title();
-
-  @override
-  Widget build(BuildContext context) {
-    TextStyle style = TextStyle(
-      fontFamily: kDisplayFontFamily,
-      fontSize: 44,
-      height: 1.15,
-      letterSpacing: 0.5,
-      color: context.theme.colors.foreground,
-    );
-    return Text.rich(
-      TextSpan(
-        children: [
-          const TextSpan(text: 'Révise tes '),
-          // A yellow sticker, readable in both themes.
-          WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
-            child: Transform.rotate(
-              angle: -0.04,
-              child: DecoratedBox(
-                decoration: ShapeDecoration(
-                  color: AppPalette.sun,
-                  shape: RoundedRectangleBorder(
-                    side: BorderSide(color: context.palette.line, width: 2.5),
-                    borderRadius: BorderRadius.circular(kSmallRadius),
-                  ),
-                  shadows: context.palette.shadow(4),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
-                  child: Text('maths', style: style.copyWith(color: AppPalette.ink)),
-                ),
-              ),
-            ),
-          ),
-          const TextSpan(text: ' !'),
-        ],
-      ),
-      style: style,
-      textAlign: TextAlign.center,
-    );
   }
 }
 
@@ -287,8 +208,8 @@ class _RaysPainter extends CustomPainter {
       Offset direction = Offset(math.cos(radians), math.sin(radians));
       canvas.drawLine(center + direction * size.width * 0.4, center + direction * size.width * 0.48, stroke);
     }
-    _star(canvas, Offset(size.width * 0.17, size.height * 0.2), size.width * 0.06);
-    _star(canvas, Offset(size.width * 0.86, size.height * 0.62), size.width * 0.045);
+    _star(canvas, Offset(size.width * 0.07, size.height * 0.30), size.width * 0.06);
+    _star(canvas, Offset(size.width * 0.93, size.height * 0.70), size.width * 0.045);
   }
 
   /// Draws a four-point glint with an ink outline.
