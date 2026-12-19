@@ -35,7 +35,7 @@ Ouvrez l’adresse affichée par Nuxt, généralement [localhost:3000](http://lo
 
 ### Changer un exercice du mini-quiz
 
-1. Choisissez une question `choice` avec **une seule bonne réponse**, comme [cet exercice sur les durées](../questions/donnees/classes/sixieme/espace-temps/27.yaml). L’énoncé, les propositions et le corrigé doivent se lire sans figure ni moteur de formules. Le site retire les délimiteurs `$` autour des nombres.
+1. Choisissez une question `choice` sans variables avec **une seule bonne réponse**, comme [cet exercice sur les durées](../questions/donnees/classes/sixieme/espace-temps/27.yaml). L’énoncé, les propositions et le corrigé doivent se lire sans figure ni moteur de formules. Le site retire les délimiteurs `$` autour des nombres.
 2. Dans [`data/quiz.ts`](data/quiz.ts), remplacez une entrée de `examples` par son chemin relatif à `questions/donnees/classes/`, sans extension. Par exemple, `sixieme/espace-temps/27`.
 3. Vérifiez la correction, le score et le bouton pour recommencer. Adaptez les [tests du quiz](tests/website.spec.ts) si les réponses attendues ont changé.
 

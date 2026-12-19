@@ -5,7 +5,7 @@ import { grades } from './questions'
 /** Paths relative to the app's question bank, without the YAML extension, in quiz order. */
 const examples = [
   'sixieme/espace-temps/27',
-  'quatrieme/nombres-relatifs/10',
+  'quatrieme/nombres-relatifs/16',
   'quatrieme/solides/11'
 ]
 
@@ -37,6 +37,9 @@ export const quiz = examples.map((id, index) => {
   const question: ChoiceQuestion = parse(readFileSync(file, 'utf8'))
   if (question.type !== 'choice' || question.answers.length !== 1) {
     throw new Error(`Expected a single-choice question in ${id}`)
+  }
+  if ('variables' in question) {
+    throw new Error(`The website quiz requires a question without variables in ${id}`)
   }
   const choices = question.choices.map(plain)
   const answer = choices[question.answers[0]! - 1]!
