@@ -50,34 +50,30 @@ class QuestionTemplate {
   });
 
   /// Reads the `variables` and `conditions` fields of a question.
-  factory QuestionTemplate.fromJson(Map json) {
-    Object? parameters = json['parameters'];
-    Object? variables = json['variables'];
-    Object? conditions = json['conditions'];
-    if ((parameters != null && parameters is! Map) ||
-        (variables != null && variables is! Map) ||
-        (conditions != null && conditions is! List)) {
+  factory QuestionTemplate.fromJson(Map<String, Object?> json) {
+    final Object parameters = json['parameters'] ?? const {};
+    final Object variables = json['variables'] ?? const {};
+    final Object conditions = json['conditions'] ?? const [];
+    if (parameters is! Map<Object?, Object?> || variables is! Map<Object?, Object?> || conditions is! List<Object?>) {
       throw const QuestionTemplateException(
         'Expected maps of parameters and variables, and a list of conditions.',
       );
     }
     return QuestionTemplate(
       parameters: {
-        for (MapEntry entry in (parameters as Map? ?? const {}).entries)
+        for (final entry in parameters.entries)
           entry.key.toString(): switch (entry.value) {
-            List values when values.isNotEmpty => List.of(values),
+            List<Object?> values when values.isNotEmpty => List.of(values),
             _ => throw QuestionTemplateException(
               'The parameter ${entry.key} needs a nonempty list of values.',
             ),
           },
       },
       variables: {
-        for (MapEntry entry in (variables as Map? ?? const {}).entries)
-          entry.key.toString(): entry.value,
+        for (final entry in variables.entries) entry.key.toString(): entry.value,
       },
       conditions: [
-        for (Object? condition in conditions as List? ?? const [])
-          condition.toString(),
+        for (final condition in conditions) condition.toString(),
       ],
     );
   }
@@ -90,19 +86,18 @@ class QuestionTemplate {
   };
 
   /// Whether the question has no variable data.
-  bool get isEmpty =>
-      parameters.isEmpty && variables.isEmpty && conditions.isEmpty;
+  bool get isEmpty => parameters.isEmpty && variables.isEmpty && conditions.isEmpty;
 
   /// Every combination of parameter values, to check a template.
   Iterable<Map<String, Object?>> get parameterCombinations sync* {
-    List<MapEntry<String, List<Object?>>> entries = parameters.entries.toList();
+    final List<MapEntry<String, List<Object?>>> entries = parameters.entries.toList();
     Iterable<Map<String, Object?>> combine(int index) sync* {
       if (index == entries.length) {
         yield {};
         return;
       }
-      for (Object? value in entries[index].value) {
-        for (Map<String, Object?> rest in combine(index + 1)) {
+      for (final Object? value in entries[index].value) {
+        for (final Map<String, Object?> rest in combine(index + 1)) {
           yield {entries[index].key: value, ...rest};
         }
       }
@@ -118,7 +113,7 @@ class QuestionTemplate {
   /// A parameter without value takes its default value.
   QuestionDraw draw({Random? random, Map<String, Object?> values = const {}}) {
     random ??= Random();
-    for (String name in values.keys) {
+    for (final String name in values.keys) {
       if (!(parameters[name]?.contains(values[name]) ?? false)) {
         throw QuestionTemplateException(
           'Unexpected value ${values[name]} for the parameter $name.',
@@ -126,17 +121,15 @@ class QuestionTemplate {
       }
     }
     for (int attempt = 0; attempt < kMaximumAttempts; attempt++) {
-      QuestionDraw draw = QuestionDraw._(random);
-      for (MapEntry<String, List<Object?>> parameter in parameters.entries) {
+      final QuestionDraw draw = QuestionDraw._(random);
+      for (final MapEntry<String, List<Object?>> parameter in parameters.entries) {
         draw._set(
           parameter.key,
-          values.containsKey(parameter.key)
-              ? values[parameter.key]
-              : parameter.value.first,
+          values.containsKey(parameter.key) ? values[parameter.key] : parameter.value.first,
         );
       }
-      for (MapEntry<String, Object?> variable in variables.entries) {
-        Object? value = variable.value;
+      for (final MapEntry<String, Object?> variable in variables.entries) {
+        final Object? value = variable.value;
         draw._set(variable.key, value is String ? draw.evaluate(value) : value);
       }
       if (conditions.every((condition) => draw.evaluate(condition) == true)) {
@@ -173,8 +166,7 @@ class QuestionDraw {
       );
 
   /// Creates a draw without variables, for questions with fixed data.
-  factory QuestionDraw.fixed({Random? random}) =>
-      QuestionDraw._(random ?? Random());
+  factory QuestionDraw.fixed({Random? random}) => QuestionDraw._(random ?? Random());
 
   /// Returns the value of a variable.
   Object? operator [](String name) => _context.getIdentifierValue(name);
@@ -182,7 +174,7 @@ class QuestionDraw {
   /// Evaluates an [expression] with the values of this draw.
   Object? evaluate(String expression) {
     try {
-      final parsed = _expressions.putIfAbsent(
+      final Expression parsed = _expressions.putIfAbsent(
         expression,
         () => ScrinyParser.parseExpression(expression),
       );
@@ -201,12 +193,10 @@ class QuestionDraw {
 
   /// Replaces each value to insert in a [text]. Inside a formula, decimals use `{,}` so that
   /// LaTeX does not add the space that follows a punctuation comma.
-  String render(String text) =>
-      text.replaceAllMapped(QuestionTemplate.mustache, (match) {
-        bool inFormula = _countFormulaDelimiters(text.substring(0, match.start))
-            .isOdd;
-        return format(evaluate(match.group(1)!), inFormula: inFormula);
-      });
+  String render(String text) => text.replaceAllMapped(QuestionTemplate.mustache, (match) {
+    final bool inFormula = _countFormulaDelimiters(text.substring(0, match.start)).isOdd;
+    return format(evaluate(match.group(1)!), inFormula: inFormula);
+  });
 
   /// Sets a variable.
   void _set(String name, Object? value) {
@@ -223,28 +213,24 @@ class QuestionDraw {
   /// and converts whole numbers to integers.
   static Object? normalize(Object? value) {
     if (value is double && value.isFinite) {
-      double rounded = double.parse(value.toStringAsFixed(10));
-      return rounded == rounded.truncateToDouble() && rounded.abs() < 1e15
-          ? rounded.toInt()
-          : rounded;
+      final double rounded = double.parse(value.toStringAsFixed(10));
+      return rounded == rounded.truncateToDouble() && rounded.abs() < 1e15 ? rounded.toInt() : rounded;
     }
-    if (value is List) {
-      return [for (Object? item in value) normalize(item)];
+    if (value is List<Object?>) {
+      return [for (final Object? item in value) normalize(item)];
     }
     return value;
   }
 
   /// Formats a value for the student, with a decimal comma.
-  static String format(Object? value, {bool inFormula = false}) {
-    if (value is _Parenthesized) {
-      String text = format(value.value, inFormula: inFormula);
-      return value.value is num && (value.value as num) < 0 ? '($text)' : text;
+  static String format(Object? input, {bool inFormula = false}) {
+    if (input is _Parenthesized) {
+      final String text = format(input.value, inFormula: inFormula);
+      return input.value is num && (input.value as num) < 0 ? '($text)' : text;
     }
-    value = normalize(value);
+    final Object? value = normalize(input);
     if (value is double && value.isFinite) {
-      String digits = value
-          .toStringAsFixed(10)
-          .replaceFirst(RegExp(r'\.?0+$'), '');
+      final String digits = value.toStringAsFixed(10).replaceFirst(RegExp(r'\.?0+$'), '');
       return _group(
         digits,
         inFormula,
@@ -253,10 +239,8 @@ class QuestionDraw {
     if (value is int) {
       return _group(value.toString(), inFormula);
     }
-    if (value is List) {
-      return value
-          .map((item) => format(item, inFormula: inFormula))
-          .join(' ; ');
+    if (value is List<Object?>) {
+      return value.map((item) => format(item, inFormula: inFormula)).join(' ; ');
     }
     return value.toString();
   }
@@ -274,8 +258,7 @@ class QuestionDraw {
       : digits;
 
   /// Counts the unescaped `$` signs of a [text].
-  static int _countFormulaDelimiters(String text) =>
-      RegExp(r'(?<!\\)\$').allMatches(text).length;
+  static int _countFormulaDelimiters(String text) => RegExp(r'(?<!\\)\$').allMatches(text).length;
 }
 
 /// A function that draws values with the random generator of the draw.
@@ -301,28 +284,20 @@ class _RandomInteger extends _RandomFunction {
 
   @override
   int run(List<Object?> arguments) {
-    if (arguments[0] is! int ||
-        arguments[1] is! int ||
-        (arguments.length == 3 && arguments[2] is! List)) {
+    if (arguments[0] is! int || arguments[1] is! int || (arguments.length == 3 && arguments[2] is! List<Object?>)) {
       throw ArgumentError('randint expects two integers and an optional list.');
     }
-    int min = arguments[0] as int;
-    int max = arguments[1] as int;
-    List<int> skipped = arguments.length == 3
-        ? (arguments[2] as List)
-              .whereType<int>()
-              .where((n) => n >= min && n <= max)
-              .toSet()
-              .toList()
-        : <int>[];
+    final int min = arguments[0] as int;
+    final int max = arguments[1] as int;
+    final List<int> skipped = arguments.length == 3 ? (arguments[2] as List<Object?>).whereType<int>().where((n) => n >= min && n <= max).toSet().toList() : <int>[];
     skipped.sort();
-    int count = max - min + 1 - skipped.length;
+    final int count = max - min + 1 - skipped.length;
     if (count <= 0) {
       throw ArgumentError('randint($min, $max) has no value left to draw.');
     }
     // Draw once from the remaining values, then skip the excluded integers in order.
     int value = min + random.nextInt(count);
-    for (int n in skipped) {
+    for (final int n in skipped) {
       if (value < n) {
         break;
       }
@@ -345,7 +320,7 @@ class _Choice extends _RandomFunction {
 
   @override
   Object? run(List<Object?> arguments) {
-    if (arguments.first case List list when list.isNotEmpty) {
+    if (arguments.first case final List<Object?> list when list.isNotEmpty) {
       return list[random.nextInt(list.length)];
     }
     throw ArgumentError('choice expects a nonempty list.');
@@ -364,8 +339,8 @@ class _Shuffle extends _RandomFunction {
   int get maximumArguments => 1;
 
   @override
-  List run(List<Object?> arguments) {
-    if (arguments.first case List list) {
+  List<Object?> run(List<Object?> arguments) {
+    if (arguments.first case final List<Object?> list) {
       return List.of(list)..shuffle(random);
     }
     throw ArgumentError('shuffle expects a list.');
@@ -384,8 +359,8 @@ class _Sort extends EvaluableFunction {
   int get maximumArguments => 1;
 
   @override
-  List run(List<Object?> arguments) {
-    if (arguments.first case List list when list.every((item) => item is num)) {
+  List<num> run(List<Object?> arguments) {
+    if (arguments.first case final List<Object?> list when list.every((item) => item is num)) {
       return List<num>.of(list.cast<num>())..sort();
     }
     throw ArgumentError('sort expects a list of numbers.');
@@ -405,7 +380,7 @@ class _Join extends EvaluableFunction {
 
   @override
   String run(List<Object?> arguments) {
-    if (arguments case [List list, String separator]) {
+    if (arguments case [final List<Object?> list, final String separator]) {
       return list.map(QuestionDraw.format).join(separator);
     }
     throw ArgumentError('join expects a list and a text.');
@@ -435,7 +410,7 @@ class _Parenthesize extends EvaluableFunction {
 
   @override
   Object run(List<Object?> arguments) {
-    if (arguments.first case num number) {
+    if (arguments.first case final num number) {
       return _Parenthesized(QuestionDraw.normalize(number));
     }
     throw ArgumentError('paren expects a number.');

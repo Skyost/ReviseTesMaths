@@ -5,20 +5,19 @@ import 'package:revise_tes_maths_questions/compiler.dart';
 
 /// Compiles the YAML sources into the individual API documents and the grade bundles.
 void main() {
-  final root = File.fromUri(Platform.script).parent.parent;
+  final Directory root = File.fromUri(Platform.script).parent.parent;
   final destination = Directory(
     path.join(root.parent.path, 'website', 'public', 'api', 'v1'),
   );
-  final documents = compileQuestionBank([
-    for (final folder in ['classes', 'entrainement'])
-      Directory(path.join(root.path, 'donnees', folder)),
+  final Map<String, String> documents = compileQuestionBank([
+    for (final folder in ['classes', 'entrainement']) Directory(path.join(root.path, 'donnees', folder)),
   ]);
 
   // Replace the generated API only after all YAML documents have compiled.
   if (destination.existsSync()) {
     destination.deleteSync(recursive: true);
   }
-  for (final entry in documents.entries) {
+  for (final MapEntry<String, String> entry in documents.entries) {
     final file = File(path.join(destination.path, entry.key));
     file.parent.createSync(recursive: true);
     file.writeAsStringSync(entry.value);

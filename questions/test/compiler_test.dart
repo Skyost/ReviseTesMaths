@@ -5,12 +5,11 @@ import 'package:test/test.dart';
 
 void main() {
   test('Malformed questions are rejected with their file', () async {
-    final directory = await Directory.systemTemp.createTemp('compiler');
+    final Directory directory = await Directory.systemTemp.createTemp('compiler');
     addTearDown(() => directory.delete(recursive: true));
 
     Map<String, dynamic> read(String yaml) {
-      final file = File('${directory.path}/question.yaml')
-        ..writeAsStringSync(yaml);
+      final file = File('${directory.path}/question.yaml')..writeAsStringSync(yaml);
       return readQuestion(file);
     }
 
