@@ -26,7 +26,7 @@ Future<T?> showAppSheet<T>(
     builder: (context) => fitContent
         ? content(context, null)
         : DraggableScrollableSheet(
-            initialChildSize: sheetHeight == null ? 0.5 : (sheetHeight / MediaQuery.sizeOf(context).height).clamp(0.25, 1.0),
+            initialChildSize: sheetHeight == null ? 0.5 : ((sheetHeight + MediaQuery.viewPaddingOf(context).bottom) / MediaQuery.sizeOf(context).height).clamp(0.25, 1.0),
             builder: content,
           ),
   );

@@ -85,6 +85,38 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  test('Backspace never leaves a hidden parenthesis behind', () {
+    String erase(String text, {int left = 0, int times = 1}) {
+      final controller = MathFieldController(text);
+      for (int i = 0; i < left; i++) {
+        controller.move(-1);
+      }
+      for (int i = 0; i < times; i++) {
+        controller.backspace();
+      }
+      return controller.text;
+    }
+
+    expect(erase('-3/(11)', left: 3), '-311');
+    expect(erase('(3)/(11)', left: 3), '311');
+    expect(erase('(3)/(11)', left: 7), '311');
+    expect(erase('()/()', left: 4), '');
+    expect(erase('3/()', left: 1), '3');
+    expect(erase('3/(11)'), '3/(1)');
+    expect(erase('3/(11)', times: 4), '');
+    expect(erase('x^(2)', times: 2), 'x');
+    expect(erase('√(12)', left: 3), '12');
+    expect(erase('3(x+4)/(2)', left: 8), '3x+4)/(2)');
+    expect(erase('3(x+4)', times: 1), '3(x+4');
+    expect(erase('2(3)/(4)', left: 2), '2(3)4');
+  });
+
+  test('Words are compared without the capitals added by phones', () {
+    final context = ChapterQuestionContext.custom(const InputQuestion(chapterId: 'custom-1', text: 'Quel solide ?', answer: 'cône')) as InputQuestionContext;
+    expect(context.verify('Cône '), isTrue);
+    expect(context.verify('cone'), isFalse);
+  });
+
   testWidgets('A physical keyboard types the keys of the layout', (tester) async {
     final context = ChapterQuestionContext(const ExpressionQuestion(chapterId: 'maths', text: 'Réduire.', answer: '3x+12')) as ExpressionQuestionContext;
     final submitted = await _display(tester, context);

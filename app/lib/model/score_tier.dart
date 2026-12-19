@@ -7,7 +7,7 @@ enum ScoreTier {
   low(message: 'Il reste un peu de travail…\u00A0😬', color: Color(0xFFFF8977), daysBeforeNextRevision: 1),
 
   /// Less than half of the answers are correct.
-  fair(message: 'Un peu juste, mais on touche au but\u202F!\u00A0😉', color: Color(0xFFFFDA47), daysBeforeNextRevision: 7),
+  fair(message: 'C’est un début, continue\u202F!\u00A0💪', color: Color(0xFFFFDA47), daysBeforeNextRevision: 7),
 
   /// Less than three quarters of the answers are correct.
   good(message: 'Pas mal\u202F!\u00A0🙂', color: Color(0xFFB6E37A), daysBeforeNextRevision: 15),

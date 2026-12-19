@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,6 +19,7 @@ import 'package:revise_tes_maths/pages/questions/page.dart';
 import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
@@ -174,6 +176,58 @@ void main() {
         expect(tester.getBottomLeft(letters.at(i)).dy, closeTo(bottom, 1), reason: text);
       }
     }
+  });
+
+  testWidgets('Operators keep the same space on both sides and signs stay with their number', (tester) async {
+    await _loadMathFonts(tester);
+    Rect glyph(String text) => tester.getRect(find.text(text, findRichText: true).first);
+    for (final operator in ['+', '=']) {
+      await tester.pumpWidget(_app(Center(child: QuestionTextWidget(text: '\$2${operator}3\$'))));
+      await tester.pumpAndSettle();
+      final symbol = glyph(operator);
+      final before = symbol.left - glyph('2').right;
+      expect(before, greaterThan(2));
+      expect(glyph('3').left - symbol.right, closeTo(before, 0.5), reason: operator);
+    }
+    await tester.pumpWidget(_app(const Center(child: QuestionTextWidget(text: r'$x=-3$'))));
+    await tester.pumpAndSettle();
+    expect(glyph('3').left - glyph('−').right, lessThan(1));
+  });
+
+  testWidgets('Tall formulas are not clipped', (tester) async {
+    await _loadMathFonts(tester);
+    for (final scale in [1.0, 2.0]) {
+      await tester.pumpWidget(
+        _app(
+          MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            child: const Center(child: QuestionTextWidget.prompt(r'Soit $\frac{x^2-25}{x-5}$.')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final clip = tester.getRect(find.descendant(of: find.byType(QuestionTextWidget), matching: find.byType(ClipRRect)).first);
+      for (final math in tester.widgetList(find.byType(Math))) {
+        final formula = tester.getRect(find.byWidget(math));
+        expect(formula.top, greaterThanOrEqualTo(clip.top), reason: 'scale $scale');
+        expect(formula.bottom, lessThanOrEqualTo(clip.bottom), reason: 'scale $scale');
+      }
+    }
+  });
+
+  testWidgets('A short prompt is centered above its answer', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        QuestionDisplay(
+          questions: [ChapterQuestionContext(const InputQuestion(chapterId: 'maths', text: r'Calculer $x$.', answer: '2'))],
+          answers: const [],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final text = tester.getRect(find.textContaining('Calculer', findRichText: true).first);
+    expect(text.center.dx, closeTo(tester.getCenter(find.byType(MathField)).dx, 1));
+    expect(text.width, lessThan(400));
   });
 
   testWidgets('Punctuation stays with the formula at the end of a line', (tester) async {
@@ -463,6 +517,12 @@ void main() {
     await tester.tap(find.text('Configurer'));
     await tester.pumpAndSettle();
     final slider = find.byType(FSlider);
+    final semantics = tester.ensureSemantics();
+    final values = [
+      for (final node in find.semantics.descendant(of: find.semantics.byPredicate((_) => true), matching: find.semantics.byFlag(SemanticsFlag.isSlider)).evaluate()) node.value,
+    ];
+    expect(values, ['10']);
+    semantics.dispose();
     await tester.tapAt(tester.getTopRight(slider) + const Offset(-12, 10));
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView), const Offset(0, -600));
@@ -475,5 +535,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(settings?.count, 20);
     expect(settings?.chronometer, isTrue);
+  });
+
+  testWidgets('A name cannot be left empty', (tester) async {
+    String? name;
+    await tester.pumpWidget(
+      _app(
+        Builder(
+          builder: (context) => FButton(
+            onPress: () async => name = await showTextInputDialog(context: context, title: const Text('Nouvelle série'), label: 'Nom', confirmLabel: 'Créer'),
+            child: const Text('Ouvrir'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Ouvrir'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText), '  ');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Créer'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.text('Nouvelle série'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), ' Vecteurs ');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Créer'));
+    await tester.pumpAndSettle();
+    expect(name, 'Vecteurs');
+    // The controller is released once the dialog is closed.
+    await tester.pump(const Duration(seconds: 1));
   });
 }

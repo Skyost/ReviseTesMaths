@@ -260,6 +260,10 @@ FThemeData buildAppTheme(Brightness brightness, {bool? touch, Color? gradeColor,
         ),
       ]),
       labelPadding: const .value(EdgeInsets.only(bottom: kLabelSpacing)),
+      // Subtitles may take several lines.
+      tileStyles: .delta([
+        .all(.delta(contentStyle: .delta(subtitleTextStyle: .delta([.all(const .delta(height: 1.3))])))),
+      ]),
     ),
   );
 }

@@ -29,6 +29,6 @@ class InputDraft extends AnswerDraft {
     control: .managed(controller: answer),
     label: const Text('Réponse attendue'),
     hint: 'Ex. : 9',
-    description: const Text('Pour un nombre, les écritures équivalentes sont acceptées : 0,5 ; 0.5 ou 1/2. Sinon, la réponse doit être écrite exactement de la même façon.'),
+    description: const Text('Pour un nombre, les écritures équivalentes sont acceptées : 0,5 ; 0.5 ou 1/2. Sinon, la réponse doit être écrite de la même façon, sans tenir compte des majuscules.'),
   );
 }

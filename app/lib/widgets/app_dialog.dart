@@ -85,7 +85,7 @@ Future<bool> showConfirmationDialog({
     ) ==
     true;
 
-/// Asks the user to type a short text. Returns `null` if cancelled or left empty.
+/// Asks the user to type a short text. Returns `null` if cancelled.
 Future<String?> showTextInputDialog({
   required BuildContext context,
   required Widget title,
@@ -95,7 +95,13 @@ Future<String?> showTextInputDialog({
   int? maxLength,
 }) async {
   TextEditingController controller = TextEditingController(text: initialValue);
-  void submit(BuildContext context) => Navigator.pop(context, controller.text.trim());
+  bool isFilled() => controller.text.trim().isNotEmpty;
+  void submit(BuildContext context) {
+    if (isFilled()) {
+      Navigator.pop(context, controller.text.trim());
+    }
+  }
+
   try {
     String? result = await showAppDialog<String>(
       context: context,
@@ -118,15 +124,16 @@ Future<String?> showTextInputDialog({
             child: const Text('Annuler'),
           ),
         ),
-        Builder(
-          builder: (context) => FButton(
-            onPress: () => submit(context),
+        ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => FButton(
+            onPress: isFilled() ? () => submit(context) : null,
             child: Text(confirmLabel),
           ),
         ),
       ],
     );
-    return result == null || result.isEmpty ? null : result;
+    return result;
   } finally {
     // Let the closing animation finish before releasing the controller.
     Future.delayed(const Duration(seconds: 1), controller.dispose);

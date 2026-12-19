@@ -71,8 +71,11 @@ class NumberExpression extends Expression {
   /// The digits, with a point as decimal separator.
   final String digits;
 
+  /// The position of the caret between two [digits], when this number is being edited.
+  final int? caretOffset;
+
   /// Creates a new number expression instance.
-  const NumberExpression(this.digits);
+  const NumberExpression(this.digits, {this.caretOffset});
 
   /// Whether this number is an integer.
   bool get isInteger => !digits.contains('.');
@@ -81,7 +84,13 @@ class NumberExpression extends Expression {
   double evaluate(Map<String, double> values) => double.parse(digits);
 
   @override
-  String toTex({String caret = ''}) => digits.replaceAll('.', '{,}');
+  String toTex({String caret = ''}) {
+    String write(String digits) => digits.replaceAll('.', '{,}');
+    int? offset = caretOffset;
+    return offset == null
+        ? write(digits)
+        : '${write(digits.substring(0, offset))}$caret${write(digits.substring(offset))}';
+  }
 }
 
 /// A variable, such as `x`.
@@ -694,7 +703,13 @@ class _Parser {
         return const PlaceholderExpression(hasCaret: true);
       case _TokenType.number:
         index++;
-        return _afterCaret(NumberExpression(token!.text));
+        int offset = token!.text.indexOf(kCaret);
+        return offset == -1
+            ? _afterCaret(NumberExpression(token.text))
+            : NumberExpression(
+                token.text.replaceAll(kCaret, ''),
+                caretOffset: offset,
+              );
       case _TokenType.variable:
         index++;
         return _afterCaret(VariableExpression(token!.text));
@@ -759,16 +774,20 @@ class _Parser {
               i + 1 < text.length &&
               RegExp(r'\d').hasMatch(text[i + 1]))) {
         // Accept a decimal comma or point, and spaces between groups of digits.
+        // A caret between two digits belongs to the number.
+        int caret = text.indexOf(kCaret, i);
         Match match = RegExp(r'\d*(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?')
-            .matchAsPrefix(text, i)!;
-        String digits = match[0]!
+            .matchAsPrefix(text.replaceFirst(kCaret, '', i), i)!;
+        bool hasCaret = caret != -1 && caret < match.end;
+        String digits = text
+            .substring(i, match.end + (hasCaret ? 1 : 0))
             .replaceAll(RegExp(r'[ \u00a0\u202f]'), '')
             .replaceAll(',', '.');
         tokens.add((
           type: _TokenType.number,
           text: digits.startsWith('.') ? '0$digits' : digits,
         ));
-        i = match.end;
+        i = match.end + (hasCaret ? 1 : 0);
         continue;
       }
       if (text.startsWith('sqrt', i)) {

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_math_fork/ast.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:forui/forui.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
@@ -63,7 +64,7 @@ class QuestionTextWidget extends StatelessWidget {
     });
     // Tiles default to single-line titles. Keep the text legible even when
     // a choice spans multiple lines or contains inline formulas.
-    return DefaultTextStyle(
+    final content = DefaultTextStyle(
       style: DefaultTextStyle.of(context).style,
       child: GptMarkdown(
         markdown,
@@ -84,6 +85,8 @@ class QuestionTextWidget extends StatelessWidget {
         blockLatexBuilder: (formula) => _buildFormula(formula.context, formula.tex, formula.style),
       ),
     );
+    // A short prompt does not fill the width, so the text alignment alone would leave it on the left.
+    return _prompt ? Center(heightFactor: 1, child: content) : content;
   }
 
   /// Renders TeX in the current theme and allows long expressions to wrap at operators.
@@ -99,24 +102,71 @@ class QuestionTextWidget extends StatelessWidget {
     // A table can scroll horizontally and its cells should each retain a
     // whole formula. Keep line breaks available for longer explanations.
     final table = tableCell || text.contains('\n|') || text.startsWith('|');
-    final parts = table ? [math] : math.texBreak().parts;
-    return Text.rich(
-      TextSpan(
-        children: [
-          for (int i = 0; i < parts.length; i++) ...[
-            if (i > 0) const TextSpan(text: '\u2009'),
-            WidgetSpan(
-              // flutter_math cannot measure a dry baseline during table layout.
-              // Allow for rounding when a cell is slightly narrower than its formula.
-              alignment: table ? PlaceholderAlignment.middle : PlaceholderAlignment.baseline,
-              baseline: TextBaseline.alphabetic,
-              child: FittedBox(fit: BoxFit.scaleDown, child: parts[i]),
-            ),
+    final parts = table ? [math] : _breakAtOperators(math);
+    // The Markdown widget clips its content, and rounds its height: without a margin, it cuts the top of tall formulas.
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            for (final part in parts)
+              WidgetSpan(
+                // flutter_math cannot measure a dry baseline during table layout.
+                // Allow for rounding when a cell is slightly narrower than its formula.
+                alignment: table ? PlaceholderAlignment.middle : PlaceholderAlignment.baseline,
+                baseline: TextBaseline.alphabetic,
+                child: FittedBox(fit: BoxFit.scaleDown, child: part),
+              ),
           ],
-        ],
+        ),
+        overflow: TextOverflow.visible,
+        textAlign: textAlign,
       ),
-      overflow: TextOverflow.clip,
-      textAlign: textAlign,
     );
+  }
+
+  /// Splits a formula after its operators, so that it can wrap. Signs such as the one of −3 stay with their number.
+  static List<Math> _breakAtOperators(Math math) {
+    final root = math.ast?.greenRoot;
+    if (root == null) {
+      return [math];
+    }
+    final nodes = root.flattenedChildList;
+    final parts = <EquationRowNode>[];
+    int start = root.caretPositions.first;
+    AtomType? previous;
+    for (int i = 0; i < nodes.length - 1; i++) {
+      final type = nodes[i].rightType;
+      if (nodes[i] is SpaceNode) {
+        continue;
+      }
+      final isSign = type == AtomType.bin && const {null, AtomType.bin, AtomType.rel, AtomType.open, AtomType.punct, AtomType.op}.contains(previous);
+      if ((type == AtomType.bin && !isSign) || (type == AtomType.rel && nodes[i + 1].leftType != AtomType.rel)) {
+        final end = root.caretPositions[i + 1];
+        // An operator at the end of a formula loses its spacing. The empty node keeps it, as if an operand followed.
+        parts.add(
+          EquationRowNode(
+            children: [
+              ...root.clipChildrenBetween(start, end).wrapWithEquationRow().children,
+              PhantomNode(phantomChild: EquationRowNode.empty()),
+            ],
+          ),
+        );
+        start = end;
+      }
+      previous = isSign ? AtomType.bin : type;
+    }
+    if (parts.isEmpty) {
+      return [math];
+    }
+    parts.add(root.clipChildrenBetween(start, root.caretPositions.last).wrapWithEquationRow());
+    return [
+      for (final part in parts)
+        Math(
+          ast: SyntaxTree(greenRoot: part),
+          options: math.options,
+          textStyle: math.textStyle,
+        ),
+    ];
   }
 }
