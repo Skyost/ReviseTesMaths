@@ -7,6 +7,7 @@ import 'package:revise_tes_maths/pages/questions/answers_review.dart';
 import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths_questions/expression.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 
@@ -68,9 +69,63 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('A fraction is typed on the number keyboard', (tester) async {
+    final context = ChapterQuestionContext(const InputQuestion(chapterId: 'maths', text: 'Probabilité ?', answer: '-0,3')) as InputQuestionContext;
+    final submitted = await _display(tester, context);
+    expect(find.bySemanticsLabel('Racine carrée'), findsNothing);
+    await _type(tester, ['3', 'Fraction']);
+    await tester.tap(find.text('Terminer'));
+    expect(submitted(), isNull);
+    await _type(tester, ['1', '0', 'Moins']);
+    await tester.tap(find.text('Terminer'));
+    expect(submitted()!.object, '-3/(10)');
+    expect(context.verify('-3/(10)'), isTrue);
+    expect(context.verify('-(3)/(10)'), isTrue);
+    expect(context.canSubmit('(3)/(10)2'), isFalse);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('A physical keyboard types the keys of the layout', (tester) async {
+    final context = ChapterQuestionContext(const ExpressionQuestion(chapterId: 'maths', text: 'Réduire.', answer: '3x+12')) as ExpressionQuestionContext;
+    final submitted = await _display(tester, context);
+    for (final (key, character) in [
+      (LogicalKeyboardKey.digit3, '3'),
+      (LogicalKeyboardKey.keyY, 'y'),
+      (LogicalKeyboardKey.keyX, 'x'),
+      (LogicalKeyboardKey.numpadAdd, '+'),
+      (LogicalKeyboardKey.digit2, '2'),
+      (LogicalKeyboardKey.arrowLeft, null),
+      (LogicalKeyboardKey.digit1, '1'),
+      (LogicalKeyboardKey.digit4, '4'),
+      (LogicalKeyboardKey.backspace, null),
+    ]) {
+      await tester.sendKeyEvent(key, character: character);
+    }
+    await tester.pump();
+    await tester.tap(find.text('Terminer'));
+    expect(submitted()!.object, '3x+12');
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('A student question answered with words keeps the text field', (tester) async {
+    final submitted = await _display(tester, ChapterQuestionContext.custom(const InputQuestion(chapterId: 'custom-1', text: 'Quel solide ?', answer: 'cône')));
+    expect(find.byType(MathKeyboard), findsNothing);
+    await tester.enterText(find.byType(EditableText), 'cône');
+    await tester.pump();
+    await tester.tap(find.text('Terminer'));
+    expect(submitted()!.object, 'cône');
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('The arrows move from one field to the next', (tester) async {
     final context = ChapterQuestionContext(
-      const FieldsQuestion(chapterId: 'maths', text: r'Donner les coordonnées du milieu $I$.', rows: [[r'$I([[3]];[[-1]])$']]),
+      const FieldsQuestion(
+        chapterId: 'maths',
+        text: r'Donner les coordonnées du milieu $I$.',
+        rows: [
+          [r'$I([[3]];[[-1]])$'],
+        ],
+      ),
     ) as FieldsQuestionContext;
     final submitted = await _display(tester, context);
     await tester.tap(find.text('Terminer'));

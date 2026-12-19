@@ -27,6 +27,7 @@ import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/grade_colors.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -82,6 +83,17 @@ Widget _app(Widget child, {AppDatabase? database, FThemeData? theme}) => Provide
     },
   ),
 );
+
+/// Presses the keys of the math keyboard with the given labels.
+Future<void> _type(WidgetTester tester, List<String> keys) async {
+  for (String key in keys) {
+    await tester.tap(find.bySemanticsLabel(key).last);
+    await tester.pump();
+  }
+}
+
+/// The text of the math field.
+String _typed(WidgetTester tester) => tester.widget<MathField>(find.byType(MathField)).controller.text;
 
 void main() {
   setUpAll(() async {
@@ -161,8 +173,8 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     for (int i = 1; i <= 3; i++) {
       expect(find.text('Question $i/3'), findsOneWidget);
-      expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, isEmpty);
-      await tester.enterText(find.byType(EditableText), '2');
+      expect(_typed(tester), isEmpty);
+      await _type(tester, ['2']);
       await tester.pumpAndSettle();
       final submit = find.text(i == 3 ? 'Terminer' : 'Suivant');
       await tester.tap(submit);
@@ -196,7 +208,7 @@ void main() {
     for (final finish in [false, true]) {
       await tester.tap(find.text('Commencer'));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(EditableText), '2');
+      await _type(tester, ['2']);
       await tester.pumpAndSettle();
       if (finish) {
         await tester.tap(find.text('Terminer'));
@@ -209,7 +221,7 @@ void main() {
         expect(find.text('Série en cours'), findsOneWidget);
         await tester.tap(find.text('Non'));
         await tester.pumpAndSettle();
-        expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, '2');
+        expect(_typed(tester), '2');
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         await tester.tap(find.text('Oui'));
@@ -225,7 +237,7 @@ void main() {
     await tester.pumpWidget(_app(QuestionsPage(questions: [question], preview: true)));
     await tester.pumpAndSettle();
     final container = ProviderScope.containerOf(tester.element(find.byType(QuestionsPage)));
-    await tester.enterText(find.byType(EditableText), '2');
+    await _type(tester, ['2']);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Terminer'));
     await tester.pumpAndSettle();
@@ -368,15 +380,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('On divise', findRichText: true), findsNothing);
-    await tester.enterText(find.byType(EditableText), '-3/2');
+    expect(find.bySemanticsLabel('Fraction'), findsNothing);
+    await _type(tester, ['1', 'Virgule']);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Terminer'));
     expect(submitted, isNull);
-    await tester.enterText(find.byType(EditableText), '1,5');
+    await _type(tester, ['5', 'Moins']);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('±'));
-    await tester.pumpAndSettle();
-    expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, '-1,5');
+    expect(_typed(tester), '-1,5');
     await tester.tap(find.text('Terminer'));
     expect(question.verify(submitted!.object), isTrue);
     await tester.pumpWidget(

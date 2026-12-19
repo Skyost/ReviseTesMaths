@@ -7,6 +7,9 @@ class ExactNumber {
   /// Spaces used to group digits, including nonbreaking and narrow spaces.
   static final RegExp _separators = RegExp(r'[   ]');
 
+  /// Matches a part of a fraction typed on the math keyboard, such as `(10)` or `-(3)`.
+  static final RegExp _group = RegExp(r'^([+-]?)\((.*)\)$');
+
   /// The numerator.
   final BigInt numerator;
 
@@ -28,8 +31,8 @@ class ExactNumber {
       if (decimalOnly || fraction.length != 2) {
         return null;
       }
-      BigInt? numerator = _parseInteger(fraction.first.trim());
-      BigInt? denominator = _parseInteger(fraction.last.trim());
+      BigInt? numerator = _parseInteger(_ungroup(fraction.first));
+      BigInt? denominator = _parseInteger(_ungroup(fraction.last));
       if (numerator == null || denominator == null || denominator == BigInt.zero) {
         return null;
       }
@@ -47,6 +50,9 @@ class ExactNumber {
     String digits = parts.first.replaceAll(_separators, '') + decimals;
     return ExactNumber._(BigInt.parse(digits), BigInt.from(10).pow(decimals.length));
   }
+
+  /// Removes the parentheses around a part of a fraction.
+  static String _ungroup(String text) => text.trim().replaceFirstMapped(_group, (match) => '${match[1]}${match[2]}');
 
   /// Reads a signed integer, accepting the usual French thousands separators.
   static BigInt? _parseInteger(String text) => _integer.hasMatch(text) ? BigInt.tryParse(text.replaceAll(_separators, '')) : null;

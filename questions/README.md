@@ -74,7 +74,7 @@ explanation: On peut regrouper quatre des facteurs négatifs deux par deux. Il r
 
 ### Saisir une expression
 
-L’élève tape les expressions, les cases des champs multiples et leurs nombres sur un clavier mathématique : chiffres, signes, parenthèses, fractions, puissances, racines carrées et lettres de la réponse attendue. L’application compare les deux expressions en les évaluant pour plusieurs valeurs des lettres. Elle refuse ensuite une réponse plus compliquée que celle attendue, comme $\sqrt{144}$ au lieu de $12$, une fraction réductible ou une racine carrée à simplifier. Si la réponse est égale mais pas sous la forme demandée, la correction le signale.
+L’élève tape les expressions, les cases des champs multiples et leurs nombres sur un clavier mathématique : chiffres, signes, parenthèses, fractions, puissances, racines carrées et lettres de la réponse attendue. Les réponses numériques utilisent une version réduite de ce clavier, avec la touche fraction sauf si `decimalOnly` vaut `true`. L’application compare les deux expressions en les évaluant pour plusieurs valeurs des lettres. Elle refuse ensuite une réponse plus compliquée que celle attendue, comme $\sqrt{144}$ au lieu de $12$, une fraction réductible ou une racine carrée à simplifier. Si la réponse est égale mais pas sous la forme demandée, la correction le signale.
 
 Le compilateur vérifie que chaque réponse attendue se lit, qu’elle respecte la forme demandée et qu’elle ne contient pas deux signes consécutifs après un tirage, comme `3x+-2`. Pour une variable négative, écrivez plutôt `{{b < 0 ? "-" : "+"}}{{abs(b)}}`.
 
@@ -112,7 +112,7 @@ Les fonctions mathématiques de [Scriny](https://pub.dev/packages/scriny), comme
 
 ## Écrire des automatismes
 
-Les [automatismes](donnees/entrainement/automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. La plupart sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier numérique. Les calculs littéraux, les fractions et les racines carrées utilisent le type `expression`.
+Les [automatismes](donnees/entrainement/automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. La plupart sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier réduit aux chiffres, à la virgule et au signe moins. Les calculs littéraux, les fractions et les racines carrées utilisent le type `expression`.
 
 Le fichier [`grade.yaml`](donnees/entrainement/automatismes/grade.yaml) contient `listed: false`. Le dossier n’apparaît donc pas dans la liste des classes, mais l’application le télécharge avec chacune d’elles. Les identifiants de ses dossiers ne doivent pas reprendre ceux d’un chapitre.
 

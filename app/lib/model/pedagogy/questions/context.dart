@@ -37,11 +37,14 @@ mixin TypedAnswerContext on QuestionContext<String> {
   /// The expected answer, as shown in the correction.
   String get expectedAnswer;
 
-  /// Whether only a decimal number is accepted. The app then shows a numeric keyboard.
+  /// Whether only a decimal number is accepted.
   bool get decimalOnly;
 
+  /// Whether the answer is a number, typed on the math keyboard. Only student questions may expect words.
+  bool get isNumeric => decimalOnly || ExactNumber.tryParse(expectedAnswer) != null;
+
   @override
-  bool canSubmit(String answer) => decimalOnly ? ExactNumber.tryParse(answer, decimalOnly: true) != null : answer.trim().isNotEmpty;
+  bool canSubmit(String answer) => isNumeric ? ExactNumber.tryParse(answer, decimalOnly: decimalOnly) != null : answer.trim().isNotEmpty;
 
   @override
   bool verify(String userAnswer) {
