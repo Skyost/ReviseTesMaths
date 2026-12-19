@@ -324,8 +324,6 @@ class _MathKeyboardState extends State<MathKeyboard> {
     final operatorColor = byGrade ? context.theme.colors.primary : context.theme.colors.foreground;
     Widget formula(String tex) => Math.tex(
       tex,
-      mathStyle: MathStyle.text,
-      textScaleFactor: 1,
       options: MathOptions(
         sizeUnderTextStyle: MathSize.large,
         color: operatorColor,
@@ -349,8 +347,11 @@ class _MathKeyboardState extends State<MathKeyboard> {
               HapticFeedback.selectionClick();
               onPress();
             },
-            child: Center(
-              child: FittedBox(fit: BoxFit.scaleDown, child: label),
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: Center(
+                child: FittedBox(fit: BoxFit.scaleDown, child: label),
+              ),
             ),
           ),
         ),

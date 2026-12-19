@@ -148,6 +148,34 @@ void main() {
     expect(tester.widget<MathField>(find.byType(MathField)).controller.text, '3');
   }, skip: !file.existsSync());
 
+  testWidgets('The fraction key leaves room above and below the formula', (tester) async {
+    await _loadMathFonts(tester);
+    final controller = MathFieldController();
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(_app(Center(child: MathKeyboard(controller: controller))));
+    final key = find.byWidgetPredicate((widget) => widget is FButton && widget.semanticsLabel == 'Fraction');
+    final formula = find.descendant(of: key, matching: find.byType(Math));
+    expect(tester.getTopLeft(formula).dy - tester.getTopLeft(key).dy, greaterThanOrEqualTo(5));
+    expect(tester.getBottomLeft(key).dy - tester.getBottomLeft(formula).dy, greaterThanOrEqualTo(5));
+    await tester.tap(key);
+    await tester.pumpAndSettle();
+    expect(controller.isEmpty, isFalse);
+  });
+
+  testWidgets('Identical glyphs stay aligned across powers, operators and vectors', (tester) async {
+    await _loadMathFonts(tester);
+    for (final (text, glyph) in [(r'Réduire $4x^2-6x+7-8x^2+x$.', 'x'), (r'On a $AB=8$ cm. Donner $\|\overrightarrow{BA}\|$ en cm.', 'A')]) {
+      await tester.pumpWidget(_app(Center(child: QuestionTextWidget.prompt(text))));
+      await tester.pumpAndSettle();
+      final letters = find.descendant(of: find.byType(Math), matching: find.text(glyph, findRichText: true));
+      expect(letters, findsAtLeast(2));
+      final bottom = tester.getBottomLeft(letters.first).dy;
+      for (int i = 1; i < letters.evaluate().length; i++) {
+        expect(tester.getBottomLeft(letters.at(i)).dy, closeTo(bottom, 1), reason: text);
+      }
+    }
+  });
+
   testWidgets('Punctuation stays with the formula at the end of a line', (tester) async {
     await tester.pumpWidget(
       _app(
@@ -298,6 +326,9 @@ void main() {
     Answer? submitted;
     await tester.pumpWidget(_app(QuestionDisplay(questions: [question, question], answers: const [], onAnswerSubmitted: (answer) => submitted = answer)));
     await tester.pumpAndSettle();
+    final choices = find.byType(FTile);
+    final hint = find.text('Plusieurs réponses attendues');
+    expect(tester.getTopLeft(hint).dy, greaterThanOrEqualTo(tester.getBottomLeft(choices.last).dy));
     final option = find.text('trois', findRichText: true);
     await tester.tap(option);
     await tester.pumpAndSettle();

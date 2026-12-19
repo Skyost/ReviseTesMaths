@@ -59,8 +59,11 @@ class ChoiceQuestionWidget extends StatelessWidget {
         )
       else
         FTileGroup(
-          label: !displayFeedback && !_single ? const Text('Plusieurs réponses attendues') : null,
-          description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
+          description: displayFeedback
+              ? AnswerDescriptionWidget(answer: answer)
+              : _single
+              ? null
+              : const Text('Plusieurs réponses attendues'),
           children: [
             for (int i = 0; i < questionContext.parsedChoices.length; i++)
               if (displayFeedback)

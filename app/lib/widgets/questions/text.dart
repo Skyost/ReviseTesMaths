@@ -15,9 +15,12 @@ class QuestionTextWidget extends StatelessWidget {
   /// The text color.
   final Color? textColor;
 
+  /// Keep formulas intact when a table measures the intrinsic width of its cells.
+  final bool tableCell;
+
   final bool _prompt;
 
-  const QuestionTextWidget.prompt(this.text, {super.key}) : textColor = null, textAlign = TextAlign.center, _prompt = true;
+  const QuestionTextWidget.prompt(this.text, {super.key}) : textColor = null, textAlign = TextAlign.center, tableCell = false, _prompt = true;
 
   /// Creates a new question text widget instance.
   const QuestionTextWidget({
@@ -25,6 +28,7 @@ class QuestionTextWidget extends StatelessWidget {
     required this.text,
     this.textAlign,
     this.textColor,
+    this.tableCell = false,
   }) : _prompt = false;
 
   @override
@@ -87,26 +91,25 @@ class QuestionTextWidget extends StatelessWidget {
     Math math = Math.tex(
       tex,
       textStyle: textStyle,
-      mathStyle: MathStyle.script,
-      textScaleFactor: 1,
       options: MathOptions(
-        sizeUnderTextStyle: MathSize.large,
         color: textColor ?? context.theme.colors.foreground,
         fontSize: _prompt && context.palette.byGrade ? textStyle.fontSize : context.theme.typography.body.md.fontSize,
       ),
     );
     // A table can scroll horizontally and its cells should each retain a
     // whole formula. Keep line breaks available for longer explanations.
-    List<Math> parts = text.contains('|') ? [math] : math.texBreak().parts;
+    final table = tableCell || text.contains('\n|') || text.startsWith('|');
+    final parts = table ? [math] : math.texBreak().parts;
     return Text.rich(
       TextSpan(
         children: [
           for (int i = 0; i < parts.length; i++) ...[
-            if (i > 0) const TextSpan(text: ' '),
+            if (i > 0) const TextSpan(text: '\u2009'),
             WidgetSpan(
               // flutter_math cannot measure a dry baseline during table layout.
               // Allow for rounding when a cell is slightly narrower than its formula.
-              alignment: PlaceholderAlignment.middle,
+              alignment: table ? PlaceholderAlignment.middle : PlaceholderAlignment.baseline,
+              baseline: TextBaseline.alphabetic,
               child: FittedBox(fit: BoxFit.scaleDown, child: parts[i]),
             ),
           ],
