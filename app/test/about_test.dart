@@ -5,6 +5,7 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:revise_tes_maths/pages/about.dart';
+import 'package:revise_tes_maths/pages/licenses.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/font_licenses.dart';
 
@@ -17,6 +18,19 @@ void main() {
     PackageInfo.setMockInitialValues(appName: 'Révise tes maths', packageName: 'fr.skyost.revisetesmaths', version: '1.2.3', buildNumber: '4', buildSignature: '');
     await tester.pumpWidget(
       ProviderScope(
+        overrides: [
+          licensesProvider.overrideWith(
+            (_) async => const [
+              MapEntry('Flutter', [
+                LicenseEntryWithLineBreaks(['Flutter'], 'Flutter license'),
+              ]),
+              MapEntry('Nunito', [
+                LicenseEntryWithLineBreaks(['Nunito'], 'First notice'),
+                LicenseEntryWithLineBreaks(['Nunito'], 'Second notice'),
+              ]),
+            ],
+          ),
+        ],
         child: MaterialApp(
           home: const AboutPage(),
           localizationsDelegates: FLocalizations.localizationsDelegates,
@@ -35,6 +49,18 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Application libre sous licence GNU GPL v3.'), findsOneWidget);
+    expect(find.text('Flutter'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), 'NUNI');
+    await tester.pumpAndSettle();
+    expect(find.text('Flutter'), findsNothing);
+    await tester.tap(find.text('Nunito'));
+    await tester.pumpAndSettle();
+    expect(find.text('First notice'), findsOneWidget);
+    expect(find.text('Second notice'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Nunito'), findsOneWidget);
+    expect(find.text('Flutter'), findsNothing);
   });
 
   testWidgets('The licenses of the bundled fonts are available', (tester) async {

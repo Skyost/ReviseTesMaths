@@ -2,9 +2,10 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
-import 'package:material_ui/material_ui.dart' show showLicensePage;
+import 'package:material_ui/material_ui.dart' show MaterialPageRoute;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:revise_tes_maths/constants.dart';
+import 'package:revise_tes_maths/pages/licenses.dart';
 import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/animations/fade_in.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
@@ -33,14 +34,7 @@ class AboutPage extends ConsumerWidget {
     final info = ref.watch(packageInfoProvider).value;
     final version = info == null ? null : '${info.version} (${info.buildNumber})';
     return AppScaffold(
-      header: FHeader.nested(
-        title: const Text('À propos'),
-        prefixes: [
-          FHeaderAction.back(
-            onPress: () => Navigator.pop(context),
-          ),
-        ],
-      ),
+      header: backHeader(context, 'À propos'),
       children: [
         const ImageWithHalftoneBackground(
           asset: 'assets/images/about.svg',
@@ -134,11 +128,9 @@ class AboutPage extends ConsumerWidget {
               prefix: const Icon(FLucideIcons.scale),
               title: const Text('Licences', maxLines: 2),
               subtitle: const Text('Bibliothèques et polices utilisées', maxLines: 3),
-              onPress: () => showLicensePage(
-                context: context,
-                applicationName: 'Révise tes maths !',
-                applicationVersion: version,
-                applicationLegalese: 'Application libre sous licence GNU GPL v3.',
+              onPress: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (context) => LicensesPage(version: version)),
               ),
             ),
           ],

@@ -71,6 +71,14 @@ Widget Function(List<Widget> children) scrollableWidgetWithRefreshIndicator({
       ),
     );
 
+/// Standard header for pages with a single back action.
+FHeader backHeader(BuildContext context, String title) => FHeader.nested(
+  title: Text(title, maxLines: 2),
+  prefixes: [
+    FHeaderAction.back(onPress: () => Navigator.pop(context)),
+  ],
+);
+
 /// Scaffold for the app.
 class AppScaffold extends ConsumerWidget {
   /// The header of the scaffold.
