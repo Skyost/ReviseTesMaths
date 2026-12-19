@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On a lancé une pièce $200$ fois. La face « pile » est apparue $94$ fois. Quel pourcentage des lancers a donné « face » ?
-answer: '53'
-explanation: 'On a obtenu $200 - 94 = 106$ fois « face ». Or, $\frac{106}{200} = \frac{53}{100}$. Cela correspond donc à $53$ % des lancers.'
+variables:
+  a: 'randint(38, 62)'
+text: 'On a lancé une pièce $200$ fois. La face « pile » est apparue ${{2 * a}}$ fois. Quel pourcentage des lancers a donné « face » ?'
+answer: '{{100 - a}}'
+explanation: 'On a obtenu $200 - {{2 * a}} = {{200 - 2 * a}}$ fois « face ». Or, $\frac{ {{200 - 2 * a}} }{200} = \frac{ {{100 - a}} }{100}$. Cela correspond donc à ${{100 - a}}$ % des lancers.'

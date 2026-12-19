@@ -1,10 +1,13 @@
 category: quick
 type: input
+variables:
+  a: 'randint(0, 4)'
+  b: 'randint(6, 12)'
 text: |-
   Dans le tableau de variations suivant, en quelle valeur de $x$ le maximum est-il atteint ?
 
-  | $x$ | $-2$ |   | $1$ |   | $5$ |
+  | $x$ | $-2$ |   | ${{a}}$ |   | $5$ |
   | :---: | :---: | :---: | :---: | :---: | :---: |
-  | $f(x)$ | $3$ | $\nearrow$ | $8$ | $\searrow$ | $2$ |
-answer: '1'
-explanation: 'Le maximum est $8$, et il est atteint dans la colonne de $x = 1$.'
+  | $f(x)$ | $3$ | $\nearrow$ | ${{b}}$ | $\searrow$ | $2$ |
+answer: '{{a}}'
+explanation: 'Le maximum est ${{b}}$, et il est atteint dans la colonne de $x = {{a}}$.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est le coefficient directeur de la fonction constante $x\mapsto 12$ ?
+variables:
+  a: 'randint(2, 25)'
+text: 'Quel est le coefficient directeur de la fonction constante $x\mapsto {{a}}$ ?'
 answer: '0'
-explanation: 'On écrit $12 = 0 \times x + 12$ : le coefficient directeur vaut donc $0$. (La droite est horizontale.)'
+explanation: 'On écrit ${{a}} = 0 \times x + {{a}}$ : le coefficient directeur vaut donc $0$. (La droite est horizontale.)'

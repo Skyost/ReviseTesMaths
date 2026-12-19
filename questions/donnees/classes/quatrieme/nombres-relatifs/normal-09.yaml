@@ -1,5 +1,10 @@
 category: normal
 type: input
-text: Au cours d'un jeu, une bonne réponse rapporte $4$ points et une mauvaise en fait perdre $3$. Une question sans réponse ne rapporte rien. Quel est le score d'un joueur ayant donné $6$ bonnes et $9$ mauvaises réponses ?
-answer: '-3'
-explanation: 'Le score vaut $6 \times 4 + 9 \times (-3) = 24 - 27 = -3$ points.'
+variables:
+  a: 'randint(4, 10)'
+  b: 'randint(5, 12)'
+conditions:
+  - 'abs(4 * a - 3 * b) > 1'
+text: 'Au cours d''un jeu, une bonne réponse rapporte $4$ points et une mauvaise en fait perdre $3$. Une question sans réponse ne rapporte rien. Quel est le score d''un joueur ayant donné ${{a}}$ bonnes et ${{b}}$ mauvaises réponses ?'
+answer: '{{4 * a - 3 * b}}'
+explanation: 'Le score vaut ${{a}} \times 4 + {{b}} \times (-3) = {{4 * a}} - {{3 * b}} = {{4 * a - 3 * b}}$ points.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $325\times 0{,}001$.
-answer: 0,325
-explanation: 'Multiplier par $0{,}001$ revient à diviser par $1\,000$ (car $0{,}001 = \frac{1}{1\,000}$). On obtient donc $325$ millièmes : $325 \times 0{,}001 = 0{,}325$.'
+variables:
+  a: 'randint(110, 990)'
+text: 'Calculer ${{a}}\times 0{,}001$.'
+answer: '{{a / 1000}}'
+explanation: 'Multiplier par $0{,}001$ revient à diviser par $1\,000$ (car $0{,}001 = \frac{1}{1\,000}$). On obtient donc ${{a}}$ millièmes : ${{a}} \times 0{,}001 = {{a / 1000}}$.'

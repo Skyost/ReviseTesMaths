@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel nombre entier est strictement compris entre $-7$ et $-5$ ?
-answer: '-6'
-explanation: 'Les entiers $-7$, $-6$ et $-5$ sont consécutifs : $-7 < -6 < -5$. L''entier cherché est donc $-6$.'
+variables:
+  a: 'randint(3, 23)'
+text: 'Quel nombre entier est strictement compris entre $-{{a + 1}}$ et $-{{a - 1}}$ ?'
+answer: '-{{a}}'
+explanation: 'Les entiers $-{{a + 1}}$, $-{{a}}$ et $-{{a - 1}}$ sont consécutifs : $-{{a + 1}} < -{{a}} < -{{a - 1}}$. L''entier cherché est donc $-{{a}}$.'

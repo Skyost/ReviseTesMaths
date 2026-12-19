@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Dans $(-6)^5$, donner la base.
-answer: '-6'
-explanation: 'Les parenthèses indiquent que le signe $-$ fait partie du facteur répété : la base de $(-6)^5$ est donc $-6$.'
+variables:
+  a: 'randint(2, 12)'
+  n: 'randint(2, 9)'
+text: 'Dans $(-{{a}})^{ {{n}} }$, donner la base.'
+answer: '-{{a}}'
+explanation: 'Les parenthèses indiquent que le signe $-$ fait partie du facteur répété : la base de $(-{{a}})^{ {{n}} }$ est donc $-{{a}}$.'

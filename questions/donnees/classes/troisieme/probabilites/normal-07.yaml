@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une roue donne du rouge avec une probabilité de $0{,}6$ et du bleu sinon. On la fait tourner deux fois de manière indépendante. Donner la probabilité d'obtenir deux couleurs différentes.
-answer: 0,48
-explanation: 'Deux chemins conviennent : rouge puis bleu, et bleu puis rouge. On additionne leurs probabilités : $0{,}6 \times 0{,}4 + 0{,}4 \times 0{,}6 = 0{,}24 + 0{,}24 = 0{,}48$.'
+variables:
+  a: 'randint(1, 9) / 10'
+text: 'Une roue donne du rouge avec une probabilité de ${{a}}$ et du bleu sinon. On la fait tourner deux fois de manière indépendante. Donner la probabilité d''obtenir deux couleurs différentes.'
+answer: '{{2 * a * (1 - a)}}'
+explanation: 'Deux chemins conviennent : rouge puis bleu, et bleu puis rouge. On additionne leurs probabilités : ${{a}} \times {{1 - a}} + {{1 - a}} \times {{a}} = {{a * (1 - a)}} + {{a * (1 - a)}} = {{2 * a * (1 - a)}}$.'

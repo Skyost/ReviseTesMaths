@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Que vaut la longueur d'un segment $[AB]$ en cm si $AB^2 = 2{,}25$ cm² ?
-answer: 1,5
-explanation: On a $AB = \sqrt{2{,}25} = 1{,}5$ cm car $1{,}5^2 = 2{,}25$ et une longueur est positive.
+variables:
+  a: 'randint(1, 8) + 0.5'
+text: 'Que vaut la longueur d''un segment $[AB]$ en cm si $AB^2 = {{a * a}}$ cm² ?'
+answer: '{{a}}'
+explanation: 'On a $AB = \sqrt{ {{a * a}} } = {{a}}$ cm car ${{a}}^2 = {{a * a}}$ et une longueur est positive.'

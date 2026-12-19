@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Combien de solutions réelles possède l'équation $(x-2)^2 = -3$ ?
+variables:
+  a: 'randint(1, 16)'
+text: 'Combien de solutions réelles possède l''équation $(x-2)^2 = -{{a}}$ ?'
 answer: '0'
-explanation: 'Pour tout réel $x$, $(x - 2)^2 \geq 0$ : il ne peut pas valoir $-3$. L''équation n''admet donc aucune solution.'
+explanation: 'Pour tout réel $x$, $(x - 2)^2 \geq 0$ : il ne peut pas valoir $-{{a}}$. L''équation n''admet donc aucune solution.'

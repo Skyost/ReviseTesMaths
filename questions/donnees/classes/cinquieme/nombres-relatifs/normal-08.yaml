@@ -1,5 +1,10 @@
 category: normal
 type: fields
-text: 'On considère les points $A(-2;3)$, $B(4;3)$ et $C(4;-1)$ dans un repère orthogonal. Donner les coordonnées du point $D$ pour que $ABCD$ soit un rectangle.'
-fields: '$D([[-2]];[[-1]])$'
-explanation: 'Les côtés $[AB]$ et $[CD]$ sont horizontaux, et les côtés $[BC]$ et $[AD]$ sont verticaux. Le point $D$ a donc l''abscisse de $A$, $-2$, et l''ordonnée de $C$, $-1$. Donc $D(-2;-1)$.'
+variables:
+  a: 'randint(1, 8)'
+  b: 'randint(1, 8)'
+  c: 'randint(1, 8)'
+  d: 'randint(1, 8)'
+text: 'On considère les points $A(-{{a}};{{b}})$, $B({{c}};{{b}})$ et $C({{c}};-{{d}})$ dans un repère orthogonal. Donner les coordonnées du point $D$ pour que $ABCD$ soit un rectangle.'
+fields: '$D([[-{{a}}]];[[-{{d}}]])$'
+explanation: 'Les côtés $[AB]$ et $[CD]$ sont horizontaux, et les côtés $[BC]$ et $[AD]$ sont verticaux. Le point $D$ a donc l''abscisse de $A$, $-{{a}}$, et l''ordonnée de $C$, $-{{d}}$. Donc $D(-{{a}};-{{d}})$.'

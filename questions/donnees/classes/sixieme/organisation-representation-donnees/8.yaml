@@ -1,11 +1,16 @@
 category: quick
 type: input
+variables:
+  a: 'randint(3, 10)'
+  b: 'randint(3, 10)'
+conditions:
+  - 'a != b'
 text: |-
   Combien d'élèves de $6$e B sont externes ?
 
   | Classe | Externes | Internes |
   | :---: | :---: | :---: |
-  | 6e A | 7 | 19 |
-  | 6e B | 5 | 21 |
-answer: '5'
-explanation: 'On lit le nombre situé à l''intersection de la ligne « 6e B » et de la colonne « Externes ». Il y a donc $5$ externes en $6$e B.'
+  | 6e A | {{a}} | {{26 - a}} |
+  | 6e B | {{b}} | {{26 - b}} |
+answer: '{{b}}'
+explanation: 'On lit le nombre situé à l''intersection de la ligne « 6e B » et de la colonne « Externes ». Il y a donc ${{b}}$ externes en $6$e B.'

@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une bouteille contient $1{,}5$ L d'eau. On en boit les deux tiers. Combien de cL d'eau reste-t-il ?
-answer: '50'
-explanation: 'On convertit : $1{,}5$ L $= 150$ cL. Si on en boit les deux tiers, il en reste un tiers : $150 \div 3 = 50$. Il reste donc $50$ cL d''eau.'
+variables:
+  a: 'randint(2, 8)'
+text: 'Une bouteille contient ${{0.3 * a}}$ L d''eau. On en boit les deux tiers. Combien de cL d''eau reste-t-il ?'
+answer: '{{10 * a}}'
+explanation: 'On convertit : ${{0.3 * a}}$ L $= {{30 * a}}$ cL. Si on en boit les deux tiers, il en reste un tiers : ${{30 * a}} \div 3 = {{10 * a}}$. Il reste donc ${{10 * a}}$ cL d''eau.'

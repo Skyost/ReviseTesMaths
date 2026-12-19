@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Donner l'arrondi au centième de $\sqrt{50}$.
-answer: 7,07
-explanation: On a $\sqrt{50}\approx 7{,}071$. Le chiffre des millièmes est $1$. On conserve donc le chiffre des centièmes.
+variables:
+  a: 'randint(18, 87)'
+  r: 'sqrt(a)'
+conditions:
+  - 'r != floor(r)'
+text: 'Donner l''arrondi au centième de $\sqrt{ {{a}} }$.'
+answer: '{{round(100 * r) / 100}}'
+explanation: 'On a $\sqrt{ {{a}} } \approx {{floor(10000 * r) / 10000}}$. Le chiffre des millièmes est ${{floor(1000 * r) % 10}}$. Au centième, on obtient donc ${{round(100 * r) / 100}}$.'

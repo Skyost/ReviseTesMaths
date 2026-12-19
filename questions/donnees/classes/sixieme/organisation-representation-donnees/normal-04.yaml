@@ -1,12 +1,15 @@
 category: normal
 type: input
+variables:
+  a: 'randint(12, 22)'
+  b: 'randint(21, 28)'
 text: |-
   On a interrogé $60$ élèves sur leur moyen de transport. Chacun a donné une seule réponse.
 
   | Trajet | À pied | Vélo | Bus |
   | :---: | :---: | :---: | :---: |
-  | Élèves | 18 | ? | 27 |
+  | Élèves | {{a}} | ? | {{b}} |
 
   Combien viennent à vélo ?
-answer: '15'
-explanation: 'Il y a $18 + 27 = 45$ élèves qui viennent à pied ou en bus. Il reste donc $60 - 45 = 15$ élèves qui viennent à vélo.'
+answer: '{{60 - a - b}}'
+explanation: 'Il y a ${{a}} + {{b}} = {{a + b}}$ élèves qui viennent à pied ou en bus. Il reste donc $60 - {{a + b}} = {{60 - a - b}}$ élèves qui viennent à vélo.'

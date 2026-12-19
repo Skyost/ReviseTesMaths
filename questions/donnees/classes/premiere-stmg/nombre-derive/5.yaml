@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On donne $g(-1) = 8$ et $g(3) = 2$. Déterminer le taux de variation de $g$ entre $-1$ et $3$.
-answer: -1,5
-explanation: On a $\frac{g(3)-g(-1)}{3-(-1)} = \frac{2-8}{4} = \frac{-6}{4} = -1{,}5$.
+variables:
+  a: 'randint(3, 12)'
+text: 'On donne $g(-1) = {{2 + a}}$ et $g(3) = 2$. Déterminer le taux de variation de $g$ entre $-1$ et $3$.'
+answer: '-{{a / 4}}'
+explanation: 'On a $\frac{g(3)-g(-1)}{3-(-1)} = \frac{2-{{2 + a}} }{4} = \frac{-{{a}} }{4} = -{{a / 4}}$.'

@@ -1,10 +1,13 @@
 category: quick
 type: input
+variables:
+  a: 'randint(5, 14)'
+  b: 'randint(1, 6)'
 text: |-
-  Donner un antécédent de $6$ par $g$ à l'aide du tableau.
+  Donner un antécédent de ${{a}}$ par $g$ à l'aide du tableau.
 
-  | $x$ | $-3$ | $-1$ | $0$ | $2$ |
+  | $x$ | $-{{b + 2}}$ | $-{{b}}$ | $0$ | $2$ |
   | :---: | :---: | :---: | :---: | :---: |
-  | $g(x)$ | $1$ | $6$ | $3$ | $4$ |
-answer: '-1'
-explanation: 'On repère $6$ sur la ligne des images : au-dessus, on lit $-1$. Donc $g(-1) = 6$ : $-1$ est un antécédent de $6$.'
+  | $g(x)$ | $1$ | ${{a}}$ | $3$ | $4$ |
+answer: '-{{b}}'
+explanation: 'On repère ${{a}}$ sur la ligne des images : au-dessus, on lit $-{{b}}$. Donc $g(-{{b}}) = {{a}}$ : $-{{b}}$ est un antécédent de ${{a}}$.'

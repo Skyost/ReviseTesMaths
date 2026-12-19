@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Soit $f$ strictement croissante sur $[-3;2]$. En quelle valeur de $x$ son minimum est-il atteint sur cet intervalle ?
-answer: '-3'
-explanation: 'Pour tout $x \in [-3;2]$, $-3 \leq x$, donc $f(-3) \leq f(x)$. Le minimum est donc atteint en $-3$.'
+variables:
+  a: 'randint(1, 13)'
+  b: 'randint(1, 12)'
+text: 'Soit $f$ strictement croissante sur $[-{{a}};{{b}}]$. En quelle valeur de $x$ son minimum est-il atteint sur cet intervalle ?'
+answer: '-{{a}}'
+explanation: 'Pour tout $x \in [-{{a}};{{b}}]$, $-{{a}} \leq x$, donc $f(-{{a}}) \leq f(x)$. Le minimum est donc atteint en $-{{a}}$.'

@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un pull coûte $36$ €. Le commerçant effectue une remise de $25$ %. Quel est le nouveau prix du pull en euros ?
-answer: '27'
-explanation: 'Une remise de $25$ %, c''est une remise d''un quart du prix : $36 \div 4 = 9$ €. Le pull coûte donc $36 - 9 = 27$ €.'
+variables:
+  a: 'randint(6, 21)'
+text: 'Un pull coûte ${{4 * a}}$ €. Le commerçant effectue une remise de $25$ %. Quel est le nouveau prix du pull en euros ?'
+answer: '{{3 * a}}'
+explanation: 'Une remise de $25$ %, c''est une remise d''un quart du prix : ${{4 * a}} \div 4 = {{a}}$ €. Le pull coûte donc ${{4 * a}} - {{a}} = {{3 * a}}$ €.'

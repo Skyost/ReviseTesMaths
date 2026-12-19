@@ -1,10 +1,12 @@
 category: quick
 type: input
+variables:
+  a: 'randint(1, 13)'
 text: |-
   D'après ce tableau de signes, pour quelle valeur de $x$ la fonction $f$ s'annule-t-elle ?
 
-  | $x$ | $-\infty$ |   | $-2$ |   | $+\infty$ |
+  | $x$ | $-\infty$ |   | $-{{a}}$ |   | $+\infty$ |
   | :---: | :---: | :---: | :---: | :---: | :---: |
   | $f(x)$ |   | $\mathord{+}$ | $0$ | $\mathord{-}$ |   |
-answer: '-2'
-explanation: 'Le $0$ est dans la colonne de $-2$ : $f(-2) = 0$.'
+answer: '-{{a}}'
+explanation: 'Le $0$ est dans la colonne de $-{{a}}$ : $f(-{{a}}) = 0$.'

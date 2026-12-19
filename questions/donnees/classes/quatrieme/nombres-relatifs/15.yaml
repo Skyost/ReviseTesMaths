@@ -1,6 +1,9 @@
 category: quick
 type: input
-text: Donner l'écriture décimale du quotient $15\div (-6)$.
+variables:
+  q: 'randint(1, 8) + 0.5'
+  d: '2 * randint(1, 6)'
+text: 'Donner l''écriture décimale du quotient ${{q * d}}\div (-{{d}})$.'
 decimalOnly: true
-answer: -2,5
-explanation: 'Les deux nombres sont de signes contraires : le quotient est négatif. Donc $15 \div (-6) = -(15 \div 6) = -2{,}5$.'
+answer: '-{{q}}'
+explanation: 'Les deux nombres sont de signes contraires : le quotient est négatif. Donc ${{q * d}} \div (-{{d}}) = -({{q * d}} \div {{d}}) = -{{q}}$.'

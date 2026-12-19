@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $(-2)^{-2}$.
-answer: 0,25
-explanation: 'On a $(-2)^{-2} = \frac{1}{(-2)^2} = \frac{1}{4} = 0{,}25$.'
+variables:
+  a: 'choice([2, 4, 5, 10])'
+text: 'Calculer $(-{{a}})^{-2}$.'
+answer: '{{1 / (a * a)}}'
+explanation: 'On a $(-{{a}})^{-2} = \frac{1}{(-{{a}})^2} = \frac{1}{ {{a * a}} } = {{1 / (a * a)}}$.'

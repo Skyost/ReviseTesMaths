@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Donner l'écriture décimale de $2{,}5$ %.
+variables:
+  a: 'randint(1, 9) + randint(1, 9) / 10'
+text: 'Donner l''écriture décimale de ${{a}}$ %.'
 decimalOnly: true
-answer: 0,025
-explanation: 'On a $2{,}5$ % $= \frac{2{,}5}{100} = 0{,}025$.'
+answer: '{{a / 100}}'
+explanation: 'On a ${{a}}$ % $= \frac{ {{a}} }{100} = {{a / 100}}$.'

@@ -1,5 +1,9 @@
 category: normal
 type: expression
-text: 'Une ficelle de $5$ m est découpée en $6$ morceaux de même longueur. Quelle est la longueur totale de quatre de ces morceaux, en m ? Donner le résultat sous forme de fraction irréductible.'
-answer: '10/3'
-explanation: 'Chaque morceau mesure $\frac{5}{6}$ m. Les quatre morceaux mesurent donc $4 \times \frac{5}{6} = \frac{20}{6} = \frac{10}{3}$ m.'
+variables:
+  a: 'randint(2, 13)'
+conditions:
+  - 'a % 3 != 0'
+text: 'Une ficelle de ${{a}}$ m est découpée en $6$ morceaux de même longueur. Quelle est la longueur totale de quatre de ces morceaux, en m ? Donner le résultat sous forme de fraction irréductible.'
+answer: '{{2 * a}}/3'
+explanation: 'Chaque morceau mesure $\frac{ {{a}} }{6}$ m. Les quatre morceaux mesurent donc $4 \times \frac{ {{a}} }{6} = \frac{ {{4 * a}} }{6} = \frac{ {{2 * a}} }{3}$ m.'

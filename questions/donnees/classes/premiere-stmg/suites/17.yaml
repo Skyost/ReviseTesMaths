@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On sait que $u_5 = 8$ et $u_{n+1} = 3u_n-2$. Déterminer $u_6$.
-answer: '22'
-explanation: 'Pour $n = 5$ : $u_6 = 3u_5 - 2 = 3 \times 8 - 2 = 22$.'
+variables:
+  a: 'randint(4, 17)'
+text: 'On sait que $u_5 = {{a}}$ et $u_{n+1} = 3u_n-2$. Déterminer $u_6$.'
+answer: '{{3 * a - 2}}'
+explanation: 'Pour $n = 5$ : $u_6 = 3u_5 - 2 = 3 \times {{a}} - 2 = {{3 * a - 2}}$.'

@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Donner l'arrondi au dixième de $2{,}437$.
-answer: 2,4
-explanation: 'Le chiffre des centièmes est $3$. Comme $3 < 5$, on conserve le chiffre des dixièmes. L''arrondi au dixième est donc $2{,}4$.'
+variables:
+  a: 'randint(1, 8) + randint(1, 9) / 10'
+  b: 'randint(0, 4)'
+  c: 'randint(1, 9)'
+text: 'Donner l''arrondi au dixième de ${{a + b / 100 + c / 1000}}$.'
+answer: '{{a}}'
+explanation: 'Le chiffre des centièmes est ${{b}}$. Comme ${{b}} < 5$, on conserve le chiffre des dixièmes. L''arrondi au dixième est donc ${{a}}$.'

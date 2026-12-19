@@ -1,10 +1,12 @@
 category: quick
 type: input
+variables:
+  a: 'randint(1, 14)'
 text: |-
   Lire le minimum de $g$ sur $[-1;4]$.
 
   | $x$ | $-1$ |   | $2$ |   | $4$ |
   | :---: | :---: | :---: | :---: | :---: | :---: |
-  | $g(x)$ | $5$ | $\searrow$ | $-3$ | $\nearrow$ | $1$ |
-answer: '-3'
-explanation: 'La fonction décroît jusqu''à $-3$, puis croît jusqu''à $1$. Son minimum vaut donc $-3$ (atteint en $2$).'
+  | $g(x)$ | $5$ | $\searrow$ | $-{{a}}$ | $\nearrow$ | $1$ |
+answer: '-{{a}}'
+explanation: 'La fonction décroît jusqu''à $-{{a}}$, puis croît jusqu''à $1$. Son minimum vaut donc $-{{a}}$ (atteint en $2$).'

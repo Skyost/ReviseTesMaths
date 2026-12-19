@@ -1,5 +1,7 @@
 category: normal
 type: fields
-text: 'Déterminer les coordonnées du point d''intersection $I$ des droites d''équations $2x + y = 7$ et $x - y = 2$.'
-fields: '$I([[3]];[[1]])$'
-explanation: 'En additionnant les deux équations : $3x = 9$, donc $x = 3$. Alors : $3 - y = 2$, donc $y = 1$. Le point d''intersection est donc $I(3;1)$.'
+variables:
+  a: 'randint(4, 12)'
+text: 'Déterminer les coordonnées du point d''intersection $I$ des droites d''équations $2x + y = {{3 * a - 2}}$ et $x - y = 2$.'
+fields: '$I([[{{a}}]];[[{{a - 2}}]])$'
+explanation: 'En additionnant les deux équations : $3x = {{3 * a}}$, donc $x = {{a}}$. Alors : ${{a}} - y = 2$, donc $y = {{a - 2}}$. Le point d''intersection est donc $I({{a}};{{a - 2}})$.'

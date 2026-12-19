@@ -1,12 +1,14 @@
 category: normal
 type: input
+variables:
+  a: 'randint(6, 9)'
 text: |-
   Voici les distances parcourues par $35$ sportifs.
 
-  | Distance (km) | 3 | 5 | 7 | 10 |
+  | Distance (km) | 3 | 5 | {{a}} | 10 |
   | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 4 | 13 | 12 | 6 |
 
   Donner la distance médiane en km.
-answer: '7'
-explanation: 'L''effectif vaut $35$ : la médiane est la $18^\text{e}$ valeur. Or, $4 + 13 = 17$ distances valent au plus $5$ km. La $18^\text{e}$ vaut donc $7$ km : c''est la médiane.'
+answer: '{{a}}'
+explanation: 'L''effectif vaut $35$ : la médiane est la $18^\text{e}$ valeur. Or, $4 + 13 = 17$ distances valent au plus $5$ km. La $18^\text{e}$ vaut donc ${{a}}$ km : c''est la médiane.'

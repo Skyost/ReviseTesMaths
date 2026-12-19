@@ -1,12 +1,14 @@
 category: normal
 type: input
+variables:
+  a: 'randint(5, 15)'
 text: |-
   On considère ce tableau de variations.
 
   | $x$ | $-3$ |   | $-1$ |   | $2$ |   | $5$ |
   | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-  | $f(x)$ | $1$ | $\nearrow$ | $6$ | $\searrow$ | $-2$ | $\nearrow$ | $4$ |
+  | $f(x)$ | $1$ | $\nearrow$ | ${{a}}$ | $\searrow$ | $-2$ | $\nearrow$ | $4$ |
 
   Calculer la différence entre le maximum et le minimum de $f$ sur $[-3;5]$.
-answer: '8'
-explanation: 'Le maximum vaut $6$ (en $-1$), et le minimum $-2$ (en $2$). Leur différence vaut donc $6 - (-2) = 8$.'
+answer: '{{a + 2}}'
+explanation: 'Le maximum vaut ${{a}}$ (en $-1$), et le minimum $-2$ (en $2$). Leur différence vaut donc ${{a}} - (-2) = {{a + 2}}$.'

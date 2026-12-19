@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un triangle a pour aire $42$ cm². Sa base mesure $12$ cm. Calculer la hauteur correspondante en mm.
-answer: '70'
-explanation: 'On a $\frac{12 \times h}{2} = 42$, donc $12 \times h = 84$ et $h = 84 \div 12 = 7$ cm. La hauteur mesure donc $70$ mm.'
+variables:
+  a: 'randint(3, 10)'
+  b: 'randint(4, 12)'
+text: 'Un triangle a pour aire ${{a * b}}$ cm². Sa base mesure ${{2 * a}}$ cm. Calculer la hauteur correspondante en mm.'
+answer: '{{10 * b}}'
+explanation: 'On a $\frac{ {{2 * a}} \times h}{2} = {{a * b}}$, donc ${{2 * a}} \times h = {{2 * a * b}}$ et $h = {{2 * a * b}} \div {{2 * a}} = {{b}}$ cm. La hauteur mesure donc ${{10 * b}}$ mm.'

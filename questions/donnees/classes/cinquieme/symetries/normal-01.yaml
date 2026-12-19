@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Les points $A$ et $B$ sont symétriques par rapport au point $O$. On a $AB = 7{,}6$ cm. Calculer $OA$ en mm.
-answer: '38'
-explanation: 'Le point $O$ est le milieu de $[AB]$, donc $OA = 7{,}6 \div 2 = 3{,}8$ cm, soit $38$ mm.'
+variables:
+  a: 'randint(17, 75)'
+text: 'Les points $A$ et $B$ sont symétriques par rapport au point $O$. On a $AB = {{a / 5}}$ cm. Calculer $OA$ en mm.'
+answer: '{{a}}'
+explanation: 'Le point $O$ est le milieu de $[AB]$, donc $OA = {{a / 5}} \div 2 = {{a / 10}}$ cm, soit ${{a}}$ mm.'

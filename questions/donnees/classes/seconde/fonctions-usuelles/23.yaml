@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est l'antécédent de $4$ par la fonction inverse ?
-answer: 0,25
-explanation: 'On résout $\frac{1}{x} = 4$ : $x = \frac{1}{4} = 0{,}25$.'
+variables:
+  a: 'choice([2, 4, 5, 8, 10, 20, 25, 40, 50])'
+text: 'Quel est l''antécédent de ${{a}}$ par la fonction inverse ?'
+answer: '{{1 / a}}'
+explanation: 'On résout $\frac{1}{x} = {{a}}$ : $x = \frac{1}{ {{a}} } = {{1 / a}}$.'

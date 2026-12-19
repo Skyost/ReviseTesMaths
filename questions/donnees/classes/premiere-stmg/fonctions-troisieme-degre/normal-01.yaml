@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Résoudre dans $\mathbb{R}$ l'équation $3x^3-7 = 74$.
-answer: '3'
-explanation: 'On a $3x^3 = 81$, donc $x^3 = 27$. L''unique solution est $\sqrt[3]{27} = 3$ : $\mathcal{S} = \{3\}$.'
+variables:
+  a: 'randint(2, 6)'
+text: 'Résoudre dans $\mathbb{R}$ l''équation $3x^3-7 = {{3 * a ^ 3 - 7}}$.'
+answer: '{{a}}'
+explanation: 'On a $3x^3 = {{3 * a ^ 3}}$, donc $x^3 = {{a ^ 3}}$. L''unique solution est $\sqrt[3]{ {{a ^ 3}} } = {{a}}$ : $\mathcal{S} = \{ {{a}} \}$.'

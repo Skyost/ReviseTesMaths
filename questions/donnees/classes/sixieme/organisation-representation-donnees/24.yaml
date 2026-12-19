@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Donner l'abscisse du point $A(3;5)$.
-answer: '3'
-explanation: 'L''abscisse est la première des deux coordonnées. L''abscisse de $A(3;5)$ est donc $3$ (et son ordonnée est $5$).'
+variables:
+  a: 'randint(1, 10)'
+  b: 'randint(1, 9)'
+conditions:
+  - 'a != b'
+text: 'Donner l''abscisse du point $A({{a}};{{b}})$.'
+answer: '{{a}}'
+explanation: 'L''abscisse est la première des deux coordonnées. L''abscisse de $A({{a}};{{b}})$ est donc ${{a}}$ (et son ordonnée est ${{b}}$).'

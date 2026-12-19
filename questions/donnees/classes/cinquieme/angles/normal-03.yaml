@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Deux angles alternes-internes sont formés par deux droites parallèles et une sécante. La somme de leurs mesures vaut $146^\circ$. Donner la mesure de chacun en degrés.
-answer: '73'
-explanation: 'Les droites sont parallèles, donc les deux angles alternes-internes ont la même mesure. Chacun mesure donc $146^\circ \div 2 = 73^\circ$.'
+variables:
+  a: 'randint(24, 84)'
+text: 'Deux angles alternes-internes sont formés par deux droites parallèles et une sécante. La somme de leurs mesures vaut ${{2 * a}}^\circ$. Donner la mesure de chacun en degrés.'
+answer: '{{a}}'
+explanation: 'Les droites sont parallèles, donc les deux angles alternes-internes ont la même mesure. Chacun mesure donc ${{2 * a}}^\circ \div 2 = {{a}}^\circ$.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une figure est composée d'un rectangle de $6$ cm sur $4$ cm et d'un triangle de base $6$ cm et de hauteur $3$ cm, sans superposition. Déterminer son aire en cm².
-answer: '33'
-explanation: 'Le rectangle a pour aire $6 \times 4 = 24$ cm² et le triangle $\frac{6 \times 3}{2} = 9$ cm². Les deux figures ne se superposent pas, donc l''aire totale vaut $24 + 9 = 33$ cm².'
+variables:
+  a: 'randint(3, 8)'
+  b: 'randint(3, 8)'
+text: 'Une figure est composée d''un rectangle de ${{2 * a}}$ cm sur ${{b}}$ cm et d''un triangle de base ${{2 * a}}$ cm et de hauteur $3$ cm, sans superposition. Déterminer son aire en cm².'
+answer: '{{2 * a * b + 3 * a}}'
+explanation: 'Le rectangle a pour aire ${{2 * a}} \times {{b}} = {{2 * a * b}}$ cm² et le triangle $\frac{ {{2 * a}} \times 3}{2} = {{3 * a}}$ cm². Les deux figures ne se superposent pas, donc l''aire totale vaut ${{2 * a * b}} + {{3 * a}} = {{2 * a * b + 3 * a}}$ cm².'

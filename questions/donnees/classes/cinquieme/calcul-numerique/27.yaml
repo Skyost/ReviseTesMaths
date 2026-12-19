@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Calculer $3^3$.
-answer: '27'
-explanation: Le cube de $3$ est le produit de trois facteurs égaux à $3$. On a $3\times 3\times 3 = 27$.
+variables:
+  a: 'randint(2, 9)'
+text: 'Calculer ${{a}}^3$.'
+answer: '{{a * a * a}}'
+explanation: 'On multiplie trois facteurs égaux à ${{a}}$ : ${{a}}^3 = {{a}} \times {{a}} \times {{a}} = {{a * a * a}}$.'

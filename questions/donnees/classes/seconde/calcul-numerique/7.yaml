@@ -1,5 +1,8 @@
 category: quick
 type: expression
-text: 'Calculer $\frac{7}{12} \div \frac{14}{3}$. Donner le résultat sous forme irréductible.'
-answer: '1/8'
-explanation: 'On multiplie par l''inverse : $\frac{7}{12} \times \frac{3}{14} = \frac{7 \times 3}{4 \times 3 \times 2 \times 7} = \frac{1}{8}$.'
+variables:
+  a: 'choice([5, 7, 11, 13, 17])'
+  b: 'randint(2, 8)'
+text: 'Calculer $\frac{ {{a}} }{12} \div \frac{ {{b * a}} }{3}$. Donner le résultat sous forme irréductible.'
+answer: '1/{{4 * b}}'
+explanation: 'On multiplie par l''inverse : $\frac{ {{a}} }{12} \times \frac{3}{ {{b * a}} } = \frac{ {{a}} \times 3}{4 \times 3 \times {{b}} \times {{a}} } = \frac{1}{ {{4 * b}} }$.'

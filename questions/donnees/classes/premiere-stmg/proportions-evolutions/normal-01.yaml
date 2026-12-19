@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un article coûte $18$ € et représente $4$ % du budget mensuel de Léa. Quel est le budget mensuel de Léa en euros ?
-answer: '450'
-explanation: 'On note $B$ le budget : $0{,}04B = 18$. Donc $B = \frac{18}{0{,}04} = 450$ €.'
+variables:
+  a: 'randint(3, 13)'
+  b: 'randint(2, 9)'
+text: 'Un article coûte ${{a * b}}$ € et représente ${{b}}$ % du budget mensuel de Léa. Quel est le budget mensuel de Léa en euros ?'
+answer: '{{100 * a}}'
+explanation: 'On note $B$ le budget : ${{b / 100}}B = {{a * b}}$. Donc $B = \frac{ {{a * b}} }{ {{b / 100}} } = {{100 * a}}$ €.'

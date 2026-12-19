@@ -1,12 +1,15 @@
 category: quick
 type: choice
-text: Quels produits sont strictement négatifs ?
+variables:
+  a: 'randint(2, 6)'
+  b: 'randint(4, 9)'
+text: 'Quels produits sont strictement négatifs ?'
 choices:
-  - $3\times (-5)$
-  - $(-1)\times (-2)\times (-3)$
-  - $(-7)\times 0$
-  - $(-4)\times (-5)$
+  - '${{a}}\times (-{{b}})$'
+  - '$(-1)\times (-2)\times (-{{a}})$'
+  - '$(-7)\times 0$'
+  - '$(-4)\times (-{{b}})$'
 answers:
   - 1
   - 2
-explanation: 'Un produit non nul est négatif lorsqu''il comporte un nombre impair de facteurs négatifs : c''est le cas de $3 \times (-5)$ (un facteur négatif) et de $(-1) \times (-2) \times (-3)$ (trois). En revanche, $(-7) \times 0 = 0$ et $(-4) \times (-5) = 20$.'
+explanation: 'Un produit non nul est négatif lorsqu''il comporte un nombre impair de facteurs négatifs : c''est le cas de ${{a}} \times (-{{b}})$ (un facteur négatif) et de $(-1) \times (-2) \times (-{{a}})$ (trois). En revanche, $(-7) \times 0 = 0$ et $(-4) \times (-{{b}}) = {{4 * b}}$.'

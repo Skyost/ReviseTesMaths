@@ -1,10 +1,12 @@
 category: quick
 type: input
+variables:
+  a: 'randint(8, 32)'
 text: |-
   Lire $B(30)$ dans le tableau.
 
   | $x$ | 10 | 20 | 30 | 40 |
   | :---: | :---: | :---: | :---: | :---: |
-  | $B(x)$ | $-40$ | 0 | 25 | 35 |
-answer: '25'
-explanation: 'Dans la colonne de $30$, on lit $B(30) = 25$.'
+  | $B(x)$ | $-40$ | 0 | {{a}} | 35 |
+answer: '{{a}}'
+explanation: 'Dans la colonne de $30$, on lit $B(30) = {{a}}$.'

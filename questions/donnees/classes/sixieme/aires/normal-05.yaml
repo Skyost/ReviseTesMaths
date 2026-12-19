@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un mur mesure $4$ m sur $2{,}5$ m. Une fenêtre de $1{,}2$ m sur $1{,}5$ m est pratiquée dans ce mur. Quelle aire doit-on peindre, en m² ?
-answer: 8,2
-explanation: 'On soustrait l''aire de la fenêtre à celle du mur : $4 \times 2{,}5 - 1{,}2 \times 1{,}5 = 10 - 1{,}8 = 8{,}2$. Il faut donc peindre $8{,}2$ m².'
+variables:
+  a: 'randint(3, 8)'
+text: 'Un mur mesure ${{a}}$ m sur $2{,}5$ m. Une fenêtre de $1{,}2$ m sur $1{,}5$ m est pratiquée dans ce mur. Quelle aire doit-on peindre, en m² ?'
+answer: '{{2.5 * a - 1.8}}'
+explanation: 'On soustrait l''aire de la fenêtre à celle du mur : ${{a}} \times 2{,}5 - 1{,}2 \times 1{,}5 = {{2.5 * a}} - 1{,}8 = {{2.5 * a - 1.8}}$. Il faut donc peindre ${{2.5 * a - 1.8}}$ m².'

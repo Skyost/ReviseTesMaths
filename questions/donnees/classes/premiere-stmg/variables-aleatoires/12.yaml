@@ -1,10 +1,12 @@
 category: quick
 type: input
+variables:
+  a: 'randint(1, 6) / 10'
 text: |-
   Lire $P(X = 2)$ dans le tableau.
 
   | $x_i$ | $-1$ | $2$ | $5$ |
   | :---: | :---: | :---: | :---: |
-  | $\mathord{P(X = x_i)}$ | 0,5 | 0,3 | 0,2 |
-answer: 0,3
-explanation: 'Dans la colonne de $2$, on lit $P(X = 2) = 0{,}3$.'
+  | $\mathord{P(X = x_i)}$ | {{0.8 - a}} | {{a}} | 0,2 |
+answer: '{{a}}'
+explanation: 'Dans la colonne de $2$, on lit $P(X = 2) = {{a}}$.'

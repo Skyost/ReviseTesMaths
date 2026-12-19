@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On considère $h:x\mapsto 3x^2-12x+5$. Calculer le minimum de $h$ sur $\mathbb{R}$.
-answer: '-7'
-explanation: 'On a $h''(x) = 6x - 12$, qui s''annule en $2$ en passant du signe $-$ au signe $+$. Le minimum vaut donc $h(2) = 12 - 24 + 5 = -7$.'
+variables:
+  a: 'randint(1, 11)'
+text: 'On considère $h:x\mapsto 3x^2-12x+{{a}}$. Calculer le minimum de $h$ sur $\mathbb{R}$.'
+answer: '-{{12 - a}}'
+explanation: 'On a $h''(x) = 6x - 12$, qui s''annule en $2$ en passant du signe $-$ au signe $+$. Le minimum vaut donc $h(2) = 12 - 24 + {{a}} = -{{12 - a}}$.'

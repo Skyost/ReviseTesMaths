@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Dans une entreprise, la proportion de salariés venant à vélo passe de $15$ % à $18$ %. Calculer le taux d'évolution en % de cette proportion.
-answer: '20'
-explanation: 'Le taux d''évolution vaut $\frac{18 - 15}{15} = 0{,}2$, soit $20$ %.'
+variables:
+  a: 'randint(2, 7)'
+  b: 'randint(1, 4)'
+text: 'Dans une entreprise, la proportion de salariés venant à vélo passe de ${{10 * a}}$ % à ${{a * (10 + b)}}$ %. Calculer le taux d''évolution en % de cette proportion.'
+answer: '{{10 * b}}'
+explanation: 'Le taux d''évolution vaut $\frac{ {{a * (10 + b)}} - {{10 * a}} }{ {{10 * a}} } = {{b / 10}}$, soit ${{10 * b}}$ %.'

@@ -1,5 +1,8 @@
 category: normal
 type: expression
-text: 'Dans un club, $42$ des $56$ licenciés ont moins de $18$ ans. Quelle fraction des licenciés cela représente-t-il ? Donner la réponse sous forme irréductible.'
-answer: '3/4'
-explanation: 'La fraction cherchée est $\frac{42}{56}$. Or, $42 = 3 \times 14$ et $56 = 4 \times 14$. On simplifie par $14$ : $\frac{42}{56} = \frac{3}{4}$.'
+variables:
+  a: 'randint(6, 24)'
+  b: 'randint(2, 7)'
+text: 'Dans un club, ${{b * a}}$ des ${{(b + 1) * a}}$ licenciés ont moins de $18$ ans. Quelle fraction des licenciés cela représente-t-il ? Donner la réponse sous forme irréductible.'
+answer: '{{b}}/{{b + 1}}'
+explanation: 'La fraction cherchée est $\frac{ {{b * a}} }{ {{(b + 1) * a}} }$. Or, ${{b * a}} = {{b}} \times {{a}}$ et ${{(b + 1) * a}} = {{b + 1}} \times {{a}}$. On simplifie par ${{a}}$ : $\frac{ {{b * a}} }{ {{(b + 1) * a}} } = \frac{ {{b}} }{ {{b + 1}} }$.'

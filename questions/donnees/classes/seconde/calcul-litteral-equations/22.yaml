@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quelle est la solution non nulle de $x(2x+5) = 0$ ?
-answer: -2,5
-explanation: 'Un produit est nul si et seulement si l''un au moins de ses facteurs est nul : $x = 0$ ou $2x + 5 = 0$, soit $x = -\frac{5}{2} = -2{,}5$. La solution non nulle est donc $-2{,}5$.'
+variables:
+  a: '2 * randint(1, 12) + 1'
+text: 'Quelle est la solution non nulle de $x(2x+{{a}}) = 0$ ?'
+answer: '-{{a / 2}}'
+explanation: 'Un produit est nul si et seulement si l''un au moins de ses facteurs est nul : $x = 0$ ou $2x + {{a}} = 0$, soit $x = -\frac{ {{a}} }{2} = -{{a / 2}}$. La solution non nulle est donc $-{{a / 2}}$.'

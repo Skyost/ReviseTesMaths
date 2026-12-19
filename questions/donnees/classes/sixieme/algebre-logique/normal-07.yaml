@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un motif est formé d'un point central et de quatre branches. Au rang $1$, chaque branche comporte un point. À chaque étape, on ajoute un point à chaque branche. À quel rang obtient-on $29$ points en tout ?
-answer: '7'
-explanation: 'On retire le point central : il reste $29 - 1 = 28$ points, répartis sur quatre branches. Chaque branche comporte donc $28 \div 4 = 7$ points. Or, au rang $n$, chaque branche comporte $n$ points : on est donc au rang $7$.'
+variables:
+  a: 'randint(4, 18)'
+text: 'Un motif est formé d''un point central et de quatre branches. Au rang $1$, chaque branche comporte un point. À chaque étape, on ajoute un point à chaque branche. À quel rang obtient-on ${{4 * a + 1}}$ points en tout ?'
+answer: '{{a}}'
+explanation: 'On retire le point central : il reste ${{4 * a + 1}} - 1 = {{4 * a}}$ points, répartis sur quatre branches. Chaque branche comporte donc ${{4 * a}} \div 4 = {{a}}$ points. Or, au rang $n$, chaque branche comporte $n$ points : on est donc au rang ${{a}}$.'

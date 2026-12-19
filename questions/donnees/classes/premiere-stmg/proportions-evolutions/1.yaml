@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Une entreprise compte $250$ salariés dont $100$ femmes. Donner la proportion de femmes dans cette entreprise sous forme décimale.
+variables:
+  a: 'randint(42, 196)'
+text: 'Une entreprise compte $250$ salariés dont ${{a}}$ femmes. Donner la proportion de femmes dans cette entreprise sous forme décimale.'
 decimalOnly: true
-answer: 0,4
-explanation: 'La proportion vaut $\frac{100}{250} = 0{,}4$.'
+answer: '{{a / 250}}'
+explanation: 'La proportion vaut $\frac{ {{a}} }{250} = {{a / 250}}$.'

@@ -1,5 +1,7 @@
 category: normal
 type: expression
-text: 'Calculer $B = \frac{1 - \frac{2}{5}}{1 + \frac{2}{5}}$. Donner le résultat sous forme irréductible.'
-answer: '3/7'
-explanation: 'Le numérateur vaut $\frac{3}{5}$ et le dénominateur $\frac{7}{5}$. Donc $B = \frac{3}{5} \times \frac{5}{7} = \frac{3}{7}$.'
+variables:
+  a: '2 * randint(1, 8) + 1'
+text: 'Calculer $B = \frac{1 - \frac{2}{ {{a}} }}{1 + \frac{2}{ {{a}} }}$. Donner le résultat sous forme irréductible.'
+answer: '{{a - 2}}/{{a + 2}}'
+explanation: 'Le numérateur vaut $\frac{ {{a - 2}} }{ {{a}} }$ et le dénominateur $\frac{ {{a + 2}} }{ {{a}} }$. Donc $B = \frac{ {{a - 2}} }{ {{a}} } \times \frac{ {{a}} }{ {{a + 2}} } = \frac{ {{a - 2}} }{ {{a + 2}} }$.'

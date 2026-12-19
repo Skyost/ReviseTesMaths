@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: $ABCD$ est un parallélogramme de centre $O$. On a $AC = 11$ cm et $BO = 3{,}5$ cm. Calculer la somme des longueurs de ses deux diagonales en cm.
-answer: '18'
-explanation: 'Les diagonales se coupent en leur milieu $O$ : donc $BD = 2 \times BO = 2 \times 3{,}5 = 7$ cm. Alors $AC + BD = 11 + 7 = 18$ cm.'
+variables:
+  a: 'randint(8, 19)'
+  b: 'randint(2, 6) + 0.5'
+text: '$ABCD$ est un parallélogramme de centre $O$. On a $AC = {{a}}$ cm et $BO = {{b}}$ cm. Calculer la somme des longueurs de ses deux diagonales en cm.'
+answer: '{{a + 2 * b}}'
+explanation: 'Les diagonales se coupent en leur milieu $O$ : donc $BD = 2 \times BO = 2 \times {{b}} = {{2 * b}}$ cm. Alors $AC + BD = {{a}} + {{2 * b}} = {{a + 2 * b}}$ cm.'

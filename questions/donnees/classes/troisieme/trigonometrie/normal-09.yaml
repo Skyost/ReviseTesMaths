@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un phare vertical a une hauteur de $23$ m au-dessus de la mer. Depuis un point situé au niveau de la mer, on voit son sommet sous un angle de $34^\circ$ avec l'horizontale. Calculer la distance horizontale au phare en m. Arrondir au dixième.
-answer: 34,1
-explanation: 'On note $d$ la distance, en m. On a $\tan(34^\circ) = \frac{23}{d}$. Donc $d = \frac{23}{\tan(34^\circ)} \approx 34{,}1$ m.'
+variables:
+  a: 'randint(12, 39)'
+  b: 'randint(21, 63)'
+text: 'Un phare vertical a une hauteur de ${{a}}$ m au-dessus de la mer. Depuis un point situé au niveau de la mer, on voit son sommet sous un angle de ${{b}}^\circ$ avec l''horizontale. Calculer la distance horizontale au phare en m. Arrondir au dixième.'
+answer: '{{round(10 * a / tan(b * pi / 180)) / 10}}'
+explanation: 'On note $d$ la distance, en m. On a $\tan({{b}}^\circ) = \frac{ {{a}} }{d}$. Donc $d = \frac{ {{a}} }{\tan({{b}}^\circ)} \approx {{round(10 * a / tan(b * pi / 180)) / 10}}$ m.'

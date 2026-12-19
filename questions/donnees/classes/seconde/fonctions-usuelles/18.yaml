@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner l'antécédent de $7$ par la fonction racine carrée.
-answer: '49'
-explanation: 'On cherche $x \geq 0$ tel que $\sqrt{x} = 7$ : $x = 7^2 = 49$.'
+variables:
+  a: 'randint(2, 18)'
+text: 'Donner l''antécédent de ${{a}}$ par la fonction racine carrée.'
+answer: '{{a * a}}'
+explanation: 'On cherche $x \geq 0$ tel que $\sqrt{x} = {{a}}$ : $x = {{a}}^2 = {{a * a}}$.'

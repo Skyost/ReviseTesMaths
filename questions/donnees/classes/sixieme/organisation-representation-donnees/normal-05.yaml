@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Dans un diagramme en bâtons, $2$ cm représentent $8$ élèves. Le bâton correspondant au basket mesure $3{,}5$ cm. Combien d'élèves pratiquent le basket ?
-answer: '14'
-explanation: 'Si $2$ cm représentent $8$ élèves, alors $1$ cm représente $8 \div 2 = 4$ élèves. Le bâton du basket représente donc $3{,}5 \times 4 = 14$ élèves.'
+variables:
+  a: 'randint(2, 6) + 0.5'
+text: 'Dans un diagramme en bâtons, $2$ cm représentent $8$ élèves. Le bâton correspondant au basket mesure ${{a}}$ cm. Combien d''élèves pratiquent le basket ?'
+answer: '{{4 * a}}'
+explanation: 'Si $2$ cm représentent $8$ élèves, alors $1$ cm représente $8 \div 2 = 4$ élèves. Le bâton du basket représente donc ${{a}} \times 4 = {{4 * a}}$ élèves.'

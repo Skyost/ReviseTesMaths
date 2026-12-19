@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un cercle de périmètre $18\pi$ cm a pour rayon combien de cm ?
-answer: '9'
-explanation: 'Le périmètre vaut $\pi \times d$. Comme il vaut $18\pi$ cm, le diamètre vaut $18$ cm. Le rayon vaut donc $18 \div 2 = 9$ cm.'
+variables:
+  a: 'randint(3, 18)'
+text: 'Un cercle de périmètre ${{2 * a}}\pi$ cm a pour rayon combien de cm ?'
+answer: '{{a}}'
+explanation: 'Le périmètre vaut $\pi \times d$. Comme il vaut ${{2 * a}}\pi$ cm, le diamètre vaut ${{2 * a}}$ cm. Le rayon vaut donc ${{2 * a}} \div 2 = {{a}}$ cm.'

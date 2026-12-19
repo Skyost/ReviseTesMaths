@@ -1,12 +1,16 @@
 category: quick
 type: input
+variables:
+  a: 'randint(7, 15)'
+  b: 'randint(5, 12)'
+  c: 'randint(2, 8)'
 text: |-
   Voici la répartition des votes lors d'une élection.
 
   | Candidat | A | B | C |
   | :---: | :---: | :---: | :---: |
-  | Voix | 12 | 9 | 4 |
+  | Voix | {{a}} | {{b}} | {{c}} |
 
   Combien de suffrages a-t-on exprimés ?
-answer: '25'
-explanation: 'On additionne les voix des trois candidats : $12 + 9 + 4 = 25$ suffrages exprimés.'
+answer: '{{a + b + c}}'
+explanation: 'On additionne les voix des trois candidats : ${{a}} + {{b}} + {{c}} = {{a + b + c}}$ suffrages exprimés.'

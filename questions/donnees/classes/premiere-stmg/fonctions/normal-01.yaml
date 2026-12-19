@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: On note $C(x) = 12x+350$ le coût de fabrication de $x$ objets en euros. Calculer le coût de fabrication de $75$ objets en euros.
-answer: '1250'
-explanation: 'On calcule $C(75) = 12 \times 75 + 350 = 900 + 350 = 1\,250$ €.'
+variables:
+  a: 'randint(8, 21)'
+  b: 'randint(25, 96)'
+text: 'On note $C(x) = {{a}}x+350$ le coût de fabrication de $x$ objets en euros. Calculer le coût de fabrication de ${{b}}$ objets en euros.'
+answer: '{{a * b + 350}}'
+explanation: 'On calcule $C({{b}}) = {{a}} \times {{b}} + 350 = {{a * b}} + 350 = {{a * b + 350}}$ €.'

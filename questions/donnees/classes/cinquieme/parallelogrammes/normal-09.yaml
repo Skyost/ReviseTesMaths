@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une diagonale d'un parallélogramme délimite un triangle d'aire $28$ cm². La base du parallélogramme mesure $8$ cm. Déterminer la hauteur correspondante en cm.
-answer: '7'
-explanation: 'La diagonale partage le parallélogramme en deux triangles de même aire : il a donc pour aire $2 \times 28 = 56$ cm². La hauteur cherchée vaut donc $56 \div 8 = 7$ cm.'
+variables:
+  a: 'randint(3, 9)'
+  b: 'randint(4, 12)'
+text: 'Une diagonale d''un parallélogramme délimite un triangle d''aire ${{a * b}}$ cm². La base du parallélogramme mesure ${{2 * a}}$ cm. Déterminer la hauteur correspondante en cm.'
+answer: '{{b}}'
+explanation: 'La diagonale partage le parallélogramme en deux triangles de même aire : il a donc pour aire $2 \times {{a * b}} = {{2 * a * b}}$ cm². La hauteur cherchée vaut donc ${{2 * a * b}} \div {{2 * a}} = {{b}}$ cm.'

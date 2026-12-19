@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: Une entreprise facture $100$ € pour le déplacement et le matériel, puis $7$ € par m² peint. On lui confie deux murs de $12$ m² et de $15$ m² en une seule intervention. Calculer le prix à payer en euros.
-answer: '289'
-explanation: 'Pour $x$ m², le prix vaut $100 + 7x$ €. On peint $12 + 15 = 27$ m² : le prix vaut donc $100 + 7 \times 27 = 100 + 189 = 289$ €.'
+variables:
+  a: 'randint(5, 12)'
+  b: 'randint(11, 18)'
+  c: 'randint(10, 16)'
+text: 'Une entreprise facture $100$ € pour le déplacement et le matériel, puis ${{a}}$ € par m² peint. On lui confie deux murs de ${{b}}$ m² et de ${{c}}$ m² en une seule intervention. Calculer le prix à payer en euros.'
+answer: '{{100 + a * (b + c)}}'
+explanation: 'Pour $x$ m², le prix vaut $100 + {{a}}x$ €. On peint ${{b}} + {{c}} = {{b + c}}$ m² : le prix vaut donc $100 + {{a}} \times {{b + c}} = 100 + {{a * (b + c)}} = {{100 + a * (b + c)}}$ €.'

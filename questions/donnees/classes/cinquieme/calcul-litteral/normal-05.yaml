@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: Un cinéma propose une carte à $12$ € puis un tarif de $4$ € par séance. Quelle somme, en euros, aura-t-on dépensée pour $7$ séances, carte comprise ?
-answer: '40'
-explanation: 'Pour $n$ séances, on dépense $12 + 4n$ euros. Pour $n = 7$ : $12 + 4 \times 7 = 12 + 28 = 40$. On aura donc dépensé $40$ €.'
+variables:
+  a: 'randint(10, 25)'
+  b: 'randint(3, 7)'
+  c: 'randint(4, 12)'
+text: 'Un cinéma propose une carte à ${{a}}$ € puis un tarif de ${{b}}$ € par séance. Quelle somme, en euros, aura-t-on dépensée pour ${{c}}$ séances, carte comprise ?'
+answer: '{{a + b * c}}'
+explanation: 'Pour $n$ séances, on dépense ${{a}} + {{b}}n$ euros. Pour $n = {{c}}$ : ${{a}} + {{b}} \times {{c}} = {{a}} + {{b * c}} = {{a + b * c}}$. On aura donc dépensé ${{a + b * c}}$ €.'

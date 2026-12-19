@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner la médiane de la série $2;3;6;9;12$.
-answer: '6'
-explanation: 'La série compte cinq valeurs déjà rangées dans l''ordre croissant. La médiane est la troisième, c''est-à-dire $6$.'
+variables:
+  a: 'randint(2, 13)'
+text: 'Donner la médiane de la série ${{a - 1}};{{a}};{{a + 3}};{{a + 6}};{{a + 9}}$.'
+answer: '{{a + 3}}'
+explanation: 'La série compte cinq valeurs déjà rangées dans l''ordre croissant. La médiane est la troisième, c''est-à-dire ${{a + 3}}$.'

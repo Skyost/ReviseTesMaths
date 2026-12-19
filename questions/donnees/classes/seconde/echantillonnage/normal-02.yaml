@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On a lancé un dé $600$ fois. On a obtenu $92$ fois le six. Calculer la fréquence du six en %. Arrondir au dixième.
-answer: 15,3
-explanation: 'La fréquence du six vaut $\frac{92}{600} \approx 0{,}1533$, soit environ $15{,}3$ %.'
+variables:
+  a: 'randint(80, 121)'
+text: 'On a lancé un dé $600$ fois. On a obtenu ${{a}}$ fois le six. Calculer la fréquence du six en %. Arrondir au dixième.'
+answer: '{{round(10 * a / 6) / 10}}'
+explanation: 'La fréquence du six vaut $\frac{ {{a}} }{600} \approx {{round(10000 * a / 600) / 10000}}$, soit environ ${{round(10 * a / 6) / 10}}$ %.'

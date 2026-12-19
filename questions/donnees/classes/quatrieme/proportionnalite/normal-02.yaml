@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Pour préparer $12$ crêpes, on utilise $250$ g de farine et $50$ cL de lait. On dispose de $375$ g de farine. Quelle quantité de lait faut-il, en cL, pour utiliser toute la farine ?
-answer: '75'
-explanation: 'La masse de farine est multipliée par $375 \div 250 = 1{,}5$. Il faut donc $50 \times 1{,}5 = 75$ cL de lait.'
+variables:
+  a: 'randint(6, 18) / 5'
+text: 'Pour préparer $12$ crêpes, on utilise $250$ g de farine et $50$ cL de lait. On dispose de ${{250 * a}}$ g de farine. Quelle quantité de lait faut-il, en cL, pour utiliser toute la farine ?'
+answer: '{{50 * a}}'
+explanation: 'La masse de farine est multipliée par ${{250 * a}} \div 250 = {{a}}$. Il faut donc $50 \times {{a}} = {{50 * a}}$ cL de lait.'

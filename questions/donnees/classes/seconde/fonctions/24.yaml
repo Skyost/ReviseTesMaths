@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une fonction paire $f$ vérifie $f(6) = -2$. Donner $f(-6)$.
-answer: '-2'
-explanation: 'La fonction $f$ est paire : $f(-6) = f(6) = -2$.'
+variables:
+  a: 'randint(1, 10)'
+  b: 'randint(1, 13)'
+text: 'Une fonction paire $f$ vérifie $f({{a}}) = -{{b}}$. Donner $f(-{{a}})$.'
+answer: '-{{b}}'
+explanation: 'La fonction $f$ est paire : $f(-{{a}}) = f({{a}}) = -{{b}}$.'

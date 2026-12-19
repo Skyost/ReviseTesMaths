@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une variable aléatoire $X$ prend les valeurs $0$ et $20$. On sait que $E(X) = 7$. Déterminer $P(X = 20)$.
-answer: 0,35
-explanation: 'On note $p = P(X = 20)$. Alors : $E(X) = 20p = 7$. Donc $p = 0{,}35$.'
+variables:
+  a: 'randint(2, 18)'
+text: 'Une variable aléatoire $X$ prend les valeurs $0$ et $20$. On sait que $E(X) = {{a}}$. Déterminer $P(X = 20)$.'
+answer: '{{a / 20}}'
+explanation: 'On note $p = P(X = 20)$. Alors : $E(X) = 20p = {{a}}$. Donc $p = {{a / 20}}$.'

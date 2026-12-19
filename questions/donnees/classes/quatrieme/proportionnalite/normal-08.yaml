@@ -1,12 +1,14 @@
 category: normal
 type: input
+variables:
+  a: 'randint(8, 22)'
 text: |-
   On considère ce tableau de proportionnalité.
 
   | Volume (L) | 4 | 7 | ? |
   | :---: | :---: | :---: | :---: |
-  | Masse (kg) | 3,2 | 5,6 | 9,6 |
+  | Masse (kg) | 3,2 | 5,6 | {{0.8 * a}} |
 
   Déterminer le volume manquant en L.
-answer: '12'
-explanation: 'Le coefficient vaut $3{,}2 \div 4 = 0{,}8$. Pour retrouver le volume, on divise la masse par $0{,}8$ : $9{,}6 \div 0{,}8 = 12$ L.'
+answer: '{{a}}'
+explanation: 'Le coefficient vaut $3{,}2 \div 4 = 0{,}8$. Pour retrouver le volume, on divise la masse par $0{,}8$ : ${{0.8 * a}} \div 0{,}8 = {{a}}$ L.'

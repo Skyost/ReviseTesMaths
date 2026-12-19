@@ -1,6 +1,10 @@
 category: quick
 type: input
-text: Écrire le quotient de $8$ par $5$ sous forme décimale.
+variables:
+  a: 'randint(6, 24)'
+conditions:
+  - 'a % 5 != 0'
+text: 'Écrire le quotient de ${{a}}$ par $5$ sous forme décimale.'
 decimalOnly: true
-answer: 1,6
-explanation: 'On multiplie le numérateur et le dénominateur par $2$ pour obtenir une fraction décimale : $\frac{8}{5} = \frac{16}{10} = 1{,}6$.'
+answer: '{{a / 5}}'
+explanation: 'On multiplie le numérateur et le dénominateur par $2$ pour obtenir une fraction décimale : $\frac{ {{a}} }{5} = \frac{ {{2 * a}} }{10} = {{a / 5}}$.'

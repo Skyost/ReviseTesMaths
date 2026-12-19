@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un hexagone régulier a pour côté $2$ cm. Calculer son périmètre en cm.
-answer: '12'
-explanation: 'Un hexagone régulier a six côtés de même longueur. Son périmètre vaut donc $6 \times 2 = 12$ cm.'
+variables:
+  a: 'randint(2, 12)'
+text: 'Un hexagone régulier a pour côté ${{a}}$ cm. Calculer son périmètre en cm.'
+answer: '{{6 * a}}'
+explanation: 'Un hexagone régulier a six côtés de même longueur. Son périmètre vaut donc $6 \times {{a}} = {{6 * a}}$ cm.'

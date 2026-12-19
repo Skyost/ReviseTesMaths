@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une paire de chaussures est soldée à $54$ € au lieu de $72$ €. Quel est le pourcentage de réduction ?
-answer: '25'
-explanation: 'La réduction vaut $72 - 54 = 18$ €. Le pourcentage de réduction vaut donc $\frac{18}{72} \times 100 = 25$ %.'
+variables:
+  a: 'randint(4, 12)'
+  b: 'randint(2, 8)'
+text: 'Une paire de chaussures est soldée à ${{a * (10 - b)}}$ € au lieu de ${{10 * a}}$ €. Quel est le pourcentage de réduction ?'
+answer: '{{b * 10}}'
+explanation: 'La réduction vaut ${{10 * a}} - {{a * (10 - b)}} = {{a * b}}$ €. Le pourcentage de réduction vaut donc $\frac{ {{a * b}} }{ {{10 * a}} } \times 100 = {{b * 10}}$ %.'

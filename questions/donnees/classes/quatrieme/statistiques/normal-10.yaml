@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un élève a une moyenne de $12$ après cinq devoirs de coefficient $1$. Il obtient $19$ à un devoir de coefficient $2$. Calculer sa nouvelle moyenne.
-answer: '14'
-explanation: 'La somme pondérée vaut $5 \times 12 + 2 \times 19 = 60 + 38 = 98$, et la somme des coefficients $5 + 2 = 7$. Sa nouvelle moyenne vaut donc $98 \div 7 = 14$.'
+variables:
+  a: 'randint(9, 13)'
+text: 'Un élève a une moyenne de ${{a}}$ après cinq devoirs de coefficient $1$. Il obtient ${{a + 7}}$ à un devoir de coefficient $2$. Calculer sa nouvelle moyenne.'
+answer: '{{a + 2}}'
+explanation: 'La somme pondérée vaut $5 \times {{a}} + 2 \times {{a + 7}} = {{5 * a}} + {{2 * (a + 7)}} = {{7 * a + 14}}$, et la somme des coefficients $5 + 2 = 7$. Sa nouvelle moyenne vaut donc ${{7 * a + 14}} \div 7 = {{a + 2}}$.'

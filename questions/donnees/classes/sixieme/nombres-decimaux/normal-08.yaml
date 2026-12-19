@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: Le chiffre des dixièmes de $35{,}824$ est échangé avec celui des millièmes. Donner l'arrondi au dixième du nombre obtenu.
-answer: 35,4
-explanation: 'En échangeant le $8$ (dixièmes) et le $4$ (millièmes), on obtient $35{,}428$. Le chiffre des centièmes est $2 < 5$ : l''arrondi au dixième est donc $35{,}4$.'
+variables:
+  a: 'randint(10, 99)'
+  b: 'randint(5, 9)'
+  c: 'randint(1, 4)'
+text: 'Le chiffre des dixièmes de ${{a + b / 10 + 0.02 + c / 1000}}$ est échangé avec celui des millièmes. Donner l''arrondi au dixième du nombre obtenu.'
+answer: '{{a + c / 10}}'
+explanation: 'En échangeant le ${{b}}$ (dixièmes) et le ${{c}}$ (millièmes), on obtient ${{a + c / 10 + 0.02 + b / 1000}}$. Le chiffre des centièmes est $2 < 5$ : l''arrondi au dixième est donc ${{a + c / 10}}$.'

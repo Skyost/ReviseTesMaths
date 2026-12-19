@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Un cycliste parcourt $15$ km par heure. Quelle distance parcourt-il en $3$ h à cette allure, en km ?
-answer: '45'
-explanation: 'En trois heures, le cycliste parcourt trois fois la distance parcourue en une heure : $3 \times 15 = 45$ km.'
+variables:
+  a: 'randint(12, 24)'
+  b: 'randint(2, 5)'
+text: 'Un cycliste parcourt ${{a}}$ km par heure. Quelle distance parcourt-il en ${{b}}$ h à cette allure, en km ?'
+answer: '{{a * b}}'
+explanation: 'En ${{b}}$ heures, le cycliste parcourt ${{b}}$ fois la distance parcourue en une heure : ${{b}} \times {{a}} = {{a * b}}$ km.'

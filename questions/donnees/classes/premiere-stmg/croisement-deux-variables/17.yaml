@@ -1,12 +1,15 @@
 category: quick
 type: input
+variables:
+  a: 'randint(1, 4) / 10'
+  b: 'randint(1, 4) / 10'
 text: |-
   Déterminer la fréquence marginale de la réponse « Oui » en écriture décimale.
 
   | Réponse | Oui | Non |
   | :---: | :---: | :---: |
-  | A | 0,3 | 0,1 |
-  | B | 0,2 | 0,4 |
+  | A | {{a}} | {{0.5 - a}} |
+  | B | {{b}} | {{0.5 - b}} |
 decimalOnly: true
-answer: 0,5
-explanation: 'On additionne les fréquences de la colonne « Oui » : $0{,}3 + 0{,}2 = 0{,}5$.'
+answer: '{{a + b}}'
+explanation: 'On additionne les fréquences de la colonne « Oui » : ${{a}} + {{b}} = {{a + b}}$.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Que vaut l'écart type de la série $5;5;5;5$ ?
+variables:
+  a: 'randint(2, 25)'
+text: 'Que vaut l''écart type de la série ${{a}};{{a}};{{a}};{{a}}$ ?'
 answer: '0'
-explanation: 'La moyenne vaut $5$ : tous les écarts à la moyenne sont nuls. L''écart type vaut donc $0$.'
+explanation: 'La moyenne vaut ${{a}}$ : tous les écarts à la moyenne sont nuls. L''écart type vaut donc $0$.'

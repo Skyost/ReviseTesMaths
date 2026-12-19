@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On simule $30$ échantillons de taille $100$. Combien d'expériences élémentaires simule-t-on en tout ?
-answer: '3000'
-explanation: 'Chaque échantillon nécessite $100$ expériences : on en simule donc $30 \times 100 = 3\,000$.'
+variables:
+  a: 'randint(12, 60)'
+  b: 'randint(3, 12)'
+text: 'On simule ${{a}}$ échantillons de taille ${{10 * b}}$. Combien d''expériences élémentaires simule-t-on en tout ?'
+answer: '{{10 * a * b}}'
+explanation: 'Chaque échantillon nécessite ${{10 * b}}$ expériences : on en simule donc ${{a}} \times {{10 * b}} = {{10 * a * b}}$.'

@@ -1,10 +1,13 @@
 category: quick
 type: input
+variables:
+  a: 'randint(1, 4) / 10'
+  b: 'randint(2, 4) / 10'
 text: |-
   D'après cette loi, calculer $P(X>0)$.
 
   | $x_i$ | $-2$ | $0$ | $3$ | $5$ |
   | :---: | :---: | :---: | :---: | :---: |
-  | $\mathord{P(X = x_i)}$ | 0,1 | 0,2 | 0,4 | 0,3 |
-answer: 0,7
-explanation: 'On a $P(X > 0) = P(X = 3) + P(X = 5) = 0{,}4 + 0{,}3 = 0{,}7$.'
+  | $\mathord{P(X = x_i)}$ | {{a}} | {{b}} | {{(1 - a - b) / 2}} | {{(1 - a - b) / 2}} |
+answer: '{{1 - a - b}}'
+explanation: 'On a $P(X > 0) = P(X = 3) + P(X = 5) = {{(1 - a - b) / 2}} + {{(1 - a - b) / 2}} = {{1 - a - b}}$.'

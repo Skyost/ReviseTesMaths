@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Donner le dénominateur de $\frac{7}{12}$.
-answer: '12'
-explanation: 'Le dénominateur est le nombre situé en dessous du trait de fraction : ici, $12$. Il indique que l''unité a été partagée en $12$ parts égales.'
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(9, 19)'
+text: 'Donner le dénominateur de $\frac{ {{a}} }{ {{b}} }$.'
+answer: '{{b}}'
+explanation: 'Le dénominateur est le nombre situé en dessous du trait de fraction : ici, ${{b}}$. Il indique que l''unité a été partagée en ${{b}}$ parts égales.'

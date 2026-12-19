@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner l'image de $2{,}25$ par la fonction racine carrée.
-answer: 1,5
-explanation: 'On a $1{,}5 \geq 0$ et $1{,}5^2 = 2{,}25$. Donc $\sqrt{2{,}25} = 1{,}5$.'
+variables:
+  a: 'randint(1, 9) + 0.5'
+text: 'Donner l''image de ${{a * a}}$ par la fonction racine carrée.'
+answer: '{{a}}'
+explanation: 'On a ${{a}} \geq 0$ et ${{a}}^2 = {{a * a}}$. Donc $\sqrt{ {{a * a}} } = {{a}}$.'

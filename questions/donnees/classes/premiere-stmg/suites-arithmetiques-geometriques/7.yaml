@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner la raison de la suite arithmétique définie par $u_n = 10-4n$.
-answer: '-4'
-explanation: 'On a $u_{n + 1} - u_n = 10 - 4(n + 1) - (10 - 4n) = -4$ : la raison vaut donc $-4$.'
+variables:
+  a: 'randint(2, 15)'
+text: 'Donner la raison de la suite arithmétique définie par $u_n = 10-{{a}}n$.'
+answer: '-{{a}}'
+explanation: 'On a $u_{n + 1} - u_n = 10 - {{a}}(n + 1) - (10 - {{a}}n) = -{{a}}$ : la raison vaut donc $-{{a}}$.'

@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un cône de hauteur $18$ cm a un volume de $540$ cm³. On le coupe parallèlement à sa base à $6$ cm de son sommet. Calculer le volume du petit cône obtenu en cm³.
-answer: '20'
-explanation: 'Le rapport de réduction vaut $\frac{6}{18} = \frac{1}{3}$. Les volumes sont multipliés par $\left(\frac{1}{3}\right)^3 = \frac{1}{27}$ : $540 \div 27 = 20$ cm³.'
+variables:
+  a: 'randint(10, 42)'
+text: 'Un cône de hauteur $18$ cm a un volume de ${{27 * a}}$ cm³. On le coupe parallèlement à sa base à $6$ cm de son sommet. Calculer le volume du petit cône obtenu en cm³.'
+answer: '{{a}}'
+explanation: 'Le rapport de réduction vaut $\frac{6}{18} = \frac{1}{3}$. Les volumes sont multipliés par $\left(\frac{1}{3}\right)^3 = \frac{1}{27}$ : ${{27 * a}} \div 27 = {{a}}$ cm³.'

@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On considère l'expression $A = 4x+3+2x+5$. Réduire $A$, puis calculer sa valeur pour $x = 5$.
-answer: '38'
-explanation: 'On regroupe les termes de même nature : $A = 4x + 2x + 3 + 5 = 6x + 8$. Pour $x = 5$, on obtient $A = 6 \times 5 + 8 = 30 + 8 = 38$.'
+variables:
+  a: 'randint(3, 9)'
+text: 'On considère l''expression $A = {{a}}x+3+2x+5$. Réduire $A$, puis calculer sa valeur pour $x = 5$.'
+answer: '{{(a + 2) * 5 + 8}}'
+explanation: 'On regroupe les termes de même nature : $A = {{a}}x + 2x + 3 + 5 = {{a + 2}}x + 8$. Pour $x = 5$, on obtient $A = {{a + 2}} \times 5 + 8 = {{(a + 2) * 5}} + 8 = {{(a + 2) * 5 + 8}}$.'

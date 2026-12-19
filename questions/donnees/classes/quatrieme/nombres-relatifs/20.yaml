@@ -1,10 +1,12 @@
 category: quick
 type: choice
-text: Écrire $(-3)\times (-3)\times (-3)\times (-3)$ sous la forme d'une puissance.
+variables:
+  a: 'randint(3, 9, [4])'
+text: 'Écrire $(-{{a}})\times (-{{a}})\times (-{{a}})\times (-{{a}})$ sous la forme d''une puissance.'
 choices:
-  - $(-3)^4$
-  - $-3^4$
-  - $(-4)^3$
+  - '$(-{{a}})^4$'
+  - '$-{{a}}^4$'
+  - '$(-4)^{ {{a}} }$'
 answers:
   - 1
-explanation: 'On compte quatre facteurs égaux à $-3$ : on obtient donc $(-3)^4$. Les parenthèses sont indispensables.'
+explanation: 'On compte quatre facteurs égaux à $-{{a}}$ : on obtient donc $(-{{a}})^4$. Les parenthèses sont indispensables.'

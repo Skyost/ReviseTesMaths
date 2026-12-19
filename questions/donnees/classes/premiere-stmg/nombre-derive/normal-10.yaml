@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une entreprise modélise le coût de production de $x$ tonnes par $C(x)$ en euros. On sait que $C(20) = 1\,400$ et $C'(20) = 45$. À l'aide de la tangente en $20$, estimer le coût de production de $21$ tonnes en euros.
-answer: '1445'
-explanation: 'La tangente a pour équation $y = 45(x - 20) + 1\,400$. Pour $x = 21$ : $y = 45 + 1\,400 = 1\,445$ €.'
+variables:
+  a: 'randint(27, 89)'
+text: 'Une entreprise modélise le coût de production de $x$ tonnes par $C(x)$ en euros. On sait que $C(20) = 1\,400$ et $C''(20) = {{a}}$. À l''aide de la tangente en $20$, estimer le coût de production de $21$ tonnes en euros.'
+answer: '{{1400 + a}}'
+explanation: 'La tangente a pour équation $y = {{a}}(x - 20) + 1\,400$. Pour $x = 21$ : $y = {{a}} + 1\,400 = {{1400 + a}}$ €.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Soient $A(1;2)$ et $B(1;-6)$ dans un repère orthonormé. Calculer $AB$.
-answer: '8'
-explanation: 'On a $\overrightarrow{AB}(0;-8)$. Donc $AB = \sqrt{0^2 + (-8)^2} = 8$.'
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(2, 9)'
+text: 'Soient $A(1;{{a}})$ et $B(1;-{{b}})$ dans un repère orthonormé. Calculer $AB$.'
+answer: '{{a + b}}'
+explanation: 'On a $\overrightarrow{AB}(0;-{{a + b}})$. Donc $AB = \sqrt{0^2 + (-{{a + b}})^2} = {{a + b}}$.'

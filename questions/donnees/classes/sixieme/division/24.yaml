@@ -1,6 +1,10 @@
 category: quick
 type: input
-text: Donner l'écriture décimale du quotient $350\div 1\,000$.
+variables:
+  a: 'randint(11, 99)'
+conditions:
+  - 'a % 10 != 0'
+text: 'Donner l''écriture décimale du quotient ${{10 * a}}\div 1\,000$.'
 decimalOnly: true
-answer: 0,35
-explanation: 'Diviser par $1\,000$ revient à décaler la virgule de trois rangs vers la gauche : $350 \div 1\,000 = 0{,}350 = 0{,}35$.'
+answer: '{{a / 100}}'
+explanation: 'Diviser par $1\,000$ revient à décaler la virgule de trois rangs vers la gauche : ${{10 * a}} \div 1\,000 = {{a / 100}}0 = {{a / 100}}$.'

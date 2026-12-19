@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Les trois notes d'un élève ont pour coefficients respectifs $1$, $2$ et $3$. Par quel nombre faut-il diviser la somme pondérée ?
-answer: '6'
-explanation: 'On divise la somme pondérée par la somme des coefficients : $1 + 2 + 3 = 6$.'
+variables:
+  a: 'randint(2, 4)'
+  b: 'randint(3, 6)'
+text: 'Les trois notes d''un élève ont pour coefficients respectifs $1$, ${{a}}$ et ${{b}}$. Par quel nombre faut-il diviser la somme pondérée ?'
+answer: '{{1 + a + b}}'
+explanation: 'On divise la somme pondérée par la somme des coefficients : $1 + {{a}} + {{b}} = {{1 + a + b}}$.'

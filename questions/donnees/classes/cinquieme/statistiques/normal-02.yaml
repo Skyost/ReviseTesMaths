@@ -1,12 +1,14 @@
 category: normal
 type: input
+variables:
+  a: 'randint(10, 14)'
 text: |-
   Voici les résultats d'une interrogation.
 
-  | Note | 8 | 12 | 16 |
+  | Note | 8 | {{a}} | 16 |
   | :---: | :---: | :---: | :---: |
   | Effectif | 2 | 5 | 3 |
 
   Calculer la moyenne de la classe.
-answer: 12,4
-explanation: 'La somme des notes vaut $2 \times 8 + 5 \times 12 + 3 \times 16 = 16 + 60 + 48 = 124$, et l''effectif total vaut $2 + 5 + 3 = 10$. La moyenne vaut donc $124 \div 10 = 12{,}4$.'
+answer: '{{(64 + 5 * a) / 10}}'
+explanation: 'La somme des notes vaut $2 \times 8 + 5 \times {{a}} + 3 \times 16 = 16 + {{5 * a}} + 48 = {{64 + 5 * a}}$, et l''effectif total vaut $2 + 5 + 3 = 10$. La moyenne vaut donc ${{64 + 5 * a}} \div 10 = {{(64 + 5 * a) / 10}}$.'

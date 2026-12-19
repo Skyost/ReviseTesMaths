@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un triangle rectangle a pour côtés de l'angle droit $3$ cm et $8$ cm. On construit son symétrique par rapport à l'un de ces côtés. Calculer l'aire de la figure obtenue en réunissant les deux triangles, en cm².
-answer: '24'
-explanation: 'Le triangle a pour aire $\frac{3 \times 8}{2} = 12$ cm², et son symétrique a la même aire. La figure obtenue a donc une aire de $12 + 12 = 24$ cm².'
+variables:
+  a: 'randint(3, 11)'
+  b: 'randint(3, 6)'
+text: 'Un triangle rectangle a pour côtés de l''angle droit ${{a}}$ cm et ${{2 * b}}$ cm. On construit son symétrique par rapport à l''un de ces côtés. Calculer l''aire de la figure obtenue en réunissant les deux triangles, en cm².'
+answer: '{{2 * a * b}}'
+explanation: 'Le triangle a pour aire $\frac{ {{a}} \times {{2 * b}} }{2} = {{a * b}}$ cm², et son symétrique a la même aire. La figure obtenue a donc une aire de ${{a * b}} + {{a * b}} = {{2 * a * b}}$ cm².'

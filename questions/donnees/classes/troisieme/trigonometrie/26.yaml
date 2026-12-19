@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Dans un triangle rectangle, l'hypoténuse mesure $14$ cm. Quelle est la longueur en cm du côté opposé à un angle de $30^\circ$ ?
-answer: '7'
-explanation: 'Le sinus vaut $\frac{\text{opposé}}{\text{hypoténuse}}$ : le côté opposé mesure donc $14 \times \sin(30^\circ) = 14 \times 0{,}5 = 7$ cm.'
+variables:
+  a: 'randint(3, 15)'
+text: 'Dans un triangle rectangle, l''hypoténuse mesure ${{2 * a}}$ cm. Quelle est la longueur en cm du côté opposé à un angle de $30^\circ$ ?'
+answer: '{{a}}'
+explanation: 'Le sinus vaut $\frac{\text{opposé}}{\text{hypoténuse}}$ : le côté opposé mesure donc ${{2 * a}} \times \sin(30^\circ) = {{2 * a}} \times 0{,}5 = {{a}}$ cm.'

@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Donner la médiane de la série $8;2;7$.
-answer: '7'
-explanation: 'On ordonne la série : $2;7;8$. La valeur du milieu est $7$ : c''est la médiane.'
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(1, 5)'
+  c: 'randint(1, 4)'
+text: 'Donner la médiane de la série ${{a + b + c}};{{a}};{{a + b}}$.'
+answer: '{{a + b}}'
+explanation: 'On ordonne la série : ${{a}};{{a + b}};{{a + b + c}}$. La valeur du milieu est ${{a + b}}$ : c''est la médiane.'

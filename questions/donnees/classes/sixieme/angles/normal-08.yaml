@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une horloge indique $4$ h exactement. Quelle est, en degrés, la mesure du plus petit angle formé par les deux aiguilles ?
-answer: '120'
-explanation: 'Le cadran est partagé en $12$ intervalles égaux de $360^\circ \div 12 = 30^\circ$. À $4$ h, il y a quatre intervalles entre les aiguilles : l''angle mesure donc $4 \times 30^\circ = 120^\circ$.'
+variables:
+  a: 'randint(2, 5)'
+text: 'Une horloge indique ${{a}}$ h exactement. Quelle est, en degrés, la mesure du plus petit angle formé par les deux aiguilles ?'
+answer: '{{30 * a}}'
+explanation: 'Le cadran est partagé en $12$ intervalles égaux de $360^\circ \div 12 = 30^\circ$. À ${{a}}$ h, il y a ${{a}}$ intervalles entre les aiguilles : l''angle mesure donc ${{a}} \times 30^\circ = {{30 * a}}^\circ$.'

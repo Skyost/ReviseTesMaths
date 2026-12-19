@@ -1,10 +1,12 @@
 category: normal
 type: input
+variables:
+  a: 'randint(10, 14)'
 text: |-
   Déterminer la médiane de cette série.
 
-  | Note | 7 | 9 | 12 | 15 |
+  | Note | 7 | 9 | {{a}} | 15 |
   | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 4 | 5 | 8 | 4 |
-answer: '12'
-explanation: 'L''effectif total vaut $4 + 5 + 8 + 4 = 21$ : la médiane est la $11^\text{e}$ valeur. Or, les $9$ premières valeurs valent $7$ ou $9$, et les valeurs de rangs $10$ à $17$ valent $12$. La médiane vaut donc $12$.'
+answer: '{{a}}'
+explanation: 'L''effectif total vaut $4 + 5 + 8 + 4 = 21$ : la médiane est la $11^\text{e}$ valeur. Or, les $9$ premières valeurs valent $7$ ou $9$, et les valeurs de rangs $10$ à $17$ valent ${{a}}$. La médiane vaut donc ${{a}}$.'

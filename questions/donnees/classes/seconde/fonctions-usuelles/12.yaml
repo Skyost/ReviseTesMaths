@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est l'antécédent de $-27$ par la fonction cube ?
-answer: '-3'
-explanation: 'On a $(-3)^3 = -27$, et la fonction cube est strictement croissante : l''antécédent de $-27$ est donc $-3$.'
+variables:
+  a: 'randint(2, 9)'
+text: 'Quel est l''antécédent de $-{{a * a * a}}$ par la fonction cube ?'
+answer: '-{{a}}'
+explanation: 'On a $(-{{a}})^3 = -{{a * a * a}}$, et la fonction cube est strictement croissante : l''antécédent de $-{{a * a * a}}$ est donc $-{{a}}$.'

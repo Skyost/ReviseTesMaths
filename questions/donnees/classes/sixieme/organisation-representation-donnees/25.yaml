@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Donner l'ordonnée du point $B(8;2)$.
-answer: '2'
-explanation: 'L''ordonnée est la seconde des deux coordonnées. L''ordonnée de $B(8;2)$ est donc $2$ (et son abscisse est $8$).'
+variables:
+  a: 'randint(1, 10)'
+  b: 'randint(1, 9)'
+conditions:
+  - 'a != b'
+text: 'Donner l''ordonnée du point $B({{a}};{{b}})$.'
+answer: '{{b}}'
+explanation: 'L''ordonnée est la seconde des deux coordonnées. L''ordonnée de $B({{a}};{{b}})$ est donc ${{b}}$ (et son abscisse est ${{a}}$).'

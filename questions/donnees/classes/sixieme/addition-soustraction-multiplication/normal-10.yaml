@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un rouleau contient $12$ m de ruban. On découpe $5$ morceaux de $0{,}75$ m et $3$ morceaux de $1{,}20$ m. Quelle longueur de ruban reste-t-il, en m ?
-answer: 4,65
-explanation: 'La longueur utilisée vaut $5 \times 0{,}75 + 3 \times 1{,}20 = 3{,}75 + 3{,}60 = 7{,}35$ m. Il reste donc $12 - 7{,}35 = 4{,}65$ m de ruban.'
+variables:
+  a: 'randint(9, 17)'
+  b: 'randint(2, 6)'
+text: 'Un rouleau contient ${{a}}$ m de ruban. On découpe ${{b}}$ morceaux de $0{,}75$ m et $3$ morceaux de $1{,}20$ m. Quelle longueur de ruban reste-t-il, en m ?'
+answer: '{{a - 0.75 * b - 3.6}}'
+explanation: 'La longueur utilisée vaut ${{b}} \times 0{,}75 + 3 \times 1{,}20 = {{0.75 * b}} + 3{,}60 = {{0.75 * b + 3.6}}$ m. Il reste donc ${{a}} - {{0.75 * b + 3.6}} = {{a - 0.75 * b - 3.6}}$ m de ruban.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Combien le nombre $45\,602$ possède-t-il de centaines ?
-answer: '456'
-explanation: 'On a $45\,602 = 456 \times 100 + 2$. Le nombre possède donc $456$ centaines.'
+variables:
+  a: 'randint(100, 999)'
+  b: 'randint(1, 9)'
+text: 'Combien le nombre ${{100 * a + b}}$ possède-t-il de centaines ?'
+answer: '{{a}}'
+explanation: 'On a ${{100 * a + b}} = {{a}} \times 100 + {{b}}$. Le nombre possède donc ${{a}}$ centaines.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Par la symétrie de centre $O$, les points $A$, $B$ et $C$ ont pour images respectives $M$, $N$ et $P$. On a $\widehat{BAC} = 35^\circ$ et $\widehat{ABC} = 65^\circ$. Calculer la mesure de $\widehat{MPN}$ en degrés.
-answer: '80'
-explanation: 'On a $\widehat{ACB} = 180^\circ - 35^\circ - 65^\circ = 80^\circ$. La symétrie centrale conserve les angles, donc $\widehat{MPN} = \widehat{ACB} = 80^\circ$.'
+variables:
+  a: 'randint(24, 53)'
+  b: 'randint(44, 77)'
+text: 'Par la symétrie de centre $O$, les points $A$, $B$ et $C$ ont pour images respectives $M$, $N$ et $P$. On a $\widehat{BAC} = {{a}}^\circ$ et $\widehat{ABC} = {{b}}^\circ$. Calculer la mesure de $\widehat{MPN}$ en degrés.'
+answer: '{{180 - a - b}}'
+explanation: 'On a $\widehat{ACB} = 180^\circ - {{a}}^\circ - {{b}}^\circ = {{180 - a - b}}^\circ$. La symétrie centrale conserve les angles, donc $\widehat{MPN} = \widehat{ACB} = {{180 - a - b}}^\circ$.'

@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Donner la partie entière de $6{,}048$.
-answer: '6'
-explanation: 'On a $6{,}048 = 6 + 0{,}048$. La partie entière de $6{,}048$ est donc $6$.'
+variables:
+  a: 'randint(2, 49)'
+  b: 'randint(1, 9)'
+  c: 'randint(1, 9)'
+text: 'Donner la partie entière de ${{a + b / 100 + c / 1000}}$.'
+answer: '{{a}}'
+explanation: 'On a ${{a + b / 100 + c / 1000}} = {{a}} + {{b / 100 + c / 1000}}$. La partie entière de ${{a + b / 100 + c / 1000}}$ est donc ${{a}}$.'

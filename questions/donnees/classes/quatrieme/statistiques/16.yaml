@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une série comporte $25$ valeurs rangées dans l'ordre croissant. Quel est le rang de la médiane ?
-answer: '13'
-explanation: 'On a $25 = 12 + 1 + 12$ : il y a $12$ valeurs avant la médiane et $12$ après. La médiane est donc au rang $13$.'
+variables:
+  a: 'randint(6, 32)'
+text: 'Une série comporte ${{2 * a + 1}}$ valeurs rangées dans l''ordre croissant. Quel est le rang de la médiane ?'
+answer: '{{a + 1}}'
+explanation: 'On a ${{2 * a + 1}} = {{a}} + 1 + {{a}}$ : il y a ${{a}}$ valeurs avant la médiane et ${{a}}$ après. La médiane est donc au rang ${{a + 1}}$.'

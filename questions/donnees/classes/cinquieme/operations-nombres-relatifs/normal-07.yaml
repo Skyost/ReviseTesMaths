@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Sur une droite graduée, $A$ a pour abscisse $-4{,}5$ et $B$ a pour abscisse $3{,}2$. On place $C$ deux unités à droite de $B$. Calculer la distance $AC$ en unités.
-answer: 9,7
-explanation: 'L''abscisse de $C$ vaut $3{,}2 + 2 = 5{,}2$. Alors $AC = 5{,}2 - (-4{,}5) = 5{,}2 + 4{,}5 = 9{,}7$ unités.'
+variables:
+  a: 'randint(1, 8) + randint(1, 9) / 10'
+  b: 'randint(1, 8) + randint(1, 9) / 10'
+text: 'Sur une droite graduée, $A$ a pour abscisse $-{{a}}$ et $B$ a pour abscisse ${{b}}$. On place $C$ deux unités à droite de $B$. Calculer la distance $AC$ en unités.'
+answer: '{{a + b + 2}}'
+explanation: 'L''abscisse de $C$ vaut ${{b}} + 2 = {{b + 2}}$. Alors $AC = {{b + 2}} - (-{{a}}) = {{b + 2}} + {{a}} = {{a + b + 2}}$ unités.'

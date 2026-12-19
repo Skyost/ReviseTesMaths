@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Les points $B$, $C$ et $D$ sont alignés dans cet ordre. On a $\widehat{ACD} = 125^\circ$ et $\widehat{ABC} = 41^\circ$. Calculer la mesure de $\widehat{BAC}$ en degrés.
-answer: '84'
-explanation: 'Les points $B$, $C$ et $D$ sont alignés, donc $\widehat{ACB}$ et $\widehat{ACD}$ sont supplémentaires : $\widehat{ACB} = 180^\circ - 125^\circ = 55^\circ$. Alors $\widehat{BAC} = 180^\circ - 55^\circ - 41^\circ = 84^\circ$.'
+variables:
+  a: 'randint(101, 143)'
+  b: 'randint(29, 69)'
+text: 'Les points $B$, $C$ et $D$ sont alignés dans cet ordre. On a $\widehat{ACD} = {{a}}^\circ$ et $\widehat{ABC} = {{b}}^\circ$. Calculer la mesure de $\widehat{BAC}$ en degrés.'
+answer: '{{a - b}}'
+explanation: 'Les points $B$, $C$ et $D$ sont alignés, donc $\widehat{ACB}$ et $\widehat{ACD}$ sont supplémentaires : $\widehat{ACB} = 180^\circ - {{a}}^\circ = {{180 - a}}^\circ$. Alors $\widehat{BAC} = 180^\circ - {{180 - a}}^\circ - {{b}}^\circ = {{a - b}}^\circ$.'

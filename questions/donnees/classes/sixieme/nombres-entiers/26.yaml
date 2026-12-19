@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Calculer $7\,000+300+4$.
-answer: '7304'
-explanation: 'On a $7$ milliers, $3$ centaines, $0$ dizaine et $4$ unités. Donc $7\,000 + 300 + 4 = 7\,304$.'
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+  c: 'randint(2, 9)'
+text: 'Calculer ${{a * 1000}}+{{b * 100}}+{{c}}$.'
+answer: '{{a * 1000 + b * 100 + c}}'
+explanation: 'On a ${{a}}$ milliers, ${{b}}$ centaines, $0$ dizaine et ${{c}}$ unités. Donc ${{a * 1000}} + {{b * 100}} + {{c}} = {{a * 1000 + b * 100 + c}}$.'

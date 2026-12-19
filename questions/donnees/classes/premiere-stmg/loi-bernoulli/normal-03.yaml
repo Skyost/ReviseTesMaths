@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une joueuse de basket réussit un lancer franc avec une probabilité de $0{,}8$. Elle effectue trois lancers indépendants. Calculer la probabilité qu'elle en réussisse au moins un.
-answer: 0,992
-explanation: 'L''événement contraire est « elle rate ses trois lancers », de probabilité $0{,}2^3 = 0{,}008$. La probabilité vaut donc $1 - 0{,}008 = 0{,}992$.'
+variables:
+  a: 'randint(2, 9) / 10'
+text: 'Une joueuse de basket réussit un lancer franc avec une probabilité de ${{a}}$. Elle effectue trois lancers indépendants. Calculer la probabilité qu''elle en réussisse au moins un.'
+answer: '{{1 - (1 - a) ^ 3}}'
+explanation: 'L''événement contraire est « elle rate ses trois lancers », de probabilité ${{1 - a}}^3 = {{(1 - a) ^ 3}}$. La probabilité vaut donc $1 - {{(1 - a) ^ 3}} = {{1 - (1 - a) ^ 3}}$.'

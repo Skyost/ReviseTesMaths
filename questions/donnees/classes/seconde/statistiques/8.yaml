@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une série a pour moyenne $12$. Quelle est la moyenne des valeurs obtenues en les multipliant toutes par $-2$ ?
-answer: '-24'
-explanation: 'D''après la linéarité de la moyenne, la nouvelle moyenne vaut $-2 \times 12 = -24$.'
+variables:
+  a: 'randint(5, 26)'
+text: 'Une série a pour moyenne ${{a}}$. Quelle est la moyenne des valeurs obtenues en les multipliant toutes par $-2$ ?'
+answer: '-{{2 * a}}'
+explanation: 'D''après la linéarité de la moyenne, la nouvelle moyenne vaut $-2 \times {{a}} = -{{2 * a}}$.'

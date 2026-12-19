@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un bateau quitte le port à $23$ h $48$ et revient le lendemain à $1$ h $17$. Combien de minutes a duré la sortie ?
-answer: '89'
-explanation: 'De $23$ h $48$ à minuit, il s''écoule $12$ min ; de minuit à $1$ h $17$, il s''écoule $60 + 17 = 77$ min. La sortie a donc duré $12 + 77 = 89$ min.'
+variables:
+  a: 'randint(32, 57)'
+  b: 'randint(10, 35)'
+text: 'Un bateau quitte le port à $23$ h ${{a}}$ et revient le lendemain à $1$ h ${{b}}$. Combien de minutes a duré la sortie ?'
+answer: '{{120 - a + b}}'
+explanation: 'De $23$ h ${{a}}$ à minuit, il s''écoule ${{60 - a}}$ min ; de minuit à $1$ h ${{b}}$, il s''écoule $60 + {{b}} = {{60 + b}}$ min. La sortie a donc duré ${{60 - a}} + {{60 + b}} = {{120 - a + b}}$ min.'

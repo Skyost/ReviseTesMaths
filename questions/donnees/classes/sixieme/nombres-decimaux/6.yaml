@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Combien de dixièmes y a-t-il dans $5$ unités ?
-answer: '50'
-explanation: 'Une unité contient $10$ dixièmes. Dans $5$ unités, il y a donc $5 \times 10 = 50$ dixièmes.'
+variables:
+  a: 'randint(2, 19)'
+text: 'Combien de dixièmes y a-t-il dans ${{a}}$ unités ?'
+answer: '{{10 * a}}'
+explanation: 'Une unité contient $10$ dixièmes. Dans ${{a}}$ unités, il y a donc ${{a}} \times 10 = {{10 * a}}$ dixièmes.'

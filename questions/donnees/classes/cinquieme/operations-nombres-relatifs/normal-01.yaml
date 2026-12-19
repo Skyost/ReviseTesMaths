@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: Calculer $A = (-12)+(+7)-(-5)+(-9)$.
-answer: '-9'
-explanation: 'On transforme la soustraction en addition, puis on regroupe : $A = -12 + 7 + 5 - 9 = -12 + 12 - 9 = -9$.'
+variables:
+  a: 'randint(4, 12)'
+  b: 'randint(3, 9)'
+  c: 'randint(2, 14)'
+text: 'Calculer $A = (-{{a + b}})+(+{{a}})-(-{{b}})+(-{{c}})$.'
+answer: '-{{c}}'
+explanation: 'On transforme la soustraction en addition, puis on regroupe : $A = -{{a + b}} + {{a}} + {{b}} - {{c}} = -{{a + b}} + {{a + b}} - {{c}} = -{{c}}$.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Combien de rotations successives de même centre et d'angle $45^\circ$ dans le même sens faut-il effectuer pour faire un tour complet ?
-answer: '8'
-explanation: 'On cherche combien de fois $45^\circ$ est contenu dans $360^\circ$ : $360 \div 45 = 8$ rotations.'
+variables:
+  a: 'choice([30, 36, 40, 45, 60, 72, 90])'
+text: 'Combien de rotations successives de même centre et d''angle ${{a}}^\circ$ dans le même sens faut-il effectuer pour faire un tour complet ?'
+answer: '{{360 / a}}'
+explanation: 'On cherche combien de fois ${{a}}^\circ$ est contenu dans $360^\circ$ : $360 \div {{a}} = {{360 / a}}$ rotations.'

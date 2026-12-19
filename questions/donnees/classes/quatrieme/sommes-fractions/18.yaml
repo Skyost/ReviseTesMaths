@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $-\frac{3}{8}+\frac{3}{8}$.
+variables:
+  a: 'randint(1, 7)'
+  b: 'randint(8, 13)'
+text: 'Calculer $-\frac{ {{a}} }{ {{b}} }+\frac{ {{a}} }{ {{b}} }$.'
 answer: '0'
-explanation: 'Les deux termes sont opposés : leur somme est nulle. Donc $-\frac{3}{8} + \frac{3}{8} = 0$.'
+explanation: 'Les deux termes sont opposés : leur somme est nulle. Donc $-\frac{ {{a}} }{ {{b}} } + \frac{ {{a}} }{ {{b}} } = 0$.'

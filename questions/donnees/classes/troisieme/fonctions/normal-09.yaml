@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un rectangle a pour périmètre $30$ cm. On note $x$ la longueur d'un de ses côtés en cm et $A(x)$ son aire en cm². Calculer $A(6)$.
-answer: '54'
-explanation: 'Le demi-périmètre vaut $15$ cm : l''autre côté mesure donc $15 - x$ cm. Alors : $A(x) = x(15 - x)$, et $A(6) = 6 \times 9 = 54$ cm².'
+variables:
+  a: 'randint(13, 25)'
+  b: 'randint(3, 11)'
+text: 'Un rectangle a pour périmètre ${{2 * a}}$ cm. On note $x$ la longueur d''un de ses côtés en cm et $A(x)$ son aire en cm². Calculer $A({{b}})$.'
+answer: '{{b * (a - b)}}'
+explanation: 'Le demi-périmètre vaut ${{a}}$ cm : l''autre côté mesure donc ${{a}} - x$ cm. Alors : $A(x) = x({{a}} - x)$, et $A({{b}}) = {{b}} \times {{a - b}} = {{b * (a - b)}}$ cm².'

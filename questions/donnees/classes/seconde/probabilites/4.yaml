@@ -1,12 +1,15 @@
 category: quick
 type: input
+variables:
+  a: 'randint(11, 44) / 100'
+  b: 'randint(16, 49) / 100'
 text: |-
   Une loi de probabilité est donnée par ce tableau.
 
   | Issue | A | B | C |
   | :---: | :---: | :---: | :---: |
-  | Probabilité | 0,28 | 0,5 | ? |
+  | Probabilité | {{a}} | {{b}} | ? |
 
   Déterminer la probabilité manquante.
-answer: 0,22
-explanation: 'La somme des probabilités vaut $1$ : la probabilité manquante vaut donc $1 - 0{,}28 - 0{,}5 = 0{,}22$.'
+answer: '{{1 - a - b}}'
+explanation: 'La somme des probabilités vaut $1$ : la probabilité manquante vaut donc $1 - {{a}} - {{b}} = {{1 - a - b}}$.'

@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Quel est le plus petit entier naturel non nul par lequel multiplier $180$ pour obtenir le carré d'un entier ?
-answer: '5'
-explanation: 'On a $180 = 2^2 \times 3^2 \times 5$. Dans un carré, tous les exposants sont pairs : il faut donc multiplier par $5$. On obtient $900 = 30^2$.'
+variables:
+  a: 'choice([5, 7, 11, 13])'
+text: 'Quel est le plus petit entier naturel non nul par lequel multiplier ${{36 * a}}$ pour obtenir le carré d''un entier ?'
+answer: '{{a}}'
+explanation: 'On a ${{36 * a}} = 2^2 \times 3^2 \times {{a}}$. Dans un carré, tous les exposants sont pairs : il faut donc multiplier par ${{a}}$. On obtient ${{36 * a * a}} = {{6 * a}}^2$.'

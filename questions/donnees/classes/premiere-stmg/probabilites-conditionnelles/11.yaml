@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: On a $P(B) = 0{,}5$ et $P(A\cap B) = 0{,}2$. Donner $P_B(A)$.
-answer: 0,4
-explanation: On sait que $B$ est réalisé. On a donc $P_B(A) = \frac{P(A\cap B)}{P(B)} = \frac{0{,}2}{0{,}5} = 0{,}4$.
+variables:
+  a: 'randint(2, 9) / 10'
+  b: 'randint(1, 9) / 10'
+text: 'On a $P(B) = {{a}}$ et $P(A\cap B) = {{a * b}}$. Donner $P_B(A)$.'
+answer: '{{b}}'
+explanation: 'On sait que $B$ est réalisé. On a donc $P_B(A) = \frac{P(A\cap B)}{P(B)} = \frac{ {{a * b}} }{ {{a}} } = {{b}}$.'

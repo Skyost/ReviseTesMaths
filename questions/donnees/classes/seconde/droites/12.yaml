@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Donner l'ordonnée à l'origine de la droite d'équation $y = 4x-9$.
-answer: '-9'
-explanation: 'Dans l''équation réduite $y = mx + p$, l''ordonnée à l''origine est $p$. Ici, $p = -9$.'
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 16)'
+text: 'Donner l''ordonnée à l''origine de la droite d''équation $y = {{a}}x-{{b}}$.'
+answer: '-{{b}}'
+explanation: 'Dans l''équation réduite $y = mx + p$, l''ordonnée à l''origine est $p$. Ici, $p = -{{b}}$.'

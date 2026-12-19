@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un sac contient $5$ jetons rouges et des jetons bleus. La probabilité de tirer au hasard un jeton rouge vaut $\frac{1}{4}$. Combien de jetons bleus contient ce sac ?
-answer: '15'
-explanation: 'Les $5$ jetons rouges représentent un quart des jetons : le sac contient donc $4 \times 5 = 20$ jetons, dont $20 - 5 = 15$ bleus.'
+variables:
+  a: 'randint(3, 16)'
+text: 'Un sac contient ${{a}}$ jetons rouges et des jetons bleus. La probabilité de tirer au hasard un jeton rouge vaut $\frac{1}{4}$. Combien de jetons bleus contient ce sac ?'
+answer: '{{3 * a}}'
+explanation: 'Les ${{a}}$ jetons rouges représentent un quart des jetons : le sac contient donc $4 \times {{a}} = {{4 * a}}$ jetons, dont ${{4 * a}} - {{a}} = {{3 * a}}$ bleus.'

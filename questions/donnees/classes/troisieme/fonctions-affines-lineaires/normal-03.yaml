@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une droite passe par les points $A(-2;5)$ et $B(4;-7)$. Donner le coefficient directeur de la fonction affine qu'elle représente.
-answer: '-2'
-explanation: 'Lorsque l''abscisse augmente de $4 - (-2) = 6$, l''ordonnée varie de $-7 - 5 = -12$. Le coefficient directeur vaut donc $\frac{-12}{6} = -2$.'
+variables:
+  a: 'randint(2, 6)'
+text: 'Une droite passe par les points $A(-2;5)$ et $B(4;-{{6 * a - 5}})$. Donner le coefficient directeur de la fonction affine qu''elle représente.'
+answer: '-{{a}}'
+explanation: 'Lorsque l''abscisse augmente de $4 - (-2) = 6$, l''ordonnée varie de $-{{6 * a - 5}} - 5 = -{{6 * a}}$. Le coefficient directeur vaut donc $\frac{-{{6 * a}} }{6} = -{{a}}$.'

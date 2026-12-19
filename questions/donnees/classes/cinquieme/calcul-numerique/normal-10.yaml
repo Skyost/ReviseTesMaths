@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Calculer $D = 4{,}5\times (12-2^2)\div 3$.
-answer: '12'
-explanation: 'On calcule d''abord la puissance, puis la parenthèse : $2^2 = 4$ et $12 - 4 = 8$. Alors $D = 4{,}5 \times 8 \div 3 = 36 \div 3 = 12$.'
+variables:
+  a: 'randint(5, 12)'
+text: 'Calculer $D = 4{,}5\times ({{a + 4}}-2^2)\div 3$.'
+answer: '{{1.5 * a}}'
+explanation: 'On calcule d''abord la puissance, puis la parenthèse : $2^2 = 4$ et ${{a + 4}} - 4 = {{a}}$. Alors $D = 4{,}5 \times {{a}} \div 3 = {{4.5 * a}} \div 3 = {{1.5 * a}}$.'

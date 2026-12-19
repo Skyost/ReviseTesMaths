@@ -1,12 +1,14 @@
 category: normal
 type: input
+variables:
+  a: 'randint(3, 9)'
 text: |-
   On a relevé le nombre d'absences par élève dans une classe.
 
   | Absences | 0 | 1 | 2 | 3 |
   | :---: | :---: | :---: | :---: | :---: |
-  | Effectif | 8 | 7 | 4 | 1 |
+  | Effectif | {{15 - a}} | {{a}} | 4 | 1 |
 
   Déterminer le nombre moyen d'absences par élève.
-answer: 0,9
-explanation: 'L''effectif total vaut $8 + 7 + 4 + 1 = 20$ élèves, et le nombre d''absences $0 \times 8 + 1 \times 7 + 2 \times 4 + 3 \times 1 = 18$. La moyenne vaut donc $18 \div 20 = 0{,}9$ absence par élève.'
+answer: '{{(a + 11) / 20}}'
+explanation: 'L''effectif total vaut ${{15 - a}} + {{a}} + 4 + 1 = 20$ élèves, et le nombre d''absences $0 \times {{15 - a}} + 1 \times {{a}} + 2 \times 4 + 3 \times 1 = {{a + 11}}$. La moyenne vaut donc ${{a + 11}} \div 20 = {{(a + 11) / 20}}$ absence par élève.'

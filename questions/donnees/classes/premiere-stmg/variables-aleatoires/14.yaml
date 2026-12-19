@@ -1,12 +1,15 @@
 category: quick
 type: input
+variables:
+  a: 'randint(1, 4) / 10'
+  b: 'randint(2, 4) / 10'
 text: |-
   On donne la loi de $X$.
 
   | $x_i$ | $0$ | $1$ | $2$ |
   | :---: | :---: | :---: | :---: |
-  | $\mathord{P(X = x_i)}$ | 0,2 | 0,5 | 0,3 |
+  | $\mathord{P(X = x_i)}$ | {{a}} | {{b}} | {{1 - a - b}} |
 
   Calculer $P(X\le 1)$.
-answer: 0,7
-explanation: 'On a $P(X \leq 1) = P(X = 0) + P(X = 1) = 0{,}2 + 0{,}5 = 0{,}7$.'
+answer: '{{a + b}}'
+explanation: 'On a $P(X \leq 1) = P(X = 0) + P(X = 1) = {{a}} + {{b}} = {{a + b}}$.'

@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une table rectangulaire mesure $120$ cm sur $80$ cm. Une nappe dépasse de $10$ cm de chaque côté. Donner l'aire de la nappe en m².
-answer: 1,4
-explanation: 'La nappe dépasse de $10$ cm de chaque côté : on ajoute donc $20$ cm à chaque dimension. Elle mesure $140$ cm sur $100$ cm, soit $1{,}4$ m sur $1$ m. Son aire vaut donc $1{,}4 \times 1 = 1{,}4$ m².'
+variables:
+  a: 'randint(11, 17)'
+text: 'Une table rectangulaire mesure ${{10 * a}}$ cm sur $80$ cm. Une nappe dépasse de $10$ cm de chaque côté. Donner l''aire de la nappe en m².'
+answer: '{{(a + 2) / 10}}'
+explanation: 'La nappe dépasse de $10$ cm de chaque côté : on ajoute donc $20$ cm à chaque dimension. Elle mesure ${{10 * a + 20}}$ cm sur $100$ cm, soit ${{(a + 2) / 10}}$ m sur $1$ m. Son aire vaut donc ${{(a + 2) / 10}} \times 1 = {{(a + 2) / 10}}$ m².'

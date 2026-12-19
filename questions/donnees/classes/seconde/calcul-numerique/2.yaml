@@ -1,5 +1,8 @@
 category: quick
 type: expression
-text: 'Simplifier la fraction $\frac{84}{126}$. Donner le résultat sous forme irréductible.'
-answer: '2/3'
-explanation: 'On a $84 = 2 \times 42$ et $126 = 3 \times 42$. On simplifie par $42$ : $\frac{84}{126} = \frac{2}{3}$.'
+variables:
+  a: 'randint(15, 45)'
+  b: 'randint(2, 7)'
+text: 'Simplifier la fraction $\frac{ {{b * a}} }{ {{(b + 1) * a}} }$. Donner le résultat sous forme irréductible.'
+answer: '{{b}}/{{b + 1}}'
+explanation: 'On a ${{b * a}} = {{b}} \times {{a}}$ et ${{(b + 1) * a}} = {{b + 1}} \times {{a}}$. On simplifie par ${{a}}$ : $\frac{ {{b * a}} }{ {{(b + 1) * a}} } = \frac{ {{b}} }{ {{b + 1}} }$.'

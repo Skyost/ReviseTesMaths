@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On considère un réel $x$ vérifiant $-3\le x\le -1$. Déterminer le minimum de $x^3+2$ sur cet intervalle.
-answer: '-25'
-explanation: 'La fonction cube est strictement croissante : $(-3)^3 \leq x^3$, donc $x^3 + 2 \geq -27 + 2 = -25$. Le minimum vaut donc $-25$.'
+variables:
+  a: 'randint(2, 6)'
+text: 'On considère un réel $x$ vérifiant $-{{a}}\le x\le -1$. Déterminer le minimum de $x^3+2$ sur cet intervalle.'
+answer: '-{{a * a * a - 2}}'
+explanation: 'La fonction cube est strictement croissante : $(-{{a}})^3 \leq x^3$, donc $x^3 + 2 \geq -{{a * a * a}} + 2 = -{{a * a * a - 2}}$. Le minimum vaut donc $-{{a * a * a - 2}}$.'

@@ -1,5 +1,8 @@
 category: normal
 type: fields
-text: 'Dans un repère, on donne $A(-2;5)$ et $I(3;-1)$. Déterminer les coordonnées du symétrique $B$ de $A$ par rapport à $I$.'
-fields: '$B([[8]];[[-7]])$'
-explanation: 'Le point $I$ est le milieu de $[AB]$ : $3 = \frac{-2 + x_B}{2}$ et $-1 = \frac{5 + y_B}{2}$. Donc $x_B = 6 + 2 = 8$ et $y_B = -2 - 5 = -7$ : $B(8;-7)$.'
+variables:
+  a: 'randint(1, 7)'
+  b: 'randint(2, 8)'
+text: 'Dans un repère, on donne $A(-2;{{b}})$ et $I({{a}};-1)$. Déterminer les coordonnées du symétrique $B$ de $A$ par rapport à $I$.'
+fields: '$B([[{{2 * a + 2}}]];[[-{{2 + b}}]])$'
+explanation: 'Le point $I$ est le milieu de $[AB]$ : ${{a}} = \frac{-2 + x_B}{2}$ et $-1 = \frac{ {{b}} + y_B}{2}$. Donc $x_B = {{2 * a}} + 2 = {{2 * a + 2}}$ et $y_B = -2 - {{b}} = -{{2 + b}}$ : $B({{2 * a + 2}};-{{2 + b}})$.'

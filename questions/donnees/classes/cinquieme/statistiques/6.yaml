@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une donnée apparaît $6$ fois dans une série de $24$ valeurs. Donner sa fréquence en %.
-answer: '25'
-explanation: 'La fréquence vaut $\frac{6}{24} = \frac{1}{4} = \frac{25}{100}$, soit $25$ %.'
+variables:
+  a: 'randint(3, 15)'
+  b: 'choice([2, 4, 5, 10])'
+text: 'Une donnée apparaît ${{a}}$ fois dans une série de ${{b * a}}$ valeurs. Donner sa fréquence en %.'
+answer: '{{100 / b}}'
+explanation: 'La fréquence vaut $\frac{ {{a}} }{ {{b * a}} } = \frac{1}{ {{b}} } = \frac{ {{100 / b}} }{100}$, soit ${{100 / b}}$ %.'

@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Si $v_{n+1} = v_n+4$ et $v_7 = 25$, combien vaut $v_6$ ?
-answer: '21'
-explanation: 'On a $v_7 = v_6 + 4$. Donc $v_6 = 25 - 4 = 21$.'
+variables:
+  a: 'randint(15, 39)'
+  b: 'randint(2, 12)'
+text: 'Si $v_{n+1} = v_n+{{b}}$ et $v_7 = {{a}}$, combien vaut $v_6$ ?'
+answer: '{{a - b}}'
+explanation: 'On a $v_7 = v_6 + {{b}}$. Donc $v_6 = {{a}} - {{b}} = {{a - b}}$.'

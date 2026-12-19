@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Donner l'écriture décimale de $4{,}2\times 10^{-3}$.
+variables:
+  a: 'randint(1, 9) + randint(1, 9) / 10'
+text: 'Donner l''écriture décimale de ${{a}}\times 10^{-3}$.'
 decimalOnly: true
-answer: 0,0042
-explanation: 'Multiplier par $10^{-3}$, c''est diviser par $1\,000$ : $4{,}2 \times 10^{-3} = 0{,}0042$.'
+answer: '{{a / 1000}}'
+explanation: 'Multiplier par $10^{-3}$, c''est diviser par $1\,000$ : ${{a}} \times 10^{-3} = {{a / 1000}}$.'

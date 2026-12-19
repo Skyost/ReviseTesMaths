@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Deux surfaces sans partie commune ont pour aires $12$ cm² et $8{,}5$ cm². Donner l'aire totale en cm².
-answer: 20,5
-explanation: 'Les deux surfaces n''ont pas de partie commune : on peut additionner leurs aires. L''aire totale vaut donc $12 + 8{,}5 = 20{,}5$ cm².'
+variables:
+  a: 'randint(5, 25)'
+  b: 'randint(3, 12) + 0.5'
+text: 'Deux surfaces sans partie commune ont pour aires ${{a}}$ cm² et ${{b}}$ cm². Donner l''aire totale en cm².'
+answer: '{{a + b}}'
+explanation: 'Les deux surfaces n''ont pas de partie commune : on peut additionner leurs aires. L''aire totale vaut donc ${{a}} + {{b}} = {{a + b}}$ cm².'

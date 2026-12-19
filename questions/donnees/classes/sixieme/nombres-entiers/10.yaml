@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est l'entier qui précède $100\,000$ ?
-answer: '99999'
-explanation: 'L''entier qui précède s''obtient en retranchant une unité : $100\,000 - 1 = 99\,999$.'
+variables:
+  a: 'randint(1, 9)'
+text: 'Quel est l''entier qui précède ${{a * 100000}}$ ?'
+answer: '{{a * 100000 - 1}}'
+explanation: 'L''entier qui précède s''obtient en retranchant une unité : ${{a * 100000}} - 1 = {{a * 100000 - 1}}$.'

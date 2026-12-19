@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Donner l'arrondi au centième de $\cos(40^\circ )$.
-answer: 0,77
-explanation: 'La calculatrice donne $\cos(40^\circ) \approx 0{,}7660$. Le chiffre des millièmes est $6$ : l''arrondi au centième vaut donc $0{,}77$.'
+variables:
+  a: 'randint(17, 73)'
+  x: 'cos(a * pi / 180)'
+text: 'Donner l''arrondi au centième de $\cos({{a}}^\circ )$.'
+answer: '{{round(100 * x) / 100}}'
+explanation: 'La calculatrice donne $\cos({{a}}^\circ) \approx {{round(100000 * x) / 100000}}$. En arrondissant au centième, on obtient ${{round(100 * x) / 100}}$.'

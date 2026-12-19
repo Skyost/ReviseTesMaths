@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On considère la suite définie par $u_n = 4n+7$ pour tout entier naturel $n$. Quel est le rang du terme égal à $99$ ?
-answer: '23'
-explanation: 'On résout $4n + 7 = 99$ : $4n = 92$, donc $n = 23$.'
+variables:
+  a: 'randint(11, 52)'
+text: 'On considère la suite définie par $u_n = 4n+7$ pour tout entier naturel $n$. Quel est le rang du terme égal à ${{4 * a + 7}}$ ?'
+answer: '{{a}}'
+explanation: 'On résout $4n + 7 = {{4 * a + 7}}$ : $4n = {{4 * a}}$, donc $n = {{a}}$.'

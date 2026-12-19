@@ -1,5 +1,9 @@
 category: quick
 type: input
-text: Dans $8\,340\,715$, quel est le chiffre des dizaines de mille ?
-answer: '4'
-explanation: 'On découpe le nombre en classes : $8\,|\,340\,|\,715$. Dans la classe des milliers, on lit $340$ : le chiffre des dizaines de mille est donc $4$.'
+variables:
+  a: 'randint(1, 9)'
+  b: 'randint(100, 999)'
+  c: 'randint(100, 999)'
+text: 'Dans ${{1000000 * a + 1000 * b + c}}$, quel est le chiffre des dizaines de mille ?'
+answer: '{{floor(b / 10) % 10}}'
+explanation: 'On découpe le nombre en classes : ${{a}}\,|\,{{b}}\,|\,{{c}}$. Dans la classe des milliers, on lit ${{b}}$ : le chiffre des dizaines de mille est donc ${{floor(b / 10) % 10}}$.'

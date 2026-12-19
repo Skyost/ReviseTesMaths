@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une entreprise modélise son bénéfice en euros par $B(x) = -2x^2+120x-800$ pour $0\le x\le 50$. Pour quelle quantité $x$ le bénéfice est-il maximal ?
-answer: '30'
-explanation: 'On a $B''(x) = -4x + 120$, qui s''annule en $30$ en passant du signe $+$ au signe $-$. Le bénéfice est donc maximal pour $x = 30$.'
+variables:
+  a: 'randint(22, 45)'
+text: 'Une entreprise modélise son bénéfice en euros par $B(x) = -2x^2+{{4 * a}}x-800$ pour $0\le x\le 50$. Pour quelle quantité $x$ le bénéfice est-il maximal ?'
+answer: '{{a}}'
+explanation: 'On a $B''(x) = -4x + {{4 * a}}$, qui s''annule en ${{a}}$ en passant du signe $+$ au signe $-$. Le bénéfice est donc maximal pour $x = {{a}}$.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Soit $(u_n)$ une suite arithmétique de premier terme $u_1 = 5$ et de raison $2$. Calculer $u_6$.
-answer: '15'
-explanation: 'On ajoute $6 - 1 = 5$ fois la raison : $u_6 = u_1 + 5r = 5 + 5 \times 2 = 15$.'
+variables:
+  a: 'randint(2, 13)'
+text: 'Soit $(u_n)$ une suite arithmétique de premier terme $u_1 = 5$ et de raison ${{a}}$. Calculer $u_6$.'
+answer: '{{5 + 5 * a}}'
+explanation: 'On ajoute $6 - 1 = 5$ fois la raison : $u_6 = u_1 + 5r = 5 + 5 \times {{a}} = {{5 + 5 * a}}$.'

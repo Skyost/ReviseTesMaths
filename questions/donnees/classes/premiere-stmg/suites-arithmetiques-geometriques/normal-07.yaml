@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un véhicule acheté $24\,000$ € perd $20$ % de sa valeur chaque année. Calculer sa valeur au bout de trois ans, en euros.
-answer: '12288'
-explanation: 'La valeur est géométrique de raison $0{,}8$. Donc $u_3 = 24\,000 \times 0{,}8^3 = 12\,288$ €.'
+variables:
+  a: 'randint(14, 43)'
+text: 'Un véhicule acheté ${{a * 1000}}$ € perd $20$ % de sa valeur chaque année. Calculer sa valeur au bout de trois ans, en euros.'
+answer: '{{a * 512}}'
+explanation: 'La valeur est géométrique de raison $0{,}8$. Donc $u_3 = {{a * 1000}} \times 0{,}8^3 = {{a * 512}}$ €.'

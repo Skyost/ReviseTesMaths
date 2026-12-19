@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une entreprise modélise son bénéfice en euros par $B(x) = -5(x-10)(x-50)$ pour une production $x$ comprise entre $0$ et $60$ objets. Pour combien d'objets le bénéfice est-il maximal ?
-answer: '30'
-explanation: 'La parabole est tournée vers le bas. Son sommet a pour abscisse $\frac{10 + 50}{2} = 30$ : le bénéfice est maximal pour $30$ objets.'
+variables:
+  a: 'randint(3, 10)'
+  b: 'randint(18, 28)'
+text: 'Une entreprise modélise son bénéfice en euros par $B(x) = -5(x-{{2 * a}})(x-{{2 * b}})$ pour une production $x$ comprise entre $0$ et $60$ objets. Pour combien d''objets le bénéfice est-il maximal ?'
+answer: '{{a + b}}'
+explanation: 'La parabole est tournée vers le bas. Son sommet a pour abscisse $\frac{ {{2 * a}} + {{2 * b}} }{2} = {{a + b}}$ : le bénéfice est maximal pour ${{a + b}}$ objets.'

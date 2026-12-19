@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est le coefficient de la fonction linéaire qui modélise une diminution de $25$ % ?
-answer: 0,75
-explanation: 'Diminuer de $25$ %, c''est multiplier par $1 - \frac{25}{100} = 0{,}75$. Le coefficient vaut donc $0{,}75$.'
+variables:
+  a: 'randint(5, 75)'
+text: 'Quel est le coefficient de la fonction linéaire qui modélise une diminution de ${{a}}$ % ?'
+answer: '{{1 - a / 100}}'
+explanation: 'Diminuer de ${{a}}$ %, c''est multiplier par $1 - \frac{ {{a}} }{100} = {{1 - a / 100}}$. Le coefficient vaut donc ${{1 - a / 100}}$.'

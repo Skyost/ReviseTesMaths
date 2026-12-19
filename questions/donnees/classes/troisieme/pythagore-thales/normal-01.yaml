@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Soit $RST$ un triangle rectangle en $S$. On a $RS = 7{,}5$ cm et $RT = 12{,}5$ cm. Calculer le périmètre du triangle en cm.
-answer: '30'
-explanation: 'Le triangle $RST$ est rectangle en $S$. D''après le théorème de Pythagore : $ST^2 = RT^2 - RS^2 = 156{,}25 - 56{,}25 = 100$, donc $ST = 10$ cm. Le périmètre vaut donc $7{,}5 + 10 + 12{,}5 = 30$ cm.'
+variables:
+  a: 'randint(1, 5) + 0.5'
+text: 'Soit $RST$ un triangle rectangle en $S$. On a $RS = {{3 * a}}$ cm et $RT = {{5 * a}}$ cm. Calculer le périmètre du triangle en cm.'
+answer: '{{12 * a}}'
+explanation: 'Le triangle $RST$ est rectangle en $S$. D''après le théorème de Pythagore : $ST^2 = RT^2 - RS^2 = {{25 * a * a}} - {{9 * a * a}} = {{16 * a * a}}$, donc $ST = {{4 * a}}$ cm. Le périmètre vaut donc ${{3 * a}} + {{4 * a}} + {{5 * a}} = {{12 * a}}$ cm.'

@@ -1,10 +1,13 @@
 category: quick
 type: input
+variables:
+  a: 'randint(6, 15)'
+  b: 'randint(19, 33)'
 text: |-
   Calculer l'étendue de cette série.
 
-  | Valeur | 14 | 17 | 25 |
+  | Valeur | {{a}} | 17 | {{b}} |
   | :---: | :---: | :---: | :---: |
   | Effectif | 3 | 12 | 1 |
-answer: '11'
-explanation: 'Les valeurs extrêmes sont $14$ et $25$. L''étendue vaut donc $25 - 14 = 11$.'
+answer: '{{b - a}}'
+explanation: 'Les valeurs extrêmes sont ${{a}}$ et ${{b}}$. L''étendue vaut donc ${{b}} - {{a}} = {{b - a}}$.'

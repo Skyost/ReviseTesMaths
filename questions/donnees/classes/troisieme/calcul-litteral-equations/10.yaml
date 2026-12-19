@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Quel est le terme constant dans le développement de $(2x-3)(x+4)$ ?
-answer: '-12'
-explanation: 'Le seul produit qui ne contient pas $x$ est $(-3) \times 4 = -12$ : c''est le terme constant.'
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 8)'
+text: 'Quel est le terme constant dans le développement de $(2x-{{a}})(x+{{b}})$ ?'
+answer: '-{{a * b}}'
+explanation: 'Le seul produit qui ne contient pas $x$ est $(-{{a}}) \times {{b}} = -{{a * b}}$ : c''est le terme constant.'

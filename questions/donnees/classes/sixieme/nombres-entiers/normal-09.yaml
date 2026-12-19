@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un compteur indique $99\,890$ km. Après un premier trajet de $85$ km, combien de kilomètres reste-t-il à parcourir pour qu'il affiche $100\,000$ km ?
-answer: '25'
-explanation: 'Après le trajet, le compteur indique $99\,890 + 85 = 99\,975$ km. Il reste donc $100\,000 - 99\,975 = 25$ km à parcourir.'
+variables:
+  a: 'randint(22, 98)'
+text: 'Un compteur indique $99\,890$ km. Après un premier trajet de ${{a}}$ km, combien de kilomètres reste-t-il à parcourir pour qu''il affiche $100\,000$ km ?'
+answer: '{{110 - a}}'
+explanation: 'Après le trajet, le compteur indique $99\,890 + {{a}} = {{99890 + a}}$ km. Il reste donc $100\,000 - {{99890 + a}} = {{110 - a}}$ km à parcourir.'

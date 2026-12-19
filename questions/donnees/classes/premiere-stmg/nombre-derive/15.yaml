@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: La tangente à la courbe de $g$ au point d'abscisse $1$ est horizontale. Que vaut $g'(1)$ ?
+variables:
+  a: 'randint(2, 11)'
+text: 'La tangente à la courbe de $g$ au point d''abscisse ${{a}}$ est horizontale. Que vaut $g''({{a}})$ ?'
 answer: '0'
-explanation: 'Une droite horizontale a un coefficient directeur nul. Donc $g''(1) = 0$.'
+explanation: 'Une droite horizontale a un coefficient directeur nul. Donc $g''({{a}}) = 0$.'

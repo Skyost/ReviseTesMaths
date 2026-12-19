@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Calculer astucieusement $D = (-2{,}5)\times 13\times (-4)$.
-answer: '130'
-explanation: 'On regroupe les deux facteurs négatifs : $D = (-2{,}5) \times (-4) \times 13 = 10 \times 13 = 130$.'
+variables:
+  a: 'randint(11, 39)'
+text: 'Calculer astucieusement $D = (-2{,}5)\times {{a}}\times (-4)$.'
+answer: '{{10 * a}}'
+explanation: 'On regroupe les deux facteurs négatifs : $D = (-2{,}5) \times (-4) \times {{a}} = 10 \times {{a}} = {{10 * a}}$.'

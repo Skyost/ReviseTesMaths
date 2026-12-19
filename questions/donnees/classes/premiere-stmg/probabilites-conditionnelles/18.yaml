@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un client est choisi au hasard. Parmi les $80$ clients du matin, $32$ ont payé en espèces. Donner la probabilité qu'il ait payé en espèces sachant qu'il est venu le matin.
-answer: 0,4
-explanation: 'On se restreint aux $80$ clients du matin : la probabilité vaut $\frac{32}{80} = 0{,}4$.'
+variables:
+  a: 'randint(2, 17)'
+text: 'Un client est choisi au hasard. Parmi les $80$ clients du matin, ${{4 * a}}$ ont payé en espèces. Donner la probabilité qu''il ait payé en espèces sachant qu''il est venu le matin.'
+answer: '{{a / 20}}'
+explanation: 'On se restreint aux $80$ clients du matin : la probabilité vaut $\frac{ {{4 * a}} }{80} = {{a / 20}}$.'

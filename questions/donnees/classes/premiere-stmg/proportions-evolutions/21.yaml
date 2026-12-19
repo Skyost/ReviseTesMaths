@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un article coûte $60$ € hors taxe. On applique une taxe de $20$ % du prix hors taxe. Donner le prix toutes taxes comprises en euros.
-answer: '72'
-explanation: 'On multiplie par $1 + 0{,}2 = 1{,}2$ : $60 \times 1{,}2 = 72$ €.'
+variables:
+  a: 'randint(24, 92)'
+text: 'Un article coûte ${{a}}$ € hors taxe. On applique une taxe de $20$ % du prix hors taxe. Donner le prix toutes taxes comprises en euros.'
+answer: '{{1.2 * a}}'
+explanation: 'On multiplie par $1 + 0{,}2 = 1{,}2$ : ${{a}} \times 1{,}2 = {{1.2 * a}}$ €.'

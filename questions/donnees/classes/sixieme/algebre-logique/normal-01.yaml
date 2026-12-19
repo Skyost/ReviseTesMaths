@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Tom et Inès ont à eux deux $35$ billes. Inès en a $7$ de plus que Tom. Combien Tom a-t-il de billes ?
-answer: '14'
-explanation: 'Si on retire les $7$ billes en plus d''Inès, il reste $35 - 7 = 28$ billes, que l''on peut partager en deux parts égales : $28 \div 2 = 14$. Tom a donc $14$ billes (et Inès en a $21$).'
+variables:
+  a: 'randint(7, 25)'
+  b: 'randint(2, 13)'
+text: 'Tom et Inès ont à eux deux ${{2 * a + b}}$ billes. Inès en a ${{b}}$ de plus que Tom. Combien Tom a-t-il de billes ?'
+answer: '{{a}}'
+explanation: 'Si on retire les ${{b}}$ billes en plus d''Inès, il reste ${{2 * a + b}} - {{b}} = {{2 * a}}$ billes, que l''on peut partager en deux parts égales : ${{2 * a}} \div 2 = {{a}}$. Tom a donc ${{a}}$ billes (et Inès en a ${{a + b}}$).'

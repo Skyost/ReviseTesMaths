@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: On range $354$ cartes dans un classeur à raison de $9$ cartes par page. Combien d'emplacements resteront vides sur la dernière page utilisée ?
-answer: '6'
-explanation: 'On a $354 = 9 \times 39 + 3$ : on remplit $39$ pages, et on place $3$ cartes sur la dernière. Il restera donc $9 - 3 = 6$ emplacements vides.'
+variables:
+  a: 'randint(18, 48)'
+  b: 'randint(2, 7)'
+text: 'On range ${{9 * a + b}}$ cartes dans un classeur à raison de $9$ cartes par page. Combien d''emplacements resteront vides sur la dernière page utilisée ?'
+answer: '{{9 - b}}'
+explanation: 'On a ${{9 * a + b}} = 9 \times {{a}} + {{b}}$ : on remplit ${{a}}$ pages, et on place ${{b}}$ cartes sur la dernière. Il restera donc $9 - {{b}} = {{9 - b}}$ emplacements vides.'

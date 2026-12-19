@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Soit $f:x\mapsto -x^3+4x^2-2$. Calculer $f(1)$.
-answer: '1'
-explanation: 'On a $f(1) = -1 + 4 - 2 = 1$.'
+variables:
+  a: 'randint(4, 13)'
+text: 'Soit $f:x\mapsto -x^3+{{a}}x^2-2$. Calculer $f(1)$.'
+answer: '{{a - 3}}'
+explanation: 'On a $f(1) = -1 + {{a}} - 2 = {{a - 3}}$.'

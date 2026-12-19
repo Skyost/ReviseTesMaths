@@ -1,9 +1,13 @@
 category: quick
 type: choice
-text: Déterminer, sans la calculer, le signe de $(-7)^{42}$.
+variables:
+  a: 'randint(2, 12)'
+  n: 'randint(12, 99)'
+  pair: 'n % 2 == 0'
+text: 'Déterminer, sans la calculer, le signe de $(-{{a}})^{ {{n}} }$.'
 choices:
-  - Positif
-  - Négatif
+  - '{{pair ? "Positif" : "Négatif"}}'
+  - '{{pair ? "Négatif" : "Positif"}}'
 answers:
   - 1
-explanation: 'La base est négative et l''exposant $42$ est pair : on peut regrouper les $42$ facteurs deux par deux. Le résultat est donc positif.'
+explanation: 'La base est négative. Chaque paire de facteurs donne un produit positif. {{pair ? "Tous les facteurs se regroupent par paires." : "Il reste un facteur négatif après avoir formé les paires."}} Ici, ${{n}}$ est {{pair ? "pair" : "impair"}}. Le résultat est donc {{pair ? "positif" : "négatif"}}.'

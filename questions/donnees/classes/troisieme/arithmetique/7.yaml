@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Quel chiffre faut-il placer à la place du point pour que $5\mathord{.}2$ soit divisible par $9$ ?
-answer: '2'
-explanation: 'La somme des chiffres vaut $5 + 2 = 7$, plus le chiffre manquant. Elle doit être un multiple de $9$ compris entre $7$ et $16$ : c''est $9$. Il faut donc placer le chiffre $2$.'
+variables:
+  a: 'randint(1, 6)'
+  b: 'randint(1, 8 - a)'
+text: 'Quel chiffre faut-il placer à la place du point pour que ${{a}}\mathord{.}{{b}}$ soit divisible par $9$ ?'
+answer: '{{9 - a - b}}'
+explanation: 'La somme des chiffres connus vaut ${{a}} + {{b}} = {{a + b}}$. En ajoutant le chiffre manquant, le seul multiple de $9$ que l’on peut atteindre est $9$. Il faut donc placer le chiffre $9 - {{a + b}} = {{9 - a - b}}$.'

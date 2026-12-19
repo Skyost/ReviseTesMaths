@@ -1,5 +1,9 @@
 category: normal
 type: input
-text: Un sous-marin se trouve à une altitude de $-85$ m. Il descend de $27$ m, puis remonte de $54$ m. À quelle altitude se trouve-t-il, en m ?
-answer: '-58'
-explanation: 'On calcule $-85 - 27 + 54 = -112 + 54 = -58$. Le sous-marin se trouve donc à l''altitude $-58$ m.'
+variables:
+  a: 'randint(76, 110)'
+  b: 'randint(12, 36)'
+  c: 'randint(40, 65)'
+text: 'Un sous-marin se trouve à une altitude de $-{{a}}$ m. Il descend de ${{b}}$ m, puis remonte de ${{c}}$ m. À quelle altitude se trouve-t-il, en m ?'
+answer: '-{{a + b - c}}'
+explanation: 'On calcule $-{{a}} - {{b}} + {{c}} = -{{a + b}} + {{c}} = -{{a + b - c}}$. Le sous-marin se trouve donc à l''altitude $-{{a + b - c}}$ m.'

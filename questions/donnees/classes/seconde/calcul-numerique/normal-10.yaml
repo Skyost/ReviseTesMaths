@@ -1,5 +1,7 @@
 category: normal
 type: expression
-text: 'Un carré a pour côté $(\sqrt{7} - 2)$ cm. Donner la valeur exacte de son aire, en cm².'
-answer: '11 - 4√7'
-explanation: 'L''aire vaut $(\sqrt{7} - 2)^2$. D''après l''identité remarquable $(a - b)^2 = a^2 - 2ab + b^2$ : $7 - 4\sqrt{7} + 4 = 11 - 4\sqrt{7}$ cm².'
+variables:
+  a: 'choice([5, 6, 7, 10, 11, 13, 14, 15, 17, 19])'
+text: 'Un carré a pour côté $(\sqrt{ {{a}} } - 2)$ cm. Donner la valeur exacte de son aire, en cm².'
+answer: '{{a + 4}} - 4√{{a}}'
+explanation: 'L''aire vaut $(\sqrt{ {{a}} } - 2)^2$. D''après l''identité remarquable $(a - b)^2 = a^2 - 2ab + b^2$ : ${{a}} - 4\sqrt{ {{a}} } + 4 = {{a + 4}} - 4\sqrt{ {{a}} }$ cm².'

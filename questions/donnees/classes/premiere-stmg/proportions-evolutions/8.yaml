@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Dans une association, $\frac{3}{5}$ des adhérents sont majeurs. Quel pourcentage des adhérents sont mineurs ?
-answer: '40'
-explanation: 'Les mineurs représentent $1 - \frac{3}{5} = \frac{2}{5} = 0{,}4$ des adhérents, soit $40$ %.'
+variables:
+  a: 'randint(1, 4)'
+text: 'Dans une association, $\frac{ {{a}} }{5}$ des adhérents sont majeurs. Quel pourcentage des adhérents sont mineurs ?'
+answer: '{{20 * (5 - a)}}'
+explanation: 'Les mineurs représentent $1 - \frac{ {{a}} }{5} = \frac{ {{5 - a}} }{5} = {{(5 - a) / 5}}$ des adhérents, soit ${{20 * (5 - a)}}$ %.'

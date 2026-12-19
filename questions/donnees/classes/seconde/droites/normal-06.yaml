@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Pour quelle valeur de $m$ les droites d'équations $mx+2y = 5$ et $3x-y = 1$ sont-elles parallèles ?
-answer: '-6'
-explanation: 'Les équations réduites sont $y = -\frac{m}{2}x + \frac{5}{2}$ et $y = 3x - 1$. Les droites sont parallèles si leurs coefficients directeurs sont égaux : $-\frac{m}{2} = 3$, donc $m = -6$.'
+variables:
+  a: 'randint(2, 9)'
+text: 'Pour quelle valeur de $m$ les droites d''équations $mx+2y = 5$ et ${{a}}x-y = 1$ sont-elles parallèles ?'
+answer: '-{{2 * a}}'
+explanation: 'Les équations réduites sont $y = -\frac{m}{2}x + \frac{5}{2}$ et $y = {{a}}x - 1$. Les droites sont parallèles si leurs coefficients directeurs sont égaux : $-\frac{m}{2} = {{a}}$, donc $m = -{{2 * a}}$.'

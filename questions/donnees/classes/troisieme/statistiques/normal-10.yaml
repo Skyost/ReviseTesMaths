@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un histogramme représente des classes de même amplitude. Les rectangles ont pour hauteurs $2$ cm, $5$ cm et $3$ cm. L'effectif total est de $80$. Donner l'effectif de la deuxième classe.
-answer: '40'
-explanation: 'Les hauteurs sont proportionnelles aux effectifs, et leur somme vaut $10$ cm. La deuxième classe représente donc $\frac{5}{10}$ de l''effectif : $\frac{5}{10} \times 80 = 40$.'
+variables:
+  a: 'randint(17, 59)'
+text: 'Un histogramme représente des classes de même amplitude. Les rectangles ont pour hauteurs $2$ cm, $5$ cm et $3$ cm. L''effectif total est de ${{2 * a}}$. Donner l''effectif de la deuxième classe.'
+answer: '{{a}}'
+explanation: 'Les hauteurs sont proportionnelles aux effectifs, et leur somme vaut $10$ cm. La deuxième classe représente donc $\frac{5}{10}$ de l''effectif : $\frac{5}{10} \times {{2 * a}} = {{a}}$.'

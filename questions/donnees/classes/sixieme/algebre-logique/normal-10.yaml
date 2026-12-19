@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un père a $30$ ans de plus que sa fille. À eux deux, ils ont $54$ ans. Quel âge aura la fille dans $5$ ans ?
-answer: '17'
-explanation: 'On retire les $30$ ans d''écart : il reste $54 - 30 = 24$ ans, que l''on partage en deux. La fille a donc $24 \div 2 = 12$ ans. Dans $5$ ans, elle aura $12 + 5 = 17$ ans.'
+variables:
+  a: 'randint(26, 38)'
+  b: 'randint(5, 14)'
+text: 'Un père a ${{a}}$ ans de plus que sa fille. À eux deux, ils ont ${{a + 2 * b}}$ ans. Quel âge aura la fille dans $5$ ans ?'
+answer: '{{b + 5}}'
+explanation: 'On retire les ${{a}}$ ans d''écart : il reste ${{a + 2 * b}} - {{a}} = {{2 * b}}$ ans, que l''on partage en deux. La fille a donc ${{2 * b}} \div 2 = {{b}}$ ans. Dans $5$ ans, elle aura ${{b}} + 5 = {{b + 5}}$ ans.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner le plus petit dénominateur commun à $\frac{5}{12}$ et $\frac{7}{18}$.
-answer: '36'
-explanation: 'On cherche le plus petit multiple commun non nul à $12$ et $18$ : $12 \times 3 = 18 \times 2 = 36$. Le plus petit dénominateur commun est donc $36$.'
+variables:
+  a: 'choice([3, 4, 6, 8, 9, 11])'
+text: 'Donner le plus petit dénominateur commun à $\frac{5}{ {{2 * a}} }$ et $\frac{7}{ {{3 * a}} }$.'
+answer: '{{6 * a}}'
+explanation: 'On cherche le plus petit multiple commun non nul à ${{2 * a}}$ et ${{3 * a}}$ : ${{2 * a}} \times 3 = {{3 * a}} \times 2 = {{6 * a}}$. Le plus petit dénominateur commun est donc ${{6 * a}}$.'

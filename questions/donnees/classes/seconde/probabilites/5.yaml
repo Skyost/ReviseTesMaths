@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Si l'univers $\Omega$ comporte $25$ issues équiprobables, donner la probabilité d'une issue sous forme décimale.
+variables:
+  a: 'choice([4, 5, 8, 10, 16, 20, 25, 40, 50])'
+text: 'Si l''univers $\Omega$ comporte ${{a}}$ issues équiprobables, donner la probabilité d''une issue sous forme décimale.'
 decimalOnly: true
-answer: 0,04
-explanation: 'En situation d''équiprobabilité, chaque issue a pour probabilité $\frac{1}{25} = 0{,}04$.'
+answer: '{{1 / a}}'
+explanation: 'En situation d''équiprobabilité, chaque issue a pour probabilité $\frac{1}{ {{a}} } = {{1 / a}}$.'

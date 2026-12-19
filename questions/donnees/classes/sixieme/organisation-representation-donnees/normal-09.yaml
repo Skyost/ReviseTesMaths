@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une enquête porte sur $48$ personnes. Un diagramme circulaire représente les réponses. Un secteur correspond à $12$ personnes. Donner la mesure de son angle en degrés.
-answer: '90'
-explanation: 'Le secteur représente $\frac{12}{48} = \frac{1}{4}$ des personnes interrogées. Son angle mesure donc $\frac{1}{4}$ d''un tour complet : $360^\circ \div 4 = 90^\circ$.'
+variables:
+  a: 'randint(5, 24)'
+  b: 'choice([2, 3, 4, 5, 6, 8, 9, 10, 12])'
+text: 'Une enquête porte sur ${{b * a}}$ personnes. Un diagramme circulaire représente les réponses. Un secteur correspond à ${{a}}$ personnes. Donner la mesure de son angle en degrés.'
+answer: '{{360 / b}}'
+explanation: 'Le secteur représente $\frac{ {{a}} }{ {{b * a}} } = \frac{1}{ {{b}} }$ des personnes interrogées. Son angle mesure donc $\frac{1}{ {{b}} }$ d''un tour complet : $360^\circ \div {{b}} = {{360 / b}}^\circ$.'

@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Donner l'écriture décimale du quotient $45{,}6\div 10$.
+variables:
+  a: 'randint(11, 95) + randint(1, 9) / 10'
+text: 'Donner l''écriture décimale du quotient ${{a}}\div 10$.'
 decimalOnly: true
-answer: 4,56
-explanation: 'Diviser par $10$ revient à décaler la virgule d''un rang vers la gauche : chaque chiffre prend une valeur dix fois plus petite. Donc $45{,}6 \div 10 = 4{,}56$.'
+answer: '{{a / 10}}'
+explanation: 'Diviser par $10$ revient à décaler la virgule d''un rang vers la gauche : chaque chiffre prend une valeur dix fois plus petite. Donc ${{a}} \div 10 = {{a / 10}}$.'

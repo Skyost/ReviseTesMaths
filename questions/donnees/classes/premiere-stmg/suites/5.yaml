@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Combien de termes compte-t-on de $u_0$ à $u_{12}$ inclus ?
-answer: '13'
-explanation: 'Il y a $12 - 0 + 1 = 13$ entiers de $0$ à $12$ : on compte donc $13$ termes.'
+variables:
+  a: 'randint(10, 44)'
+text: 'Combien de termes compte-t-on de $u_0$ à $u_{ {{a}} }$ inclus ?'
+answer: '{{a + 1}}'
+explanation: 'Il y a ${{a}} - 0 + 1 = {{a + 1}}$ entiers de $0$ à ${{a}}$ : on compte donc ${{a + 1}}$ termes.'

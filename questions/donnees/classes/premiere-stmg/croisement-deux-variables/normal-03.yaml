@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une entreprise emploie $400$ salariés dont $240$ cadres. Parmi les cadres, $180$ télétravaillent. Au total, $250$ salariés télétravaillent. Combien de non-cadres ne télétravaillent pas ?
-answer: '90'
-explanation: 'Il y a $400 - 240 = 160$ non-cadres, dont $250 - 180 = 70$ télétravaillent. Donc $160 - 70 = 90$ non-cadres ne télétravaillent pas.'
+variables:
+  a: 'randint(145, 201)'
+  b: 'randint(215, 270)'
+text: 'Une entreprise emploie $400$ salariés dont $240$ cadres. Parmi les cadres, ${{a}}$ télétravaillent. Au total, ${{b}}$ salariés télétravaillent. Combien de non-cadres ne télétravaillent pas ?'
+answer: '{{160 - b + a}}'
+explanation: 'Il y a $400 - 240 = 160$ non-cadres, dont ${{b}} - {{a}} = {{b - a}}$ télétravaillent. Donc $160 - {{b - a}} = {{160 - b + a}}$ non-cadres ne télétravaillent pas.'

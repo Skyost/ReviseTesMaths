@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une population augmente de $4$ % par an. Donner la raison de la suite géométrique qui modélise cette évolution.
-answer: 1,04
-explanation: 'Une hausse de $4$ % correspond au coefficient $1 + 0{,}04 = 1{,}04$ : c''est la raison.'
+variables:
+  a: 'randint(2, 16)'
+text: 'Une population augmente de ${{a}}$ % par an. Donner la raison de la suite géométrique qui modélise cette évolution.'
+answer: '{{1 + a / 100}}'
+explanation: 'Une hausse de ${{a}}$ % correspond au coefficient $1 + {{a / 100}} = {{1 + a / 100}}$ : c''est la raison.'

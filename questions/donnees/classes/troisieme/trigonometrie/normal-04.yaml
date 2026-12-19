@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Soit $RST$ un triangle rectangle en $T$. On a $ST = 7{,}4$ cm et $\widehat{SRT} = 41^\circ$. Calculer $RS$ en cm. Arrondir au dixième.
-answer: 11,3
-explanation: 'Dans le triangle $RST$ rectangle en $T$ : $\sin(\widehat{SRT}) = \frac{ST}{RS}$, soit $\sin(41^\circ) = \frac{7{,}4}{RS}$. Donc $RS = \frac{7{,}4}{\sin(41^\circ)} \approx 11{,}3$ cm.'
+variables:
+  a: 'randint(35, 96) / 10'
+  b: 'randint(24, 66)'
+text: 'Soit $RST$ un triangle rectangle en $T$. On a $ST = {{a}}$ cm et $\widehat{SRT} = {{b}}^\circ$. Calculer $RS$ en cm. Arrondir au dixième.'
+answer: '{{round(10 * a / sin(b * pi / 180)) / 10}}'
+explanation: 'Dans le triangle $RST$ rectangle en $T$ : $\sin(\widehat{SRT}) = \frac{ST}{RS}$, soit $\sin({{b}}^\circ) = \frac{ {{a}} }{RS}$. Donc $RS = \frac{ {{a}} }{\sin({{b}}^\circ)} \approx {{round(10 * a / sin(b * pi / 180)) / 10}}$ cm.'

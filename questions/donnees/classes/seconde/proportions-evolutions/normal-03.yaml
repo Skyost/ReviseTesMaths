@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un ordinateur coûte $765$ € après une remise de $15$ %. Calculer son prix initial en euros.
-answer: '900'
-explanation: 'On note $p$ le prix initial. Alors : $p \times 0{,}85 = 765$, donc $p = \frac{765}{0{,}85} = 900$ €.'
+variables:
+  a: 'randint(5, 17)'
+  b: 'randint(2, 7)'
+text: 'Un ordinateur coûte ${{a * (100 - 5 * b)}}$ € après une remise de ${{5 * b}}$ %. Calculer son prix initial en euros.'
+answer: '{{100 * a}}'
+explanation: 'On note $p$ le prix initial. Alors : $p \times {{1 - b / 20}} = {{a * (100 - 5 * b)}}$, donc $p = \frac{ {{a * (100 - 5 * b)}} }{ {{1 - b / 20}} } = {{100 * a}}$ €.'

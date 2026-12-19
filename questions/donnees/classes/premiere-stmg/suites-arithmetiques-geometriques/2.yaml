@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: On a $u_{n+1} = u_n-7$. Quelle est la raison de cette suite arithmétique ?
-answer: '-7'
-explanation: 'On a $u_{n + 1} = u_n + (-7)$ : la suite est arithmétique de raison $-7$.'
+variables:
+  a: 'randint(2, 19)'
+text: 'On a $u_{n+1} = u_n-{{a}}$. Quelle est la raison de cette suite arithmétique ?'
+answer: '-{{a}}'
+explanation: 'On a $u_{n + 1} = u_n + (-{{a}})$ : la suite est arithmétique de raison $-{{a}}$.'

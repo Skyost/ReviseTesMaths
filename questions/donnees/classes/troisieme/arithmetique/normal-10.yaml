@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Je suis un entier compris entre $100$ et $150$. Je suis divisible par $9$ et par $5$, mais pas par $2$. Qui suis-je ?
-answer: '135'
-explanation: 'Un nombre divisible par $9$ et par $5$ est un multiple de $45$. Entre $100$ et $150$, seul $135$ convient, et il est bien impair. Je suis donc $135$.'
+variables:
+  a: 'randint(1, 8)'
+text: 'Je suis un entier compris entre ${{90 * a + 10}}$ et ${{90 * a + 60}}$. Je suis divisible par $9$ et par $5$, mais pas par $2$. Qui suis-je ?'
+answer: '{{90 * a + 45}}'
+explanation: 'Un nombre divisible par $9$ et par $5$ est un multiple de $45$. Entre ${{90 * a + 10}}$ et ${{90 * a + 60}}$, seul ${{90 * a + 45}}$ convient, et il est bien impair. Je suis donc ${{90 * a + 45}}$.'

@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un segment $[AB]$ de longueur $8{,}4$ cm fait un angle de $37^\circ$ avec une droite $(d)$ passant par $A$. On note $H$ le projeté orthogonal de $B$ sur $(d)$. Calculer $AH$ en cm. Arrondir au centième.
-answer: 6,71
-explanation: 'Dans le triangle $AHB$ rectangle en $H$ : $\cos(37^\circ) = \frac{AH}{AB}$. Donc $AH = 8{,}4 \times \cos(37^\circ) \approx 6{,}71$ cm.'
+variables:
+  a: 'randint(43, 95) / 10'
+  b: 'randint(22, 62)'
+text: 'Un segment $[AB]$ de longueur ${{a}}$ cm fait un angle de ${{b}}^\circ$ avec une droite $(d)$ passant par $A$. On note $H$ le projeté orthogonal de $B$ sur $(d)$. Calculer $AH$ en cm. Arrondir au centième.'
+answer: '{{round(100 * a * cos(b * pi / 180)) / 100}}'
+explanation: 'Dans le triangle $AHB$ rectangle en $H$ : $\cos({{b}}^\circ) = \frac{AH}{AB}$. Donc $AH = {{a}} \times \cos({{b}}^\circ) \approx {{round(100 * a * cos(b * pi / 180)) / 100}}$ cm.'

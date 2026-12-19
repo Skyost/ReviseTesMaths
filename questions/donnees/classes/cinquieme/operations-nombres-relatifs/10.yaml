@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel nombre faut-il ajouter à $-8$ pour obtenir $0$ ?
-answer: '8'
-explanation: 'Pour obtenir $0$, on ajoute l''opposé de $-8$, c''est-à-dire $8$. En effet, $-8 + 8 = 0$.'
+variables:
+  a: 'randint(2, 60)'
+text: 'Quel nombre faut-il ajouter à $-{{a}}$ pour obtenir $0$ ?'
+answer: '{{a}}'
+explanation: 'Pour obtenir $0$, on ajoute l''opposé de $-{{a}}$, c''est-à-dire ${{a}}$. En effet, $-{{a}} + {{a}} = 0$.'

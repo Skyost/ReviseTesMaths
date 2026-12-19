@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Une famille achète trois entrées adultes à $9{,}50$ € et deux entrées enfants à $6$ €. Elle paie avec un billet de $50$ €. Calculer la somme rendue en euros.
-answer: 9,5
-explanation: 'Les entrées coûtent $3 \times 9{,}50 + 2 \times 6 = 28{,}50 + 12 = 40{,}50$ €. On rend donc $50 - 40{,}50 = 9{,}50$ €.'
+variables:
+  a: 'randint(7, 10) + 0.5'
+  b: 'randint(3, 7)'
+text: 'Une famille achète trois entrées adultes à ${{a}}$ € et deux entrées enfants à ${{b}}$ €. Elle paie avec un billet de $50$ €. Calculer la somme rendue en euros.'
+answer: '{{50 - 3 * a - 2 * b}}'
+explanation: 'Les entrées coûtent $3 \times {{a}} + 2 \times {{b}} = {{3 * a}} + {{2 * b}} = {{3 * a + 2 * b}}$ €. On rend donc $50 - {{3 * a + 2 * b}} = {{50 - 3 * a - 2 * b}}$ €.'

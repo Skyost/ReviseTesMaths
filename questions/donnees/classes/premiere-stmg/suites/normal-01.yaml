@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On considère la suite $(u_n)$ définie pour tout entier naturel $n$ par $u_n = n^2-3n+5$. Calculer le cinquième terme sachant que le premier est $u_0$.
-answer: '9'
-explanation: 'Le cinquième terme est $u_4 = 16 - 12 + 5 = 9$.'
+variables:
+  a: 'randint(1, 14)'
+text: 'On considère la suite $(u_n)$ définie pour tout entier naturel $n$ par $u_n = n^2-3n+{{a}}$. Calculer le cinquième terme sachant que le premier est $u_0$.'
+answer: '{{a + 4}}'
+explanation: 'Le cinquième terme est $u_4 = 16 - 12 + {{a}} = {{a + 4}}$.'

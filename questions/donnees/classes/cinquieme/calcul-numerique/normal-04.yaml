@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Calculer le quotient de la somme de $17$ et de $19$ par la différence de $11$ et de $5$.
-answer: '6'
-explanation: 'Le calcul à effectuer est $(17 + 19) \div (11 - 5) = 36 \div 6 = 6$.'
+variables:
+  a: 'randint(5, 10)'
+  b: 'randint(12, 23)'
+text: 'Calculer le quotient de la somme de ${{b}}$ et de ${{6 * a - b}}$ par la différence de $11$ et de $5$.'
+answer: '{{a}}'
+explanation: 'Le calcul à effectuer est $({{b}} + {{6 * a - b}}) \div (11 - 5) = {{6 * a}} \div 6 = {{a}}$.'

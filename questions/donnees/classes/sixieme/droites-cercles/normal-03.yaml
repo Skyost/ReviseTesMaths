@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Soit $[AB]$ un diamètre d'un cercle de centre $O$. On a $AB = 9$ cm. On place un point $M$ sur ce cercle. Calculer $OM$ en mm.
-answer: '45'
-explanation: 'Le segment $[OM]$ est un rayon, qui vaut la moitié du diamètre : $OM = 9 \div 2 = 4{,}5$ cm. Or, $4{,}5$ cm $= 45$ mm. Donc $OM = 45$ mm.'
+variables:
+  a: '2 * randint(2, 9) + 1'
+text: 'Soit $[AB]$ un diamètre d''un cercle de centre $O$. On a $AB = {{a}}$ cm. On place un point $M$ sur ce cercle. Calculer $OM$ en mm.'
+answer: '{{a * 5}}'
+explanation: 'Le segment $[OM]$ est un rayon, qui vaut la moitié du diamètre : $OM = {{a}} \div 2 = {{a / 2}}$ cm. Or, ${{a / 2}}$ cm $= {{a * 5}}$ mm. Donc $OM = {{a * 5}}$ mm.'

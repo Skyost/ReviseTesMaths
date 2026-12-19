@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Les points $A$ et $B$ sont symétriques par rapport à $(d)$. Un point $C$ de $(d)$ vérifie $CA = 5$ cm. Le triangle $ABC$ a pour périmètre $18$ cm. Calculer $AB$ en cm.
-answer: '8'
-explanation: 'La droite $(d)$ est la médiatrice de $[AB]$, donc $CB = CA = 5$ cm. Alors $AB = 18 - 2 \times 5 = 8$ cm.'
+variables:
+  a: 'randint(5, 14)'
+  b: 'randint(2, 8)'
+text: 'Les points $A$ et $B$ sont symétriques par rapport à $(d)$. Un point $C$ de $(d)$ vérifie $CA = {{a}}$ cm. Le triangle $ABC$ a pour périmètre ${{2 * a + b}}$ cm. Calculer $AB$ en cm.'
+answer: '{{b}}'
+explanation: 'La droite $(d)$ est la médiatrice de $[AB]$, donc $CB = CA = {{a}}$ cm. Alors $AB = {{2 * a + b}} - 2 \times {{a}} = {{b}}$ cm.'

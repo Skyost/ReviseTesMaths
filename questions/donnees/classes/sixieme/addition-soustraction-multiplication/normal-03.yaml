@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Calculer astucieusement $A = 3{,}7\times 24+3{,}7\times 76$.
-answer: '370'
-explanation: 'On reconnaît le facteur commun $3{,}7$. D''après la distributivité : $A = 3{,}7 \times (24 + 76) = 3{,}7 \times 100 = 370$.'
+variables:
+  a: 'randint(1, 9) + randint(1, 9) / 10'
+  b: 'randint(13, 46)'
+text: 'Calculer astucieusement $A = {{a}}\times {{b}}+{{a}}\times {{100 - b}}$.'
+answer: '{{a * 100}}'
+explanation: 'On reconnaît le facteur commun ${{a}}$. D''après la distributivité : $A = {{a}} \times ({{b}} + {{100 - b}}) = {{a}} \times 100 = {{a * 100}}$.'

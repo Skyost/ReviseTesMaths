@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: La droite $(d)$ passe par le point $A$ d'un triangle $ABC$. On construit le symétrique $AB'C'$ de ce triangle. On a $AB = 5$ cm, $AC = 6$ cm et $BC = 7$ cm. Calculer $AB'+AC'$ en cm.
-answer: '11'
-explanation: 'Le point $A$ est sur l''axe : il est son propre symétrique. Comme la symétrie conserve les longueurs, $AB'' = AB = 5$ cm et $AC'' = AC = 6$ cm. Donc $AB'' + AC'' = 5 + 6 = 11$ cm.'
+variables:
+  a: 'randint(4, 12)'
+text: 'La droite $(d)$ passe par le point $A$ d''un triangle $ABC$. On construit le symétrique $AB''C''$ de ce triangle. On a $AB = {{a}}$ cm, $AC = {{a + 1}}$ cm et $BC = {{a + 2}}$ cm. Calculer $AB''+AC''$ en cm.'
+answer: '{{2 * a + 1}}'
+explanation: 'Le point $A$ est sur l''axe : il est son propre symétrique. Comme la symétrie conserve les longueurs, $AB'' = AB = {{a}}$ cm et $AC'' = AC = {{a + 1}}$ cm. Donc $AB'' + AC'' = {{a}} + {{a + 1}} = {{2 * a + 1}}$ cm.'

@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Donner l'opposé de $+3{,}7$.
-answer: -3,7
-explanation: 'Pour obtenir l''opposé, on conserve la distance à zéro et on change le signe. L''opposé de $+3{,}7$ est donc $-3{,}7$.'
+variables:
+  a: 'randint(1, 12) + randint(1, 9) / 10'
+text: 'Donner l''opposé de $+{{a}}$.'
+answer: '-{{a}}'
+explanation: 'Pour obtenir l''opposé, on conserve la distance à zéro et on change le signe. L''opposé de $+{{a}}$ est donc $-{{a}}$.'

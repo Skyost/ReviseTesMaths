@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: On applique à un segment de longueur $8$ cm une homothétie de rapport $-1{,}5$, puis une homothétie de rapport $0{,}25$. Quelle est la longueur du segment obtenu, en cm ?
-answer: '3'
-explanation: 'La première homothétie multiplie les longueurs par $1{,}5$ : $8 \times 1{,}5 = 12$ cm. La seconde les multiplie par $0{,}25$ : $12 \times 0{,}25 = 3$ cm.'
+variables:
+  a: 'randint(1, 7)'
+text: 'On applique à un segment de longueur ${{8 * a}}$ cm une homothétie de rapport $-1{,}5$, puis une homothétie de rapport $0{,}25$. Quelle est la longueur du segment obtenu, en cm ?'
+answer: '{{3 * a}}'
+explanation: 'La première homothétie multiplie les longueurs par $1{,}5$ : ${{8 * a}} \times 1{,}5 = {{12 * a}}$ cm. La seconde les multiplie par $0{,}25$ : ${{12 * a}} \times 0{,}25 = {{3 * a}}$ cm.'

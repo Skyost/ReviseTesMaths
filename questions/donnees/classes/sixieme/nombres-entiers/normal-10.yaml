@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un livre est numéroté de la page $1$ à la page $120$. Combien de chiffres a-t-on utilisés pour numéroter toutes les pages ?
-answer: '252'
-explanation: 'Les pages $1$ à $9$ utilisent $9$ chiffres, les pages $10$ à $99$ en utilisent $90 \times 2 = 180$, et les pages $100$ à $120$ en utilisent $21 \times 3 = 63$. On a donc utilisé $9 + 180 + 63 = 252$ chiffres.'
+variables:
+  a: 'randint(110, 195)'
+text: 'Un livre est numéroté de la page $1$ à la page ${{a}}$. Combien de chiffres a-t-on utilisés pour numéroter toutes les pages ?'
+answer: '{{189 + 3 * (a - 99)}}'
+explanation: 'Les pages $1$ à $9$ utilisent $9$ chiffres, les pages $10$ à $99$ en utilisent $90 \times 2 = 180$, et les pages $100$ à ${{a}}$ en utilisent ${{a - 99}} \times 3 = {{3 * (a - 99)}}$. On a donc utilisé $9 + 180 + {{3 * (a - 99)}} = {{189 + 3 * (a - 99)}}$ chiffres.'

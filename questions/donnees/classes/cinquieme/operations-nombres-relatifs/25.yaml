@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Calculer $1{,}5-4+2{,}5$.
+variables:
+  a: 'randint(1, 5) + 0.5'
+  b: 'randint(1, 5) + 0.5'
+text: 'Calculer ${{a}}-{{a + b}}+{{b}}$.'
 answer: '0'
-explanation: 'On regroupe les termes positifs : $1{,}5 + 2{,}5 = 4$. Alors $1{,}5 - 4 + 2{,}5 = 4 - 4 = 0$.'
+explanation: 'On regroupe les termes positifs : ${{a}} + {{b}} = {{a + b}}$. Alors ${{a}} - {{a + b}} + {{b}} = {{a + b}} - {{a + b}} = 0$.'

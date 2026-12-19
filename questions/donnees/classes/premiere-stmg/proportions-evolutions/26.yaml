@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Quel est le coefficient multiplicateur réciproque de $0{,}8$ ?
-answer: 1,25
-explanation: 'Le coefficient réciproque vaut $\frac{1}{0{,}8} = 1{,}25$.'
+variables:
+  a: 'choice([0.2, 0.25, 0.4, 0.5, 0.8, 1.25, 1.6])'
+text: 'Quel est le coefficient multiplicateur réciproque de ${{a}}$ ?'
+answer: '{{1 / a}}'
+explanation: 'Le coefficient réciproque vaut $\frac{1}{ {{a}} } = {{1 / a}}$.'

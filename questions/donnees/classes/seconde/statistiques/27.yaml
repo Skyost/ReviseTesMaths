@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Une série a pour premier quartile $12$ et pour troisième quartile $19$. Calculer son écart interquartile.
-answer: '7'
-explanation: 'L''écart interquartile vaut $Q_3 - Q_1 = 19 - 12 = 7$.'
+variables:
+  a: 'randint(3, 16)'
+  b: 'randint(17, 25)'
+text: 'Une série a pour premier quartile ${{a}}$ et pour troisième quartile ${{b}}$. Calculer son écart interquartile.'
+answer: '{{b - a}}'
+explanation: 'L''écart interquartile vaut $Q_3 - Q_1 = {{b}} - {{a}} = {{b - a}}$.'

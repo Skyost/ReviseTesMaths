@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Convertir $25$ mm² en cm².
-answer: 0,25
-explanation: 'On a $1$ cm² $= 100$ mm². On divise donc par $100$ : $25 \div 100 = 0{,}25$. Donc $25$ mm² $= 0{,}25$ cm² (soit un quart de cm²).'
+variables:
+  a: 'randint(11, 97)'
+text: 'Convertir ${{a}}$ mm² en cm².'
+answer: '{{a / 100}}'
+explanation: 'On a $1$ cm² $= 100$ mm². On divise donc par $100$ : ${{a}} \div 100 = {{a / 100}}$. Donc ${{a}}$ mm² $= {{a / 100}}$ cm² (soit un quart de cm²).'

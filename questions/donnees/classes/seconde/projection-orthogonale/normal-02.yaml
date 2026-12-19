@@ -1,5 +1,8 @@
 category: normal
 type: fields
-text: 'Dans un repère orthonormé, on donne $M(-3;5)$ et la droite $(d)$ d''équation $x = 4$. Donner les coordonnées du projeté orthogonal $H$ de $M$ sur $(d)$.'
-fields: '$H([[4]];[[5]])$'
-explanation: 'La droite $(d)$ est verticale : la perpendiculaire à $(d)$ passant par $M$ est horizontale, d''équation $y = 5$. Elles se coupent en $H(4;5)$.'
+variables:
+  a: 'randint(1, 8)'
+  b: 'randint(1, 9)'
+text: 'Dans un repère orthonormé, on donne $M(-3;{{b}})$ et la droite $(d)$ d''équation $x = {{a}}$. Donner les coordonnées du projeté orthogonal $H$ de $M$ sur $(d)$.'
+fields: '$H([[{{a}}]];[[{{b}}]])$'
+explanation: 'La droite $(d)$ est verticale : la perpendiculaire à $(d)$ passant par $M$ est horizontale, d''équation $y = {{b}}$. Elles se coupent en $H({{a}};{{b}})$.'

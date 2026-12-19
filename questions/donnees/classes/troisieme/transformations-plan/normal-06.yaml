@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une homothétie de centre $O$ transforme $M$ en $M'$. Les points $M$, $O$ et $M'$ sont alignés dans cet ordre. On a $OM = 8$ cm et $OM' = 6$ cm. Donner le rapport de cette homothétie.
-answer: -0,75
-explanation: 'Le centre est entre $M$ et $M''$ : le rapport est négatif. Sa valeur absolue vaut $\frac{OM''}{OM} = \frac{6}{8} = 0{,}75$. Le rapport vaut donc $-0{,}75$.'
+variables:
+  a: 'randint(2, 7)'
+text: 'Une homothétie de centre $O$ transforme $M$ en $M''$. Les points $M$, $O$ et $M''$ sont alignés dans cet ordre. On a $OM = 8$ cm et $OM'' = {{a}}$ cm. Donner le rapport de cette homothétie.'
+answer: '-{{a / 8}}'
+explanation: 'Le centre est entre $M$ et $M''$ : le rapport est négatif. Sa valeur absolue vaut $\frac{OM''}{OM} = \frac{ {{a}} }{8} = {{a / 8}}$. Le rapport vaut donc $-{{a / 8}}$.'

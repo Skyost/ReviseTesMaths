@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Deux droites sécantes forment quatre angles. La somme des mesures de trois d'entre eux vaut $252^\circ$. Calculer la mesure du quatrième en degrés.
-answer: '108'
-explanation: 'Les quatre angles forment un tour complet, soit $360^\circ$. Le quatrième mesure donc $360^\circ - 252^\circ = 108^\circ$.'
+variables:
+  a: 'randint(95, 150)'
+text: 'Deux droites sécantes forment quatre angles. La somme des mesures de trois d''entre eux vaut ${{360 - a}}^\circ$. Calculer la mesure du quatrième en degrés.'
+answer: '{{a}}'
+explanation: 'Les quatre angles forment un tour complet, soit $360^\circ$. Le quatrième mesure donc $360^\circ - {{360 - a}}^\circ = {{a}}^\circ$.'

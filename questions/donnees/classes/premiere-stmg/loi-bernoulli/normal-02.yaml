@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un standard téléphonique tente de joindre trois personnes. Chacune a une probabilité de $0{,}4$ de décrocher. Les réponses sont indépendantes. Quelle est la probabilité qu'une seule personne décroche ?
-answer: 0,432
-explanation: 'Les chemins qui conviennent sont $SEE$, $ESE$ et $EES$, chacun de probabilité $0{,}4 \times 0{,}6^2 = 0{,}144$. La probabilité vaut donc $3 \times 0{,}144 = 0{,}432$.'
+variables:
+  a: 'randint(2, 8) / 10'
+text: 'Un standard téléphonique tente de joindre trois personnes. Chacune a une probabilité de ${{a}}$ de décrocher. Les réponses sont indépendantes. Quelle est la probabilité qu''une seule personne décroche ?'
+answer: '{{3 * a * (1 - a) ^ 2}}'
+explanation: 'Les chemins qui conviennent sont $SEE$, $ESE$ et $EES$, chacun de probabilité ${{a}} \times {{1 - a}}^2 = {{a * (1 - a) ^ 2}}$. La probabilité vaut donc $3 \times {{a * (1 - a) ^ 2}} = {{3 * a * (1 - a) ^ 2}}$.'

@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une machine produit des pièces. Sur $1\,200$ pièces choisies au hasard, $18$ sont défectueuses. À partir de cet échantillon, estimer le nombre de pièces défectueuses dans une production de $20\,000$ pièces.
-answer: '300'
-explanation: 'La fréquence observée vaut $\frac{18}{1\,200} = 0{,}015$. On estime donc à $20\,000 \times 0{,}015 = 300$ le nombre de pièces défectueuses.'
+variables:
+  a: 'randint(3, 16)'
+text: 'Une machine produit des pièces. Sur $1\,200$ pièces choisies au hasard, ${{3 * a}}$ sont défectueuses. À partir de cet échantillon, estimer le nombre de pièces défectueuses dans une production de $20\,000$ pièces.'
+answer: '{{50 * a}}'
+explanation: 'La fréquence observée vaut $\frac{ {{3 * a}} }{1\,200} = {{a / 400}}$. On estime donc à $20\,000 \times {{a / 400}} = {{50 * a}}$ le nombre de pièces défectueuses.'

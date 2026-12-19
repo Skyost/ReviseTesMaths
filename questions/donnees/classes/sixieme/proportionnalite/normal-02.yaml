@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Un lot de $4$ cahiers coûte $5{,}60$ €. Combien coûtent $7$ cahiers au même tarif, en euros ?
-answer: 9,8
-explanation: 'Un cahier coûte $5{,}60 \div 4 = 1{,}40$ €. Sept cahiers coûtent donc $7 \times 1{,}40 = 9{,}80$ €.'
+variables:
+  a: 'randint(11, 25) / 10'
+  b: 'randint(5, 12)'
+text: 'Un lot de $4$ cahiers coûte ${{4 * a}}$ €. Combien coûtent ${{b}}$ cahiers au même tarif, en euros ?'
+answer: '{{a * b}}'
+explanation: 'Un cahier coûte ${{4 * a}} \div 4 = {{a}}$ €. Les ${{b}}$ cahiers coûtent donc ${{b}} \times {{a}} = {{a * b}}$ €.'

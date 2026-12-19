@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Un rectangle est partagé en deux par une diagonale. Son aire est $36$ cm². Quelle est l'aire d'un des triangles en cm² ?
-answer: '18'
-explanation: 'La diagonale partage le rectangle en deux triangles superposables, qui ont donc la même aire : $36 \div 2 = 18$ cm².'
+variables:
+  a: 'randint(7, 32)'
+text: 'Un rectangle est partagé en deux par une diagonale. Son aire est ${{2 * a}}$ cm². Quelle est l''aire d''un des triangles en cm² ?'
+answer: '{{a}}'
+explanation: 'La diagonale partage le rectangle en deux triangles superposables, qui ont donc la même aire : ${{2 * a}} \div 2 = {{a}}$ cm².'

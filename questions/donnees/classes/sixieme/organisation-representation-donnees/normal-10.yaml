@@ -1,13 +1,16 @@
 category: normal
 type: input
+variables:
+  a: 'randint(26, 33)'
+  b: 'randint(28, 38)'
 text: |-
   On considère les résultats d'une collecte.
 
   | Classe | Papier (kg) | Carton (kg) |
   | :---: | :---: | :---: |
-  | 6e A | 32 | 18 |
-  | 6e B | 26 | 29 |
+  | 6e A | {{a}} | 18 |
+  | 6e B | 26 | {{b}} |
 
   De combien de kg la masse totale collectée par la $6$e B dépasse-t-elle celle de la $6$e A ?
-answer: '5'
-explanation: 'La $6$e A a collecté $32 + 18 = 50$ kg et la $6$e B $26 + 29 = 55$ kg. La $6$e B a donc collecté $55 - 50 = 5$ kg de plus.'
+answer: '{{b + 8 - a}}'
+explanation: 'La $6$e A a collecté ${{a}} + 18 = {{a + 18}}$ kg et la $6$e B $26 + {{b}} = {{b + 26}}$ kg. La $6$e B a donc collecté ${{b + 26}} - {{a + 18}} = {{b + 8 - a}}$ kg de plus.'

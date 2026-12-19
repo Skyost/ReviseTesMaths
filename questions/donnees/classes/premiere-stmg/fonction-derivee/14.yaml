@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Soit $g:x\mapsto x^3-2x$. Donner $g'(-2)$.
-answer: '10'
-explanation: 'On a $g''(x) = 3x^2 - 2$. Donc $g''(-2) = 3 \times (-2)^2 - 2 = 12 - 2 = 10$.'
+variables:
+  a: 'randint(2, 8)'
+text: 'Soit $g:x\mapsto x^3-2x$. Donner $g''(-{{a}})$.'
+answer: '{{3 * a * a - 2}}'
+explanation: 'On a $g''(x) = 3x^2 - 2$. Donc $g''(-{{a}}) = 3 \times (-{{a}})^2 - 2 = {{3 * a * a}} - 2 = {{3 * a * a - 2}}$.'

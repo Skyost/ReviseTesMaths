@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une diagonale d'un rectangle mesure $25$ cm et sa largeur mesure $7$ cm. Calculer sa longueur en cm.
-answer: '24'
-explanation: La diagonale est l'hypoténuse d'un triangle rectangle. Le carré de la longueur du rectangle vaut $25^2-7^2 = 576$. Sa longueur est donc $\sqrt{576} = 24$ cm.
+variables:
+  t: 'choice([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 40, 41]])'
+text: 'Une diagonale d''un rectangle mesure ${{t[2]}}$ cm et sa largeur mesure ${{t[0]}}$ cm. Calculer sa longueur en cm.'
+answer: '{{t[1]}}'
+explanation: 'La diagonale est l''hypoténuse d''un triangle rectangle. Le carré de la longueur du rectangle vaut ${{t[2]}}^2-{{t[0]}}^2 = {{t[1] * t[1]}}$. Sa longueur est donc $\sqrt{ {{t[1] * t[1]}} } = {{t[1]}}$ cm.'

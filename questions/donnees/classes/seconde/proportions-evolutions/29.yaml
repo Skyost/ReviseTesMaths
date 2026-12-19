@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une proportion passe de $30$ % à $36$ %. De combien de points de pourcentage a-t-elle augmenté ?
-answer: '6'
-explanation: 'La hausse vaut $36 - 30 = 6$ points de pourcentage. (Le taux d''évolution, lui, vaut $\frac{6}{30} = 20$ %.)'
+variables:
+  a: 'randint(3, 14)'
+text: 'Une proportion passe de ${{5 * a}}$ % à ${{6 * a}}$ %. De combien de points de pourcentage a-t-elle augmenté ?'
+answer: '{{a}}'
+explanation: 'La hausse vaut ${{6 * a}} - {{5 * a}} = {{a}}$ points de pourcentage. (Le taux d''évolution, lui, vaut $\frac{ {{a}} }{ {{5 * a}} } = 20$ %.)'

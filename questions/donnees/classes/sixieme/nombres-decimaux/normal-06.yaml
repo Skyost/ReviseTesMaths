@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Donner le plus petit nombre ayant exactement deux chiffres après la virgule, strictement supérieur à $8{,}9$.
-answer: 8,91
-explanation: 'On écrit $8{,}9 = 8{,}90$. Le plus petit nombre à deux décimales qui lui est strictement supérieur s''obtient en ajoutant un centième : $8{,}90 + 0{,}01 = 8{,}91$.'
+variables:
+  a: 'randint(1, 15) + randint(1, 9) / 10'
+text: 'Donner le plus petit nombre ayant exactement deux chiffres après la virgule, strictement supérieur à ${{a}}$.'
+answer: '{{a + 0.01}}'
+explanation: 'On écrit ${{a}} = {{a}}0$. Le plus petit nombre à deux décimales qui lui est strictement supérieur s''obtient en ajoutant un centième : ${{a}}0 + 0{,}01 = {{a + 0.01}}$.'

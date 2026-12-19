@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Un losange a pour diagonales $10$ cm et $24$ cm. Calculer son périmètre en cm.
-answer: '52'
-explanation: 'Les diagonales d''un losange se coupent perpendiculairement en leur milieu. Un côté est donc l''hypoténuse d''un triangle rectangle de côtés $5$ cm et $12$ cm : il mesure $\sqrt{5^2 + 12^2} = \sqrt{169} = 13$ cm. Le périmètre vaut donc $4 \times 13 = 52$ cm.'
+variables:
+  a: 'randint(1, 5)'
+text: 'Un losange a pour diagonales ${{10 * a}}$ cm et ${{24 * a}}$ cm. Calculer son périmètre en cm.'
+answer: '{{52 * a}}'
+explanation: 'Les diagonales d''un losange se coupent perpendiculairement en leur milieu. Un côté est donc l''hypoténuse d''un triangle rectangle de côtés ${{5 * a}}$ cm et ${{12 * a}}$ cm : il mesure $\sqrt{ {{5 * a}}^2 + {{12 * a}}^2} = \sqrt{ {{169 * a * a}} } = {{13 * a}}$ cm. Le périmètre vaut donc $4 \times {{13 * a}} = {{52 * a}}$ cm.'

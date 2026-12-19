@@ -1,6 +1,9 @@
 category: quick
 type: input
-text: Écrire $\frac{47}{100}$ sous forme décimale.
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+text: 'Écrire $\frac{ {{10 * a + b}} }{100}$ sous forme décimale.'
 decimalOnly: true
-answer: 0,47
-explanation: 'On a $\frac{47}{100}$, c''est-à-dire $47$ centièmes, soit $4$ dixièmes et $7$ centièmes. Donc $\frac{47}{100} = 0{,}47$.'
+answer: '{{(10 * a + b) / 100}}'
+explanation: 'On a $\frac{ {{10 * a + b}} }{100}$, c''est-à-dire ${{10 * a + b}}$ centièmes, soit ${{a}}$ dixièmes et ${{b}}$ centièmes. Donc $\frac{ {{10 * a + b}} }{100} = {{(10 * a + b) / 100}}$.'

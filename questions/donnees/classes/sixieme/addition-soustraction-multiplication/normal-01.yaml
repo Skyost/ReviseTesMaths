@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: Léa a couru $5{,}25$ km lundi, $3{,}8$ km mercredi, $6$ km vendredi et $4{,}65$ km dimanche. Quelle distance a-t-elle parcourue cette semaine, en km ?
-answer: 19,7
-explanation: 'On regroupe les termes pour simplifier le calcul : $(5{,}25 + 4{,}65) + (3{,}8 + 6) = 9{,}9 + 9{,}8 = 19{,}7$. Léa a donc parcouru $19{,}7$ km cette semaine.'
+variables:
+  a: 'randint(2, 7) + 0.25'
+  b: 'randint(2, 8) + 0.65'
+text: 'Léa a couru ${{a}}$ km lundi, $3{,}8$ km mercredi, $6$ km vendredi et ${{b}}$ km dimanche. Quelle distance a-t-elle parcourue cette semaine, en km ?'
+answer: '{{a + b + 9.8}}'
+explanation: 'On regroupe les termes pour simplifier le calcul : $({{a}} + {{b}}) + (3{,}8 + 6) = {{a + b}} + 9{,}8 = {{a + b + 9.8}}$. Léa a donc parcouru ${{a + b + 9.8}}$ km cette semaine.'

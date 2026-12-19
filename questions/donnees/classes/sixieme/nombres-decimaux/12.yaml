@@ -1,6 +1,8 @@
 category: quick
 type: input
-text: Quelle est l'écriture décimale de $25$ % ?
+variables:
+  a: 'randint(2, 98)'
+text: 'Quelle est l''écriture décimale de ${{a}}$ % ?'
 decimalOnly: true
-answer: 0,25
-explanation: 'Un pourcentage est une proportion exprimée sur $100$. Donc $25$ % $= \frac{25}{100} = 0{,}25$.'
+answer: '{{a / 100}}'
+explanation: 'Un pourcentage est une proportion exprimée sur $100$. Donc ${{a}}$ % $= \frac{ {{a}} }{100} = {{a / 100}}$.'

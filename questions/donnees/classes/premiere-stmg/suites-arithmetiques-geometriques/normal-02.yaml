@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Une suite arithmétique de raison $-3$ vérifie $u_7 = 5$. Calculer $u_0$.
-answer: '26'
-explanation: 'On a $u_7 = u_0 + 7 \times (-3)$ : $5 = u_0 - 21$. Donc $u_0 = 26$.'
+variables:
+  a: 'randint(3, 18)'
+text: 'Une suite arithmétique de raison $-3$ vérifie $u_7 = {{a}}$. Calculer $u_0$.'
+answer: '{{21 + a}}'
+explanation: 'On a $u_7 = u_0 + 7 \times (-3)$ : ${{a}} = u_0 - 21$. Donc $u_0 = {{21 + a}}$.'

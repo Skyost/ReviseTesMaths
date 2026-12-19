@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Soit $a$ un réel et $f:x\mapsto ax^2+3x-5$. On sait que la tangente à la courbe de $f$ au point d'abscisse $2$ a pour coefficient directeur $11$. Déterminer $a$.
-answer: '2'
-explanation: 'On a $f''(x) = 2ax + 3$, donc $f''(2) = 4a + 3$. Alors : $4a + 3 = 11$, donc $a = 2$.'
+variables:
+  k: 'randint(2, 12)'
+text: 'Soit $a$ un réel et $f:x\mapsto ax^2+3x-5$. On sait que la tangente à la courbe de $f$ au point d''abscisse $2$ a pour coefficient directeur ${{4 * k + 3}}$. Déterminer $a$.'
+answer: '{{k}}'
+explanation: 'On a $f''(x) = 2ax + 3$, donc $f''(2) = 4a + 3$. Alors : $4a + 3 = {{4 * k + 3}}$, donc $a = {{k}}$.'

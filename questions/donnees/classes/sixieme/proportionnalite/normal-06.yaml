@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: Sur les $80$ élèves de sixième, $32$ viennent à pied. Quel pourcentage des élèves de sixième viennent à pied ?
-answer: '40'
-explanation: 'On écrit la proportion avec le dénominateur $100$ : $\frac{32}{80} = \frac{8}{20} = \frac{40}{100}$. Il y a donc $40$ % des élèves qui viennent à pied.'
+variables:
+  a: 'randint(3, 17)'
+text: 'Sur les $80$ élèves de sixième, ${{4 * a}}$ viennent à pied. Quel pourcentage des élèves de sixième viennent à pied ?'
+answer: '{{5 * a}}'
+explanation: 'On écrit la proportion avec le dénominateur $100$ : $\frac{ {{4 * a}} }{80} = \frac{ {{a}} }{20} = \frac{ {{5 * a}} }{100}$. Il y a donc ${{5 * a}}$ % des élèves qui viennent à pied.'

@@ -1,5 +1,10 @@
 category: quick
 type: input
-text: Dans $58{,}364$, quel est le chiffre des dixièmes ?
-answer: '3'
-explanation: 'Le chiffre des dixièmes est le premier chiffre situé à droite de la virgule. Dans $58{,}364$, il s''agit donc de $3$.'
+variables:
+  a: 'randint(10, 99)'
+  b: 'randint(0, 9)'
+  c: 'randint(1, 9)'
+  d: 'randint(1, 9)'
+text: 'Dans ${{a + b / 10 + c / 100 + d / 1000}}$, quel est le chiffre des dixièmes ?'
+answer: '{{b}}'
+explanation: 'Le chiffre des dixièmes est le premier chiffre situé à droite de la virgule. Dans ${{a + b / 10 + c / 100 + d / 1000}}$, il s''agit donc de ${{b}}$.'

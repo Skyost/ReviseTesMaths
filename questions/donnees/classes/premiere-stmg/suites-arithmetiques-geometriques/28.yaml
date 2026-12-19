@@ -1,5 +1,7 @@
 category: quick
 type: input
-text: Une machine perd $15$ % de sa valeur chaque année. Par quel nombre sa valeur est-elle multipliée chaque année ?
-answer: 0,85
-explanation: 'Une baisse de $15$ % correspond au coefficient $1 - 0{,}15 = 0{,}85$.'
+variables:
+  a: 'randint(5, 29)'
+text: 'Une machine perd ${{a}}$ % de sa valeur chaque année. Par quel nombre sa valeur est-elle multipliée chaque année ?'
+answer: '{{1 - a / 100}}'
+explanation: 'Une baisse de ${{a}}$ % correspond au coefficient $1 - {{a / 100}} = {{1 - a / 100}}$.'

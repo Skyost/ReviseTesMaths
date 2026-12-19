@@ -1,5 +1,8 @@
 category: quick
 type: input
-text: Donner le numérateur de $\frac{5}{8}$.
-answer: '5'
-explanation: 'Le numérateur est le nombre situé au-dessus du trait de fraction : ici, $5$. Il indique que l''on prend $5$ parts.'
+variables:
+  a: 'randint(2, 8)'
+  b: 'randint(9, 16)'
+text: 'Donner le numérateur de $\frac{ {{a}} }{ {{b}} }$.'
+answer: '{{a}}'
+explanation: 'Le numérateur est le nombre situé au-dessus du trait de fraction : ici, ${{a}}$. Il indique que l''on prend ${{a}}$ parts.'

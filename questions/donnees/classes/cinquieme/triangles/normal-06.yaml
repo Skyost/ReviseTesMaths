@@ -1,5 +1,7 @@
 category: normal
 type: input
-text: $ABC$ est un triangle d'aire $32$ cm². On note $I$ le milieu de $[BC]$ et $J$ celui de $[AI]$. Calculer l'aire de $ABJ$ en cm².
-answer: '8'
-explanation: 'La médiane $(AI)$ partage $ABC$ en deux triangles d''aire $32 \div 2 = 16$ cm². Dans le triangle $ABI$, $(BJ)$ est une médiane : elle le partage en deux triangles d''aire $16 \div 2 = 8$ cm². L''aire de $ABJ$ vaut donc $8$ cm².'
+variables:
+  a: 'randint(4, 20)'
+text: '$ABC$ est un triangle d''aire ${{4 * a}}$ cm². On note $I$ le milieu de $[BC]$ et $J$ celui de $[AI]$. Calculer l''aire de $ABJ$ en cm².'
+answer: '{{a}}'
+explanation: 'La médiane $(AI)$ partage $ABC$ en deux triangles d''aire ${{4 * a}} \div 2 = {{2 * a}}$ cm². Dans le triangle $ABI$, $(BJ)$ est une médiane : elle le partage en deux triangles d''aire ${{2 * a}} \div 2 = {{a}}$ cm². L''aire de $ABJ$ vaut donc ${{a}}$ cm².'

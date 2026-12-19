@@ -1,5 +1,8 @@
 category: normal
 type: input
-text: On souhaite lire un livre de $248$ pages en $9$ jours, à raison de $28$ pages par jour les huit premiers jours. Combien de pages restera-t-il à lire le dernier jour ?
-answer: '24'
-explanation: 'Les huit premiers jours, on lit $8 \times 28 = 224$ pages. Il restera donc $248 - 224 = 24$ pages à lire le dernier jour.'
+variables:
+  a: 'randint(19, 34)'
+  b: 'randint(10, 26)'
+text: 'On souhaite lire un livre de ${{8 * a + b}}$ pages en $9$ jours, à raison de ${{a}}$ pages par jour les huit premiers jours. Combien de pages restera-t-il à lire le dernier jour ?'
+answer: '{{b}}'
+explanation: 'Les huit premiers jours, on lit $8 \times {{a}} = {{8 * a}}$ pages. Il restera donc ${{8 * a + b}} - {{8 * a}} = {{b}}$ pages à lire le dernier jour.'

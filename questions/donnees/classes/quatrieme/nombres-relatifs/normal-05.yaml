@@ -1,9 +1,13 @@
 category: normal
 type: choice
-text: Un produit de $17$ facteurs non nuls contient $8$ facteurs positifs. Déterminer le signe de ce produit sans le calculer.
+variables:
+  p: 'randint(3, 15)'
+  n: 'randint(2, 17)'
+  pair: 'n % 2 == 0'
+text: 'Un produit de ${{p + n}}$ facteurs non nuls contient ${{p}}$ facteurs positifs. Déterminer le signe de ce produit sans le calculer.'
 choices:
-  - Négatif
-  - Positif
+  - '{{pair ? "Positif" : "Négatif"}}'
+  - '{{pair ? "Négatif" : "Positif"}}'
 answers:
   - 1
-explanation: 'Le produit comporte $17 - 8 = 9$ facteurs négatifs. Or, $9$ est impair : le produit est donc négatif.'
+explanation: 'Le produit comporte ${{p + n}} - {{p}} = {{n}}$ facteurs négatifs. Ici, ${{n}}$ est {{pair ? "pair" : "impair"}}. Le résultat est donc {{pair ? "positif" : "négatif"}}.'
