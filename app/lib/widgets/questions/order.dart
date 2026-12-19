@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -72,12 +73,7 @@ class OrderQuestionWidget extends StatelessWidget {
           ],
         ),
         if (displayFeedback) ...[
-          AnswerDescriptionWidget(answer: answer),
-          if (!answer.isCorrect)
-            QuestionTextWidget(
-              text: '**Ordre attendu :** ${_join(questionContext.expectedItems)}',
-              textColor: context.palette.wrong,
-            ),
+          AnswerDescriptionWidget(answer: answer, expected: _join(questionContext.expectedItems), expectedLabel: 'Ordre attendu'),
         ] else if (questionContext.separator != null)
           Center(
             child: QuestionTextWidget(
@@ -87,11 +83,7 @@ class OrderQuestionWidget extends StatelessWidget {
             ),
           )
         else
-          Text(
-            'Fais glisser les étiquettes pour les ranger.',
-            style: context.theme.typography.body.xs,
-            textAlign: TextAlign.right,
-          ),
+          const HintText('Fais glisser les étiquettes pour les ranger.', textAlign: TextAlign.center),
       ],
     );
   }
@@ -139,10 +131,13 @@ class _OrderItem extends StatelessWidget {
     final Widget item = Padding(
       padding: const EdgeInsets.only(bottom: kSeparatorSize),
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: ShapeDecoration(
           color: colors.card,
-          border: Border.all(color: correct == null ? colors.border : accent, width: correct == null ? 1 : 2),
-          borderRadius: context.theme.style.borderRadius.md,
+          shape: RoundedRectangleBorder(
+            side: correct == null ? context.palette.side : BorderSide(color: accent, width: 2),
+            borderRadius: context.theme.style.borderRadius.md,
+          ),
+          shadows: context.palette.shadow(),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

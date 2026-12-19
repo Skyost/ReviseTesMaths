@@ -1,8 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
-import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
-import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 
 /// The answer of a question being written, for one question type.
@@ -49,38 +47,6 @@ abstract class AnswerDraft extends ChangeNotifier {
     }
     super.dispose();
   }
-}
-
-/// The title and the instructions of a list of rows.
-class RowsHeader extends StatelessWidget {
-  /// The title.
-  final String title;
-
-  /// The instructions.
-  final String hint;
-
-  /// Creates a new rows header instance.
-  const RowsHeader({
-    super.key,
-    required this.title,
-    required this.hint,
-  });
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: kSeparatorSize),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: kSeparatorSize,
-      children: [
-        Text(
-          title,
-          style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w600, color: context.theme.colors.foreground),
-        ),
-        HintText(hint),
-      ],
-    ),
-  );
 }
 
 /// A button that removes a row.

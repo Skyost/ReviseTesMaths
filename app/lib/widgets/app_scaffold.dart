@@ -72,11 +72,13 @@ Widget Function(List<Widget> children) scrollableWidgetWithRefreshIndicator({
     );
 
 /// Standard header for pages with a single back action.
-FHeader backHeader(BuildContext context, String title) => FHeader.nested(
+/// The page may refuse to be left with a [PopScope]. The button is disabled if [enabled] is `false`.
+FHeader backHeader(BuildContext context, String title, {List<Widget> suffixes = const [], bool enabled = true}) => FHeader.nested(
   title: Text(title, maxLines: 2),
   prefixes: [
-    FHeaderAction.back(onPress: () => Navigator.pop(context)),
+    FHeaderAction.back(onPress: enabled ? () => Navigator.maybePop(context) : null),
   ],
+  suffixes: suffixes,
 );
 
 /// Scaffold for the app.

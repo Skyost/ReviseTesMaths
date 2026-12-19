@@ -10,8 +10,8 @@ import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/widgets/app_sheet.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/link_button.dart';
-import 'package:revise_tes_maths/widgets/sheet_title.dart';
 import 'package:revise_tes_maths/widgets/tiles.dart';
+import 'package:revise_tes_maths/widgets/titled_section.dart';
 
 /// The question list settings sheet.
 class QuestionListSettingsSheet extends StatefulWidget {
@@ -61,12 +61,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
       action: empty ? null : StartSeriesButton(onPress: () => Navigator.pop(context, settings)),
       children: empty
           ? [
-              Text(
-                'Malheureusement, il n\'y a pas encore de questions de ce type pour ce chapitre 🥺\nN\'hésite pas à en proposer une avec le bouton ci-dessous !',
-                style: context.theme.typography.body.md.copyWith(
-                  color: context.theme.colors.mutedForeground,
-                ),
-              ),
+              const HintText('Malheureusement, il n\'y a pas encore de questions de ce type pour ce chapitre 🥺\nN\'hésite pas à en proposer une avec le bouton ci-dessous !'),
               LinkButton(
                 url: newQuestionUrl,
                 icon: FLucideIcons.gitPullRequest,
@@ -86,7 +81,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                   onChange: (level) => setState(() => settings = fluency.copyWith(level: level)),
                 ),
               if (settings case final MentalCalculationQuestionListSettings mental) ...[
-                SheetSection(
+                TitledSection(
                   title: 'Opérations',
                   child: _ToggleRow<Operation>(
                     options: Operation.values,
@@ -101,7 +96,7 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                     onChange: (operations) => setState(() => settings = mental.copyWith(operations: operations)),
                   ),
                 ),
-                SheetSection(
+                TitledSection(
                   title: 'Taille des nombres',
                   child: _ToggleRow<NumberSize>(
                     options: NumberSize.values,
@@ -178,24 +173,20 @@ class _FluencyLevelSelect extends ConsumerWidget {
     if (selected == null) {
       return const SizedBox.shrink();
     }
-    return SheetSection(
-      title: 'Niveau',
-      child: FSelect<String>(
-        description: selected.description == null ? null : Text(selected.description!),
-        contentConstraints: const FAutoWidthPortalConstraints(maxHeight: 360),
-        items: {
-          for (final Chapter chapter in levels) chapter.name: chapter.id,
-        },
-        control: .managed(
-          initial: level,
-          toggleable: false,
-          onChange: (level) {
-            if (level != null) {
-              onChange(level);
-            }
-          },
+    return FTileGroup(
+      label: const Text('Niveau'),
+      description: selected.description == null ? null : Text(selected.description!),
+      children: [
+        SelectMenuTile<Chapter>(
+          title: const Text('Classe'),
+          options: levels,
+          label: (chapter) => chapter.name,
+          icon: (_) => FLucideIcons.graduationCap,
+          value: selected,
+          maxHeight: 360,
+          onChange: (chapter) => onChange(chapter.id),
         ),
-      ),
+      ],
     );
   }
 }
@@ -212,7 +203,7 @@ class StartSeriesButton extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: kSeparatorSize),
     child: FButton(
-      prefix: const Icon(FLucideIcons.check),
+      suffix: const Icon(FLucideIcons.arrowRight),
       onPress: onPress,
       child: const Text("C'est parti !"),
     ),
@@ -236,7 +227,7 @@ class ChronometerTile extends StatelessWidget {
     label: const Text('Rythme'),
     children: [
       SwitchTile(
-        icon: FLucideIcons.clock,
+        icon: FLucideIcons.timer,
         title: const Text('Chronomètre'),
         subtitle: const Text('Mesurer la durée de la série', maxLines: 2),
         value: value,
@@ -295,7 +286,7 @@ class QuestionCountTile extends StatelessWidget {
             ),
           ],
         )
-      : SheetSection(
+      : TitledSection(
           title: 'Nombre de questions',
           child: FTextField(
             description: Align(

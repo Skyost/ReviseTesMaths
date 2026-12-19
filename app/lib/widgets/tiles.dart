@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 
 /// A tile that opens another screen or starts a series, with a chevron on its end.
 class NavigationTile extends StatelessWidget with FTileMixin {
@@ -15,6 +16,9 @@ class NavigationTile extends StatelessWidget with FTileMixin {
   /// The details, displayed before the chevron.
   final Widget? details;
 
+  /// Whether the tile opens the browser instead of a screen of the app.
+  final bool external;
+
   /// Triggered when the tile is pressed. The tile ignores presses when it is `null`.
   final VoidCallback? onPress;
 
@@ -25,6 +29,7 @@ class NavigationTile extends StatelessWidget with FTileMixin {
     required this.title,
     this.subtitle,
     this.details,
+    this.external = false,
     this.onPress,
   });
 
@@ -34,25 +39,89 @@ class NavigationTile extends StatelessWidget with FTileMixin {
     title: title,
     subtitle: subtitle,
     details: details,
-    suffix: const Icon(FLucideIcons.chevronRight),
+    suffix: Icon(external ? FLucideIcons.externalLink : FLucideIcons.chevronRight),
     onPress: onPress,
   );
 }
 
-/// Merges a tile with its checkbox, radio button or switch, so that screen readers announce
-/// a single control with its label and its state.
-class MergedTile extends StatelessWidget with FTileMixin {
-  /// The tile.
-  final FTile child;
+/// How a choice is shown in the correction.
+enum ChoiceFeedback {
+  /// The expected answer, whether or not it was chosen.
+  expected,
 
-  /// Creates a new merged tile instance.
-  const MergedTile({
+  /// A choice of the student that is wrong.
+  wrong,
+
+  /// A choice rightly left aside.
+  other;
+
+  /// Returns the feedback of a choice.
+  static ChoiceFeedback of({required bool selected, required bool expected}) => expected
+      ? ChoiceFeedback.expected
+      : selected
+      ? ChoiceFeedback.wrong
+      : ChoiceFeedback.other;
+
+  /// The text color, or `null` for the default one.
+  Color? color(BuildContext context) => switch (this) {
+    ChoiceFeedback.expected => context.palette.right,
+    ChoiceFeedback.wrong => context.palette.wrong,
+    ChoiceFeedback.other => null,
+  };
+}
+
+/// A tile to pick one or several options, with its radio button or checkbox at the start.
+/// Screen readers announce a single control with its label and its state.
+class ChoiceTile extends StatelessWidget with FTileMixin {
+  /// The title.
+  final Widget title;
+
+  /// The subtitle.
+  final Widget? subtitle;
+
+  /// The trailing widget, usually an [Icon].
+  final Widget? suffix;
+
+  /// Whether the option is selected.
+  final bool selected;
+
+  /// Whether several options can be selected.
+  final bool multiple;
+
+  /// Triggered when the option is pressed.
+  final VoidCallback? onPress;
+
+  /// The mark that replaces the control in the correction.
+  final ChoiceFeedback? feedback;
+
+  /// Creates a new choice tile instance.
+  const ChoiceTile({
     super.key,
-    required this.child,
+    required this.title,
+    this.subtitle,
+    this.suffix,
+    required this.selected,
+    this.multiple = false,
+    this.onPress,
+    this.feedback,
   });
 
   @override
-  Widget build(BuildContext context) => MergeSemantics(child: child);
+  Widget build(BuildContext context) => MergeSemantics(
+    child: FTile(
+      prefix: switch (feedback) {
+        ChoiceFeedback.expected => Icon(FLucideIcons.circleCheck, color: context.palette.right, semanticLabel: 'Réponse attendue'),
+        ChoiceFeedback.wrong => Icon(FLucideIcons.circleX, color: context.palette.wrong, semanticLabel: 'Mauvaise réponse'),
+        ChoiceFeedback.other => Icon(FLucideIcons.circle, color: context.theme.colors.mutedForeground.withValues(alpha: 0.5)),
+        null when multiple => FCheckbox(value: selected, onChange: (_) => onPress?.call()),
+        null => FRadio(value: selected, onChange: (_) => onPress?.call()),
+      },
+      title: title,
+      subtitle: subtitle,
+      suffix: suffix,
+      onPress: feedback == null ? onPress : null,
+    ),
+  );
 }
 
 /// A tile with a switch, that can also be toggled by pressing the tile.
@@ -83,7 +152,7 @@ class SwitchTile extends StatelessWidget with FTileMixin {
   });
 
   @override
-  Widget build(BuildContext context) => MergedTile(
+  Widget build(BuildContext context) => MergeSemantics(
     child: FTile(
       enabled: value != null,
       prefix: Icon(icon),
@@ -115,6 +184,9 @@ class SelectMenuTile<T> extends StatelessWidget with FTileMixin {
   /// The selected option, or `null` while it is loading.
   final T? value;
 
+  /// The maximum height of the menu.
+  final double maxHeight;
+
   /// Triggered when another option is selected.
   final ValueChanged<T> onChange;
 
@@ -126,6 +198,7 @@ class SelectMenuTile<T> extends StatelessWidget with FTileMixin {
     required this.label,
     required this.icon,
     required this.value,
+    this.maxHeight = double.infinity,
     required this.onChange,
   });
 
@@ -135,6 +208,7 @@ class SelectMenuTile<T> extends StatelessWidget with FTileMixin {
     return FSelectMenuTile<T>(
       enabled: value != null,
       autoHide: true,
+      maxHeight: maxHeight,
       prefix: value == null ? null : Icon(icon(value)),
       title: title,
       subtitle: Text(value == null ? '' : label(value)),

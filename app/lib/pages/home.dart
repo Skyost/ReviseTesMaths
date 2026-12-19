@@ -144,17 +144,17 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
         label: const Text('Entraînement général'),
         children: [
           NavigationTile(
-            prefix: const Icon(FLucideIcons.calculator),
+            prefix: const AccentIcon(child: Icon(FLucideIcons.calculator)),
             title: const Text('Calcul mental'),
             onPress: isLoading ? null : startMentalCalculation,
           ),
           NavigationTile(
-            prefix: const Icon(FLucideIcons.zap),
+            prefix: const AccentIcon(child: Icon(FLucideIcons.zap)),
             title: const Text('Automatismes'),
             onPress: isLoading ? null : startFluency,
           ),
           NavigationTile(
-            prefix: const Icon(FLucideIcons.messageCircleQuestionMark),
+            prefix: const AccentIcon(child: Icon(FLucideIcons.messageCircleQuestionMark)),
             title: const Text('Questions personnalisées', softWrap: true, maxLines: 3),
             onPress: isLoading ? null : () => Navigator.pushNamed(context, CustomDecksPage.routeName),
           ),
@@ -164,12 +164,12 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
         label: const Text('Paramètres'),
         children: [
           NavigationTile(
-            prefix: const Icon(FLucideIcons.settings),
+            prefix: const AccentIcon(child: Icon(FLucideIcons.settings)),
             title: const Text('Paramètres de l\'application', maxLines: 2),
             onPress: isLoading ? null : openSettings,
           ),
           NavigationTile(
-            prefix: const Icon(FLucideIcons.smartphone),
+            prefix: const AccentIcon(child: Icon(FLucideIcons.smartphone)),
             title: const Text('À propos'),
             onPress: isLoading ? null : () => Navigator.pushNamed(context, AboutPage.routeName),
           ),

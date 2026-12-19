@@ -1,8 +1,8 @@
-import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
@@ -79,26 +79,13 @@ class _MathAnswerWidgetState extends State<MathAnswerWidget> {
         ),
         const SizedBox(height: kSeparatorSize),
         if (widget.displayFeedback) ...[
-          AnswerDescriptionWidget(answer: widget.answer),
-          if (!correct)
-            QuestionTextWidget(
-              text: '**Réponse :** ${widget.expectedAnswer}.',
-              textColor: context.palette.wrong,
-            ),
-          if (widget.hint != null)
-            Text(
-              widget.hint!,
-              style: context.theme.typography.body.sm.copyWith(color: context.theme.colors.mutedForeground),
-            ),
+          AnswerDescriptionWidget(answer: widget.answer, expected: '${widget.expectedAnswer}.'),
+          if (widget.hint != null) HintText(widget.hint!),
         ] else ...[
           if (widget.instructions != null)
             Padding(
               padding: const EdgeInsets.only(bottom: kSeparatorSize),
-              child: Text(
-                widget.instructions!,
-                textAlign: TextAlign.center,
-                style: context.theme.typography.body.sm.copyWith(color: context.theme.colors.mutedForeground),
-              ),
+              child: HintText(widget.instructions!, textAlign: TextAlign.center),
             ),
           MathKeyboard(
             controller: controller,

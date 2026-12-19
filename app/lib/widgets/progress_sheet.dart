@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/settings.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/app_sheet.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
@@ -67,7 +68,7 @@ Future<void> showProgressSheet(BuildContext context) => showAppSheet<void>(
             spacing: kTinySpacing,
             children: [
               if (stacked) badge,
-              Text(title, style: const TextStyle(fontWeight: .w800)),
+              Text(title, style: TextStyle(fontWeight: context.palette.strong)),
               HintText(explanation),
             ],
           ),

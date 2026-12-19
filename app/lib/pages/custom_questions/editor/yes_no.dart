@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
+import 'package:revise_tes_maths/widgets/tiles.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 
 /// Whether the statement of a question being written is true.
@@ -33,11 +34,8 @@ class YesNoDraft extends AnswerDraft {
     label: const Text('Cette affirmation est…'),
     children: [
       for (final bool value in [true, false])
-        FTile(
-          prefix: FRadio(
-            value: answer == value,
-            onChange: (_) => change(value),
-          ),
+        ChoiceTile(
+          selected: answer == value,
           title: Text(value ? 'Vraie' : 'Fausse'),
           onPress: () => change(value),
         ),

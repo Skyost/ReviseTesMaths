@@ -103,7 +103,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
           child: Table(
             defaultColumnWidth: const IntrinsicColumnWidth(),
             defaultVerticalAlignment: TableCellVerticalAlignment.intrinsicHeight,
-            border: TableBorder.all(color: colors.border, borderRadius: context.theme.style.borderRadius.md),
+            border: TableBorder.all(color: colors.border, width: context.palette.side.width, borderRadius: context.theme.style.borderRadius.md),
             children: [
               for (final List<Widget> row in cells)
                 TableRow(
@@ -147,7 +147,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
     }
     return Column(
       mainAxisSize: MainAxisSize.min,
-      spacing: 2,
+      spacing: kTinySpacing,
       children: [
         field,
         MathInputFormula(

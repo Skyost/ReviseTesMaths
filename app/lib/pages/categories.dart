@@ -6,6 +6,7 @@ import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/settings.dart';
 import 'package:revise_tes_maths/pages/questions/series.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/async_read.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/chapter_list.dart';
@@ -40,10 +41,7 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
     final Chapter? chapter = ref.watch(chapterListProvider).value?.where((chapter) => chapter.id == widget.chapterId).firstOrNull;
     return AppScaffold(
       center: false,
-      header: FHeader.nested(
-        prefixes: [FHeaderAction.back(onPress: () => Navigator.pop(context))],
-        title: const Text('Questions'),
-      ),
+      header: backHeader(context, 'Questions'),
       children: [
         if (chapter != null)
           Row(
@@ -51,15 +49,12 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
             children: [
               AccentIcon(child: ChapterIcon(chapter.iconCodePoint)),
               Expanded(
-                child: Text(chapter.name, style: context.theme.typography.body.lg.copyWith(fontWeight: FontWeight.w800)),
+                child: Text(chapter.name, style: context.theme.typography.body.lg.copyWith(fontWeight: context.palette.strong)),
               ),
             ],
           ),
-        const Text(
-          'Quel type de questions souhaites-tu faire ?',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
         FTileGroup(
+          label: const Text('Type de questions'),
           children: [
             for (final item in _Category.values)
               NavigationTile(

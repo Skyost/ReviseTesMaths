@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -65,54 +66,35 @@ class ChoiceQuestionWidget extends StatelessWidget {
         )
       else
         FTileGroup(
-          description: displayFeedback
-              ? AnswerDescriptionWidget(answer: answer)
-              : _single
-              ? null
-              : const Text('Plusieurs réponses attendues'),
+          description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
           children: [
-            for (int i = 0; i < questionContext.parsedChoices.length; i++)
-              if (displayFeedback)
-                FTile(
-                  suffix: FCheckbox(
-                    value: answer.object.contains(i) || questionContext.targetChoices.contains(i),
-                    style: answer.object.contains(i) || questionContext.targetChoices.contains(i)
-                        ? .delta(
-                            decoration: .delta([
-                              .all(.shapeDelta(color: questionContext.targetChoices.contains(i) ? context.palette.right : context.palette.wrong)),
-                            ]),
-                          )
-                        : const .context(),
-                  ),
-                  enabled: false,
-                  title: QuestionTextWidget(
-                    text: questionContext.parsedChoices[i],
-                    textColor: answer.object.contains(i) || questionContext.targetChoices.contains(i)
-                        ? (questionContext.targetChoices.contains(i) ? context.palette.right : context.palette.wrong)
-                        : null,
-                  ),
-                )
-              else
-                MergedTile(
-                  child: FTile(
-                    prefix: context.palette.modern ? _ChoiceLetter(index: i, selected: answer.object.contains(i)) : null,
-                    suffix: _single
-                        ? FRadio(value: answer.object.contains(i), onChange: (_) => _updateAnswer(i))
-                        : FCheckbox(
-                            value: answer.object.contains(i),
-                            onChange: (value) => _updateAnswer(i, add: value),
-                          ),
-                    title: QuestionTextWidget(
-                      text: questionContext.parsedChoices[i],
-                      isLabel: true,
-                    ),
-                    onPress: () => _updateAnswer(i),
-                  ),
-                ),
+            for (int i = 0; i < questionContext.parsedChoices.length; i++) _createTile(context, i),
           ],
+        ),
+      if (!questionContext.question.fillBlank && !displayFeedback && !_single)
+        const Padding(
+          padding: EdgeInsets.only(top: kSeparatorSize),
+          child: HintText('Plusieurs réponses attendues', textAlign: TextAlign.center),
         ),
     ],
   );
+
+  /// Creates the tile of a choice, marked as right or wrong in the correction.
+  ChoiceTile _createTile(BuildContext context, int index) {
+    final bool selected = answer.object.contains(index);
+    final ChoiceFeedback? feedback = displayFeedback ? ChoiceFeedback.of(selected: selected, expected: questionContext.targetChoices.contains(index)) : null;
+    return ChoiceTile(
+      multiple: !_single,
+      selected: selected,
+      feedback: feedback,
+      title: QuestionTextWidget(
+        text: questionContext.parsedChoices[index],
+        textColor: feedback?.color(context),
+        isLabel: true,
+      ),
+      onPress: () => _updateAnswer(index),
+    );
+  }
 
   /// Whether selecting a choice replaces the previous answer.
   bool get _single => questionContext.targetChoices.length == 1;
@@ -140,46 +122,15 @@ class ChoiceQuestionWidget extends StatelessWidget {
   }
 
   /// Updates the user answer.
-  void _updateAnswer(int index, {bool? add}) {
+  void _updateAnswer(int index) {
     if (_single) {
       onAnswerUpdated?.call({index});
       return;
     }
     final Set<int> answers = Set.of(answer.object);
-    add ??= !answers.contains(index);
-    if (add) {
+    if (!answers.remove(index)) {
       answers.add(index);
-    } else {
-      answers.remove(index);
     }
     onAnswerUpdated?.call(answers);
-  }
-}
-
-class _ChoiceLetter extends StatelessWidget {
-  final int index;
-  final bool selected;
-
-  const _ChoiceLetter({required this.index, required this.selected});
-
-  @override
-  Widget build(BuildContext context) {
-    final FColors colors = context.theme.colors;
-    final TextStyle textStyle = context.theme.typography.body.sm;
-    return Container(
-      // A square, so that the choices stay aligned whatever the width of the letter.
-      width: MediaQuery.textScalerOf(context).scale(textStyle.fontSize ?? 14) + 18,
-      padding: const EdgeInsets.symmetric(vertical: 9),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(color: selected ? context.palette.action : colors.muted, borderRadius: BorderRadius.circular(kSmallRadius)),
-      child: Text(
-        String.fromCharCode(65 + index),
-        style: textStyle.copyWith(
-          color: selected ? context.palette.onAction : colors.mutedForeground,
-          fontWeight: .w800,
-          height: 1,
-        ),
-      ),
-    );
   }
 }

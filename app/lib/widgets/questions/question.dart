@@ -115,23 +115,42 @@ class QuestionWidget<T> extends StatelessWidget {
   };
 }
 
-/// The answer description widget.
+/// Tells whether the answer is right, followed by the expected one if it is not.
 class AnswerDescriptionWidget extends StatelessWidget {
   /// The user answer.
   final Answer<Object?> answer;
+
+  /// The expected answer, when the question does not already show it.
+  final String? expected;
+
+  /// The text before the [expected] answer.
+  final String expectedLabel;
 
   /// Creates a new answer description widget.
   const AnswerDescriptionWidget({
     super.key,
     required this.answer,
+    this.expected,
+    this.expectedLabel = 'Réponse attendue',
   });
 
   @override
-  Widget build(BuildContext context) => Text(
-    answer.isCorrect ? 'Bonne réponse !' : 'Mauvaise réponse.',
-    style: context.theme.typography.body.sm.copyWith(
-      fontWeight: FontWeight.bold,
-      color: answer.isCorrect ? context.palette.right : context.palette.wrong,
-    ),
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        answer.isCorrect ? 'Bonne réponse !' : 'Mauvaise réponse.',
+        style: context.theme.typography.body.sm.copyWith(
+          fontWeight: FontWeight.bold,
+          color: answer.isCorrect ? context.palette.right : context.palette.wrong,
+        ),
+      ),
+      if (expected != null && !answer.isCorrect)
+        QuestionTextWidget(
+          text: '**$expectedLabel :** $expected',
+          textColor: context.palette.right,
+        ),
+    ],
   );
 }
