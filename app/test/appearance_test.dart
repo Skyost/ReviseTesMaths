@@ -30,6 +30,18 @@ void main() {
   });
 
   for (final brightness in Brightness.values) {
+    test('Primary buttons keep a contrasting fill on hover and press in ${brightness.name} mode', () {
+      for (final color in [null, ...GradeColors.values.map((grade) => grade.background)]) {
+        final theme = buildAppTheme(brightness, gradeColor: color);
+        final button = theme.buttonStyles.primary.md;
+        for (final state in [FTappableVariant.hovered, FTappableVariant.pressed]) {
+          final decoration = button.decoration.resolve({state}) as ShapeDecoration;
+          expect(decoration.color, theme.extension<AppPalette>().action);
+          expect(_contrast(button.contentStyle.textStyle.resolve({state}).color!, decoration.color!), greaterThanOrEqualTo(4.5));
+        }
+      }
+    });
+
     test('Action labels, links and selections retain text contrast in ${brightness.name} mode', () {
       for (final grade in GradeColors.values) {
         final theme = buildAppTheme(brightness, gradeColor: grade.background);
@@ -81,7 +93,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await select('Couleurs de la classe');
+    await select('Moderne');
     expect(palette().gradeColor, AppPalette.sun);
     expect(preferences.getString(interfaceStyleSetting.key), 'grade');
     for (final label in ['6ème', '3ème', '1ère STMG']) {
@@ -94,7 +106,7 @@ void main() {
     container.invalidate(interfaceStyleProvider);
     await tester.pumpAndSettle();
     expect(palette().byGrade, isTrue);
-    await select('Cahier');
+    await select('Néo-brutalisme');
     expect(palette().byGrade, isFalse);
     expect(preferences.getString(interfaceStyleSetting.key), 'notebook');
     expect(preferences.getString('theme'), isNull);

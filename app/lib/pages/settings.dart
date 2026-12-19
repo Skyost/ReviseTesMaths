@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/error_reporting.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/reminders/revision_reminders.dart';
@@ -11,8 +10,7 @@ import 'package:revise_tes_maths/model/settings/entry.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/backup.dart';
-import 'package:revise_tes_maths/widgets/hint_text.dart';
-import 'package:revise_tes_maths/widgets/memorization_chip.dart';
+import 'package:revise_tes_maths/widgets/progress_sheet.dart';
 import 'package:revise_tes_maths/widgets/tiles.dart';
 
 /// The settings page.
@@ -27,133 +25,93 @@ class SettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => AppScaffold(
-    header: FHeader.nested(
-      title: const Text('Paramètres'),
-      prefixes: [
-        FHeaderAction.back(
-          onPress: () => Navigator.pop(context),
-        ),
-      ],
-    ),
+    header: backHeader(context, 'Paramètres'),
     center: false,
-    spacing: kSeparatorSize,
     children: [
-      _AppearanceTile(
-        provider: interfaceStyleProvider,
-        title: 'Style de l’interface',
-        options: InterfaceStyle.values,
-        label: (style) => switch (style) {
-          InterfaceStyle.notebook => 'Cahier',
-          InterfaceStyle.grade => 'Couleurs de la classe',
-        },
-        icon: (style) => style == InterfaceStyle.notebook ? FLucideIcons.notebookPen : FLucideIcons.palette,
-      ),
-      _AppearanceTile(
-        provider: themeSettingsEntryProvider,
-        title: "Thème de l'application",
-        options: ThemeMode.values,
-        label: (theme) => switch (theme) {
-          ThemeMode.light => 'Lumineux',
-          ThemeMode.dark => 'Sombre',
-          ThemeMode.system => 'Système',
-        },
-        icon: (theme) => switch (theme) {
-          ThemeMode.light => FLucideIcons.sun,
-          ThemeMode.dark => FLucideIcons.moon,
-          ThemeMode.system => FLucideIcons.eclipse,
-        },
-      ),
-      _SettingsSwitchTile(
-        provider: enableScoresSettingsEntryProvider,
-        icon: FLucideIcons.flame,
-        title: const Text('Scores'),
-        subtitle: const Text('Activer les ${FlameScore.emoji} et les ${ClapScore.emoji}'),
-      ),
-      _SettingsSwitchTile(
-        provider: enableMemorizationChipsSettingsEntryProvider,
-        icon: FLucideIcons.lightbulb,
-        title: const Text('Pastilles de mémorisation', maxLines: 2),
-        subtitle: const Text('Activer les pastilles de mémorisation', maxLines: 2),
-      ),
-      Align(
-        alignment: Alignment.centerRight,
-        child: GestureDetector(
-          onTap: () => showMessageDialog(
-            context: context,
-            title: const Text('Pastilles de mémorisation'),
-            body: const Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'Les pastilles de mémorisation reposent sur le principe de ',
-                  ),
-                  TextSpan(
-                    text: 'mémorisation active',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  TextSpan(
-                    text: ' :\n',
-                  ),
-                  WidgetSpan(
-                    alignment: PlaceholderAlignment.middle,
-                    child: MemorizationChipWidget(
-                      needsRevision: false,
-                    ),
-                  ),
-                  TextSpan(
-                    text: ' Mémorisation satisfaisante.\n',
-                  ),
-                  WidgetSpan(
-                    alignment: PlaceholderAlignment.middle,
-                    child: MemorizationChipWidget(
-                      needsRevision: true,
-                    ),
-                  ),
-                  TextSpan(
-                    text: ' Mémorisation non satisfaisante.\n',
-                  ),
-                  TextSpan(
-                    text: 'Les pastilles de mémorisation s\'actualisent à l\'issue des séries de questions et des bonnes réponses apportées au cours de celles-ci.\n',
-                  ),
-                  TextSpan(
-                    text: 'Un mauvais niveau de mémorisation ne signifie pas qu\'il faut obligatoirement réviser le chapitre ; cela veut simplement dire que les dernières révisions commencent à dater et qu\'il est conseillé de refaire une série de questions dessus pour parfaire la mémorisation.\n',
-                  ),
-                  TextSpan(
-                    text: 'À l\'inverse, un bon niveau de mémorisation ne signifie pas qu\'il ne reste plus aucun travail à effectuer sur le chapitre.',
-                  ),
-                ],
-              ),
-            ),
+      FTileGroup(
+        label: const Text('Apparence'),
+        children: [
+          _SettingsSelectTile(
+            provider: interfaceStyleProvider,
+            title: 'Style de l’interface',
+            options: InterfaceStyle.values,
+            label: (style) => switch (style) {
+              InterfaceStyle.notebook => 'Néo-brutalisme',
+              InterfaceStyle.grade => 'Moderne',
+            },
+            icon: (style) => style == InterfaceStyle.notebook ? FLucideIcons.notebookPen : FLucideIcons.palette,
           ),
-          child: const HintText(
-            'À quoi ça sert ?',
-            small: true,
-            textAlign: TextAlign.right,
+          _SettingsSelectTile(
+            provider: themeSettingsEntryProvider,
+            title: "Thème de l'application",
+            options: ThemeMode.values,
+            label: (theme) => switch (theme) {
+              ThemeMode.light => 'Lumineux',
+              ThemeMode.dark => 'Sombre',
+              ThemeMode.system => 'Système',
+            },
+            icon: (theme) => switch (theme) {
+              ThemeMode.light => FLucideIcons.sun,
+              ThemeMode.dark => FLucideIcons.moon,
+              ThemeMode.system => FLucideIcons.eclipse,
+            },
           ),
-        ),
+        ],
       ),
-      if (RevisionReminders.isSupported) _RevisionRemindersTile(),
-      _SettingsSwitchTile(
-        provider: autoRefreshCurrentGradeSettingsEntryProvider,
-        icon: FLucideIcons.refreshCcw,
-        title: const Text('Rafraîchissement automatique', maxLines: 3),
-        subtitle: const Text("Mettre à jour les questions à l'ouverture de l'application", maxLines: 4),
+      FTileGroup(
+        label: const Text('Ma progression'),
+        children: [
+          _SettingsSwitchTile(
+            provider: enableScoresSettingsEntryProvider,
+            icon: FLucideIcons.flame,
+            title: const Text('Scores'),
+            subtitle: const Text('Activer les ${FlameScore.emoji} et les ${ClapScore.emoji}'),
+          ),
+          _SettingsSwitchTile(
+            provider: enableMemorizationChipsSettingsEntryProvider,
+            icon: FLucideIcons.lightbulb,
+            title: const Text('Pastilles de mémorisation', maxLines: 2),
+            subtitle: const Text('Repérer les chapitres à revoir', maxLines: 2),
+          ),
+          NavigationTile(
+            prefix: const Icon(FLucideIcons.circleHelp),
+            title: const Text('Comprendre les scores et les pastilles', maxLines: 3),
+            onPress: () => showProgressSheet(context),
+          ),
+        ],
       ),
-      if (ref.watch(currentGradeProvider).value != null) _SynchronizeGradeTile(),
-      if (ref.watch(errorReportingProvider).isConfigured)
-        _SettingsSwitchTile(
-          provider: enableErrorReportingSettingsEntryProvider,
-          icon: FLucideIcons.bug,
-          title: const Text('Rapports d’erreurs'),
-          subtitle: const Text('Envoyer des informations techniques pour aider à corriger les bugs.', maxLines: 4),
-        ),
+      if (RevisionReminders.isSupported) _RevisionRemindersSection(),
+      FTileGroup(
+        label: const Text('Synchronisation'),
+        children: [
+          _SettingsSwitchTile(
+            provider: autoRefreshCurrentGradeSettingsEntryProvider,
+            icon: FLucideIcons.refreshCcw,
+            title: const Text('Rafraîchissement automatique', maxLines: 3),
+            subtitle: const Text("Mettre à jour les questions à l'ouverture de l'application", maxLines: 4),
+          ),
+          if (ref.watch(currentGradeProvider).value != null) _SynchronizeGradeTile(),
+        ],
+      ),
       const BackupActions(),
+      if (ref.watch(errorReportingProvider).isConfigured)
+        FTileGroup(
+          label: const Text('Confidentialité'),
+          children: [
+            _SettingsSwitchTile(
+              provider: enableErrorReportingSettingsEntryProvider,
+              icon: FLucideIcons.bug,
+              title: const Text('Rapports d’erreurs'),
+              subtitle: const Text('Envoyer des informations techniques pour aider à corriger les bugs.', maxLines: 4),
+            ),
+          ],
+        ),
     ],
   );
 }
 
 /// Allows the student to update the selected grade independently of the startup setting.
-class _SynchronizeGradeTile extends ConsumerStatefulWidget {
+class _SynchronizeGradeTile extends ConsumerStatefulWidget with FTileMixin {
   @override
   ConsumerState<_SynchronizeGradeTile> createState() => _SynchronizeGradeTileState();
 }
@@ -195,15 +153,12 @@ class _SynchronizeGradeTileState extends ConsumerState<_SynchronizeGradeTile> {
 }
 
 /// Enables the revision reminders once notifications are allowed, and picks their hour.
-class _RevisionRemindersTile extends ConsumerWidget {
+class _RevisionRemindersSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     AsyncValue<bool> enabled = ref.watch(enableRevisionRemindersSettingsEntryProvider);
-    AsyncValue<int> hour = ref.watch(revisionReminderHourSettingsEntryProvider);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: kSeparatorSize,
+    return FTileGroup(
+      label: const Text('Notifications'),
       children: [
         SwitchTile(
           icon: FLucideIcons.bellRing,
@@ -212,21 +167,13 @@ class _RevisionRemindersTile extends ConsumerWidget {
           value: enabled.value,
           onChange: (value) => changeValue(context, ref, value),
         ),
-        if (enabled.value == true && hour is AsyncData<int>)
-          FSelect<int>(
-            label: const Text('Heure des rappels'),
-            items: {
-              for (int value in kRevisionReminderHours) '$value h': value,
-            },
-            control: .managed(
-              initial: hour.value,
-              toggleable: false,
-              onChange: (value) {
-                if (value != null) {
-                  ref.read(revisionReminderHourSettingsEntryProvider.notifier).changeValue(value);
-                }
-              },
-            ),
+        if (enabled.value == true)
+          _SettingsSelectTile(
+            provider: revisionReminderHourSettingsEntryProvider,
+            title: 'Heure des rappels',
+            options: kRevisionReminderHours,
+            label: (hour) => '$hour h',
+            icon: (_) => FLucideIcons.clock,
           ),
       ],
     );
@@ -249,7 +196,7 @@ class _RevisionRemindersTile extends ConsumerWidget {
 }
 
 /// A switch bound to a boolean setting.
-class _SettingsSwitchTile extends ConsumerWidget {
+class _SettingsSwitchTile extends ConsumerWidget with FTileMixin {
   /// The provider instance.
   final SettingsEntryProvider<bool> provider;
 
@@ -280,15 +227,15 @@ class _SettingsSwitchTile extends ConsumerWidget {
   );
 }
 
-/// A single-choice menu backed by a saved enum preference.
-class _AppearanceTile<T extends Enum> extends ConsumerWidget {
+/// A single-choice menu backed by a saved preference.
+class _SettingsSelectTile<T extends Object> extends ConsumerWidget with FTileMixin {
   final SettingsEntryProvider<T> provider;
   final String title;
   final List<T> options;
   final String Function(T) label;
   final IconData Function(T) icon;
 
-  const _AppearanceTile({required this.provider, required this.title, required this.options, required this.label, required this.icon});
+  const _SettingsSelectTile({required this.provider, required this.title, required this.options, required this.label, required this.icon});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => SelectMenuTile<T>(

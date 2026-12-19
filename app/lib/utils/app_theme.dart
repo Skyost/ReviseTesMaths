@@ -343,8 +343,8 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
         shadows: outlined ? palette.shadow() : null,
       ),
       variants: {
-        [.hovered]: .shapeDelta(shadows: outlined ? palette.shadow(4) : null, color: outlined ? null : colors.secondary),
-        [.pressed]: .shapeDelta(shadows: outlined ? palette.shadow(1) : null, color: outlined ? null : colors.secondary),
+        [.hovered]: .shapeDelta(shadows: outlined ? palette.shadow(4) : null, color: outlined ? color : colors.secondary),
+        [.pressed]: .shapeDelta(shadows: outlined ? palette.shadow(1) : null, color: outlined ? color : colors.secondary),
         //
         [.disabled]: .shapeDelta(color: outlined ? colors.muted : null, shadows: const []),
         //
