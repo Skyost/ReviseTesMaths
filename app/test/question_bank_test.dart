@@ -3,7 +3,6 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:drift/native.dart';
-import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
@@ -14,6 +13,7 @@ import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/que
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:vector_graphics/vector_graphics.dart';
+import 'package:val_latex_flutter/val_latex_flutter.dart';
 
 /// Checks synchronization and the compiled question bank, when available.
 void main() {
@@ -202,7 +202,7 @@ void _checkQuestion(ChapterQuestionContext context, String id) {
     expect(text, isNot(matches(RegExp(r'{{|\bnull\b|\bNaN\b'))), reason: id);
     for (final match in RegExp(r'(?<!\\)\$([^$]+)\$').allMatches(text)) {
       final tex = match.group(1)!;
-      expect(Math.tex(tex).parseError, isNull, reason: '$id — $tex');
+      expect(parseLatex(tex).errors, isEmpty, reason: '$id — $tex');
     }
   }
 }

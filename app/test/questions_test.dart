@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
@@ -25,6 +24,7 @@ import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:val_latex_flutter/val_latex_flutter.dart';
 
 Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => ProviderScope(
   child: MaterialApp(
@@ -37,27 +37,14 @@ Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => Pro
   ),
 );
 
-Future<void> _loadMathFonts(WidgetTester tester) async {
-  // Use the bundled math fonts. Flutter's test font gives every symbol the same width.
-  await tester.runAsync(() async {
-    final fonts = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
-    for (final font in fonts) {
-      String family = font['family'];
-      if (!family.startsWith('packages/flutter_math_fork/')) {
-        continue;
-      }
-      FontLoader loader = FontLoader(family);
-      for (final face in font['fonts']) {
-        loader.addFont(rootBundle.load(face['asset']));
-      }
-      await loader.load();
-    }
-  });
+/// Each formula paints all its glyphs in one render object.
+Iterable<RenderMath> _formulas(WidgetTester tester, {Finder? within}) {
+  final formulas = find.byElementPredicate((element) => element is RenderObjectElement && element.renderObject is RenderMath);
+  return tester.renderObjectList<RenderMath>(within == null ? formulas : find.descendant(of: within, matching: formulas));
 }
 
 void main() {
   testWidgets('Every active table cell stays visible while typing on a narrow phone', (tester) async {
-    await _loadMathFonts(tester);
     tester.view
       ..devicePixelRatio = 1
       ..physicalSize = const Size(320, 568);
@@ -94,7 +81,6 @@ void main() {
   });
 
   testWidgets('An eight-column variation table fits in a narrow question', (tester) async {
-    await _loadMathFonts(tester);
     const table = r'''Lire les variations de $f$.
 
 | $x$ | $-3$ |   | $-1$ |   | $2$ |   | $5$ |
@@ -114,7 +100,7 @@ void main() {
     expect(find.descendant(of: find.byType(Table), matching: find.byType(Math)), findsWidgets);
   });
 
-  // Accents such as \overline cannot report their intrinsic size, which tables need for their columns.
+  // Include accents such as \overline when measuring the intrinsic width of table columns.
   for (final grade in ['sixieme', 'cinquieme', 'quatrieme', 'troisieme', 'seconde', 'premiere-stmg']) {
     final bundle = File('../website/public/api/v1/$grade/bundle.json');
     testWidgets('Every table of $grade is laid out on a phone', (tester) async {
@@ -127,6 +113,9 @@ void main() {
         await tester.pumpWidget(_app(QuestionDisplay(key: ObjectKey(question), questions: [ChapterQuestionContext(question)], answers: const [])));
         await tester.pump();
         expect(tester.takeException(), isNull, reason: question.text);
+        for (final formula in _formulas(tester, within: find.byType(Table))) {
+          expect(formula.mathLayout.lineCount, 1, reason: question.text);
+        }
       }
     }, skip: !bundle.existsSync());
   }
@@ -151,7 +140,6 @@ void main() {
   }, skip: !file.existsSync());
 
   testWidgets('The fraction key leaves room above and below the formula', (tester) async {
-    await _loadMathFonts(tester);
     final controller = MathFieldController();
     addTearDown(controller.dispose);
     await tester.pumpWidget(_app(Center(child: MathKeyboard(controller: controller))));
@@ -165,37 +153,72 @@ void main() {
   });
 
   testWidgets('Identical glyphs stay aligned across powers, operators and vectors', (tester) async {
-    await _loadMathFonts(tester);
     for (final (text, glyph) in [(r'Réduire $4x^2-6x+7-8x^2+x$.', 'x'), (r'On a $AB=8$ cm. Donner $\|\overrightarrow{BA}\|$ en cm.', 'A')]) {
       await tester.pumpWidget(_app(Center(child: QuestionTextWidget.prompt(text))));
       await tester.pumpAndSettle();
-      final letters = find.descendant(of: find.byType(Math), matching: find.text(glyph, findRichText: true));
-      expect(letters, findsAtLeast(2));
-      final bottom = tester.getBottomLeft(letters.first).dy;
-      for (int i = 1; i < letters.evaluate().length; i++) {
-        expect(tester.getBottomLeft(letters.at(i)).dy, closeTo(bottom, 1), reason: text);
+      final baselines = [
+        for (final formula in _formulas(tester))
+          for (final item in formula.mathLayout.items.whereType<GlyphItem>())
+            if (item.info.span?.textOf(formula.result!.source.text) == glyph) formula.localToGlobal(Offset(0, (formula.mathLayout.height + item.y) * formula.fontSize)).dy,
+      ];
+      expect(baselines, hasLength(greaterThanOrEqualTo(2)));
+      for (final baseline in baselines.skip(1)) {
+        expect(baseline, closeTo(baselines.first, 1), reason: text);
       }
     }
   });
 
   testWidgets('Operators keep the same space on both sides and signs stay with their number', (tester) async {
-    await _loadMathFonts(tester);
-    Rect glyph(String text) => tester.getRect(find.text(text, findRichText: true).first);
+    // Glyph positions and advances are measured in em.
+    double gap(GlyphItem left, GlyphItem right) => right.x - left.x - left.advance;
     for (final operator in ['+', '=']) {
       await tester.pumpWidget(_app(Center(child: QuestionTextWidget(text: '\$2${operator}3\$'))));
-      await tester.pumpAndSettle();
-      final symbol = glyph(operator);
-      final before = symbol.left - glyph('2').right;
-      expect(before, greaterThan(2));
-      expect(glyph('3').left - symbol.right, closeTo(before, 0.5), reason: operator);
+      final glyphs = _formulas(tester).single.mathLayout.items.whereType<GlyphItem>().toList();
+      final before = gap(glyphs[0], glyphs[1]);
+      expect(before, greaterThan(0.1));
+      expect(gap(glyphs[1], glyphs[2]), closeTo(before, 0.01), reason: operator);
     }
     await tester.pumpWidget(_app(const Center(child: QuestionTextWidget(text: r'$x=-3$'))));
-    await tester.pumpAndSettle();
-    expect(glyph('3').left - glyph('−').right, lessThan(1));
+    final glyphs = _formulas(tester).single.mathLayout.items.whereType<GlyphItem>().toList();
+    expect(gap(glyphs[2], glyphs[3]), closeTo(0, 0.01));
+  });
+
+  testWidgets('A long formula wraps without shrinking or separating a minus sign from its number', (tester) async {
+    const tex = r'$4x^2-6x+7-8x^2+x=4-6+7-8+1=-2$';
+    await tester.pumpWidget(
+      _app(
+        const Center(
+          child: SizedBox(width: 180, child: QuestionTextWidget(text: tex)),
+        ),
+      ),
+    );
+    final formula = _formulas(tester).single;
+    expect(formula.mathLayout.lineCount, greaterThan(1));
+    expect(formula.mathLayout.width * formula.fontSize, lessThanOrEqualTo(180));
+    final glyphs = formula.mathLayout.items.whereType<GlyphItem>().toList();
+    expect(glyphs[glyphs.length - 2].y, glyphs.last.y);
+  });
+
+  testWidgets('The caret moves inside a number and stays visible in an unfinished fraction', (tester) async {
+    final controller = MathFieldController('12');
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(_app(Center(child: MathField(controller: controller, focused: true))));
+    controller.move(-1);
+    await tester.pump();
+    final items = _formulas(tester).single.mathLayout.items;
+    final digits = items.whereType<GlyphItem>().toList();
+    final caret = items.whereType<RectItem>().single;
+    expect(caret.x, greaterThan(digits.first.x));
+    expect(caret.x, lessThan(digits.last.x));
+    controller.move(1);
+    controller.insertFraction();
+    await tester.pump();
+    final fraction = _formulas(tester).single;
+    expect(fraction.result!.errors, isEmpty);
+    expect(fraction.mathLayout.items.whereType<RectItem>().where((item) => item.color == caret.color && item.height > item.width), hasLength(1));
   });
 
   testWidgets('Tall formulas are not clipped', (tester) async {
-    await _loadMathFonts(tester);
     for (final scale in [1.0, 2.0]) {
       await tester.pumpWidget(
         _app(
@@ -243,15 +266,21 @@ void main() {
     );
     // A separate text span can wrap to the next line, even with a word joiner.
     // Check that the marks are actually rendered with the adjacent numbers.
-    for (final mark in ['(', ')', '.', ',', '?']) {
-      final punctuation = find.descendant(of: find.byType(Math), matching: find.text(mark, findRichText: true));
-      expect(punctuation, findsOneWidget);
-    }
+    final punctuation = [
+      for (final formula in _formulas(tester))
+        for (final item in formula.mathLayout.items.whereType<TextItem>()) item.text.trim(),
+    ];
+    expect(punctuation, containsAll(['(', ')', '.', ',', '?']));
   });
 
   testWidgets('A standalone comparison sign renders as math', (tester) async {
     await tester.pumpWidget(_app(const QuestionTextWidget(text: r'$<$')));
     expect(find.byType(Math), findsWidgets);
+  });
+
+  testWidgets('A formula is read in French', (tester) async {
+    await tester.pumpWidget(_app(const QuestionTextWidget(text: r'$2-1=1$')));
+    expect(find.bySemanticsLabel(RegExp('moins.*égale')), findsOneWidget);
   });
 
   testWidgets('A long answer fits in the button and stays readable in the correction', (tester) async {

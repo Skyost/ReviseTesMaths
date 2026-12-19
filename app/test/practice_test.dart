@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
@@ -12,12 +11,13 @@ import 'package:revise_tes_maths/model/pedagogy/questions/number.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths_questions/compiler.dart';
 import 'package:revise_tes_maths_questions/template.dart';
+import 'package:val_latex_flutter/val_latex_flutter.dart';
 
 void _expectValidFormulas(String text) {
   List<String> parts = text.split(r'$');
   expect(parts.length.isOdd, isTrue, reason: text);
   for (int i = 1; i < parts.length; i += 2) {
-    expect(Math.tex(parts[i]).parseError, isNull, reason: text);
+    expect(parseLatex(parts[i]).errors, isEmpty, reason: text);
   }
 }
 
