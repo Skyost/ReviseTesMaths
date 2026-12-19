@@ -122,6 +122,7 @@ class AboutPage extends ConsumerWidget {
             NavigationTile(
               prefix: const Icon(FLucideIcons.shieldCheck),
               title: const Text('Politique de confidentialité', maxLines: 2),
+              external: true,
               onPress: () => launchUrl(Uri.parse(kPrivacyUrl)),
             ),
             NavigationTile(

@@ -21,14 +21,7 @@ class CustomDecksPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => AppScaffold(
-    header: FHeader.nested(
-      prefixes: [
-        FHeaderAction.back(
-          onPress: () => Navigator.pop(context),
-        ),
-      ],
-      title: const Text('Questions personnalisées'),
-    ),
+    header: backHeader(context, 'Questions personnalisées'),
     center: false,
     children: buildAppScaffoldChildrenFromAsyncValue(
       context: context,

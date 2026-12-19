@@ -292,7 +292,7 @@ class MathField extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 14, vertical: compact ? 4 : 10),
             decoration: BoxDecoration(
               color: colors.card,
-              border: Border.all(color: color ?? (focused ? colors.primary : colors.border), width: focused || color != null ? 2 : 1),
+              border: Border.all(color: color ?? (focused ? colors.primary : colors.border), width: focused || color != null ? 2 : context.palette.side.width),
               borderRadius: context.theme.style.borderRadius.md,
             ),
             child: compact ? Center(widthFactor: 1, child: content) : Center(child: content),

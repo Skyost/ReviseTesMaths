@@ -216,4 +216,30 @@ void main() {
     expect(find.textContaining('simplifiée'), findsOneWidget);
     expect(find.textContaining('Ordre attendu', findRichText: true), findsOneWidget);
   });
+
+  testWidgets('The correction marks the wrong answers and the expected ones in every question', (tester) async {
+    final List<ChapterQuestionContext<Object?>> questions = [
+      ChapterQuestionContext<Object?>(const YesNoQuestion(chapterId: 'test', text: 'Pi est rationnel.', answer: 'false')),
+      ChapterQuestionContext<Object?>(const ChoiceQuestion(chapterId: 'test', text: 'Quel nombre est pair ?', choices: ['deux', 'trois', 'cinq'], answers: {1})),
+      ChapterQuestionContext<Object?>(const InputQuestion(chapterId: 'test', text: 'Quel solide ?', answer: 'cône')),
+    ];
+    final ChoiceQuestionContext choice = questions[1] as ChoiceQuestionContext;
+    final int wrong = [0, 1, 2].firstWhere((index) => !choice.targetChoices.contains(index));
+    final List<Answer<Object?>> answers = [
+      const Answer<bool?>(object: true),
+      Answer<Set<int>>(object: {wrong}),
+      const Answer<String>(object: 'cube'),
+    ];
+    tester.view.physicalSize = const Size(1080, 4000);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(_app(AnswersReview(questions: questions, answers: answers)));
+    for (int i = 1; i <= 3; i++) {
+      await tester.tap(find.text('Question $i'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Mauvaise réponse.'), findsNWidgets(3));
+    expect(find.widgetWithIcon(FTile, FLucideIcons.circleX), findsNWidgets(2));
+    expect(find.widgetWithIcon(FTile, FLucideIcons.circleCheck), findsNWidgets(2));
+    expect(find.textContaining('Réponse attendue : cône', findRichText: true), findsWidgets);
+  });
 }

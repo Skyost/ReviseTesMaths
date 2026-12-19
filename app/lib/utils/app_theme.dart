@@ -244,6 +244,20 @@ class AppPalette extends ThemeExtension<AppPalette> {
     );
   }
 
+  /// The text and icons of a chapter to revise. Only the modern style has a color of its own for it.
+  Color get due => switch ((modern, dark)) {
+    (false, _) => wrong,
+    (true, false) => const Color(0xFF904300),
+    (true, true) => const Color(0xFFFFC67C),
+  };
+
+  /// The background of a chapter to revise.
+  Color get dueBackground => switch ((modern, dark)) {
+    (false, _) => wrongBackground,
+    (true, false) => const Color(0xFFFFF1DF),
+    (true, true) => const Color(0xFF422F20),
+  };
+
   /// The weight of names and scores.
   FontWeight get strong => original ? FontWeight.w600 : FontWeight.w900;
 

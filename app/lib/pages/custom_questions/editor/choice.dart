@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
+import 'package:revise_tes_maths/widgets/titled_section.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 
 /// The choices of a question being written, with whether each one is correct.
@@ -92,44 +93,44 @@ class _ChoiceFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<({TextEditingController controller, bool correct})> choices = draft.choices;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const RowsHeader(
-          title: 'Propositions',
-          hint: 'Coche la ou les bonnes réponses. Les propositions seront mélangées.',
-        ),
-        for (int i = 0; i < choices.length; i++)
-          Padding(
-            key: ObjectKey(choices[i].controller),
-            padding: const EdgeInsets.only(bottom: kSeparatorSize),
-            child: Row(
-              spacing: kSeparatorSize,
-              children: [
-                FCheckbox(
-                  value: choices[i].correct,
-                  semanticsLabel: 'Bonne réponse',
-                  onChange: (value) => draft.setCorrect(i, value),
-                ),
-                Expanded(
-                  child: FTextField(
-                    control: .managed(controller: choices[i].controller),
-                    hint: 'Proposition ${i + 1}',
+    return TitledSection(
+      title: 'Propositions',
+      hint: 'Coche la ou les bonnes réponses. Les propositions seront mélangées.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (int i = 0; i < choices.length; i++)
+            Padding(
+              key: ObjectKey(choices[i].controller),
+              padding: const EdgeInsets.only(bottom: kSeparatorSize),
+              child: Row(
+                spacing: kSeparatorSize,
+                children: [
+                  FCheckbox(
+                    value: choices[i].correct,
+                    semanticsLabel: 'Bonne réponse',
+                    onChange: (value) => draft.setCorrect(i, value),
                   ),
-                ),
-                RemoveRowButton(
-                  semanticsLabel: 'Retirer la proposition ${i + 1}',
-                  onPress: choices.length <= 2 ? null : () => draft.removeAt(i),
-                ),
-              ],
+                  Expanded(
+                    child: FTextField(
+                      control: .managed(controller: choices[i].controller),
+                      hint: 'Proposition ${i + 1}',
+                    ),
+                  ),
+                  RemoveRowButton(
+                    semanticsLabel: 'Retirer la proposition ${i + 1}',
+                    onPress: choices.length <= 2 ? null : () => draft.removeAt(i),
+                  ),
+                ],
+              ),
             ),
-          ),
-        if (choices.length < AnswerDraft.kMaxRows)
-          AddRowButton(
-            label: 'Ajouter une proposition',
-            onPress: draft.add,
-          ),
-      ],
+          if (choices.length < AnswerDraft.kMaxRows)
+            AddRowButton(
+              label: 'Ajouter une proposition',
+              onPress: draft.add,
+            ),
+        ],
+      ),
     );
   }
 }

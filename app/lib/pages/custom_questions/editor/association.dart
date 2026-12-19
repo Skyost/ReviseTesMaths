@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
+import 'package:revise_tes_maths/widgets/titled_section.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 
 /// The items of a question being written, with their answers.
@@ -84,46 +85,46 @@ class _AssociationFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<({TextEditingController item, TextEditingController answer})> associations = draft.associations;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const RowsHeader(
-          title: 'Associations',
-          hint: 'Écris chaque élément et la réponse qui lui correspond. Les deux colonnes seront mélangées.',
-        ),
-        for (int i = 0; i < associations.length; i++)
-          Padding(
-            key: ObjectKey(associations[i].item),
-            padding: const EdgeInsets.only(bottom: kSeparatorSize),
-            child: Row(
-              spacing: kSeparatorSize / 2,
-              children: [
-                Expanded(
-                  child: FTextField(
-                    control: .managed(controller: associations[i].item),
-                    hint: 'Élément ${i + 1}',
+    return TitledSection(
+      title: 'Associations',
+      hint: 'Écris chaque élément et la réponse qui lui correspond. Les deux colonnes seront mélangées.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (int i = 0; i < associations.length; i++)
+            Padding(
+              key: ObjectKey(associations[i].item),
+              padding: const EdgeInsets.only(bottom: kSeparatorSize),
+              child: Row(
+                spacing: kSeparatorSize / 2,
+                children: [
+                  Expanded(
+                    child: FTextField(
+                      control: .managed(controller: associations[i].item),
+                      hint: 'Élément ${i + 1}',
+                    ),
                   ),
-                ),
-                const Icon(FLucideIcons.arrowRight),
-                Expanded(
-                  child: FTextField(
-                    control: .managed(controller: associations[i].answer),
-                    hint: 'Réponse ${i + 1}',
+                  const Icon(FLucideIcons.arrowRight),
+                  Expanded(
+                    child: FTextField(
+                      control: .managed(controller: associations[i].answer),
+                      hint: 'Réponse ${i + 1}',
+                    ),
                   ),
-                ),
-                RemoveRowButton(
-                  semanticsLabel: 'Retirer l\'association ${i + 1}',
-                  onPress: associations.length <= 2 ? null : () => draft.removeAt(i),
-                ),
-              ],
+                  RemoveRowButton(
+                    semanticsLabel: 'Retirer l\'association ${i + 1}',
+                    onPress: associations.length <= 2 ? null : () => draft.removeAt(i),
+                  ),
+                ],
+              ),
             ),
-          ),
-        if (associations.length < AnswerDraft.kMaxRows)
-          AddRowButton(
-            label: 'Ajouter une association',
-            onPress: draft.add,
-          ),
-      ],
+          if (associations.length < AnswerDraft.kMaxRows)
+            AddRowButton(
+              label: 'Ajouter une association',
+              onPress: draft.add,
+            ),
+        ],
+      ),
     );
   }
 }

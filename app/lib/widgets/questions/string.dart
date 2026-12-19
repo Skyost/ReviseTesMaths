@@ -65,26 +65,7 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
               )
             : const .context(),
         description: displayFeedback && widget.answer.isCorrect ? AnswerDescriptionWidget(answer: widget.answer) : null,
-        error: displayFeedback && !widget.answer.isCorrect
-            ? Text.rich(
-                TextSpan(
-                  children: [
-                    const TextSpan(
-                      text: 'Réponse : ',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    TextSpan(
-                      text: widget.questionContext.expectedAnswer,
-                    ),
-                    const TextSpan(
-                      text: '.',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-                style: TextStyle(color: context.palette.wrong),
-              )
-            : null,
+        error: displayFeedback && !widget.answer.isCorrect ? AnswerDescriptionWidget(answer: widget.answer, expected: '${widget.questionContext.expectedAnswer}.') : null,
       ),
     ],
   );

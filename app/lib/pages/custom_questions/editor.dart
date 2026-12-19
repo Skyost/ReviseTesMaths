@@ -10,10 +10,12 @@ import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
 import 'package:revise_tes_maths/pages/custom_questions/question_type.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
+import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:revise_tes_maths/widgets/tiles.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 
 /// Allows the student to write or edit a question.
@@ -106,13 +108,9 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
       }
     },
     child: AppScaffold(
-      header: FHeader.nested(
-        prefixes: [
-          FHeaderAction.back(
-            onPress: () => Navigator.maybePop(context),
-          ),
-        ],
-        title: Text(widget.question == null ? 'Nouvelle question' : 'Modifier la question'),
+      header: backHeader(
+        context,
+        widget.question == null ? 'Nouvelle question' : 'Modifier la question',
         suffixes: [
           if (widget.question != null)
             FHeaderAction(
@@ -128,11 +126,8 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
           label: const Text('Type de question'),
           children: [
             for (final CustomQuestionType value in CustomQuestionType.values)
-              FTile(
-                prefix: FRadio(
-                  value: type == value,
-                  onChange: (_) => changeType(value),
-                ),
+              ChoiceTile(
+                selected: type == value,
                 title: Text(value.label),
                 subtitle: Text(value.description, maxLines: 3),
                 suffix: Icon(value.icon),
@@ -293,7 +288,7 @@ class _Preview extends StatelessWidget {
       ? const SizedBox.shrink()
       : DecoratedBox(
           decoration: BoxDecoration(
-            border: Border.all(color: context.theme.colors.border),
+            border: Border.fromBorderSide(context.palette.side),
             borderRadius: context.theme.style.borderRadius.md,
             color: context.theme.colors.muted,
           ),

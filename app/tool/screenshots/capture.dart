@@ -146,7 +146,7 @@ Future<void> _openScene(WidgetTester tester, Shot shot, Demo demo) async {
         await tap(find.text('Nombres décimaux'));
         await tap(find.text('Chronomètre'));
       } else {
-        await tap(find.byType(EditableText));
+        await tap(find.text('Classe'));
         expect(find.text('Terminale'), findsOneWidget);
       }
     case Scene.correction:

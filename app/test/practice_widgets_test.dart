@@ -133,7 +133,7 @@ void main() {
     expect(find.text('Série en cours'), findsOneWidget);
     await tester.tap(find.text('Oui'));
     await tester.pumpAndSettle();
-    expect(find.text('Quel type de questions souhaites-tu faire ?'), findsOneWidget);
+    expect(find.text('Type de questions'), findsOneWidget);
     // Release the live question-count stream before closing the in-memory database.
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
@@ -313,7 +313,7 @@ void main() {
     expect(find.text('Exercices de Seconde'), findsOneWidget);
     await tester.tapAt(tester.getTopRight(find.byType(FSlider)) + const Offset(-12, 10));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(EditableText));
+    await tester.tap(find.text('Classe'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Troisième'));
     await tester.pumpAndSettle();
@@ -402,7 +402,7 @@ void main() {
     await tester.tap(find.text('Question 1'));
     await tester.pumpAndSettle();
     expect(find.text('±'), findsNothing);
-    expect(find.textContaining('Réponse : -1,5', findRichText: true), findsWidgets);
+    expect(find.textContaining('Réponse attendue : -1,5', findRichText: true), findsWidgets);
     expect(find.textContaining('On divise', findRichText: true), findsWidgets);
   });
 }

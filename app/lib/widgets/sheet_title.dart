@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
-import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 
 /// The title of a bottom sheet, in the font of the logo.
@@ -28,34 +27,5 @@ class SheetTitle extends StatelessWidget {
       .modern => context.theme.typography.display.xl.copyWith(fontWeight: .w800),
       .original => context.theme.typography.display.xl2.copyWith(fontWeight: .w700),
     },
-  );
-}
-
-/// A titled group of controls that are not tiles, styled like the label of a tile group.
-class SheetSection extends StatelessWidget {
-  /// The title.
-  final String title;
-
-  /// The controls.
-  final Widget child;
-
-  /// Creates a new sheet section instance.
-  const SheetSection({
-    super.key,
-    required this.title,
-    required this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: kLabelSpacing,
-    children: [
-      Text(
-        title,
-        style: context.theme.tileGroupStyle.labelTextStyle.base,
-      ),
-      child,
-    ],
   );
 }

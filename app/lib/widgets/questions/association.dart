@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -58,26 +59,7 @@ class AssociationQuestionWidget extends StatelessWidget {
             ],
           ),
         ),
-      if (!displayFeedback)
-        Align(
-          alignment: Alignment.centerRight,
-          child: Text.rich(
-            TextSpan(
-              text: 'Toucher une réponse ou la faire glisser sur ',
-              children: [
-                WidgetSpan(
-                  child: Icon(
-                    FLucideIcons.squareDashed,
-                    size: context.theme.typography.body.xs.fontSize,
-                  ),
-                  alignment: PlaceholderAlignment.middle,
-                ),
-              ],
-            ),
-            style: context.theme.typography.body.xs,
-            textAlign: TextAlign.right,
-          ),
-        ),
+      if (!displayFeedback) const HintText('Touche une réponse ou fais-la glisser en face.', textAlign: TextAlign.center),
     ],
   );
 
@@ -109,18 +91,34 @@ class AssociationQuestionWidget extends StatelessWidget {
           Expanded(child: prompt),
           const Icon(FLucideIcons.arrowRight, size: 16),
           Expanded(
-            child: QuestionTextWidget(
-              text: questionContext.parsedAnswers[value],
-              textColor: !displayFeedback
-                  ? null
-                  : value == selected
-                  ? context.palette.right
-                  : context.palette.wrong,
-              textAlign: TextAlign.end,
-            ),
+            child: !displayFeedback
+                ? QuestionTextWidget(text: questionContext.parsedAnswers[value])
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: kTinySpacing,
+                    children: [
+                      if (selected != null && selected != value) _createReviewedAnswer(context, selected, correct: false),
+                      _createReviewedAnswer(context, value, correct: true),
+                    ],
+                  ),
           ),
         ],
       ),
+    );
+  }
+
+  /// Shows an answer in the correction, with the marks of the choice questions.
+  Widget _createReviewedAnswer(BuildContext context, int index, {required bool correct}) {
+    final Color color = correct ? context.palette.right : context.palette.wrong;
+    return Row(
+      spacing: kSmallSpacing,
+      children: [
+        Icon(correct ? FLucideIcons.circleCheck : FLucideIcons.circleX, size: 18, color: color, semanticLabel: correct ? 'Réponse attendue' : 'Ta réponse'),
+        Expanded(
+          child: QuestionTextWidget(text: questionContext.parsedAnswers[index], textColor: color),
+        ),
+      ],
     );
   }
 

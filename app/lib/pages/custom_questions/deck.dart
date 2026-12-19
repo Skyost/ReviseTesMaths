@@ -38,13 +38,9 @@ class CustomDeckPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final CustomDeck? deck = ref.watch(customDeckProvider(deckId)).value;
     return AppScaffold(
-      header: FHeader.nested(
-        prefixes: [
-          FHeaderAction.back(
-            onPress: () => Navigator.pop(context),
-          ),
-        ],
-        title: Text(deck?.name ?? 'Série', maxLines: 2),
+      header: backHeader(
+        context,
+        deck?.name ?? 'Série',
         suffixes: [
           if (deck != null) ...[
             FHeaderAction(

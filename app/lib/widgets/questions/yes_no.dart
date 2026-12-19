@@ -2,7 +2,6 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -42,21 +41,21 @@ class YesNoQuestionWidget extends StatelessWidget {
       FTileGroup(
         description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
         children: [
-          for (final value in [true, false])
-            MergedTile(
-              child: FTile(
-                title: Text(value ? 'Vrai' : 'Faux'),
-                prefix: FRadio(
-                  value: answer.object == value,
-                  enabled: !displayFeedback,
-                  onChange: (_) => onAnswerUpdated?.call(value),
-                ),
-                onPress: displayFeedback ? null : () => onAnswerUpdated?.call(value),
-                suffix: displayFeedback && value == questionContext.targetAnswer ? Icon(FLucideIcons.check, color: context.palette.right, semanticLabel: 'Réponse attendue') : null,
-              ),
-            ),
+          for (final bool value in [true, false]) _createTile(context, value),
         ],
       ),
     ],
   );
+
+  /// Creates the tile of an answer, marked as right or wrong in the correction.
+  ChoiceTile _createTile(BuildContext context, bool value) {
+    final bool selected = answer.object == value;
+    final ChoiceFeedback? feedback = displayFeedback ? ChoiceFeedback.of(selected: selected, expected: value == questionContext.targetAnswer) : null;
+    return ChoiceTile(
+      selected: selected,
+      feedback: feedback,
+      title: Text(value ? 'Vrai' : 'Faux', style: TextStyle(color: feedback?.color(context))),
+      onPress: () => onAnswerUpdated?.call(value),
+    );
+  }
 }

@@ -6,6 +6,8 @@ import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/grade.dart';
+import 'package:revise_tes_maths/widgets/hint_text.dart';
+import 'package:revise_tes_maths/widgets/sticker.dart';
 
 /// The grade picker page.
 class GradePickerPage extends ConsumerStatefulWidget {
@@ -35,14 +37,7 @@ class _GradePickerPageState extends ConsumerState<GradePickerPage> {
     return PopScope(
       canPop: downloading == null,
       child: AppScaffold(
-        header: FHeader.nested(
-          prefixes: [
-            FHeaderAction.back(
-              onPress: downloading == null ? () => Navigator.pop(context) : null,
-            ),
-          ],
-          title: const Text('Choisis ta classe'),
-        ),
+        header: backHeader(context, 'Choisis ta classe', enabled: downloading == null),
         scrollableWidgetBuilder: scrollableWidgetWithRefreshIndicator(
           onRefresh: () async {
             if (downloading == null) {
@@ -100,11 +95,8 @@ class _GradePickerPageState extends ConsumerState<GradePickerPage> {
         spacing: kSeparatorSize,
         children: [
           Icon(FLucideIcons.wifiOff, size: 16, color: context.theme.colors.mutedForeground),
-          Flexible(
-            child: Text(
-              'Une fois téléchargées, les questions restent disponibles hors ligne.',
-              style: context.theme.typography.body.xs.copyWith(color: context.theme.colors.mutedForeground),
-            ),
+          const Flexible(
+            child: HintText('Une fois téléchargées, les questions restent disponibles hors ligne.', small: true),
           ),
         ],
       ),
@@ -207,35 +199,16 @@ class _GradeCard extends StatelessWidget {
                 ),
               )
             else if (current)
-              Positioned(
+              const Positioned(
                 top: -10,
                 right: -6,
-                child: Transform.rotate(
+                child: Sticker(
+                  label: 'Ma classe',
+                  icon: FLucideIcons.check,
+                  color: AppPalette.ink,
+                  background: AppPalette.sun,
                   angle: 0.09,
-                  child: DecoratedBox(
-                    decoration: ShapeDecoration(
-                      color: AppPalette.sun,
-                      shape: RoundedRectangleBorder(
-                        side: const BorderSide(color: AppPalette.ink, width: 2),
-                        borderRadius: BorderRadius.circular(kSmallRadius),
-                      ),
-                      shadows: const [BoxShadow(color: AppPalette.ink, offset: Offset(2, 2))],
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: kTinySpacing,
-                        children: [
-                          const Icon(FLucideIcons.check, size: 14, color: AppPalette.ink),
-                          Text(
-                            'Ma classe',
-                            style: small.copyWith(color: AppPalette.ink, fontWeight: FontWeight.w900, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                  raised: true,
                 ),
               ),
           ],
