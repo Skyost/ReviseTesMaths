@@ -1,0 +1,15 @@
+category: quick
+type: order
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 4)'
+  m: 'choice([7, 9])'
+  g: 'choice([235, 250, 260])'
+text: 'Ranger les nombres suivants dans l''ordre croissant.'
+items:
+  - '$1 + \frac{ {{a}} }{100}$'
+  - '${{1 + b / 10}}$'
+  - '$\frac{ {{m}} }{4}$'
+  - '${{g}}$ %'
+separator: '$<$'
+explanation: 'On écrit tous les nombres sous forme décimale : $1 + \frac{ {{a}} }{100} = {{1 + a / 100}}$, $\frac{ {{m}} }{4} = {{m / 4}}$ et ${{g}}$ % $= {{g / 100}}$. Or, ${{1 + a / 100}} < {{1 + b / 10}} < {{m / 4}} < {{g / 100}}$.'

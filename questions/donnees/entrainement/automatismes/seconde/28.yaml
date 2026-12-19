@@ -1,0 +1,13 @@
+category: quick
+type: choice
+variables:
+  t: 'choice([[198, 51, 10000, 200, 50], [3.02, 398, 1200, 3, 400], [0.49, 61, 30, 0.5, 60], [19.8, 0.52, 10, 20, 0.5], [0.098, 703, 70, 0.1, 700]])'
+text: 'Quel est un ordre de grandeur de ${{t[0]}} \times {{t[1]}}$ ?'
+choices:
+  - '${{t[2]}}$'
+  - '${{t[2] * 10}}$'
+  - '${{t[2] / 10}}$'
+  - '${{t[2] * 100}}$'
+answers:
+  - 1
+explanation: 'On remplace chaque facteur par un nombre proche et plus simple : ${{t[3]}} \times {{t[4]}} = {{t[2]}}$.'

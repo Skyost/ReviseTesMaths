@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([[-4, -2], [-3, 0], [-2, 2], [0, 0], [2, -2], [3, 0], [4, 1]])'
+text: 'Lire graphiquement l''image de ${{p[0]}}$ par la fonction $f$.'
+figure:
+  file: courbe.svg
+  description: 'Courbe d''une fonction f définie sur l''intervalle de −4 à 4. Elle passe par les points (−4 ; −2), (−3 ; 0), (−2 ; 2), (0 ; 0), (2 ; −2), (3 ; 0) et (4 ; 1). Elle monte de −4 à −2, descend de −2 à 2, puis monte de 2 à 4.'
+answer: '{{p[1]}}'
+explanation: 'On place ${{p[0]}}$ sur l''axe des abscisses. Le point de la courbe qui a cette abscisse a pour ordonnée ${{p[1]}}$. Donc $f({{p[0]}}) = {{p[1]}}$.'

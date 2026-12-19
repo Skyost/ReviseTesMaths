@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  r: 'randint(2, 6)'
+  h: 'randint(2, 10)'
+text: 'Un cylindre a un rayon de ${{r}}$ cm et une hauteur de ${{h}}$ cm. Son volume, en cm³, s''écrit $k\pi$. Quelle est la valeur de $k$ ?'
+answer: '{{r * r * h}}'
+explanation: 'Le volume d''un cylindre est $\pi \times r^2 \times h = \pi \times {{r}}^2 \times {{h}} = {{r * r * h}}\pi$. Donc $k = {{r * r * h}}$.'

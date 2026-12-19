@@ -1,0 +1,12 @@
+category: quick
+type: expression
+form: developed
+variables:
+  m: 'randint(2, 9)'
+  a: 'randint(2, 12)'
+  b: 'randint(1, 12)'
+conditions:
+  - 'abs(m - a) > 1'
+text: 'Réduire ${{m}}x - ({{a}}x - {{b}})$.'
+answer: '{{m - a}}x+{{b}}'
+explanation: 'Soustraire une différence revient à ajouter son opposé : $-({{a}}x - {{b}}) = -{{a}}x + {{b}}$. Donc ${{m}}x - {{a}}x + {{b}} = {{m - a}}x + {{b}}$.'

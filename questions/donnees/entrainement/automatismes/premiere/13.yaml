@@ -2,7 +2,7 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(1, 12)'
+  a: 'randint(2, 12)'
   x: 'randint(1, 4)'
 text: 'Soit $f(x) = x^3 - {{a}}x$. Calculer $f''({{x}})$.'
 answer: '{{3 * x * x - a}}'

@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([["A \\cap B", 0.2, 0.4, 0.5], ["\\overline{A} \\cap B", 0.12, 0.6, 0.2], ["A \\cap \\overline{B}", 0.2, 0.4, 0.5], ["\\overline{A} \\cap \\overline{B}", 0.48, 0.6, 0.8]])'
+text: 'D''après l''arbre pondéré, calculer $P({{p[0]}})$.'
+figure:
+  file: arbre.svg
+  description: 'Arbre pondéré. Première branche : A avec la probabilité 0,4, puis B avec 0,5 ou son contraire avec 0,5. Seconde branche : le contraire de A avec la probabilité 0,6, puis B avec 0,2 ou son contraire avec 0,8.'
+answer: '{{p[1]}}'
+explanation: 'On multiplie les probabilités le long du chemin : $P({{p[0]}}) = {{p[2]}} \times {{p[3]}} = {{p[1]}}$.'

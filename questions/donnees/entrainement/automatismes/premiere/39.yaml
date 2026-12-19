@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(1, 5)'
+  b: 'randint(1, 3)'
+text: 'Une série de $9$ valeurs a pour effectifs : ${{a}}$ fois la valeur $8$, ${{b}}$ fois la valeur $12$ et ${{9 - a - b}}$ fois la valeur $15$. Quelle est sa médiane ?'
+answer: '{{a >= 5 ? 8 : a + b >= 5 ? 12 : 15}}'
+explanation: 'La série ordonnée compte $9$ valeurs : la médiane est la cinquième. Les effectifs cumulés sont ${{a}}$, ${{a + b}}$ et $9$. La cinquième valeur est donc ${{a >= 5 ? 8 : a + b >= 5 ? 12 : 15}}$.'

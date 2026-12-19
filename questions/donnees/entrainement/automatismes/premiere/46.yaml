@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  k: 'randint(1, 8)'
+text: 'Convertir ${{18 * k}}$ km/h en m/s.'
+answer: '{{5 * k}}'
+explanation: 'On parcourt ${{18 * k}}$ km, soit ${{18000 * k}}$ m, en $3\,600$ s : $\frac{ {{18000 * k}} }{3\,600} = {{5 * k}}$. La vitesse est donc de ${{5 * k}}$ m/s.'

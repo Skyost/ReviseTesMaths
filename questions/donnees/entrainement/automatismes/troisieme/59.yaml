@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'randint(3, 97)'
+text: 'La probabilité d''un événement est ${{p / 100}}$. Quelle est la probabilité de l''événement contraire ?'
+answer: '{{(100 - p) / 100}}'
+explanation: 'La somme des probabilités d''un événement et de son contraire vaut $1$ : $1 - {{p / 100}} = {{(100 - p) / 100}}$.'

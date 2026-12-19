@@ -1,0 +1,14 @@
+category: quick
+type: choice
+text: 'Le graphique donne l''indice d''un prix, base $100$ en $2020$. Entre quelles années consécutives le prix a-t-il baissé ?'
+figure:
+  file: indices.svg
+  description: 'Courbe d''un indice de base 100 en 2020. En 2020 : 100. En 2021 : 105. En 2022 : 110. En 2023 : 104. En 2024 : 120. En 2025 : 130.'
+choices:
+  - '$2022$ et $2023$'
+  - '$2020$ et $2021$'
+  - '$2023$ et $2024$'
+  - '$2024$ et $2025$'
+answers:
+  - 1
+explanation: 'L''indice passe de $110$ en $2022$ à $104$ en $2023$ : c''est la seule baisse. Même en $2023$, le prix reste supérieur à celui de $2020$, car l''indice dépasse $100$.'

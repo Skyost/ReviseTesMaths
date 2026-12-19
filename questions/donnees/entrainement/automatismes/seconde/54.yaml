@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  k: 'randint(1, 12)'
+text: 'Dans un diagramme circulaire, un secteur a un angle de ${{18 * k}}$°. Quel pourcentage de l''effectif total représente-t-il ?'
+answer: '{{5 * k}}'
+explanation: 'L''angle est proportionnel à l''effectif, et le disque entier correspond à $360$° : $\frac{ {{18 * k}} }{360} = \frac{ {{k}} }{20} = \frac{ {{5 * k}} }{100}$, soit ${{5 * k}}$ %.'

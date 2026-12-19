@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 12)'
+  n: 'randint(1, 4)'
+  k: 'randint(1, 3)'
+text: 'Une série prend la valeur ${{a}}$ avec un effectif de ${{n}}$ et la valeur ${{a + 5 * k}}$ avec un effectif de ${{5 - n}}$. Quelle est sa moyenne ?'
+answer: '{{a + (5 - n) * k}}'
+explanation: 'On pondère chaque valeur par son effectif : $\frac{ {{n}} \times {{a}} + {{5 - n}} \times {{a + 5 * k}} }{5} = \frac{ {{n * a + (5 - n) * (a + 5 * k)}} }{5} = {{a + (5 - n) * k}}$.'

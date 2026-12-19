@@ -1,0 +1,8 @@
+category: quick
+type: fields
+text: 'Lire graphiquement les antécédents de $-2$ par la fonction $f$, du plus petit au plus grand.'
+figure:
+  file: courbe.svg
+  description: 'Courbe d''une fonction f définie sur l''intervalle de −4 à 4. Elle passe par les points (−4 ; −2), (−3 ; 0), (−2 ; 2), (0 ; 0), (2 ; −2), (3 ; 0) et (4 ; 1). Elle monte de −4 à −2, descend de −2 à 2, puis monte de 2 à 4.'
+fields: '$[[-4]]$ et $[[2]]$'
+explanation: 'On cherche les points de la courbe d''ordonnée $-2$. Il y en a deux, d''abscisses $-4$ et $2$. Les antécédents de $-2$ sont donc $-4$ et $2$.'

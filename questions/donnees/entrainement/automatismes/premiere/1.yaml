@@ -1,9 +1,9 @@
 category: quick
-type: input
-decimalOnly: true
+type: fields
 variables:
-  b: 'randint(2, 10)'
-  c: 'randint(1, 15)'
-text: 'Calculer le discriminant de $x^2 + {{b}}x + {{c}}$.'
-answer: '{{b * b - 4 * c}}'
-explanation: 'Le discriminant vaut $\Delta = b^2 - 4ac$. Ici : $\Delta = {{b}}^2 - 4 \times 1 \times {{c}} = {{b * b}} - {{4 * c}} = {{b * b - 4 * c}}$.'
+  a: 'randint(1, 9)'
+  b: 'randint(1, 9)'
+  k: 'randint(2, 5)'
+text: 'Donner les solutions de l''équation $(x + {{a}})({{k}}x - {{k * b}}) = 0$, de la plus petite à la plus grande.'
+fields: '$[[{{-a}}]]$ et $[[{{b}}]]$'
+explanation: 'Un produit est nul si et seulement si l''un de ses facteurs est nul. Soit $x + {{a}} = 0$, donc $x = {{-a}}$. Soit ${{k}}x - {{k * b}} = 0$, donc $x = {{b}}$.'

@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([["chaud", 14, "haut"], ["froid", 6, "bas"]])'
+text: 'La courbe donne la température au cours d''une journée. À quelle heure fait-il le plus {{p[0]}} ?'
+figure:
+  file: temperature.svg
+  description: 'La courbe donne la température, en degrés Celsius, selon l''heure. Elle passe par les points (0 ; 6), (6 ; 2), (10 ; 8), (14 ; 14), (18 ; 10) et (24 ; 6). Elle descend jusqu''à 6 heures, monte jusqu''à 14 heures, puis redescend.'
+answer: '{{p[1]}}'
+explanation: 'On cherche le point le plus {{p[2]}} de la courbe. Son abscisse est ${{p[1]}}$. Il fait donc le plus {{p[0]}} à ${{p[1]}}$ h.'

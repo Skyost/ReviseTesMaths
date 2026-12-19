@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  q: 'choice([["du troisième quartile", "A", 13, "Le troisième quartile est l''extrémité droite de la boîte : $13$."], ["du premier quartile", "B", 9, "Le premier quartile est l''extrémité gauche de la boîte : $9$."], ["de la médiane", "B", 10, "La médiane est marquée par le trait à l''intérieur de la boîte : $10$."], ["de l''écart interquartile", "A", 5, "La boîte va du premier au troisième quartile : $13 - 8 = 5$."]])'
+text: 'Les diagrammes résument deux séries. Quelle est la valeur {{q[0]}} de la série {{q[1]}} ?'
+figure:
+  file: boites.svg
+  description: 'Deux boîtes à moustaches. Série A : minimum 4, premier quartile 8, médiane 11, troisième quartile 13, maximum 18. Série B : minimum 6, premier quartile 9, médiane 10, troisième quartile 15, maximum 17.'
+answer: '{{q[2]}}'
+explanation: '{{q[3]}}'

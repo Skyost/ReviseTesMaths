@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(3, 9)'
+text: 'Calculer ${{a / 10}} \times {{b}}$.'
+answer: '{{a * b / 10}}'
+explanation: 'On calcule ${{a}} \times {{b}} = {{a * b}}$. Comme ${{a / 10}}$ est dix fois plus petit que ${{a}}$, on divise par $10$ : ${{a / 10}} \times {{b}} = {{a * b / 10}}$.'

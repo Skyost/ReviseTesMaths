@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  s: 'choice([["le football", 9, "Football"], ["la danse", 6, "Danse"], ["le judo", 4, "Judo"], ["le tennis", 7, "Tennis"]])'
+text: 'Le diagramme donne le sport choisi par chaque élève d''une classe. Combien d''élèves ont choisi {{s[0]}} ?'
+figure:
+  file: sports.svg
+  description: 'Diagramme en barres. L''axe vertical donne le nombre d''élèves. Football : 9. Danse : 6. Judo : 4. Tennis : 7.'
+answer: '{{s[1]}}'
+explanation: 'La barre « {{s[2]}} » atteint ${{s[1]}}$ sur l''axe vertical. Donc ${{s[1]}}$ élèves ont choisi {{s[0]}}.'

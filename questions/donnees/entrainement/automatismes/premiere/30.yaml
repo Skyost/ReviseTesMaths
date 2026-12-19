@@ -1,0 +1,13 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  x: 'randint(-5, 5)'
+  y: 'randint(-5, 5)'
+  d: 'randint(2, 5)'
+  m: 'randint(-4, 4)'
+conditions:
+  - 'm != 0'
+text: 'Une droite passe par $A({{x}};{{y}})$ et $B({{x + d}};{{y + d * m}})$. Quel est son coefficient directeur ?'
+answer: '{{m}}'
+explanation: 'Le coefficient directeur vaut $\frac{y_B - y_A}{x_B - x_A} = \frac{ {{y + d * m}} - {{paren(y)}} }{ {{x + d}} - {{paren(x)}} } = \frac{ {{d * m}} }{ {{d}} } = {{m}}$.'

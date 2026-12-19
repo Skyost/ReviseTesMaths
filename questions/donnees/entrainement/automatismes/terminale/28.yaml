@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([[-1, 0], [1, 3], [3, 0]])'
+text: 'Lire graphiquement l''image de ${{p[0]}}$ par la fonction $f$.'
+figure:
+  file: parabole.svg
+  description: 'Parabole représentant une fonction f, tournée vers le bas. Elle coupe l''axe des abscisses en −1 et en 3, et son sommet est le point (1 ; 3).'
+answer: '{{p[1]}}'
+explanation: 'Le point de la courbe d''abscisse ${{p[0]}}$ a pour ordonnée ${{p[1]}}$. Donc $f({{p[0]}}) = {{p[1]}}$.'

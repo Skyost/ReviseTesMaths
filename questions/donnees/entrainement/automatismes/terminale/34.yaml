@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+text: 'La droite $T$ est la tangente à la courbe de $f$ au point $A$ d''abscisse $2$. Lire $f''(2)$.'
+figure:
+  file: tangente.svg
+  description: 'Courbe d''une fonction f et sa tangente T au point A(2 ; 0). La tangente T passe aussi par les points (0 ; −4) et (3 ; 2).'
+answer: '2'
+explanation: 'Le nombre $f''(2)$ est le coefficient directeur de la tangente $T$. Elle passe par $A(2;0)$ et par $(3;2)$ : quand $x$ augmente de $1$, $y$ augmente de $2$. Donc $f''(2) = 2$.'

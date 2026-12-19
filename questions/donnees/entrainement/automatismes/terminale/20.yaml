@@ -1,10 +1,15 @@
 category: quick
-type: input
-decimalOnly: true
+type: choice
 variables:
-  k: 'randint(2, 9)'
-  a: 'randint(1, 9)'
-  b: 'randint(1, 9)'
-text: 'Déterminer la limite de la suite définie par $u_n = \frac{ {{k}}n + {{a}} }{n + {{b}}}$.'
-answer: '{{k}}'
-explanation: 'On factorise par $n$ : $u_n = \frac{ {{k}} + \frac{ {{a}} }{n} }{1 + \frac{ {{b}} }{n}}$. Comme $\frac{ {{a}} }{n}$ et $\frac{ {{b}} }{n}$ tendent vers $0$, la suite converge vers ${{k}}$.'
+  m: 'randint(2, 6)'
+  a: 'randint(1, 5)'
+  b: 'a + randint(2, 7)'
+text: 'Sur quel ensemble l''expression $-{{m}}(x - {{a}})(x - {{b}})$ est-elle strictement positive ?'
+choices:
+  - '$]{{a}};{{b}}[$'
+  - '$]-\infty;{{a}}[ \cup ]{{b}};+\infty[$'
+  - '$]-\infty;{{a}}[$'
+  - '$]{{b}};+\infty[$'
+answers:
+  - 1
+explanation: 'Les racines sont ${{a}}$ et ${{b}}$. Le coefficient $-{{m}}$ est négatif : la parabole est tournée vers le bas. Elle est donc au-dessus de l''axe des abscisses entre ses racines, sur $]{{a}};{{b}}[$.'

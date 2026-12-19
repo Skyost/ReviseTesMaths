@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([[0, 2], [1, 2], [2, 3], [3, 1], [-1, 2], [-2, 1]])'
+text: 'Combien de solutions l''équation $f(x) = {{p[0]}}$ possède-t-elle ?'
+figure:
+  file: fonction.svg
+  description: 'Courbe d''une fonction f définie sur l''intervalle de −5 à 4. Elle passe par les points (−5 ; 2), (−3 ; 0), (−1 ; −2), (1 ; 0), (3 ; 3) et (4 ; 2). Elle descend de −5 à −1, monte de −1 à 3, puis descend de 3 à 4.'
+answer: '{{p[1]}}'
+explanation: 'La droite horizontale d''équation $y = {{p[0]}}$ coupe la courbe en ${{p[1]}}$ {{p[1] == 1 ? "point" : "points"}}. L''équation possède donc ${{p[1]}}$ {{p[1] == 1 ? "solution" : "solutions"}}.'

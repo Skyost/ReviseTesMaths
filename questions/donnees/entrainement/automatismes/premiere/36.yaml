@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  d: 'choice([[1, 2], [2, -1], [3, 0.5]])'
+text: 'Quel est le coefficient directeur de la droite $d_{{d[0]}}$ ?'
+figure:
+  file: droites.svg
+  description: 'Trois droites dans un repère. La droite d₁ passe par les points (0 ; −1) et (1 ; 1). La droite d₂ passe par (0 ; 3) et (1 ; 2). La droite d₃ passe par (0 ; −2) et (2 ; −1).'
+answer: '{{d[1]}}'
+explanation: 'Quand $x$ augmente de $2$, l''ordonnée d''un point de la droite varie de ${{2 * d[1]}}$. Le coefficient directeur vaut donc ${{2 * d[1]}} \div 2 = {{d[1]}}$.'

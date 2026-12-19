@@ -50,18 +50,19 @@ void main() {
   }
   GradeBundle read(String path) => GradeBundle.fromJson(jsonDecode(File('$api$path/bundle.json').readAsStringSync()) as Map<String, dynamic>);
 
-  test('Fluency series are varied and answerable at every level', () {
+  test('Fluency series are varied and answerable at every level', () async {
     final GradeBundle bundle = read('/$kFluencyGradeId');
     expect(bundle.chapters, hasLength(7));
     for (final Chapter level in bundle.chapters) {
       final List<ChapterQuestion> exercises = bundle.questions.where((question) => question.chapterId == level.id).toList();
-      expect(exercises, hasLength(greaterThanOrEqualTo(8)), reason: level.id);
+      expect(exercises, hasLength(greaterThanOrEqualTo(35)), reason: level.id);
       final List<ChapterQuestionContext<Object?>> series = generateFluencyQuestions(exercises, count: 20, random: Random(314));
       expect(series.map((context) => context.parsedText).toSet(), hasLength(20), reason: level.id);
       for (final context in series) {
         _checkQuestion(context, '${level.id} — ${context.parsedText}');
       }
       for (final exercise in exercises) {
+        await _checkFigure(exercise, '${level.id} — ${exercise.text}');
         for (int i = 0; i < 5; i++) {
           _checkQuestion(ChapterQuestionContext(exercise), '${level.id} — ${exercise.text}');
         }
@@ -119,21 +120,26 @@ void main() {
         expect(questions.where((q) => q.figure != null), hasLength(figures.length), reason: chapter.id);
         for (final question in questions) {
           final id = '$path/${chapter.id} — ${question.text}';
-          if (question.figure case final figure?) {
-            expect(figure.description, isNotEmpty, reason: id);
-            final PictureInfo picture = await vg.loadPicture(QuestionFigureLoader(figure.data), null);
-            try {
-              expect(picture.size.isEmpty, isFalse, reason: id);
-            } finally {
-              picture.picture.dispose();
-            }
-          }
+          await _checkFigure(question, id);
           for (int i = 0; i < (question.template.isEmpty ? 1 : 5); i++) {
             _checkQuestion(ChapterQuestionContext(question), id);
           }
         }
       }
     });
+  }
+}
+
+/// Checks that the figure of a [question] can be drawn and described.
+Future<void> _checkFigure(ChapterQuestion question, String id) async {
+  if (question.figure case final figure?) {
+    expect(figure.description, isNotEmpty, reason: id);
+    final PictureInfo picture = await vg.loadPicture(QuestionFigureLoader(figure.data), null);
+    try {
+      expect(picture.size.isEmpty, isFalse, reason: id);
+    } finally {
+      picture.picture.dispose();
+    }
   }
 }
 

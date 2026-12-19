@@ -1,0 +1,10 @@
+category: quick
+type: fields
+variables:
+  h: 'choice([["A", 4, 20], ["B", 7, 45], ["C", 10, 10]])'
+text: 'C''est le matin. Quelle heure indique l''horloge {{h[0]}} ?'
+figure:
+  file: horloges.svg
+  description: 'Horloge A : la petite aiguille est entre 4 et 5, la grande sur 4. Horloge B : la petite aiguille est entre 7 et 8, la grande sur 9. Horloge C : la petite aiguille est entre 10 et 11, la grande sur 2.'
+fields: '$[[{{h[1]}}]]$ h $[[{{h[2]}}]]$'
+explanation: 'La petite aiguille, rose, a dépassé le ${{h[1]}}$. La grande aiguille, verte, est sur le ${{h[2] / 5}}$, ce qui correspond à ${{h[2] / 5}} \times 5 = {{h[2]}}$ minutes. Il est donc ${{h[1]}}$ h ${{h[2]}}$.'

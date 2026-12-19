@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+text: 'Calculer ${{10 * a}} \times {{b / 100}}$.'
+answer: '{{a * b / 10}}'
+explanation: 'On a ${{a}} \times {{b}} = {{a * b}}$. On multiplie par $10$, puis on divise par $100$, ce qui revient à diviser par $10$. Donc ${{10 * a}} \times {{b / 100}} = {{a * b / 10}}$.'

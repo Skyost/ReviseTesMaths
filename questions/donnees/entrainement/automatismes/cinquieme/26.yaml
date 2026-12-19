@@ -1,0 +1,9 @@
+category: quick
+type: fields
+variables:
+  b: 'randint(3, 9)'
+  q: 'randint(3, 11)'
+  r: 'randint(1, b - 1)'
+text: 'Effectuer la division euclidienne de ${{b * q + r}}$ par ${{b}}$.'
+fields: '${{b * q + r}} = {{b}} \times [[{{q}}]] + [[{{r}}]]$'
+explanation: 'Le plus grand multiple de ${{b}}$ inférieur ou égal à ${{b * q + r}}$ est ${{b}} \times {{q}} = {{b * q}}$. Il reste ${{b * q + r}} - {{b * q}} = {{r}}$, qui est bien inférieur à ${{b}}$.'

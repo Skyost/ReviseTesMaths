@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(12, 78)'
+text: 'Un triangle rectangle a un angle aigu de ${{a}}$°. Combien de degrés mesure l''autre angle aigu ?'
+answer: '{{90 - a}}'
+explanation: 'La somme des angles d''un triangle vaut $180$°. Les deux angles aigus ont donc une somme de $180 - 90 = 90$° : $90 - {{a}} = {{90 - a}}$°.'

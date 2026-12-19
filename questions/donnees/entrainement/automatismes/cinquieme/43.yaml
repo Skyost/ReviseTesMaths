@@ -1,0 +1,10 @@
+category: quick
+type: input
+variables:
+  p: 'choice([["A", 3], ["B", 7], ["C", 10]])'
+text: 'Quelle est l''abscisse du point {{p[0]}} ? Donner une fraction.'
+figure:
+  file: quarts.svg
+  description: 'Demi-droite graduée de 0 à 3. Chaque unité est partagée en quatre parts égales. A est sur la 3e graduation après 0, B sur la 7e et C sur la 10e.'
+answer: '{{p[1]}}/4'
+explanation: 'Chaque unité est partagée en quatre parts égales : une graduation vaut $\frac{1}{4}$. Le point {{p[0]}} est à ${{p[1]}}$ graduations de $0$. Son abscisse est donc $\frac{ {{p[1]}} }{4}$.'

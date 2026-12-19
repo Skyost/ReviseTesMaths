@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+  d: 'randint(1, 9)'
+text: 'Donner l''écriture décimale de ${{a}} + \frac{ {{b}} }{10} + \frac{ {{d}} }{1000}$.'
+answer: '{{a + b / 10 + d / 1000}}'
+explanation: 'Il y a ${{a}}$ unités, ${{b}}$ dixièmes, aucun centième et ${{d}}$ millièmes. Le nombre s''écrit donc ${{a + b / 10 + d / 1000}}$.'

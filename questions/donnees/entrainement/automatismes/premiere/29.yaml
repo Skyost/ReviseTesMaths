@@ -1,0 +1,11 @@
+category: quick
+type: expression
+form: factored
+variables:
+  a: 'randint(2, 5)'
+  b: 'randint(1, 9)'
+conditions:
+  - 'gcd(a, b) == 1'
+text: 'Factoriser ${{a * a}}x^2 - {{b * b}}$.'
+answer: '({{a}}x-{{b}})({{a}}x+{{b}})'
+explanation: 'On reconnaît $a^2 - b^2 = (a - b)(a + b)$ : $({{a}}x)^2 - {{b}}^2 = ({{a}}x - {{b}})({{a}}x + {{b}})$.'

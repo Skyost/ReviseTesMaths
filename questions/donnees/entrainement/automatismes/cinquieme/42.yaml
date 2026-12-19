@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(5, 30)'
+text: 'Le motif évolue toujours de la même façon. Combien de jetons faut-il à l''étape ${{n}}$ ?'
+figure:
+  file: motif.svg
+  description: 'Les jetons forment un L : un jeton dans le coin, et deux branches de même longueur. Chaque branche compte 1 jeton à l''étape 1, 2 jetons à l''étape 2 et 3 jetons à l''étape 3.'
+answer: '{{2 * n + 1}}'
+explanation: 'L''étape $1$ compte $3$ jetons, et on en ajoute $2$ à chaque étape. À l''étape ${{n}}$, il y a un jeton dans le coin et ${{n}}$ jetons sur chacune des deux branches : $1 + 2 \times {{n}} = {{2 * n + 1}}$.'

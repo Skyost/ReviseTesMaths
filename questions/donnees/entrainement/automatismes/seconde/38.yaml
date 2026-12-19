@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(3, 24) / 2'
+  b: 'randint(2, 8)'
+text: 'Résoudre l''équation $\frac{ {{a * b}} }{x} = {{b}}$.'
+answer: '{{a}}'
+explanation: 'On multiplie les deux membres par $x$, qui est non nul : ${{a * b}} = {{b}}x$. Donc $x = \frac{ {{a * b}} }{ {{b}} } = {{a}}$.'

@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(12, 98)'
+  p: 'choice([10, 100, 1000])'
+conditions:
+  - 'a % 10 != 0'
+text: 'Compléter : ${{a * p / 10}} = {{a / 10}} \times \dots$'
+answer: '{{p}}'
+explanation: 'On passe de ${{a / 10}}$ à ${{a * p / 10}}$ en donnant à chaque chiffre une valeur ${{p}}$ fois plus grande. Le nombre manquant est donc ${{p}}$.'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  m: 'randint(3, 9)'
+  v: '[m, m + randint(1, 2), m + 4, m + 5, m + 7, m + 8, m + 10, m + 13]'
+text: 'Quel est le premier quartile de la série ordonnée ${{join(v, " ; ")}}$ ?'
+answer: '{{v[1]}}'
+explanation: 'La série compte $8$ valeurs, et $\frac{8}{4} = 2$. Le premier quartile est donc la deuxième valeur : ${{v[1]}}$.'

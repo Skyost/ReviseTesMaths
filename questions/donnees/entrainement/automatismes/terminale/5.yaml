@@ -2,7 +2,10 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  n: 'randint(5, 25)'
-text: 'Calculer la somme des entiers de $1$ à ${{n}}$.'
-answer: '{{n * (n + 1) / 2}}'
-explanation: 'On a $1 + 2 + \dots + n = \frac{n(n + 1)}{2}$. Ici : $\frac{ {{n}} \times {{n + 1}} }{2} = {{n * (n + 1) / 2}}$.'
+  n: 'choice([20, 50, 80, 200, 400])'
+  i: '5 * randint(14, 32)'
+conditions:
+  - 'i != 100'
+text: 'Une quantité vaut ${{n}}$ en $2020$ et ${{n * i / 100}}$ en $2025$. Quel est son indice en $2025$, base $100$ en $2020$ ?'
+answer: '{{i}}'
+explanation: 'L''indice est proportionnel à la quantité : $\frac{ {{n * i / 100}} }{ {{n}} } \times 100 = {{i}}$.'

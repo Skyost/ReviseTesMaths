@@ -2,7 +2,11 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  p: 'randint(1, 5) / 10'
-text: 'La variable aléatoire $X$ suit la loi binomiale de paramètres $n = 100$ et $p = {{p}}$. Calculer $V(X)$.'
-answer: '{{100 * p * (1 - p)}}'
-explanation: 'La variance d''une loi binomiale vaut $V(X) = np(1 - p)$. Donc $V(X) = 100 \times {{p}} \times {{1 - p}} = {{100 * p * (1 - p)}}$.'
+  a: 'randint(2, 9)'
+  b: 'randint(1, 15)'
+  x: 'randint(-18, 18) / 2'
+conditions:
+  - 'x != 0'
+text: 'Résoudre l''équation ${{a}}x - {{b}} = {{a * x - b}}$.'
+answer: '{{x}}'
+explanation: 'On ajoute ${{b}}$ : ${{a}}x = {{a * x}}$. On divise par ${{a}}$ : $x = {{x}}$.'

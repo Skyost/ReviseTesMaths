@@ -1,0 +1,12 @@
+category: quick
+type: order
+variables:
+  a: 'randint(2, 9)'
+text: 'Ranger les nombres suivants dans l''ordre croissant.'
+items:
+  - '$\frac{1}{ {{2 * a}} }$'
+  - '$\frac{1}{ {{a}} }$'
+  - '$\frac{3}{ {{2 * a}} }$'
+  - '$1$'
+separator: '$<$'
+explanation: 'Avec le dénominateur ${{2 * a}}$, on compare $\frac{1}{ {{2 * a}} }$, $\frac{2}{ {{2 * a}} }$, $\frac{3}{ {{2 * a}} }$ et $\frac{ {{2 * a}} }{ {{2 * a}} }$. Il suffit donc de ranger les numérateurs.'

@@ -1,0 +1,8 @@
+category: quick
+type: yesNo
+variables:
+  x: 'randint(-9, 9, [0, 1, -1])'
+  g: 'choice([0, 0, 1, -2])'
+text: 'Le point $A({{x}};{{x * x + g}})$ appartient à la courbe d''équation $y = x^2$.'
+answer: '{{g == 0}}'
+explanation: 'On calcule l''ordonnée du point de la courbe d''abscisse ${{x}}$ : ${{paren(x)}}^2 = {{x * x}}$. Le point $A$ a pour ordonnée ${{x * x + g}}$. Il {{g == 0 ? "appartient donc" : "n''appartient donc pas"}} à la courbe.'

@@ -1,0 +1,12 @@
+category: quick
+type: choice
+variables:
+  s: 'choice([["La loi d''Ohm s''écrit $U = RI$. Exprimer $I$ en fonction de $U$ et $R$.", "$I = \\frac{U}{R}$", "$I = \\frac{R}{U}$", "$I = UR$", "On divise les deux membres par $R$, qui est non nul : $I = \\frac{U}{R}$."], ["La vitesse moyenne vaut $v = \\frac{d}{t}$. Exprimer $t$ en fonction de $d$ et $v$.", "$t = \\frac{d}{v}$", "$t = \\frac{v}{d}$", "$t = dv$", "On multiplie par $t$ : $vt = d$. Puis on divise par $v$ : $t = \\frac{d}{v}$."], ["Le périmètre d''un rectangle vaut $P = 2(L + \\ell)$. Exprimer $L$ en fonction de $P$ et $\\ell$.", "$L = \\frac{P}{2} - \\ell$", "$L = P - 2\\ell$", "$L = \\frac{P - \\ell}{2}$", "On divise par $2$ : $\\frac{P}{2} = L + \\ell$. Puis on soustrait $\\ell$ : $L = \\frac{P}{2} - \\ell$."]])'
+text: '{{s[0]}}'
+choices:
+  - '{{s[1]}}'
+  - '{{s[2]}}'
+  - '{{s[3]}}'
+answers:
+  - 1
+explanation: '{{s[4]}}'

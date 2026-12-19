@@ -1,0 +1,16 @@
+category: quick
+type: choice
+variables:
+  p: 'choice([["A", "M", "N", "S", "Q", 3], ["B", "P", "R", "Q", "S", 1]])'
+text: 'Quel point est le symétrique de ${{p[0]}}$ par rapport à la droite $(d)$ ?'
+figure:
+  file: symetrie.svg
+  description: 'La droite (d) est verticale. A et Q sont à 3 carreaux à gauche de (d), B à 1 carreau à gauche. S, N et M sont à droite de (d), sur la même ligne que A, à 1, 2 et 3 carreaux. P et R sont à droite de (d), sur la même ligne que B et Q, à 1 et 3 carreaux.'
+choices:
+  - '{{p[1]}}'
+  - '{{p[2]}}'
+  - '{{p[3]}}'
+  - '{{p[4]}}'
+answers:
+  - 1
+explanation: 'Le symétrique de ${{p[0]}}$ est sur la perpendiculaire à $(d)$ passant par ${{p[0]}}$, de l''autre côté de $(d)$ et à la même distance : ${{p[5]}}$ {{p[5] == 1 ? "carreau" : "carreaux"}}. C''est le point ${{p[1]}}$.'

@@ -1,0 +1,12 @@
+category: quick
+type: order
+variables:
+  d: 'randint(4, 9)'
+  a: 'randint(2, 12)'
+text: 'Ranger les fractions suivantes dans l''ordre croissant.'
+items:
+  - '$\frac{ {{a}} }{ {{d}} }$'
+  - '$\frac{ {{2 * a + 1}} }{ {{2 * d}} }$'
+  - '$\frac{ {{a + 1}} }{ {{d}} }$'
+separator: '$<$'
+explanation: 'On les écrit avec le dénominateur ${{2 * d}}$ : $\frac{ {{a}} }{ {{d}} } = \frac{ {{2 * a}} }{ {{2 * d}} }$ et $\frac{ {{a + 1}} }{ {{d}} } = \frac{ {{2 * a + 2}} }{ {{2 * d}} }$. Or, ${{2 * a}} < {{2 * a + 1}} < {{2 * a + 2}}$.'

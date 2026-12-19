@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  b: 'randint(-15, 15)'
+  x: 'randint(-12, 12)'
+conditions:
+  - 'b != 0'
+text: 'Résoudre l''équation $x {{b < 0 ? "-" : "+"}} {{abs(b)}} = {{x + b}}$.'
+answer: '{{x}}'
+explanation: 'On {{b < 0 ? "ajoute" : "soustrait"}} ${{abs(b)}}$ aux deux membres : $x = {{x + b}} {{b < 0 ? "+" : "-"}} {{abs(b)}} = {{x}}$. La solution est donc ${{x}}$.'

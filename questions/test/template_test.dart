@@ -70,6 +70,17 @@ void main() {
     expect(QuestionTemplate.fromJson(template.toJson()).parameters, template.parameters);
   });
 
+  test('gcd keeps only the draws that give irreducible fractions', () {
+    const template = QuestionTemplate(
+      variables: {'a': 'randint(1, 12)', 'b': 'randint(2, 12)'},
+      conditions: ['gcd(a, b) == 1'],
+    );
+    for (int i = 0; i < 50; i++) {
+      final QuestionDraw draw = template.draw();
+      expect((draw['a']! as int).gcd(draw['b']! as int), 1);
+    }
+  });
+
   test('paren writes negative numbers between parentheses', () {
     final draw = QuestionDraw.fixed();
     expect(draw.render(r'${{paren(5)}} + {{paren(-3)}} + {{paren(-2.5)}}$'), r'$5 + (-3) + (-2{,}5)$');

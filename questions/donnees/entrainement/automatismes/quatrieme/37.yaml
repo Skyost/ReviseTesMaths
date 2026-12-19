@@ -1,0 +1,9 @@
+category: quick
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+text: 'Simplifier ${{a}}x \times {{b}}x$.'
+answer: '{{a * b}}x^2'
+explanation: 'On multiplie les nombres entre eux, puis les lettres entre elles : ${{a}} \times {{b}} \times x \times x = {{a * b}}x^2$.'

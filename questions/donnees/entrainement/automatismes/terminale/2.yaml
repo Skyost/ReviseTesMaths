@@ -2,8 +2,8 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(2, 12)'
-  b: 'randint(2, 12)'
-text: 'Calculer $\ln(e^{ {{a}} } \times e^{ {{b}} })$.'
-answer: '{{a + b}}'
-explanation: 'On a $e^{ {{a}} } \times e^{ {{b}} } = e^{ {{a + b}} }$. Or, $\ln(e^x) = x$ pour tout réel $x$. Donc $\ln(e^{ {{a + b}} }) = {{a + b}}$.'
+  s: 'choice([["l''augmenter", 1], ["la diminuer", -1]])'
+  p: 'randint(5, 300)'
+text: 'Par quel nombre faut-il multiplier une quantité pour {{s[0]}} de ${{p / 10}}$ % ?'
+answer: '{{1 + s[1] * p / 1000}}'
+explanation: 'Le coefficient multiplicateur est $1 + t$, où $t = {{s[1] * p / 1000}}$ est le taux d''évolution. Il vaut donc ${{1 + s[1] * p / 1000}}$.'

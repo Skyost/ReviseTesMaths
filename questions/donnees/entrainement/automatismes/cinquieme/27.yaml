@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(3, 9)'
+  b: 'randint(3, 9)'
+text: 'Compléter : ${{a * b}} = {{a}} \times \dots$'
+answer: '{{b}}'
+explanation: 'On utilise la table de ${{a}}$ : ${{a}} \times {{b}} = {{a * b}}$.'

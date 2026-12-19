@@ -2,9 +2,7 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(2, 7)'
-  b: 'randint(1, 12)'
-  t: 'randint(2, 9)'
-text: 'Une droite de l''espace a pour représentation paramétrique $x = 1 + t$, $y = 2t$ et $z = {{b}} - {{a}}t$, avec $t \in \mathbb{R}$. Quelle est la cote du point de cette droite d''abscisse ${{t + 1}}$ ?'
-answer: '{{b - a * t}}'
-explanation: 'L''abscisse vaut ${{t + 1}}$, donc $1 + t = {{t + 1}}$, soit $t = {{t}}$. Alors $z = {{b}} - {{a}} \times {{t}} = {{b - a * t}}$.'
+  t: 'choice([[20, -10], [10, 10], [50, -20], [-10, -10], [30, 10], [-20, 10], [-50, 20], [40, -50]])'
+text: 'Un prix évolue de ${{t[0]}}$ %, puis de ${{t[1]}}$ %. Quel est le taux d''évolution global, en pourcentage ?'
+answer: '{{t[0] + t[1] + t[0] * t[1] / 100}}'
+explanation: 'Le coefficient global est le produit des coefficients : ${{1 + t[0] / 100}} \times {{1 + t[1] / 100}} = {{(1 + t[0] / 100) * (1 + t[1] / 100)}}$. Le taux global vaut donc ${{t[0] + t[1] + t[0] * t[1] / 100}}$ %.'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+text: 'Les carreaux ont des côtés de $1$ cm. Quelle est l''aire de la figure coloriée, en cm² ?'
+figure:
+  file: quadrillage.svg
+  description: 'La figure coloriée occupe quatre rangées de carreaux. Elles comptent, de haut en bas, 5, 3, 3 et 1 carreaux.'
+answer: '12'
+explanation: 'Chaque carreau a une aire de $1$ cm². On compte les carreaux rangée par rangée : $5 + 3 + 3 + 1 = 12$. L''aire vaut donc $12$ cm².'

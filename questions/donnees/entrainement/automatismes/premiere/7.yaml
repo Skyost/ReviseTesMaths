@@ -2,9 +2,10 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(1, 8)'
-  b: 'randint(2, 7)'
-  c: 'randint(2, 6)'
-text: 'Dans un repère orthonormé, on donne $\overrightarrow{u}({{a}};{{b}})$ et $\overrightarrow{v}({{c}};-2)$. Calculer $\overrightarrow{u} \cdot \overrightarrow{v}$.'
-answer: '{{a * c - 2 * b}}'
-explanation: 'Dans un repère orthonormé, $\overrightarrow{u} \cdot \overrightarrow{v} = xx'' + yy''$. Ici : ${{a}} \times {{c}} + {{b}} \times (-2) = {{a * c}} - {{2 * b}} = {{a * c - 2 * b}}$.'
+  n: 'choice([50, 80, 120, 200, 400])'
+  p: '5 * randint(-8, 10)'
+conditions:
+  - 'p != 0'
+text: 'Un prix passe de ${{n}}$ € à ${{n * (100 + p) / 100}}$ €. Quel est le taux d''évolution, en pourcentage ?'
+answer: '{{p}}'
+explanation: 'Le taux vaut $\frac{\text{valeur finale} - \text{valeur initiale}}{\text{valeur initiale}} = \frac{ {{n * (100 + p) / 100}} - {{n}} }{ {{n}} } = {{p / 100}}$, soit ${{p}}$ %.'

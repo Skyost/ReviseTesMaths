@@ -1,0 +1,10 @@
+category: quick
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 5)'
+  b: 'randint(2, 9)'
+  d: 'randint(2, 12)'
+text: 'Soit $f(x) = {{a}}x^3 - {{b}}x^2 + {{d}}x$. Déterminer $f''(x)$.'
+answer: '{{3 * a}}x^2-{{2 * b}}x+{{d}}'
+explanation: 'On dérive terme à terme : $f''(x) = {{a}} \times 3x^2 - {{b}} \times 2x + {{d}} = {{3 * a}}x^2 - {{2 * b}}x + {{d}}$.'

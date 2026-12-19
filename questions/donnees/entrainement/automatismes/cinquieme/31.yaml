@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(12, 48)'
+  b: 'randint(51, 99)'
+text: 'Compléter : ${{a / 10}} + \dots = {{b / 10}}$.'
+answer: '{{(b - a) / 10}}'
+explanation: 'Le nombre manquant est une différence : ${{b / 10}} - {{a / 10}} = {{(b - a) / 10}}$.'

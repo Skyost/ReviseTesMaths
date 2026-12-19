@@ -64,8 +64,9 @@ class Demo {
     ...generateFluencyQuestions(
       [
         for (final File file in Directory('${_folder(kFluencyGradeId)}/seconde').listSync().whereType<File>().toList()..sort((a, b) => a.path.compareTo(b.path)))
-          if (path.basename(file.path) != 'chapter.yaml') _question('$kFluencyGradeId/seconde/${path.basenameWithoutExtension(file.path)}'),
-      ],
+          if (path.extension(file.path) == '.yaml' && path.basename(file.path) != 'chapter.yaml') _question('$kFluencyGradeId/seconde/${path.basenameWithoutExtension(file.path)}'),
+        // The answers below are typed numbers.
+      ].whereType<InputQuestion>().toList(),
       count: 9,
       random: Random(17),
     ),

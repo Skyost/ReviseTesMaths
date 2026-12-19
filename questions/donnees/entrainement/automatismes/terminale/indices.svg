@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="200" viewBox="0 0 330 200">
+  <path d="M40 168L314 168" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="172" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">90</text>
+  <path d="M40 153.5L314 153.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 139L314 139" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="143" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">100</text>
+  <path d="M40 124.5L314 124.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 110L314 110" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="114" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">110</text>
+  <path d="M40 95.5L314 95.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 81L314 81" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="85" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">120</text>
+  <path d="M40 66.5L314 66.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 52L314 52" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="56" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">130</text>
+  <path d="M40 37.5L314 37.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="186" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">2020</text>
+  <text x="102" y="186" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">2021</text>
+  <text x="152" y="186" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">2022</text>
+  <text x="202" y="186" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">2023</text>
+  <text x="252" y="186" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">2024</text>
+  <text x="302" y="186" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">2025</text>
+  <path d="M40 168L316 168" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 168L40 24" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="14" text-anchor="start" font-family="sans-serif" font-size="11.5" fill="#1e293b">Indice (base 100 en 2020)</text>
+  <path d="M52 139 L102 124.5 L152 110 L202 127.4 L252 81 L302 52" fill="none" stroke="#007c79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48.6 139A3.4 3.4 0 1 1 55.4 139A3.4 3.4 0 1 1 48.6 139Z" fill="#007c79" stroke="#007c79" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98.6 124.5A3.4 3.4 0 1 1 105.4 124.5A3.4 3.4 0 1 1 98.6 124.5Z" fill="#007c79" stroke="#007c79" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148.6 110A3.4 3.4 0 1 1 155.4 110A3.4 3.4 0 1 1 148.6 110Z" fill="#007c79" stroke="#007c79" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M198.6 127.4A3.4 3.4 0 1 1 205.4 127.4A3.4 3.4 0 1 1 198.6 127.4Z" fill="#007c79" stroke="#007c79" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M248.6 81A3.4 3.4 0 1 1 255.4 81A3.4 3.4 0 1 1 248.6 81Z" fill="#007c79" stroke="#007c79" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M298.6 52A3.4 3.4 0 1 1 305.4 52A3.4 3.4 0 1 1 298.6 52Z" fill="#007c79" stroke="#007c79" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

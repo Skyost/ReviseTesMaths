@@ -2,11 +2,10 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(-9, 9)'
-  b: 'randint(-9, 9)'
+  a: 'randint(-9, 9, [-1, 0, 1])'
+  b: 'randint(-9, 9, [0])'
   x: 'randint(-5, 5)'
 conditions:
-  - 'a != 0'
   - 'x != 0'
 text: 'Soit $f(x) = {{a}}x{{b < 0 ? "-" : "+"}}{{abs(b)}}$. Calculer $f({{x}})$.'
 answer: '{{a * x + b}}'

@@ -1,8 +1,7 @@
 category: quick
-type: input
-decimalOnly: true
+type: fields
 variables:
-  n: 'randint(3, 8)'
-text: 'Calculer $1 + 2 + 2^2 + \dots + 2^{ {{n}} }$.'
-answer: '{{2^(n + 1) - 1}}'
-explanation: 'C''est la somme des termes d''une suite géométrique de raison $2$ : $1 + 2 + \dots + 2^{ {{n}} } = \frac{2^{ {{n + 1}} } - 1}{2 - 1} = {{2^(n + 1) - 1}}$.'
+  a: 'randint(2, 13)'
+text: 'Donner les solutions de l''équation $x^2 = {{a * a}}$, de la plus petite à la plus grande.'
+fields: '$[[{{-a}}]]$ et $[[{{a}}]]$'
+explanation: 'Comme ${{a * a}} = {{a}}^2 > 0$, l''équation a deux solutions : $-\sqrt{ {{a * a}} } = {{-a}}$ et $\sqrt{ {{a * a}} } = {{a}}$.'

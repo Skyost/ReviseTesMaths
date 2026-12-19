@@ -1,0 +1,8 @@
+category: quick
+type: expression
+form: factored
+variables:
+  a: 'randint(2, 12)'
+text: 'Factoriser $x^2 + {{2 * a}}x + {{a * a}}$.'
+answer: '(x+{{a}})^2'
+explanation: 'On reconnaît $a^2 + 2ab + b^2 = (a + b)^2$, avec ${{a * a}} = {{a}}^2$ et ${{2 * a}}x = 2 \times x \times {{a}}$. Donc $x^2 + {{2 * a}}x + {{a * a}} = (x + {{a}})^2$.'

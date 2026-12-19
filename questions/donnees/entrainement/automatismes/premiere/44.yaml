@@ -1,0 +1,14 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  d: 'randint(2, 5)'
+  a: 'd + randint(2, 6)'
+  b: 'randint(10, 40)'
+  x: 'randint(-6, 9)'
+conditions:
+  - 'x != 0'
+  - '(a - d) * x + b > 0'
+text: 'Résoudre l''équation ${{a}}x + {{b}} = {{d}}x + {{(a - d) * x + b}}$.'
+answer: '{{x}}'
+explanation: 'On soustrait ${{d}}x$ et ${{b}}$ aux deux membres : ${{a - d}}x = {{(a - d) * x}}$. Donc $x = {{x}}$.'

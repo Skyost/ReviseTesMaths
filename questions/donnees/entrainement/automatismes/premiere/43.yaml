@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'choice([100, 200, 50])'
+  a: 'n / 2 + 10 * randint(0, 1)'
+  b: 'randint(4, 20)'
+text: 'Sur ${{n}}$ élèves, ${{a}}$ sont demi-pensionnaires. Parmi ceux-ci, ${{b}}$ viennent en bus. On choisit un élève au hasard. Quelle est la probabilité qu''il soit demi-pensionnaire et vienne en bus ? Donner le résultat sous forme décimale.'
+answer: '{{b / n}}'
+explanation: 'On choisit parmi les ${{n}}$ élèves, dont ${{b}}$ ont les deux caractères : $\frac{ {{b}} }{ {{n}} } = {{b / n}}$. Diviser par ${{a}}$ donnerait la probabilité de venir en bus sachant que l''élève est demi-pensionnaire.'

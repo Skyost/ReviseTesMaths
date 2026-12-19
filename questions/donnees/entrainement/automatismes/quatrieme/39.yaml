@@ -1,0 +1,10 @@
+category: quick
+type: yesNo
+variables:
+  a: 'randint(2, 9)'
+  x: 'randint(2, 9)'
+  b: 'randint(1, 9)'
+  g: 'choice([0, 0, 2, -1])'
+text: 'Le nombre ${{x}}$ vérifie l''égalité ${{a}}x - {{b}} = {{a * x - b + g}}$.'
+answer: '{{g == 0}}'
+explanation: 'Pour $x = {{x}}$, le membre de gauche vaut ${{a}} \times {{x}} - {{b}} = {{a * x - b}}$. Le membre de droite vaut ${{a * x - b + g}}$. L''égalité est donc {{g == 0 ? "vérifiée" : "fausse"}}.'

@@ -1,0 +1,8 @@
+category: quick
+type: fields
+text: 'Quel est le maximum de la fonction $f$, et en quelle valeur est-il atteint ?'
+figure:
+  file: parabole.svg
+  description: 'Parabole représentant une fonction f, tournée vers le bas. Elle coupe l''axe des abscisses en −1 et en 3, et son sommet est le point (1 ; 3).'
+fields: 'Maximum : $[[3]]$, atteint en $x = [[1]]$'
+explanation: 'Le point le plus haut de la courbe est le sommet de la parabole, de coordonnées $(1;3)$. Le maximum de $f$ est donc $3$, atteint en $1$.'

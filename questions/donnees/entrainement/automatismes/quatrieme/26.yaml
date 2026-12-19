@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'choice([2, 4, 5, 10])'
+  b: 'randint(1, 19)'
+conditions:
+  - 'b % a != 0'
+text: 'Compléter avec un nombre décimal : ${{a}} \times \dots = {{b}}$.'
+answer: '{{b / a}}'
+explanation: 'Le nombre manquant est un quotient : ${{b}} \div {{a}} = {{b / a}}$.'

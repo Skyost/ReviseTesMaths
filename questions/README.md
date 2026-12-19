@@ -106,13 +106,16 @@ explanation: On remplace $x$ par ${{x}}$. On obtient ${{x}}^2 = {{x}}\times {{x}
 | `sort(valeurs)` et `join(valeurs, " ; ")` | La liste triée, puis écrite avec un séparateur |
 | `a == 1 ? "" : a` | Une valeur ou une autre selon une condition |
 | `paren(b)` | Le nombre, entre parenthèses s’il est négatif, comme dans $5 + (-3)$ |
+| `gcd(a, b)` | Le plus grand diviseur commun, par exemple dans la condition `gcd(a, b) == 1` pour une fraction irréductible |
 | `[1, 10, 100][size - 1]` | L’élément d’une liste, compté à partir de 0 |
 
 Les fonctions mathématiques de [Scriny](https://pub.dev/packages/scriny), comme `floor`, `round`, `sqrt` ou `abs`, sont aussi disponibles, ainsi que la division entière `~/` et le reste `%`. Le [moteur](lib/template.dart) et le [modèle des questions](lib/question.dart), qui lit et vérifie chaque type, sont partagés par le compilateur et l’application. Le compilateur effectue au moins 200 tirages de chaque question pour vérifier que les valeurs restent affichables, que les propositions restent distinctes et que les réponses décimales attendues en sont bien.
 
 ## Écrire des automatismes
 
-Les [automatismes](donnees/entrainement/automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. La plupart sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier réduit aux chiffres, à la virgule et au signe moins. Les calculs littéraux, les fractions et les racines carrées utilisent le type `expression`.
+Les [automatismes](donnees/entrainement/automatismes/) suivent le même format. Chaque niveau, de la sixième à la terminale, est un dossier. Son fichier `chapter.yaml` donne le nom affiché et, dans `description`, les notions travaillées. La plupart sont des réponses à saisir avec `decimalOnly: true` : l’élève tape un nombre sur un clavier réduit aux chiffres, à la virgule et au signe moins. Les calculs littéraux, les fractions et les racines carrées utilisent le type `expression`. Les lectures graphiques et la géométrie s’appuient sur une figure fixe, autour de laquelle la question varie.
+
+Les notions suivent les automatismes des programmes en vigueur à la rentrée 2026 : 2025 pour la sixième, 2026 pour la cinquième, la seconde et la première, 2020 pour la quatrième et la troisième, 2019 pour la terminale. La première et la terminale visent la voie technologique. Le niveau Troisième prépare aussi la partie sans calculatrice du brevet, qui porte sur tout le cycle 4.
 
 Le fichier [`grade.yaml`](donnees/entrainement/automatismes/grade.yaml) contient `listed: false`. Le dossier n’apparaît donc pas dans la liste des classes, mais l’application le télécharge avec chacune d’elles. Les identifiants de ses dossiers ne doivent pas reprendre ceux d’un chapitre.
 

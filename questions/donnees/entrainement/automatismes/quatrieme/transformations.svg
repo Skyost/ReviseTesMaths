@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="250" viewBox="0 0 330 250">
+  <path d="M12 6V244 M29 6V244 M46 6V244 M63 6V244 M80 6V244 M97 6V244 M114 6V244 M131 6V244 M148 6V244 M165 6V244 M182 6V244 M199 6V244 M216 6V244 M233 6V244 M250 6V244 M267 6V244 M284 6V244 M301 6V244 M318 6V244 M12 244H318 M12 227H318 M12 210H318 M12 193H318 M12 176H318 M12 159H318 M12 142H318 M12 125H318 M12 108H318 M12 91H318 M12 74H318 M12 57H318 M12 40H318 M12 23H318 M12 6H318" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 108 L199 108 L199 74 L216 74 L216 57 L199 57 L199 40 L233 40 L233 23 L182 23 Z" fill="#dbeafe" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 108 L131 108 L131 74 L114 74 L114 57 L131 57 L131 40 L97 40 L97 23 L148 23 Z" fill="#a3e4db" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 142 L131 142 L131 176 L114 176 L114 193 L131 193 L131 210 L97 210 L97 227 L148 227 Z" fill="#a3e4db" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 108 L267 108 L267 74 L284 74 L284 57 L267 57 L267 40 L301 40 L301 23 L250 23 Z" fill="#a3e4db" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 142 L182 159 L216 159 L216 176 L233 176 L233 159 L250 159 L250 193 L267 193 L267 142 Z" fill="#a3e4db" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M165 244L165 6" fill="none" stroke="#be245d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+  <text x="177" y="240" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#be245d">(d)</text>
+  <path d="M161.6 125A3.4 3.4 0 1 1 168.4 125A3.4 3.4 0 1 1 161.6 125Z" fill="#be245d" stroke="#be245d" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="155" y="120" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#be245d" font-weight="bold">O</text>
+  <text x="224.5" y="96" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#1e293b" font-weight="bold">1</text>
+  <text x="105.5" y="96" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#1e293b" font-weight="bold">A</text>
+  <text x="105.5" y="174.2" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#1e293b" font-weight="bold">B</text>
+  <text x="292.5" y="96" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#1e293b" font-weight="bold">C</text>
+  <text x="205.8" y="191.2" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#1e293b" font-weight="bold">D</text>
+</svg>

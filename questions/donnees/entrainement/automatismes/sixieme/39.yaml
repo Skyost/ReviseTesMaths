@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'choice([["bissextile", 366], ["non bissextile", 365]])'
+text: 'Combien de jours compte une année {{a[0]}} ?'
+answer: '{{a[1]}}'
+explanation: 'Une année non bissextile compte $365$ jours. Une année bissextile en compte un de plus, le $29$ février, soit $366$ jours.'

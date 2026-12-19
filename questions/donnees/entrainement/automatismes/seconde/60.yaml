@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([[0, 3], [2, 1], [1, 3], [-1, 3], [-2, 2], [3, 0]])'
+text: 'Combien d''antécédents le nombre ${{p[0]}}$ possède-t-il par la fonction $f$ ?'
+figure:
+  file: courbe.svg
+  description: 'Courbe d''une fonction f définie sur l''intervalle de −4 à 4. Elle passe par les points (−4 ; −2), (−3 ; 0), (−2 ; 2), (0 ; 0), (2 ; −2), (3 ; 0) et (4 ; 1). Elle monte de −4 à −2, descend de −2 à 2, puis monte de 2 à 4.'
+answer: '{{p[1]}}'
+explanation: 'La droite horizontale d''équation $y = {{p[0]}}$ coupe la courbe en ${{p[1]}}$ {{p[1] == 1 ? "point" : "points"}}. C''est le nombre d''antécédents de ${{p[0]}}$.'

@@ -1,0 +1,16 @@
+category: quick
+type: choice
+variables:
+  s: 'choice([["A", "Isocèle", "Équilatéral", "Rectangle", "deux côtés de même longueur : il est isocèle"], ["B", "Équilatéral", "Isocèle rectangle", "Rectangle", "trois côtés de même longueur : il est équilatéral"], ["C", "Rectangle", "Isocèle", "Équilatéral", "un angle droit : il est rectangle"]])'
+text: 'Quelle est la nature du triangle {{s[0]}} ?'
+figure:
+  file: triangles.svg
+  description: 'A a exactement deux côtés codés égaux. B a trois côtés codés égaux. C a un angle droit codé. D a trois côtés de longueurs différentes.'
+choices:
+  - '{{s[1]}}'
+  - '{{s[2]}}'
+  - '{{s[3]}}'
+  - 'Quelconque'
+answers:
+  - 1
+explanation: 'Le codage du triangle {{s[0]}} indique {{s[4]}}.'

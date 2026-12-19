@@ -1,0 +1,14 @@
+category: quick
+type: expression
+form: developed
+variables:
+  m: 'randint(2, 9)'
+  n: 'randint(1, 9)'
+  k: 'randint(2, 5)'
+  p: 'randint(2, 4)'
+  q: 'randint(1, 6)'
+conditions:
+  - 'abs(m - k * p) > 1'
+text: 'Réduire ${{m}}x - {{n}} - {{k}}({{p}}x + {{q}})$.'
+answer: '{{m - k * p}}x-{{n + k * q}}'
+explanation: 'On développe : ${{m}}x - {{n}} - {{k * p}}x - {{k * q}}$. Puis on regroupe : $({{m}} - {{k * p}})x - ({{n}} + {{k * q}}) = {{m - k * p}}x - {{n + k * q}}$.'

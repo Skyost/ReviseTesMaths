@@ -1,0 +1,12 @@
+category: quick
+type: expression
+variables:
+  a: 'randint(1, 7)'
+  b: 'randint(2, 9)'
+  d: 'randint(2, 7)'
+  g: 'randint(2, 9)'
+conditions:
+  - 'gcd(a * d, b * g) == 1'
+text: 'Calculer $\frac{ {{a}} }{ {{b}} } \times \frac{ {{d}} }{ {{g}} }$.'
+answer: '{{a * d}}/{{b * g}}'
+explanation: 'On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\frac{ {{a}} \times {{d}} }{ {{b}} \times {{g}} } = \frac{ {{a * d}} }{ {{b * g}} }$.'

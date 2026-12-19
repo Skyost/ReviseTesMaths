@@ -1,0 +1,11 @@
+category: quick
+type: fields
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(3, 12)'
+  d: 'randint(2, 9)'
+text: 'Compléter ce tableau d''effectifs.'
+fields:
+  - ['Note', '$8$', '$12$', '$15$', 'Total']
+  - ['Effectif', '${{a}}$', '[[{{b}}]]', '${{d}}$', '${{a + b + d}}$']
+explanation: 'L''effectif total est la somme des effectifs. L''effectif manquant vaut donc ${{a + b + d}} - {{a}} - {{d}} = {{b}}$.'

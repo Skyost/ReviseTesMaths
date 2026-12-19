@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: '5 * randint(1, 9)'
+  q: '5 * randint(1, 9)'
+text: 'Une expérience a trois issues $a$, $b$ et $c$, avec $P(a) = {{p / 100}}$ et $P(b) = {{q / 100}}$. Calculer $P(c)$.'
+answer: '{{(100 - p - q) / 100}}'
+explanation: 'La somme des probabilités de toutes les issues vaut $1$ : $P(c) = 1 - {{p / 100}} - {{q / 100}} = {{(100 - p - q) / 100}}$.'

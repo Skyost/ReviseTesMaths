@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  s: 'choice([["l''augmenter", 1], ["la diminuer", -1]])'
+  p: 'randint(1, 60)'
+text: 'Par quel nombre faut-il multiplier une quantité pour {{s[0]}} de ${{p}}$ % ?'
+answer: '{{(100 + s[1] * p) / 100}}'
+explanation: '{{s[1] > 0 ? "Après la hausse, on a" : "Après la baisse, il reste"}} ${{100 + s[1] * p}}$ % de la quantité. Le coefficient multiplicateur vaut donc $\frac{ {{100 + s[1] * p}} }{100} = {{(100 + s[1] * p) / 100}}$.'

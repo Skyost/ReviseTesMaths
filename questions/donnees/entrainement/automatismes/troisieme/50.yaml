@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([["A", -0.8], ["B", -0.2], ["C", 1.4]])'
+text: 'Quelle est l''abscisse du point {{p[0]}} ? Donner le résultat sous forme décimale.'
+figure:
+  file: cinquiemes.svg
+  description: 'Droite graduée où 0 et 1 sont indiqués. Chaque unité est partagée en cinq parts égales. A est 4 graduations à gauche de 0, B une graduation à gauche de 0 et C 2 graduations à droite de 1.'
+answer: '{{p[1]}}'
+explanation: 'Chaque unité est partagée en cinq : une graduation vaut $1 \div 5 = 0{,}2$. Le point {{p[0]}} est à ${{round(abs(p[1]) * 5)}}$ {{abs(p[1]) < 0.3 ? "graduation" : "graduations"}} {{p[1] < 0 ? "à gauche" : "à droite"}} de $0$. Son abscisse est donc ${{p[1]}}$.'

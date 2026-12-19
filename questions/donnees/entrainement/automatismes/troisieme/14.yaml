@@ -2,7 +2,8 @@ category: quick
 type: input
 decimalOnly: true
 variables:
+  t: 'choice([[3, 5], [4, 5], [1, 2], [7, 25], [24, 25]])'
   k: 'randint(1, 4)'
-text: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = {{3 * k}}$ cm et $BC = {{5 * k}}$ cm. Calculer $\cos(\widehat{ABC})$.'
-answer: '0,6'
-explanation: 'Dans le triangle $ABC$ rectangle en $A$, $\cos(\widehat{ABC}) = \frac{AB}{BC} = \frac{ {{3 * k}} }{ {{5 * k}} } = \frac{3}{5} = 0{,}6$.'
+text: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = {{k * t[0]}}$ cm et $BC = {{k * t[1]}}$ cm. Calculer $\cos(\widehat{ABC})$.'
+answer: '{{t[0] / t[1]}}'
+explanation: 'Le cosinus est le quotient du côté adjacent par l''hypoténuse : $\cos(\widehat{ABC}) = \frac{AB}{BC} = \frac{ {{k * t[0]}} }{ {{k * t[1]}} } = {{t[0] / t[1]}}$.'

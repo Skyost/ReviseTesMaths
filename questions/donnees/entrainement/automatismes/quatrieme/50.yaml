@@ -1,0 +1,16 @@
+category: quick
+type: choice
+variables:
+  s: 'choice([["A", "Un parallélogramme", "Un rectangle", "Un losange", "les diagonales se coupent en leur milieu, sans autre information : c''est un parallélogramme"], ["B", "Un rectangle", "Un losange", "Un trapèze", "les diagonales se coupent en leur milieu et ont la même longueur : c''est un rectangle"], ["C", "Un losange", "Un rectangle", "Un trapèze", "les diagonales se coupent en leur milieu et sont perpendiculaires : c''est un losange"]])'
+text: 'Quelle est la nature du quadrilatère {{s[0]}} ? Donner la réponse la plus précise.'
+figure:
+  file: diagonales.svg
+  description: 'Dans chaque quadrilatère, les diagonales se coupent en leur milieu. Dans A, elles ont des longueurs différentes. Dans B, elles ont la même longueur. Dans C, elles ont des longueurs différentes et sont perpendiculaires.'
+choices:
+  - '{{s[1]}}'
+  - '{{s[2]}}'
+  - '{{s[3]}}'
+  - 'Un carré'
+answers:
+  - 1
+explanation: 'Dans le quadrilatère {{s[0]}}, {{s[4]}}.'

@@ -1,9 +1,13 @@
 category: quick
-type: input
-decimalOnly: true
+type: choice
 variables:
-  n: 'randint(3, 6)'
-  f: '[6, 24, 120, 720][n - 3]'
-text: 'Calculer ${{n}}!$.'
-answer: '{{f}}'
-explanation: 'Par définition, ${{n}}! = 1 \times 2 \times \dots \times {{n}} = {{f}}$.'
+  t: 'choice([[5980, 31, 200, 6000, 30], [0.79, 0.0202, 40, 0.8, 0.02], [12100, 398, 30, 12000, 400], [9.9, 0.51, 20, 10, 0.5]])'
+text: 'Quel est un ordre de grandeur de $\frac{ {{t[0]}} }{ {{t[1]}} }$ ?'
+choices:
+  - '${{t[2]}}$'
+  - '${{t[2] * 10}}$'
+  - '${{t[2] / 10}}$'
+  - '${{t[2] * 100}}$'
+answers:
+  - 1
+explanation: 'On remplace chaque nombre par un nombre proche et plus simple : $\frac{ {{t[3]}} }{ {{t[4]}} } = {{t[2]}}$.'

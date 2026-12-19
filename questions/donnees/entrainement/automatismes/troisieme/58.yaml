@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  m: 'randint(3, 12)'
+  a: 'randint(1, 6)'
+  b: 'randint(7, 12)'
+  g: 'randint(2, 14)'
+text: 'Quelle est l''étendue de la série ${{join(shuffle([m, m + a, m + b, m + g]), " ; ")}}$ ?'
+answer: '{{max(a, b, g)}}'
+explanation: 'L''étendue est la différence entre la plus grande et la plus petite valeur : ${{m + max(a, b, g)}} - {{m}} = {{max(a, b, g)}}$.'

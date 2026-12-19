@@ -1,0 +1,16 @@
+category: quick
+type: choice
+variables:
+  s: 'choice([["un cylindre", "A", "B", "C", "F"], ["une pyramide", "B", "C", "D", "E"], ["un cône", "C", "A", "B", "F"], ["un prisme droit à base triangulaire", "D", "A", "B", "C"], ["un pavé droit", "E", "A", "B", "D"], ["une boule", "F", "A", "C", "D"]])'
+text: 'Quel solide est {{s[0]}} ?'
+figure:
+  file: solides.svg
+  description: 'A a deux disques pour bases. B a une base à quatre côtés et un sommet opposé. C a un disque pour base et un sommet. D a deux faces triangulaires parallèles. E a six faces rectangulaires. F est entièrement rond.'
+choices:
+  - '{{s[1]}}'
+  - '{{s[2]}}'
+  - '{{s[3]}}'
+  - '{{s[4]}}'
+answers:
+  - 1
+explanation: 'Les solides A, C et F ont une surface courbe : A est un cylindre, C un cône et F une boule. Le solide B est une pyramide, D un prisme droit à base triangulaire et E un pavé droit.'

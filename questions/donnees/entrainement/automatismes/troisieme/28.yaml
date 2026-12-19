@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(21, 69)'
+  b: 'randint(2, 9)'
+  d: 'randint(2, 9)'
+text: 'Calculer ${{a / 10}} \times 10^2 - {{b}} \times 10 + {{d}} \times 10^{-1}$.'
+answer: '{{10 * a - 10 * b + d / 10}}'
+explanation: 'On calcule chaque produit : ${{a / 10}} \times 100 = {{10 * a}}$, ${{b}} \times 10 = {{10 * b}}$ et ${{d}} \times 0{,}1 = {{d / 10}}$. Donc le résultat vaut ${{10 * a}} - {{10 * b}} + {{d / 10}} = {{10 * a - 10 * b + d / 10}}$.'

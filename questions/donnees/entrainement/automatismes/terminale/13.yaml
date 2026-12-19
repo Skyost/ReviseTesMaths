@@ -2,7 +2,8 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  n: 'randint(4, 12)'
-text: 'Calculer $\binom{ {{n}} }{2}$.'
-answer: '{{n * (n - 1) / 2}}'
-explanation: 'On a $\binom{n}{2} = \frac{n(n - 1)}{2}$. Donc $\binom{ {{n}} }{2} = \frac{ {{n}} \times {{n - 1}} }{2} = {{n * (n - 1) / 2}}$.'
+  a: 'randint(11, 98) * 10 + 5'
+  k: 'choice([3, 4, 5, 6, -1, -2, -3, -4])'
+text: 'La notation scientifique de ${{a / 100 * 10^k}}$ est ${{a / 100}} \times 10^n$. Déterminer l''entier $n$.'
+answer: '{{k}}'
+explanation: 'On passe de ${{a / 100}}$ à ${{a / 100 * 10^k}}$ en {{k > 0 ? "multipliant" : "divisant"}} par $10^{ {{abs(k)}} }$. Donc $n = {{k}}$.'

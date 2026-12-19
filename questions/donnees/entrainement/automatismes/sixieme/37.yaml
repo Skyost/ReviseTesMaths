@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  d: 'choice([["un quart d''heure", 15], ["une demi-heure", 30], ["trois quarts d''heure", 45], ["une heure et demie", 90], ["une heure et quart", 75]])'
+text: 'Combien de minutes y a-t-il dans {{d[0]}} ?'
+answer: '{{d[1]}}'
+explanation: 'Une heure compte $60$ minutes, une demi-heure $30$ minutes et un quart d''heure $15$ minutes. Dans {{d[0]}}, il y a donc ${{d[1]}}$ minutes.'

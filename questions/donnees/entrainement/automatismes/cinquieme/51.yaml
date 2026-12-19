@@ -1,0 +1,11 @@
+category: quick
+type: choice
+text: 'Quelle situation relève de la proportionnalité ?'
+choices:
+  - 'Le prix payé et la masse de pommes achetées au kilogramme'
+  - 'L''âge d''une personne et sa taille'
+  - 'Le côté d''un carré et son aire'
+  - 'Le prix d''un trajet en taxi, avec une prise en charge fixe, et la distance'
+answers:
+  - 1
+explanation: 'Au kilogramme, acheter deux ou trois fois plus de pommes coûte deux ou trois fois plus cher. Ce n''est pas vrai pour les autres situations : par exemple, si le côté d''un carré double, son aire est multipliée par quatre.'

@@ -1,0 +1,13 @@
+category: quick
+type: choice
+variables:
+  a: 'randint(21, 109)'
+text: 'Quel nombre est divisible par $9$ ?'
+choices:
+  - '${{9 * a}}$'
+  - '${{9 * a + 2}}$'
+  - '${{9 * a - 3}}$'
+  - '${{9 * a + 6}}$'
+answers:
+  - 1
+explanation: 'Un nombre entier est divisible par $9$ si la somme de ses chiffres est divisible par $9$. C''est le cas de ${{9 * a}} = 9 \times {{a}}$ uniquement.'

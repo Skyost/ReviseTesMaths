@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'randint(3, 97)'
+text: 'On a $P(A) = {{p / 100}}$. Calculer $P(\overline{A})$.'
+answer: '{{(100 - p) / 100}}'
+explanation: 'L''événement $\overline{A}$ est le contraire de $A$ : $P(\overline{A}) = 1 - P(A) = 1 - {{p / 100}} = {{(100 - p) / 100}}$.'

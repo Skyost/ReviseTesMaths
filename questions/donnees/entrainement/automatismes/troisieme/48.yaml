@@ -1,0 +1,16 @@
+category: quick
+type: choice
+variables:
+  s: 'choice([["A", "Une symétrie axiale", "Une symétrie centrale", "Une translation", "Une rotation d''un quart de tour", "La figure A est l''image de la figure $1$ par pliage le long de la droite $(d)$ : c''est une symétrie axiale."], ["B", "Une symétrie centrale", "Une symétrie axiale", "Une translation", "Une rotation d''un quart de tour", "La figure $1$ a effectué un demi-tour autour de $O$ : c''est une symétrie centrale."], ["C", "Une translation", "Une symétrie axiale", "Une symétrie centrale", "Une rotation d''un quart de tour", "La figure $1$ a glissé de $4$ carreaux vers la droite, sans tourner ni se retourner : c''est une translation."], ["D", "Une rotation d''un quart de tour", "Une symétrie axiale", "Une symétrie centrale", "Une translation", "La figure $1$ a tourné d''un quart de tour autour de $O$ : c''est une rotation d''angle $90$°."]])'
+text: 'Par quelle transformation passe-t-on de la figure $1$ à la figure {{s[0]}} ?'
+figure:
+  file: transformations.svg
+  description: 'Un F est dessiné sur un quadrillage. La figure 1 est à droite de la droite verticale (d) et au-dessus du point O, situé sur (d). A est à gauche de (d), à la même hauteur que 1, et le F y est retourné. B est à gauche de (d) et en dessous de O, la tête en bas. C est à droite de 1, dans le même sens, 4 carreaux plus loin. D est en dessous de O, à droite de (d), et le F y est couché.'
+choices:
+  - '{{s[1]}}'
+  - '{{s[2]}}'
+  - '{{s[3]}}'
+  - '{{s[4]}}'
+answers:
+  - 1
+explanation: '{{s[5]}}'

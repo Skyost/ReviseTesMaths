@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'choice([3, 4, 5, 6, 8])'
+  m: '10 * randint(2, 9)'
+text: 'Un script Scratch répète ${{n}}$ fois : « avancer de ${{m}}$ pas, puis tourner de ${{360 / n}}$ degrés ». Quel est le périmètre de la figure tracée, en pas ?'
+answer: '{{n * m}}'
+explanation: 'Le lutin trace ${{n}}$ segments de ${{m}}$ pas et tourne au total de ${{n}} \times {{360 / n}} = 360$° : la figure est un polygone régulier. Son périmètre vaut ${{n}} \times {{m}} = {{n * m}}$ pas.'

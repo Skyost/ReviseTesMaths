@@ -1,0 +1,8 @@
+category: quick
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 12)'
+text: 'Réduire $x + {{a}}x$.'
+answer: '{{a + 1}}x'
+explanation: 'On a $x = 1x$. Donc $x + {{a}}x = (1 + {{a}})x = {{a + 1}}x$.'

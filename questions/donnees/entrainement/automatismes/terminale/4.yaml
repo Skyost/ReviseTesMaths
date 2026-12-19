@@ -2,8 +2,11 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(2, 7)'
-  b: 'randint(1, 9)'
-text: 'Soit $f(x) = ({{a}}x + {{b}})^3$. Calculer $f''(0)$.'
-answer: '{{3 * a * b * b}}'
-explanation: 'On dérive une puissance d''une fonction affine : $f''(x) = 3 \times {{a}}({{a}}x + {{b}})^2 = {{3 * a}}({{a}}x + {{b}})^2$. Donc $f''(0) = {{3 * a}} \times {{b}}^2 = {{3 * a * b * b}}$.'
+  n: 'choice([500, 800, 1200, 2000, 5000])'
+  p: 'randint(-30, 40)'
+conditions:
+  - 'p != 0'
+  - 'abs(p) > 1'
+text: 'Une population passe de ${{n}}$ à ${{n * (100 + p) / 100}}$ habitants. Quel est le taux d''évolution, en pourcentage ?'
+answer: '{{p}}'
+explanation: 'Le taux vaut $\frac{ {{n * (100 + p) / 100}} - {{n}} }{ {{n}} } = {{p / 100}}$, soit ${{p}}$ %.'

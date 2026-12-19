@@ -1,0 +1,13 @@
+category: quick
+type: choice
+variables:
+  s: 'choice([["le carré du double de $n$", "$(2n)^2$", "$2n^2$", "$n^2 + 2$", "$2n + 2$", "Le double de $n$ est $2n$, et son carré s''écrit $(2n)^2$. En revanche, $2n^2$ est le double du carré."], ["le successeur du double de $n$", "$2n + 1$", "$2(n + 1)$", "$2n - 1$", "$n + 2$", "Le double de $n$ est $2n$, et l''entier suivant est $2n + 1$. C''est toujours un nombre impair."], ["le prédécesseur du triple de $n$", "$3n - 1$", "$3(n - 1)$", "$3n + 1$", "$n - 3$", "Le triple de $n$ est $3n$, et l''entier précédent est $3n - 1$."], ["la moitié du carré de $n$", "$\\frac{n^2}{2}$", "$\\left(\\frac{n}{2}\\right)^2$", "$2n^2$", "$n - 2$", "Le carré de $n$ est $n^2$, et sa moitié est $\\frac{n^2}{2}$."]])'
+text: 'On note $n$ un nombre entier. Quelle expression désigne {{s[0]}} ?'
+choices:
+  - '{{s[1]}}'
+  - '{{s[2]}}'
+  - '{{s[3]}}'
+  - '{{s[4]}}'
+answers:
+  - 1
+explanation: '{{s[5]}}'

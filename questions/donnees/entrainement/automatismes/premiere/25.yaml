@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([10, 20, 25, 50])'
+  n: '20 * randint(1, 15)'
+text: 'Après une hausse de ${{p}}$ %, un article coûte ${{n * (100 + p) / 100}}$ €. Quel était son prix initial, en euros ?'
+answer: '{{n}}'
+explanation: 'Le prix initial a été multiplié par ${{1 + p / 100}}$. On divise donc : ${{n * (100 + p) / 100}} \div {{1 + p / 100}} = {{n}}$. Attention : baisser le prix final de ${{p}}$ % ne donne pas le prix initial.'

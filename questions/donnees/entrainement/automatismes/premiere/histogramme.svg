@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="206" viewBox="0 0 330 206">
+  <path d="M40 172L296 172" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="176" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">0</text>
+  <path d="M40 157.5L296 157.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="161.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">1</text>
+  <path d="M40 143L296 143" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="147" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">2</text>
+  <path d="M40 128.5L296 128.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="132.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">3</text>
+  <path d="M40 114L296 114" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="118" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">4</text>
+  <path d="M40 99.5L296 99.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="103.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">5</text>
+  <path d="M40 85L296 85" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="89" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">6</text>
+  <path d="M40 70.5L296 70.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="74.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">7</text>
+  <path d="M40 56L296 56" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="60" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">8</text>
+  <path d="M40 41.5L296 41.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="45.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">9</text>
+  <path d="M40 27L296 27" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="31" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1e293b">10</text>
+  <path d="M40 172 L40 114 L90 114 L90 172 Z" fill="#a3e4db" stroke="#007c79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 172 L90 41.5 L140 41.5 L140 172 Z" fill="#a3e4db" stroke="#007c79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 172 L140 70.5 L190 70.5 L190 172 Z" fill="#a3e4db" stroke="#007c79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 172 L190 128.5 L240 128.5 L240 172 Z" fill="#a3e4db" stroke="#007c79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240 172 L240 143 L290 143 L290 172 Z" fill="#a3e4db" stroke="#007c79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="188" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">0</text>
+  <text x="90" y="188" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">10</text>
+  <text x="140" y="188" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">20</text>
+  <text x="190" y="188" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">30</text>
+  <text x="240" y="188" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">40</text>
+  <text x="290" y="188" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e293b">50</text>
+  <path d="M40 172L298 172" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 172L40 20" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="14" text-anchor="start" font-family="sans-serif" font-size="11.5" fill="#1e293b">Effectif</text>
+  <text x="296" y="202" text-anchor="end" font-family="sans-serif" font-size="11.5" fill="#1e293b">Durée du trajet (min)</text>
+</svg>

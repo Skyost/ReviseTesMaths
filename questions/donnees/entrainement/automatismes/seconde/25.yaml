@@ -1,0 +1,12 @@
+category: quick
+type: order
+variables:
+  a: 'randint(2, 12)'
+text: 'Ranger ces fractions et le nombre $1$ dans l''ordre croissant.'
+items:
+  - '$\frac{ {{a}} }{ {{a + 1}} }$'
+  - '$\frac{ {{a + 1}} }{ {{a + 2}} }$'
+  - '$1$'
+  - '$\frac{ {{a + 2}} }{ {{a + 1}} }$'
+separator: '$<$'
+explanation: 'On compare les écarts avec $1$ : $1 - \frac{ {{a}} }{ {{a + 1}} } = \frac{1}{ {{a + 1}} }$ et $1 - \frac{ {{a + 1}} }{ {{a + 2}} } = \frac{1}{ {{a + 2}} }$. Or, $\frac{1}{ {{a + 1}} } > \frac{1}{ {{a + 2}} }$, donc $\frac{ {{a}} }{ {{a + 1}} }$ est le plus petit. Enfin, $\frac{ {{a + 2}} }{ {{a + 1}} } > 1$.'

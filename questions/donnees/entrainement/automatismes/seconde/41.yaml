@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  k: 'randint(1, 8)'
+  v: 'randint(2, 10)'
+text: 'L''énergie cinétique vaut $E = \frac{1}{2}mv^2$. Calculer $E$, en joules, pour $m = {{2 * k}}$ kg et $v = {{v}}$ m/s.'
+answer: '{{k * v * v}}'
+explanation: 'On remplace les lettres par leurs valeurs : $E = \frac{1}{2} \times {{2 * k}} \times {{v}}^2 = {{k}} \times {{v * v}} = {{k * v * v}}$. L''énergie vaut donc ${{k * v * v}}$ J.'

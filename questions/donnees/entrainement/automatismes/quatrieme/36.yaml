@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(-9, 9, [-1, 0, 1])'
+  x: 'randint(-24, 24) / 2'
+conditions:
+  - 'x != 0'
+text: 'Résoudre l''équation ${{a}}x = {{a * x}}$.'
+answer: '{{x}}'
+explanation: 'On divise les deux membres par ${{a}}$ : $x = \frac{ {{a * x}} }{ {{a}} } = {{x}}$. La solution est donc ${{x}}$.'
