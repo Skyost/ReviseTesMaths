@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  b: 'randint(2, 9)'
+  d: 'randint(1, 9)'
+  x: 'randint(-4, 8)'
+text: 'Soit $f(x) = x^2 - {{b}}x + {{d}}$. Quel est le coefficient directeur de la tangente à la courbe de $f$ au point d''abscisse ${{x}}$ ?'
+answer: '{{2 * x - b}}'
+explanation: 'Ce coefficient est $f''({{x}})$. Or, $f''(x) = 2x - {{b}}$, donc $f''({{x}}) = 2 \times {{paren(x)}} - {{b}} = {{2 * x - b}}$.'

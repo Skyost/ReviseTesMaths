@@ -2,8 +2,8 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(-5, 5)'
-  b: 'randint(-9, 9)'
+  a: 'randint(-5, 5, [0])'
+  b: 'randint(-9, 9, [0])'
 text: 'Quel est le maximum de la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = -(x {{a < 0 ? "+" : "-"}} {{abs(a)}})^2{{b < 0 ? "-" : "+"}}{{abs(b)}}$ ?'
 answer: '{{b}}'
 explanation: 'Un carré est toujours positif, donc $-(x {{a < 0 ? "+" : "-"}} {{abs(a)}})^2 \leq 0$. Alors $f(x) \leq {{b}}$, avec égalité pour $x = {{a}}$. Le maximum vaut donc ${{b}}$.'

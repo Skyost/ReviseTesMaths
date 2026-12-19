@@ -1,0 +1,17 @@
+category: quick
+type: choice
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 15)'
+  k: 'randint(-8, 8)'
+conditions:
+  - 'k != 0'
+text: 'Quelles sont les solutions de l''inéquation $-{{a}}x + {{b}} < {{b - a * k}}$ ?'
+choices:
+  - '$x > {{k}}$'
+  - '$x < {{k}}$'
+  - '$x > {{-k}}$'
+  - '$x < {{-k}}$'
+answers:
+  - 1
+explanation: 'On soustrait ${{b}}$ aux deux membres : $-{{a}}x < {{-a * k}}$. On divise ensuite par $-{{a}}$, qui est négatif, donc le sens de l''inégalité change : $x > {{k}}$.'

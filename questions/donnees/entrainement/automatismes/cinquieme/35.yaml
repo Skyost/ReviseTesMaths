@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  b: 'randint(3, 9)'
+  q: 'randint(2, 6)'
+  r: 'randint(1, b - 1)'
+text: 'Compléter : $\frac{ {{b * q + r}} }{ {{b}} } = \dots + \frac{ {{r}} }{ {{b}} }$.'
+answer: '{{q}}'
+explanation: 'On a ${{b * q + r}} = {{b}} \times {{q}} + {{r}}$. Donc $\frac{ {{b * q + r}} }{ {{b}} } = {{q}} + \frac{ {{r}} }{ {{b}} }$.'

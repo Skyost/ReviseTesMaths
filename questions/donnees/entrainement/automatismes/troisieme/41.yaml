@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(5, 19)'
+conditions:
+  - 'n % 4 != 0'
+text: 'Convertir ${{n / 4}}$ h en minutes.'
+answer: '{{15 * n}}'
+explanation: 'Une heure compte $60$ minutes : ${{n / 4}} \times 60 = {{15 * n}}$. Attention, ${{n / 4}}$ h ne signifie pas ${{floor(n / 4)}}$ h ${{(n % 4) * 25}}$ min.'

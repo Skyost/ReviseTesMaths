@@ -3,7 +3,7 @@ type: expression
 form: developed
 variables:
   a: 'randint(4, 12)'
-  b: 'randint(1, 9)'
+  b: 'randint(2, 9)'
 conditions:
   - 'a - b >= 2'
 text: 'Réduire ${{a}}x^2 - {{b}}x^2$.'

@@ -1,11 +1,13 @@
 category: quick
-type: input
-decimalOnly: true
+type: choice
 variables:
-  a: 'randint(1, 9)'
-  c: 'choice([2, 4, 5])'
-  b: 'randint(1, 9)'
-  d: 'randint(1, 9)'
-text: 'Déterminer la limite de $\frac{ {{a}}x + {{b}} }{ {{c}}x + {{d}} }$ lorsque $x$ tend vers $+\infty$.'
-answer: '{{a / c}}'
-explanation: 'On factorise par $x$ : $\frac{ {{a}} + \frac{ {{b}} }{x} }{ {{c}} + \frac{ {{d}} }{x} }$. Les termes $\frac{ {{b}} }{x}$ et $\frac{ {{d}} }{x}$ tendent vers $0$. La limite vaut donc $\frac{ {{a}} }{ {{c}} } = {{a / c}}$.'
+  p: 'randint(2, 9)'
+text: 'Quelle situation se modélise par une suite géométrique ?'
+choices:
+  - 'Une population qui baisse de ${{p}}$ % par an'
+  - 'Une épargne sur laquelle on verse ${{10 * p}}$ € par mois, sans intérêts'
+  - 'La distance parcourue à ${{10 * p}}$ km/h, heure après heure'
+  - 'Un loyer qui augmente de ${{p}}$ € par an'
+answers:
+  - 1
+explanation: 'Baisser de ${{p}}$ % revient à multiplier chaque année par le même nombre, ${{1 - p / 100}}$ : la suite est géométrique. Dans les autres situations, on ajoute toujours la même quantité : les suites sont arithmétiques.'

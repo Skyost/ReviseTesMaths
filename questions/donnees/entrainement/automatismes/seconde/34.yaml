@@ -1,0 +1,9 @@
+category: quick
+type: expression
+form: developed
+variables:
+  a: 'randint(2, 5)'
+  b: 'randint(1, 9)'
+text: 'Développer $({{a}}x - {{b}})^2$.'
+answer: '{{a * a}}x^2-{{2 * a * b}}x+{{b * b}}'
+explanation: 'On utilise $(a - b)^2 = a^2 - 2ab + b^2$ : $({{a}}x)^2 - 2 \times {{a}}x \times {{b}} + {{b}}^2 = {{a * a}}x^2 - {{2 * a * b}}x + {{b * b}}$.'

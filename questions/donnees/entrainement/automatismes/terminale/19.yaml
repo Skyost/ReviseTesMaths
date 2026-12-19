@@ -1,10 +1,14 @@
 category: quick
-type: input
-decimalOnly: true
+type: choice
 variables:
-  a: 'randint(-4, 5)'
-conditions:
-  - 'a != 0'
-text: 'Soit $f(x) = x^3 - {{3 * a}}x^2$. En quelle abscisse la courbe de $f$ admet-elle un point d''inflexion ?'
-answer: '{{a}}'
-explanation: 'On a $f''(x) = 3x^2 - {{6 * a}}x$, puis $f''''(x) = 6x - {{6 * a}}$. La dérivée seconde s''annule en changeant de signe en $x = {{a}}$. Le point d''inflexion a donc pour abscisse ${{a}}$.'
+  a: 'randint(2, 9)'
+  k: 'randint(1, 8)'
+text: 'Sur quel intervalle l''expression ${{a}}x - {{a * k}}$ est-elle strictement négative ?'
+choices:
+  - '$]-\infty;{{k}}[$'
+  - '$]{{k}};+\infty[$'
+  - '$]-\infty;{{-k}}[$'
+  - '$]{{-k}};+\infty[$'
+answers:
+  - 1
+explanation: 'Elle s''annule en ${{k}}$. Le coefficient de $x$, ${{a}}$, est positif : la fonction est croissante. L''expression est donc strictement négative avant ${{k}}$, sur $]-\infty;{{k}}[$.'

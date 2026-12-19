@@ -2,8 +2,8 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(2, 9)'
-  b: 'randint(2, 9)'
-text: 'Résoudre l''équation $\ln(x) = \ln({{a}}) + \ln({{b}})$ sur $]0;+\infty[$.'
-answer: '{{a * b}}'
-explanation: 'On a $\ln({{a}}) + \ln({{b}}) = \ln({{a}} \times {{b}}) = \ln({{a * b}})$. La fonction $\ln$ est strictement croissante, donc $x = {{a * b}}$.'
+  s: 'choice([["augmente", 1], ["diminue", -1]])'
+  p: 'randint(1, 30)'
+text: 'Une population {{s[0]}} de ${{p}}$ % par an. On la modélise par une suite géométrique. Quelle est sa raison ?'
+answer: '{{1 + s[1] * p / 100}}'
+explanation: 'Chaque année, la population est multipliée par $1 {{s[1] > 0 ? "+" : "-"}} {{p / 100}} = {{1 + s[1] * p / 100}}$. C''est la raison de la suite.'

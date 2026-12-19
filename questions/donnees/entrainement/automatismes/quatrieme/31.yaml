@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(4, 12)'
+text: 'Calculer ${{n}}^2$.'
+answer: '{{n * n}}'
+explanation: 'Le carré de ${{n}}$ est ${{n}} \times {{n}} = {{n * n}}$.'

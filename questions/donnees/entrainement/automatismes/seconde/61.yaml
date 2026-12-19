@@ -1,0 +1,10 @@
+category: quick
+type: fields
+variables:
+  p: 'choice([["A", -4, 1], ["B", 1, -3], ["C", -2, -2], ["D", 3, 2]])'
+text: 'Lire les coordonnées du point ${{p[0]}}$.'
+figure:
+  file: points.svg
+  description: 'Repère gradué de 1 en 1. En partant de l''origine, on atteint A en reculant de 4 puis en montant de 1, B en avançant de 1 puis en descendant de 3, C en reculant de 2 puis en descendant de 2, et D en avançant de 3 puis en montant de 2.'
+fields: '${{p[0]}}([[{{p[1]}}]];[[{{p[2]}}]])$'
+explanation: 'On lit d''abord l''abscisse, ${{p[1]}}$, puis l''ordonnée, ${{p[2]}}$. Donc ${{p[0]}}({{p[1]}};{{p[2]}})$.'

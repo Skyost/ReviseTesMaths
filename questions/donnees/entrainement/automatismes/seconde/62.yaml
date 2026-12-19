@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([["A", -2.5], ["B", -0.5], ["C", 1.5]])'
+text: 'Quelle est l''abscisse du point {{p[0]}} ?'
+figure:
+  file: droite.svg
+  description: 'Droite graduée de −3 à 3. Chaque unité est partagée en deux parts égales. A est au milieu entre −3 et −2, B au milieu entre −1 et 0, et C au milieu entre 1 et 2.'
+answer: '{{p[1]}}'
+explanation: 'Chaque unité est partagée en deux : une graduation vaut $0{,}5$. Le point {{p[0]}} est situé {{p[1] < 0 ? "à gauche" : "à droite"}} de $0$, à une distance de ${{abs(p[1])}}$. Son abscisse est donc ${{p[1]}}$.'

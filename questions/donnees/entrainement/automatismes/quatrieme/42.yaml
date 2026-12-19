@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'choice([20, 40])'
+  k: 'randint(2, 13)'
+text: 'Dans une classe de ${{n}}$ élèves, ${{k * n / 20}}$ portent des lunettes. Quelle est leur fréquence, en pourcentage ?'
+answer: '{{5 * k}}'
+explanation: 'La fréquence est le quotient de l''effectif par l''effectif total : $\frac{ {{k * n / 20}} }{ {{n}} } = {{k / 20}}$, soit ${{5 * k}}$ %.'

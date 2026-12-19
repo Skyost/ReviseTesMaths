@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  r: 'randint(1, 3)'
+text: 'Une boule a un rayon de ${{3 * r}}$ cm. Son volume, en cm³, s''écrit $k\pi$. Quelle est la valeur de $k$ ?'
+answer: '{{36 * r^3}}'
+explanation: 'Le volume d''une boule est $\frac{4}{3}\pi r^3 = \frac{4}{3} \times \pi \times {{3 * r}}^3 = \frac{4 \times {{27 * r^3}} }{3}\pi = {{36 * r^3}}\pi$. Donc $k = {{36 * r^3}}$.'

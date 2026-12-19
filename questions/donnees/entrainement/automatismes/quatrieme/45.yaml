@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  b: 'randint(6, 25)'
+  h: 'randint(3, 10)'
+text: 'Quel est le volume, en cm³, d''un prisme droit dont la base a une aire de ${{b}}$ cm² et dont la hauteur mesure ${{h}}$ cm ?'
+answer: '{{b * h}}'
+explanation: 'Le volume d''un prisme droit est égal à $\text{aire de la base} \times \text{hauteur}$ : ${{b}} \times {{h}} = {{b * h}}$. Il vaut donc ${{b * h}}$ cm³.'

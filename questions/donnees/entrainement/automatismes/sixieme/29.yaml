@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  f: 'choice([[1, 4], [1, 2], [3, 4], [3, 2], [5, 2], [4, 2]])'
+text: 'Donner l''écriture décimale de $\frac{ {{f[0]}} }{ {{f[1]}} }$.'
+answer: '{{f[0] / f[1]}}'
+explanation: 'Une fraction est un quotient : $\frac{ {{f[0]}} }{ {{f[1]}} } = {{f[0]}} \div {{f[1]}} = {{f[0] / f[1]}}$.'

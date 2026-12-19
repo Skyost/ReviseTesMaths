@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(4, 12)'
+text: 'Quel nombre positif a pour carré ${{n * n}}$ ?'
+answer: '{{n}}'
+explanation: 'On cherche le nombre positif qui, multiplié par lui-même, donne ${{n * n}}$. Or, ${{n}} \times {{n}} = {{n * n}}$. C''est donc ${{n}}$.'

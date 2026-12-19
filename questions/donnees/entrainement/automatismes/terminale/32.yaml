@@ -1,0 +1,11 @@
+category: quick
+type: fields
+variables:
+  p: 'randint(1, 9)'
+  d: 'randint(2, 5)'
+  m: 'randint(-5, 5)'
+conditions:
+  - 'abs(m) > 1'
+text: 'Une droite passe par $A(0;{{p}})$ et $B({{d}};{{p + m * d}})$. Compléter son équation réduite.'
+fields: '$y = [[{{m}}]]x + [[{{p}}]]$'
+explanation: 'Le coefficient directeur vaut $\frac{ {{p + m * d}} - {{p}} }{ {{d}} - 0} = {{m}}$. L''ordonnée à l''origine est celle de $A$, ${{p}}$. L''équation est donc $y = {{m}}x + {{p}}$.'

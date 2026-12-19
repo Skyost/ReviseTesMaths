@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(1, 15)'
+  x: 'randint(2, 12)'
+text: 'Un programme de calcul dit : « multiplier par ${{a}}$, puis soustraire ${{b}}$ ». Quel nombre faut-il choisir pour obtenir ${{a * x - b}}$ ?'
+answer: '{{x}}'
+explanation: 'On remonte le programme : on ajoute ${{b}}$, ce qui donne ${{a * x}}$, puis on divise par ${{a}}$ : ${{a * x}} \div {{a}} = {{x}}$.'

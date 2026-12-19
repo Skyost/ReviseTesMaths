@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 19)'
+  b: 'randint(3, 13)'
+conditions:
+  - 'a % b != 0'
+text: 'Calculer ${{b}} \times \frac{ {{a}} }{ {{b}} }$.'
+answer: '{{a}}'
+explanation: 'La fraction $\frac{ {{a}} }{ {{b}} }$ est le nombre qui, multiplié par ${{b}}$, donne ${{a}}$. Le résultat est donc ${{a}}$.'

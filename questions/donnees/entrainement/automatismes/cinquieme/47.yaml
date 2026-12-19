@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(21, 159)'
+conditions:
+  - 'a != 90'
+text: 'Deux angles sont supplémentaires. L''un mesure ${{a}}$°. Combien de degrés mesure l''autre ?'
+answer: '{{180 - a}}'
+explanation: 'La somme de deux angles supplémentaires vaut $180$° : $180 - {{a}} = {{180 - a}}$. L''autre angle mesure donc ${{180 - a}}$°.'

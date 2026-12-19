@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([1, 10, 25, 50])'
+  n: '4 * randint(5, 80)'
+text: 'Calculer ${{p}}$ % de ${{n}}$.'
+answer: '{{p * n / 100}}'
+explanation: 'Prendre ${{p}}$ %, c''est diviser par ${{100 / p}}$ : ${{n}} \div {{100 / p}} = {{p * n / 100}}$.'

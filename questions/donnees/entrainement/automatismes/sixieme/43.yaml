@@ -1,0 +1,10 @@
+category: quick
+type: expression
+variables:
+  f: 'choice([["A", 3, 4], ["B", 2, 5], ["C", 5, 8]])'
+text: 'Quelle fraction de la figure {{f[0]}} est coloriée ?'
+figure:
+  file: fractions.svg
+  description: 'A est un disque partagé en 4 parts égales, dont 3 coloriées. B est un rectangle partagé en 5 bandes égales, dont 2 coloriées. C est un rectangle partagé en 8 cases égales, dont 5 coloriées.'
+answer: '{{f[1]}}/{{f[2]}}'
+explanation: 'La figure {{f[0]}} est partagée en ${{f[2]}}$ parts égales, dont ${{f[1]}}$ sont coloriées. La fraction coloriée est donc $\frac{ {{f[1]}} }{ {{f[2]}} }$.'

@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([[0, 6], [6, 2], [10, 8], [14, 14], [18, 10]])'
+text: 'La courbe donne la température au cours d''une journée. Quelle est la température à ${{p[0]}}$ h, en °C ?'
+figure:
+  file: temperature.svg
+  description: 'La courbe donne la température, en degrés Celsius, selon l''heure. Elle passe par les points (0 ; 6), (6 ; 2), (10 ; 8), (14 ; 14), (18 ; 10) et (24 ; 6). Elle descend jusqu''à 6 heures, monte jusqu''à 14 heures, puis redescend.'
+answer: '{{p[1]}}'
+explanation: 'On cherche ${{p[0]}}$ h sur l''axe horizontal. Le point de la courbe qui a cette abscisse a pour ordonnée ${{p[1]}}$. La température est donc de ${{p[1]}}$ °C.'

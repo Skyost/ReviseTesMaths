@@ -2,9 +2,9 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(1, 6)'
-  x: 'randint(1, 10)'
-  c: 'randint(1, 15)'
-text: 'Quelle est l''abscisse du sommet de la parabole d''équation $y = {{a == 1 ? "" : a}}x^2 - {{2 * a * x}}x + {{c}}$ ?'
-answer: '{{x}}'
-explanation: 'L''abscisse du sommet vaut $-\frac{b}{2a} = -\frac{-{{2 * a * x}}}{2 \times {{a}}} = \frac{ {{2 * a * x}} }{ {{2 * a}} } = {{x}}$.'
+  a: 'randint(2, 6)'
+  b: 'randint(1, 6)'
+  d: 'randint(1, 5)'
+text: 'Soit $f(x) = {{a}}(x - {{b}})(x - {{b + 2 * d}})$. Quelle est l''abscisse du sommet de la parabole représentant $f$ ?'
+answer: '{{b + d}}'
+explanation: 'Les racines sont ${{b}}$ et ${{b + 2 * d}}$. La parabole est symétrique, donc l''abscisse du sommet est leur moyenne : $\frac{ {{b}} + {{b + 2 * d}} }{2} = {{b + d}}$.'

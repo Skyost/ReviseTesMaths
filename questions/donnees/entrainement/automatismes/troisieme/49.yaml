@@ -1,0 +1,16 @@
+category: quick
+type: choice
+variables:
+  p: 'choice([["A", "F", "C", "H", "G", "D", "L"], ["A", "B", "J", "K", "I", "F", "L"], ["F", "K", "B", "G", "C", "F", "J"], ["J", "F", "K", "G", "C", "F", "L"], ["L", "G", "J", "E", "F", "I", "A"], ["B", "D", "E", "G", "F", "H", "K"]])'
+text: 'Quelle est l''image du point ${{p[2]}}$ par la translation qui transforme ${{p[0]}}$ en ${{p[1]}}$ ?'
+figure:
+  file: reseau.svg
+  description: 'Douze points forment un réseau de parallélogrammes identiques. Première ligne, de gauche à droite : A, B, C, D. Deuxième ligne : E sous A, F sous B, G sous C, H sous D. Troisième ligne : I sous E, J sous F, K sous G, L sous H.'
+choices:
+  - '${{p[3]}}$'
+  - '${{p[4]}}$'
+  - '${{p[5]}}$'
+  - '${{p[6]}}$'
+answers:
+  - 1
+explanation: 'On reproduit à partir de ${{p[2]}}$ le déplacement qui mène de ${{p[0]}}$ à ${{p[1]}}$. On arrive en ${{p[3]}}$.'

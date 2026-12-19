@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(101, 998)'
+  p: 'choice([10, 100, 1000])'
+conditions:
+  - 'a % 10 != 0'
+text: 'Calculer ${{a / 100}} \times {{p}}$.'
+answer: '{{a * p / 100}}'
+explanation: 'Multiplier par ${{p}}$ donne à chaque chiffre une valeur ${{p}}$ fois plus grande : ${{a / 100}} \times {{p}} = {{a * p / 100}}$.'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  k: 'randint(3, 9)'
+  n: 'randint(4, 15)'
+text: 'Quel nombre est ${{k}}$ fois plus petit que ${{k * n}}$ ?'
+answer: '{{n}}'
+explanation: '« ${{k}}$ fois plus petit » correspond à une division par ${{k}}$ : ${{k * n}} \div {{k}} = {{n}}$.'

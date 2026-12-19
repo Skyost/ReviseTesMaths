@@ -2,8 +2,11 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(2, 9)'
-  b: 'randint(2, 9)'
-text: 'Calculer $\int_0^{ {{b}} } {{a}} \, dx$.'
-answer: '{{a * b}}'
-explanation: 'Une primitive de la constante ${{a}}$ est $x \mapsto {{a}}x$. Alors $\int_0^{ {{b}} } {{a}} \, dx = {{a}} \times {{b}} - 0 = {{a * b}}$.'
+  p: 'randint(2, 5)'
+  q: 'randint(2, 4)'
+  r: 'randint(-6, 12)'
+conditions:
+  - 'r != 0'
+text: 'Déterminer l''entier $n$ tel que $\frac{(10^{ {{p}} })^{ {{q}} } }{10^{ {{r}} } } = 10^n$.'
+answer: '{{p * q - r}}'
+explanation: 'On a $(10^{ {{p}} })^{ {{q}} } = 10^{ {{p}} \times {{q}} } = 10^{ {{p * q}} }$. Puis on soustrait les exposants : $n = {{p * q}} - {{paren(r)}} = {{p * q - r}}$.'

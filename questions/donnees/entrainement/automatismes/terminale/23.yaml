@@ -1,11 +1,11 @@
 category: quick
-type: input
-decimalOnly: true
+type: expression
+form: factored
 variables:
-  c: 'randint(2, 9)'
-  a: 'randint(-5, 5)'
+  a: 'randint(2, 5)'
+  b: 'randint(1, 9)'
 conditions:
-  - 'a != 0'
-text: 'Soit $f(x) = {{c}}e^{ {{a}}x }$. Calculer $f''(0)$.'
-answer: '{{c * a}}'
-explanation: 'On a $f''(x) = {{c}} \times {{a}}e^{ {{a}}x } = {{c * a}}e^{ {{a}}x }$. Donc $f''(0) = {{c * a}} \times e^0 = {{c * a}}$.'
+  - 'gcd(a, b) == 1'
+text: 'Factoriser ${{a * a}}x^2 - {{b * b}}$.'
+answer: '({{a}}x-{{b}})({{a}}x+{{b}})'
+explanation: 'On reconnaît $a^2 - b^2 = (a - b)(a + b)$ : $({{a}}x)^2 - {{b}}^2 = ({{a}}x - {{b}})({{a}}x + {{b}})$.'

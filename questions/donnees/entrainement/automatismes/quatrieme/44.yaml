@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  t: 'choice([200, 500, 1000])'
+  p: 'randint(2, 45)'
+text: 'Quel pourcentage de ${{t}}$ représente ${{t * p / 100}}$ ?'
+answer: '{{p}}'
+explanation: 'On calcule le quotient : $\frac{ {{t * p / 100}} }{ {{t}} } = {{p / 100}}$, soit ${{p}}$ %.'

@@ -1,0 +1,14 @@
+category: quick
+type: choice
+variables:
+  s: 'choice([["aigu", "obtus", 12], ["obtus", "aigu", 97]])'
+  a: 's[2] + randint(0, 70)'
+text: 'Comment appelle-t-on un angle de ${{a}}$° ?'
+choices:
+  - 'Un angle {{s[0]}}'
+  - 'Un angle {{s[1]}}'
+  - 'Un angle droit'
+  - 'Un angle plat'
+answers:
+  - 1
+explanation: 'Un angle aigu mesure entre $0$° et $90$°, et un angle obtus entre $90$° et $180$°. Un angle de ${{a}}$° est donc {{s[0]}}.'

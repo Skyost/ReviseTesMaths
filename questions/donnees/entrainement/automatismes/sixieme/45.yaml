@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  f: 'choice([["A", "un rectangle", 2], ["B", "un carré", 4], ["C", "un triangle équilatéral", 3], ["D", "un parallélogramme non rectangle", 0]])'
+text: 'Combien d''axes de symétrie la figure {{f[0]}} possède-t-elle ?'
+figure:
+  file: axes.svg
+  description: 'A a quatre angles droits et des côtés opposés égaux, avec une longueur différente de la largeur. B a quatre angles droits et quatre côtés égaux. C a trois côtés égaux. D a des côtés opposés égaux, sans angle droit.'
+answer: '{{f[2]}}'
+explanation: 'La figure {{f[0]}} est {{f[1]}} : elle possède {{f[2] == 0 ? "aucun axe de symétrie. En la pliant le long d''une diagonale, les deux parties ne se superposent pas" : f[2] == 2 ? "deux axes de symétrie, qui passent par les milieux des côtés opposés" : f[2] == 3 ? "trois axes de symétrie, un par sommet" : "quatre axes de symétrie : ses deux diagonales et les deux droites passant par les milieux des côtés opposés"}}.'

@@ -1,0 +1,14 @@
+category: quick
+type: expression
+variables:
+  b: 'randint(2, 5)'
+  k: 'randint(2, 4)'
+  a: 'randint(1, 5)'
+  d: 'randint(1, 7)'
+conditions:
+  - 'gcd(a, b) == 1'
+  - 'gcd(d, b * k) == 1'
+  - 'gcd(a * k + d, b * k) == 1'
+text: 'Calculer $\frac{ {{a}} }{ {{b}} } + \frac{ {{d}} }{ {{b * k}} }$.'
+answer: '{{a * k + d}}/{{b * k}}'
+explanation: 'On met les fractions au même dénominateur : $\frac{ {{a}} }{ {{b}} } = \frac{ {{a * k}} }{ {{b * k}} }$. Donc la somme vaut $\frac{ {{a * k}} + {{d}} }{ {{b * k}} } = \frac{ {{a * k + d}} }{ {{b * k}} }$.'

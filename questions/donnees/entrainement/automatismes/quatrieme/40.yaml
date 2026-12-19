@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  s: 'choice([["le successeur", 1], ["le prédécesseur", -1]])'
+  n: 'randint(6, 60)'
+text: 'Quel est {{s[0]}} du double de ${{n}}$ ?'
+answer: '{{2 * n + s[1]}}'
+explanation: 'Le double de ${{n}}$ est ${{2 * n}}$. Le successeur d''un entier est l''entier qui le suit, et le prédécesseur celui qui le précède. On obtient donc ${{2 * n + s[1]}}$.'

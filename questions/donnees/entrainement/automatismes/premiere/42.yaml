@@ -1,0 +1,8 @@
+category: quick
+type: association
+text: 'On choisit un élève au hasard. $A$ : « il est interne » et $B$ : « il est en première ». Associer chaque probabilité à sa description.'
+associations:
+  '$P(A \cap B)$': 'Qu''il soit interne et en première'
+  '$P_A(B)$': 'Qu''il soit en première, sachant qu''il est interne'
+  '$P_B(A)$': 'Qu''il soit interne, sachant qu''il est en première'
+explanation: 'Dans $P(A \cap B)$, on cherche les deux caractères parmi tous les élèves. Dans $P_A(B)$, on se limite aux internes, et dans $P_B(A)$ aux élèves de première.'

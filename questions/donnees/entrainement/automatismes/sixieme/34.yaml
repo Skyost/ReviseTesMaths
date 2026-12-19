@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  u: 'choice([["cm²", "dm²"], ["dm²", "m²"]])'
+  n: 'randint(12, 450)'
+text: 'Convertir ${{n}}$ {{u[0]}} en {{u[1]}}.'
+answer: '{{n / 100}}'
+explanation: 'Un carré de $1$ {{u[1]}} contient $10 \times 10 = 100$ carrés de $1$ {{u[0]}}. On divise donc par $100$ : ${{n}} \div 100 = {{n / 100}}$.'

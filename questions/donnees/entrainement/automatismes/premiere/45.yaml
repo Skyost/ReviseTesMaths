@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'randint(1, 15)'
+text: 'Un capital augmente de ${{p}}$ % par an. On note $u_n$ ce capital après $n$ années. Quelle est la raison de la suite géométrique $(u_n)$ ?'
+answer: '{{1 + p / 100}}'
+explanation: 'Chaque année, le capital est multiplié par $1 + \frac{ {{p}} }{100} = {{1 + p / 100}}$. C''est la raison de la suite.'

@@ -4,7 +4,7 @@ decimalOnly: true
 variables:
   a: 'randint(2, 6)'
   x: 'randint(-6, 6)'
-  b: 'randint(-9, 9)'
+  b: 'randint(-9, 9, [0])'
 conditions:
   - 'x != 0'
 text: 'Résoudre l''équation $-{{a}}x{{b < 0 ? "-" : "+"}}{{abs(b)}} = {{b - a * x}}$.'

@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  i: 'randint(2, 3)'
+  j: 'randint(1, 2)'
+  p: 'choice([5, 7, 11])'
+text: 'Compléter la décomposition en produit de facteurs premiers : ${{2^i * 3^j * p}} = 2^{ {{i}} } \times 3^{ {{j}} } \times \dots$'
+answer: '{{p}}'
+explanation: 'On calcule $2^{ {{i}} } \times 3^{ {{j}} } = {{2^i * 3^j}}$. Puis ${{2^i * 3^j * p}} \div {{2^i * 3^j}} = {{p}}$, qui est bien un nombre premier.'

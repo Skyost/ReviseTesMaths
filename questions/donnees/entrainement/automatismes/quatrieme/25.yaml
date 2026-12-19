@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(-99, 99) / 10'
+conditions:
+  - 'a != 0'
+text: 'Quel est l''opposé de ${{a}}$ ?'
+answer: '{{-a}}'
+explanation: 'L''opposé d''un nombre s''obtient en changeant son signe. L''opposé de ${{a}}$ est donc ${{-a}}$.'

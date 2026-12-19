@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'choice([3, 4, 5, 6, 8, 9, 10])'
+text: 'Pour tracer un polygone régulier à ${{n}}$ côtés, un script Scratch répète ${{n}}$ fois : « avancer de $50$ pas, puis tourner de … degrés ». Quel nombre faut-il écrire ?'
+answer: '{{360 / n}}'
+explanation: 'Pour revenir à sa direction de départ, le lutin tourne au total de $360$°, en ${{n}}$ fois : $360 \div {{n}} = {{360 / n}}$.'

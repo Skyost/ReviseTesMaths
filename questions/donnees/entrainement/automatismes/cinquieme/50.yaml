@@ -1,0 +1,7 @@
+category: quick
+type: input
+variables:
+  n: 'randint(3, 20)'
+text: 'Un jeu offre une chance sur ${{n}}$ de gagner. Quelle est la probabilité de gagner ? Donner une fraction.'
+answer: '1/{{n}}'
+explanation: '« Une chance sur ${{n}}$ » correspond à une probabilité de $\frac{1}{ {{n}} }$.'

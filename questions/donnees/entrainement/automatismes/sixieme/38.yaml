@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(2, 9)'
+  u: 'choice([["siècles", 100], ["millénaires", 1000]])'
+text: 'Combien d''années y a-t-il dans ${{n}}$ {{u[0]}} ?'
+answer: '{{n * u[1]}}'
+explanation: 'Un siècle dure $100$ ans et un millénaire dure $1\,000$ ans. Donc ${{n}}$ {{u[0]}} durent ${{n}} \times {{u[1]}} = {{n * u[1]}}$ ans.'

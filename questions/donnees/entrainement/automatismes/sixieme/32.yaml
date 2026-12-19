@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  u: 'choice([["dm", 10], ["cm", 100], ["mm", 1000]])'
+  n: 'randint(15, 480)'
+text: 'Convertir ${{n}}$ {{u[0]}} en m.'
+answer: '{{n / u[1]}}'
+explanation: 'Dans un mètre, il y a ${{u[1]}}$ {{u[0]}}. On divise donc par ${{u[1]}}$ : ${{n}} \div {{u[1]}} = {{n / u[1]}}$. Ainsi, ${{n}}$ {{u[0]}} $= {{n / u[1]}}$ m.'

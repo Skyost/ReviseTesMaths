@@ -2,9 +2,9 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  a: 'randint(1, 6)'
-  b: 'randint(1, 9)'
-  x: 'randint(1, 4)'
-text: 'Soit $F$ la primitive de $f(x) = {{2 * a}}x + {{b}}$ qui s''annule en $0$. Calculer $F({{x}})$.'
-answer: '{{a * x * x + b * x}}'
-explanation: 'Les primitives de $f$ sont les fonctions $x \mapsto {{a == 1 ? "" : a}}x^2 + {{b}}x + C$. Comme $F(0) = 0$, on a $C = 0$. Donc $F({{x}}) = {{a}} \times {{x * x}} + {{b}} \times {{x}} = {{a * x * x + b * x}}$.'
+  b: '10 * randint(3, 8)'
+  x: 'choice([5, 10, 20])'
+  d: '10 * randint(2, 9)'
+text: 'Le bénéfice, en euros, pour $x$ objets vendus est $B(x) = -x^2 + {{b}}x - {{d}}$. Calculer $B({{x}})$.'
+answer: '{{b * x - x * x - d}}'
+explanation: 'On remplace $x$ par ${{x}}$ : $B({{x}}) = -{{x}}^2 + {{b}} \times {{x}} - {{d}} = -{{x * x}} + {{b * x}} - {{d}} = {{b * x - x * x - d}}$.'

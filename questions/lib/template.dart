@@ -156,6 +156,7 @@ class QuestionDraw {
     : _context = EvaluationContext(
         functions: [
           ...EvaluationContext.defaultFunctions,
+          ...FunctionGroups.mathematics,
           _RandomInteger(random),
           _Choice(random),
           _Shuffle(random),

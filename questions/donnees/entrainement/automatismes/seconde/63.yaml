@@ -1,0 +1,8 @@
+category: quick
+type: expression
+variables:
+  p: '5 * randint(1, 19)'
+  g: 'gcd(p, 100)'
+text: 'Écrire ${{p}}$ % sous forme de fraction irréductible.'
+answer: '{{p / g}}/{{100 / g}}'
+explanation: 'On a ${{p}}$ % $= \frac{ {{p}} }{100}$. On divise le numérateur et le dénominateur par ${{g}}$ : $\frac{ {{p / g}} }{ {{100 / g}} }$.'

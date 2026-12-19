@@ -1,0 +1,10 @@
+category: quick
+type: expression
+variables:
+  b: 'randint(3, 12)'
+  a: 'randint(1, b - 1)'
+conditions:
+  - 'gcd(a, b) == 1'
+text: 'Calculer $1 - \frac{ {{a}} }{ {{b}} }$.'
+answer: '{{b - a}}/{{b}}'
+explanation: 'On écrit $1 = \frac{ {{b}} }{ {{b}} }$. Donc $1 - \frac{ {{a}} }{ {{b}} } = \frac{ {{b}} - {{a}} }{ {{b}} } = \frac{ {{b - a}} }{ {{b}} }$.'

@@ -1,0 +1,13 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  b: 'randint(2, 9)'
+  p: 'randint(3, 9)'
+  q: 'randint(-6, 6)'
+  r: 'randint(2, 9)'
+conditions:
+  - 'q != 0'
+text: 'Déterminer l''entier $n$ tel que $\frac{ {{b}}^{ {{p}} } \times {{b}}^{ {{q}} } }{ {{b}}^{ {{r}} } } = {{b}}^n$.'
+answer: '{{p + q - r}}'
+explanation: 'On additionne les exposants du produit et on soustrait celui du dénominateur : $n = {{p}} + {{paren(q)}} - {{r}} = {{p + q - r}}$.'

@@ -1,0 +1,12 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  y: 'choice([2021, 2022, 2024, 2025])'
+  p: 'y == 2021 ? ["2021", 105] : y == 2022 ? ["2022", 110] : y == 2024 ? ["2024", 120] : ["2025", 130]'
+text: 'Le graphique donne l''indice d''un prix, base $100$ en $2020$. Quel est le taux d''évolution du prix entre $2020$ et ${{p[0]}}$, en pourcentage ?'
+figure:
+  file: indices.svg
+  description: 'Courbe d''un indice de base 100 en 2020. En 2020 : 100. En 2021 : 105. En 2022 : 110. En 2023 : 104. En 2024 : 120. En 2025 : 130.'
+answer: '{{p[1] - 100}}'
+explanation: 'On lit l''indice ${{p[1]}}$ en ${{p[0]}}$. Le prix a donc été multiplié par ${{p[1] / 100}}$, ce qui correspond à une hausse de ${{p[1] - 100}}$ %.'

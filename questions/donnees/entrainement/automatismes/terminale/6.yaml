@@ -2,8 +2,9 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  n: '10 * randint(2, 10)'
-  p: 'randint(1, 9)'
-text: 'La variable aléatoire $X$ suit la loi binomiale de paramètres $n = {{n}}$ et $p = {{p / 10}}$. Calculer $E(X)$.'
-answer: '{{n * p / 10}}'
-explanation: 'L''espérance d''une loi binomiale vaut $E(X) = np$. Donc $E(X) = {{n}} \times {{p / 10}} = {{n * p / 10}}$.'
+  i: 'randint(72, 148)'
+conditions:
+  - 'abs(i - 100) > 1'
+text: 'L''indice d''un prix, base $100$ en $2020$, vaut ${{i}}$ en $2025$. Quel est le taux d''évolution du prix entre $2020$ et $2025$, en pourcentage ?'
+answer: '{{i - 100}}'
+explanation: 'Le prix a été multiplié par $\frac{ {{i}} }{100} = {{i / 100}}$. Le taux d''évolution vaut donc ${{i / 100}} - 1 = {{(i - 100) / 100}}$, soit ${{i - 100}}$ %.'

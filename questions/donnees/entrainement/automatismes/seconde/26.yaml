@@ -1,0 +1,11 @@
+category: quick
+type: expression
+variables:
+  n: 'randint(1, 5)'
+  b: 'randint(2, 9)'
+  a: 'randint(1, 12)'
+conditions:
+  - 'gcd(a, b) == 1'
+text: 'Calculer ${{n}} - \frac{ {{a}} }{ {{b}} }$. Donner le résultat sous forme de fraction irréductible.'
+answer: '{{n * b - a}}/{{b}}'
+explanation: 'On écrit ${{n}} = \frac{ {{n * b}} }{ {{b}} }$. Donc ${{n}} - \frac{ {{a}} }{ {{b}} } = \frac{ {{n * b}} - {{a}} }{ {{b}} } = \frac{ {{n * b - a}} }{ {{b}} }$.'

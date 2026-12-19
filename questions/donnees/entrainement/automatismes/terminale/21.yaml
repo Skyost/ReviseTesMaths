@@ -1,8 +1,12 @@
 category: quick
-type: input
-decimalOnly: true
+type: choice
 variables:
-  n: 'randint(2, 5)'
-text: 'Combien de codes de ${{n}}$ chiffres peut-on former avec les chiffres de $0$ à $9$ ?'
-answer: '{{10^n}}'
-explanation: 'Chaque chiffre peut prendre $10$ valeurs, indépendamment des autres. Il y a donc $10^{ {{n}} } = {{10^n}}$ codes.'
+  s: 'choice([["On a $y = mx + p$, avec $m \\neq 0$. Exprimer $x$ en fonction des autres lettres.", "$x = \\frac{y - p}{m}$", "$x = \\frac{y}{m} - p$", "$x = \\frac{y + p}{m}$", "On soustrait $p$ : $y - p = mx$. Puis on divise par $m$ : $x = \\frac{y - p}{m}$."], ["Le taux d''évolution $t$ vérifie $V_1 = V_0(1 + t)$. Exprimer $t$ en fonction de $V_0$ et $V_1$.", "$t = \\frac{V_1}{V_0} - 1$", "$t = \\frac{V_1 - 1}{V_0}$", "$t = V_1 - V_0 - 1$", "On divise par $V_0$ : $\\frac{V_1}{V_0} = 1 + t$. Puis on soustrait $1$ : $t = \\frac{V_1}{V_0} - 1$."], ["L''aire d''un disque vaut $A = \\pi r^2$. Exprimer $r$ en fonction de $A$.", "$r = \\sqrt{\\frac{A}{\\pi}}$", "$r = \\frac{\\sqrt{A}}{\\pi}$", "$r = \\frac{A}{2\\pi}$", "On divise par $\\pi$ : $r^2 = \\frac{A}{\\pi}$. Comme $r$ est positif, $r = \\sqrt{\\frac{A}{\\pi}}$."]])'
+text: '{{s[0]}}'
+choices:
+  - '{{s[1]}}'
+  - '{{s[2]}}'
+  - '{{s[3]}}'
+answers:
+  - 1
+explanation: '{{s[4]}}'

@@ -1,0 +1,9 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  f: 'choice([["le tiers", 3], ["le quart", 4], ["le cinquième", 5], ["le dixième", 10]])'
+  n: 'randint(3, 15)'
+text: 'Combien vaut {{f[0]}} de ${{f[1] * n}}$ ?'
+answer: '{{n}}'
+explanation: 'On divise par ${{f[1]}}$ : ${{f[1] * n}} \div {{f[1]}} = {{n}}$.'

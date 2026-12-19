@@ -1,0 +1,12 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(3, 9)'
+  k: 'randint(2, 7)'
+conditions:
+  - 'a != b'
+text: 'Compléter : $\frac{ {{a}} }{ {{b}} } = \frac{\dots}{ {{b * k}} }$.'
+answer: '{{a * k}}'
+explanation: 'On passe de ${{b}}$ à ${{b * k}}$ en multipliant par ${{k}}$. On multiplie donc aussi le numérateur par ${{k}}$ : ${{a}} \times {{k}} = {{a * k}}$.'

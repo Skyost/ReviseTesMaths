@@ -1,0 +1,10 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  n: 'randint(103, 987)'
+conditions:
+  - 'n % 10 != 0'
+text: 'Donner l''écriture décimale de $\frac{ {{n}} }{100}$.'
+answer: '{{n / 100}}'
+explanation: 'Cent centièmes font une unité. On divise donc ${{n}}$ par $100$ : $\frac{ {{n}} }{100} = {{n / 100}}$.'

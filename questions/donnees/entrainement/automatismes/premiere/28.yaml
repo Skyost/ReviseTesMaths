@@ -1,0 +1,14 @@
+category: quick
+type: choice
+variables:
+  a: 'randint(1, 5)'
+  b: 'a + randint(2, 7)'
+text: 'Sur quel ensemble l''expression $(x - {{a}})(x - {{b}})$ est-elle strictement négative ?'
+choices:
+  - '$]{{a}};{{b}}[$'
+  - '$]-\infty;{{a}}[ \cup ]{{b}};+\infty[$'
+  - '$]-\infty;{{a}}[$'
+  - '$]{{b}};+\infty[$'
+answers:
+  - 1
+explanation: 'Les racines sont ${{a}}$ et ${{b}}$, et le coefficient de $x^2$ est positif : la parabole est tournée vers le haut. L''expression est donc strictement négative entre ses racines, sur $]{{a}};{{b}}[$.'

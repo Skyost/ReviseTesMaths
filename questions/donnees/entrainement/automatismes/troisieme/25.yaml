@@ -1,0 +1,14 @@
+category: quick
+type: expression
+variables:
+  p: 'choice([[2, 3], [2, 5], [3, 4], [3, 5], [4, 5], [5, 4], [5, 6], [3, 7]])'
+  b: 'p[0]'
+  g: 'p[1]'
+  a: 'randint(1, 2 * b - 1)'
+  d: 'randint(1, g - 1)'
+conditions:
+  - 'gcd(a, b) == 1'
+  - 'gcd(d, g) == 1'
+text: 'Calculer $\frac{ {{a}} }{ {{b}} } - \frac{ {{d}} }{ {{g}} }$. Donner le résultat sous forme de fraction irréductible.'
+answer: '{{a * g - d * b}}/{{b * g}}'
+explanation: 'On prend ${{b * g}}$ comme dénominateur commun : $\frac{ {{a}} }{ {{b}} } - \frac{ {{d}} }{ {{g}} } = \frac{ {{a * g}} }{ {{b * g}} } - \frac{ {{d * b}} }{ {{b * g}} } = \frac{ {{a * g - d * b}} }{ {{b * g}} }$.'

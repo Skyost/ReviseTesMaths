@@ -1,0 +1,14 @@
+category: quick
+type: choice
+variables:
+  a: 'randint(2, 9)'
+  k: 'randint(1, 8)'
+text: 'Sur quel intervalle l''expression $-{{a}}x + {{a * k}}$ est-elle strictement positive ?'
+choices:
+  - '$]-\infty;{{k}}[$'
+  - '$]{{k}};+\infty[$'
+  - '$]-\infty;{{-k}}[$'
+  - '$]{{-k}};+\infty[$'
+answers:
+  - 1
+explanation: 'Elle s''annule en ${{k}}$. Le coefficient de $x$, $-{{a}}$, est négatif : la fonction est décroissante. Elle est donc strictement positive avant ${{k}}$, sur $]-\infty;{{k}}[$.'

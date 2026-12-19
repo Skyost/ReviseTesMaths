@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(21, 159)'
+text: 'Deux angles sont opposés par le sommet. L''un mesure ${{a}}$°. Combien de degrés mesure l''autre ?'
+answer: '{{a}}'
+explanation: 'Deux angles opposés par le sommet ont la même mesure. L''autre angle mesure donc ${{a}}$°.'

@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(11, 985)'
+  p: 'choice([10, 100, 1000])'
+conditions:
+  - 'a % 10 != 0'
+text: 'Calculer ${{a}} \div {{p}}$.'
+answer: '{{a / p}}'
+explanation: 'Diviser par ${{p}}$ donne à chaque chiffre une valeur ${{p}}$ fois plus petite : ${{a}} \div {{p}} = {{a / p}}$.'

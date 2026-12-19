@@ -1,0 +1,14 @@
+category: quick
+type: expression
+variables:
+  a: 'randint(1, 7)'
+  b: 'randint(2, 7)'
+  d: 'randint(2, 7)'
+  g: 'randint(2, 7)'
+conditions:
+  - 'gcd(a, b) == 1'
+  - 'gcd(d, g) == 1'
+  - 'gcd(a * g, b * d) == 1'
+text: 'Calculer $\frac{ {{a}} }{ {{b}} } \div \frac{ {{d}} }{ {{g}} }$. Donner le résultat sous forme de fraction irréductible.'
+answer: '{{a * g}}/{{b * d}}'
+explanation: 'Diviser par une fraction revient à multiplier par son inverse : $\frac{ {{a}} }{ {{b}} } \times \frac{ {{g}} }{ {{d}} } = \frac{ {{a * g}} }{ {{b * d}} }$.'

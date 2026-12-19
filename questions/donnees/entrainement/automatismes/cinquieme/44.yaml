@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  s: 'choice([["A", 9, "3 + 2 + 1 + 1 + 1 + 1"], ["B", 8, "2 + 2 + 1 + 2 + 1"]])'
+text: 'Combien de petits cubes forment l''empilement {{s[0]}} ? Il n''y a aucun trou sous les cubes visibles.'
+figure:
+  file: cubes.svg
+  description: 'L''empilement A est fait de six colonnes de 3, 2, 1, 1, 1 et 1 cubes. L''empilement B est fait de cinq colonnes de 2, 2, 1, 2 et 1 cubes.'
+answer: '{{s[1]}}'
+explanation: 'On compte les cubes de chaque colonne de l''empilement {{s[0]}} : ${{s[2]}} = {{s[1]}}$.'

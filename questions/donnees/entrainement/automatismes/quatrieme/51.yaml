@@ -1,0 +1,16 @@
+category: quick
+type: choice
+variables:
+  s: 'choice([["1", "Une médiane", "Une hauteur", "Une médiatrice", "Une bissectrice", "on relie un sommet au milieu du côté opposé : c''est une médiane"], ["2", "Une hauteur", "Une médiane", "Une médiatrice", "Une bissectrice", "on part d''un sommet et on coupe le côté opposé à angle droit : c''est une hauteur"], ["3", "Une médiatrice", "Une médiane", "Une hauteur", "Une bissectrice", "on coupe un côté en son milieu et à angle droit : c''est une médiatrice"], ["4", "Une bissectrice", "Une médiane", "Une hauteur", "Une médiatrice", "on partage un angle en deux angles égaux : c''est une bissectrice"]])'
+text: 'Que représente le segment ou la droite en rose dans le triangle {{s[0]}} ?'
+figure:
+  file: droites-remarquables.svg
+  description: 'Triangle 1 : le segment relie un sommet au milieu du côté opposé. Triangle 2 : le segment part d''un sommet et rencontre le côté opposé à angle droit. Triangle 3 : la droite passe par le milieu d''un côté et lui est perpendiculaire. Triangle 4 : le segment part d''un sommet et partage son angle en deux angles égaux.'
+choices:
+  - '{{s[1]}}'
+  - '{{s[2]}}'
+  - '{{s[3]}}'
+  - '{{s[4]}}'
+answers:
+  - 1
+explanation: 'Dans le triangle {{s[0]}}, {{s[5]}}.'

@@ -1,0 +1,12 @@
+category: quick
+type: choice
+variables:
+  t: 'choice([["au cosinus", "AB", "BC", "AC", "BC", "AC", "AB"], ["au sinus", "AC", "BC", "AB", "BC", "AC", "AB"], ["à la tangente", "AC", "AB", "AB", "BC", "AC", "BC"]])'
+text: 'Le triangle $ABC$ est rectangle en $A$. Quel quotient est égal {{t[0]}} de $\widehat{ABC}$ ?'
+choices:
+  - '$\frac{ {{t[1]}} }{ {{t[2]}} }$'
+  - '$\frac{ {{t[3]}} }{ {{t[4]}} }$'
+  - '$\frac{ {{t[5]}} }{ {{t[6]}} }$'
+answers:
+  - 1
+explanation: 'L''hypoténuse est $[BC]$. Le côté adjacent à $\widehat{ABC}$ est $[AB]$ et le côté opposé est $[AC]$. Le quotient cherché est donc $\frac{ {{t[1]}} }{ {{t[2]}} }$.'

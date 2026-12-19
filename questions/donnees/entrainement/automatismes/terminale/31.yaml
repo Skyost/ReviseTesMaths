@@ -1,0 +1,8 @@
+category: quick
+type: yesNo
+variables:
+  x: 'randint(-5, 6, [0])'
+  g: 'choice([0, 0, 1, -2])'
+text: 'Le point $A({{x}};{{x * x - 2 * x + g}})$ appartient à la courbe d''équation $y = x^2 - 2x$.'
+answer: '{{g == 0}}'
+explanation: 'Pour $x = {{x}}$, on obtient $y = {{paren(x)}}^2 - 2 \times {{paren(x)}} = {{x * x - 2 * x}}$. Le point $A$ a pour ordonnée ${{x * x - 2 * x + g}}$. Il {{g == 0 ? "appartient donc" : "n''appartient donc pas"}} à la courbe.'

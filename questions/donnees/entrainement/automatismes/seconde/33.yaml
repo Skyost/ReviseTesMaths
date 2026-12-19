@@ -1,0 +1,8 @@
+category: quick
+type: expression
+form: factored
+variables:
+  a: 'randint(2, 12)'
+text: 'Factoriser $x^2 - {{a * a}}$.'
+answer: '(x-{{a}})(x+{{a}})'
+explanation: 'On reconnaît $a^2 - b^2 = (a - b)(a + b)$ : $x^2 - {{a * a}} = x^2 - {{a}}^2 = (x - {{a}})(x + {{a}})$.'

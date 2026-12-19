@@ -1,0 +1,8 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  p: 'choice([[2, 3], [2, 4], [2, 5], [3, 3], [4, 3], [5, 3], [10, 3], [10, 4]])'
+text: 'Calculer ${{p[0]}}^{ {{p[1]}} }$.'
+answer: '{{p[0]^p[1]}}'
+explanation: 'L''exposant donne le nombre de facteurs : on multiplie ${{p[1]}}$ facteurs égaux à ${{p[0]}}$. On obtient ${{p[0]^p[1]}}$.'

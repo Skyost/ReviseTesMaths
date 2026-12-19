@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="192" viewBox="0 0 300 192">
+  <path d="M18 10V186 M40 10V186 M62 10V186 M84 10V186 M106 10V186 M128 10V186 M150 10V186 M172 10V186 M194 10V186 M216 10V186 M238 10V186 M260 10V186 M282 10V186 M18 10H282 M18 32H282 M18 54H282 M18 76H282 M18 98H282 M18 120H282 M18 142H282 M18 164H282 M18 186H282" fill="none" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 10L150 186" fill="none" stroke="#be245d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="164" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#be245d">(d)</text>
+  <path d="M80 50L88 58 M80 58L88 50" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="94" y="48" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#007c79" font-weight="bold">A</text>
+  <path d="M124 138L132 146 M124 146L132 138" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="138" y="136" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#007c79" font-weight="bold">B</text>
+  <path d="M212 50L220 58 M212 58L220 50" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="226" y="48" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b" font-weight="bold">M</text>
+  <path d="M190 50L198 58 M190 58L198 50" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="204" y="48" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b" font-weight="bold">N</text>
+  <path d="M168 138L176 146 M168 146L176 138" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="182" y="136" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b" font-weight="bold">P</text>
+  <path d="M80 138L88 146 M80 146L88 138" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="94" y="136" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b" font-weight="bold">Q</text>
+  <path d="M212 138L220 146 M212 146L220 138" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="226" y="136" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b" font-weight="bold">R</text>
+  <path d="M168 50L176 58 M168 58L176 50" fill="none" stroke="#007c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="182" y="48" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b" font-weight="bold">S</text>
+</svg>

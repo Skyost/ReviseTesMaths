@@ -1,0 +1,10 @@
+category: quick
+type: expression
+variables:
+  a: 'randint(3, 9)'
+  b: 'randint(2, 13)'
+conditions:
+  - 'gcd(a, b) == 1'
+text: 'Compléter avec une fraction : ${{a}} \times \dots = {{b}}$.'
+answer: '{{b}}/{{a}}'
+explanation: 'Le nombre qui, multiplié par ${{a}}$, donne ${{b}}$ est le quotient de ${{b}}$ par ${{a}}$, soit $\frac{ {{b}} }{ {{a}} }$.'

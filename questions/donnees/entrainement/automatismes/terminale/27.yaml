@@ -1,0 +1,13 @@
+category: quick
+type: choice
+variables:
+  s: 'choice([["positive", "croissante", "décroissante"], ["négative", "décroissante", "croissante"]])'
+text: 'Sur un intervalle, la dérivée $f''$ est strictement {{s[0]}}. Que peut-on dire de $f$ sur cet intervalle ?'
+choices:
+  - 'Elle est strictement {{s[1]}}'
+  - 'Elle est strictement {{s[2]}}'
+  - 'Elle est strictement {{s[0]}}'
+  - 'Elle est constante'
+answers:
+  - 1
+explanation: 'Le signe de la dérivée donne le sens de variation de la fonction. Comme $f''$ est strictement {{s[0]}}, $f$ est strictement {{s[1]}}. En revanche, on ne sait rien du signe de $f$.'

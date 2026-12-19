@@ -1,0 +1,15 @@
+category: quick
+type: choice
+variables:
+  a: 'randint(2, 9)'
+  b: 'randint(2, 9)'
+text: 'Quelles fonctions sont affines ?'
+choices:
+  - '$f(x) = {{a}} - {{b}}x$'
+  - '$g(x) = \frac{x}{ {{a}} }$'
+  - '$h(x) = \frac{ {{b}} }{x}$'
+  - '$k(x) = {{a}}x^2 + {{b}}$'
+answers:
+  - 1
+  - 2
+explanation: 'Une fonction affine s''écrit sous la forme $mx + p$. C''est le cas de $f(x) = -{{b}}x + {{a}}$ et de $g(x) = \frac{1}{ {{a}} }x$, qui est même linéaire. Leurs courbes sont des droites.'

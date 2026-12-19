@@ -1,0 +1,11 @@
+category: quick
+type: input
+decimalOnly: true
+variables:
+  a: 'randint(2, 4)'
+  b: 'randint(-5, 6)'
+conditions:
+  - 'b != 0'
+text: 'Déterminer l''entier $n$ tel que $100^{ {{a}} } \times 10^{ {{b}} } = 10^n$.'
+answer: '{{2 * a + b}}'
+explanation: 'Comme $100 = 10^2$, on a $100^{ {{a}} } = 10^{ {{2 * a}} }$. On additionne ensuite les exposants : $n = {{2 * a}} + {{paren(b)}} = {{2 * a + b}}$.'

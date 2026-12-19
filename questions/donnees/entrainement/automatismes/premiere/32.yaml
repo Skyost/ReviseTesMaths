@@ -1,0 +1,14 @@
+category: quick
+type: choice
+text: 'Lire graphiquement l''ensemble des solutions de l''inéquation $f(x) < 0$.'
+figure:
+  file: fonction.svg
+  description: 'Courbe d''une fonction f définie sur l''intervalle de −5 à 4. Elle passe par les points (−5 ; 2), (−3 ; 0), (−1 ; −2), (1 ; 0), (3 ; 3) et (4 ; 2). Elle descend de −5 à −1, monte de −1 à 3, puis descend de 3 à 4.'
+choices:
+  - '$]-3;1[$'
+  - '$[-5;-3[$'
+  - '$[-5;-1]$'
+  - '$]1;4]$'
+answers:
+  - 1
+explanation: 'On cherche les points de la courbe situés strictement en dessous de l''axe des abscisses. Leurs abscisses sont comprises entre $-3$ et $1$, exclus : l''ensemble des solutions est $]-3;1[$.'
