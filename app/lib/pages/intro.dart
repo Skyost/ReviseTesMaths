@@ -84,7 +84,7 @@ class _LightBulbState extends State<_LightBulb> with SingleTickerProviderStateMi
     final palette = context.palette;
     final screen = MediaQuery.sizeOf(context);
     final size = math.min(screen.height * 0.34, (screen.width - kListPadding.horizontal).clamp(0.0, 280.0));
-    // The top ray extends above the circular illustration.
+    // The top ray extends above the illustration.
     return Padding(
       padding: EdgeInsets.only(top: size * 0.075),
       child: SizedBox.square(
@@ -142,38 +142,25 @@ class _LightBulbState extends State<_LightBulb> with SingleTickerProviderStateMi
       );
     }
 
-    final circle = size * 0.78;
-    final dotsSize = circle * 1.3;
     final dots = CustomPaint(
-      size: Size.square(dotsSize),
+      size: Size.square(size),
       painter: HalftonePainter(palette.original ? AppPalette.sun : AppPalette.aqua, original: palette.original),
       isComplex: true,
     );
     if (palette.original) return FadeTransition(opacity: light, child: dots);
 
-    return Container(
-      width: circle,
-      height: circle,
-      decoration: ShapeDecoration(
-        color: context.theme.colors.card,
-        shape: CircleBorder(side: BorderSide(color: palette.line, width: 2.5)),
-        shadows: palette.shadow(5),
-      ),
-      child: ClipOval(
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            glow(
-              const RadialGradient(
-                center: Alignment(0, -0.2),
-                colors: [AppPalette.sun, AppPalette.sun, Color(0x00FFDA47)],
-                stops: [0, 0.45, 1],
-              ),
-            ),
-            OverflowBox(maxWidth: dotsSize, maxHeight: dotsSize, child: dots),
-          ],
+    return Stack(
+      children: [
+        glow(
+          const RadialGradient(
+            center: Alignment(0, -0.16),
+            radius: 0.39,
+            colors: [AppPalette.sun, AppPalette.sun, Color(0x00FFDA47)],
+            stops: [0, 0.45, 1],
+          ),
         ),
-      ),
+        dots,
+      ],
     );
   }
 
