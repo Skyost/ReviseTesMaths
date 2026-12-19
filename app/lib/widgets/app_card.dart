@@ -43,7 +43,7 @@ class AppCard extends StatelessWidget {
               const SizedBox(height: kSeparatorSize),
             ],
             DefaultTextStyle.merge(
-              style: style.titleTextStyle.copyWith(fontWeight: FontWeight.w900),
+              style: style.titleTextStyle.copyWith(fontWeight: context.palette.strong),
               child: title,
             ),
             DefaultTextStyle.merge(style: style.subtitleTextStyle, child: subtitle),

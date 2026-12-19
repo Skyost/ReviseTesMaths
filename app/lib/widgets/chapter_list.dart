@@ -44,7 +44,7 @@ class AccentIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!context.palette.byGrade) return child;
+    if (!context.palette.modern) return child;
     final colors = context.theme.colors;
     return Container(
       padding: const EdgeInsets.all(8),

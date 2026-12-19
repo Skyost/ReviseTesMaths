@@ -38,7 +38,7 @@ class EndOfQuestions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final byGrade = context.palette.byGrade;
+    final palette = context.palette;
     final errors = answers.length - _correctAnswers;
     return AppScaffold(
       header: const FHeader.nested(
@@ -47,7 +47,7 @@ class EndOfQuestions extends StatelessWidget {
       children: [
         ImageWithHalftoneBackground(
           asset: tier.index < ScoreTier.good.index ? 'assets/images/pencil.svg' : 'assets/images/checkmark.svg',
-          backgroundColor: byGrade ? context.palette.action : tier.color,
+          backgroundColor: palette.modern ? palette.action : tier.color,
           // On short screens, the illustration shrinks so that the buttons stay visible.
           backgroundMaxWidth: math.min(300, MediaQuery.sizeOf(context).height * 0.3),
           imageMaxWidth: math.min(170, MediaQuery.sizeOf(context).height * 0.17),
@@ -56,11 +56,11 @@ class EndOfQuestions extends StatelessWidget {
           spacing: kSeparatorSize,
           children: [
             _Score(correct: _correctAnswers, total: answers.length, duration: duration),
-            if (byGrade)
+            if (!palette.neoBrutalism)
               Text(
                 tier.message,
                 textAlign: TextAlign.center,
-                style: context.theme.typography.display.xl.copyWith(fontWeight: .w800),
+                style: palette.original ? context.theme.typography.body.md.copyWith(fontWeight: .w700, color: contrastingInk(tier.color, context.theme.colors.background)) : context.theme.typography.display.xl.copyWith(fontWeight: .w800),
               )
             else
               Transform.rotate(
@@ -73,7 +73,7 @@ class EndOfQuestions extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontSize: 30,
                     height: 1.2,
-                    color: context.palette.margin,
+                    color: palette.margin,
                   ),
                 ),
               ),
@@ -134,8 +134,11 @@ class _Score extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String sentence = 'Tu as obtenu $correct sur $total${duration == null ? '' : ' en ${duration!.hms}'}.';
-    final byGrade = context.palette.byGrade;
-    TextStyle display = byGrade ? context.theme.typography.display.xl.copyWith(fontWeight: .w800, height: 1) : TextStyle(fontFamily: kDisplayFontFamily, color: context.theme.colors.foreground, height: 1);
+    if (context.palette.original) {
+      return Text(sentence, textAlign: TextAlign.center);
+    }
+    final modern = context.palette.modern;
+    TextStyle display = modern ? context.theme.typography.display.xl.copyWith(fontWeight: .w800, height: 1) : TextStyle(fontFamily: kDisplayFontFamily, color: context.theme.colors.foreground, height: 1);
     return Semantics(
       label: sentence,
       excludeSemantics: true,
@@ -150,7 +153,7 @@ class _Score extends StatelessWidget {
               textBaseline: TextBaseline.alphabetic,
               spacing: kSmallSpacing,
               children: [
-                if (byGrade)
+                if (modern)
                   Text('$correct', style: display.copyWith(fontSize: 78, color: context.theme.colors.primary))
                 else
                   Stack(

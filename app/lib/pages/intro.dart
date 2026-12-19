@@ -101,48 +101,52 @@ class _LightBulbState extends State<_LightBulb> with SingleTickerProviderStateMi
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Container(
-              width: circle,
-              height: circle,
-              decoration: ShapeDecoration(
-                color: context.theme.colors.card,
-                shape: CircleBorder(side: BorderSide(color: palette.line, width: 2.5)),
-                shadows: palette.shadow(5),
-              ),
-              child: ClipOval(
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // The light glows behind the dots, which stay aqua.
-                    FadeTransition(
-                      opacity: light,
-                      child: const DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: RadialGradient(
-                            center: Alignment(0, -0.2),
-                            colors: [AppPalette.sun, AppPalette.sun, Color(0x00FFDA47)],
-                            stops: [0, 0.45, 1],
+            if (palette.original)
+              FadeTransition(opacity: light, child: dots(AppPalette.sun))
+            else ...[
+              Container(
+                width: circle,
+                height: circle,
+                decoration: ShapeDecoration(
+                  color: context.theme.colors.card,
+                  shape: CircleBorder(side: BorderSide(color: palette.line, width: 2.5)),
+                  shadows: palette.shadow(5),
+                ),
+                child: ClipOval(
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // The light glows behind the dots, which stay aqua.
+                      FadeTransition(
+                        opacity: light,
+                        child: const DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: RadialGradient(
+                              center: Alignment(0, -0.2),
+                              colors: [AppPalette.sun, AppPalette.sun, Color(0x00FFDA47)],
+                              stops: [0, 0.45, 1],
+                            ),
                           ),
+                          child: SizedBox.expand(),
                         ),
-                        child: SizedBox.expand(),
                       ),
-                    ),
-                    OverflowBox(maxWidth: circle * 1.3, maxHeight: circle * 1.3, child: dots(palette.byGrade ? context.theme.colors.primary : AppPalette.aqua)),
-                  ],
+                      OverflowBox(maxWidth: circle * 1.3, maxHeight: circle * 1.3, child: dots(palette.modern ? context.theme.colors.primary : AppPalette.aqua)),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            // Comic rays and glints appear once the bulb is lit.
-            FadeTransition(
-              opacity: rays,
-              child: ScaleTransition(
-                scale: Tween(begin: 0.85, end: 1.0).animate(rays),
-                child: CustomPaint(
-                  size: Size.square(size),
-                  painter: _RaysPainter(ink: palette.byGrade ? context.theme.colors.primary : palette.line, glint: context.theme.colors.card),
+              // Comic rays and glints appear once the bulb is lit.
+              FadeTransition(
+                opacity: rays,
+                child: ScaleTransition(
+                  scale: Tween(begin: 0.85, end: 1.0).animate(rays),
+                  child: CustomPaint(
+                    size: Size.square(size),
+                    painter: _RaysPainter(ink: palette.modern ? context.theme.colors.primary : palette.line, glint: context.theme.colors.card),
+                  ),
                 ),
               ),
-            ),
+            ],
             SizedBox.square(
               dimension: bulb,
               child: ScaleTransition(

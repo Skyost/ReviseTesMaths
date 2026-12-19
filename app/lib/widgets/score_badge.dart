@@ -19,7 +19,7 @@ class ScoreBadgeWidget extends StatelessWidget {
     AppPalette palette = context.palette;
     return DecoratedBox(
       decoration: ShapeDecoration(
-        color: context.theme.colors.card,
+        color: palette.original ? palette.raised : context.theme.colors.card,
         shape: StadiumBorder(side: palette.side),
         shadows: palette.shadow(2),
       ),
@@ -35,7 +35,7 @@ class ScoreBadgeWidget extends StatelessWidget {
             child: Text(
               '${score.value}\u00A0${score.emoji}',
               key: ValueKey(score.value),
-              style: context.theme.typography.body.xs.copyWith(fontWeight: FontWeight.w900, height: 1.3),
+              style: context.theme.typography.body.xs.copyWith(fontWeight: palette.strong, height: 1.3),
             ),
           ),
         ),

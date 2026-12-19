@@ -61,7 +61,7 @@ class _AnswersReviewState extends State<AnswersReview> {
           ),
           Text(
             'Question ${i + 1}',
-            style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w900),
+            style: context.theme.typography.body.md.copyWith(fontWeight: context.palette.strong),
           ),
         ],
       ),
@@ -100,7 +100,7 @@ class NotebookPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppPalette palette = context.palette;
-    if (palette.byGrade) {
+    if (!palette.neoBrutalism) {
       final accent = context.theme.colors.primary;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,

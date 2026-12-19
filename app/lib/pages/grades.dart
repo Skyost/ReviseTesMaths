@@ -176,7 +176,7 @@ class _GradeCard extends StatelessWidget {
                 decoration: ShapeDecoration(
                   color: context.theme.colors.card,
                   shape: RoundedRectangleBorder(
-                    side: current && palette.byGrade ? BorderSide(color: context.theme.colors.primary, width: 2) : palette.side,
+                    side: current && !palette.neoBrutalism ? BorderSide(color: context.theme.colors.primary, width: 2) : palette.side,
                     borderRadius: radius,
                   ),
                   shadows: palette.shadow(states.contains(FTappableVariant.pressed) ? 1 : (current ? 5 : 3)),
@@ -184,7 +184,7 @@ class _GradeCard extends StatelessWidget {
               ),
             ),
             child!,
-            if (current && palette.byGrade)
+            if (current && !palette.neoBrutalism)
               Positioned(
                 top: 8,
                 right: 8,
@@ -247,7 +247,7 @@ class _GradeCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 2,
                 children: [
-                  Text(grade.name, style: context.theme.typography.body.md.copyWith(fontWeight: FontWeight.w900, height: 1.25)),
+                  Text(grade.name, style: context.theme.typography.body.md.copyWith(fontWeight: palette.strong, height: 1.25)),
                   if (downloading)
                     Row(
                       spacing: kSmallSpacing,

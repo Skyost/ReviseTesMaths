@@ -437,9 +437,9 @@ class _MathKeyboardState extends State<MathKeyboard> {
 
   @override
   Widget build(BuildContext context) {
-    final byGrade = context.palette.byGrade;
-    final compact = byGrade && MediaQuery.sizeOf(context).height < 640;
-    final operatorColor = byGrade ? context.theme.colors.primary : context.theme.colors.foreground;
+    final modern = context.palette.modern;
+    final compact = modern && MediaQuery.sizeOf(context).height < 640;
+    final operatorColor = modern ? context.theme.colors.primary : context.theme.colors.foreground;
     Widget formula(String tex) => MathInputFormula(
       tex,
       style: context.theme.typography.body.lg.copyWith(color: operatorColor),
@@ -455,7 +455,7 @@ class _MathKeyboardState extends State<MathKeyboard> {
         child: SizedBox(
           height: compact ? 41 : 46,
           child: FButton.raw(
-            variant: variant ?? (byGrade ? .secondary : .outline),
+            variant: variant ?? (modern ? .secondary : .outline),
             semanticsLabel: semantics,
             onPress: () {
               HapticFeedback.selectionClick();
@@ -545,11 +545,11 @@ class _MathKeyboardState extends State<MathKeyboard> {
       onKeyEvent: onKeyEvent,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: byGrade ? null : context.theme.colors.muted,
+          color: modern ? null : context.theme.colors.muted,
           borderRadius: context.theme.style.borderRadius.lg,
         ),
         child: Padding(
-          padding: byGrade ? EdgeInsets.zero : const EdgeInsets.all(5),
+          padding: modern ? EdgeInsets.zero : const EdgeInsets.all(5),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [for (List<Widget> row in rows) Row(children: row)],

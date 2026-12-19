@@ -2,13 +2,22 @@ import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:revise_tes_maths/model/settings/entry.dart';
 
 /// The interface style is independent of the system, light or dark theme.
-enum InterfaceStyle { notebook, grade }
+enum InterfaceStyle {
+  /// The comic look of the website: paper, ink outlines and yellow buttons.
+  neoBrutalism,
+
+  /// Soft surfaces, with the color of the current grade.
+  modern,
+
+  /// The neutral look of the first versions, made of the standard Forui widgets.
+  original,
+}
 
 /// The hours the student can choose from for the revision reminders.
 const List<int> kRevisionReminderHours = [7, 8, 12, 13, 16, 17, 18, 19, 20, 21];
 
 /// The interface style.
-const interfaceStyleSetting = Setting('interfaceStyle', InterfaceStyle.notebook, values: InterfaceStyle.values);
+const interfaceStyleSetting = Setting('interfaceStyle', InterfaceStyle.neoBrutalism, values: InterfaceStyle.values);
 
 /// The light, dark or system theme.
 const themeSetting = Setting('theme', ThemeMode.system, values: ThemeMode.values);
