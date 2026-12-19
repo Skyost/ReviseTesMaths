@@ -6,6 +6,7 @@ import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:revise_tes_maths/widgets/tiles.dart';
 
 /// A widget to display a choice question.
 class ChoiceQuestionWidget extends StatelessWidget {
@@ -52,7 +53,12 @@ class ChoiceQuestionWidget extends StatelessWidget {
                 prefix: answer.object.contains(i) ? const Icon(FLucideIcons.check) : null,
                 onPress: () => _updateAnswer(i),
                 child: Flexible(
-                  child: QuestionTextWidget(text: questionContext.parsedChoices[i], textAlign: TextAlign.center, textColor: answer.object.contains(i) ? context.selectedButtonText : null),
+                  child: QuestionTextWidget(
+                    text: questionContext.parsedChoices[i],
+                    textAlign: TextAlign.center,
+                    textColor: answer.object.contains(i) ? context.selectedButtonText : null,
+                    isLabel: true,
+                  ),
                 ),
               ),
           ],
@@ -85,18 +91,21 @@ class ChoiceQuestionWidget extends StatelessWidget {
                   ),
                 )
               else
-                FTile(
-                  prefix: context.palette.modern ? _ChoiceLetter(index: i, selected: answer.object.contains(i)) : null,
-                  suffix: _single
-                      ? FRadio(value: answer.object.contains(i), onChange: (_) => _updateAnswer(i))
-                      : FCheckbox(
-                          value: answer.object.contains(i),
-                          onChange: (value) => _updateAnswer(i, add: value),
-                        ),
-                  title: QuestionTextWidget(
-                    text: questionContext.parsedChoices[i],
+                MergedTile(
+                  child: FTile(
+                    prefix: context.palette.modern ? _ChoiceLetter(index: i, selected: answer.object.contains(i)) : null,
+                    suffix: _single
+                        ? FRadio(value: answer.object.contains(i), onChange: (_) => _updateAnswer(i))
+                        : FCheckbox(
+                            value: answer.object.contains(i),
+                            onChange: (value) => _updateAnswer(i, add: value),
+                          ),
+                    title: QuestionTextWidget(
+                      text: questionContext.parsedChoices[i],
+                      isLabel: true,
+                    ),
+                    onPress: () => _updateAnswer(i),
                   ),
-                  onPress: () => _updateAnswer(i),
                 ),
           ],
         ),

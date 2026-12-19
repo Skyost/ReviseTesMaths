@@ -39,6 +39,22 @@ class NavigationTile extends StatelessWidget with FTileMixin {
   );
 }
 
+/// Merges a tile with its checkbox, radio button or switch, so that screen readers announce
+/// a single control with its label and its state.
+class MergedTile extends StatelessWidget with FTileMixin {
+  /// The tile.
+  final FTile child;
+
+  /// Creates a new merged tile instance.
+  const MergedTile({
+    super.key,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(child: child);
+}
+
 /// A tile with a switch, that can also be toggled by pressing the tile.
 class SwitchTile extends StatelessWidget with FTileMixin {
   /// The leading icon.
@@ -67,16 +83,18 @@ class SwitchTile extends StatelessWidget with FTileMixin {
   });
 
   @override
-  Widget build(BuildContext context) => FTile(
-    enabled: value != null,
-    prefix: Icon(icon),
-    title: title,
-    subtitle: subtitle,
-    suffix: FSwitch(
-      value: value ?? false,
-      onChange: onChange,
+  Widget build(BuildContext context) => MergedTile(
+    child: FTile(
+      enabled: value != null,
+      prefix: Icon(icon),
+      title: title,
+      subtitle: subtitle,
+      suffix: FSwitch(
+        value: value ?? false,
+        onChange: onChange,
+      ),
+      onPress: value == null ? null : () => onChange(!value!),
     ),
-    onPress: value == null ? null : () => onChange(!value!),
   );
 }
 

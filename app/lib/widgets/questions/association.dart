@@ -134,7 +134,7 @@ class AssociationQuestionWidget extends StatelessWidget {
       suffix: selected ? const Icon(FLucideIcons.undo2) : null,
       onPress: () => _toggleAnswer(i),
       child: Flexible(
-        child: QuestionTextWidget(text: questionContext.parsedAnswers[i], textAlign: TextAlign.center, textColor: selected ? context.selectedButtonText : null),
+        child: QuestionTextWidget(text: questionContext.parsedAnswers[i], textAlign: TextAlign.center, textColor: selected ? context.selectedButtonText : null, isLabel: true),
       ),
     );
     if (selected) {

@@ -15,9 +15,13 @@ class QuestionTextWidget extends StatelessWidget {
   /// The text color.
   final Color? textColor;
 
+  /// Whether the text labels a button or a choice. Screen readers then read each formula
+  /// as a whole, along with the control, instead of moving through its parts.
+  final bool isLabel;
+
   final bool _prompt;
 
-  const QuestionTextWidget.prompt(this.text, {super.key}) : textColor = null, textAlign = TextAlign.center, _prompt = true;
+  const QuestionTextWidget.prompt(this.text, {super.key}) : textColor = null, textAlign = TextAlign.center, isLabel = false, _prompt = true;
 
   /// Creates a new question text widget instance.
   const QuestionTextWidget({
@@ -25,6 +29,7 @@ class QuestionTextWidget extends StatelessWidget {
     required this.text,
     this.textAlign,
     this.textColor,
+    this.isLabel = false,
   }) : _prompt = false;
 
   @override
@@ -36,18 +41,27 @@ class QuestionTextWidget extends StatelessWidget {
         : context.theme.typography.body.md.copyWith(color: textColor);
     // Keep full-size fractions inside a sentence. The extra pixel on each side
     // allows for rounding when Markdown clips the top of a tall formula.
-    Widget buildFormula(String tex) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 1),
-      child: Math.tex(
-        tex,
-        displayMode: true,
-        block: false,
-        wrap: true,
-        overflow: .shrink,
-        speechLanguage: .french,
-        textStyle: (style ?? context.theme.typography.body.md).copyWith(color: textColor ?? context.theme.colors.foreground),
-      ),
-    );
+    Widget buildFormula(String tex) {
+      final formula = Padding(
+        padding: const EdgeInsets.symmetric(vertical: 1),
+        child: Math.tex(
+          tex,
+          displayMode: true,
+          block: false,
+          wrap: true,
+          overflow: .shrink,
+          speechLanguage: .french,
+          textStyle: (style ?? context.theme.typography.body.md).copyWith(color: textColor ?? context.theme.colors.foreground),
+        ),
+      );
+      return isLabel
+          ? Semantics(
+              label: toSpeech(parseLatex(tex), language: .french),
+              excludeSemantics: true,
+              child: formula,
+            )
+          : formula;
+    }
 
     // Markdown may interpret isolated operators such as $<$ as punctuation.
     // Send standalone math answers directly to the formula renderer.

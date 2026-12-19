@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show CheckedState;
 
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -20,6 +21,7 @@ import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
+import 'package:revise_tes_maths/widgets/questions/choice.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
@@ -281,6 +283,38 @@ void main() {
   testWidgets('A formula is read in French', (tester) async {
     await tester.pumpWidget(_app(const QuestionTextWidget(text: r'$2-1=1$')));
     expect(find.bySemanticsLabel(RegExp('moins.*égale')), findsOneWidget);
+  });
+
+  testWidgets('A screen reader announces each choice once, with its formula and its state', (tester) async {
+    final semantics = tester.ensureSemantics();
+    for (final answers in [
+      {1},
+      {1, 2},
+    ]) {
+      final question = ChapterQuestionContext(
+        ChoiceQuestion(chapterId: 'equations', text: r'Résoudre $(2x-1)^2=9$.', choices: const [r'$-1$', r'$x=2$ ou plus', 'aucune'], answers: answers),
+      ) as ChoiceQuestionContext;
+      await tester.pumpWidget(
+        _app(
+          ChoiceQuestionWidget(
+            questionContext: question,
+            // The choices are shuffled.
+            answer: Answer(object: {question.parsedChoices.indexOf(r'$-1$')}),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      // Merged nodes are sent to the screen reader with their parent.
+      final controls = [
+        for (final node in find.semantics.byPredicate((node) => !node.isMergedIntoParent).evaluate())
+          if (node.getSemanticsData() case final data when data.hasAction(SemanticsAction.tap)) (data.label, data.flagsCollection.isChecked),
+      ];
+      expect(controls, hasLength(3));
+      expect(controls.where((control) => control.$2 == CheckedState.isTrue), [('moins 1', CheckedState.isTrue)]);
+      expect(controls.map((control) => control.$1), containsAll([contains('égale'), 'aucune']));
+      await tester.pumpWidget(const SizedBox());
+    }
+    semantics.dispose();
   });
 
   testWidgets('A long answer fits in the button and stays readable in the correction', (tester) async {

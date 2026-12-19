@@ -104,6 +104,8 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
           Align(
             alignment: Alignment.centerRight,
             child: Semantics(
+              // Keeps the link apart from the card above for screen readers.
+              container: true,
               button: true,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
