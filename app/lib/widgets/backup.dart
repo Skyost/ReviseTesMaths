@@ -8,12 +8,14 @@ import 'package:revise_tes_maths/model/backup.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/preferences.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// The native file picker handles both local storage and the user's file providers.
 class BackupActions extends ConsumerStatefulWidget {
   /// In a deck, only offer to export that deck, without scores or settings.
   final int? deckId;
 
+  /// Offers full backup and restore, or just export for [deckId].
   const BackupActions({super.key, this.deckId});
 
   @override
@@ -82,14 +84,14 @@ class _BackupActionsState extends ConsumerState<BackupActions> {
   }
 
   Future<String?> exportFile() async {
-    final database = ref.read(appDatabaseProvider);
-    final preferences = await ref.read(sharedPreferencesProvider.future);
-    final backup = await AppBackup.create(database, preferences, deckId: widget.deckId);
+    final AppDatabase database = ref.read(appDatabaseProvider);
+    final SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
+    final AppBackup backup = await AppBackup.create(database, preferences, deckId: widget.deckId);
     if (!mounted) {
       return null;
     }
-    String date = DateTime.now().toIso8601String().substring(0, 10);
-    Uri? saved = await FilePicker.saveFile(
+    final String date = DateTime.now().toIso8601String().substring(0, 10);
+    final Uri? saved = await FilePicker.saveFile(
       fileName: 'revise-tes-maths-${backup.isFull ? 'sauvegarde' : 'serie'}-$date.json',
       mimeType: 'application/json',
       bytes: backup.encode(),
@@ -102,27 +104,27 @@ class _BackupActionsState extends ConsumerState<BackupActions> {
   }
 
   Future<String?> importFile() async {
-    final files = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['json']);
+    final List<PlatformFile> files = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['json']);
     if (files.isEmpty || !mounted) {
       return null;
     }
-    BytesBuilder bytes = BytesBuilder(copy: false);
-    await for (final chunk in files.single.readAsByteStream()) {
+    final BytesBuilder bytes = BytesBuilder(copy: false);
+    await for (final Uint8List chunk in files.single.readAsByteStream()) {
       if (bytes.length + chunk.length > AppBackup.maxBytes) {
         throw const FormatException('Fichier trop volumineux.');
       }
       bytes.add(chunk);
     }
-    AppBackup backup = AppBackup.decode(bytes.takeBytes());
+    final AppBackup backup = AppBackup.decode(bytes.takeBytes());
     if (!mounted) {
       return null;
     }
-    String series = switch (backup.decks.length) {
+    final String series = switch (backup.decks.length) {
       0 => 'Cette sauvegarde ne contient aucune série. Tes séries actuelles seront supprimées.',
       1 => 'La série de cette sauvegarde remplacera toutes tes séries actuelles.',
       int count => 'Les $count séries de cette sauvegarde remplaceront toutes tes séries actuelles.',
     };
-    bool confirmed = await showConfirmationDialog(
+    final bool confirmed = await showConfirmationDialog(
       context: context,
       title: Text(backup.isFull ? 'Restaurer la sauvegarde ?' : 'Ajouter une série ?'),
       body: Text(
@@ -136,8 +138,8 @@ class _BackupActionsState extends ConsumerState<BackupActions> {
     if (!confirmed || !mounted) {
       return null;
     }
-    final database = ref.read(appDatabaseProvider);
-    final preferences = await ref.read(sharedPreferencesProvider.future);
+    final AppDatabase database = ref.read(appDatabaseProvider);
+    final SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
     await backup.restore(database, preferences);
     if (backup.isFull && mounted) {
       ref.invalidate(sharedPreferencesProvider);

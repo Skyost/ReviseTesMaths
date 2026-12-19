@@ -5,11 +5,19 @@ import 'package:revise_tes_maths/utils/app_theme.dart';
 
 /// A content card with an optional illustration above its title.
 class AppCard extends StatelessWidget {
+  /// The optional illustration across the top of the card.
   final Widget? image;
+
+  /// The main heading below the illustration.
   final Widget title;
+
+  /// The supporting text below [title].
   final Widget subtitle;
+
+  /// The main content of the card.
   final Widget child;
 
+  /// Creates a card with a heading and optional illustration.
   const AppCard({
     super.key,
     this.image,
@@ -21,7 +29,7 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => FCard(
     builder: (context, style, _) {
-      BorderRadius radius = BorderRadius.circular(kRadius);
+      final BorderRadius radius = BorderRadius.circular(kRadius);
       return Padding(
         padding: style.padding,
         child: Column(

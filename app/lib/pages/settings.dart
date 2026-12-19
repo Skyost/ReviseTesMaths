@@ -5,8 +5,8 @@ import 'package:revise_tes_maths/model/error_reporting.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/reminders/revision_reminders.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
-import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/model/settings/entry.dart';
+import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/backup.dart';
@@ -147,7 +147,7 @@ class _SynchronizeGradeTileState extends ConsumerState<_SynchronizeGradeTile> {
       downloading = true;
       success = null;
     });
-    bool result = await ref.read(currentGradeProvider.notifier).refreshGrade();
+    final bool result = await ref.read(currentGradeProvider.notifier).refreshGrade();
     if (mounted) {
       setState(() {
         downloading = false;
@@ -161,7 +161,7 @@ class _SynchronizeGradeTileState extends ConsumerState<_SynchronizeGradeTile> {
 class _RevisionRemindersSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    AsyncValue<bool> enabled = ref.watch(enableRevisionRemindersSettingsEntryProvider);
+    final AsyncValue<bool> enabled = ref.watch(enableRevisionRemindersSettingsEntryProvider);
     return FTileGroup(
       label: const Text('Notifications'),
       children: [

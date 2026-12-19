@@ -1,6 +1,6 @@
 import 'package:forui/forui.dart';
-import 'package:revise_tes_maths/constants.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 
@@ -26,11 +26,11 @@ class MemorizationChipWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppPalette palette = context.palette;
+    final AppPalette palette = context.palette;
     final dueText = palette.dark ? const Color(0xFFFFC67C) : const Color(0xFF904300);
     return switch (needsRevision) {
       null => const SizedBox.shrink(),
-      final due when palette.original => Semantics(
+      final bool due when palette.original => Semantics(
         label: due ? 'À revoir' : 'Révisé récemment',
         child: Container(
           width: 8,

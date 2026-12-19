@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +16,7 @@ import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -55,12 +57,12 @@ void main() {
         ),
       ],
     );
-    final report = await options.beforeSend!(event, Hint());
+    final SentryEvent? report = await options.beforeSend!(event, Hint());
     expect(report!.exceptions!.single.type, 'FormatException');
     expect(report.exceptions!.single.mechanism!.handled, isFalse);
     expect(report.exceptions!.single.stackTrace!.frames.single.lineNo, 20);
     expect(jsonEncode(report.toJson()), isNot(contains('private')));
-    final closing = reporting.setEnabled(false);
+    final Future<void> closing = reporting.setEnabled(false);
     expect(await options.beforeSend!(event, Hint()), isNull);
     await closing;
   });
@@ -80,14 +82,14 @@ void main() {
         return stop.future;
       },
     );
-    final starting = reporting.setEnabled(true);
+    final Future<void> starting = reporting.setEnabled(true);
     await Future<void>.delayed(Duration.zero);
-    final stopping = reporting.setEnabled(false);
+    final Future<void> stopping = reporting.setEnabled(false);
     expect(calls, ['start']);
     start.complete();
     await starting;
     await Future<void>.delayed(Duration.zero);
-    final restarting = reporting.setEnabled(true);
+    final Future<void> restarting = reporting.setEnabled(true);
     expect(calls, ['start', 'stop']);
     stop.complete();
     await Future.wait([stopping, restarting]);
@@ -97,10 +99,10 @@ void main() {
   test('Restoring a backup never changes the local error reporting preference', () async {
     final database = AppDatabase(executor: NativeDatabase.memory());
     addTearDown(database.close);
-    final preferences = await ProviderContainer.test().read(sharedPreferencesProvider.future);
+    final SharedPreferencesWithCache preferences = await ProviderContainer.test().read(sharedPreferencesProvider.future);
     await preferences.setBool('enableErrorReporting', false);
-    final bytes = (await AppBackup.create(database, preferences)).encode();
-    final data = jsonDecode(utf8.decode(bytes));
+    final Uint8List bytes = (await AppBackup.create(database, preferences)).encode();
+    final data = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
     expect(data['preferences'], isNot(contains('enableErrorReporting')));
     data['preferences']['enableErrorReporting'] = true;
     await AppBackup.decode(utf8.encode(jsonEncode(data))).restore(database, preferences);
@@ -121,7 +123,7 @@ void main() {
       return container;
     }
 
-    final container = createContainer();
+    final ProviderContainer container = createContainer();
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
@@ -136,15 +138,15 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(calls, ['start']);
-    final tile = find.text('Rapports d’erreurs');
+    final Finder tile = find.text('Rapports d’erreurs');
     await tester.scrollUntilVisible(tile, 300, scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     await tester.tap(tile);
     await tester.pumpAndSettle();
     expect(calls, ['start', 'stop']);
-    final preferences = container.read(sharedPreferencesProvider).requireValue;
+    final SharedPreferencesWithCache preferences = container.read(sharedPreferencesProvider).requireValue;
     expect(preferences.getBool('enableErrorReporting'), isFalse);
-    final restarted = createContainer();
+    final ProviderContainer restarted = createContainer();
     await tester.pumpAndSettle();
     expect(restarted.read(enableErrorReportingSettingsEntryProvider).requireValue, isFalse);
     expect(calls, ['start', 'stop']);

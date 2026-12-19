@@ -1,26 +1,29 @@
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:revise_tes_maths_questions/question.dart';
+import 'package:revise_tes_maths/model/database.dart';
+import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/database.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
-import 'package:vector_graphics/vector_graphics.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:val_latex_flutter/val_latex_flutter.dart';
+import 'package:vector_graphics/vector_graphics.dart';
 
 /// Checks synchronization and the compiled question bank, when available.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('An incomplete download cannot replace a saved grade', () {
-    final json = {
+    final Map<String, Object> json = {
       'id': 'test',
       'name': 'Test',
       'short': 'T',
@@ -45,15 +48,15 @@ void main() {
     test('Compiled question bank', () {}, skip: 'Run dart run bin/compile_questions.dart in questions/ first.');
     return;
   }
-  GradeBundle read(String path) => GradeBundle.fromJson(jsonDecode(File('$api$path/bundle.json').readAsStringSync()));
+  GradeBundle read(String path) => GradeBundle.fromJson(jsonDecode(File('$api$path/bundle.json').readAsStringSync()) as Map<String, dynamic>);
 
   test('Fluency series are varied and answerable at every level', () {
-    final bundle = read('/$kFluencyGradeId');
+    final GradeBundle bundle = read('/$kFluencyGradeId');
     expect(bundle.chapters, hasLength(7));
-    for (final level in bundle.chapters) {
-      final exercises = bundle.questions.where((question) => question.chapterId == level.id).toList();
+    for (final Chapter level in bundle.chapters) {
+      final List<ChapterQuestion> exercises = bundle.questions.where((question) => question.chapterId == level.id).toList();
       expect(exercises, hasLength(greaterThanOrEqualTo(8)), reason: level.id);
-      final series = generateFluencyQuestions(exercises, count: 20, random: Random(314));
+      final List<ChapterQuestionContext<Object?>> series = generateFluencyQuestions(exercises, count: 20, random: Random(314));
       expect(series.map((context) => context.parsedText).toSet(), hasLength(20), reason: level.id);
       for (final context in series) {
         _checkQuestion(context, '${level.id} — ${context.parsedText}');
@@ -67,13 +70,17 @@ void main() {
   });
 
   test('Mental calculation series are answerable with every option', () {
-    final bundle = read('/$kMentalCalculationGradeId');
-    expect(bundle.chapters.map((chapter) => chapter.id), [for (Operation operation in Operation.values) operation.name, 'chains']);
+    final GradeBundle bundle = read('/$kMentalCalculationGradeId');
+    expect(bundle.chapters.map((chapter) => chapter.id), [for (final Operation operation in Operation.values) operation.name, 'chains']);
     final random = Random(271);
-    for (final operations in [Operation.values.toSet(), {Operation.minus}, {Operation.divide}]) {
-      for (final size in NumberSize.values) {
+    for (final Set<Operation> operations in [
+      Operation.values.toSet(),
+      {Operation.minus},
+      {Operation.divide},
+    ]) {
+      for (final NumberSize size in NumberSize.values) {
         for (final options in [false, true]) {
-          final series = generateMentalCalculationQuestions(
+          final List<ChapterQuestionContext<Object?>> series = generateMentalCalculationQuestions(
             bundle.questions,
             MentalCalculationQuestionListSettings(
               count: 10,
@@ -92,29 +99,29 @@ void main() {
     }
   });
 
-  for (final String path in jsonDecode(index.readAsStringSync())) {
+  for (final String path in (jsonDecode(index.readAsStringSync()) as List<Object?>).cast<String>()) {
     test('Compiled question bank $path', () async {
-      final bundle = read(path);
+      final GradeBundle bundle = read(path);
       final app = AppDatabase(executor: NativeDatabase.memory());
       addTearDown(app.close);
-      final database = app.questionDao;
+      final QuestionDao database = app.questionDao;
       await database.replaceContent(chapters: bundle.chapters, questions: bundle.questions);
-      for (final chapter in bundle.chapters) {
-        final questions = await database.listQuestions(chapterId: chapter.id);
+      for (final Chapter chapter in bundle.chapters) {
+        final List<ChapterQuestion> questions = await database.listQuestions(chapterId: chapter.id);
         expect(questions, hasLength(chapter.questionCount), reason: chapter.id);
         // Each chapter should allow a full series in either category.
-        for (final category in QuestionCategory.values) {
-          int minimum = category == QuestionCategory.quick ? 30 : 10;
+        for (final QuestionCategory category in QuestionCategory.values) {
+          final int minimum = category == QuestionCategory.quick ? 30 : 10;
           expect(questions.where((q) => q.category == category).length, greaterThanOrEqualTo(minimum), reason: '$path/${chapter.id} — ${category.name}');
         }
         // A missing figure may leave a perfectly valid but unanswerable prompt.
-        final figures = bundle.questions.where((q) => q.chapterId == chapter.id && q.figure != null);
+        final Iterable<ChapterQuestion> figures = bundle.questions.where((q) => q.chapterId == chapter.id && q.figure != null);
         expect(questions.where((q) => q.figure != null), hasLength(figures.length), reason: chapter.id);
         for (final question in questions) {
           final id = '$path/${chapter.id} — ${question.text}';
           if (question.figure case final figure?) {
             expect(figure.description, isNotEmpty, reason: id);
-            final picture = await vg.loadPicture(QuestionFigureLoader(figure.data), null);
+            final PictureInfo picture = await vg.loadPicture(QuestionFigureLoader(figure.data), null);
             try {
               expect(picture.size.isEmpty, isFalse, reason: id);
             } finally {
@@ -131,14 +138,14 @@ void main() {
 }
 
 /// Checks one draw, including shuffled answers and formulas in the explanation.
-void _checkQuestion(ChapterQuestionContext context, String id) {
+void _checkQuestion(ChapterQuestionContext<Object?> context, String id) {
   // Check the actual explanation after the draw and the local database round trip.
-  final explanation = context.explanation;
+  final String? explanation = context.explanation;
   expect(explanation, isNotEmpty, reason: id);
-  final texts = [context.parsedText, ?explanation];
+  final List<String> texts = [context.parsedText, ?explanation];
   switch (context) {
     case InputQuestionContext():
-      final expected = context.parsedAnswer;
+      final String expected = context.parsedAnswer;
       expect(expected, isNotEmpty, reason: id);
       expect(context.verify(expected), isTrue, reason: id);
       expect(context.verify(''), isFalse, reason: id);
@@ -150,58 +157,58 @@ void _checkQuestion(ChapterQuestionContext context, String id) {
       expect(context.canSubmit(expected), isTrue, reason: id);
       texts.add(expected);
     case YesNoQuestionContext():
-      final expected = context.targetAnswer;
+      final bool expected = context.targetAnswer;
       expect(context.verify(expected), isTrue, reason: id);
       expect(context.verify(!expected), isFalse, reason: id);
     case ChoiceQuestionContext():
-      final choices = context.parsedChoices;
+      final List<String> choices = context.parsedChoices;
       expect(choices.toSet(), hasLength(choices.length), reason: id);
-      final expected = context.targetChoices;
+      final SplayTreeSet<int> expected = context.targetChoices;
       expect(context.verify(expected), isTrue, reason: id);
       expect(context.verify({...expected}..remove(expected.first)), isFalse, reason: id);
       if (context.question.template.isEmpty) {
-        final original = context.question;
+        final ChoiceQuestion original = context.question;
         expect({for (final i in expected) choices[i]}, {for (final i in original.answers) original.choices[i - 1]}, reason: id);
       }
       texts.addAll(choices);
     case AssociationQuestionContext():
-      final expected = context.targetAssociations;
+      final SplayTreeMap<int, int> expected = context.targetAssociations;
       expect(context.verify(expected), isTrue, reason: id);
       expect(context.verify({}), isFalse, reason: id);
       if (context.question.template.isEmpty) {
-        for (final pair in expected.entries) {
-          final prompt = context.parsedQuestions[pair.key];
+        for (final MapEntry<int, int> pair in expected.entries) {
+          final String prompt = context.parsedQuestions[pair.key];
           expect(context.parsedAnswers[pair.value], context.question.associations[prompt], reason: id);
         }
       }
       texts.addAll([...context.parsedQuestions, ...context.parsedAnswers]);
     case ExpressionQuestionContext():
-      final expected = context.parsedAnswer;
+      final String expected = context.parsedAnswer;
       expect(context.verify(expected), isTrue, reason: id);
       expect(context.verify(_typed(expected)), isTrue, reason: '$id — ${_typed(expected)}');
       expect(context.verify(_reversed(expected)), isTrue, reason: '$id — ${_reversed(expected)}');
       expect(context.verify(''), isFalse, reason: id);
       texts.add('\$${context.expected.toTex()}\$');
     case FieldsQuestionContext():
-      final expected = context.expectedAnswers;
+      final List<String> expected = context.expectedAnswers;
       expect(context.verify(expected), isTrue, reason: id);
       expect(context.verify([for (final answer in expected) _typed(answer)]), isTrue, reason: id);
       expect(context.verify([for (final _ in expected) '']), isFalse, reason: id);
-      for (final row in context.parsedRows) {
+      for (final List<List<FieldSegment>> row in context.parsedRows) {
         for (final cell in row) {
           texts.addAll([for (final segment in cell) segment.text]);
         }
       }
     case OrderQuestionContext():
-      final expected = [for (final item in context.expectedItems) context.parsedItems.indexOf(item)];
+      final List<int> expected = [for (final item in context.expectedItems) context.parsedItems.indexOf(item)];
       expect(context.verify(expected), isTrue, reason: id);
       expect(context.verify([for (int i = 0; i < expected.length; i++) i]), isFalse, reason: id);
       texts.addAll(context.parsedItems);
   }
   for (final text in texts) {
     expect(text, isNot(matches(RegExp(r'{{|\bnull\b|\bNaN\b'))), reason: id);
-    for (final match in RegExp(r'(?<!\\)\$([^$]+)\$').allMatches(text)) {
-      final tex = match.group(1)!;
+    for (final RegExpMatch match in RegExp(r'(?<!\\)\$([^$]+)\$').allMatches(text)) {
+      final String tex = match.group(1)!;
       expect(parseLatex(tex).errors, isEmpty, reason: '$id — $tex');
     }
   }
@@ -217,11 +224,14 @@ String _typed(String answer) => answer
 
 /// Writes the terms of a sum in reverse order, such as `-14+5x+x^2` for `x^2+5x-14`.
 String _reversed(String answer) {
-  final compact = answer.replaceAll(' ', '');
+  final String compact = answer.replaceAll(' ', '');
   if (compact.contains('(')) {
     return compact;
   }
-  final terms = [for (final match in RegExp(r'[+-]?[^+-]+').allMatches(compact)) match[0]!];
-  final reversed = [for (final term in terms.reversed) term.startsWith(RegExp(r'[+-]')) ? term : '+$term'].join();
+  final List<String> terms = [for (final match in RegExp(r'[+-]?[^+-]+').allMatches(compact)) match[0]!];
+  final String reversed = [
+    for (final term in terms.reversed)
+      if (term.startsWith(RegExp(r'[+-]'))) term else '+$term',
+  ].join();
   return reversed.startsWith('+') ? reversed.substring(1) : reversed;
 }

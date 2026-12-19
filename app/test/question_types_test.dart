@@ -20,8 +20,8 @@ Widget _app(Widget child) => MaterialApp(
 );
 
 /// Displays a single question and returns the submitted answer.
-Future<Answer? Function()> _display(WidgetTester tester, QuestionContext question) async {
-  Answer? submitted;
+Future<Answer<Object?>? Function()> _display(WidgetTester tester, QuestionContext<Object?> question) async {
+  Answer<Object?>? submitted;
   await tester.pumpWidget(
     _app(
       QuestionDisplay(
@@ -37,7 +37,7 @@ Future<Answer? Function()> _display(WidgetTester tester, QuestionContext questio
 
 /// Presses the keys of the math keyboard with the given labels.
 Future<void> _type(WidgetTester tester, List<String> keys) async {
-  for (String key in keys) {
+  for (final String key in keys) {
     await tester.tap(find.bySemanticsLabel(key).last);
     await tester.pump();
   }
@@ -45,7 +45,7 @@ Future<void> _type(WidgetTester tester, List<String> keys) async {
 
 void main() {
   setUpAll(() async {
-    FontLoader loader = FontLoader('packages/forui/Inter');
+    final FontLoader loader = FontLoader('packages/forui/Inter');
     loader.addFont(rootBundle.load('packages/forui/assets/fonts/inter/Inter.ttf'));
     await loader.load();
   });
@@ -54,7 +54,7 @@ void main() {
     final context = ChapterQuestionContext(
       const ExpressionQuestion(chapterId: 'maths', text: r'Développer $3(x+4)$.', answer: '3x+12', form: ExpressionForm.developed),
     ) as ExpressionQuestionContext;
-    final submitted = await _display(tester, context);
+    final Answer<Object?>? Function() submitted = await _display(tester, context);
     await _type(tester, ['3', 'Parenthèse ouvrante', 'x', 'Plus', '4', 'Parenthèse fermante']);
     await tester.tap(find.text('Terminer'));
     expect(submitted()!.object, '3(x+4)');
@@ -71,7 +71,7 @@ void main() {
 
   testWidgets('A fraction is typed on the number keyboard', (tester) async {
     final context = ChapterQuestionContext(const InputQuestion(chapterId: 'maths', text: 'Probabilité ?', answer: '-0,3')) as InputQuestionContext;
-    final submitted = await _display(tester, context);
+    final Answer<Object?>? Function() submitted = await _display(tester, context);
     expect(find.bySemanticsLabel('Racine carrée'), findsNothing);
     await _type(tester, ['3', 'Fraction']);
     await tester.tap(find.text('Terminer'));
@@ -119,7 +119,7 @@ void main() {
 
   testWidgets('A physical keyboard types the keys of the layout', (tester) async {
     final context = ChapterQuestionContext(const ExpressionQuestion(chapterId: 'maths', text: 'Réduire.', answer: '3x+12')) as ExpressionQuestionContext;
-    final submitted = await _display(tester, context);
+    final Answer<Object?>? Function() submitted = await _display(tester, context);
     for (final (key, character) in [
       (LogicalKeyboardKey.digit3, '3'),
       (LogicalKeyboardKey.keyY, 'y'),
@@ -140,7 +140,7 @@ void main() {
   });
 
   testWidgets('A student question answered with words keeps the text field', (tester) async {
-    final submitted = await _display(tester, ChapterQuestionContext.custom(const InputQuestion(chapterId: 'custom-1', text: 'Quel solide ?', answer: 'cône')));
+    final Answer<Object?>? Function() submitted = await _display(tester, ChapterQuestionContext.custom(const InputQuestion(chapterId: 'custom-1', text: 'Quel solide ?', answer: 'cône')));
     expect(find.byType(MathKeyboard), findsNothing);
     await tester.enterText(find.byType(EditableText), 'cône');
     await tester.pump();
@@ -159,7 +159,7 @@ void main() {
         ],
       ),
     ) as FieldsQuestionContext;
-    final submitted = await _display(tester, context);
+    final Answer<Object?>? Function() submitted = await _display(tester, context);
     await tester.tap(find.text('Terminer'));
     expect(submitted(), isNull);
     await _type(tester, ['3', 'Vers la droite', 'Moins', '1']);
@@ -175,17 +175,17 @@ void main() {
       const OrderQuestion(chapterId: 'maths', text: 'Ranger dans l’ordre croissant.', items: [r'$-2$', r'$0{,}5$', r'$3$'], separator: r'$<$'),
     ) as OrderQuestionContext;
     expect(context.parsedItems, isNot(context.expectedItems));
-    final submitted = await _display(tester, context);
+    final Answer<Object?>? Function() submitted = await _display(tester, context);
     expect(find.byIcon(FLucideIcons.gripVertical), findsNWidgets(3));
     await tester.tap(find.text('Terminer'));
     expect(context.verify(submitted()!.object as List<int>), isFalse);
-    final expected = [for (final item in context.expectedItems) context.parsedItems.indexOf(item)];
+    final List<int> expected = [for (final item in context.expectedItems) context.parsedItems.indexOf(item)];
     expect(context.verify(expected), isTrue);
     await tester.pumpAndSettle();
   });
 
   testWidgets('The review shows the expected answers of the new types', (tester) async {
-    final questions = [
+    final List<ChapterQuestionContext<Object?>> questions = [
       ChapterQuestionContext(const ExpressionQuestion(chapterId: 'maths', text: r'Calculer $\sqrt{12}$.', answer: '2√3')),
       ChapterQuestionContext(
         const FieldsQuestion(
@@ -200,7 +200,7 @@ void main() {
       ),
       ChapterQuestionContext(const OrderQuestion(chapterId: 'maths', text: 'Ranger.', items: [r'$1$', r'$2$', r'$3$'])),
     ];
-    final answers = <Answer>[
+    final answers = <Answer<Object?>>[
       const Answer<String>(object: '√12'),
       const Answer<List<String>>(object: ['7']),
       const Answer<List<int>>(object: [2, 1, 0]),

@@ -14,8 +14,8 @@ final sharedPreferencesProvider = FutureProvider<SharedPreferencesWithCache>(
 extension PreferenceValues on SharedPreferencesWithCache {
   /// Reads the document saved under [key], if any.
   Map<String, dynamic>? getJson(String key) {
-    String? value = getString(key);
-    return value == null ? null : jsonDecode(value);
+    final String? value = getString(key);
+    return value == null ? null : jsonDecode(value) as Map<String, dynamic>?;
   }
 
   /// Saves the document [value] under [key].

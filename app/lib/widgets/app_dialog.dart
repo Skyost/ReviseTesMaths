@@ -94,7 +94,7 @@ Future<String?> showTextInputDialog({
   required String confirmLabel,
   int? maxLength,
 }) async {
-  TextEditingController controller = TextEditingController(text: initialValue);
+  final TextEditingController controller = TextEditingController(text: initialValue);
   bool isFilled() => controller.text.trim().isNotEmpty;
   void submit(BuildContext context) {
     if (isFilled()) {
@@ -103,7 +103,7 @@ Future<String?> showTextInputDialog({
   }
 
   try {
-    String? result = await showAppDialog<String>(
+    final String? result = await showAppDialog<String>(
       context: context,
       title: title,
       body: Builder(

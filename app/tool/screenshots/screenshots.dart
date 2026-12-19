@@ -11,25 +11,25 @@ import 'gallery.dart';
 Future<void> main(List<String> arguments) async {
   try {
     Directory.current = File.fromUri(Platform.script).parent.parent.parent;
-    ArgParser parser = Campaign.parser;
-    ArgResults options = parser.parse(arguments);
+    final ArgParser parser = Campaign.parser;
+    final ArgResults options = parser.parse(arguments);
     if (options.flag('help')) {
       stdout.writeln('dart run tool/screenshots/screenshots.dart [options]\n\n${parser.usage}');
       return;
     }
-    Campaign campaign = Campaign(options);
+    final Campaign campaign = Campaign(options);
     if (!campaign.capture) {
-      for (Shot shot in campaign.shots) {
+      for (final Shot shot in campaign.shots) {
         if (!campaign.file(shot.source).existsSync()) {
           throw FormatException('Capture absente (${shot.source}). Relance la commande sans --compose-only.');
         }
       }
     }
     String flutter = Platform.isWindows ? 'flutter.bat' : 'flutter';
-    if (Platform.environment['FLUTTER_ROOT'] case String root) {
+    if (Platform.environment['FLUTTER_ROOT'] case final String root) {
       flutter = path.join(root, 'bin', flutter);
     }
-    Process process = await Process.start(
+    final Process process = await Process.start(
       flutter,
       ['test', '--no-pub', '--reporter', 'expanded', '--timeout', '15m', 'tool/screenshots/generate.dart'],
       environment: {'RTM_SCREENSHOTS': jsonEncode(arguments)},

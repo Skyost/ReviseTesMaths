@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/utils/database.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 part 'database.g.dart';
 
@@ -147,7 +147,7 @@ class QuestionDao extends DatabaseAccessor<AppDatabase> with _$QuestionDaoMixin 
         ),
     ]);
     batch.insertAll(questionTable, [
-      for (ChapterQuestion question in questions)
+      for (final ChapterQuestion question in questions)
         QuestionTableCompanion.insert(
           chapterId: question.chapterId,
           category: question.category,

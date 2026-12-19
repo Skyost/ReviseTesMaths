@@ -16,10 +16,10 @@ import 'package:revise_tes_maths/widgets/questions/answer.dart';
 /// Displayed when there is no more question to show.
 class EndOfQuestions extends StatelessWidget {
   /// The questions.
-  final List<QuestionContext> questions;
+  final List<QuestionContext<Object?>> questions;
 
   /// The answers.
-  final List<Answer> answers;
+  final List<Answer<Object?>> answers;
 
   /// The callback to call when the done button is pressed.
   final VoidCallback onDone;
@@ -38,8 +38,8 @@ class EndOfQuestions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
-    final errors = answers.length - _correctAnswers;
+    final AppPalette palette = context.palette;
+    final int errors = answers.length - _correctAnswers;
     return AppScaffold(
       header: const FHeader.nested(
         title: Text('Fin des questions'),
@@ -60,7 +60,9 @@ class EndOfQuestions extends StatelessWidget {
               Text(
                 tier.message,
                 textAlign: TextAlign.center,
-                style: palette.original ? context.theme.typography.body.md.copyWith(fontWeight: .w700, color: contrastingInk(tier.color, context.theme.colors.background)) : context.theme.typography.display.xl.copyWith(fontWeight: .w800),
+                style: palette.original
+                    ? context.theme.typography.body.md.copyWith(fontWeight: .w700, color: contrastingInk(tier.color, context.theme.colors.background))
+                    : context.theme.typography.display.xl.copyWith(fontWeight: .w800),
               )
             else
               Transform.rotate(
@@ -85,7 +87,7 @@ class EndOfQuestions extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: kSeparatorSize * 1.5,
           children: [
-            for (bool review in errors > 0 ? [true, false] : [false, true])
+            for (final bool review in errors > 0 ? [true, false] : [false, true])
               if (review)
                 FButton(
                   prefix: const Icon(FLucideIcons.messageCircleWarning),
@@ -133,12 +135,14 @@ class _Score extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String sentence = 'Tu as obtenu $correct sur $total${duration == null ? '' : ' en ${duration!.hms}'}.';
+    final String sentence = 'Tu as obtenu $correct sur $total${duration == null ? '' : ' en ${duration!.hms}'}.';
     if (context.palette.original) {
       return Text(sentence, textAlign: TextAlign.center);
     }
-    final modern = context.palette.modern;
-    TextStyle display = modern ? context.theme.typography.display.xl.copyWith(fontWeight: .w800, height: 1) : TextStyle(fontFamily: kDisplayFontFamily, color: context.theme.colors.foreground, height: 1);
+    final bool modern = context.palette.modern;
+    final TextStyle display = modern
+        ? context.theme.typography.display.xl.copyWith(fontWeight: .w800, height: 1)
+        : TextStyle(fontFamily: kDisplayFontFamily, color: context.theme.colors.foreground, height: 1);
     return Semantics(
       label: sentence,
       excludeSemantics: true,

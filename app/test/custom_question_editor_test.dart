@@ -7,9 +7,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths/model/database.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 /// Checks that a student can write a question and is told what is missing.
 void main() {
@@ -21,9 +21,9 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    AppDatabase app = AppDatabase(executor: NativeDatabase.memory());
-    CustomQuestionDao database = app.customQuestionDao;
-    int deckId = (await tester.runAsync(() => database.createDeck('Puissances')))!;
+    final AppDatabase app = AppDatabase(executor: NativeDatabase.memory());
+    final CustomQuestionDao database = app.customQuestionDao;
+    final int deckId = (await tester.runAsync(() => database.createDeck('Puissances')))!;
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -68,7 +68,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Ouvrir'), findsOneWidget);
 
-    List<CustomQuestion> questions = (await tester.runAsync(() => database.listQuestions(deckId)))!;
+    final List<CustomQuestion> questions = (await tester.runAsync(() => database.listQuestions(deckId)))!;
     expect(questions, hasLength(1));
     expect(questions.single.question, isA<InputQuestion>().having((question) => question.answer, 'answer', '9'));
     await tester.runAsync(app.close);
@@ -80,14 +80,14 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    AppDatabase app = AppDatabase(executor: NativeDatabase.memory());
-    CustomQuestionDao database = app.customQuestionDao;
-    int deckId = (await tester.runAsync(() => database.createDeck('Fractions')))!;
-    String chapterId = CustomDeck.chapterIdOf(deckId);
-    int id = (await tester.runAsync(
+    final AppDatabase app = AppDatabase(executor: NativeDatabase.memory());
+    final CustomQuestionDao database = app.customQuestionDao;
+    final int deckId = (await tester.runAsync(() => database.createDeck('Fractions')))!;
+    final String chapterId = CustomDeck.chapterIdOf(deckId);
+    final int id = (await tester.runAsync(
       () => database.addQuestion(deckId, ChoiceQuestion(chapterId: chapterId, text: 'Moitié de 1 ?', choices: const ['0,5', '2'], answers: const {1})),
     ))!;
-    CustomQuestion question = (await tester.runAsync<CustomQuestion?>(() => database.getQuestion(id)))!;
+    final CustomQuestion question = (await tester.runAsync<CustomQuestion?>(() => database.getQuestion(id)))!;
     await tester.pumpWidget(
       ProviderScope(
         overrides: [appDatabaseProvider.overrideWithValue(app)],
@@ -139,7 +139,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Ouvrir'), findsOneWidget);
 
-    CustomQuestion saved = (await tester.runAsync<CustomQuestion?>(() => database.getQuestion(id)))!;
+    final CustomQuestion saved = (await tester.runAsync<CustomQuestion?>(() => database.getQuestion(id)))!;
     expect(saved.question, isA<AssociationQuestion>().having((question) => question.associations, 'associations', {'1/2': '0,5', '1/4': '0,25'}));
     await tester.runAsync(app.close);
   });

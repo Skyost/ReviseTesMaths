@@ -69,6 +69,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// Large fills stay close to the artwork. Small text uses FColors.primary.
   final Color action;
+
+  /// The text and icon color used on an [action] background.
   final Color onAction;
 
   /// The light palette.
@@ -153,7 +155,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Returns the palette of a [style]. The [gradeColor] is the accent of the modern style.
   factory AppPalette.of(InterfaceStyle style, Brightness brightness, {Color gradeColor = sun}) {
     final dark = brightness == Brightness.dark;
-    final base = dark ? darkPalette : light;
+    final AppPalette base = dark ? darkPalette : light;
     return switch (style) {
       .neoBrutalism => base,
       .modern => base.forGrade(gradeColor),
@@ -166,8 +168,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// Builds the palette of the modern style, accented with [color].
   AppPalette forGrade(Color color) {
-    final lightText = color.computeLuminance() < 0.25;
-    final foreground = lightText ? const Color(0xFFFFFFFF) : ink;
+    final bool lightText = color.computeLuminance() < 0.25;
+    final Color foreground = lightText ? const Color(0xFFFFFFFF) : ink;
     return AppPalette._(
       style: .modern,
       dark: dark,
@@ -191,9 +193,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// The app surfaces, text and semantic actions in Forui's color system.
   FColors get colors {
-    final neutral = dark ? FColors.neutralDark : FColors.neutralLight;
-    final error = dark ? wrong : const Color(0xFFB42A1F);
-    final base = neutral.copyWith(
+    final FColors neutral = dark ? FColors.neutralDark : FColors.neutralLight;
+    final Color error = dark ? wrong : const Color(0xFFB42A1F);
+    final FColors base = neutral.copyWith(
       muted: raised,
       border: line,
       destructive: error,
@@ -214,7 +216,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       );
     }
     if (neoBrutalism) {
-      final foreground = dark ? paper : ink;
+      final Color foreground = dark ? paper : ink;
       return base.copyWith(
         background: dark ? const Color(0xFF16181D) : paper,
         foreground: foreground,
@@ -227,9 +229,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
       );
     }
     final background = dark ? const Color(0xFF101521) : const Color(0xFFF6F8FC);
-    final color = gradeColor!;
-    final tint = Color.lerp(background, color, dark ? 0.16 : 0.11)!;
-    final accent = contrastingInk(color, tint);
+    final Color color = gradeColor!;
+    final Color tint = Color.lerp(background, color, dark ? 0.16 : 0.11)!;
+    final Color accent = contrastingInk(color, tint);
     return base.copyWith(
       background: background,
       foreground: dark ? const Color(0xFFF0F4FF) : const Color(0xFF162039),
@@ -245,8 +247,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// The weight of names and scores.
   FontWeight get strong => original ? FontWeight.w600 : FontWeight.w900;
 
+  /// The outline shared by cards, tiles and badges.
   BorderSide get side => BorderSide(color: line, width: neoBrutalism ? 2 : 1);
 
+  /// The shadow cast by a raised surface, with [offset] in logical pixels.
   List<BoxShadow> shadow([double offset = 3]) => [
     BoxShadow(color: shade, offset: Offset(neoBrutalism ? offset : 0, offset), blurRadius: neoBrutalism ? 0 : offset * 2),
   ];
@@ -254,12 +258,14 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
 /// Shift only as far as necessary for a contrast ratio of at least 4.5:1.
 Color contrastingInk(Color color, Color surface) {
-  final background = surface.computeLuminance() + 0.05;
+  final double background = surface.computeLuminance() + 0.05;
   final target = background < 0.23 ? const Color(0xFFFFFFFF) : const Color(0xFF000000);
   for (int step = 0; step < 20; step++) {
-    final candidate = Color.lerp(color, target, step / 20)!;
-    final luminance = candidate.computeLuminance() + 0.05;
-    if (luminance / background >= 4.5 || background / luminance >= 4.5) return candidate;
+    final Color candidate = Color.lerp(color, target, step / 20)!;
+    final double luminance = candidate.computeLuminance() + 0.05;
+    if (luminance / background >= 4.5 || background / luminance >= 4.5) {
+      return candidate;
+    }
   }
   return target;
 }
@@ -274,7 +280,7 @@ const String kHandwritingFontFamily = 'Caveat';
 const String kTextFontFamily = 'Nunito';
 
 /// The themes of the neo-brutalism style.
-final appThemes = (
+final ({FThemeData dark, FThemeData light}) appThemes = (
   light: buildAppTheme(Brightness.light),
   dark: buildAppTheme(Brightness.dark),
 );
@@ -290,15 +296,15 @@ FThemeData buildAppTheme(
 }) {
   touch ??= !currentPlatform.isDesktop;
   final palette = AppPalette.of(style, brightness, gradeColor: gradeColor);
-  final colors = palette.colors;
-  FTypeface typeface = FTypeface.inherit(
+  final FColors colors = palette.colors;
+  final FTypeface typeface = FTypeface.inherit(
     colors: colors,
     touch: touch,
     fontFamily: palette.neoBrutalism ? kTextFontFamily : FTypeface.defaultFontFamily,
     fontFamilyFallback: [...fontFamilyFallback, if (palette.neoBrutalism) FTypeface.defaultFontFamily],
   );
-  FTypography typography = FTypography(display: typeface, body: typeface);
-  final theme = palette.original ? FThemeData(extensions: [palette], touch: touch, colors: colors, typography: typography) : _customTheme(palette, colors, typography, touch);
+  final FTypography typography = FTypography(display: typeface, body: typeface);
+  final FThemeData theme = palette.original ? FThemeData(extensions: [palette], touch: touch, colors: colors, typography: typography) : _customTheme(palette, colors, typography, touch);
   return theme.copyWith(
     tileGroupStyle: .delta(
       // Subtitles may take several lines.
@@ -311,8 +317,8 @@ FThemeData buildAppTheme(
 
 /// The theme of the styles with their own buttons, headers and surfaces.
 FThemeData _customTheme(AppPalette palette, FColors colors, FTypography typography, bool touch) {
-  FStyle base = FStyle.inherit(colors: colors, typography: typography, touch: touch);
-  FStyle style = FStyle(
+  final FStyle base = FStyle.inherit(colors: colors, typography: typography, touch: touch);
+  final FStyle style = FStyle(
     formFieldStyle: FFormFieldStyle.inherit(colors: colors, typography: typography, touch: touch),
     focusedOutlineStyle: FFocusedOutlineStyle(color: palette.modern ? colors.primary : AppPalette.sun, borderRadius: base.borderRadius.md, width: 3),
     sizes: base.sizes,
@@ -355,8 +361,8 @@ FThemeData _customTheme(AppPalette palette, FColors colors, FTypography typograp
 }
 
 FSwitchStyle _switchStyle(FColors colors, FStyle style, AppPalette palette) {
-  final active = palette.modern ? colors.primary : AppPalette.sun;
-  FLabelStyles labels = FLabelStyles.inherit(style: style);
+  final Color active = palette.modern ? colors.primary : AppPalette.sun;
+  final FLabelStyles labels = FLabelStyles.inherit(style: style);
   return FSwitchStyle(
     focusColor: active,
     // Turned off, the track stays visible on cards in both themes.
@@ -382,8 +388,8 @@ FSwitchStyle _switchStyle(FColors colors, FStyle style, AppPalette palette) {
 
 /// The root header shows the app name in the font of the logo. Nested headers stay in the text font.
 FHeaderStyles _headerStyles(FColors colors, FTypography typography, FStyle style, AppPalette palette, bool touch) {
-  BoxConstraints constraints = BoxConstraints(minHeight: touch ? 62 : 54);
-  FHeaderStyle root = FHeaderStyle(
+  final BoxConstraints constraints = BoxConstraints(minHeight: touch ? 62 : 54);
+  final FHeaderStyle root = FHeaderStyle(
     systemOverlayStyle: colors.systemOverlayStyle,
     titleTextStyle: palette.modern
         ? typography.display.xl.copyWith(fontSize: 22, fontWeight: .w800, letterSpacing: -0.9)
@@ -424,8 +430,8 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
     bool outlined = true,
   }) {
     // A selected button is filled with the accent, so that it stands out without relying on a subtle tint.
-    final selectedFill = selected ?? (palette.modern ? palette.action : AppPalette.sun);
-    final selectedText = palette.modern ? palette.onAction : AppPalette.ink;
+    final Color selectedFill = selected ?? (palette.modern ? palette.action : AppPalette.sun);
+    final Color selectedText = palette.modern ? palette.onAction : AppPalette.ink;
     FVariants<FTappableVariantConstraint, FTappableVariant, Decoration, DecorationDelta> decoration(BorderRadiusGeometry radius) => .from(
       ShapeDecoration(
         shape: RoundedRectangleBorder(side: outlined ? palette.side : BorderSide.none, borderRadius: radius),
@@ -451,7 +457,7 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
       required EdgeInsetsGeometry iconPadding,
     }) {
       // On the muted fill of disabled buttons, the foreground of the yellow button would be unreadable in the dark theme.
-      Color disabled = colors.mutedForeground.withValues(alpha: 0.7);
+      final Color disabled = colors.mutedForeground.withValues(alpha: 0.7);
       return FButtonStyle(
         decoration: decoration(radius),
         focusedOutlineStyle: style.focusedOutlineStyle,
@@ -496,8 +502,8 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
       );
     }
 
-    BorderRadiusGeometry radius = BorderRadius.circular(kRadius);
-    FButtonStyle md = size(
+    final BorderRadiusGeometry radius = BorderRadius.circular(kRadius);
+    final FButtonStyle md = size(
       radius: radius,
       textStyle: touch ? typography.body.md : typography.body.sm,
       minHeight: touch ? 50 : 42,
@@ -539,8 +545,12 @@ FButtonStyles _buttonStyles(FColors colors, FTypography typography, FStyle style
     );
   }
 
-  FButtonSizeStyles primary = variant(color: palette.action, foreground: palette.onAction, selected: palette.modern ? Color.lerp(palette.action, palette.onAction, 0.2) : const Color(0xFFFFC61A));
-  FButtonSizeStyles outline = variant(color: colors.card, foreground: colors.foreground);
+  final FButtonSizeStyles primary = variant(
+    color: palette.action,
+    foreground: palette.onAction,
+    selected: palette.modern ? Color.lerp(palette.action, palette.onAction, 0.2) : const Color(0xFFFFC61A),
+  );
+  final FButtonSizeStyles outline = variant(color: colors.card, foreground: colors.foreground);
   return FButtonStyles(
     FVariants(
       primary,

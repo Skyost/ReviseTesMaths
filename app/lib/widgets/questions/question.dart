@@ -2,18 +2,19 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/association.dart';
 import 'package:revise_tes_maths/widgets/questions/choice.dart';
-import 'package:revise_tes_maths/widgets/questions/math_answer.dart';
 import 'package:revise_tes_maths/widgets/questions/fields.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
+import 'package:revise_tes_maths/widgets/questions/math_answer.dart';
 import 'package:revise_tes_maths/widgets/questions/order.dart';
 import 'package:revise_tes_maths/widgets/questions/string.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 import 'package:revise_tes_maths/widgets/questions/yes_no.dart';
+import 'package:revise_tes_maths_questions/expression.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 /// The question widget.
 class QuestionWidget<T> extends StatelessWidget {
@@ -40,7 +41,7 @@ class QuestionWidget<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget question = _buildQuestion();
+    final Widget question = _buildQuestion();
     if (questionContext case ChapterQuestionContext(question: ChapterQuestion(figure: final figure?))) {
       return Column(
         mainAxisSize: MainAxisSize.min,
@@ -68,7 +69,7 @@ class QuestionWidget<T> extends StatelessWidget {
       answer: answer as Answer<Map<int, int>>,
       displayFeedback: displayFeedback,
     ),
-    TypedAnswerContext(isNumeric: true, :final decimalOnly, :final expectedAnswer) => MathAnswerWidget(
+    TypedAnswerContext(isNumeric: true, :final bool decimalOnly, :final String expectedAnswer) => MathAnswerWidget(
       questionContext: questionContext as TypedAnswerContext,
       layout: decimalOnly ? .decimal : .number,
       expectedAnswer: expectedAnswer,
@@ -89,7 +90,7 @@ class QuestionWidget<T> extends StatelessWidget {
       answer: answer as Answer<bool?>,
       displayFeedback: displayFeedback,
     ),
-    ExpressionQuestionContext(:final variables, :final expected) => MathAnswerWidget(
+    ExpressionQuestionContext(:final List<String> variables, :final Expression expected) => MathAnswerWidget(
       questionContext: questionContext as ExpressionQuestionContext,
       variables: variables,
       expectedAnswer: '\$${expected.toTex()}\$',
@@ -117,7 +118,7 @@ class QuestionWidget<T> extends StatelessWidget {
 /// The answer description widget.
 class AnswerDescriptionWidget extends StatelessWidget {
   /// The user answer.
-  final Answer answer;
+  final Answer<Object?> answer;
 
   /// Creates a new answer description widget.
   const AnswerDescriptionWidget({

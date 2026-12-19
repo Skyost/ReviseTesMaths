@@ -21,6 +21,7 @@ class AppIllustration extends StatelessWidget {
   /// The ink used for the dots in the original and neo-brutalism styles.
   final Color halftoneColor;
 
+  /// Displays [asset] over the background of the selected style.
   const AppIllustration({
     super.key,
     required this.asset,
@@ -31,11 +32,11 @@ class AppIllustration extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final backgroundSize = math.min(width, backgroundMaxWidth);
-    final imageSize = math.min(width, imageMaxWidth);
-    final palette = context.palette;
-    final gradeColor = palette.gradeColor;
+    final double width = MediaQuery.sizeOf(context).width;
+    final double backgroundSize = math.min(width, backgroundMaxWidth);
+    final double imageSize = math.min(width, imageMaxWidth);
+    final AppPalette palette = context.palette;
+    final Color? gradeColor = palette.gradeColor;
     return Stack(
       alignment: Alignment.center,
       children: [

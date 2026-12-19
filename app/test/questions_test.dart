@@ -12,7 +12,6 @@ import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/pages/categories.dart';
 import 'package:revise_tes_maths/pages/questions/answers_review.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
@@ -26,6 +25,7 @@ import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:val_latex_flutter/val_latex_flutter.dart';
 
 Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => ProviderScope(
@@ -41,7 +41,7 @@ Widget _app(Widget child, {Map<String, WidgetBuilder> routes = const {}}) => Pro
 
 /// Each formula paints all its glyphs in one render object.
 Iterable<RenderMath> _formulas(WidgetTester tester, {Finder? within}) {
-  final formulas = find.byElementPredicate((element) => element is RenderObjectElement && element.renderObject is RenderMath);
+  final Finder formulas = find.byElementPredicate((element) => element is RenderObjectElement && element.renderObject is RenderMath);
   return tester.renderObjectList<RenderMath>(within == null ? formulas : find.descendant(of: within, matching: formulas));
 }
 
@@ -51,7 +51,7 @@ void main() {
       ..devicePixelRatio = 1
       ..physicalSize = const Size(320, 568);
     addTearDown(tester.view.reset);
-    final question = ChapterQuestionContext(
+    final ChapterQuestionContext<Object?> question = ChapterQuestionContext(
       const FieldsQuestion(
         chapterId: 'maths',
         text: 'Compléter le tableau.',
@@ -62,7 +62,7 @@ void main() {
         ],
       ),
     );
-    Answer? submitted;
+    Answer<Object?>? submitted;
     await tester.pumpWidget(_app(QuestionDisplay(questions: [question], answers: const [], onAnswerSubmitted: (answer) => submitted = answer)));
     await tester.pumpAndSettle();
     for (int i = 1; i <= 5; i++) {
@@ -72,7 +72,7 @@ void main() {
       }
       await tester.tap(find.bySemanticsLabel('$i').last);
       await tester.pump();
-      final active = find.byWidgetPredicate((widget) => widget is MathField && widget.focused);
+      final Finder active = find.byWidgetPredicate((widget) => widget is MathField && widget.focused);
       expect(tester.widget<MathField>(active).controller.text, '$i');
       expect(tester.getTopLeft(active).dx, greaterThanOrEqualTo(0));
       expect(tester.getTopRight(active).dx, lessThanOrEqualTo(320));
@@ -110,12 +110,12 @@ void main() {
         ..devicePixelRatio = 1
         ..physicalSize = const Size(360, 740);
       addTearDown(tester.view.reset);
-      final questions = GradeBundle.fromJson(jsonDecode(bundle.readAsStringSync())).questions;
-      for (final question in questions.where((q) => q.text.contains('\n|') || (q is FieldsQuestion && q.isTable))) {
+      final List<ChapterQuestion> questions = GradeBundle.fromJson(jsonDecode(bundle.readAsStringSync()) as Map<String, dynamic>).questions;
+      for (final ChapterQuestion question in questions.where((q) => q.text.contains('\n|') || (q is FieldsQuestion && q.isTable))) {
         await tester.pumpWidget(_app(QuestionDisplay(key: ObjectKey(question), questions: [ChapterQuestionContext(question)], answers: const [])));
         await tester.pump();
         expect(tester.takeException(), isNull, reason: question.text);
-        for (final formula in _formulas(tester, within: find.byType(Table))) {
+        for (final RenderMath formula in _formulas(tester, within: find.byType(Table))) {
           expect(formula.mathLayout.lineCount, 1, reason: question.text);
         }
       }
@@ -125,9 +125,9 @@ void main() {
   // Use a real diagram compiled with the question bank when running integration tests.
   final file = File('../website/public/api/v1/troisieme/bundle.json');
   testWidgets('Zooming in on a graph preserves the current answer', (tester) async {
-    final grade = GradeBundle.fromJson(jsonDecode(file.readAsStringSync()));
-    final graph = grade.questions.whereType<InputQuestion>().firstWhere((q) => q.chapterId == 'fonctions' && q.figure != null);
-    final question = ChapterQuestionContext(graph);
+    final grade = GradeBundle.fromJson(jsonDecode(file.readAsStringSync()) as Map<String, dynamic>);
+    final InputQuestion graph = grade.questions.whereType<InputQuestion>().firstWhere((q) => q.chapterId == 'fonctions' && q.figure != null);
+    final ChapterQuestionContext<Object?> question = ChapterQuestionContext(graph);
     await tester.pumpWidget(_app(QuestionDisplay(questions: [question], answers: const [])));
     await tester.pumpAndSettle();
     await tester.sendKeyEvent(LogicalKeyboardKey.digit3, character: '3');
@@ -145,8 +145,8 @@ void main() {
     final controller = MathFieldController();
     addTearDown(controller.dispose);
     await tester.pumpWidget(_app(Center(child: MathKeyboard(controller: controller))));
-    final key = find.byWidgetPredicate((widget) => widget is FButton && widget.semanticsLabel == 'Fraction');
-    final formula = find.descendant(of: key, matching: find.byType(Math));
+    final Finder key = find.byWidgetPredicate((widget) => widget is FButton && widget.semanticsLabel == 'Fraction');
+    final Finder formula = find.descendant(of: key, matching: find.byType(Math));
     expect(tester.getTopLeft(formula).dy - tester.getTopLeft(key).dy, greaterThanOrEqualTo(5));
     expect(tester.getBottomLeft(key).dy - tester.getBottomLeft(formula).dy, greaterThanOrEqualTo(5));
     await tester.tap(key);
@@ -158,13 +158,13 @@ void main() {
     for (final (text, glyph) in [(r'Réduire $4x^2-6x+7-8x^2+x$.', 'x'), (r'On a $AB=8$ cm. Donner $\|\overrightarrow{BA}\|$ en cm.', 'A')]) {
       await tester.pumpWidget(_app(Center(child: QuestionTextWidget.prompt(text))));
       await tester.pumpAndSettle();
-      final baselines = [
+      final List<double> baselines = [
         for (final formula in _formulas(tester))
           for (final item in formula.mathLayout.items.whereType<GlyphItem>())
             if (item.info.span?.textOf(formula.result!.source.text) == glyph) formula.localToGlobal(Offset(0, (formula.mathLayout.height + item.y) * formula.fontSize)).dy,
       ];
       expect(baselines, hasLength(greaterThanOrEqualTo(2)));
-      for (final baseline in baselines.skip(1)) {
+      for (final double baseline in baselines.skip(1)) {
         expect(baseline, closeTo(baselines.first, 1), reason: text);
       }
     }
@@ -175,13 +175,13 @@ void main() {
     double gap(GlyphItem left, GlyphItem right) => right.x - left.x - left.advance;
     for (final operator in ['+', '=']) {
       await tester.pumpWidget(_app(Center(child: QuestionTextWidget(text: '\$2${operator}3\$'))));
-      final glyphs = _formulas(tester).single.mathLayout.items.whereType<GlyphItem>().toList();
-      final before = gap(glyphs[0], glyphs[1]);
+      final List<GlyphItem> glyphs = _formulas(tester).single.mathLayout.items.whereType<GlyphItem>().toList();
+      final double before = gap(glyphs[0], glyphs[1]);
       expect(before, greaterThan(0.1));
       expect(gap(glyphs[1], glyphs[2]), closeTo(before, 0.01), reason: operator);
     }
     await tester.pumpWidget(_app(const Center(child: QuestionTextWidget(text: r'$x=-3$'))));
-    final glyphs = _formulas(tester).single.mathLayout.items.whereType<GlyphItem>().toList();
+    final List<GlyphItem> glyphs = _formulas(tester).single.mathLayout.items.whereType<GlyphItem>().toList();
     expect(gap(glyphs[2], glyphs[3]), closeTo(0, 0.01));
   });
 
@@ -194,10 +194,10 @@ void main() {
         ),
       ),
     );
-    final formula = _formulas(tester).single;
+    final RenderMath formula = _formulas(tester).single;
     expect(formula.mathLayout.lineCount, greaterThan(1));
     expect(formula.mathLayout.width * formula.fontSize, lessThanOrEqualTo(180));
-    final glyphs = formula.mathLayout.items.whereType<GlyphItem>().toList();
+    final List<GlyphItem> glyphs = formula.mathLayout.items.whereType<GlyphItem>().toList();
     expect(glyphs[glyphs.length - 2].y, glyphs.last.y);
   });
 
@@ -207,15 +207,15 @@ void main() {
     await tester.pumpWidget(_app(Center(child: MathField(controller: controller, focused: true))));
     controller.move(-1);
     await tester.pump();
-    final items = _formulas(tester).single.mathLayout.items;
-    final digits = items.whereType<GlyphItem>().toList();
-    final caret = items.whereType<RectItem>().single;
+    final List<DisplayItem> items = _formulas(tester).single.mathLayout.items;
+    final List<GlyphItem> digits = items.whereType<GlyphItem>().toList();
+    final RectItem caret = items.whereType<RectItem>().single;
     expect(caret.x, greaterThan(digits.first.x));
     expect(caret.x, lessThan(digits.last.x));
     controller.move(1);
     controller.insertFraction();
     await tester.pump();
-    final fraction = _formulas(tester).single;
+    final RenderMath fraction = _formulas(tester).single;
     expect(fraction.result!.errors, isEmpty);
     expect(fraction.mathLayout.items.whereType<RectItem>().where((item) => item.color == caret.color && item.height > item.width), hasLength(1));
   });
@@ -231,9 +231,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final clip = tester.getRect(find.descendant(of: find.byType(QuestionTextWidget), matching: find.byType(ClipRRect)).first);
-      for (final math in tester.widgetList(find.byType(Math))) {
-        final formula = tester.getRect(find.byWidget(math));
+      final Rect clip = tester.getRect(find.descendant(of: find.byType(QuestionTextWidget), matching: find.byType(ClipRRect)).first);
+      for (final Widget math in tester.widgetList(find.byType(Math))) {
+        final Rect formula = tester.getRect(find.byWidget(math));
         expect(formula.top, greaterThanOrEqualTo(clip.top), reason: 'scale $scale');
         expect(formula.bottom, lessThanOrEqualTo(clip.bottom), reason: 'scale $scale');
       }
@@ -250,7 +250,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final text = tester.getRect(find.textContaining('Calculer', findRichText: true).first);
+    final Rect text = tester.getRect(find.textContaining('Calculer', findRichText: true).first);
     expect(text.center.dx, closeTo(tester.getCenter(find.byType(MathField)).dx, 1));
     expect(text.width, lessThan(400));
   });
@@ -268,7 +268,7 @@ void main() {
     );
     // A separate text span can wrap to the next line, even with a word joiner.
     // Check that the marks are actually rendered with the adjacent numbers.
-    final punctuation = [
+    final List<String> punctuation = [
       for (final formula in _formulas(tester))
         for (final item in formula.mathLayout.items.whereType<TextItem>()) item.text.trim(),
     ];
@@ -286,7 +286,7 @@ void main() {
   });
 
   testWidgets('A screen reader announces each choice once, with its formula and its state', (tester) async {
-    final semantics = tester.ensureSemantics();
+    final SemanticsHandle semantics = tester.ensureSemantics();
     for (final answers in [
       {1},
       {1, 2},
@@ -305,7 +305,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       // Merged nodes are sent to the screen reader with their parent.
-      final controls = [
+      final List<(String, CheckedState)> controls = [
         for (final node in find.semantics.byPredicate((node) => !node.isMergedIntoParent).evaluate())
           if (node.getSemanticsData() case final data when data.hasAction(SemanticsAction.tap)) (data.label, data.flagsCollection.isChecked),
       ];
@@ -346,7 +346,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final option = find.text(label, findRichText: true);
+      final Finder option = find.text(label, findRichText: true);
       expect(option, findsOneWidget);
       expect(tester.getSize(option).height, greaterThan(30));
       expect(tester.getTopRight(option).dx, lessThanOrEqualTo(340));
@@ -366,13 +366,13 @@ void main() {
         associations: {'Trois côtés égaux': 'Équilatéral', 'Un angle droit': 'Rectangle'},
       ),
     ) as AssociationQuestionContext;
-    Answer? submitted;
+    Answer<Object?>? submitted;
     await tester.pumpWidget(
       _app(QuestionDisplay(questions: [question], answers: const [], onAnswerSubmitted: (answer) => submitted = answer)),
     );
     await tester.pumpAndSettle();
     Future<void> togglePair(int index) async {
-      final label = question.parsedAnswers[question.targetAssociations[index]!];
+      final String label = question.parsedAnswers[question.targetAssociations[index]!];
       await tester.tap(find.descendant(of: find.byType(FButton), matching: find.text(label, findRichText: true)).first);
       await tester.pumpAndSettle();
     }
@@ -387,7 +387,7 @@ void main() {
     await togglePair(0);
     await tester.tap(find.text('Terminer'));
     await tester.pumpAndSettle();
-    expect(question.verify(submitted!.object), isTrue);
+    expect(question.verify(submitted!.object as Map<int, int>), isTrue);
   });
 
   testWidgets('A single choice replaces the previous selection and a gap is filled in the prompt', (tester) async {
@@ -402,7 +402,7 @@ void main() {
           explanation: 'Il possède quatre angles droits.',
         ),
       ) as ChoiceQuestionContext;
-      Answer? submitted;
+      Answer<Object?>? submitted;
       await tester.pumpWidget(
         _app(
           QuestionDisplay(
@@ -427,7 +427,7 @@ void main() {
       expect(find.textContaining('angles droits', findRichText: true), findsNothing);
       await tester.tap(find.text('Terminer'));
       await tester.pumpAndSettle();
-      expect(question.verify(submitted!.object), isTrue);
+      expect(question.verify(submitted!.object as Set<int>), isTrue);
       await tester.pumpWidget(_app(AnswersReview(questions: [question], answers: [submitted!.copyWith(isCorrect: true)])));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Question 1'));
@@ -437,16 +437,16 @@ void main() {
   });
 
   testWidgets('A multiple choice accepts any non-empty selection, including an incorrect one', (tester) async {
-    final question = ChapterQuestionContext(
+    final ChapterQuestionContext<Object?> question = ChapterQuestionContext(
       const ChoiceQuestion(chapterId: 'maths', text: 'Nombres pairs ?', choices: ['deux', 'trois', 'quatre'], answers: {1, 3}),
     );
-    Answer? submitted;
+    Answer<Object?>? submitted;
     await tester.pumpWidget(_app(QuestionDisplay(questions: [question, question], answers: const [], onAnswerSubmitted: (answer) => submitted = answer)));
     await tester.pumpAndSettle();
-    final choices = find.byType(FTile);
-    final hint = find.text('Plusieurs réponses attendues');
+    final Finder choices = find.byType(FTile);
+    final Finder hint = find.text('Plusieurs réponses attendues');
     expect(tester.getTopLeft(hint).dy, greaterThanOrEqualTo(tester.getBottomLeft(choices.last).dy));
-    final option = find.text('trois', findRichText: true);
+    final Finder option = find.text('trois', findRichText: true);
     await tester.tap(option);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Suivant'));
@@ -511,7 +511,7 @@ void main() {
       const InputQuestion(chapterId: 'chains', text: r'$(2 + 3) \times 4$', answer: '20', decimalOnly: true),
     ) as InputQuestionContext;
     expect(question.parsedText, r'$(2 + 3) \times 4$');
-    Answer? submitted;
+    Answer<Object?>? submitted;
     await tester.pumpWidget(
       _app(
         QuestionDisplay(
@@ -530,7 +530,7 @@ void main() {
     await tester.tap(find.text('Terminer'));
     await tester.pumpAndSettle();
     expect(submitted?.object, '20');
-    expect(question.verify(submitted!.object), isTrue);
+    expect(question.verify(submitted!.object as String), isTrue);
     expect(question.verify('14'), isFalse);
   });
 
@@ -538,7 +538,7 @@ void main() {
     final question = ChapterQuestionContext<bool>(
       const YesNoQuestion(chapterId: 'sums', text: r'$1 + 1 = 2$', answer: 'true'),
     );
-    Answer? submitted;
+    Answer<Object?>? submitted;
     await tester.pumpWidget(
       _app(
         QuestionDisplay(
@@ -555,7 +555,7 @@ void main() {
     await tester.tap(find.text('Terminer'));
     await tester.pumpAndSettle();
     expect(submitted?.object, isTrue);
-    final answer = submitted!.copyWith(isCorrect: question.verify(submitted!.object));
+    final Answer<Object?> answer = submitted!.copyWith(isCorrect: question.verify(submitted!.object as bool));
     await tester.pumpWidget(_app(AnswersReview(questions: [question], answers: [answer])));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Question 1'));
@@ -579,9 +579,9 @@ void main() {
     );
     await tester.tap(find.text('Configurer'));
     await tester.pumpAndSettle();
-    final slider = find.byType(FSlider);
-    final semantics = tester.ensureSemantics();
-    final values = [
+    final Finder slider = find.byType(FSlider);
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    final List<String> values = [
       for (final node in find.semantics.descendant(of: find.semantics.byPredicate((_) => true), matching: find.semantics.byFlag(SemanticsFlag.isSlider)).evaluate()) node.value,
     ];
     expect(values, ['10']);

@@ -21,7 +21,7 @@ import 'package:revise_tes_maths/widgets/score_badge.dart';
 /// Checks the home page layout and the initial navigation.
 void main() {
   const grade = Grade(id: 'premiere-stmg', name: 'Première STMG', short: '1ère STMG', chapters: ['/premiere-stmg/second', '/premiere-stmg/troisieme']);
-  final chapters = [
+  final List<Chapter> chapters = [
     for (final degree in ['second', 'troisième'])
       Chapter(
         gradeId: grade.id,
@@ -73,7 +73,7 @@ void main() {
       tester.view.physicalSize = Size(width, 1400);
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       await tester.pumpAndSettle();
-      final text = tester.renderObject<RenderParagraph>(find.descendant(of: find.text(label), matching: find.byType(RichText)));
+      final RenderParagraph text = tester.renderObject<RenderParagraph>(find.descendant(of: find.text(label), matching: find.byType(RichText)));
       expect(text.maxLines, 1);
       expect(text.didExceedMaxLines, isFalse);
       expect(find.bySemanticsLabel(fullLabel), findsOneWidget);
@@ -81,9 +81,9 @@ void main() {
   });
 
   testWidgets('A screen reader finds the grade link apart from the card', (tester) async {
-    final semantics = tester.ensureSemantics();
+    final SemanticsHandle semantics = tester.ensureSemantics();
     await showGrade(tester, 380);
-    final node = tester.getSemantics(find.text('Pas la bonne classe ?'));
+    final SemanticsNode node = tester.getSemantics(find.text('Pas la bonne classe ?'));
     expect(node.label, 'Pas la bonne classe ?');
     expect(node.flagsCollection.isButton, isTrue);
     semantics.dispose();
@@ -92,16 +92,16 @@ void main() {
   testWidgets('The title and both polynomial chapters remain readable with scores on a narrow phone', (tester) async {
     await showGrade(tester, 340);
     // The title shares its row with the two score badges.
-    final title = find.byType(AppTitle);
+    final Finder title = find.byType(AppTitle);
     expect(find.bySemanticsLabel('Révise tes maths !'), findsOneWidget);
     expect(tester.getTopRight(title).dx, lessThan(tester.getTopLeft(find.byType(ScoreBadgeWidget).first).dx));
     for (final part in ['Révise tes', 'maths', '!']) {
-      final text = tester.renderObject<RenderParagraph>(find.descendant(of: title, matching: find.text(part)));
+      final RenderParagraph text = tester.renderObject<RenderParagraph>(find.descendant(of: title, matching: find.text(part)));
       expect(text.didExceedMaxLines, isFalse);
     }
     for (final chapter in chapters) {
       // Finding the Text widget alone would also match an ellipsized title.
-      final title = tester.renderObject<RenderParagraph>(find.text(chapter.name));
+      final RenderParagraph title = tester.renderObject<RenderParagraph>(find.text(chapter.name));
       expect(title.didExceedMaxLines, isFalse, reason: chapter.name);
     }
   });
@@ -142,7 +142,7 @@ void main() {
           ),
         ),
       );
-      final light = tester.widget<LightBulb>(find.byType(LightBulb)).light!;
+      final Animation<double> light = tester.widget<LightBulb>(find.byType(LightBulb)).light!;
       expect(light.value, reducedMotion ? 1 : 0);
       await tester.pump(const Duration(seconds: 1));
       expect(light.value, 1);
@@ -156,7 +156,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            currentGradeProvider.overrideWithBuild((_, _) async => null),
+            currentGradeProvider.overrideWithBuild((_, _) => null),
             showIntroSettingsEntryProvider.overrideWithBuild((_, _) async {
               await Future<void>.delayed(const Duration(milliseconds: 300));
               return firstLaunch;

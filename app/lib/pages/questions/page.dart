@@ -20,7 +20,7 @@ class QuestionsPage extends ConsumerStatefulWidget {
   static const String routeName = '/questions';
 
   /// The questions to display.
-  final List<QuestionContext> questions;
+  final List<QuestionContext<Object?>> questions;
 
   /// Whether to enable the countdown.
   final bool enableCounter;
@@ -43,7 +43,7 @@ class QuestionsPage extends ConsumerStatefulWidget {
   /// Opens a series of [questions].
   static Future<void> push(
     BuildContext context, {
-    required List<QuestionContext> questions,
+    required List<QuestionContext<Object?>> questions,
     bool enableCounter = false,
     bool preview = false,
     String? returnRouteName,
@@ -96,7 +96,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
 
   /// Builds the child widget.
   Widget buildChild() {
-    List<Answer> answers = answersController.answers;
+    final List<Answer<Object?>> answers = answersController.answers;
     if (answersController.isFinished) {
       return EndOfQuestions(
         key: const ValueKey('question-end'),
@@ -126,7 +126,7 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
 
   /// Confirms both the close button and system back during a series.
   Future<void> onCancel() async {
-    final confirmed = await showAppDialog<bool>(
+    final bool? confirmed = await showAppDialog<bool>(
       context: context,
       title: const Text('Série en cours'),
       body: const Text('Veux-tu arrêter maintenant ?'),
@@ -156,17 +156,17 @@ class _QuestionsPageState extends ConsumerState<QuestionsPage> {
     if (widget.preview) {
       return;
     }
-    List<Answer> answers = answersController.answers;
-    int correctAnswers = answers.correctAnswers;
+    final List<Answer<Object?>> answers = answersController.answers;
+    final int correctAnswers = answers.correctAnswers;
     // A daily revision counts as one series, but each chapter keeps its own result.
-    Map<String, List<Answer>> byChapter = {};
+    final Map<String, List<Answer<Object?>>> byChapter = {};
     for (final (index, question) in widget.questions.indexed) {
       if (question is ChapterQuestionContext) {
         byChapter.putIfAbsent(question.question.chapterId, () => []).add(answers[index]);
       }
     }
-    Map<Chapter, ScoreTier> results = {
-      for (Chapter chapter in ref.read(chapterListProvider).value ?? const <Chapter>[])
+    final Map<Chapter, ScoreTier> results = {
+      for (final Chapter chapter in ref.read(chapterListProvider).value ?? const <Chapter>[])
         if (byChapter[chapter.id] case final result?) chapter: ScoreTier.of(result.correctAnswers, result.length),
     };
     await Future.wait([

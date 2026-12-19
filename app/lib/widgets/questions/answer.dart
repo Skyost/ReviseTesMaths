@@ -16,7 +16,7 @@ class Answer<T> extends Equatable {
   });
 
   /// Creates an empty answer instance.
-  static Answer empty(QuestionContext context) => switch (context) {
+  static Answer<Object?> empty(QuestionContext<Object?> context) => switch (context) {
     ChoiceQuestionContext() => const Answer<Set<int>>(object: {}),
     AssociationQuestionContext() => const Answer<Map<int, int>>(object: {}),
     YesNoQuestionContext() => const Answer<bool?>(object: null),
@@ -39,7 +39,7 @@ class Answer<T> extends Equatable {
 }
 
 /// Allows to get the correct answers count.
-extension CorrectAnswers on List<Answer> {
+extension CorrectAnswers on List<Answer<Object?>> {
   /// Returns the correct answers count.
   int get correctAnswers => where((answer) => answer.isCorrect).length;
 }

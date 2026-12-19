@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 /// The choices of a question being written, with whether each one is correct.
 class ChoiceDraft extends AnswerDraft {
@@ -47,7 +47,7 @@ class ChoiceDraft extends AnswerDraft {
 
   @override
   String? validate() {
-    List<({String text, bool correct})> filled = _filled;
+    final List<({String text, bool correct})> filled = _filled;
     if (filled.length < 2) {
       return 'Écris au moins deux propositions.';
     }
@@ -62,7 +62,7 @@ class ChoiceDraft extends AnswerDraft {
 
   @override
   ChapterQuestion toQuestion({required String chapterId, required String text, String? explanation}) {
-    List<({String text, bool correct})> filled = _filled;
+    final List<({String text, bool correct})> filled = _filled;
     return ChoiceQuestion(
       chapterId: chapterId,
       text: text,
@@ -91,7 +91,7 @@ class _ChoiceFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<({TextEditingController controller, bool correct})> choices = draft.choices;
+    final List<({TextEditingController controller, bool correct})> choices = draft.choices;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

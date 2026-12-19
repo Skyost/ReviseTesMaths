@@ -7,7 +7,6 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
 import 'package:revise_tes_maths/pages/custom_questions/question_type.dart';
 import 'package:revise_tes_maths/pages/questions/page.dart';
@@ -15,6 +14,7 @@ import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 /// Allows the student to write or edit a question.
 class CustomQuestionEditorPage extends ConsumerStatefulWidget {
@@ -58,7 +58,7 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
 
   /// The answer of each type. Switching types keeps what was written.
   late final Map<CustomQuestionType, AnswerDraft> drafts = {
-    for (CustomQuestionType type in CustomQuestionType.values) type: type.createDraft(widget.question?.question)..addListener(onChanged),
+    for (final CustomQuestionType type in CustomQuestionType.values) type: type.createDraft(widget.question?.question)..addListener(onChanged),
   };
 
   /// The last validation error.
@@ -80,7 +80,7 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
   void dispose() {
     text.dispose();
     explanation.dispose();
-    for (AnswerDraft draft in drafts.values) {
+    for (final AnswerDraft draft in drafts.values) {
       draft.dispose();
     }
     super.dispose();
@@ -93,7 +93,7 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
       if (didPop) {
         return;
       }
-      bool discard = await showConfirmationDialog(
+      final bool discard = await showConfirmationDialog(
         context: context,
         title: const Text('Modifications non enregistrées'),
         body: const Text('Veux-tu quitter sans enregistrer cette question ?'),
@@ -127,7 +127,7 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
         FTileGroup(
           label: const Text('Type de question'),
           children: [
-            for (CustomQuestionType value in CustomQuestionType.values)
+            for (final CustomQuestionType value in CustomQuestionType.values)
               FTile(
                 prefix: FRadio(
                   value: type == value,
@@ -221,14 +221,14 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
 
   /// Validates the question and shows what is missing, if anything.
   ChapterQuestion? validate() {
-    String? error = text.text.trim().isEmpty ? (type == CustomQuestionType.yesNo ? 'Écris l\'affirmation à juger.' : 'Écris l\'énoncé de la question.') : drafts[type]!.validate();
+    final String? error = text.text.trim().isEmpty ? (type == CustomQuestionType.yesNo ? 'Écris l\'affirmation à juger.' : 'Écris l\'énoncé de la question.') : drafts[type]!.validate();
     setState(() => this.error = error);
     return error == null ? _toQuestion() : null;
   }
 
   /// Opens the question as in a real series, without saving it.
   void tryQuestion() {
-    ChapterQuestion? question = validate();
+    final ChapterQuestion? question = validate();
     if (question == null) {
       return;
     }
@@ -242,12 +242,12 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
 
   /// Saves the question and goes back to the deck.
   Future<void> save() async {
-    ChapterQuestion? question = validate();
+    final ChapterQuestion? question = validate();
     if (question == null) {
       return;
     }
     setState(() => isLoading = true);
-    CustomQuestionDao database = ref.read(customQuestionDaoProvider);
+    final CustomQuestionDao database = ref.read(customQuestionDaoProvider);
     if (widget.question == null) {
       await database.addQuestion(widget.deckId, question);
     } else {
@@ -260,7 +260,7 @@ class _CustomQuestionEditorPageState extends ConsumerState<CustomQuestionEditorP
 
   /// Deletes the question after confirmation.
   Future<void> delete() async {
-    bool confirmed = await showConfirmationDialog(
+    final bool confirmed = await showConfirmationDialog(
       context: context,
       title: const Text('Supprimer la question ?'),
       body: const Text('Elle sera définitivement retirée de la série.'),

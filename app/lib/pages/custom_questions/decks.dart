@@ -43,7 +43,7 @@ class CustomDecksPage extends ConsumerWidget {
           FTileGroup(
             label: const Text('Mes séries'),
             children: [
-              for (CustomDeck deck in decks)
+              for (final CustomDeck deck in decks)
                 NavigationTile(
                   prefix: const Icon(FLucideIcons.folder),
                   title: Text(deck.name, softWrap: true, maxLines: 3),
@@ -63,7 +63,7 @@ class CustomDecksPage extends ConsumerWidget {
 
   /// Asks for a name, creates the deck and opens it.
   Future<void> createDeck(BuildContext context, WidgetRef ref) async {
-    String? name = await showTextInputDialog(
+    final String? name = await showTextInputDialog(
       context: context,
       title: const Text('Nouvelle série'),
       label: 'Nom de la série',
@@ -73,7 +73,7 @@ class CustomDecksPage extends ConsumerWidget {
     if (name == null) {
       return;
     }
-    int id = await ref.read(customQuestionDaoProvider).createDeck(name);
+    final int id = await ref.read(customQuestionDaoProvider).createDeck(name);
     if (context.mounted) {
       CustomDeckPage.push(context, id);
     }

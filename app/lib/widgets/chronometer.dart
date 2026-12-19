@@ -6,11 +6,11 @@ import 'package:revise_tes_maths/utils/utils.dart';
 /// Measures the time spent on a series from its creation, to the second, until [stop] is called.
 class Chronometer extends ValueNotifier<Duration> {
   /// Counts the elapsed seconds. [Timer.tick] also counts the periods missed while the app was busy.
-  late final Timer _timer = Timer.periodic(const Duration(seconds: 1), (timer) => value = Duration(seconds: timer.tick));
+  late final Timer _timer;
 
   /// Creates and starts a new chronometer.
   Chronometer() : super(Duration.zero) {
-    _timer;
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) => value = Duration(seconds: timer.tick));
   }
 
   /// Stops the chronometer, keeping its last value.

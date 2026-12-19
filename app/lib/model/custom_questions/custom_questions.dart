@@ -1,20 +1,21 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:revise_tes_maths/model/custom_questions/database.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 
 /// Watches the decks written by the student.
-final customDeckListProvider = StreamProvider.autoDispose<List<CustomDeck>>(
+final StreamProvider<List<CustomDeck>> customDeckListProvider = StreamProvider.autoDispose<List<CustomDeck>>(
   (ref) => ref.watch(customQuestionDaoProvider).watchDecks(),
 );
 
 /// Watches a single deck, which becomes `null` once deleted.
-final customDeckProvider = StreamProvider.autoDispose.family<CustomDeck?, int>(
+final StreamProviderFamily<CustomDeck?, int> customDeckProvider = StreamProvider.autoDispose.family<CustomDeck?, int>(
   (ref, id) => ref.watch(customQuestionDaoProvider).watchDeck(id),
 );
 
 /// Watches the questions of a deck.
-final customQuestionListProvider = StreamProvider.autoDispose.family<List<CustomQuestion>, int>(
+final StreamProviderFamily<List<CustomQuestion>, int> customQuestionListProvider = StreamProvider.autoDispose.family<List<CustomQuestion>, int>(
   (ref, deckId) => ref.watch(customQuestionDaoProvider).watchQuestions(deckId),
 );
 

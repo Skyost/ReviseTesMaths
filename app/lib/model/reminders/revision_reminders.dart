@@ -15,19 +15,19 @@ final revisionRemindersProvider = Provider<RevisionReminders>((ref) => RevisionR
 
 /// Keeps the scheduled notifications in line with the memorization chips.
 /// Listen to it from the root widget so that it stays alive.
-final revisionRemindersSchedulerProvider = FutureProvider.autoDispose<void>((ref) async {
-  RevisionReminders reminders = ref.watch(revisionRemindersProvider);
+final FutureProvider<void> revisionRemindersSchedulerProvider = FutureProvider.autoDispose<void>((ref) async {
+  final RevisionReminders reminders = ref.watch(revisionRemindersProvider);
   if (!RevisionReminders.isSupported) {
     return;
   }
-  bool enabled = await ref.watch(enableRevisionRemindersSettingsEntryProvider.future);
+  final bool enabled = await ref.watch(enableRevisionRemindersSettingsEntryProvider.future);
   if (!enabled) {
     await reminders.cancel();
     return;
   }
-  int hour = await ref.watch(revisionReminderHourSettingsEntryProvider.future);
-  List<Chapter> chapters = await ref.watch(chapterListProvider.future);
-  Map<String, MemorizationLevel> levels = await ref.watch(currentGradeMemorizationLevelProvider.future);
+  final int hour = await ref.watch(revisionReminderHourSettingsEntryProvider.future);
+  final List<Chapter> chapters = await ref.watch(chapterListProvider.future);
+  final Map<String, MemorizationLevel> levels = await ref.watch(currentGradeMemorizationLevelProvider.future);
   await reminders.schedule(
     planRevisionReminders(
       chapters: chapters,
@@ -60,8 +60,8 @@ class RevisionReminder {
     if (chapters.length == 1) {
       return 'Une petite série sur « ${chapters.single.name} » pour ne pas oublier ?';
     }
-    List<String> names = [for (Chapter chapter in chapters.take(3)) '« ${chapter.name} »'];
-    String list = chapters.length > 3 ? '${names.join(', ')}…' : '${names.sublist(0, names.length - 1).join(', ')} et ${names.last}';
+    final List<String> names = [for (final Chapter chapter in chapters.take(3)) '« ${chapter.name} »'];
+    final String list = chapters.length > 3 ? '${names.join(', ')}…' : '${names.sublist(0, names.length - 1).join(', ')} et ${names.last}';
     return '${chapters.length} chapitres sont à réviser : $list';
   }
 }
@@ -76,9 +76,9 @@ List<RevisionReminder> planRevisionReminders({
   required DateTime now,
   int limit = RevisionReminders.kMaxScheduled,
 }) {
-  Map<DateTime, List<Chapter>> days = {};
-  for (Chapter chapter in chapters) {
-    DateTime? due = levels.of(chapter)?.newRevisionDueDate.toLocal();
+  final Map<DateTime, List<Chapter>> days = {};
+  for (final Chapter chapter in chapters) {
+    final DateTime? due = levels.of(chapter)?.newRevisionDueDate.toLocal();
     if (due == null) {
       continue;
     }
@@ -91,9 +91,9 @@ List<RevisionReminder> planRevisionReminders({
       days.putIfAbsent(date, () => []).add(chapter);
     }
   }
-  List<DateTime> dates = days.keys.toList()..sort();
+  final List<DateTime> dates = days.keys.toList()..sort();
   return [
-    for (DateTime date in dates.take(limit)) RevisionReminder(date: date, chapters: days[date]!),
+    for (final DateTime date in dates.take(limit)) RevisionReminder(date: date, chapters: days[date]!),
   ];
 }
 
@@ -153,7 +153,7 @@ class RevisionReminders {
   Future<void> schedule(List<RevisionReminder> reminders) => _enqueue(() async {
     await _plugin.cancelAll();
     for (int i = 0; i < reminders.length && i < kMaxScheduled; i++) {
-      RevisionReminder reminder = reminders[i];
+      final RevisionReminder reminder = reminders[i];
       await _plugin.zonedSchedule(
         id: i + 1,
         title: reminder.title,
@@ -181,7 +181,7 @@ class RevisionReminders {
 
   /// Runs [action] after the previous updates, ignoring their failures.
   Future<void> _enqueue(Future<void> Function() action) {
-    Future<void> result = _queue.then((_) async {
+    final Future<void> result = _queue.then((_) async {
       await (_ready ??= _initialize());
       try {
         await action();

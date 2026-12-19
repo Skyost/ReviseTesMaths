@@ -17,30 +17,30 @@ class FlameScore extends Score<FlameScoreData> {
 
   @override
   FutureOr<FlameScoreData> build() async {
-    DateTime now = DateTime.now();
-    DateTime today = now.withoutTime();
+    final DateTime now = DateTime.now();
+    final DateTime today = now.withoutTime();
     // The streak is broken at midnight if the student has not revised the day before.
-    Timer midnight = Timer(today.tomorrow().difference(now), ref.invalidateSelf);
+    final Timer midnight = Timer(today.tomorrow().difference(now), ref.invalidateSelf);
     ref.onDispose(midnight.cancel);
 
-    Map<String, dynamic> data = await _readData();
-    int? lastDateMillis = data[lastDateKey];
-    DateTime? lastDate = lastDateMillis == null ? null : DateTime.fromMillisecondsSinceEpoch(lastDateMillis);
-    bool kept = lastDate != null && !lastDate.isBefore(today.yesterday());
+    final Map<String, dynamic> data = await _readData();
+    final lastDateMillis = data[lastDateKey] as int?;
+    final DateTime? lastDate = lastDateMillis == null ? null : DateTime.fromMillisecondsSinceEpoch(lastDateMillis);
+    final bool kept = lastDate != null && !lastDate.isBefore(today.yesterday());
     return FlameScoreData(
       lastDate: lastDate,
-      value: kept ? data[Score.valueKey] ?? 0 : 0,
+      value: kept ? data[Score.valueKey] as int? ?? 0 : 0,
     );
   }
 
   @override
   Future<void> onQuestionsFinished(int goodAnswersCount) async {
-    FlameScoreData data = await future;
-    DateTime today = DateTime.now().withoutTime();
+    final FlameScoreData data = await future;
+    final DateTime today = DateTime.now().withoutTime();
     if (data.lastDate == today) {
       return;
     }
-    int value = data.value + 1;
+    final int value = data.value + 1;
     await _save(
       FlameScoreData(value: value, lastDate: today),
       {

@@ -10,22 +10,24 @@ import 'package:revise_tes_maths/widgets/memorization_chip.dart';
 import 'package:revise_tes_maths/widgets/score_badge.dart';
 
 /// Only display scores once the preferences and the current grade are available.
-final _scoresProvider = Provider.autoDispose((ref) {
+final Provider<({ClapScoreData? claps, FlameScoreData? flames})> _scoresProvider = Provider.autoDispose((ref) {
   final enabled = ref.watch(enableScoresSettingsEntryProvider).value == true;
-  final flames = enabled ? ref.watch(flameScoreProvider).value : null;
-  final claps = enabled ? ref.watch(clapScoreProvider).value : null;
+  final FlameScoreData? flames = enabled ? ref.watch(flameScoreProvider).value : null;
+  final ClapScoreData? claps = enabled ? ref.watch(clapScoreProvider).value : null;
   return (flames: flames, claps: claps != null && claps.value >= 0 ? claps : null);
 });
 
 /// The same counters open the progress sheet from the home and results screens.
 class ScoreBadges extends ConsumerWidget {
+  /// Whether the counters must share the header width with the title.
   final bool compact;
 
+  /// Shows the available counters and opens their explanations on tap.
   const ScoreBadges({super.key, this.compact = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (:flames, :claps) = ref.watch(_scoresProvider);
+    final (:FlameScoreData? flames, :ClapScoreData? claps) = ref.watch(_scoresProvider);
     if (flames == null && claps == null) {
       return const SizedBox.shrink();
     }
@@ -53,9 +55,9 @@ Future<void> showProgressSheet(BuildContext context) => showAppSheet<void>(
   fitContent: true,
   builder: (controller) => Consumer(
     builder: (context, ref, _) {
-      final (:flames, :claps) = ref.watch(_scoresProvider);
+      final (:FlameScoreData? flames, :ClapScoreData? claps) = ref.watch(_scoresProvider);
       // At large text sizes, let the explanation use the entire row below the badge.
-      final stacked = MediaQuery.textScalerOf(context).scale(16) * 20 > MediaQuery.sizeOf(context).width;
+      final bool stacked = MediaQuery.textScalerOf(context).scale(16) * 20 > MediaQuery.sizeOf(context).width;
       FTile indicator(Widget badge, String title, String explanation) => FTile(
         suffix: stacked ? null : badge,
         title: DefaultTextStyle(

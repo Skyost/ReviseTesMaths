@@ -6,13 +6,13 @@ import 'campaign.dart';
 
 /// Checks every file before indexing the last successful selection.
 void writeGallery(Campaign campaign) {
-  List<Map<String, Object>> images = [];
-  Map<String, StringBuffer> sections = {};
+  final List<Map<String, Object>> images = [];
+  final Map<String, StringBuffer> sections = {};
 
   void add(String section, String title, String file, int width, int height, {String? source}) {
-    RandomAccessFile png = campaign.file(file).openSync();
+    final RandomAccessFile png = campaign.file(file).openSync();
     try {
-      ByteData header = ByteData.sublistView(png.readSync(26));
+      final ByteData header = ByteData.sublistView(png.readSync(26));
       if (header.lengthInBytes != 26 || header.getUint32(0) != 0x89504e47 || header.getUint32(16) != width || header.getUint32(20) != height || file.startsWith('store/') && header.getUint8(25) != 2) {
         throw FormatException('Image ou dimensions incorrectes pour $file.');
       }
@@ -25,7 +25,7 @@ void writeGallery(Campaign campaign) {
       'height': height,
       'source': ?source,
     });
-    String caption = const HtmlEscape().convert(title);
+    final String caption = const HtmlEscape().convert(title);
     sections.putIfAbsent(section, StringBuffer.new).writeln('''
       <figure>
         <a href="$file"><img loading="lazy" src="$file" width="$width" height="$height" alt="$caption"></a>
@@ -34,10 +34,10 @@ void writeGallery(Campaign campaign) {
       </figure>''');
   }
 
-  for (Shot shot in campaign.shots) {
-    Device device = shot.device;
-    String section = '${device.name} · ${shot.theme == 'dark' ? 'Sombre' : 'Clair'}';
-    String title = '${shot.scene.title} ${shot.scene.highlight}';
+  for (final Shot shot in campaign.shots) {
+    final Device device = shot.device;
+    final String section = '${device.name} · ${shot.theme == 'dark' ? 'Sombre' : 'Clair'}';
+    final String title = '${shot.scene.title} ${shot.scene.highlight}';
     if (campaign.compose) {
       add(section, title, shot.poster, device.posterWidth, device.posterHeight, source: shot.source);
     } else {

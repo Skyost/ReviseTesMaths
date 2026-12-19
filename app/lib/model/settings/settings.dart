@@ -17,22 +17,22 @@ enum InterfaceStyle {
 const List<int> kRevisionReminderHours = [7, 8, 12, 13, 16, 17, 18, 19, 20, 21];
 
 /// The interface style.
-const interfaceStyleSetting = Setting('interfaceStyle', InterfaceStyle.neoBrutalism, values: InterfaceStyle.values);
+const Setting<InterfaceStyle> interfaceStyleSetting = Setting('interfaceStyle', InterfaceStyle.neoBrutalism, values: InterfaceStyle.values);
 
 /// The light, dark or system theme.
-const themeSetting = Setting('theme', ThemeMode.system, values: ThemeMode.values);
+const Setting<ThemeMode> themeSetting = Setting('theme', ThemeMode.system, values: ThemeMode.values);
 
 /// Whether the scores are shown.
-const enableScoresSetting = Setting('enableScores', true);
+const Setting<bool> enableScoresSetting = Setting('enableScores', true);
 
 /// Whether the home page shows when each chapter should be revised.
-const enableMemorizationChipsSetting = Setting('enableMemorizationChips', true);
+const Setting<bool> enableMemorizationChipsSetting = Setting('enableMemorizationChips', true);
 
 /// Whether the current grade is refreshed when the app starts.
-const autoRefreshCurrentGradeSetting = Setting('autoRefreshCurrentGrade', true);
+const Setting<bool> autoRefreshCurrentGradeSetting = Setting('autoRefreshCurrentGrade', true);
 
 /// When the revision reminders are shown.
-const revisionReminderHourSetting = Setting('revisionReminderHour', 17, values: kRevisionReminderHours);
+const Setting<int> revisionReminderHourSetting = Setting('revisionReminderHour', 17, values: kRevisionReminderHours);
 
 /// The settings saved in a full backup. The others belong to the device:
 /// the introduction, the notifications and the error reports.
@@ -45,18 +45,29 @@ const List<Setting> kBackedUpSettings = [
   revisionReminderHourSetting,
 ];
 
-final interfaceStyleProvider = settingsEntry(interfaceStyleSetting);
-final themeSettingsEntryProvider = settingsEntry(themeSetting);
-final enableScoresSettingsEntryProvider = settingsEntry(enableScoresSetting);
-final enableMemorizationChipsSettingsEntryProvider = settingsEntry(enableMemorizationChipsSetting);
-final autoRefreshCurrentGradeSettingsEntryProvider = settingsEntry(autoRefreshCurrentGradeSetting);
-final revisionReminderHourSettingsEntryProvider = settingsEntry(revisionReminderHourSetting);
+/// The saved interface style, independent of screen brightness.
+final SettingsEntryProvider<InterfaceStyle> interfaceStyleProvider = settingsEntry(interfaceStyleSetting);
+
+/// The student's choice of light, dark or system brightness.
+final SettingsEntryProvider<ThemeMode> themeSettingsEntryProvider = settingsEntry(themeSetting);
+
+/// Whether to display the streak and applause counters.
+final SettingsEntryProvider<bool> enableScoresSettingsEntryProvider = settingsEntry(enableScoresSetting);
+
+/// Whether chapter rows show the student's memorization level.
+final SettingsEntryProvider<bool> enableMemorizationChipsSettingsEntryProvider = settingsEntry(enableMemorizationChipsSetting);
+
+/// Whether to check for updated exercises on startup.
+final SettingsEntryProvider<bool> autoRefreshCurrentGradeSettingsEntryProvider = settingsEntry(autoRefreshCurrentGradeSetting);
+
+/// The local hour at which to send revision reminders.
+final SettingsEntryProvider<int> revisionReminderHourSettingsEntryProvider = settingsEntry(revisionReminderHourSetting);
 
 /// Whether the student is notified when a chapter should be revised.
-final enableRevisionRemindersSettingsEntryProvider = settingsEntry(const Setting('enableRevisionReminders', false));
+final SettingsEntryProvider<bool> enableRevisionRemindersSettingsEntryProvider = settingsEntry(const Setting('enableRevisionReminders', false));
 
 /// Whether technical reports are sent when the app fails.
-final enableErrorReportingSettingsEntryProvider = settingsEntry(const Setting('enableErrorReporting', true));
+final SettingsEntryProvider<bool> enableErrorReportingSettingsEntryProvider = settingsEntry(const Setting('enableErrorReporting', true));
 
 /// Whether the introduction is shown on the next launch.
-final showIntroSettingsEntryProvider = settingsEntry(const Setting('showIntro', true));
+final SettingsEntryProvider<bool> showIntroSettingsEntryProvider = settingsEntry(const Setting('showIntro', true));

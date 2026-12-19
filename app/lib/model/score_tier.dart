@@ -33,7 +33,7 @@ enum ScoreTier {
 
   /// Returns the tier of [goodAnswersCount] correct answers out of [questionCount].
   static ScoreTier of(int goodAnswersCount, int questionCount) {
-    double ratio = questionCount == 0 ? 0 : goodAnswersCount / questionCount;
+    final double ratio = questionCount == 0 ? 0 : goodAnswersCount / questionCount;
     if (ratio < 0.25) {
       return low;
     }

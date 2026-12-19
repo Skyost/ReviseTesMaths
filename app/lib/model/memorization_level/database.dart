@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/database.dart';
+import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 
 part 'database.g.dart';
 
@@ -35,7 +35,7 @@ class MemorizationLevelDao extends DatabaseAccessor<AppDatabase> with _$Memoriza
 
   /// Queries all memorization levels.
   Selectable<MemorizationLevel> _queryMemorizationLevels(String gradeId) {
-    SimpleSelectStatement<$MemorizationLevelTableTable, DriftMemorizationLevel> query = select(memorizationLevelTable)..where((memorizationLevel) => memorizationLevel.gradeId.equals(gradeId));
+    final SimpleSelectStatement<$MemorizationLevelTableTable, DriftMemorizationLevel> query = select(memorizationLevelTable)..where((memorizationLevel) => memorizationLevel.gradeId.equals(gradeId));
     return query.map((memorizationLevel) => memorizationLevel.asMemorizationLevel);
   }
 
@@ -43,7 +43,7 @@ class MemorizationLevelDao extends DatabaseAccessor<AppDatabase> with _$Memoriza
   Future<void> updateMemorizationLevels(List<MemorizationLevel> levels) => batch((batch) {
     batch.insertAll(
       memorizationLevelTable,
-      [for (MemorizationLevel level in levels) level.asDriftMemorizationLevel],
+      [for (final MemorizationLevel level in levels) level.asDriftMemorizationLevel],
       mode: InsertMode.insertOrReplace,
     );
   });

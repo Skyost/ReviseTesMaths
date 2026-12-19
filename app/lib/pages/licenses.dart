@@ -9,10 +9,10 @@ import 'package:revise_tes_maths/widgets/tiles.dart';
 
 /// One notice may cover several packages and a package may have several notices.
 /// Defer parsing the paragraphs until the student opens a package.
-final licensesProvider = FutureProvider.autoDispose((ref) async {
+final FutureProvider<List<MapEntry<String, List<LicenseEntry>>>> licensesProvider = FutureProvider.autoDispose((ref) async {
   final packages = <String, List<LicenseEntry>>{};
-  await for (final entry in LicenseRegistry.licenses) {
-    for (final name in entry.packages) {
+  await for (final LicenseEntry entry in LicenseRegistry.licenses) {
+    for (final String name in entry.packages) {
       (packages[name] ??= []).add(entry);
     }
   }
@@ -21,8 +21,10 @@ final licensesProvider = FutureProvider.autoDispose((ref) async {
 
 /// The application license and the notices of the bundled libraries and fonts.
 class LicensesPage extends ConsumerStatefulWidget {
+  /// The app version to display with its license, when available.
   final String? version;
 
+  /// Creates the searchable list of licenses and bundled notices.
   const LicensesPage({super.key, this.version});
 
   @override
@@ -62,7 +64,7 @@ class _LicensesPageState extends ConsumerState<LicensesPage> {
             if (name.isEmpty || !name.toLowerCase().contains(query)) {
               continue;
             }
-            final initial = name.startsWith('_') ? '#' : name.characters.first.toUpperCase();
+            final String initial = name.startsWith('_') ? '#' : name.characters.first.toUpperCase();
             (groups[initial] ??= []).add(
               NavigationTile(
                 prefix: const Icon(FLucideIcons.fileText),

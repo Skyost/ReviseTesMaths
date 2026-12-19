@@ -36,7 +36,7 @@ class _ReviseTesMathsApp extends ConsumerWidget {
     ref.watch(errorReportingSettingsProvider);
     // Reschedules the reminders whenever a memorization chip or a setting changes.
     ref.listen(revisionRemindersSchedulerProvider, (_, _) {});
-    final theme = ref.watch(appearanceProvider(MediaQuery.platformBrightnessOf(context)));
+    final FThemeData theme = ref.watch(appearanceProvider(MediaQuery.platformBrightnessOf(context)));
     return MaterialApp(
       title: 'Révise tes maths !',
       localizationsDelegates: FLocalizations.localizationsDelegates,
@@ -47,7 +47,7 @@ class _ReviseTesMathsApp extends ConsumerWidget {
         data: theme,
         child: ColoredBox(
           color: theme.colors.background,
-          child: child!,
+          child: child,
         ),
       ),
       routes: {

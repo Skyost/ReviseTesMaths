@@ -54,7 +54,7 @@ class SettingsEntry<T extends Object> extends AsyncNotifier<T> {
   Future<void> changeValue(T value) async {
     if (value != state.value) {
       state = AsyncData(value);
-      SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
+      final SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
       await preferences.setValue(setting.key, setting.toPreference(value));
     }
   }

@@ -87,7 +87,9 @@ class ChoiceQuestionWidget extends StatelessWidget {
                   enabled: false,
                   title: QuestionTextWidget(
                     text: questionContext.parsedChoices[i],
-                    textColor: answer.object.contains(i) || questionContext.targetChoices.contains(i) ? (questionContext.targetChoices.contains(i) ? context.palette.right : context.palette.wrong) : null,
+                    textColor: answer.object.contains(i) || questionContext.targetChoices.contains(i)
+                        ? (questionContext.targetChoices.contains(i) ? context.palette.right : context.palette.wrong)
+                        : null,
                   ),
                 )
               else
@@ -117,11 +119,11 @@ class ChoiceQuestionWidget extends StatelessWidget {
 
   /// Completes the prompt with the current choice, or the expected choice during the review.
   String get _prompt {
-    String text = questionContext.parsedText;
+    final String text = questionContext.parsedText;
     if (!questionContext.question.fillBlank) {
       return text;
     }
-    int? index = (displayFeedback ? questionContext.targetChoices : answer.object).singleOrNull;
+    final int? index = (displayFeedback ? questionContext.targetChoices : answer.object).singleOrNull;
     if (index == null) {
       return text;
     }
@@ -143,7 +145,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
       onAnswerUpdated?.call({index});
       return;
     }
-    Set<int> answers = Set.of(answer.object);
+    final Set<int> answers = Set.of(answer.object);
     add ??= !answers.contains(index);
     if (add) {
       answers.add(index);
@@ -162,8 +164,8 @@ class _ChoiceLetter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.theme.colors;
-    final textStyle = context.theme.typography.body.sm;
+    final FColors colors = context.theme.colors;
+    final TextStyle textStyle = context.theme.typography.body.sm;
     return Container(
       // A square, so that the choices stay aligned whatever the width of the letter.
       width: MediaQuery.textScalerOf(context).scale(textStyle.fontSize ?? 14) + 18,

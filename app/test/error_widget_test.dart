@@ -20,7 +20,7 @@ void main() {
         ),
       ),
     );
-    final url = tester.widget<LinkButton>(find.byType(LinkButton)).url;
+    final Uri url = tester.widget<LinkButton>(find.byType(LinkButton)).url;
     expect(url.path, '/Skyost/ReviseTesMaths/issues/new');
     expect(url.queryParameters['title'], '`Erreur & détails`');
     expect(url.queryParameters['body']!.split('\n'), hasLength(30));
