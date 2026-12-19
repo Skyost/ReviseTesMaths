@@ -8,9 +8,9 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/pages/licenses.dart';
 import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/animations/fade_in.dart';
+import 'package:revise_tes_maths/widgets/app_illustration.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
-import 'package:revise_tes_maths/widgets/image_with_halftone_background.dart';
 import 'package:revise_tes_maths/widgets/link_button.dart';
 import 'package:revise_tes_maths/widgets/tiles.dart';
 import 'package:revise_tes_maths/widgets/animations/typewriter_text.dart';
@@ -36,9 +36,9 @@ class AboutPage extends ConsumerWidget {
     return AppScaffold(
       header: backHeader(context, 'À propos'),
       children: [
-        const ImageWithHalftoneBackground(
+        const AppIllustration(
           asset: 'assets/images/about.svg',
-          backgroundColor: Color(0xff518e93),
+          halftoneColor: Color(0xff518e93),
         ),
         Column(
           spacing: kSeparatorSize,

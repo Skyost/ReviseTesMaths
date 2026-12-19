@@ -103,16 +103,10 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
     return ExcludeSemantics(
       child: Stack(
         children: [
-          Container(
-            color: colors.background,
+          SizedBox(
             height: widget.height,
             width: widget.width,
-            child: VectorGraphic(
-              loader: const AssetBytesLoader('assets/images/grades.svg'),
-              height: widget.height,
-              colorFilter: ColorFilter.mode(colors.dots, BlendMode.srcATop),
-              transitionDuration: const Duration(milliseconds: 200),
-            ),
+            child: _GradeBackground(colors: colors, height: widget.height),
           ),
           Positioned.fill(
             child: Center(
@@ -154,4 +148,75 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
 
   @override
   bool get wantKeepAlive => true;
+}
+
+/// The grade keeps its own colors on both the picker and the home page.
+class _GradeBackground extends StatelessWidget {
+  final GradeColors colors;
+
+  final double height;
+
+  const _GradeBackground({required this.colors, required this.height});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!context.palette.modern) {
+      return ColoredBox(
+        color: colors.background,
+        child: VectorGraphic(
+          loader: const AssetBytesLoader('assets/images/grades.svg'),
+          height: height,
+          colorFilter: ColorFilter.mode(colors.dots, BlendMode.srcATop),
+          transitionDuration: const Duration(milliseconds: 200),
+        ),
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color.lerp(colors.background, Colors.white, 0.14)!, colors.background, colors.dots],
+        ),
+      ),
+      child: const CustomPaint(painter: _GeometryPainter()),
+    );
+  }
+}
+
+/// Anchor the shapes to the edges to leave room for the lettering.
+class _GeometryPainter extends CustomPainter {
+  const _GeometryPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final unit = size.shortestSide;
+    final paint = Paint()
+      ..color = const Color(0x33FFFFFF)
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = unit * 0.065;
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    canvas.drawCircle(Offset(unit * 0.04, unit * 0.09), unit * 0.32, paint);
+    canvas.drawPath(
+      Path()
+        ..moveTo(size.width - unit * 0.17, size.height - unit * 0.45)
+        ..lineTo(size.width + unit * 0.12, size.height - unit * 0.04)
+        ..lineTo(size.width - unit * 0.36, size.height + unit * 0.08)
+        ..close(),
+      paint,
+    );
+    canvas.translate(unit * 0.21, size.height - unit * 0.22);
+    canvas.rotate(-0.25);
+    paint.strokeWidth = unit * 0.04;
+    final arm = unit * 0.075;
+    canvas.drawLine(Offset(-arm, 0), Offset(arm, 0), paint);
+    canvas.drawLine(Offset(0, -arm), Offset(0, arm), paint);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_GeometryPainter oldDelegate) => false;
 }

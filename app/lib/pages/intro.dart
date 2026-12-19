@@ -81,18 +81,9 @@ class _LightBulbState extends State<_LightBulb> with SingleTickerProviderStateMi
     final entrance = controller.drive(CurveTween(curve: const Interval(0, 0.6, curve: Curves.easeOutBack)));
     final light = controller.drive(CurveTween(curve: const Interval(0.3, 0.7, curve: Curves.easeInOut)));
     final rays = controller.drive(CurveTween(curve: const Interval(0.55, 1, curve: Curves.easeOut)));
-    AppPalette palette = context.palette;
+    final palette = context.palette;
     final screen = MediaQuery.sizeOf(context);
     final size = math.min(screen.height * 0.34, (screen.width - kListPadding.horizontal).clamp(0.0, 280.0));
-    final circle = size * 0.78;
-    final bulb = size * 0.62;
-    Widget dots(Color color) => VectorGraphic(
-      loader: const AssetBytesLoader('assets/images/halftone-background.svg'),
-      width: circle * 1.3,
-      height: circle * 1.3,
-      fit: BoxFit.cover,
-      colorFilter: ColorFilter.mode(color, BlendMode.srcATop),
-    );
     // The top ray extends above the circular illustration.
     return Padding(
       padding: EdgeInsets.only(top: size * 0.075),
@@ -101,54 +92,20 @@ class _LightBulbState extends State<_LightBulb> with SingleTickerProviderStateMi
         child: Stack(
           alignment: Alignment.center,
           children: [
-            if (palette.original)
-              FadeTransition(opacity: light, child: dots(AppPalette.sun))
-            else ...[
-              Container(
-                width: circle,
-                height: circle,
-                decoration: ShapeDecoration(
-                  color: context.theme.colors.card,
-                  shape: CircleBorder(side: BorderSide(color: palette.line, width: 2.5)),
-                  shadows: palette.shadow(5),
-                ),
-                child: ClipOval(
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // The light glows behind the dots, which stay aqua.
-                      FadeTransition(
-                        opacity: light,
-                        child: const DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: RadialGradient(
-                              center: Alignment(0, -0.2),
-                              colors: [AppPalette.sun, AppPalette.sun, Color(0x00FFDA47)],
-                              stops: [0, 0.45, 1],
-                            ),
-                          ),
-                          child: SizedBox.expand(),
-                        ),
-                      ),
-                      OverflowBox(maxWidth: circle * 1.3, maxHeight: circle * 1.3, child: dots(palette.modern ? context.theme.colors.primary : AppPalette.aqua)),
-                    ],
-                  ),
-                ),
-              ),
-              // Comic rays and glints appear once the bulb is lit.
+            _background(size, light),
+            if (!palette.original)
               FadeTransition(
                 opacity: rays,
                 child: ScaleTransition(
                   scale: Tween(begin: 0.85, end: 1.0).animate(rays),
                   child: CustomPaint(
                     size: Size.square(size),
-                    painter: _RaysPainter(ink: palette.modern ? context.theme.colors.primary : palette.line, glint: context.theme.colors.card),
+                    painter: palette.modern ? const _RaysPainter(ink: Color(0xFFFFB534), glint: AppPalette.sun) : _RaysPainter(ink: palette.line, glint: context.theme.colors.card),
                   ),
                 ),
               ),
-            ],
             SizedBox.square(
-              dimension: bulb,
+              dimension: size * 0.62,
               child: ScaleTransition(
                 scale: Tween(begin: 0.75, end: 1.0).animate(entrance),
                 child: RotationTransition(
@@ -157,6 +114,65 @@ class _LightBulbState extends State<_LightBulb> with SingleTickerProviderStateMi
                 ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Light the background in sync with the bulb.
+  Widget _background(double size, Animation<double> light) {
+    final palette = context.palette;
+    Widget glow(RadialGradient gradient) => FadeTransition(
+      opacity: light,
+      child: DecoratedBox(
+        decoration: BoxDecoration(gradient: gradient),
+        child: const SizedBox.expand(),
+      ),
+    );
+
+    if (palette.modern) {
+      return glow(
+        const RadialGradient(
+          center: Alignment(0, -0.16),
+          radius: 0.42,
+          colors: [Color(0xAAFFDA47), Color(0x66FFDA47), Color(0x00FFB534)],
+          stops: [0, 0.45, 1],
+        ),
+      );
+    }
+
+    final circle = size * 0.78;
+    final dotsSize = circle * 1.3;
+    final dots = VectorGraphic(
+      loader: const AssetBytesLoader('assets/images/halftone-background.svg'),
+      width: dotsSize,
+      height: dotsSize,
+      fit: BoxFit.cover,
+      colorFilter: ColorFilter.mode(palette.original ? AppPalette.sun : AppPalette.aqua, BlendMode.srcATop),
+    );
+    if (palette.original) return FadeTransition(opacity: light, child: dots);
+
+    return Container(
+      width: circle,
+      height: circle,
+      decoration: ShapeDecoration(
+        color: context.theme.colors.card,
+        shape: CircleBorder(side: BorderSide(color: palette.line, width: 2.5)),
+        shadows: palette.shadow(5),
+      ),
+      child: ClipOval(
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            glow(
+              const RadialGradient(
+                center: Alignment(0, -0.2),
+                colors: [AppPalette.sun, AppPalette.sun, Color(0x00FFDA47)],
+                stops: [0, 0.45, 1],
+              ),
+            ),
+            OverflowBox(maxWidth: dotsSize, maxHeight: dotsSize, child: dots),
           ],
         ),
       ),
