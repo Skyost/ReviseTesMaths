@@ -6,6 +6,7 @@ import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
+import 'package:revise_tes_maths/widgets/tiles.dart';
 
 /// A widget to display a yes no question.
 class YesNoQuestionWidget extends StatelessWidget {
@@ -42,15 +43,17 @@ class YesNoQuestionWidget extends StatelessWidget {
         description: displayFeedback ? AnswerDescriptionWidget(answer: answer) : null,
         children: [
           for (final value in [true, false])
-            FTile(
-              title: Text(value ? 'Vrai' : 'Faux'),
-              prefix: FRadio(
-                value: answer.object == value,
-                enabled: !displayFeedback,
-                onChange: (_) => onAnswerUpdated?.call(value),
+            MergedTile(
+              child: FTile(
+                title: Text(value ? 'Vrai' : 'Faux'),
+                prefix: FRadio(
+                  value: answer.object == value,
+                  enabled: !displayFeedback,
+                  onChange: (_) => onAnswerUpdated?.call(value),
+                ),
+                onPress: displayFeedback ? null : () => onAnswerUpdated?.call(value),
+                suffix: displayFeedback && value == questionContext.targetAnswer ? Icon(FLucideIcons.check, color: context.palette.right, semanticLabel: 'Réponse attendue') : null,
               ),
-              onPress: displayFeedback ? null : () => onAnswerUpdated?.call(value),
-              suffix: displayFeedback && value == questionContext.targetAnswer ? Icon(FLucideIcons.check, color: context.palette.right, semanticLabel: 'Réponse attendue') : null,
             ),
         ],
       ),

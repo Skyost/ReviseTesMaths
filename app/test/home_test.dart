@@ -80,6 +80,15 @@ void main() {
     }
   });
 
+  testWidgets('A screen reader finds the grade link apart from the card', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await showGrade(tester, 380);
+    final node = tester.getSemantics(find.text('Pas la bonne classe ?'));
+    expect(node.label, 'Pas la bonne classe ?');
+    expect(node.flagsCollection.isButton, isTrue);
+    semantics.dispose();
+  });
+
   testWidgets('The title and both polynomial chapters remain readable with scores on a narrow phone', (tester) async {
     await showGrade(tester, 340);
     // The title shares its row with the two score badges.

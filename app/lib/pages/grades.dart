@@ -175,15 +175,25 @@ class _GradeCard extends StatelessWidget {
               child: DecoratedBox(
                 decoration: ShapeDecoration(
                   color: context.theme.colors.card,
-                  shape: RoundedRectangleBorder(
-                    side: current && !palette.neoBrutalism ? BorderSide(color: context.theme.colors.primary, width: 2) : palette.side,
-                    borderRadius: radius,
-                  ),
+                  shape: RoundedRectangleBorder(borderRadius: radius),
                   shadows: palette.shadow(states.contains(FTappableVariant.pressed) ? 1 : (current ? 5 : 3)),
                 ),
               ),
             ),
             child!,
+            // The outline is drawn over the illustration, which would otherwise hide its top.
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(
+                    shape: RoundedRectangleBorder(
+                      side: current && !palette.neoBrutalism ? BorderSide(color: context.theme.colors.primary, width: 2) : palette.side,
+                      borderRadius: radius,
+                    ),
+                  ),
+                ),
+              ),
+            ),
             if (current && !palette.neoBrutalism)
               Positioned(
                 top: 8,
