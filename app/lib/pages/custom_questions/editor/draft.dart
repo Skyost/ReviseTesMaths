@@ -2,8 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 /// The answer of a question being written, for one question type.
 /// Notifies its listeners whenever a field changes.
@@ -30,7 +30,7 @@ abstract class AnswerDraft extends ChangeNotifier {
   /// Creates a text controller that notifies the listeners of this draft.
   @protected
   TextEditingController textController([String? text]) {
-    TextEditingController controller = TextEditingController(text: text)..addListener(notifyListeners);
+    final TextEditingController controller = TextEditingController(text: text)..addListener(notifyListeners);
     _controllers.add(controller);
     return controller;
   }
@@ -44,7 +44,7 @@ abstract class AnswerDraft extends ChangeNotifier {
 
   @override
   void dispose() {
-    for (TextEditingController controller in _controllers) {
+    for (final TextEditingController controller in _controllers) {
       controller.dispose();
     }
     super.dispose();

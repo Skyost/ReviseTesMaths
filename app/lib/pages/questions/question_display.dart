@@ -9,13 +9,13 @@ import 'package:revise_tes_maths/widgets/questions/question.dart';
 /// Allows to display a question.
 class QuestionDisplay extends StatefulWidget {
   /// The questions to display.
-  final List<QuestionContext> questions;
+  final List<QuestionContext<Object?>> questions;
 
   /// The answers to the questions.
-  final List<Answer> answers;
+  final List<Answer<Object?>> answers;
 
   /// The callback to call when an answer has been submitted.
-  final Function(Answer)? onAnswerSubmitted;
+  final Function(Answer<Object?>)? onAnswerSubmitted;
 
   /// The callback to call when the question has been cancelled.
   final VoidCallback? onCancel;
@@ -40,7 +40,7 @@ class QuestionDisplay extends StatefulWidget {
 /// The state of the questions display widget.
 class _QuestionDisplayState extends State<QuestionDisplay> {
   /// The current answer.
-  late Answer answer = Answer.empty(widget.questions[currentQuestionIndex]);
+  late Answer<Object?> answer = Answer.empty(widget.questions[currentQuestionIndex]);
 
   @override
   Widget build(BuildContext context) => AppScaffold(

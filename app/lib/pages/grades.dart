@@ -31,7 +31,7 @@ class _GradePickerPageState extends ConsumerState<GradePickerPage> {
 
   @override
   Widget build(BuildContext context) {
-    AsyncValue<List<Grade>> grades = ref.watch(gradeListProvider);
+    final AsyncValue<List<Grade>> grades = ref.watch(gradeListProvider);
     return PopScope(
       canPop: downloading == null,
       child: AppScaffold(
@@ -62,11 +62,11 @@ class _GradePickerPageState extends ConsumerState<GradePickerPage> {
 
   /// Creates the body widgets: the grades on two columns, or three on wide screens.
   List<Widget> createBodyWidgets(BuildContext context, List<Grade> grades) {
-    Grade? current = ref.watch(currentGradeProvider).value;
+    final Grade? current = ref.watch(currentGradeProvider).value;
     return [
       LayoutBuilder(
         builder: (context, constraints) {
-          int columns = constraints.maxWidth < 600 ? 2 : 3;
+          final int columns = constraints.maxWidth < 600 ? 2 : 3;
           return Column(
             spacing: kSeparatorSize * 2,
             children: [
@@ -117,7 +117,7 @@ class _GradePickerPageState extends ConsumerState<GradePickerPage> {
       downloading = grade;
       failed = null;
     });
-    bool success = await ref.read(currentGradeProvider.notifier).changeGrade(grade);
+    final bool success = await ref.read(currentGradeProvider.notifier).changeGrade(grade);
     if (!mounted) {
       return;
     }
@@ -160,9 +160,9 @@ class _GradeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppPalette palette = context.palette;
-    TextStyle small = context.theme.typography.body.xs.copyWith(color: context.theme.colors.mutedForeground, fontWeight: FontWeight.w700);
-    BorderRadius radius = BorderRadius.circular(kLargeRadius);
+    final AppPalette palette = context.palette;
+    final TextStyle small = context.theme.typography.body.xs.copyWith(color: context.theme.colors.mutedForeground, fontWeight: FontWeight.w700);
+    final BorderRadius radius = BorderRadius.circular(kLargeRadius);
     return Semantics(
       button: true,
       selected: current,

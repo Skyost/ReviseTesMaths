@@ -7,8 +7,8 @@ void main() {
   Campaign parse(List<String> arguments) => Campaign(Campaign.parser.parse(arguments));
 
   test('Every scene can still be prepared from the current question bank', () {
-    Demo demo = Demo();
-    for (Scene scene in Scene.values) {
+    final Demo demo = Demo();
+    for (final Scene scene in Scene.values) {
       expect(() => demo.page(scene), returnsNormally, reason: scene.id);
     }
     expect(demo.answers, hasLength(demo.questions.length));
@@ -18,7 +18,7 @@ void main() {
   });
 
   test('Every screenshot has a unique source and poster for each theme and device', () {
-    Campaign campaign = parse([]);
+    final Campaign campaign = parse([]);
     expect(campaign.shots, hasLength(Device.values.length * Scene.values.length * 2));
     expect(campaign.shots.map((shot) => shot.source).toSet(), hasLength(campaign.shots.length));
     expect(campaign.shots.map((shot) => shot.poster).toSet(), hasLength(campaign.shots.length));
@@ -29,8 +29,8 @@ void main() {
 
   test('Recomposition reuses the same source as a filtered capture', () {
     const selection = ['--format', 'iphone', '--theme', 'dark', '--scene', '02-figure'];
-    Campaign capture = parse([...selection, '--capture-only']);
-    Campaign compose = parse([...selection, '--compose-only']);
+    final Campaign capture = parse([...selection, '--capture-only']);
+    final Campaign compose = parse([...selection, '--compose-only']);
     expect(capture.shots.single.source, 'sources/iphone/dark/02-figure.png');
     expect(compose.shots.single, capture.shots.single);
     expect(compose.shots.single.poster, 'store/iphone/dark/02-figure.png');
@@ -40,7 +40,7 @@ void main() {
   });
 
   test('A banner needs no device and unsupported selections fail explicitly', () {
-    Campaign play = parse(['--format', 'play']);
+    final Campaign play = parse(['--format', 'play']);
     expect(play.shots, isEmpty);
     expect(play.play, isTrue);
     for (final arguments in [

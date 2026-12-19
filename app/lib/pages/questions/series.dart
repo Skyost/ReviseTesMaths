@@ -44,10 +44,10 @@ Future<void> startSeries<T extends QuestionListSettings>(
   BuildContext context, {
   required T settings,
   required int maxQuestionCount,
-  required FutureOr<List<QuestionContext>> Function(T settings) generate,
+  required FutureOr<List<QuestionContext<Object?>>> Function(T settings) generate,
   String? returnRouteName,
 }) async {
-  T? selected = await QuestionListSettingsSheet.configure<T>(
+  final T? selected = await QuestionListSettingsSheet.configure<T>(
     context,
     settings: settings,
     maxQuestionCount: maxQuestionCount,
@@ -55,7 +55,7 @@ Future<void> startSeries<T extends QuestionListSettings>(
   if (selected == null) {
     return;
   }
-  List<QuestionContext> questions = await generate(selected);
+  final List<QuestionContext<Object?>> questions = await generate(selected);
   if (!context.mounted) {
     return;
   }

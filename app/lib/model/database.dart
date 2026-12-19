@@ -26,7 +26,7 @@ class AppDatabase extends _$AppDatabase {
 
 /// The database provider.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
-  AppDatabase database = AppDatabase();
+  final AppDatabase database = AppDatabase();
   ref.onDispose(database.close);
   return database;
 });

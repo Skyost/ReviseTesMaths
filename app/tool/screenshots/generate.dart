@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,19 +12,19 @@ import 'demo.dart';
 /// Runs in the Flutter test engine so no simulator or display server is needed.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  String? arguments = Platform.environment['RTM_SCREENSHOTS'];
+  final String? arguments = Platform.environment['RTM_SCREENSHOTS'];
   if (arguments == null) {
     throw StateError('Utilise dart run tool/screenshots/screenshots.dart.');
   }
-  Campaign campaign = Campaign(Campaign.parser.parse(List<String>.from(jsonDecode(arguments))));
-  Demo demo = Demo();
+  final Campaign campaign = Campaign(Campaign.parser.parse((jsonDecode(arguments) as List<Object?>).cast<String>()));
+  final Demo demo = Demo();
   setUpAll(loadFonts);
 
-  for (Shot shot in campaign.shots) {
+  for (final Shot shot in campaign.shots) {
     testWidgets('${shot.device.name} ${shot.theme} ${shot.scene.id}', (tester) async {
-      File source = campaign.file(shot.source);
+      final File source = campaign.file(shot.source);
       if (campaign.capture) {
-        final bytes = await capture(tester, shot, demo);
+        final Uint8List bytes = await capture(tester, shot, demo);
         source.parent.createSync(recursive: true);
         source.writeAsBytesSync(bytes);
       }

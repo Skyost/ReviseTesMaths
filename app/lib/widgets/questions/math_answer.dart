@@ -62,8 +62,8 @@ class _MathAnswerWidgetState extends State<MathAnswerWidget> {
 
   @override
   Widget build(BuildContext context) {
-    bool correct = widget.answer.isCorrect;
-    Color? feedbackColor = widget.displayFeedback ? (correct ? context.palette.right : context.palette.wrong) : null;
+    final bool correct = widget.answer.isCorrect;
+    final Color? feedbackColor = widget.displayFeedback ? (correct ? context.palette.right : context.palette.wrong) : null;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,

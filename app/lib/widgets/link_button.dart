@@ -12,6 +12,8 @@ class LinkButton extends StatefulWidget {
 
   /// The button variant.
   final FButtonVariant variant;
+
+  /// The size of the button, including its label and leading icon.
   final FButtonSizeVariant size;
 
   /// The label.

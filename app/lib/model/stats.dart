@@ -28,9 +28,11 @@ class Stats extends Equatable {
   /// Creates a new stats instance from a JSON map.
   Stats.fromJson(Map<String, dynamic> json)
     : this(
-        lastSynchronizationDate: json[lastSynchronizationDateKey] == null ? null : DateTime.fromMillisecondsSinceEpoch(json[lastSynchronizationDateKey]),
-        lastRevisionDate: json[lastRevisionDateKey] == null ? null : DateTime.fromMillisecondsSinceEpoch(json[lastRevisionDateKey]),
+        lastSynchronizationDate: _date(json[lastSynchronizationDateKey] as int?),
+        lastRevisionDate: _date(json[lastRevisionDateKey] as int?),
       );
+
+  static DateTime? _date(int? milliseconds) => milliseconds == null ? null : DateTime.fromMillisecondsSinceEpoch(milliseconds);
 
   /// Creates a new stats instance with the given values.
   Stats copyWith({
@@ -61,8 +63,8 @@ class StatsNotifier extends AsyncNotifier<Stats> {
 
   @override
   FutureOr<Stats> build() async {
-    SharedPreferencesWithCache preferences = await ref.watch(sharedPreferencesProvider.future);
-    Map<String, dynamic>? json = preferences.getJson(key);
+    final SharedPreferencesWithCache preferences = await ref.watch(sharedPreferencesProvider.future);
+    final Map<String, dynamic>? json = preferences.getJson(key);
     return json == null ? const Stats() : Stats.fromJson(json);
   }
 
@@ -75,7 +77,7 @@ class StatsNotifier extends AsyncNotifier<Stats> {
   /// Saves the stats and updates the state.
   Future<void> _save(Stats stats) async {
     state = AsyncData(stats);
-    SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
+    final SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
     await preferences.setJson(key, stats.toJson());
   }
 }

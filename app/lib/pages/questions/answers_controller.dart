@@ -8,7 +8,7 @@ class AnswersController extends ChangeNotifier {
   final int questionCount;
 
   /// The answers.
-  final List<Answer> _answers = [];
+  final List<Answer<Object?>> _answers = [];
 
   /// Creates a new answers controller instance.
   AnswersController({
@@ -19,10 +19,10 @@ class AnswersController extends ChangeNotifier {
   int get answerCount => _answers.length;
 
   /// Returns the answers.
-  List<Answer> get answers => List.of(_answers);
+  List<Answer<Object?>> get answers => List.of(_answers);
 
   /// Verifies and adds an answer to the list.
-  void verifyAndAddAnswer(Answer answer, QuestionContext questionContext) {
+  void verifyAndAddAnswer(Answer<Object?> answer, QuestionContext<Object?> questionContext) {
     _answers.add(answer.copyWith(isCorrect: questionContext.verify(answer.object)));
     notifyListeners();
   }

@@ -36,7 +36,7 @@ class _TypewriterTextState extends State<TypewriterText> with SingleTickerProvid
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: controller,
     builder: (context, _) {
-      int typed = (widget.text.length * controller.value).round();
+      final int typed = (widget.text.length * controller.value).round();
       return Text.rich(
         TextSpan(
           children: [

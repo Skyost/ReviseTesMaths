@@ -22,32 +22,32 @@ class ExactNumber {
   /// Reads a decimal, using a point or a comma, or a fraction of two integers unless [decimalOnly].
   /// Accepts the usual French thousands separators.
   static ExactNumber? tryParse(String text, {bool decimalOnly = false}) {
-    String normalized = text.trim().replaceAll('−', '-').replaceAll('÷', '/').replaceAll(',', '.');
+    final String normalized = text.trim().replaceAll('−', '-').replaceAll('÷', '/').replaceAll(',', '.');
     if (normalized.isEmpty || normalized.length > 128) {
       return null;
     }
     if (normalized.contains('/')) {
-      List<String> fraction = normalized.split('/');
+      final List<String> fraction = normalized.split('/');
       if (decimalOnly || fraction.length != 2) {
         return null;
       }
-      BigInt? numerator = _parseInteger(_ungroup(fraction.first));
-      BigInt? denominator = _parseInteger(_ungroup(fraction.last));
+      final BigInt? numerator = _parseInteger(_ungroup(fraction.first));
+      final BigInt? denominator = _parseInteger(_ungroup(fraction.last));
       if (numerator == null || denominator == null || denominator == BigInt.zero) {
         return null;
       }
       return ExactNumber._(numerator, denominator);
     }
-    List<String> parts = normalized.split('.');
+    final List<String> parts = normalized.split('.');
     if (parts.length > 2 || !_integer.hasMatch(parts.first)) {
       return null;
     }
-    String decimals = parts.length == 1 ? '' : parts.last;
+    final String decimals = parts.length == 1 ? '' : parts.last;
     if (parts.length == 2 && !RegExp(r'^\d+$').hasMatch(decimals)) {
       return null;
     }
     // Keep the sign of -0,5 when combining the integer and decimal parts.
-    String digits = parts.first.replaceAll(_separators, '') + decimals;
+    final String digits = parts.first.replaceAll(_separators, '') + decimals;
     return ExactNumber._(BigInt.parse(digits), BigInt.from(10).pow(decimals.length));
   }
 

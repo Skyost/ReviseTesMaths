@@ -34,12 +34,12 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final labelParts = widget.grade.lettering;
-    final colors = widget.grade.colors;
+    final ({String level, String ordinal, String track}) labelParts = widget.grade.lettering;
+    final GradeColors colors = widget.grade.colors;
 
     /// Draws both layers of the grade on a single line, including the STMG suffix.
     Widget createText({Color? color, Paint? foreground, List<Shadow>? shadows}) {
-      TextStyle textStyle = TextStyle(
+      final TextStyle textStyle = TextStyle(
         fontFamily: kDisplayFontFamily,
         color: color,
         fontSize: 100,
@@ -50,7 +50,7 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
         letterSpacing: 3,
       );
       // Fit the whole label, including its outline and shadow, inside the card.
-      Widget label = FittedBox(
+      final Widget label = FittedBox(
         fit: BoxFit.scaleDown,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -68,7 +68,7 @@ class _GradeWidgetState extends State<GradeWidget> with AutomaticKeepAliveClient
                         shadows: shadows == null
                             ? null
                             : [
-                                for (Shadow shadow in shadows)
+                                for (final Shadow shadow in shadows)
                                   Shadow(
                                     offset: shadow.offset * 0.6,
                                     color: shadow.color,
@@ -158,7 +158,7 @@ class _GradeBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
+    final AppPalette palette = context.palette;
     if (!palette.modern) {
       return ColoredBox(
         color: colors.background,
@@ -184,7 +184,7 @@ class _GeometryPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final unit = size.shortestSide;
+    final double unit = size.shortestSide;
     final paint = Paint()
       ..color = const Color(0x33FFFFFF)
       ..style = PaintingStyle.stroke
@@ -205,7 +205,7 @@ class _GeometryPainter extends CustomPainter {
     canvas.translate(unit * 0.21, size.height - unit * 0.22);
     canvas.rotate(-0.25);
     paint.strokeWidth = unit * 0.04;
-    final arm = unit * 0.075;
+    final double arm = unit * 0.075;
     canvas.drawLine(Offset(-arm, 0), Offset(arm, 0), paint);
     canvas.drawLine(Offset(0, -arm), Offset(0, arm), paint);
     canvas.restore();

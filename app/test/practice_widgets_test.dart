@@ -1,17 +1,16 @@
 import 'dart:async';
 
+import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
-import 'package:drift/native.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
@@ -28,6 +27,7 @@ import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/grade_colors.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -86,7 +86,7 @@ Widget _app(Widget child, {AppDatabase? database, FThemeData? theme}) => Provide
 
 /// Presses the keys of the math keyboard with the given labels.
 Future<void> _type(WidgetTester tester, List<String> keys) async {
-  for (String key in keys) {
+  for (final String key in keys) {
     await tester.tap(find.bySemanticsLabel(key).last);
     await tester.pump();
   }
@@ -97,7 +97,7 @@ String _typed(WidgetTester tester) => tester.widget<MathField>(find.byType(MathF
 
 void main() {
   setUpAll(() async {
-    FontLoader loader = FontLoader('packages/forui/Inter');
+    final FontLoader loader = FontLoader('packages/forui/Inter');
     loader.addFont(rootBundle.load('packages/forui/assets/fonts/inter/Inter.ttf'));
     await loader.load();
   });
@@ -113,7 +113,7 @@ void main() {
         ],
       ),
     );
-    final theme = buildAppTheme(Brightness.light, style: .modern, gradeColor: GradeColors.second.background);
+    final FThemeData theme = buildAppTheme(Brightness.light, style: .modern, gradeColor: GradeColors.second.background);
     await tester.pumpWidget(
       _app(
         const QuestionCategoryPickerPage(chapterId: 'maths'),
@@ -140,11 +140,11 @@ void main() {
   });
 
   testWidgets('The modern style shows the same results and correction as the neo-brutalism style', (tester) async {
-    final theme = buildAppTheme(Brightness.dark, style: .modern, gradeColor: GradeColors.second.background);
-    final questions = [
+    final FThemeData theme = buildAppTheme(Brightness.dark, style: .modern, gradeColor: GradeColors.second.background);
+    final List<ChapterQuestionContext<Object?>> questions = [
       for (int i = 1; i <= 2; i++) ChapterQuestionContext(InputQuestion(chapterId: 'maths', text: 'Combien font $i + 1 ?', answer: '${i + 1}')),
     ];
-    const answers = [Answer(object: '2', isCorrect: true), Answer(object: '4')];
+    const List<Answer<String>> answers = [Answer(object: '2', isCorrect: true), Answer(object: '4')];
     await tester.pumpWidget(
       _app(
         EndOfQuestions(questions: questions, answers: answers, onDone: () {}),
@@ -162,13 +162,13 @@ void main() {
 
   testWidgets('A series advances exactly once per answer and reviews the correct score', (tester) async {
     SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
-    final questions = [
+    final List<ChapterQuestionContext<Object?>> questions = [
       for (int i = 1; i <= 3; i++) ChapterQuestionContext(InputQuestion(chapterId: 'maths', text: 'Combien font $i + 1 ?', answer: '${i + 1}')),
     ];
     await tester.pumpWidget(_app(QuestionsPage(questions: questions, enableCounter: true)));
     await tester.pumpAndSettle();
-    final container = ProviderScope.containerOf(tester.element(find.byType(QuestionsPage)));
-    final chapters = container.listen(chapterListProvider, (_, _) {});
+    final ProviderContainer container = ProviderScope.containerOf(tester.element(find.byType(QuestionsPage)));
+    final ProviderSubscription<AsyncValue<List<Chapter>>> chapters = container.listen(chapterListProvider, (_, _) {});
     addTearDown(chapters.close);
     await tester.pump(const Duration(seconds: 2));
     for (int i = 1; i <= 3; i++) {
@@ -176,13 +176,13 @@ void main() {
       expect(_typed(tester), isEmpty);
       await _type(tester, ['2']);
       await tester.pumpAndSettle();
-      final submit = find.text(i == 3 ? 'Terminer' : 'Suivant');
+      final Finder submit = find.text(i == 3 ? 'Terminer' : 'Suivant');
       await tester.tap(submit);
       // A second tap before the next frame must not submit another answer.
       await tester.tap(submit);
       await tester.pumpAndSettle();
     }
-    final end = tester.widget<EndOfQuestions>(find.byType(EndOfQuestions));
+    final EndOfQuestions end = tester.widget<EndOfQuestions>(find.byType(EndOfQuestions));
     expect(end.answers.map((answer) => answer.isCorrect), [true, false, false]);
     expect(end.duration!.inSeconds, greaterThanOrEqualTo(2));
     expect(container.read(clapScoreProvider).value?.value, 1);
@@ -194,7 +194,7 @@ void main() {
   });
 
   testWidgets('System back asks before leaving a series and exits the results directly', (tester) async {
-    final question = ChapterQuestionContext(const InputQuestion(chapterId: 'maths', text: '1 + 1 ?', answer: '2'));
+    final ChapterQuestionContext<Object?> question = ChapterQuestionContext(const InputQuestion(chapterId: 'maths', text: '1 + 1 ?', answer: '2'));
     await tester.pumpWidget(
       _app(
         Builder(
@@ -233,10 +233,10 @@ void main() {
   });
 
   testWidgets('Trying an unsaved question does not affect scores or revision dates', (tester) async {
-    final question = ChapterQuestionContext.custom(const InputQuestion(chapterId: 'custom-1', text: '1 + 1 ?', answer: '2'));
+    final ChapterQuestionContext<Object?> question = ChapterQuestionContext.custom(const InputQuestion(chapterId: 'custom-1', text: '1 + 1 ?', answer: '2'));
     await tester.pumpWidget(_app(QuestionsPage(questions: [question], preview: true)));
     await tester.pumpAndSettle();
-    final container = ProviderScope.containerOf(tester.element(find.byType(QuestionsPage)));
+    final ProviderContainer container = ProviderScope.containerOf(tester.element(find.byType(QuestionsPage)));
     await _type(tester, ['2']);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Terminer'));
@@ -256,7 +256,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final tile = find.text('Calcul mental');
+    final Finder tile = find.text('Calcul mental');
     // The list builds its children lazily: the first scroll only reveals the real extent.
     await tester.ensureVisible(tile);
     await tester.pumpAndSettle();
@@ -322,7 +322,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text("C'est parti !"));
     await tester.pumpAndSettle();
-    final page = tester.widget<QuestionsPage>(find.byType(QuestionsPage));
+    final QuestionsPage page = tester.widget<QuestionsPage>(find.byType(QuestionsPage));
     expect(page.enableCounter, isTrue);
     expect(page.questions, hasLength(20));
     expect(page.questions.every((context) => context is InputQuestionContext && context.question.chapterId == 'troisieme'), isTrue);
@@ -368,7 +368,7 @@ void main() {
     final question = ChapterQuestionContext(
       const InputQuestion(chapterId: 'seconde', text: 'Quelle est la moitié de −3 ?', answer: '-1,5', decimalOnly: true, explanation: 'On divise par deux.'),
     ) as InputQuestionContext;
-    Answer? submitted;
+    Answer<Object?>? submitted;
     await tester.pumpWidget(
       _app(
         QuestionDisplay(
@@ -389,7 +389,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_typed(tester), '-1,5');
     await tester.tap(find.text('Terminer'));
-    expect(question.verify(submitted!.object), isTrue);
+    expect(question.verify(submitted!.object as String), isTrue);
     await tester.pumpWidget(
       _app(
         AnswersReview(

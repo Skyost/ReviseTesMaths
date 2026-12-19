@@ -10,11 +10,11 @@ void main() {
 
   final DateTime now = DateTime(2026, 12, 16, 10);
   final List<Chapter> chapters = [
-    for (String id in ['a', 'b', 'c', 'd', 'e']) chapter(id),
+    for (final String id in ['a', 'b', 'c', 'd', 'e']) chapter(id),
   ];
 
   test('chapters due the same day share a single reminder at the chosen hour', () {
-    List<RevisionReminder> reminders = planRevisionReminders(
+    final List<RevisionReminder> reminders = planRevisionReminders(
       chapters: chapters,
       levels: {
         'a': level('a', DateTime(2026, 12, 23, 9)),
@@ -30,7 +30,7 @@ void main() {
   });
 
   test('a chapter due after the reminder hour is announced the next day', () {
-    List<RevisionReminder> reminders = planRevisionReminders(
+    final List<RevisionReminder> reminders = planRevisionReminders(
       chapters: chapters,
       levels: {'a': level('a', DateTime(2026, 12, 20, 18, 30))},
       hour: 17,
@@ -55,7 +55,7 @@ void main() {
   });
 
   test('Chapters with past reminders, never revised or out of the grade are skipped', () {
-    List<RevisionReminder> reminders = planRevisionReminders(
+    final List<RevisionReminder> reminders = planRevisionReminders(
       chapters: chapters,
       levels: {
         'a': level('a', DateTime(2026, 12, 1)),
@@ -70,11 +70,11 @@ void main() {
   });
 
   test('long lists are shortened and the number of reminders is capped', () {
-    Map<String, MemorizationLevel> levels = {for (Chapter c in chapters) c.id: level(c.id, DateTime(2026, 12, 18, 7))};
-    RevisionReminder reminder = planRevisionReminders(chapters: chapters, levels: levels, hour: 18, now: now).single;
+    final Map<String, MemorizationLevel> levels = {for (final Chapter c in chapters) c.id: level(c.id, DateTime(2026, 12, 18, 7))};
+    final RevisionReminder reminder = planRevisionReminders(chapters: chapters, levels: levels, hour: 18, now: now).single;
     expect(reminder.body, '5 chapitres sont à réviser : « Chapitre a », « Chapitre b », « Chapitre c »…');
 
-    List<Chapter> many = [for (int i = 0; i < 100; i++) chapter('$i')];
+    final List<Chapter> many = [for (int i = 0; i < 100; i++) chapter('$i')];
     expect(
       planRevisionReminders(
         chapters: many,

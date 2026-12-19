@@ -5,6 +5,7 @@ import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/daily_revision.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
@@ -55,7 +56,7 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      bool showIntro = await ref.readOnce(showIntroSettingsEntryProvider.future);
+      final bool showIntro = await ref.readOnce(showIntroSettingsEntryProvider.future);
       if (!mounted) {
         return;
       }
@@ -92,10 +93,10 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
 
   /// Creates the body widgets.
   List<Widget> createBodyWidgets(List<Chapter> chapters) {
-    bool enableMemorizationChips = ref.watch(enableMemorizationChipsSettingsEntryProvider).value == true;
-    Map<String, MemorizationLevel>? memorizationLevels = enableMemorizationChips ? ref.watch(currentGradeMemorizationLevelProvider).value : null;
-    List<Chapter> due = enableMemorizationChips ? ref.watch(dueChaptersProvider) : [];
-    final grade = ref.watch(currentGradeProvider).value;
+    final bool enableMemorizationChips = ref.watch(enableMemorizationChipsSettingsEntryProvider).value == true;
+    final Map<String, MemorizationLevel>? memorizationLevels = enableMemorizationChips ? ref.watch(currentGradeMemorizationLevelProvider).value : null;
+    final List<Chapter> due = enableMemorizationChips ? ref.watch(dueChaptersProvider) : [];
+    final Grade? grade = ref.watch(currentGradeProvider).value;
     return [
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -179,11 +180,11 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
 
   /// Opens a mixed series from the chapters with a red chip.
   Future<void> startDailyRevision(List<Chapter> due) => loadSeries(() async {
-    List<ChapterQuestion> questions = await ref.read(questionDaoProvider).listQuestionsInChapters(due.map((chapter) => chapter.id));
+    final List<ChapterQuestion> questions = await ref.read(questionDaoProvider).listQuestionsInChapters(due.map((chapter) => chapter.id));
     if (!mounted) {
       return;
     }
-    final series = prepareDailyRevision(due, questions);
+    final List<ChapterQuestionContext<Object?>> series = prepareDailyRevision(due, questions);
     if (series.isEmpty) {
       throw const FormatException('Aucune question à réviser.');
     }
@@ -192,7 +193,7 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
 
   /// Starts a mental calculation series.
   Future<void> startMentalCalculation() => loadSeries(() async {
-    List<ChapterQuestion> exercises = await ref.readOnce(mentalCalculationExercisesProvider.future);
+    final List<ChapterQuestion> exercises = await ref.readOnce(mentalCalculationExercisesProvider.future);
     if (!mounted) {
       return;
     }
@@ -209,12 +210,12 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
 
   /// Starts a fluency series, at the level of the current grade by default.
   Future<void> startFluency() => loadSeries(() async {
-    List<Chapter> levels = await ref.readOnce(fluencyLevelListProvider.future);
+    final List<Chapter> levels = await ref.readOnce(fluencyLevelListProvider.future);
     if (!mounted) {
       return;
     }
-    String? gradeId = ref.read(currentGradeProvider).value?.id;
-    Chapter? level = defaultFluencyLevel(levels, gradeId);
+    final String? gradeId = ref.read(currentGradeProvider).value?.id;
+    final Chapter? level = defaultFluencyLevel(levels, gradeId);
     if (level == null) {
       throw const FormatException('Aucun niveau disponible pour les automatismes.');
     }
@@ -232,7 +233,7 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
   /// Applies the automatic refresh preference only at startup. Pulling down
   /// to refresh must still work when automatic downloads have been disabled.
   Future<void> refreshGrade({bool automatic = false}) async {
-    Grade? grade = await ref.read(currentGradeProvider.future);
+    final Grade? grade = await ref.read(currentGradeProvider.future);
     if (!mounted) {
       return;
     }
@@ -244,7 +245,7 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
       return;
     }
     if (mounted) {
-      bool success = await ref.read(currentGradeProvider.notifier).refreshGrade();
+      final bool success = await ref.read(currentGradeProvider.notifier).refreshGrade();
       if (mounted && !automatic && !success) {
         await showMessageDialog(
           context: context,
@@ -260,7 +261,7 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
 class _CurrentGrade extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    Grade? grade = ref.watch(currentGradeProvider).value;
+    final Grade? grade = ref.watch(currentGradeProvider).value;
     return grade == null
         ? const SizedBox.shrink()
         : AppCard(
@@ -292,13 +293,13 @@ class _CurrentGrade extends ConsumerWidget {
   /// Uses the longest label that fits beside the book icon at the current text size.
   static Widget _courseLabel(BuildContext context, BoxConstraints constraints) {
     const fullLabel = 'Voir sur mes-cours-de-maths.fr';
-    final style = DefaultTextStyle.of(context).style.copyWith(
+    final TextStyle style = DefaultTextStyle.of(context).style.copyWith(
       fontWeight: MediaQuery.boldTextOf(context) ? FontWeight.bold : null,
       letterSpacing: MediaQuery.maybeLetterSpacingOverrideOf(context),
       wordSpacing: MediaQuery.maybeWordSpacingOverrideOf(context),
     );
     for (final label in const [fullLabel, 'Voir en ligne']) {
-      double width = TextPainter.computeWidth(
+      final double width = TextPainter.computeWidth(
         text: TextSpan(text: label, style: style),
         textDirection: Directionality.of(context),
         textScaler: MediaQuery.textScalerOf(context),

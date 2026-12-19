@@ -10,18 +10,18 @@ import 'package:revise_tes_maths/model/pedagogy/chapter.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 /// Downloads a document from the questions API. Bound the wait when the
 /// connection is lost during the initial grade selection or a refresh.
 Future<T> _download<T>(String endpoint) async {
-  http.Response response = await http.get(Uri.parse('$kApiUrl$endpoint')).timeout(const Duration(seconds: 20));
+  final http.Response response = await http.get(Uri.parse('$kApiUrl$endpoint')).timeout(const Duration(seconds: 20));
   if (response.statusCode != 200) {
     throw HttpException('Impossible de télécharger les données (${response.statusCode}).');
   }
-  Object? data = jsonDecode(utf8.decode(response.bodyBytes));
+  final Object? data = jsonDecode(utf8.decode(response.bodyBytes));
   if (data is! T) {
     throw const FormatException('Données inattendues.');
   }
@@ -29,7 +29,7 @@ Future<T> _download<T>(String endpoint) async {
 }
 
 /// The grades provider.
-final gradeListProvider = AsyncNotifierProvider.autoDispose<GradeListNotifier, List<Grade>>(GradeListNotifier.new);
+final AsyncNotifierProvider<GradeListNotifier, List<Grade>> gradeListProvider = AsyncNotifierProvider.autoDispose<GradeListNotifier, List<Grade>>(GradeListNotifier.new);
 
 /// The grades notifier.
 class GradeListNotifier extends AsyncNotifier<List<Grade>> {
@@ -39,7 +39,7 @@ class GradeListNotifier extends AsyncNotifier<List<Grade>> {
   /// Refreshes the list and lets the picker offer a retry on failure.
   Future<void> refreshGrades() async {
     state = const AsyncLoading();
-    AsyncValue<List<Grade>> result = await AsyncValue.guard(_getGrades);
+    final AsyncValue<List<Grade>> result = await AsyncValue.guard(_getGrades);
     if (ref.mounted) {
       state = result;
     }
@@ -47,9 +47,9 @@ class GradeListNotifier extends AsyncNotifier<List<Grade>> {
 
   /// Fetches the grade summaries in parallel, keeping the course order.
   Future<List<Grade>> _getGrades() async {
-    List urls = await _download<List>('/index.json');
+    final List<Object?> urls = await _download<List<Object?>>('/index.json');
     return Future.wait([
-      for (String url in urls) _download<Map<String, dynamic>>('$url/index.json').then(Grade.fromJson),
+      for (final url in urls.cast<String>()) _download<Map<String, dynamic>>('$url/index.json').then(Grade.fromJson),
     ]);
   }
 }
@@ -70,7 +70,7 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
 
   /// Refreshes the current grade without clearing the locally saved questions.
   Future<bool> refreshGrade() async {
-    Grade? grade = await future;
+    final Grade? grade = await future;
     return grade != null && await changeGrade(grade);
   }
 
@@ -78,10 +78,10 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
   /// before replacing the local copy.
   /// Returns false if the user needs to retry or has since picked another grade.
   Future<bool> changeGrade(Grade grade) async {
-    int request = ++_request;
+    final int request = ++_request;
     try {
       // The local list may predate the publication of some chapters.
-      List<GradeBundle> bundles = await Future.wait([grade.id, ...kSharedGradeIds].map(GradeBundle.download));
+      final List<GradeBundle> bundles = await Future.wait([grade.id, ...kSharedGradeIds].map(GradeBundle.download));
       if (!ref.mounted || request != _request) {
         return false;
       }
@@ -89,8 +89,8 @@ class CurrentGradeNotifier extends AsyncNotifier<Grade?> {
           .read(questionDaoProvider)
           .replaceContent(
             grade: bundles.first.grade,
-            chapters: [for (GradeBundle bundle in bundles) ...bundle.chapters],
-            questions: [for (GradeBundle bundle in bundles) ...bundle.questions],
+            chapters: [for (final GradeBundle bundle in bundles) ...bundle.chapters],
+            questions: [for (final GradeBundle bundle in bundles) ...bundle.questions],
           );
       if (!ref.mounted) {
         return false;
@@ -135,10 +135,10 @@ class Grade extends Equatable {
   /// Creates a new grade instance.
   Grade.fromJson(Map<String, dynamic> json)
     : this(
-        id: json['id'],
-        name: json['name'],
-        short: json['short'],
-        chapters: json['chapters'].cast<String>(),
+        id: json['id'] as String,
+        name: json['name'] as String,
+        short: json['short'] as String,
+        chapters: (json['chapters'] as List<Object?>).cast<String>(),
       );
 
   /// Converts the grade to a JSON map.
@@ -176,7 +176,7 @@ class GradeBundle {
 
   /// Downloads a grade bundle.
   static Future<GradeBundle> download(String gradeId) async {
-    GradeBundle bundle = GradeBundle.fromJson(await _download<Map<String, dynamic>>('/$gradeId/bundle.json'));
+    final GradeBundle bundle = GradeBundle.fromJson(await _download<Map<String, dynamic>>('/$gradeId/bundle.json'));
     if (bundle.grade.id != gradeId) {
       throw const FormatException('Classe inattendue.');
     }
@@ -185,22 +185,22 @@ class GradeBundle {
 
   /// Reads a grade bundle and checks its contents against the chapter and question URLs.
   factory GradeBundle.fromJson(Map<String, dynamic> json) {
-    Grade grade = Grade.fromJson(json);
-    List<Chapter> chapters = [];
-    List<ChapterQuestion> questions = [];
-    List content = json['content'];
+    final Grade grade = Grade.fromJson(json);
+    final List<Chapter> chapters = [];
+    final List<ChapterQuestion> questions = [];
+    final List<Map<String, dynamic>> content = (json['content'] as List<Object?>).cast<Map<String, dynamic>>();
     if (content.isEmpty || content.length != grade.chapterCount) {
       throw const FormatException('Liste de chapitres incomplète.');
     }
-    for (Map<String, dynamic> data in content) {
-      Chapter chapter = Chapter.fromJson(grade.id, data);
-      List items = data['content'];
+    for (final data in content) {
+      final Chapter chapter = Chapter.fromJson(grade.id, data);
+      final List<Map<String, dynamic>> items = (data['content'] as List<Object?>).cast<Map<String, dynamic>>();
       if (grade._chapters[chapters.length] != '/${grade.id}/${chapter.id}' || items.isEmpty || items.length != chapter.questionCount) {
         throw FormatException('Chapitre incomplet ou inattendu (${chapter.id}).');
       }
       chapters.add(chapter);
-      for (Map<String, dynamic> item in items) {
-        ChapterQuestion? question = ChapterQuestion.fromJson(chapter.id, item);
+      for (final item in items) {
+        final ChapterQuestion? question = ChapterQuestion.fromJson(chapter.id, item);
         if (question != null) {
           questions.add(question);
         }
@@ -210,7 +210,7 @@ class GradeBundle {
       throw const FormatException('Exercices de calcul mental incomplets.');
     }
     if (grade.id == kFluencyGradeId) {
-      Set<String> levels = questions.map((question) => question.chapterId).toSet();
+      final Set<String> levels = questions.map((question) => question.chapterId).toSet();
       chapters.removeWhere((chapter) => !levels.contains(chapter.id));
       if (chapters.isEmpty) {
         throw const FormatException('Aucun niveau disponible pour les automatismes.');

@@ -83,9 +83,9 @@ class AssociationQuestionWidget extends StatelessWidget {
 
   /// Gives both sides of a completed pair room to wrap on narrow screens.
   FTile _createPairWidget(BuildContext context, int index) {
-    Widget prompt = QuestionTextWidget(text: questionContext.parsedQuestions[index]);
-    int? selected = answer.object[index];
-    int? value = displayFeedback ? questionContext.targetAssociations[index] : selected;
+    final Widget prompt = QuestionTextWidget(text: questionContext.parsedQuestions[index]);
+    final int? selected = answer.object[index];
+    final int? value = displayFeedback ? questionContext.targetAssociations[index] : selected;
     if (value == null) {
       return FTile(
         title: prompt,
@@ -95,7 +95,7 @@ class AssociationQuestionWidget extends StatelessWidget {
             size: context.theme.typography.display.xl2.fontSize,
           ),
           onAcceptWithDetails: (details) {
-            Map<int, int> newAnswers = Map.of(answer.object);
+            final Map<int, int> newAnswers = Map.of(answer.object);
             newAnswers[index] = details.data;
             onAnswerUpdated?.call(newAnswers);
           },
@@ -126,8 +126,8 @@ class AssociationQuestionWidget extends StatelessWidget {
 
   /// Sizes each answer to its content, including the undo icon once selected.
   Widget createAnswerWidget(BuildContext context, int i) {
-    bool selected = answer.object.containsValue(i);
-    Widget button = FButton(
+    final bool selected = answer.object.containsValue(i);
+    final Widget button = FButton(
       variant: .outline,
       selected: selected,
       mainAxisSize: .min,
@@ -153,7 +153,7 @@ class AssociationQuestionWidget extends StatelessWidget {
 
   /// Fills the first vacant slot, or clears the slot holding this answer.
   void _toggleAnswer(int index) {
-    Map<int, int> newAnswers = Map.of(answer.object);
+    final Map<int, int> newAnswers = Map.of(answer.object);
     if (newAnswers.containsValue(index)) {
       newAnswers.removeWhere((key, value) => value == index);
     } else {

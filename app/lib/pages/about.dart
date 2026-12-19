@@ -6,14 +6,14 @@ import 'package:material_ui/material_ui.dart' show MaterialPageRoute;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/pages/licenses.dart';
-import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/animations/fade_in.dart';
+import 'package:revise_tes_maths/widgets/animations/typewriter_text.dart';
+import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/app_illustration.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/link_button.dart';
 import 'package:revise_tes_maths/widgets/tiles.dart';
-import 'package:revise_tes_maths/widgets/animations/typewriter_text.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// The version of the installed application.
@@ -31,8 +31,8 @@ class AboutPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final info = ref.watch(packageInfoProvider).value;
-    final version = info == null ? null : '${info.version} (${info.buildNumber})';
+    final PackageInfo? info = ref.watch(packageInfoProvider).value;
+    final String? version = info == null ? null : '${info.version} (${info.buildNumber})';
     return AppScaffold(
       header: backHeader(context, 'À propos'),
       children: [

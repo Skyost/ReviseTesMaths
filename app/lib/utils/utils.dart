@@ -15,10 +15,10 @@ extension RandomUtils on Random {
 extension ColorUtils on Color {
   /// Returns a lighter version of this color.
   Color lighten([double amount = .1]) {
-    assert(amount >= 0 && amount <= 1);
+    assert(amount >= 0 && amount <= 1, 'The amount must be between 0 and 1.');
 
-    HSLColor hsl = HSLColor.fromColor(this);
-    HSLColor hslLight = hsl.withLightness((hsl.lightness + amount).clamp(0.0, 1.0));
+    final HSLColor hsl = HSLColor.fromColor(this);
+    final HSLColor hslLight = hsl.withLightness((hsl.lightness + amount).clamp(0.0, 1.0));
 
     return hslLight.toColor();
   }
@@ -43,8 +43,8 @@ extension DateTimeUtils on DateTime {
 extension DurationUtils on Duration {
   /// Returns the duration formatted as `mm:ss` or `hh:mm:ss` after the first hour.
   String get hms {
-    int minutes = inMinutes % Duration.minutesPerHour;
-    int seconds = inSeconds % Duration.secondsPerMinute;
+    final int minutes = inMinutes % Duration.minutesPerHour;
+    final int seconds = inSeconds % Duration.secondsPerMinute;
     String result = '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
     if (inHours > 0) {
       result = '${inHours.toString().padLeft(2, '0')}:$result';
@@ -57,8 +57,10 @@ extension DurationUtils on Duration {
 extension IterableUtils<T> on Iterable<T> {
   /// Returns the first element satisfying [test], or `null` if there are none.
   T? firstWhereOrNull(bool Function(T element) test) {
-    for (var element in this) {
-      if (test(element)) return element;
+    for (final element in this) {
+      if (test(element)) {
+        return element;
+      }
     }
     return null;
   }
@@ -69,16 +71,16 @@ extension ListUtils<T> on List<T> {
   /// Shuffles [list] in place and returns a `Map<int, int>` mapping original indices to new indices.
   Map<int, int> shuffleWithPermutation([Random? random]) {
     random ??= Random();
-    List<int> permutation = List<int>.generate(length, (i) => i);
+    final List<int> permutation = List<int>.generate(length, (i) => i);
 
     for (int i = length - 1; i > 0; i--) {
-      int j = random.nextInt(i + 1);
+      final int j = random.nextInt(i + 1);
 
-      T temp = this[i];
+      final T temp = this[i];
       this[i] = this[j];
       this[j] = temp;
 
-      int tempIndex = permutation[i];
+      final int tempIndex = permutation[i];
       permutation[i] = permutation[j];
       permutation[j] = tempIndex;
     }

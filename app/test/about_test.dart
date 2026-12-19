@@ -20,7 +20,7 @@ void main() {
       ProviderScope(
         overrides: [
           licensesProvider.overrideWith(
-            (_) async => const [
+            (_) => const [
               MapEntry('Flutter', [
                 LicenseEntryWithLineBreaks(['Flutter'], 'Flutter license'),
               ]),
@@ -65,7 +65,7 @@ void main() {
 
   testWidgets('The licenses of the bundled fonts are available', (tester) async {
     registerFontLicenses();
-    final packages = await tester.runAsync(() async => [await for (final entry in LicenseRegistry.licenses) ...entry.packages]);
+    final List<String>? packages = await tester.runAsync(() async => [await for (final entry in LicenseRegistry.licenses) ...entry.packages]);
     expect(packages, containsAll(['Caveat', 'Luckiest Guy', 'Nunito']));
   });
 }

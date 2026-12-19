@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 /// The items of a question being written, with their answers.
 class AssociationDraft extends AnswerDraft {
@@ -11,7 +11,7 @@ class AssociationDraft extends AnswerDraft {
 
   /// Creates a new association draft, from the [question] being edited if any.
   AssociationDraft([AssociationQuestion? question]) {
-    for (MapEntry<String, String> entry in question?.associations.entries ?? const <MapEntry<String, String>>[]) {
+    for (final MapEntry<String, String> entry in question?.associations.entries ?? const <MapEntry<String, String>>[]) {
       associations.add((item: textController(entry.key), answer: textController(entry.value)));
     }
     while (associations.length < 2) {
@@ -33,7 +33,7 @@ class AssociationDraft extends AnswerDraft {
 
   /// Removes the row at [index].
   void removeAt(int index) {
-    final removed = associations.removeAt(index);
+    final ({TextEditingController answer, TextEditingController item}) removed = associations.removeAt(index);
     disposeTextController(removed.item);
     disposeTextController(removed.answer);
     notifyListeners();
@@ -41,7 +41,7 @@ class AssociationDraft extends AnswerDraft {
 
   @override
   String? validate() {
-    List<({String item, String answer})> filled = _filled;
+    final List<({String item, String answer})> filled = _filled;
     if (filled.any((association) => association.item.isEmpty || association.answer.isEmpty)) {
       return 'Chaque élément doit avoir sa réponse.';
     }
@@ -83,7 +83,7 @@ class _AssociationFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<({TextEditingController item, TextEditingController answer})> associations = draft.associations;
+    final List<({TextEditingController item, TextEditingController answer})> associations = draft.associations;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -23,14 +23,14 @@ sealed class Score<T extends ScoreData> extends AsyncNotifier<T> {
 
   /// Returns the score data.
   Future<Map<String, dynamic>> _readData() async {
-    SharedPreferencesWithCache preferences = await ref.watch(sharedPreferencesProvider.future);
+    final SharedPreferencesWithCache preferences = await ref.watch(sharedPreferencesProvider.future);
     return preferences.getJson(_key) ?? {};
   }
 
   /// Updates the state, then saves the score data.
   Future<void> _save(T score, Map<String, dynamic> data) async {
     state = AsyncData(score);
-    SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
+    final SharedPreferencesWithCache preferences = await ref.read(sharedPreferencesProvider.future);
     await preferences.setJson(_key, data);
   }
 }

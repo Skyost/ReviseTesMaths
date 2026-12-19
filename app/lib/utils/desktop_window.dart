@@ -7,8 +7,8 @@ import 'package:window_manager/window_manager.dart';
 final desktopWindowProvider = FutureProvider<Window?>((ref) async {
   // The Linux and Windows runners show their window on the first frame.
   await WidgetsBinding.instance.waitUntilFirstFrameRasterized;
-  final manager = WindowManager.instance;
-  final window = manager.getCurrent() ?? manager.getAll().singleOrNull;
+  const WindowManager manager = WindowManager.instance;
+  final Window? window = manager.getCurrent() ?? manager.getAll().singleOrNull;
   if (window != null) {
     window.titleBarStyle = TitleBarStyle.hidden;
     if (!kDebugMode) {

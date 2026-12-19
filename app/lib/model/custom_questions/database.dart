@@ -2,8 +2,8 @@ import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/database.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/utils/database.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 part 'database.g.dart';
 
@@ -50,8 +50,8 @@ class CustomQuestionDao extends DatabaseAccessor<AppDatabase> with _$CustomQuest
 
   /// Queries the decks and counts their questions.
   Selectable<CustomDeck> _queryDecks({int? id}) {
-    Expression<int> questionCount = customQuestionTable.id.count();
-    JoinedSelectStatement query =
+    final Expression<int> questionCount = customQuestionTable.id.count();
+    final JoinedSelectStatement<HasResultSet, Object?> query =
         select(customDeckTable).join([
             leftOuterJoin(customQuestionTable, customQuestionTable.deckId.equalsExp(customDeckTable.id)),
           ])
@@ -63,7 +63,7 @@ class CustomQuestionDao extends DatabaseAccessor<AppDatabase> with _$CustomQuest
     }
     return query.map(
       (row) {
-        DriftCustomDeck deck = row.readTable(customDeckTable);
+        final DriftCustomDeck deck = row.readTable(customDeckTable);
         return CustomDeck(
           id: deck.id,
           name: deck.name,
@@ -100,7 +100,7 @@ class CustomQuestionDao extends DatabaseAccessor<AppDatabase> with _$CustomQuest
 
   /// Returns a question, if it still exists.
   Future<CustomQuestion?> getQuestion(int id) async {
-    DriftCustomQuestion? question = await (select(customQuestionTable)..where((question) => question.id.equals(id))).getSingleOrNull();
+    final DriftCustomQuestion? question = await (select(customQuestionTable)..where((question) => question.id.equals(id))).getSingleOrNull();
     return question?.asCustomQuestion;
   }
 
@@ -128,7 +128,7 @@ final customQuestionDaoProvider = Provider<CustomQuestionDao>((ref) => ref.watch
 extension _ReviseTesMaths on DriftCustomQuestion {
   /// Converts this instance to a [CustomQuestion].
   CustomQuestion? get asCustomQuestion {
-    ChapterQuestion? question = CustomQuestion.questionFromJson(deckId, data);
+    final ChapterQuestion? question = CustomQuestion.questionFromJson(deckId, data);
     return question == null
         ? null
         : CustomQuestion(

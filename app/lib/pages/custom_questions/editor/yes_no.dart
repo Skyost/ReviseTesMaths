@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/pages/custom_questions/editor/draft.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 
 /// Whether the statement of a question being written is true.
 class YesNoDraft extends AnswerDraft {
@@ -32,7 +32,7 @@ class YesNoDraft extends AnswerDraft {
   Widget buildFields() => FTileGroup(
     label: const Text('Cette affirmation est…'),
     children: [
-      for (bool value in [true, false])
+      for (final bool value in [true, false])
         FTile(
           prefix: FRadio(
             value: answer == value,

@@ -7,11 +7,11 @@ import 'package:revise_tes_maths/utils/platform.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 /// A build without a public DSN has neither an SDK instance nor a switch.
-final errorReportingProvider = Provider((ref) => ErrorReporting(Env.sentryDsn));
+final Provider<ErrorReporting> errorReportingProvider = Provider((ref) => ErrorReporting(Env.sentryDsn));
 
 /// Wait for the saved choice without delaying the first frame.
 final errorReportingSettingsProvider = Provider<void>((ref) {
-  ErrorReporting reporting = ref.watch(errorReportingProvider);
+  final ErrorReporting reporting = ref.watch(errorReportingProvider);
   if (!reporting.isConfigured) {
     return;
   }
@@ -39,7 +39,7 @@ class ErrorReporting {
   late final bool isConfigured = _hasPublicDsn();
 
   bool _hasPublicDsn() {
-    Uri? uri = Uri.tryParse(_dsn);
+    final Uri? uri = Uri.tryParse(_dsn);
     if (uri == null || !{'https', 'http'}.contains(uri.scheme) || uri.host.isEmpty || uri.hasQuery || uri.hasFragment) {
       return false;
     }
@@ -50,7 +50,7 @@ class ErrorReporting {
   Future<void> setEnabled(bool enabled) {
     _enabled = enabled && isConfigured;
     return _pending = _pending.then((_) async {
-      bool start = _enabled;
+      final bool start = _enabled;
       if (start == _running) {
         return;
       }
@@ -97,7 +97,7 @@ class ErrorReporting {
 
   /// Exception messages and Flutter diagnostics can contain answers or custom questions.
   SentryEvent? _beforeSend(SentryEvent event, Hint hint) {
-    final exceptions = event.exceptions;
+    final List<SentryException>? exceptions = event.exceptions;
     if (!_enabled || exceptions == null || exceptions.isEmpty) {
       return null;
     }
@@ -121,7 +121,7 @@ class ErrorReporting {
             value: null,
             mechanism: switch (exception.mechanism) {
               null => null,
-              final mechanism => Mechanism(type: mechanism.type, handled: mechanism.handled),
+              final Mechanism mechanism => Mechanism(type: mechanism.type, handled: mechanism.handled),
             },
             stackTrace: exception.stackTrace,
           ),

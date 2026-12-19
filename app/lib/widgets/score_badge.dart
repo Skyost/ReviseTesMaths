@@ -16,7 +16,7 @@ class ScoreBadgeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppPalette palette = context.palette;
+    final AppPalette palette = context.palette;
     return DecoratedBox(
       decoration: ShapeDecoration(
         color: palette.original ? palette.raised : context.theme.colors.card,

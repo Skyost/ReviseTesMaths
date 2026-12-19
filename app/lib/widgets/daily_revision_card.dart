@@ -22,7 +22,7 @@ class DailyRevisionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppPalette palette = context.palette;
+    final AppPalette palette = context.palette;
     if (palette.original) {
       return NavigationTile(
         prefix: const Icon(FLucideIcons.calendarCheck),
@@ -31,8 +31,8 @@ class DailyRevisionCard extends StatelessWidget {
         onPress: onPress,
       );
     }
-    final modern = palette.modern;
-    final text = context.theme.typography.body.sm.copyWith(color: palette.onAction, fontWeight: .w700);
+    final bool modern = palette.modern;
+    final TextStyle text = context.theme.typography.body.sm.copyWith(color: palette.onAction, fontWeight: .w700);
     final button = FButton(
       variant: .outline,
       size: .sm,
@@ -62,11 +62,13 @@ class DailyRevisionCard extends StatelessWidget {
                 children: [
                   Text(
                     'Révision du jour',
-                    style: modern ? text.copyWith(fontSize: 22, fontWeight: .w800, letterSpacing: -0.8, height: 1.3) : const TextStyle(fontFamily: kDisplayFontFamily, fontSize: 22, height: 1.25, color: AppPalette.ink),
+                    style: modern
+                        ? text.copyWith(fontSize: 22, fontWeight: .w800, letterSpacing: -0.8, height: 1.3)
+                        : const TextStyle(fontFamily: kDisplayFontFamily, fontSize: 22, height: 1.25, color: AppPalette.ink),
                   ),
                   Text(due.length == 1 ? due.single.name : 'Une série sur les chapitres à revoir.', style: text, maxLines: 3),
                   const SizedBox(height: kSeparatorSize * 1.5),
-                  modern ? button : FTheme(data: appThemes.light, child: button),
+                  if (modern) button else FTheme(data: appThemes.light, child: button),
                 ],
               ),
             ),
@@ -88,9 +90,9 @@ class _Sticker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppPalette palette = context.palette;
-    final modern = palette.modern;
-    final color = modern ? context.theme.colors.primary : AppPalette.ink;
+    final AppPalette palette = context.palette;
+    final bool modern = palette.modern;
+    final Color color = modern ? context.theme.colors.primary : AppPalette.ink;
     return Transform.rotate(
       angle: modern ? 0 : 0.1,
       child: Container(
@@ -110,7 +112,9 @@ class _Sticker extends StatelessWidget {
             children: [
               Text(
                 '$count',
-                style: modern ? TextStyle(fontSize: 28, fontWeight: .w800, height: 1.1, color: color) : const TextStyle(fontFamily: kDisplayFontFamily, fontSize: 30, height: 1.1, color: AppPalette.ink),
+                style: modern
+                    ? TextStyle(fontSize: 28, fontWeight: .w800, height: 1.1, color: color)
+                    : const TextStyle(fontFamily: kDisplayFontFamily, fontSize: 30, height: 1.1, color: AppPalette.ink),
               ),
               Text(
                 count == 1 ? 'chapitre' : 'chapitres',

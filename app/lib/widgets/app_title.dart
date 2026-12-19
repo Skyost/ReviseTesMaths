@@ -6,14 +6,16 @@ import 'package:revise_tes_maths/widgets/animations/rainbow_text.dart';
 
 /// The welcome screen wordmark, with a single-line version for the home header.
 class AppTitle extends StatelessWidget {
+  /// Whether to fit the title on one line in the home header.
   final bool compact;
 
+  /// Creates the app title for the welcome screen or the home header.
   const AppTitle({super.key, this.compact = false});
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
-    final style = compact
+    final AppPalette palette = context.palette;
+    final TextStyle style = compact
         ? DefaultTextStyle.of(context).style
         : switch (palette.style) {
             .neoBrutalism => TextStyle(fontFamily: kDisplayFontFamily, fontSize: 44, letterSpacing: 0.5, color: context.theme.colors.foreground),

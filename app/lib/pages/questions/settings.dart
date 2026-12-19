@@ -40,13 +40,11 @@ class QuestionListSettingsSheet extends StatefulWidget {
     BuildContext context, {
     required T settings,
     required int maxQuestionCount,
-  }) {
-    return showAppSheet<T>(
-      context,
-      sheetHeight: settings.sheetHeight,
-      builder: (controller) => QuestionListSettingsSheet(scrollController: controller, maxQuestionCount: maxQuestionCount, settings: settings),
-    );
-  }
+  }) => showAppSheet<T>(
+    context,
+    sheetHeight: settings.sheetHeight,
+    builder: (controller) => QuestionListSettingsSheet(scrollController: controller, maxQuestionCount: maxQuestionCount, settings: settings),
+  );
 }
 
 /// The question list settings sheet state.
@@ -82,12 +80,12 @@ class _QuestionListSettingsSheetState extends State<QuestionListSettingsSheet> {
                 max: widget.maxQuestionCount,
                 onChange: changeNumberOfQuestions,
               ),
-              if (settings case FluencyQuestionListSettings fluency)
+              if (settings case final FluencyQuestionListSettings fluency)
                 _FluencyLevelSelect(
                   level: fluency.level,
                   onChange: (level) => setState(() => settings = fluency.copyWith(level: level)),
                 ),
-              if (settings case MentalCalculationQuestionListSettings mental) ...[
+              if (settings case final MentalCalculationQuestionListSettings mental) ...[
                 SheetSection(
                   title: 'Opérations',
                   child: _ToggleRow<Operation>(
@@ -175,8 +173,8 @@ class _FluencyLevelSelect extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    List<Chapter> levels = ref.watch(fluencyLevelListProvider).value ?? [];
-    Chapter? selected = levels.where((chapter) => chapter.id == level).firstOrNull;
+    final List<Chapter> levels = ref.watch(fluencyLevelListProvider).value ?? [];
+    final Chapter? selected = levels.where((chapter) => chapter.id == level).firstOrNull;
     if (selected == null) {
       return const SizedBox.shrink();
     }
@@ -186,7 +184,7 @@ class _FluencyLevelSelect extends ConsumerWidget {
         description: selected.description == null ? null : Text(selected.description!),
         contentConstraints: const FAutoWidthPortalConstraints(maxHeight: 360),
         items: {
-          for (Chapter chapter in levels) chapter.name: chapter.id,
+          for (final Chapter chapter in levels) chapter.name: chapter.id,
         },
         control: .managed(
           initial: level,
@@ -272,61 +270,60 @@ class QuestionCountTile extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return slider && max > 1
-        ? FTileGroup(
-            label: const Text('Nombre de questions'),
-            children: [
-              FTile(
-                title: FSlider(
-                  control: .managedDiscrete(
-                    initial: FSliderValue(max: (initial.clamp(1, max) - 1) / (max - 1)),
-                    onChange: (value) => onChange?.call(countFromOffset(value.max)),
-                  ),
-                  semanticFormatterCallback: (value) => countFromOffset(value.max).toString(),
-                  semanticValueFormatterCallback: (value) => countFromOffset(value).toString(),
-                  tooltipBuilder: (_, value) => Text(countFromOffset(value).toString()),
-                  marks: [
-                    for (int count = 1; count <= max; count++)
-                      FSliderMark(
-                        value: (count - 1) / (max - 1),
-                        tick: _showMark(count),
-                        label: _showMark(count) ? Text(count.toString()) : null,
-                      ),
-                  ],
+  Widget build(BuildContext context) => slider && max > 1
+      ? FTileGroup(
+          label: const Text('Nombre de questions'),
+          children: [
+            FTile(
+              title: FSlider(
+                control: .managedDiscrete(
+                  initial: FSliderValue(max: (initial.clamp(1, max) - 1) / (max - 1)),
+                  onChange: (value) => onChange?.call(countFromOffset(value.max)),
                 ),
+                semanticFormatterCallback: (value) => countFromOffset(value.max).toString(),
+                semanticValueFormatterCallback: (value) => countFromOffset(value).toString(),
+                tooltipBuilder: (_, value) => Text(countFromOffset(value).toString()),
+                marks: [
+                  for (int count = 1; count <= max; count++)
+                    FSliderMark(
+                      value: (count - 1) / (max - 1),
+                      tick: _showMark(count),
+                      label: _showMark(count) ? Text(count.toString()) : null,
+                    ),
+                ],
               ),
-            ],
-          )
-        : SheetSection(
-            title: 'Nombre de questions',
-            child: FTextField(
-              description: Align(
-                alignment: Alignment.centerRight,
-                child: HintText(
-                  'min. 1 & max. $max',
-                  textAlign: TextAlign.right,
-                  small: true,
-                ),
-              ),
-              control: .managed(
-                initial: TextEditingValue(text: initial.toString()),
-                onChange: (value) {
-                  final count = int.tryParse(value.text) ?? initial;
-                  onChange?.call(count.clamp(1, max));
-                },
-              ),
-              hint: initial.toString(),
-              keyboardType: TextInputType.number,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-              ],
             ),
-          );
-  }
+          ],
+        )
+      : SheetSection(
+          title: 'Nombre de questions',
+          child: FTextField(
+            description: Align(
+              alignment: Alignment.centerRight,
+              child: HintText(
+                'min. 1 & max. $max',
+                textAlign: TextAlign.right,
+                small: true,
+              ),
+            ),
+            control: .managed(
+              initial: TextEditingValue(text: initial.toString()),
+              onChange: (value) {
+                final int count = int.tryParse(value.text) ?? initial;
+                onChange?.call(count.clamp(1, max));
+              },
+            ),
+            hint: initial.toString(),
+            keyboardType: TextInputType.number,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+            ],
+          ),
+        );
 
   bool _showMark(int count) => count == 1 || count == max ~/ 2 || count == max;
 
+  /// Converts a slider position between zero and one to a count between one and [max].
   int countFromOffset(double offset) => ((max - 1) * offset).round() + 1;
 }
 
@@ -360,7 +357,7 @@ class _ToggleRow<T> extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     spacing: kSeparatorSize,
     children: [
-      for (T option in options)
+      for (final T option in options)
         Expanded(
           child: Semantics(
             label: label(option),
@@ -370,7 +367,7 @@ class _ToggleRow<T> extends StatelessWidget {
               variant: .outline,
               selected: value.contains(option),
               onPress: () {
-                Set<T> selection = {...value};
+                final Set<T> selection = {...value};
                 if (!selection.remove(option)) {
                   selection.add(option);
                 }

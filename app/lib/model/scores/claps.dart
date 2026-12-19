@@ -13,24 +13,24 @@ class ClapScore extends Score<ClapScoreData> {
 
   @override
   FutureOr<ClapScoreData> build() async {
-    Grade? grade = ref.watch(currentGradeProvider).value;
+    final Grade? grade = ref.watch(currentGradeProvider).value;
     if (grade == null) {
       return const ClapScoreData(value: -1);
     }
-    Map<String, dynamic> data = await _readData();
+    final Map<String, dynamic> data = await _readData();
     return ClapScoreData(
-      value: data[Score.valueKey] ?? 0,
+      value: data[Score.valueKey] as int? ?? 0,
       gradeId: grade.id,
     );
   }
 
   @override
   Future<void> onQuestionsFinished(int goodAnswersCount) async {
-    ClapScoreData data = await future;
+    final ClapScoreData data = await future;
     if (data.gradeId == null) {
       return;
     }
-    int value = data.value + goodAnswersCount;
+    final int value = data.value + goodAnswersCount;
     await _save(ClapScoreData(value: value, gradeId: data.gradeId), {Score.valueKey: value});
   }
 

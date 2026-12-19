@@ -11,7 +11,6 @@ import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
-import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/model/stats.dart';
@@ -21,6 +20,7 @@ import 'package:revise_tes_maths/pages/questions/end.dart';
 import 'package:revise_tes_maths/pages/questions/question_display.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths_questions/compiler.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:yaml/yaml.dart';
 
 import 'campaign.dart';
@@ -33,8 +33,8 @@ class Demo {
       if (item.data['listed'] != false)
         Grade(
           id: item.id,
-          name: item.data['name'],
-          short: item.data['short'],
+          name: item.data['name'] as String,
+          short: item.data['short'] as String,
           chapters: [for (final chapter in _metadata(_folder(item.id), 'chapter.yaml')) chapter.id],
         ),
   ];
@@ -50,7 +50,7 @@ class Demo {
 
   /// The mental calculation exercises.
   late final List<ChapterQuestion> mentalCalculation = [
-    for (String chapterId in [for (Operation operation in Operation.values) operation.name, 'chains']) _question('$kMentalCalculationGradeId/$chapterId/1'),
+    for (final String chapterId in [for (final Operation operation in Operation.values) operation.name, 'chains']) _question('$kMentalCalculationGradeId/$chapterId/1'),
   ];
 
   /// The real exercises used for the screenshots.
@@ -59,11 +59,11 @@ class Demo {
   late final AssociationQuestionContext pairs = _pairs();
 
   /// The result of a ten-question session with a single mistake.
-  late final List<QuestionContext> questions = [
+  late final List<QuestionContext<Object?>> questions = [
     choice,
     ...generateFluencyQuestions(
       [
-        for (File file in Directory('${_folder(kFluencyGradeId)}/seconde').listSync().whereType<File>().toList()..sort((a, b) => a.path.compareTo(b.path)))
+        for (final File file in Directory('${_folder(kFluencyGradeId)}/seconde').listSync().whereType<File>().toList()..sort((a, b) => a.path.compareTo(b.path)))
           if (path.basename(file.path) != 'chapter.yaml') _question('$kFluencyGradeId/seconde/${path.basenameWithoutExtension(file.path)}'),
       ],
       count: 9,
@@ -72,19 +72,19 @@ class Demo {
   ];
 
   /// The first answer is incorrect. All others use the expected result.
-  late final List<Answer> answers = [
+  late final List<Answer<Object?>> answers = [
     Answer<Set<int>>(object: {choice.parsedChoices.asMap().keys.firstWhere((index) => !choice.targetChoices.contains(index))}),
-    for (TypedAnswerContext context in questions.whereType<TypedAnswerContext>()) Answer<String>(object: context.expectedAnswer, isCorrect: true),
+    for (final TypedAnswerContext context in questions.whereType<TypedAnswerContext>()) Answer<String>(object: context.expectedAnswer, isCorrect: true),
   ];
 
   /// Reads and sorts a collection of grade or chapter files.
   static List<({String id, YamlMap data})> _metadata(String directory, String filename) {
-    final items = [
-      for (Directory entry in Directory(directory).listSync(followLinks: false).whereType<Directory>())
+    final List<({YamlMap data, String id})> items = [
+      for (final Directory entry in Directory(directory).listSync(followLinks: false).whereType<Directory>())
         if (File(path.join(entry.path, filename)).existsSync()) (id: path.basename(entry.path), data: loadYaml(File(path.join(entry.path, filename)).readAsStringSync()) as YamlMap),
     ];
     items.sort((a, b) {
-      int order = (a.data['order'] as int? ?? 999).compareTo(b.data['order'] as int? ?? 999);
+      final int order = (a.data['order'] as int? ?? 999).compareTo(b.data['order'] as int? ?? 999);
       return order == 0 ? a.id.compareTo(b.id) : order;
     });
     return items;
@@ -96,9 +96,9 @@ class Demo {
       Chapter(
         gradeId: gradeId,
         id: item.id,
-        name: item.data['name'],
-        iconCodePoint: item.data['icon'],
-        description: item.data['description'],
+        name: item.data['name'] as String,
+        iconCodePoint: item.data['icon'] as int,
+        description: item.data['description'] as String?,
       ),
   ];
 
@@ -108,14 +108,14 @@ class Demo {
   /// Reads a question with the compiler of the question bank, figure included.
   /// The [id] starts with the grade, such as `troisieme/fonctions/29`.
   static ChapterQuestion _question(String id) {
-    int separator = id.indexOf('/');
-    File file = File('${_folder(id.substring(0, separator))}${id.substring(separator)}.yaml');
+    final int separator = id.indexOf('/');
+    final File file = File('${_folder(id.substring(0, separator))}${id.substring(separator)}.yaml');
     return ChapterQuestion.fromJson(path.basename(file.parent.path), readQuestion(file))!;
   }
 
   /// Identify the exercise to replace when the bank changes a question type.
-  static T _context<T extends ChapterQuestionContext>(String id) {
-    final context = ChapterQuestionContext(_question(id));
+  static T _context<T extends ChapterQuestionContext<Object?>>(String id) {
+    final ChapterQuestionContext<Object?> context = ChapterQuestionContext(_question(id));
     if (context is! T) {
       throw FormatException('Exercice $id incompatible avec cette capture (${context.runtimeType} au lieu de $T).');
     }
@@ -124,7 +124,7 @@ class Demo {
 
   /// Restores a fixed order after the normal random shuffle.
   static ChoiceQuestionContext _choice() {
-    ChoiceQuestionContext context = _context('seconde/calcul-litteral-equations/8');
+    final ChoiceQuestionContext context = _context('seconde/calcul-litteral-equations/8');
     context.parsedChoices.setAll(0, context.question.choices);
     context.targetChoices
       ..clear()
@@ -134,7 +134,7 @@ class Demo {
 
   /// Keeps the first match visible and the two remaining choices in reverse order.
   static AssociationQuestionContext _pairs() {
-    AssociationQuestionContext context = _context('quatrieme/probabilites/15');
+    final AssociationQuestionContext context = _context('quatrieme/probabilites/15');
     context.parsedQuestions.setAll(0, context.question.associations.keys);
     context.parsedAnswers.setAll(0, context.question.associations.values.toList().reversed);
     for (int i = 0; i < context.parsedQuestions.length; i++) {
@@ -179,7 +179,7 @@ class Demo {
     Scene.figure || Scene.pairs => QuestionDisplay(
       questions: [
         ...questions.take(2),
-        scene == Scene.figure ? figure : pairs,
+        if (scene == Scene.figure) figure else pairs,
         ...questions.skip(3),
       ],
       answers: answers.take(2).toList(),

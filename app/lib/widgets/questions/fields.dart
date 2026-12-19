@@ -51,17 +51,17 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
   Widget build(BuildContext context) {
     int gap = 0;
     // Each gap is numbered in reading order, across the cells of the table.
-    List<List<Widget>> cells = [
-      for (List<List<FieldSegment>> row in widget.questionContext.parsedRows)
+    final List<List<Widget>> cells = [
+      for (final List<List<FieldSegment>> row in widget.questionContext.parsedRows)
         [
-          for (List<FieldSegment> cell in row)
+          for (final List<FieldSegment> cell in row)
             Wrap(
               alignment: WrapAlignment.center,
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: kTinySpacing,
               runSpacing: 6,
               children: [
-                for (FieldSegment segment in cell)
+                for (final FieldSegment segment in cell)
                   if (segment.answer == null) QuestionTextWidget(text: segment.text, textAlign: TextAlign.center) else buildGap(context, gap++),
               ],
             ),
@@ -94,7 +94,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
   ///
   /// A table wider than the screen is scaled down, so that every column stays visible.
   Widget buildTable(BuildContext context, List<List<Widget>> cells) {
-    FColors colors = context.theme.colors;
+    final FColors colors = context.theme.colors;
     return Center(
       child: FittedBox(
         fit: BoxFit.scaleDown,
@@ -105,7 +105,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
             defaultVerticalAlignment: TableCellVerticalAlignment.intrinsicHeight,
             border: TableBorder.all(color: colors.border, borderRadius: context.theme.style.borderRadius.md),
             children: [
-              for (List<Widget> row in cells)
+              for (final List<Widget> row in cells)
                 TableRow(
                   children: [
                     for (int column = 0; column < row.length; column++)
@@ -136,8 +136,8 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
         onTap: () => setState(() => focused = index),
       );
     }
-    bool correct = widget.questionContext.isCorrect(widget.answer.object, index);
-    Widget field = MathField(
+    final bool correct = widget.questionContext.isCorrect(widget.answer.object, index);
+    final Widget field = MathField(
       controller: controllers[index],
       compact: true,
       color: correct ? context.palette.right : context.palette.wrong,
@@ -160,11 +160,11 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
   }
 
   /// Sends the values of all gaps.
-  void onChanged() => widget.onAnswerUpdated?.call([for (MathFieldController controller in controllers) controller.text]);
+  void onChanged() => widget.onAnswerUpdated?.call([for (final MathFieldController controller in controllers) controller.text]);
 
   @override
   void dispose() {
-    for (MathFieldController controller in controllers) {
+    for (final MathFieldController controller in controllers) {
       controller.dispose();
     }
     super.dispose();

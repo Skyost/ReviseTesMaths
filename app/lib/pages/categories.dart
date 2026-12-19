@@ -37,7 +37,7 @@ class QuestionCategoryPickerPage extends ConsumerStatefulWidget {
 class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPickerPage> with SeriesLoader<QuestionCategoryPickerPage> {
   @override
   Widget build(BuildContext context) {
-    final chapter = ref.watch(chapterListProvider).value?.where((chapter) => chapter.id == widget.chapterId).firstOrNull;
+    final Chapter? chapter = ref.watch(chapterListProvider).value?.where((chapter) => chapter.id == widget.chapterId).firstOrNull;
     return AppScaffold(
       center: false,
       header: FHeader.nested(
@@ -76,8 +76,8 @@ class _QuestionCategoryPickerPageState extends ConsumerState<QuestionCategoryPic
 
   /// Asks for the series settings, then starts a series from the picked category.
   Future<void> onPicked(_Category item) => loadSeries(() async {
-    QuestionPoolParams pool = (chapterId: widget.chapterId, category: item.category);
-    int max = await ref.readOnce(questionCountProvider(pool).future);
+    final QuestionPoolParams pool = (chapterId: widget.chapterId, category: item.category);
+    final int max = await ref.readOnce(questionCountProvider(pool).future);
     if (!mounted) {
       return;
     }

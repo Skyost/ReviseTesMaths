@@ -34,12 +34,22 @@ Future<T?> showAppSheet<T>(
 
 /// A titled, scrollable sheet with an optional action after its content.
 class AppSheet extends StatelessWidget {
+  /// The heading above the sheet content.
   final String title;
+
+  /// The scroll controller supplied by the enclosing sheet, if any.
   final ScrollController? controller;
+
+  /// The sections displayed between the title and the action.
   final List<Widget> children;
+
+  /// An optional final control, such as a confirmation button.
   final Widget? action;
+
+  /// The vertical gap between successive sections.
   final double spacing;
 
+  /// Creates a sheet whose title and action scroll with its content.
   const AppSheet({
     super.key,
     required this.title,
@@ -51,7 +61,7 @@ class AppSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = [SheetTitle(title), ...children, ?action];
+    final List<Widget> content = [SheetTitle(title), ...children, ?action];
     return ListView(
       controller: controller,
       // Forui leaves the bottom inset to the content of bottom sheets.

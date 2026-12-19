@@ -11,10 +11,10 @@ import 'package:revise_tes_maths/widgets/questions/text.dart';
 /// The answers review sheet.
 class AnswersReview extends StatefulWidget {
   /// The questions.
-  final List<QuestionContext> questions;
+  final List<QuestionContext<Object?>> questions;
 
   /// The answers.
-  final List<Answer> answers;
+  final List<Answer<Object?>> answers;
 
   /// The scroll controller.
   final ScrollController? scrollController;
@@ -27,7 +27,8 @@ class AnswersReview extends StatefulWidget {
     this.scrollController,
   });
 
-  static Future<void> show(BuildContext context, List<QuestionContext> questions, List<Answer> answers) => showAppSheet<void>(
+  /// Opens the correction sheet with each answer next to its question.
+  static Future<void> show(BuildContext context, List<QuestionContext<Object?>> questions, List<Answer<Object?>> answers) => showAppSheet<void>(
     context,
     builder: (controller) => AnswersReview(questions: questions, answers: answers, scrollController: controller),
   );
@@ -48,8 +49,8 @@ class _AnswersReviewState extends State<AnswersReview> {
   );
 
   FAccordionItem _item(int i) {
-    final answers = widget.answers;
-    final questions = widget.questions;
+    final List<Answer<Object?>> answers = widget.answers;
+    final List<QuestionContext<Object?>> questions = widget.questions;
     return FAccordionItem(
       title: Row(
         spacing: kSeparatorSize,
@@ -99,9 +100,9 @@ class NotebookPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppPalette palette = context.palette;
+    final AppPalette palette = context.palette;
     if (!palette.neoBrutalism) {
-      final accent = context.theme.colors.primary;
+      final Color accent = context.theme.colors.primary;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: kSmallSpacing,
@@ -171,7 +172,7 @@ class _NotebookPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    Paint line = Paint()
+    final Paint line = Paint()
       ..color = grid
       ..strokeWidth = 1;
     for (double x = square; x < size.width; x += square) {

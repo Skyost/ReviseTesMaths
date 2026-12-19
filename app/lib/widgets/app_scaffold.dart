@@ -37,7 +37,7 @@ Widget Function(List<Widget> children) scrollableWidgetWithRefreshIndicator({
     (children) => CustomRefreshIndicator(
       onRefresh: onRefresh,
       builder: (context, child, controller) {
-        double iconSize = 30;
+        const double iconSize = 30;
         return Stack(
           alignment: Alignment.center,
           children: [
@@ -47,10 +47,10 @@ Widget Function(List<Widget> children) scrollableWidgetWithRefreshIndicator({
                 left: kListPadding.left,
                 right: kListPadding.right,
                 child: controller.isLoading
-                    ? FCircularProgress(
+                    ? const FCircularProgress(
                         style: .delta(iconStyle: .delta(size: iconSize)),
                       )
-                    : Icon(
+                    : const Icon(
                         FLucideIcons.loaderCircle,
                         size: iconSize,
                       ),
@@ -108,14 +108,14 @@ class AppScaffold extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final window = currentPlatform.isDesktop ? ref.watch(desktopWindowProvider).value : null;
-    List<Widget> spaced = [
+    final Window? window = currentPlatform.isDesktop ? ref.watch(desktopWindowProvider).value : null;
+    final List<Widget> spaced = [
       for (int i = 0; i < children.length; i++) ...[
         if (i > 0) SizedBox(height: spacing),
         children[i],
       ],
     ];
-    Widget child =
+    final Widget child =
         scrollableWidgetBuilder?.call(spaced) ??
         ListView(
           shrinkWrap: true,

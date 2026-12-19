@@ -5,15 +5,17 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:revise_tes_maths/model/database.dart';
+import 'package:revise_tes_maths/model/memorization_level/database.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
+import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/pool.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 import 'package:revise_tes_maths_questions/template.dart';
 
 void main() {
   test('Each series draws from the entire chapter and balances the available categories', () {
-    final questions = [
+    final List<InputQuestion> questions = [
       for (int i = 0; i < 40; i++)
         InputQuestion(
           chapterId: 'mixed',
@@ -23,12 +25,12 @@ void main() {
         ),
     ];
     for (final size in [1, 5, 10, 19, 20, 25, 40]) {
-      final series = questions.prepare(count: size, random: Random(42));
-      final normal = series.where((q) => q.question.category == QuestionCategory.normal).length;
+      final List<ChapterQuestionContext<Object?>> series = questions.prepare(count: size, random: Random(42));
+      final int normal = series.where((q) => q.question.category == QuestionCategory.normal).length;
       expect(series.map((q) => q.parsedText).toSet(), hasLength(size));
       expect(normal, inInclusiveRange(min(10, size ~/ 2), min(10, (size + 1) ~/ 2)));
     }
-    final quick = questions.take(30).toList().prepare(count: 5, random: Random(42));
+    final List<ChapterQuestionContext<Object?>> quick = questions.take(30).toList().prepare(count: 5, random: Random(42));
     expect(quick.any((q) => int.parse(q.parsedText) >= 5), isTrue);
     expect(questions.skip(30).toList().prepare(count: 5), hasLength(5));
   });
@@ -49,10 +51,10 @@ void main() {
   test('An exercise asking for decimal notation does not accept a copy of the fraction', () async {
     final app = AppDatabase(executor: NativeDatabase.memory());
     addTearDown(app.close);
-    final database = app.questionDao;
+    final QuestionDao database = app.questionDao;
     const question = InputQuestion(chapterId: 'test', text: r"Donner l'écriture décimale de $-\frac{1}{2}$.", answer: '-0,5', decimalOnly: true);
     await database.replaceContent(questions: [question]);
-    final saved = (await database.listQuestions()).single;
+    final ChapterQuestion saved = (await database.listQuestions()).single;
     expect(saved.toJson(), question.toJson());
     final context = ChapterQuestionContext<String>(saved);
     expect(context.verify('−0.50'), isTrue);
@@ -73,7 +75,7 @@ void main() {
           explanation: 'Somme = {{a + b}}.',
         ),
       ) as ChoiceQuestionContext;
-      final numbers = question.parsedText.split(' ');
+      final List<String> numbers = question.parsedText.split(' ');
       expect(numbers.toSet(), {'1', '2'});
       expect(question.explanation, 'Somme = 3.');
       expect(question.verify({question.parsedChoices.indexOf(numbers.last)}), isTrue);
@@ -102,7 +104,7 @@ void main() {
   test('Explanations and gap choices survive local storage', () async {
     final app = AppDatabase(executor: NativeDatabase.memory());
     addTearDown(app.close);
-    final database = app.questionDao;
+    final QuestionDao database = app.questionDao;
     const question = ChoiceQuestion(chapterId: 'test', text: 'Un …', fillBlank: true, choices: ['cercle', 'disque'], answers: {1}, explanation: 'Tous les points sont à la même distance du centre.');
     await database.replaceContent(questions: [question]);
     expect((await database.listQuestions()).single.toJson(), question.toJson());
@@ -111,12 +113,12 @@ void main() {
   test('The question pool reads stored questions and follows updates for the requested chapter and category', () async {
     final app = AppDatabase(executor: NativeDatabase.memory());
     addTearDown(app.close);
-    final database = app.questionDao;
+    final QuestionDao database = app.questionDao;
     final container = ProviderContainer.test(
       overrides: [appDatabaseProvider.overrideWithValue(app)],
     );
-    const sums = (chapterId: 'sums', category: QuestionCategory.quick);
-    final pool = questionPoolProvider(sums);
+    const ({QuestionCategory category, String chapterId}) sums = (chapterId: 'sums', category: QuestionCategory.quick);
+    final StreamProvider<List<ChapterQuestion>> pool = questionPoolProvider(sums);
     const first = InputQuestion(chapterId: 'sums', category: QuestionCategory.quick, text: '1 + 1', answer: '2');
     const second = ChoiceQuestion(chapterId: 'sums', category: QuestionCategory.quick, text: '3 + 2', choices: ['4', '5'], answers: {2});
     await database.replaceContent(
@@ -129,14 +131,14 @@ void main() {
     );
     final updated = Completer<ChapterQuestion>();
     container.listen(pool, (_, next) {
-      final item = next.value?.singleOrNull;
+      final ChapterQuestion? item = next.value?.singleOrNull;
       if (item is ChoiceQuestion && !updated.isCompleted) {
         updated.complete(item);
       }
     });
     expect([for (final question in await container.read(pool.future)) question.toJson()], [first.toJson(), second.toJson()]);
     final recounted = Completer<int>();
-    final count = container.listen(questionCountProvider(sums).future, (_, _) {});
+    final ProviderSubscription<Future<int>> count = container.listen(questionCountProvider(sums).future, (_, _) {});
     container.listen(questionCountProvider(sums), (_, next) {
       if (next.value == 1 && !recounted.isCompleted) {
         recounted.complete(1);
@@ -156,7 +158,7 @@ void main() {
   test('The memorization levels are replaced by grade and chapter', () async {
     final app = AppDatabase(executor: NativeDatabase.memory());
     addTearDown(app.close);
-    final database = app.memorizationLevelDao;
+    final MemorizationLevelDao database = app.memorizationLevelDao;
     await database.updateMemorizationLevels([MemorizationLevel(gradeId: '6e', chapterId: 'sums', newRevisionDueDate: DateTime(2026))]);
     final next = DateTime(2027, 1, 2);
     await database.updateMemorizationLevels([MemorizationLevel(gradeId: '6e', chapterId: 'sums', newRevisionDueDate: next)]);

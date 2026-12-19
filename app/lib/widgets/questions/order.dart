@@ -34,8 +34,8 @@ class OrderQuestionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<int> order = answer.object;
-    List<String> items = questionContext.itemsIn(order);
+    final List<int> order = answer.object;
+    final List<String> items = questionContext.itemsIn(order);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,7 +57,7 @@ class OrderQuestionWidget extends StatelessWidget {
             child: child,
           ),
           onReorderItem: (from, to) {
-            List<int> newOrder = [...order];
+            final List<int> newOrder = [...order];
             newOrder.insert(to, newOrder.removeAt(from));
             onAnswerUpdated?.call(newOrder);
           },
@@ -99,8 +99,8 @@ class OrderQuestionWidget extends StatelessWidget {
   /// Writes the [items] in a line, separated by the sign of the question.
   /// Formulas are joined into a single one, so that the signs stay aligned.
   String _join(List<String> items) {
-    String separator = questionContext.separator ?? ';';
-    RegExp formula = RegExp(r'^\$([^$]+)\$$');
+    final String separator = questionContext.separator ?? ';';
+    final RegExp formula = RegExp(r'^\$([^$]+)\$$');
     if ([...items, separator].every(formula.hasMatch)) {
       String inner(String text) => formula.firstMatch(text)![1]!;
       return '\$${items.map(inner).join(' ${inner(separator)} ')}\$';
@@ -130,13 +130,13 @@ class _OrderItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    FColors colors = context.theme.colors;
-    Color accent = switch (correct) {
+    final FColors colors = context.theme.colors;
+    final Color accent = switch (correct) {
       true => context.palette.right,
       false => context.palette.wrong,
       null => colors.primary,
     };
-    Widget item = Padding(
+    final Widget item = Padding(
       padding: const EdgeInsets.only(bottom: kSeparatorSize),
       child: DecoratedBox(
         decoration: BoxDecoration(

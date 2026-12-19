@@ -108,11 +108,11 @@ class Campaign {
       compose = !options.flag('capture-only'),
       play = !options.flag('capture-only') && (options.option('format') == null || options.option('format') == 'play') && options.option('scene') == null && options.option('theme') == null,
       shots = [
-        for (Device device in Device.values)
+        for (final Device device in Device.values)
           if (options.option('format') == null || device.name == options.option('format'))
-            for (String theme in ['light', 'dark'])
+            for (final String theme in ['light', 'dark'])
               if (options.option('theme') == null || theme == options.option('theme'))
-                for (Scene scene in Scene.values)
+                for (final Scene scene in Scene.values)
                   if (options.option('scene') == null || scene.id == options.option('scene')) (device: device, theme: theme, scene: scene),
       ] {
     if (options.rest.isNotEmpty) {

@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:revise_tes_maths/model/backup.dart';
+import 'package:revise_tes_maths/model/custom_questions/custom_questions.dart';
 import 'package:revise_tes_maths/model/database.dart';
 import 'package:revise_tes_maths/model/memorization_level/memorization_level.dart';
 import 'package:revise_tes_maths/model/preferences.dart';
@@ -20,7 +22,7 @@ void main() {
     preferences = await SharedPreferencesWithCache.create(cacheOptions: const SharedPreferencesWithCacheOptions());
     database = AppDatabase(executor: NativeDatabase.memory());
     id = await database.customQuestionDao.createDeck('Révisions');
-    for (final question in [
+    for (final ChapterQuestion question in [
       const InputQuestion(chapterId: '', text: r'\frac{{x+1}}{2}', answer: '2', explanation: 'Un demi de quatre'),
       const ChoiceQuestion(chapterId: '', text: 'Pairs ?', choices: ['0', '1', '2'], answers: {1, 3}),
       const AssociationQuestion(chapterId: '', text: 'Associer', associations: {'1': 'Un', '2': 'Deux'}),
@@ -36,16 +38,16 @@ void main() {
   tearDown(() => database.close());
 
   test('Full backup restores personal data and preserves local settings and sync date', () async {
-    final backup = await AppBackup.create(database, preferences);
+    final AppBackup backup = await AppBackup.create(database, preferences);
     await database.customQuestionDao.deleteDeck(id);
     await database.delete(database.memorizationLevelTable).go();
     await preferences.clear();
     await preferences.setBool('enableRevisionReminders', true);
     await preferences.setJson('stats', {'lastSynchronizationDate': 345});
     await AppBackup.decode(backup.encode()).restore(database, preferences);
-    final deck = (await database.customQuestionDao.watchDecks().first).single;
+    final CustomDeck deck = (await database.customQuestionDao.watchDecks().first).single;
     expect(deck.questionCount, 4);
-    final questions = await database.customQuestionDao.listQuestions(deck.id);
+    final List<CustomQuestion> questions = await database.customQuestionDao.listQuestions(deck.id);
     expect(questions.first.question.text, r'\frac{{x+1}}{2}');
     expect(questions.map((q) => q.question.chapterId).toSet(), {deck.chapterId});
     expect((await database.memorizationLevelDao.listMemorizationLevels('seconde')).single.newRevisionDueDate, DateTime(2026, 12, 8));
@@ -58,14 +60,14 @@ void main() {
   });
 
   test('A backup written before the style selector preserves the local preference', () async {
-    final data = jsonDecode(utf8.decode((await AppBackup.create(database, preferences)).encode()));
+    final data = jsonDecode(utf8.decode((await AppBackup.create(database, preferences)).encode())) as Map<String, dynamic>;
     data['preferences'].remove('interfaceStyle');
     await AppBackup.decode(utf8.encode(jsonEncode(data))).restore(database, preferences);
     expect(preferences.getString('interfaceStyle'), 'modern');
   });
 
   test('Sharing a deck does not disclose or overwrite progress or existing decks', () async {
-    final bytes = (await AppBackup.create(database, preferences, deckId: id)).encode();
+    final Uint8List bytes = (await AppBackup.create(database, preferences, deckId: id)).encode();
     expect(jsonDecode(utf8.decode(bytes)).keys, unorderedEquals(['format', 'version', 'type', 'decks']));
     await preferences.setString('theme', 'light');
     await AppBackup.decode(bytes).restore(database, preferences);
@@ -74,7 +76,7 @@ void main() {
   });
 
   test('Unsupported or malformed data is rejected before restoration', () async {
-    final bytes = (await AppBackup.create(database, preferences)).encode();
+    final Uint8List bytes = (await AppBackup.create(database, preferences)).encode();
     for (final change in <void Function(dynamic)>[
       (data) => data['version'] = 999,
       (data) => data['decks'][0]['questions'][0]['variables'] = {'x': '1'},
@@ -89,14 +91,14 @@ void main() {
       (data) => data['preferences'].remove('enableScores'),
       (data) => data['revisions'].add(data['revisions'].first),
     ]) {
-      final data = jsonDecode(utf8.decode(bytes));
+      final data = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
       change(data);
       expect(() => AppBackup.decode(utf8.encode(jsonEncode(data))), throwsFormatException);
     }
   });
 
   test('An interrupted restoration keeps the previous decks and progress', () async {
-    final backup = await AppBackup.create(database, preferences);
+    final AppBackup backup = await AppBackup.create(database, preferences);
     await database.customQuestionDao.createDeck('À conserver');
     await preferences.setString('theme', 'light');
     await database.customStatement("CREATE TRIGGER stop_restore BEFORE INSERT ON custom_question_table BEGIN SELECT RAISE(ABORT, 'stop'); END");

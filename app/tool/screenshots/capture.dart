@@ -21,28 +21,28 @@ import 'demo.dart';
 
 /// Loads the application fonts before building any widget or measuring a caption.
 Future<void> loadFonts() async {
-  List<dynamic> manifest = jsonDecode(await rootBundle.loadString('FontManifest.json'));
-  for (final family in manifest) {
-    FontLoader loader = FontLoader(family['family']);
-    for (final font in family['fonts']) {
-      loader.addFont(rootBundle.load(font['asset']));
+  final manifest = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List<Object?>;
+  for (final Map<String, dynamic> family in manifest.cast<Map<String, dynamic>>()) {
+    final FontLoader loader = FontLoader(family['family'] as String);
+    for (final Map<String, dynamic> font in (family['fonts'] as List<Object?>).cast<Map<String, dynamic>>()) {
+      loader.addFont(rootBundle.load(font['asset'] as String));
     }
     await loader.load();
   }
   // Register the math glyphs before the first capture so the fonts never change mid-frame.
   await Future.wait([MathPainter.preloadFont(MathFont.latinModern), MathPainter.preloadFont(MathFont.stixTwo)]);
   // SVG axis labels explicitly request the system sans-serif font.
-  FontLoader sans = FontLoader('sans-serif');
+  final FontLoader sans = FontLoader('sans-serif');
   sans.addFont(rootBundle.load('packages/forui/assets/fonts/inter/Inter.ttf'));
   await sans.load();
-  FontLoader emoji = FontLoader('Noto Color Emoji');
+  final FontLoader emoji = FontLoader('Noto Color Emoji');
   emoji.addFont(Future.value(ByteData.sublistView(File('tool/screenshots/assets/emoji.ttf').readAsBytesSync())));
   await emoji.load();
 }
 
 /// Renders the selected application viewport, including modal routes.
 Future<Uint8List> capture(WidgetTester tester, Shot shot, Demo demo) async {
-  Device device = shot.device;
+  final Device device = shot.device;
   debugDefaultTargetPlatformOverride = device.apple ? TargetPlatform.iOS : TargetPlatform.android;
   tester.view
     ..devicePixelRatio = device.ratio
@@ -52,12 +52,12 @@ Future<Uint8List> capture(WidgetTester tester, Shot shot, Demo demo) async {
   try {
     // Widget tests have no system emoji fallback. Keep the app's typeface and
     // supply the three score glyphs that a mobile OS would normally provide.
-    FThemeData theme = buildAppTheme(
+    final FThemeData theme = buildAppTheme(
       shot.theme == 'dark' ? Brightness.dark : Brightness.light,
       touch: true,
       fontFamilyFallback: const ['Noto Color Emoji'],
     );
-    GlobalKey boundary = GlobalKey();
+    final GlobalKey boundary = GlobalKey();
     await tester.pumpWidget(
       RepaintBoundary(
         key: boundary,
@@ -72,7 +72,7 @@ Future<Uint8List> capture(WidgetTester tester, Shot shot, Demo demo) async {
               data: theme,
               child: ColoredBox(
                 color: theme.colors.background,
-                child: child!,
+                child: child,
               ),
             ),
             home: demo.page(shot.scene),
@@ -84,9 +84,9 @@ Future<Uint8List> capture(WidgetTester tester, Shot shot, Demo demo) async {
     await _openScene(tester, shot, demo);
     expect(find.byType(ErrorWidget), findsNothing);
 
-    RenderRepaintBoundary render = tester.renderObject(find.byKey(boundary));
+    final RenderRepaintBoundary render = tester.renderObject(find.byKey(boundary));
     return (await tester.runAsync(() async {
-      ui.Image image = await render.toImage(pixelRatio: device.ratio);
+      final ui.Image image = await render.toImage(pixelRatio: device.ratio);
       try {
         expect(image.width, (device.width * device.ratio).round());
         expect(image.height, (device.height * device.ratio).round());
@@ -131,12 +131,12 @@ Future<void> _openScene(WidgetTester tester, Shot shot, Demo demo) async {
       tester.widget<MathField>(find.byType(MathField)).controller.insert(demo.figure.parsedAnswer.split(''));
       await tester.pumpAndSettle();
     case Scene.pairs:
-      String first = demo.pairs.parsedAnswers[demo.pairs.targetAssociations[0]!];
+      final String first = demo.pairs.parsedAnswers[demo.pairs.targetAssociations[0]!];
       await tap(find.byWidgetPredicate((widget) => widget is QuestionTextWidget && widget.text == first));
       expect(find.byIcon(FLucideIcons.undo2), findsOneWidget);
     case Scene.mental:
     case Scene.fluency:
-      Finder training = find.text(shot.scene == Scene.mental ? 'Calcul mental' : 'Automatismes');
+      final Finder training = find.text(shot.scene == Scene.mental ? 'Calcul mental' : 'Automatismes');
       if (training.evaluate().isEmpty) {
         await tester.scrollUntilVisible(training, 300, scrollable: find.byType(Scrollable).first);
       }

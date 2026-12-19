@@ -13,13 +13,14 @@ import 'package:revise_tes_maths/utils/appearance.dart';
 import 'package:revise_tes_maths/utils/grade_colors.dart';
 import 'package:revise_tes_maths/widgets/animations/rainbow_text.dart';
 import 'package:revise_tes_maths/widgets/memorization_chip.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 Grade _grade(String label) => Grade(id: label, name: label, short: label, chapters: const []);
 
 double _contrast(Color text, Color background) {
-  final ratio = (text.computeLuminance() + 0.05) / (background.computeLuminance() + 0.05);
+  final double ratio = (text.computeLuminance() + 0.05) / (background.computeLuminance() + 0.05);
   return ratio >= 1 ? ratio : 1 / ratio;
 }
 
@@ -33,14 +34,14 @@ void main() {
     expect(_grade('Autre').lettering.level, 'Autre');
   });
 
-  for (final brightness in Brightness.values) {
+  for (final Brightness brightness in Brightness.values) {
     test('Primary buttons keep a contrasting fill on hover and press in ${brightness.name} mode', () {
-      for (final theme in [
+      for (final FThemeData theme in [
         buildAppTheme(brightness),
         for (final grade in GradeColors.values) buildAppTheme(brightness, style: .modern, gradeColor: grade.background),
       ]) {
-        final button = theme.buttonStyles.primary.md;
-        for (final state in [FTappableVariant.hovered, FTappableVariant.pressed]) {
+        final FButtonStyle button = theme.buttonStyles.primary.md;
+        for (final FTappableVariant state in [FTappableVariant.hovered, FTappableVariant.pressed]) {
           final decoration = button.decoration.resolve({state}) as ShapeDecoration;
           expect(decoration.color, theme.extension<AppPalette>().action);
           expect(_contrast(button.contentStyle.textStyle.resolve({state}).color!, decoration.color!), greaterThanOrEqualTo(4.5));
@@ -53,8 +54,8 @@ void main() {
         ('original', buildAppTheme(brightness, style: .original)),
         for (final grade in GradeColors.values) (grade.name, buildAppTheme(brightness, style: .modern, gradeColor: grade.background)),
       ]) {
-        final palette = theme.extension<AppPalette>();
-        final colors = theme.colors;
+        final AppPalette palette = theme.extension<AppPalette>();
+        final FColors colors = theme.colors;
         for (final (text, surface) in [
           (palette.onAction, palette.action),
           (colors.primary, colors.background),
@@ -77,7 +78,7 @@ void main() {
         container: container,
         child: Consumer(
           builder: (context, ref, _) {
-            final theme = ref.watch(appearanceProvider(Brightness.dark));
+            final FThemeData theme = ref.watch(appearanceProvider(Brightness.dark));
             return MaterialApp(
               localizationsDelegates: FLocalizations.localizationsDelegates,
               supportedLocales: FLocalizations.supportedLocales,
@@ -90,7 +91,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final preferences = container.read(sharedPreferencesProvider).requireValue;
+    final SharedPreferencesWithCache preferences = container.read(sharedPreferencesProvider).requireValue;
     AppPalette palette() => tester.element(find.byType(SettingsPage)).palette;
     expect(palette().modern, isFalse);
     Future<void> select(String label) async {
@@ -131,7 +132,7 @@ void main() {
   });
 
   testWidgets('The original style keeps its rainbow title, chips and results', (tester) async {
-    final theme = buildAppTheme(Brightness.light, style: .original);
+    final FThemeData theme = buildAppTheme(Brightness.light, style: .original);
     Future<void> show(Widget page) async {
       await tester.pumpWidget(
         ProviderScope(

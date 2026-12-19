@@ -20,7 +20,7 @@ class JsonMapConverter extends TypeConverter<Map<String, dynamic>, String> {
   const JsonMapConverter();
 
   @override
-  Map<String, dynamic> fromSql(String fromDb) => jsonDecode(fromDb);
+  Map<String, dynamic> fromSql(String fromDb) => jsonDecode(fromDb) as Map<String, dynamic>;
 
   @override
   String toSql(Map<String, dynamic> value) => jsonEncode(value);

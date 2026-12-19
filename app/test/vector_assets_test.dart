@@ -11,26 +11,26 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('Every interface style has the welcome and result illustrations', () {
-    for (final style in InterfaceStyle.values) {
+    for (final InterfaceStyle style in InterfaceStyle.values) {
       final palette = AppPalette.of(style, Brightness.light);
       for (final name in [
         'pencil',
         'checkmark',
         if (palette.original) ...['lightbulb-empty', 'lightbulb-light'] else 'lightbulb',
       ]) {
-        final asset = palette.illustration(name);
+        final String asset = palette.illustration(name);
         expect(File(asset).existsSync(), isTrue, reason: '${style.name}: $asset');
       }
     }
   });
 
   test('Every SVG illustration is bundled as a decodable vector graphic', () async {
-    final illustrations = Directory('assets/images').listSync(recursive: true).whereType<File>().where((file) => file.path.endsWith('.svg'));
+    final Iterable<File> illustrations = Directory('assets/images').listSync(recursive: true).whereType<File>().where((file) => file.path.endsWith('.svg'));
     expect(illustrations, isNotEmpty);
 
     for (final file in illustrations) {
-      final asset = path.split(file.path).join('/');
-      final info = await vg.loadPicture(AssetBytesLoader(asset), null);
+      final String asset = path.split(file.path).join('/');
+      final PictureInfo info = await vg.loadPicture(AssetBytesLoader(asset), null);
       try {
         expect(info.size.isEmpty, isFalse, reason: asset);
       } finally {

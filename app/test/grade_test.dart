@@ -19,6 +19,7 @@ import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths_questions/question.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -63,7 +64,7 @@ http.Response _mentalCalculation({String divisionType = 'input'}) {
         'id': kMentalCalculationGradeId,
         'name': 'Calcul mental',
         'short': 'Calcul',
-        'chapters': [for (String id in chapters.keys) '/$kMentalCalculationGradeId/$id'],
+        'chapters': [for (final String id in chapters.keys) '/$kMentalCalculationGradeId/$id'],
         'content': [
           for (final entry in chapters.entries)
             {
@@ -103,7 +104,7 @@ Future<ProviderContainer> _storage() async {
 
 /// Reads the chapters of the current grade. A stream that nobody listens to is paused.
 Future<List<Chapter>> _chapters(ProviderContainer container) async {
-  final subscription = container.listen(chapterListProvider.future, (_, _) {});
+  final ProviderSubscription<Future<List<Chapter>>> subscription = container.listen(chapterListProvider.future, (_, _) {});
   addTearDown(subscription.close);
   // Let the database emit the chapters saved by the last synchronization.
   await Future<void>.delayed(Duration.zero);
@@ -127,9 +128,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('One request updates the chapter list and questions, and a failed refresh preserves both', () async {
-    final container = await _storage();
-    final notifier = container.read(currentGradeProvider.notifier);
-    final database = container.read(questionDaoProvider);
+    final ProviderContainer container = await _storage();
+    final CurrentGradeNotifier notifier = container.read(currentGradeProvider.notifier);
+    final QuestionDao database = container.read(questionDaoProvider);
     final requests = <String>[];
     http.Response response = _bundle(_grade, 'Calcul');
     await http.runWithClient(
@@ -145,7 +146,7 @@ void main() {
         response = _bundle(_grade, 'Calcul mental et écrit');
         expect(await notifier.refreshGrade(), isTrue);
         expect((await _chapters(container)).single.name, 'Calcul mental et écrit');
-        final lastSync = (await container.read(statsProvider.future)).lastSynchronizationDate;
+        final DateTime? lastSync = (await container.read(statsProvider.future)).lastSynchronizationDate;
         expect(lastSync, isNotNull);
         response = http.Response('', 503);
         expect(await notifier.refreshGrade(), isFalse);
@@ -166,15 +167,15 @@ void main() {
   });
 
   test('An incompatible operation cannot replace the last usable grade', () async {
-    final container = await _storage();
-    final notifier = container.read(currentGradeProvider.notifier);
+    final ProviderContainer container = await _storage();
+    final CurrentGradeNotifier notifier = container.read(currentGradeProvider.notifier);
     String divisionType = 'input';
     await http.runWithClient(
       () async {
         expect(await notifier.changeGrade(_grade), isTrue);
         divisionType = 'unknown';
         expect(await notifier.refreshGrade(), isFalse);
-        final questions = await container.read(questionDaoProvider).listQuestions(chapterId: 'divide');
+        final List<ChapterQuestion> questions = await container.read(questionDaoProvider).listQuestions(chapterId: 'divide');
         expect(questions, hasLength(1));
       },
       () => MockClient((request) async {
@@ -187,9 +188,9 @@ void main() {
   });
 
   test('A failed database write rolls back the grade, chapters and questions together', () async {
-    final container = await _storage();
-    final notifier = container.read(currentGradeProvider.notifier);
-    final app = container.read(appDatabaseProvider);
+    final ProviderContainer container = await _storage();
+    final CurrentGradeNotifier notifier = container.read(currentGradeProvider.notifier);
+    final AppDatabase app = container.read(appDatabaseProvider);
     const second = Grade(id: 'seconde', name: 'Seconde', short: '2nde', chapters: []);
     await http.runWithClient(() async {
       expect(await notifier.changeGrade(_grade), isTrue);
@@ -204,12 +205,12 @@ void main() {
   });
 
   test('A delayed download cannot overwrite a more recent selection', () async {
-    final container = await _storage();
-    final notifier = container.read(currentGradeProvider.notifier);
+    final ProviderContainer container = await _storage();
+    final CurrentGradeNotifier notifier = container.read(currentGradeProvider.notifier);
     const second = Grade(id: 'seconde', name: 'Seconde', short: '2nde', chapters: []);
     final firstResponse = Completer<http.Response>();
     await http.runWithClient(() async {
-      final first = notifier.changeGrade(_grade);
+      final Future<bool> first = notifier.changeGrade(_grade);
       expect(await notifier.changeGrade(second), isTrue);
       firstResponse.complete(_bundle(_grade, 'Calcul'));
       expect(await first, isFalse);
@@ -280,7 +281,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final tile = find.text('Synchroniser maintenant');
+    final Finder tile = find.text('Synchroniser maintenant');
     await tester.scrollUntilVisible(tile, 300, scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     await tester.tap(tile);

@@ -21,8 +21,6 @@ class QuestionTextWidget extends StatelessWidget {
 
   final bool _prompt;
 
-  const QuestionTextWidget.prompt(this.text, {super.key}) : textColor = null, textAlign = TextAlign.center, isLabel = false, _prompt = true;
-
   /// Creates a new question text widget instance.
   const QuestionTextWidget({
     super.key,
@@ -32,9 +30,12 @@ class QuestionTextWidget extends StatelessWidget {
     this.isLabel = false,
   }) : _prompt = false;
 
+  /// Centers the exercise prompt using the current style's heading size.
+  const QuestionTextWidget.prompt(this.text, {super.key}) : textColor = null, textAlign = TextAlign.center, isLabel = false, _prompt = true;
+
   @override
   Widget build(BuildContext context) {
-    final style = _prompt && context.palette.modern
+    final TextStyle? style = _prompt && context.palette.modern
         ? context.theme.typography.body.lg.copyWith(fontSize: MediaQuery.sizeOf(context).width < 360 ? 18 : 20, fontWeight: .w700, height: 1.35, letterSpacing: -0.5)
         : textColor == null
         ? null
@@ -65,12 +66,12 @@ class QuestionTextWidget extends StatelessWidget {
 
     // Markdown may interpret isolated operators such as $<$ as punctuation.
     // Send standalone math answers directly to the formula renderer.
-    RegExpMatch? formula = RegExp(r'^\$([^$]+)\$$').firstMatch(text);
+    final RegExpMatch? formula = RegExp(r'^\$([^$]+)\$$').firstMatch(text);
     if (formula != null) {
-      final math = buildFormula(formula[1]!);
+      final Widget math = buildFormula(formula[1]!);
       return textAlign == TextAlign.center ? Center(widthFactor: 1, heightFactor: 1, child: math) : math;
     }
-    String markdown = text.replaceAllMapped(RegExp(r'(\()?\$([^$]*)\$(\)?(?:[.,]| [?:;])?)'), (match) {
+    final String markdown = text.replaceAllMapped(RegExp(r'(\()?\$([^$]*)\$(\)?(?:[.,]| [?:;])?)'), (match) {
       // Keep isolated operators from being read as Markdown punctuation.
       String tex = match[2]!;
       if (const {'=', '+', '<', '>', '-'}.contains(tex)) {

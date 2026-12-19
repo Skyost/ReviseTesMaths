@@ -131,7 +131,7 @@ class SelectMenuTile<T> extends StatelessWidget with FTileMixin {
 
   @override
   Widget build(BuildContext context) {
-    T? value = this.value;
+    final T? value = this.value;
     return FSelectMenuTile<T>(
       enabled: value != null,
       autoHide: true,
@@ -143,14 +143,14 @@ class SelectMenuTile<T> extends StatelessWidget with FTileMixin {
         value: {?value},
         onChange: (selection) {
           // A lifted Forui menu adds the tapped option to the current set. Keep only the new one.
-          final next = selection.difference({?value});
+          final Set<T> next = selection.difference({?value});
           if (next.isNotEmpty) {
             onChange(next.single);
           }
         },
       ),
       menu: [
-        for (T option in options)
+        for (final T option in options)
           FSelectTile<T>.suffix(
             prefix: Icon(icon(option)),
             title: Text(label(option)),

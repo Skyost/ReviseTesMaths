@@ -36,7 +36,7 @@ class CustomDeckPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    CustomDeck? deck = ref.watch(customDeckProvider(deckId)).value;
+    final CustomDeck? deck = ref.watch(customDeckProvider(deckId)).value;
     return AppScaffold(
       header: FHeader.nested(
         prefixes: [
@@ -92,7 +92,7 @@ class CustomDeckPage extends ConsumerWidget {
             FTileGroup(
               label: Text(questionCountText(questions.length)),
               children: [
-                for (CustomQuestion question in questions)
+                for (final CustomQuestion question in questions)
                   NavigationTile(
                     prefix: Icon(CustomQuestionType.of(question.question).icon),
                     title: QuestionTextWidget(text: question.question.text),
@@ -112,15 +112,15 @@ class CustomDeckPage extends ConsumerWidget {
     maxQuestionCount: questions.length,
     settings: QuestionListSettings.drawnFrom(questions.length),
     generate: (settings) {
-      List<CustomQuestion> shuffled = List.of(questions)..shuffle();
-      return [for (CustomQuestion question in shuffled.take(settings.count)) ChapterQuestionContext.custom(question.question)];
+      final List<CustomQuestion> shuffled = List.of(questions)..shuffle();
+      return [for (final CustomQuestion question in shuffled.take(settings.count)) ChapterQuestionContext.custom(question.question)];
     },
     returnRouteName: routeName,
   );
 
   /// Asks for a new name.
   Future<void> renameDeck(BuildContext context, WidgetRef ref, CustomDeck deck) async {
-    String? name = await showTextInputDialog(
+    final String? name = await showTextInputDialog(
       context: context,
       title: const Text('Renommer la série'),
       label: 'Nom de la série',
@@ -135,7 +135,7 @@ class CustomDeckPage extends ConsumerWidget {
 
   /// Deletes the deck after confirmation.
   Future<void> deleteDeck(BuildContext context, WidgetRef ref, CustomDeck deck) async {
-    bool confirmed = await showConfirmationDialog(
+    final bool confirmed = await showConfirmationDialog(
       context: context,
       title: const Text('Supprimer la série ?'),
       body: Text('« ${deck.name} » et ses ${questionCountText(deck.questionCount).toLowerCase()} seront définitivement supprimées.'),

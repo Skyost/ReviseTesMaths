@@ -3,9 +3,9 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/number.dart';
+import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths_questions/expression.dart';
 import 'package:revise_tes_maths_questions/question.dart';
-import 'package:revise_tes_maths/utils/utils.dart';
 
 /// Represents a question context.
 /// Allows to parse various texts to know how to render them.
@@ -48,7 +48,7 @@ mixin TypedAnswerContext on QuestionContext<String> {
 
   @override
   bool verify(String userAnswer) {
-    ExactNumber? target = ExactNumber.tryParse(expectedAnswer, decimalOnly: decimalOnly);
+    final ExactNumber? target = ExactNumber.tryParse(expectedAnswer, decimalOnly: decimalOnly);
     if (target == null) {
       // Phone keyboards often capitalize the first letter. The rest of the spelling is the one given by the author.
       return !decimalOnly && userAnswer.trim().toLowerCase() == expectedAnswer.trim().toLowerCase();
@@ -65,28 +65,25 @@ sealed class ChapterQuestionContext<T> extends QuestionContext<T> {
   /// Renders the fields of this question.
   final QuestionRenderer render;
 
+  /// Draws the variables of a [question], with the given values of its [parameters], and prepares it for display.
+  factory ChapterQuestionContext(ChapterQuestion question, {Random? random, Map<String, Object?> parameters = const {}}) =>
+      ChapterQuestionContext._render(question, question.template.draw(random: random, values: parameters).render);
+
   /// Creates a new chapter question context instance.
   ChapterQuestionContext._(ChapterQuestion question, this.render) : super(question: question, parsedText: render(question.text));
-
-  /// Draws the variables of a [question], with the given values of its [parameters], and prepares it for display.
-  factory ChapterQuestionContext(ChapterQuestion question, {Random? random, Map<String, Object?> parameters = const {}}) {
-    return ChapterQuestionContext._render(question, question.template.draw(random: random, values: parameters).render);
-  }
 
   /// Student questions may contain LaTeX groups such as `{{x+1}}`. Keep them literal.
   factory ChapterQuestionContext.custom(ChapterQuestion question) => ChapterQuestionContext._render(question, (text) => text);
 
-  factory ChapterQuestionContext._render(ChapterQuestion question, QuestionRenderer render) {
-    return switch (question) {
-      ChoiceQuestion() => ChoiceQuestionContext._(question, render),
-      AssociationQuestion() => AssociationQuestionContext._(question, render),
-      InputQuestion() => InputQuestionContext._(question, render),
-      YesNoQuestion() => YesNoQuestionContext._(question, render),
-      ExpressionQuestion() => ExpressionQuestionContext._(question, render),
-      FieldsQuestion() => FieldsQuestionContext._(question, render),
-      OrderQuestion() => OrderQuestionContext._(question, render),
-    } as ChapterQuestionContext<T>;
-  }
+  factory ChapterQuestionContext._render(ChapterQuestion question, QuestionRenderer render) => switch (question) {
+    ChoiceQuestion() => ChoiceQuestionContext._(question, render),
+    AssociationQuestion() => AssociationQuestionContext._(question, render),
+    InputQuestion() => InputQuestionContext._(question, render),
+    YesNoQuestion() => YesNoQuestionContext._(question, render),
+    ExpressionQuestion() => ExpressionQuestionContext._(question, render),
+    FieldsQuestion() => FieldsQuestionContext._(question, render),
+    OrderQuestion() => OrderQuestionContext._(question, render),
+  } as ChapterQuestionContext<T>;
 
   /// Reuses the values drawn for this particular question.
   @override
@@ -102,14 +99,14 @@ class ChoiceQuestionContext extends ChapterQuestionContext<Set<int>> {
   final SplayTreeSet<int> targetChoices;
 
   /// Creates a new choice question context instance.
-  ChoiceQuestionContext._(ChoiceQuestion question, QuestionRenderer render) : this._shuffled(question, render, [for (String choice in question.choices) render(choice)]);
+  ChoiceQuestionContext._(ChoiceQuestion question, QuestionRenderer render) : this._shuffled(question, render, [for (final String choice in question.choices) render(choice)]);
 
   /// Shuffles the [parsedChoices] and finds the correct ones.
   ChoiceQuestionContext._shuffled(ChoiceQuestion super.question, super.render, this.parsedChoices) : targetChoices = _targets(question.answers, parsedChoices.shuffleWithPermutation()), super._();
 
   /// Returns the new indices of the [answers], numbered from 1 in the question.
   static SplayTreeSet<int> _targets(Set<int> answers, Map<int, int> permutation) => SplayTreeSet.of({
-    for (int answer in answers) permutation[answer - 1]!,
+    for (final int answer in answers) permutation[answer - 1]!,
   });
 
   @override
@@ -138,8 +135,8 @@ class AssociationQuestionContext extends ChapterQuestionContext<Map<int, int>> {
     : this._shuffled(
         question,
         render,
-        [for (String prompt in question.associations.keys) render(prompt)],
-        [for (String answer in question.associations.values) render(answer)],
+        [for (final String prompt in question.associations.keys) render(prompt)],
+        [for (final String answer in question.associations.values) render(answer)],
       );
 
   /// Shuffles both columns and keeps track of the pairs.
@@ -232,7 +229,7 @@ class ExpressionQuestionContext extends ChapterQuestionContext<String> {
 
   /// Explains why an answer equal to the expected one is still rejected.
   String? hint(String userAnswer) {
-    Expression? answer = _tryParse(userAnswer);
+    final Expression? answer = _tryParse(userAnswer);
     if (answer == null || !expected.isEquivalentTo(answer) || verify(userAnswer)) {
       return null;
     }
@@ -255,15 +252,15 @@ class FieldsQuestionContext extends ChapterQuestionContext<List<String>> {
   /// Creates a new fields question context instance.
   FieldsQuestionContext._(FieldsQuestion question, QuestionRenderer render)
     : this._split(question, render, [
-        for (List<String> row in question.rows) [for (String cell in row) FieldsQuestion.split(render(cell))],
+        for (final List<String> row in question.rows) [for (final String cell in row) FieldsQuestion.split(render(cell))],
       ]);
 
   /// Lists the gaps of the [parsedRows].
   FieldsQuestionContext._split(FieldsQuestion super.question, super.render, this.parsedRows)
     : expectedAnswers = [
-        for (List<List<FieldSegment>> row in parsedRows)
-          for (List<FieldSegment> cell in row)
-            for (FieldSegment segment in cell) ?segment.answer,
+        for (final List<List<FieldSegment>> row in parsedRows)
+          for (final List<FieldSegment> cell in row)
+            for (final FieldSegment segment in cell) ?segment.answer,
       ],
       super._();
 
@@ -271,7 +268,7 @@ class FieldsQuestionContext extends ChapterQuestionContext<List<String>> {
   FieldsQuestion get question => super.question as FieldsQuestion;
 
   /// The letters of the expected answers, shown on the keyboard.
-  List<String> get variables => {for (String answer in expectedAnswers) ...Expression.parse(answer).variables}.toList()..sort();
+  List<String> get variables => {for (final String answer in expectedAnswers) ...Expression.parse(answer).variables}.toList()..sort();
 
   /// Whether the gap at [index] is filled correctly.
   bool isCorrect(List<String> answers, int index) => switch (_tryParse(answers[index])) {
@@ -298,14 +295,17 @@ class OrderQuestionContext extends ChapterQuestionContext<List<int>> {
   final String? separator;
 
   /// Creates a new order question context instance.
-  OrderQuestionContext._(OrderQuestion question, QuestionRenderer render) : this._items(question, render, [for (String item in question.items) render(item)]);
+  OrderQuestionContext._(OrderQuestion question, QuestionRenderer render) : this._items(question, render, [for (final String item in question.items) render(item)]);
 
   /// Shuffles the [expectedItems], so that they are not already in order.
-  OrderQuestionContext._items(OrderQuestion super.question, super.render, this.expectedItems) : parsedItems = _shuffle(expectedItems), separator = question.separator == null ? null : render(question.separator!), super._();
+  OrderQuestionContext._items(OrderQuestion super.question, super.render, this.expectedItems)
+    : parsedItems = _shuffle(expectedItems),
+      separator = question.separator == null ? null : render(question.separator!),
+      super._();
 
   /// Returns the [items] in another order.
   static List<String> _shuffle(List<String> items) {
-    List<String> result = [...items];
+    final List<String> result = [...items];
     while (listEquals(result, items)) {
       result.shuffle();
     }
@@ -316,7 +316,7 @@ class OrderQuestionContext extends ChapterQuestionContext<List<int>> {
   OrderQuestion get question => super.question as OrderQuestion;
 
   /// Returns the items in the given [order].
-  List<String> itemsIn(List<int> order) => [for (int index in order) parsedItems[index]];
+  List<String> itemsIn(List<int> order) => [for (final int index in order) parsedItems[index]];
 
   @override
   bool verify(List<int> userAnswer) => listEquals(itemsIn(userAnswer), expectedItems);

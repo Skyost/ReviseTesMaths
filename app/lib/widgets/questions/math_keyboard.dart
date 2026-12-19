@@ -24,7 +24,7 @@ class MathFieldController extends ChangeNotifier {
   int _caret;
 
   /// Creates a new math field controller, with the caret at the end of [text].
-  MathFieldController([String text = '']) : _tokens = [for (Match match in _token.allMatches(text)) match[0]!], _caret = 0 {
+  MathFieldController([String text = '']) : _tokens = [for (final Match match in _token.allMatches(text)) match[0]!], _caret = 0 {
     _caret = _tokens.length;
   }
 
@@ -42,13 +42,13 @@ class MathFieldController extends ChangeNotifier {
 
   /// Writes the field in TeX, with a caret of the given [caretColor] when the field is focused.
   String toTex({Color? caretColor}) {
-    List<String> tokens = [..._tokens];
+    final List<String> tokens = [..._tokens];
     if (caretColor != null) {
       tokens.insert(_caret, kCaret);
     }
-    String hex = (caretColor ?? const Color(0xFF000000)).toARGB32().toRadixString(16).padLeft(8, '0').substring(2);
-    String caret = '\\textcolor{#$hex}{\\rule[-0.2em]{0.09em}{1.1em}}';
-    Expression? expression = Expression.tryParseDraft(tokens.join());
+    final String hex = (caretColor ?? const Color(0xFF000000)).toARGB32().toRadixString(16).padLeft(8, '0').substring(2);
+    final String caret = '\\textcolor{#$hex}{\\rule[-0.2em]{0.09em}{1.1em}}';
+    final Expression? expression = Expression.tryParseDraft(tokens.join());
     if (expression != null) {
       return expression.toTex(caret: caret);
     }
@@ -76,14 +76,14 @@ class MathFieldController extends ChangeNotifier {
     if (_caret == 0) {
       return;
     }
-    int? opener = _openerOf(_caret - 1);
+    final int? opener = _openerOf(_caret - 1);
     if (opener != null && _isStructure(opener)) {
       _caret--;
       backspace();
       return;
     }
-    int removed = --_caret;
-    int? closer = _closerOf(removed);
+    final int removed = --_caret;
+    final int? closer = _closerOf(removed);
     if (closer == null) {
       _tokens.removeAt(removed);
     } else if (_isStructure(removed)) {
@@ -102,7 +102,7 @@ class MathFieldController extends ChangeNotifier {
   void _removeStructure(int opener, int closer) {
     if (opener > 0 && _tokens[opener] == '(' && _tokens[opener - 1] == '/') {
       // From the denominator, also remove the bar and the parentheses of the numerator.
-      int? numerator = _openerOf(opener - 2);
+      final int? numerator = _openerOf(opener - 2);
       _tokens.removeAt(closer);
       _tokens.removeRange(opener - 1, opener + 1);
       _caret--;
@@ -116,7 +116,7 @@ class MathFieldController extends ChangeNotifier {
     }
     if (_tokens[opener] == '(') {
       // From the numerator, also remove the bar and the parentheses of the denominator.
-      int? end = _closerOf(closer + 2);
+      final int? end = _closerOf(closer + 2);
       if (end != null) {
         _tokens
           ..removeAt(end)
@@ -137,7 +137,7 @@ class MathFieldController extends ChangeNotifier {
     if (index > 0 && _tokens[index - 1] == '/') {
       return true;
     }
-    int? closer = _closerOf(index);
+    final int? closer = _closerOf(index);
     return closer != null && closer + 1 < _tokens.length && _tokens[closer + 1] == '/' && _isStart(index);
   }
 
@@ -186,7 +186,7 @@ class MathFieldController extends ChangeNotifier {
 
   /// Moves the caret by one token. Returns whether it moved.
   bool move(int offset) {
-    int caret = _caret + offset;
+    final int caret = _caret + offset;
     if (caret < 0 || caret > _tokens.length) {
       return false;
     }
@@ -210,6 +210,7 @@ class MathInputFormula extends StatelessWidget {
   /// The raw input to show if the formula cannot be rendered while typing.
   final String? fallback;
 
+  /// Renders [tex] on one line, using [fallback] for incomplete input.
   const MathInputFormula(this.tex, {super.key, required this.style, this.compact = false, this.fallback});
 
   @override
@@ -260,8 +261,8 @@ class MathField extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: controller,
     builder: (context, _) {
-      FColors colors = context.theme.colors;
-      Widget content = controller.isEmpty && !focused
+      final FColors colors = context.theme.colors;
+      final Widget content = controller.isEmpty && !focused
           ? Text(
               compact ? '?' : hint,
               style: context.theme.typography.body.md.copyWith(color: colors.mutedForeground),
@@ -407,7 +408,7 @@ class _MathKeyboardState extends State<MathKeyboard> {
     if (event is KeyUpEvent || HardwareKeyboard.instance.isControlPressed || HardwareKeyboard.instance.isMetaPressed) {
       return KeyEventResult.ignored;
     }
-    VoidCallback? action = switch (event.logicalKey) {
+    final VoidCallback? action = switch (event.logicalKey) {
       LogicalKeyboardKey.backspace => controller.backspace,
       LogicalKeyboardKey.arrowLeft => moveLeft,
       LogicalKeyboardKey.arrowRight => moveRight,
@@ -437,9 +438,9 @@ class _MathKeyboardState extends State<MathKeyboard> {
 
   @override
   Widget build(BuildContext context) {
-    final modern = context.palette.modern;
-    final compact = modern && MediaQuery.sizeOf(context).height < 640;
-    final operatorColor = modern ? context.theme.colors.primary : context.theme.colors.foreground;
+    final bool modern = context.palette.modern;
+    final bool compact = modern && MediaQuery.sizeOf(context).height < 640;
+    final Color operatorColor = modern ? context.theme.colors.primary : context.theme.colors.foreground;
     Widget formula(String tex) => MathInputFormula(
       tex,
       style: context.theme.typography.body.lg.copyWith(color: operatorColor),
@@ -479,52 +480,52 @@ class _MathKeyboardState extends State<MathKeyboard> {
     Widget left() => key(const Icon(FLucideIcons.chevronLeft), moveLeft, semantics: 'Vers la gauche', variant: .ghost);
     Widget right() => key(const Icon(FLucideIcons.chevronRight), moveRight, semantics: 'Vers la droite', variant: .ghost);
     Widget variable(String name) => key(formula(name), () => controller.insert([name]), semantics: name);
-    List<List<Widget>> rows = switch (widget.layout) {
+    final List<List<Widget>> rows = switch (widget.layout) {
       MathKeyboardLayout.decimal => [
         [
-          for (String value in ['7', '8', '9']) digit(value),
+          for (final String value in ['7', '8', '9']) digit(value),
           delete(),
         ],
         [
-          for (String value in ['4', '5', '6']) digit(value),
+          for (final String value in ['4', '5', '6']) digit(value),
           minusKey(),
         ],
         [
-          for (String value in ['1', '2', '3']) digit(value),
+          for (final String value in ['1', '2', '3']) digit(value),
           comma(),
         ],
         [digit('0')],
       ],
       MathKeyboardLayout.number => [
         [
-          for (String value in ['7', '8', '9']) digit(value),
+          for (final String value in ['7', '8', '9']) digit(value),
           delete(),
         ],
         [
-          for (String value in ['4', '5', '6']) digit(value),
+          for (final String value in ['4', '5', '6']) digit(value),
           minusKey(),
         ],
         [
-          for (String value in ['1', '2', '3']) digit(value),
+          for (final String value in ['1', '2', '3']) digit(value),
           fraction(),
         ],
         [digit('0'), comma(), left(), right()],
       ],
       MathKeyboardLayout.expression => [
         [
-          for (String value in ['7', '8', '9']) digit(value),
+          for (final String value in ['7', '8', '9']) digit(value),
           key(text('('), () => controller.insert(['(']), semantics: 'Parenthèse ouvrante'),
           key(text(')'), () => controller.insert([')']), semantics: 'Parenthèse fermante'),
           delete(),
         ],
         [
-          for (String value in ['4', '5', '6']) digit(value),
+          for (final String value in ['4', '5', '6']) digit(value),
           key(text('×'), () => controller.insert(['×']), semantics: 'Multiplier'),
           fraction(),
           if (variables.length > 1) variable(variables[1]) else key(formula(r'\square^2'), square, semantics: 'Au carré'),
         ],
         [
-          for (String value in ['1', '2', '3']) digit(value),
+          for (final String value in ['1', '2', '3']) digit(value),
           minusKey(),
           key(formula(r'\sqrt{\square}'), squareRoot, semantics: 'Racine carrée'),
           key(formula(r'\square^{\square}'), power, semantics: 'Puissance'),
@@ -552,7 +553,7 @@ class _MathKeyboardState extends State<MathKeyboard> {
           padding: modern ? EdgeInsets.zero : const EdgeInsets.all(5),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: [for (List<Widget> row in rows) Row(children: row)],
+            children: [for (final List<Widget> row in rows) Row(children: row)],
           ),
         ),
       ),

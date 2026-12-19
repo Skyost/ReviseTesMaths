@@ -4,8 +4,10 @@ import 'package:vector_graphics/vector_graphics.dart';
 
 /// The logo, lit by default or animated on the welcome screen.
 class LightBulb extends StatelessWidget {
+  /// The transition from off to lit. A missing animation leaves the bulb lit.
   final Animation<double>? light;
 
+  /// Creates the bulb for the current interface style.
   const LightBulb({super.key, this.light});
 
   // The new illustrations use a grayscale copy of the bulb when it is off.
@@ -14,14 +16,14 @@ class LightBulb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
+    final AppPalette palette = context.palette;
     Widget image(String name, {ColorFilter? colorFilter}) => VectorGraphic(
       loader: AssetBytesLoader(palette.illustration(name)),
       colorFilter: colorFilter,
     );
 
     // The original illustration has a separate overlay for the glowing glass.
-    final bulb = image(palette.original ? 'lightbulb-light' : 'lightbulb');
+    final Widget bulb = image(palette.original ? 'lightbulb-light' : 'lightbulb');
     return Stack(
       fit: StackFit.expand,
       children: [

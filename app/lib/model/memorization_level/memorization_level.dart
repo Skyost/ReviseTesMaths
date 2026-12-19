@@ -7,13 +7,14 @@ import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/score_tier.dart';
 
 /// The current grade memorization level provider.
-final currentGradeMemorizationLevelProvider = StreamNotifierProvider.autoDispose<CurrentGradeMemorizationLevelNotifier, Map<String, MemorizationLevel>>(CurrentGradeMemorizationLevelNotifier.new);
+final StreamNotifierProvider<CurrentGradeMemorizationLevelNotifier, Map<String, MemorizationLevel>> currentGradeMemorizationLevelProvider =
+    StreamNotifierProvider.autoDispose<CurrentGradeMemorizationLevelNotifier, Map<String, MemorizationLevel>>(CurrentGradeMemorizationLevelNotifier.new);
 
 /// The current grade memorization level notifier.
 class CurrentGradeMemorizationLevelNotifier extends StreamNotifier<Map<String, MemorizationLevel>> {
   @override
   Stream<Map<String, MemorizationLevel>> build() {
-    Grade? grade = ref.watch(currentGradeProvider).value;
+    final Grade? grade = ref.watch(currentGradeProvider).value;
     if (grade == null) {
       return Stream.value({});
     }
@@ -22,14 +23,14 @@ class CurrentGradeMemorizationLevelNotifier extends StreamNotifier<Map<String, M
         .watchMemorizationLevels(grade.id)
         .map(
           (levels) => {
-            for (MemorizationLevel level in levels) level.chapterId: level,
+            for (final MemorizationLevel level in levels) level.chapterId: level,
           },
         );
   }
 
   /// Plans each chapter's next revision using only its own answers.
   Future<void> onQuestionsFinished(Map<Chapter, ScoreTier> results) {
-    DateTime now = DateTime.now();
+    final DateTime now = DateTime.now();
     return ref.read(memorizationLevelDaoProvider).updateMemorizationLevels([
       for (final entry in results.entries)
         MemorizationLevel(

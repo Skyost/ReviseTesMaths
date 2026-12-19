@@ -37,15 +37,20 @@ class ChapterList extends StatelessWidget {
   );
 }
 
+/// Gives a leading icon a tinted background in the modern style.
 class AccentIcon extends StatelessWidget {
+  /// The icon that inherits the current accent color.
   final Widget child;
 
+  /// Wraps [child] in the icon treatment for the current interface.
   const AccentIcon({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
-    if (!context.palette.modern) return child;
-    final colors = context.theme.colors;
+    if (!context.palette.modern) {
+      return child;
+    }
+    final FColors colors = context.theme.colors;
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(color: colors.secondary, borderRadius: BorderRadius.circular(kSmallRadius)),
@@ -60,13 +65,15 @@ class AccentIcon extends StatelessWidget {
 /// The API supplies Lucide code points at runtime. Use a separate text font
 /// so Flutter can still tree-shake the static icons bundled with Forui.
 class ChapterIcon extends StatelessWidget {
+  /// The Lucide glyph identifier supplied by the chapter metadata.
   final int codePoint;
 
+  /// Displays the chapter glyph using the surrounding icon theme.
   const ChapterIcon(this.codePoint, {super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = IconTheme.of(context);
+    final IconThemeData theme = IconTheme.of(context);
     return Text(
       String.fromCharCode(codePoint),
       textScaler: TextScaler.noScaling,
