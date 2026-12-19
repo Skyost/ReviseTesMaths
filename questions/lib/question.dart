@@ -39,6 +39,8 @@ class QuestionFigure {
   Map<String, String> toJson() => {'data': data, 'description': description};
 }
 
+typedef _QuestionReader = ChapterQuestion Function(String chapterId, Map<String, dynamic> json);
+
 /// A question attached to a chapter, written in the format of the question bank.
 ///
 /// Each type reads its own fields, checks them with [validate] and checks each
@@ -89,9 +91,7 @@ sealed class ChapterQuestion {
     : text = _field(json, 'text'),
       category = switch (json['category']) {
         null => QuestionCategory.normal,
-        String name
-            when QuestionCategory.values.asNameMap().containsKey(name) =>
-          QuestionCategory.values.byName(name),
+        String name when QuestionCategory.values.asNameMap().containsKey(name) => QuestionCategory.values.byName(name),
         _ => throw const FormatException('Unknown category'),
       },
       explanation = _field(json, 'explanation'),
@@ -117,11 +117,9 @@ sealed class ChapterQuestion {
     Map<String, dynamic> json, {
     bool strict = false,
   }) {
-    var (fields, read) =
-        _types[json['type']] ??
-        (throw const FormatException('Unknown question type'));
+    final (Set<String> fields, _QuestionReader read) = _types[json['type']] ?? (throw const FormatException('Unknown question type'));
     if (strict) {
-      for (String key in json.keys) {
+      for (final String key in json.keys) {
         if (!_commonFields.contains(key) && !fields.contains(key)) {
           throw FormatException(
             'The $key field is not supported by ${json['type']} questions',
@@ -133,11 +131,7 @@ sealed class ChapterQuestion {
   }
 
   /// The fields and the reader of each question type.
-  static final Map<
-    Object?,
-    (Set<String>, ChapterQuestion Function(String, Map<String, dynamic>))
-  >
-  _types = {
+  static final Map<String, (Set<String>, _QuestionReader)> _types = {
     ChoiceQuestion.type: (
       const {'choices', 'answers', 'fillBlank'},
       ChoiceQuestion.fromJson,
@@ -224,11 +218,7 @@ class ChoiceQuestion extends ChapterQuestion {
   });
 
   /// Creates a new choice question instance from a given JSON map.
-  ChoiceQuestion.fromJson(super.chapterId, super.json)
-    : choices = _list(json, 'choices'),
-      fillBlank = _field(json, 'fillBlank') ?? false,
-      answers = _set(json, 'answers'),
-      super._fromJson();
+  ChoiceQuestion.fromJson(super.chapterId, super.json) : choices = _list(json, 'choices'), fillBlank = _field(json, 'fillBlank') ?? false, answers = _set(json, 'answers'), super._fromJson();
 
   @override
   String get questionType => type;
@@ -239,13 +229,10 @@ class ChoiceQuestion extends ChapterQuestion {
     if (choices.length < 2 || !choices.every(_isText)) {
       throw const FormatException('Expected at least two choices');
     }
-    if (answers.isEmpty ||
-        answers.any((answer) => answer < 1 || answer > choices.length)) {
+    if (answers.isEmpty || answers.any((answer) => answer < 1 || answer > choices.length)) {
       throw const FormatException('Invalid choice indices (starting at 1)');
     }
-    if (fillBlank &&
-        (answers.length != 1 ||
-            RegExp(r'…|\\dots').allMatches(text).length != 1)) {
+    if (fillBlank && (answers.length != 1 || RegExp(r'…|\\dots').allMatches(text).length != 1)) {
       throw const FormatException('Expected a single gap and answer');
     }
   }
@@ -253,7 +240,7 @@ class ChoiceQuestion extends ChapterQuestion {
   @override
   void checkDraw(String Function(String text) render) {
     super.checkDraw(render);
-    List<String> rendered = [for (String choice in choices) render(choice)];
+    final List<String> rendered = [for (final String choice in choices) render(choice)];
     if (rendered.toSet().length != rendered.length) {
       throw FormatException('Two choices are identical ($rendered)');
     }
@@ -289,9 +276,7 @@ class AssociationQuestion extends ChapterQuestion {
   /// Creates a new association question instance from a given JSON map.
   AssociationQuestion.fromJson(super.chapterId, super.json)
     : associations = switch (json['associations']) {
-        Map<String, dynamic> pairs
-            when pairs.values.every((answer) => answer is String) =>
-          pairs.cast<String, String>(),
+        Map<String, dynamic> pairs when pairs.values.every((answer) => answer is String) => pairs.cast<String, String>(),
         _ => throw const FormatException('Expected text associations'),
       },
       super._fromJson();
@@ -302,9 +287,7 @@ class AssociationQuestion extends ChapterQuestion {
   @override
   void validate() {
     super.validate();
-    if (associations.length < 2 ||
-        !associations.keys.every(_isText) ||
-        !associations.values.every(_isText)) {
+    if (associations.length < 2 || !associations.keys.every(_isText) || !associations.values.every(_isText)) {
       throw const FormatException('Expected at least two pairs');
     }
   }
@@ -312,14 +295,13 @@ class AssociationQuestion extends ChapterQuestion {
   @override
   void checkDraw(String Function(String text) render) {
     super.checkDraw(render);
-    List<String> prompts = [
-      for (String prompt in associations.keys) render(prompt),
+    final List<String> prompts = [
+      for (final String prompt in associations.keys) render(prompt),
     ];
-    List<String> answers = [
-      for (String answer in associations.values) render(answer),
+    final List<String> answers = [
+      for (final String answer in associations.values) render(answer),
     ];
-    if (prompts.toSet().length != prompts.length ||
-        answers.toSet().length != answers.length) {
+    if (prompts.toSet().length != prompts.length || answers.toSet().length != answers.length) {
       throw FormatException(
         'Two associations are identical ($prompts, $answers)',
       );
@@ -380,7 +362,7 @@ class InputQuestion extends ChapterQuestion {
   @override
   void checkDraw(String Function(String text) render) {
     super.checkDraw(render);
-    String rendered = render(answer);
+    final String rendered = render(answer);
     if (decimalOnly && !_decimal.hasMatch(rendered)) {
       throw FormatException('Expected a decimal answer, got $rendered');
     }
@@ -416,11 +398,7 @@ class YesNoQuestion extends ChapterQuestion {
   YesNoQuestion.fromJson(super.chapterId, super.json)
     : answer = switch (json['answer']) {
         bool value => value.toString(),
-        String value
-            when value == 'true' ||
-                value == 'false' ||
-                QuestionTemplate.hasMustaches(value) =>
-          value,
+        String value when value == 'true' || value == 'false' || QuestionTemplate.hasMustaches(value) => value,
         _ => throw const FormatException('Expected a boolean answer'),
       },
       super._fromJson();
@@ -473,8 +451,7 @@ class ExpressionQuestion extends ChapterQuestion {
       },
       form = switch (json['form']) {
         null => ExpressionForm.simplified,
-        String name when ExpressionForm.values.asNameMap().containsKey(name) =>
-          ExpressionForm.values.byName(name),
+        String name when ExpressionForm.values.asNameMap().containsKey(name) => ExpressionForm.values.byName(name),
         _ => throw const FormatException('Unknown expression form'),
       },
       super._fromJson();
@@ -531,22 +508,22 @@ class FieldsQuestion extends ChapterQuestion {
         String line => [
           [line],
         ],
-        List rows
+        List<Object?> rows
             when rows.every(
-              (row) => row is List && row.every((cell) => cell is String),
+              (row) => row is List<Object?> && row.every((cell) => cell is String),
             ) =>
-          [for (List row in rows) row.cast<String>()],
+          [for (final row in rows.cast<List<Object?>>()) row.cast<String>()],
         _ => throw const FormatException(
           'Expected a line or a table of fields',
         ),
       },
-      isTable = json['fields'] is List,
+      isTable = json['fields'] is List<Object?>,
       super._fromJson();
 
   /// Splits a rendered cell into texts and gaps. A gap inside a formula
   /// closes it and opens it again, so that each text keeps its delimiters.
   static List<FieldSegment> split(String cell) {
-    List<FieldSegment> segments = [];
+    final List<FieldSegment> segments = [];
     void addText(String text) {
       if (text.trim().isNotEmpty && text != r'$$') {
         segments.add((text: text, answer: null));
@@ -556,8 +533,8 @@ class FieldsQuestion extends ChapterQuestion {
     int start = 0;
     bool math = false;
     String reopen = '';
-    for (RegExpMatch match in _gap.allMatches(cell)) {
-      String before = cell.substring(start, match.start);
+    for (final RegExpMatch match in _gap.allMatches(cell)) {
+      final String before = cell.substring(start, match.start);
       math ^= RegExp(r'(?<!\\)\$').allMatches(before).length.isOdd;
       addText(reopen + before + (math ? r'$' : ''));
       segments.add((text: '', answer: match[1]!.replaceAll(r'\,', '').trim()));
@@ -574,8 +551,7 @@ class FieldsQuestion extends ChapterQuestion {
   @override
   void validate() {
     super.validate();
-    if (rows.isEmpty ||
-        rows.any((row) => row.isEmpty || row.length != rows.first.length)) {
+    if (rows.isEmpty || rows.any((row) => row.isEmpty || row.length != rows.first.length)) {
       throw const FormatException('Expected rows of the same length');
     }
     if (!rows.any((row) => row.any(_gap.hasMatch))) {
@@ -586,10 +562,10 @@ class FieldsQuestion extends ChapterQuestion {
   @override
   void checkDraw(String Function(String text) render) {
     super.checkDraw(render);
-    for (List<String> row in rows) {
-      for (String cell in row) {
-        for (FieldSegment segment in split(render(cell))) {
-          if (segment.answer case String answer) {
+    for (final List<String> row in rows) {
+      for (final String cell in row) {
+        for (final FieldSegment segment in split(render(cell))) {
+          if (segment.answer case final String answer) {
             _checkExpression(answer, ExpressionForm.simplified);
           } else if (!_isText(segment.text)) {
             throw FormatException('Unbalanced formula in "${segment.text}"');
@@ -629,10 +605,7 @@ class OrderQuestion extends ChapterQuestion {
   });
 
   /// Creates a new order question instance from a given JSON map.
-  OrderQuestion.fromJson(super.chapterId, super.json)
-    : items = _list(json, 'items'),
-      separator = _field(json, 'separator'),
-      super._fromJson();
+  OrderQuestion.fromJson(super.chapterId, super.json) : items = _list(json, 'items'), separator = _field(json, 'separator'), super._fromJson();
 
   @override
   String get questionType => type;
@@ -651,7 +624,7 @@ class OrderQuestion extends ChapterQuestion {
   @override
   void checkDraw(String Function(String text) render) {
     super.checkDraw(render);
-    List<String> rendered = [for (String item in items) render(item)];
+    final List<String> rendered = [for (final String item in items) render(item)];
     if (rendered.toSet().length != rendered.length) {
       throw FormatException('Two items are identical ($rendered)');
     }
@@ -684,10 +657,7 @@ void _checkExpression(String answer, ExpressionForm form) {
 }
 
 /// Checks for visible content and paired math delimiters.
-bool _isText(String? value) =>
-    value != null &&
-    value.trim().isNotEmpty &&
-    RegExp(r'(?<!\\)\$').allMatches(value).length.isEven;
+bool _isText(String? value) => value != null && value.trim().isNotEmpty && RegExp(r'(?<!\\)\$').allMatches(value).length.isEven;
 
 /// Reads an optional field of type [T], or a required one when [T] is not nullable.
 T _field<T>(Map<String, dynamic> json, String key) => switch (json[key]) {
@@ -699,14 +669,14 @@ T _field<T>(Map<String, dynamic> json, String key) => switch (json[key]) {
 
 /// Reads a list of [T].
 List<T> _list<T>(Map<String, dynamic> json, String key) => switch (json[key]) {
-  List values when values.every((value) => value is T) => values.cast<T>(),
+  List<Object?> values when values.every((value) => value is T) => values.cast<T>(),
   _ => throw FormatException('Expected the $key field to be a list'),
 };
 
 /// Reads a list of distinct [T].
 Set<T> _set<T>(Map<String, dynamic> json, String key) {
-  List<T> values = _list(json, key);
-  Set<T> result = values.toSet();
+  final List<T> values = _list(json, key);
+  final Set<T> result = values.toSet();
   if (result.length != values.length) {
     throw FormatException('Expected distinct values in the $key field');
   }

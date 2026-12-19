@@ -52,18 +52,23 @@ sealed class Expression {
 
   /// The variables used in this expression.
   Set<String> get variables => {
-    for (Expression child in children) ...child.variables,
+    for (final Expression child in children) ...child.variables,
   };
 
   /// The direct children of this node.
   List<Expression> get children => const [];
 
   /// The number of numbers, variables and operations, used to compare how simple two answers are.
-  int get complexity =>
-      children.fold(1, (sum, child) => sum + child.complexity);
+  int get complexity => children.fold(1, (sum, child) => sum + child.complexity);
 
   /// Removes the parentheses around this expression.
-  Expression get _bare => this;
+  Expression get _bare {
+    Expression node = this;
+    while (node is GroupExpression) {
+      node = node.content;
+    }
+    return node;
+  }
 }
 
 /// A decimal number, such as `12` or `3,5`.
@@ -86,10 +91,8 @@ class NumberExpression extends Expression {
   @override
   String toTex({String caret = ''}) {
     String write(String digits) => digits.replaceAll('.', '{,}');
-    int? offset = caretOffset;
-    return offset == null
-        ? write(digits)
-        : '${write(digits.substring(0, offset))}$caret${write(digits.substring(offset))}';
+    final int? offset = caretOffset;
+    return offset == null ? write(digits) : '${write(digits.substring(0, offset))}$caret${write(digits.substring(offset))}';
   }
 }
 
@@ -133,7 +136,7 @@ class SumExpression extends Expression {
   double evaluate(Map<String, double> values) {
     double result = 0;
     for (int i = 0; i < terms.length; i++) {
-      double value = terms[i].evaluate(values);
+      final double value = terms[i].evaluate(values);
       result += subtracted[i] ? -value : value;
     }
     return result;
@@ -141,7 +144,7 @@ class SumExpression extends Expression {
 
   @override
   String toTex({String caret = ''}) {
-    StringBuffer buffer = StringBuffer(terms.first.toTex(caret: caret));
+    final StringBuffer buffer = StringBuffer(terms.first.toTex(caret: caret));
     for (int i = 1; i < terms.length; i++) {
       buffer.write(subtracted[i] ? '-' : '+');
       buffer.write(terms[i].toTex(caret: caret));
@@ -186,16 +189,15 @@ class ProductExpression extends Expression {
   int get complexity => super.complexity - 1 + factors.length - 1;
 
   @override
-  double evaluate(Map<String, double> values) =>
-      factors.fold(1, (result, factor) => result * factor.evaluate(values));
+  double evaluate(Map<String, double> values) => factors.fold(1, (result, factor) => result * factor.evaluate(values));
 
   @override
   String toTex({String caret = ''}) {
-    StringBuffer buffer = StringBuffer(factors.first.toTex(caret: caret));
+    final StringBuffer buffer = StringBuffer(factors.first.toTex(caret: caret));
     for (int i = 1; i < factors.length; i++) {
-      String factor = factors[i].toTex(caret: caret);
+      final String factor = factors[i].toTex(caret: caret);
       // Keep a sign before a number, as in 2 × 3, which would otherwise read 23.
-      bool needsSign = explicit[i] || _startsWithNumber(factors[i]);
+      final bool needsSign = explicit[i] || _startsWithNumber(factors[i]);
       buffer.write(needsSign ? r'\times ' : '');
       buffer.write(factor);
     }
@@ -218,19 +220,16 @@ class QuotientExpression extends Expression {
   List<Expression> get children => [numerator, denominator];
 
   /// Whether this quotient is a fraction of two integers, such as `3/4`.
-  bool get isFraction =>
-      _integer(numerator) != null && _integer(denominator) != null;
+  bool get isFraction => _integer(numerator) != null && _integer(denominator) != null;
 
   @override
   int get complexity => isFraction ? 1 : super.complexity;
 
   @override
-  double evaluate(Map<String, double> values) =>
-      numerator.evaluate(values) / denominator.evaluate(values);
+  double evaluate(Map<String, double> values) => numerator.evaluate(values) / denominator.evaluate(values);
 
   @override
-  String toTex({String caret = ''}) =>
-      '\\frac{${numerator._bare.toTex(caret: caret)}}{${denominator._bare.toTex(caret: caret)}}';
+  String toTex({String caret = ''}) => '\\frac{${numerator._bare.toTex(caret: caret)}}{${denominator._bare.toTex(caret: caret)}}';
 }
 
 /// A power, as in `x^2`.
@@ -248,12 +247,10 @@ class PowerExpression extends Expression {
   List<Expression> get children => [base, exponent];
 
   @override
-  double evaluate(Map<String, double> values) =>
-      math.pow(base.evaluate(values), exponent.evaluate(values)).toDouble();
+  double evaluate(Map<String, double> values) => math.pow(base.evaluate(values), exponent.evaluate(values)).toDouble();
 
   @override
-  String toTex({String caret = ''}) =>
-      '{${base.toTex(caret: caret)}}^{${exponent._bare.toTex(caret: caret)}}';
+  String toTex({String caret = ''}) => '{${base.toTex(caret: caret)}}^{${exponent._bare.toTex(caret: caret)}}';
 }
 
 /// A square root.
@@ -268,12 +265,10 @@ class SquareRootExpression extends Expression {
   List<Expression> get children => [radicand];
 
   @override
-  double evaluate(Map<String, double> values) =>
-      math.sqrt(radicand.evaluate(values));
+  double evaluate(Map<String, double> values) => math.sqrt(radicand.evaluate(values));
 
   @override
-  String toTex({String caret = ''}) =>
-      '\\sqrt{${radicand._bare.toTex(caret: caret)}}';
+  String toTex({String caret = ''}) => '\\sqrt{${radicand._bare.toTex(caret: caret)}}';
 }
 
 /// An expression between parentheses.
@@ -291,14 +286,10 @@ class GroupExpression extends Expression {
   int get complexity => content.complexity;
 
   @override
-  Expression get _bare => content._bare;
-
-  @override
   double evaluate(Map<String, double> values) => content.evaluate(values);
 
   @override
-  String toTex({String caret = ''}) =>
-      '\\left(${content.toTex(caret: caret)}\\right)';
+  String toTex({String caret = ''}) => '\\left(${content.toTex(caret: caret)}\\right)';
 }
 
 /// A missing operand in a field being edited, or the caret where it will be typed.
@@ -337,9 +328,7 @@ class CaretExpression extends Expression {
   double evaluate(Map<String, double> values) => operand.evaluate(values);
 
   @override
-  String toTex({String caret = ''}) => before
-      ? '$caret${operand.toTex(caret: caret)}'
-      : '${operand.toTex(caret: caret)}$caret';
+  String toTex({String caret = ''}) => before ? '$caret${operand.toTex(caret: caret)}' : '${operand.toTex(caret: caret)}$caret';
 }
 
 /// Compares an answer with the expected one.
@@ -362,21 +351,18 @@ extension ExpressionAnswer on Expression {
 
   /// Whether both expressions take the same values.
   bool isEquivalentTo(Expression other) {
-    List<String> names = {...variables, ...other.variables}.toList()..sort();
+    final List<String> names = {...variables, ...other.variables}.toList()..sort();
     int compared = 0;
     for (int sample = 0; sample < 12 && compared < 6; sample++) {
-      Map<String, double> values = {
-        for (int i = 0; i < names.length; i++)
-          names[i]: _samples[(sample + 5 * i) % _samples.length],
+      final Map<String, double> values = {
+        for (int i = 0; i < names.length; i++) names[i]: _samples[(sample + 5 * i) % _samples.length],
       };
-      double expected = evaluate(values);
-      double actual = other.evaluate(values);
+      final double expected = evaluate(values);
+      final double actual = other.evaluate(values);
       if (expected.isNaN || expected.isInfinite) {
         continue;
       }
-      if (actual.isNaN ||
-          (actual - expected).abs() >
-              1e-9 * [1.0, expected.abs(), actual.abs()].reduce(math.max)) {
+      if (actual.isNaN || (actual - expected).abs() > 1e-9 * [1.0, expected.abs(), actual.abs()].reduce(math.max)) {
         return false;
       }
       compared++;
@@ -389,13 +375,13 @@ extension ExpressionAnswer on Expression {
 
   /// Whether this is a sum of reduced terms, without parentheses.
   bool get isDeveloped {
-    List<Expression> terms = switch (_bare) {
+    final List<Expression> terms = switch (_bare) {
       SumExpression(:List<Expression> terms) => terms,
       Expression term => [term],
     };
-    Set<String> kinds = {};
-    for (Expression term in terms) {
-      String? kind = _monomialKind(term._bare);
+    final Set<String> kinds = {};
+    for (final Expression term in terms) {
+      final String? kind = _monomialKind(term._bare);
       if (kind == null || !kinds.add(kind)) {
         return false;
       }
@@ -423,19 +409,19 @@ extension ExpressionAnswer on Expression {
 
   /// Whether the fractions are irreducible and the square roots simplified.
   bool get _hasReducedNumbers {
-    Expression node = this;
+    final Expression node = this;
     if (node case QuotientExpression(
-      :Expression numerator,
-      :Expression denominator,
+      :final Expression numerator,
+      :final Expression denominator,
     )) {
-      int? a = _integer(numerator);
-      int? b = _integer(denominator);
+      final int? a = _integer(numerator);
+      final int? b = _integer(denominator);
       if (a != null && b != null && (b <= 1 || _gcd(a.abs(), b) != 1)) {
         return false;
       }
     }
-    if (node case SquareRootExpression(:Expression radicand)) {
-      int? n = _integer(radicand);
+    if (node case SquareRootExpression(:final Expression radicand)) {
+      final int? n = _integer(radicand);
       if (n != null && (n < 2 || _squareFactor(n))) {
         return false;
       }
@@ -476,38 +462,35 @@ String? _monomialKind(Expression term) {
   if (term is NegationExpression) {
     return _monomialKind(term.operand._bare);
   }
-  List<Expression> factors = switch (term) {
+  final List<Expression> factors = switch (term) {
     ProductExpression(:List<Expression> factors) => [
-      for (Expression factor in factors) factor._bare,
+      for (final Expression factor in factors) factor._bare,
     ],
-    QuotientExpression(:Expression numerator, :Expression denominator)
-        when _integer(denominator) != null =>
-      switch (numerator._bare) {
-        ProductExpression(:List<Expression> factors) => [
-          for (Expression factor in factors) factor._bare,
-        ],
-        Expression numerator => [numerator],
-      },
+    QuotientExpression(:Expression numerator, :Expression denominator) when _integer(denominator) != null => switch (numerator._bare) {
+      ProductExpression(:List<Expression> factors) => [
+        for (final Expression factor in factors) factor._bare,
+      ],
+      Expression numerator => [numerator],
+    },
     _ => [term],
   };
   int coefficients = 0;
   String? radical;
-  Map<String, int> powers = {};
-  for (Expression factor in factors) {
+  final Map<String, int> powers = {};
+  for (final Expression factor in factors) {
     switch (factor) {
       case NumberExpression() || QuotientExpression(isFraction: true):
         coefficients++;
-      case SquareRootExpression(:Expression radicand)
-          when _integer(radicand) != null:
+      case SquareRootExpression(:final Expression radicand) when _integer(radicand) != null:
         if (radical != null) {
           return null;
         }
         radical = '√${_integer(radicand)}';
-      case VariableExpression(:String name) when !powers.containsKey(name):
+      case VariableExpression(:final String name) when !powers.containsKey(name):
         powers[name] = 1;
       case PowerExpression(
-            base: VariableExpression(:String name),
-            :Expression exponent,
+            base: VariableExpression(:final String name),
+            :final Expression exponent,
           )
           when !powers.containsKey(name) && (_integer(exponent) ?? 0) >= 2:
         powers[name] = _integer(exponent)!;
@@ -518,9 +501,9 @@ String? _monomialKind(Expression term) {
   if (coefficients > 1) {
     return null;
   }
-  List<String> names = powers.keys.toList()..sort();
+  final List<String> names = powers.keys.toList()..sort();
   return [
-    for (String name in names) '$name^${powers[name]}',
+    for (final String name in names) '$name^${powers[name]}',
     ?radical,
   ].join('·');
 }
@@ -590,7 +573,7 @@ class _Parser {
       }
       throw const ExpressionException('Empty expression');
     }
-    Expression result = _sum();
+    final Expression result = _sum();
     if (index < tokens.length) {
       throw ExpressionException('Unexpected ${tokens[index].text}');
     }
@@ -604,18 +587,15 @@ class _Parser {
   bool _startsOperand(int position) =>
       position < tokens.length &&
       switch (tokens[position].type) {
-        _TokenType.number ||
-        _TokenType.variable ||
-        _TokenType.open ||
-        _TokenType.root => true,
+        _TokenType.number || _TokenType.variable || _TokenType.open || _TokenType.root => true,
         _TokenType.caret => _startsOperand(position + 1),
         _ => false,
       };
 
   /// Reads a sum.
   Expression _sum() {
-    List<Expression> terms = [_signed()];
-    List<bool> subtracted = [false];
+    final List<Expression> terms = [_signed()];
+    final List<bool> subtracted = [false];
     while (_type == _TokenType.plus || _type == _TokenType.minus) {
       subtracted.add(tokens[index++].type == _TokenType.minus);
       terms.add(_signed());
@@ -638,7 +618,7 @@ class _Parser {
 
   /// Reads a product or a quotient.
   Expression _product() {
-    Expression result = _power();
+    final Expression result = _power();
     List<Expression> factors = [result];
     List<bool> explicit = [false];
     while (true) {
@@ -648,9 +628,7 @@ class _Parser {
         explicit.add(true);
       } else if (_type == _TokenType.divide) {
         index++;
-        Expression numerator = factors.length == 1
-            ? factors.single
-            : ProductExpression(factors, explicit);
+        final Expression numerator = factors.length == 1 ? factors.single : ProductExpression(factors, explicit);
         factors = [
           _hoist(
             _type == _TokenType.minus ? _signed() : _power(),
@@ -665,9 +643,7 @@ class _Parser {
         break;
       }
     }
-    return factors.length == 1
-        ? factors.single
-        : ProductExpression(factors, explicit);
+    return factors.length == 1 ? factors.single : ProductExpression(factors, explicit);
   }
 
   /// Reads a power.
@@ -675,11 +651,11 @@ class _Parser {
     Expression result = _primary();
     while (_type == _TokenType.power) {
       index++;
-      bool negative = _type == _TokenType.minus;
+      final bool negative = _type == _TokenType.minus;
       if (negative) {
         index++;
       }
-      Expression base = result;
+      final Expression base = result;
       result = _hoist(
         _primary(),
         (exponent) => PowerExpression(
@@ -693,7 +669,7 @@ class _Parser {
 
   /// Reads a number, a variable, a group or a square root.
   Expression _primary() {
-    _Token? token = index < tokens.length ? tokens[index] : null;
+    final _Token? token = index < tokens.length ? tokens[index] : null;
     switch (token?.type) {
       case _TokenType.caret:
         index++;
@@ -703,7 +679,7 @@ class _Parser {
         return const PlaceholderExpression(hasCaret: true);
       case _TokenType.number:
         index++;
-        int offset = token!.text.indexOf(kCaret);
+        final int offset = token!.text.indexOf(kCaret);
         return offset == -1
             ? _afterCaret(NumberExpression(token.text))
             : NumberExpression(
@@ -718,11 +694,7 @@ class _Parser {
         return _hoist(_primary(), SquareRootExpression.new);
       case _TokenType.open:
         index++;
-        Expression content = _type == _TokenType.close
-            ? (lenient
-                  ? const PlaceholderExpression()
-                  : throw const ExpressionException('Empty parentheses'))
-            : _sum();
+        final Expression content = _type == _TokenType.close ? (lenient ? const PlaceholderExpression() : throw const ExpressionException('Empty parentheses')) : _sum();
         if (_type == _TokenType.close) {
           index++;
         } else if (!lenient) {
@@ -756,7 +728,7 @@ class _Parser {
   ) {
     if (argument case CaretExpression(
       before: false,
-      operand: GroupExpression operand,
+      :final GroupExpression operand,
     )) {
       return CaretExpression(build(operand), before: false);
     }
@@ -765,24 +737,17 @@ class _Parser {
 
   /// Splits a text into tokens.
   static List<_Token> _tokenize(String text) {
-    List<_Token> tokens = [];
+    final List<_Token> tokens = [];
     int i = 0;
     while (i < text.length) {
-      String char = text[i];
-      if (RegExp(r'\d').hasMatch(char) ||
-          ((char == ',' || char == '.') &&
-              i + 1 < text.length &&
-              RegExp(r'\d').hasMatch(text[i + 1]))) {
+      final String char = text[i];
+      if (RegExp(r'\d').hasMatch(char) || ((char == ',' || char == '.') && i + 1 < text.length && RegExp(r'\d').hasMatch(text[i + 1]))) {
         // Accept a decimal comma or point, and spaces between groups of digits.
         // A caret between two digits belongs to the number.
-        int caret = text.indexOf(kCaret, i);
-        Match match = RegExp(r'\d*(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?')
-            .matchAsPrefix(text.replaceFirst(kCaret, '', i), i)!;
-        bool hasCaret = caret != -1 && caret < match.end;
-        String digits = text
-            .substring(i, match.end + (hasCaret ? 1 : 0))
-            .replaceAll(RegExp(r'[ \u00a0\u202f]'), '')
-            .replaceAll(',', '.');
+        final int caret = text.indexOf(kCaret, i);
+        final Match match = RegExp(r'\d*(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?').matchAsPrefix(text.replaceFirst(kCaret, '', i), i)!;
+        final bool hasCaret = caret != -1 && caret < match.end;
+        final String digits = text.substring(i, match.end + (hasCaret ? 1 : 0)).replaceAll(RegExp(r'[ \u00a0\u202f]'), '').replaceAll(',', '.');
         tokens.add((
           type: _TokenType.number,
           text: digits.startsWith('.') ? '0$digits' : digits,
@@ -795,7 +760,7 @@ class _Parser {
         i += 4;
         continue;
       }
-      _TokenType? type = switch (char) {
+      final _TokenType? type = switch (char) {
         '+' => _TokenType.plus,
         '-' || '−' => _TokenType.minus,
         '*' || '×' || '·' => _TokenType.times,

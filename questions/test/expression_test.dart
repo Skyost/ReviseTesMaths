@@ -7,8 +7,7 @@ void main() {
     String expected,
     String answer, [
     ExpressionForm form = ExpressionForm.simplified,
-  ]) =>
-      Expression.parse(expected).accepts(Expression.parse(answer), form: form);
+  ]) => Expression.parse(expected).accepts(Expression.parse(answer), form: form);
 
   test('Equivalent answers are accepted', () {
     expect(accepts('3x+12', '12+3x'), isTrue);
@@ -35,8 +34,8 @@ void main() {
   });
 
   test('Developed and factored forms are checked', () {
-    const developed = ExpressionForm.developed;
-    const factored = ExpressionForm.factored;
+    const ExpressionForm developed = ExpressionForm.developed;
+    const ExpressionForm factored = ExpressionForm.factored;
     expect(accepts('3x+12', '3(x+4)', developed), isFalse);
     expect(accepts('3x+12', 'x+2x+12', developed), isFalse);
     expect(accepts('3x+12', '3x+12', developed), isTrue);
@@ -49,8 +48,7 @@ void main() {
   });
 
   test('Drafts are displayed with a caret and completed operands', () {
-    String tex(String text) =>
-        Expression.tryParseDraft(text)!.toTex(caret: '|');
+    String tex(String text) => Expression.tryParseDraft(text)!.toTex(caret: '|');
     expect(tex('3/4$kCaret'), r'\frac{3}{4|}');
     expect(tex('x^(2)$kCaret'), r'{x}^{2}|');
     expect(tex('√(3$kCaret'), r'\sqrt{3|}');
