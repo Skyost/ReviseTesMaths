@@ -46,7 +46,7 @@ Future<Uint8List> capture(WidgetTester tester, Shot shot, Demo demo) async {
   debugDefaultTargetPlatformOverride = device.apple ? TargetPlatform.iOS : TargetPlatform.android;
   tester.view
     ..devicePixelRatio = device.ratio
-    ..physicalSize = Size(device.width * device.ratio, device.height * device.ratio);
+    ..physicalSize = Size(device.pixelWidth.toDouble(), device.pixelHeight.toDouble());
   const channel = MethodChannel('plugins.flutter.io/url_launcher');
   tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async => call.method == 'canLaunch');
   try {
@@ -88,8 +88,8 @@ Future<Uint8List> capture(WidgetTester tester, Shot shot, Demo demo) async {
     return (await tester.runAsync(() async {
       final ui.Image image = await render.toImage(pixelRatio: device.ratio);
       try {
-        expect(image.width, (device.width * device.ratio).round());
-        expect(image.height, (device.height * device.ratio).round());
+        expect(image.width, device.pixelWidth);
+        expect(image.height, device.pixelHeight);
         return (await image.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List();
       } finally {
         image.dispose();
@@ -141,10 +141,14 @@ Future<void> _openScene(WidgetTester tester, Shot shot, Demo demo) async {
         await tester.scrollUntilVisible(training, 300, scrollable: find.byType(Scrollable).first);
       }
       await tap(training);
-      expect(find.byType(QuestionListSettingsSheet), findsOneWidget);
+      final Finder sheet = find.byType(QuestionListSettingsSheet);
+      expect(sheet, findsOneWidget);
       if (shot.scene == Scene.mental) {
         await tap(find.text('Nombres décimaux'));
         await tap(find.text('Chronomètre'));
+        final Rect bounds = tester.getRect(sheet);
+        expect(tester.getTopLeft(find.text('Paramètres de la série')).dy, greaterThanOrEqualTo(bounds.top));
+        expect(tester.getBottomLeft(find.byType(StartSeriesButton)).dy, lessThanOrEqualTo(bounds.bottom));
       } else {
         await tap(find.text('Classe'));
         expect(find.text('Terminale'), findsOneWidget);

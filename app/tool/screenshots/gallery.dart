@@ -41,7 +41,7 @@ void writeGallery(Campaign campaign) {
     if (campaign.compose) {
       add(section, title, shot.poster, device.posterWidth, device.posterHeight, source: shot.source);
     } else {
-      add(section, title, shot.source, (device.width * device.ratio).round(), (device.height * device.ratio).round());
+      add(section, title, shot.source, device.pixelWidth, device.pixelHeight);
     }
   }
   if (campaign.play) {

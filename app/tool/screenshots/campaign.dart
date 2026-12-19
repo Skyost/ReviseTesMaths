@@ -3,23 +3,23 @@ import 'dart:io';
 import 'package:args/args.dart';
 import 'package:path/path.dart' as path;
 
-/// The logical Flutter viewport and the size of the final artwork in pixels.
+/// The physical dimensions of the Flutter capture and the final artwork.
 enum Device {
   /// Android phone.
-  phone(width: 390, height: 844, ratio: 3, posterWidth: 1080, posterHeight: 1920),
+  phone(pixelWidth: 1170, pixelHeight: 2532, ratio: 2.7, posterWidth: 1080, posterHeight: 1920),
 
   /// Android tablet.
-  tablet(width: 800, height: 1280, ratio: 2, posterWidth: 1600, posterHeight: 2560),
+  tablet(pixelWidth: 1600, pixelHeight: 2560, ratio: 2, posterWidth: 1600, posterHeight: 2560),
 
   /// iPhone in portrait orientation.
-  iphone(width: 430, height: 932, ratio: 3, posterWidth: 1290, posterHeight: 2796),
+  iphone(pixelWidth: 1290, pixelHeight: 2796, ratio: 3, posterWidth: 1290, posterHeight: 2796),
 
   /// iPad in portrait orientation.
-  ipad(width: 774, height: 1032, ratio: 8 / 3, posterWidth: 2064, posterHeight: 2752);
+  ipad(pixelWidth: 2064, pixelHeight: 2752, ratio: 8 / 3, posterWidth: 2064, posterHeight: 2752);
 
-  /// The logical width and height.
-  final int width;
-  final int height;
+  /// The size of the raw screenshot in pixels.
+  final int pixelWidth;
+  final int pixelHeight;
 
   /// Number of physical pixels per logical pixel.
   final double ratio;
@@ -30,12 +30,18 @@ enum Device {
 
   /// Creates a device profile.
   const Device({
-    required this.width,
-    required this.height,
+    required this.pixelWidth,
+    required this.pixelHeight,
     required this.ratio,
     required this.posterWidth,
     required this.posterHeight,
   });
+
+  /// The width of the Flutter viewport in logical pixels.
+  double get width => pixelWidth / ratio;
+
+  /// The height of the Flutter viewport in logical pixels.
+  double get height => pixelHeight / ratio;
 
   /// Whether to use the iOS platform and frame.
   bool get apple => this == iphone || this == ipad;
