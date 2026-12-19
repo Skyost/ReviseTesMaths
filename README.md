@@ -33,7 +33,7 @@
 
 **Révisez un chapitre.** Choisissez votre classe, puis lancez une série de questions rapides, de problèmes plus longs ou des deux. **Plus de 3 000 questions corrigées** couvrent **environ 80 chapitres** de [Mes cours de maths](https://mes-cours-de-maths.fr/), de la sixième à la première STMG. Une fois votre classe téléchargée, les énoncés, les figures et les corrigés restent disponibles hors ligne.
 
-**Travaillez vos automatismes.** Revoyez les fractions de sixième ou les logarithmes de terminale sans changer de classe. En calcul mental, choisissez vos opérations, ajoutez des décimaux ou des nombres négatifs et lancez le chrono si vous souhaitez gagner en vitesse.
+**Travaillez vos automatismes.** Revoyez les fractions de sixième ou les dérivées de terminale sans changer de classe. En calcul mental, choisissez vos opérations, ajoutez des décimaux ou des nombres négatifs et lancez le chrono si vous souhaitez gagner en vitesse.
 
 **Revenez sur vos erreurs.** À la fin de la série, comparez vos réponses au corrigé. Les pastilles indiquent les chapitres à revoir. Vous pouvez aussi programmer un rappel ou créer vos propres séries avec vos énoncés et vos corrections.
 
