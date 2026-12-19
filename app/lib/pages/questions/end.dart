@@ -8,8 +8,8 @@ import 'package:revise_tes_maths/model/score_tier.dart';
 import 'package:revise_tes_maths/pages/questions/answers_review.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
+import 'package:revise_tes_maths/widgets/app_illustration.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
-import 'package:revise_tes_maths/widgets/image_with_halftone_background.dart';
 import 'package:revise_tes_maths/widgets/progress_sheet.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 
@@ -45,9 +45,9 @@ class EndOfQuestions extends StatelessWidget {
         title: Text('Fin des questions'),
       ),
       children: [
-        ImageWithHalftoneBackground(
+        AppIllustration(
           asset: tier.index < ScoreTier.good.index ? 'assets/images/pencil.svg' : 'assets/images/checkmark.svg',
-          backgroundColor: palette.modern ? palette.action : tier.color,
+          halftoneColor: tier.color,
           // On short screens, the illustration shrinks so that the buttons stay visible.
           backgroundMaxWidth: math.min(300, MediaQuery.sizeOf(context).height * 0.3),
           imageMaxWidth: math.min(170, MediaQuery.sizeOf(context).height * 0.17),
