@@ -2,8 +2,8 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
-import 'package:revise_tes_maths/pages/questions/series_panel.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/widgets/app_sheet.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
@@ -27,7 +27,7 @@ class AnswersReview extends StatefulWidget {
     this.scrollController,
   });
 
-  static Future<void> show(BuildContext context, List<QuestionContext> questions, List<Answer> answers) => showSeriesPanel<void>(
+  static Future<void> show(BuildContext context, List<QuestionContext> questions, List<Answer> answers) => showAppSheet<void>(
     context,
     builder: (controller) => AnswersReview(questions: questions, answers: answers, scrollController: controller),
   );
@@ -38,9 +38,9 @@ class AnswersReview extends StatefulWidget {
 
 class _AnswersReviewState extends State<AnswersReview> {
   @override
-  Widget build(BuildContext context) => SeriesPanel(
+  Widget build(BuildContext context) => AppSheet(
     title: 'Correction',
-    spacing: 0,
+    spacing: kSeparatorSize,
     controller: widget.scrollController,
     children: [
       FAccordion(children: [for (int i = 0; i < widget.questions.length; i++) _item(i)]),
