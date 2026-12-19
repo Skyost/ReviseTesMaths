@@ -59,7 +59,11 @@ flutter:
     - path: assets/images/
       transformers: &svgTransformers
         - package: vector_graphics_compiler
-    - path: assets/images/intro/
+    - path: assets/images/neo-brutalism/
+      transformers: *svgTransformers
+    - path: assets/images/modern/
+      transformers: *svgTransformers
+    - path: assets/images/original/
       transformers: *svgTransformers
   fonts:
     - family: LuckiestGuy

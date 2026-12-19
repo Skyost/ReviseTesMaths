@@ -46,7 +46,7 @@ class EndOfQuestions extends StatelessWidget {
       ),
       children: [
         AppIllustration(
-          asset: tier.index < ScoreTier.good.index ? 'assets/images/pencil.svg' : 'assets/images/checkmark.svg',
+          asset: palette.illustration(tier.index < ScoreTier.good.index ? 'pencil' : 'checkmark'),
           halftoneColor: tier.color,
           // On short screens, the illustration shrinks so that the buttons stay visible.
           backgroundMaxWidth: math.min(300, MediaQuery.sizeOf(context).height * 0.3),

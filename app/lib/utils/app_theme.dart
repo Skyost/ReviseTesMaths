@@ -64,6 +64,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Whether the standard Forui widgets are used.
   bool get original => style == .original;
 
+  /// The compiled illustration for the current interface style.
+  String illustration(String name) => 'assets/images/${neoBrutalism ? 'neo-brutalism' : style.name}/$name.svg';
+
   /// Large fills stay close to the artwork. Small text uses FColors.primary.
   final Color action;
   final Color onAction;
