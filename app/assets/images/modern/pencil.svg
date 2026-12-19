@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffe599"/>
+      <stop offset=".36" stop-color="#ffce49"/>
+      <stop offset="1" stop-color="#ff9829"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#80ece0"/>
+      <stop offset="1" stop-color="#149aa5"/>
+    </linearGradient>
+    <linearGradient id="eraser" x2="0" y2="1">
+      <stop stop-color="#ff9991"/>
+      <stop offset="1" stop-color="#ed5063"/>
+    </linearGradient>
+  </defs>
+  <path fill="none" stroke="#6884a8" stroke-linecap="round" stroke-width="16" d="M37 319C13 379 107 363 190 319C247 289 248 319 207 345C166 372 185 385 226 369Q308 337 361 337"/>
+  <g transform="translate(36 322) rotate(-42)">
+    <path fill="#f3bd81" d="M6-9 102-57H141V57H102L6 9Q-6 0 6-9Z"/>
+    <path fill="#ffe1b3" d="M6-9 102-57H141V13L6 9Q-6 0 6-9Z"/>
+    <path fill="#283856" d="M6-9 41-27Q29 0 41 27L6 9Q-6 0 6-9Z"/>
+    <path fill="url(#gold)" d="M107-57H331V57H107Q90 57 86 31C61 23 61-23 86-31Q90-57 107-57Z"/>
+    <path fill="#fff" fill-opacity=".4" d="M107-57H331V-31H86Q90-57 107-57Z"/>
+    <path fill="#ed781e" fill-opacity=".48" d="M86 31H331V57H107Q90 57 86 31Z"/>
+    <path fill="url(#eraser)" d="M346-57H386C452-57 452 57 386 57H346Z"/>
+    <path fill="url(#metal)" d="M310-57H367Q354 0 367 57H310Q295 0 310-57Z"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".5" stroke-linecap="round" stroke-width="10" d="M322-31H344M384-32Q400-31 404-19"/>
+  </g>
+</svg>

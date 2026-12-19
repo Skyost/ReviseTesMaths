@@ -1,6 +1,6 @@
 [Révise tes maths](../README.md) / [Application](../app/README.md) · **Questions** · [Site web](../website/README.md)
 
-<img align="right" src="../app/assets/images/checkmark.svg" width="92" alt="">
+<img align="right" src="../app/assets/images/neo-brutalism/checkmark.svg" width="92" alt="">
 
 # La banque de questions
 
