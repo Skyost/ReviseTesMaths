@@ -10,7 +10,6 @@ import 'package:revise_tes_maths/model/pedagogy/questions/database.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/fluency.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/question.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/mental_calculation/settings.dart';
-import 'package:revise_tes_maths/model/scores/score.dart';
 import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/model/stats.dart';
 import 'package:revise_tes_maths/pages/about.dart';
@@ -26,12 +25,13 @@ import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/app_card.dart';
 import 'package:revise_tes_maths/widgets/app_dialog.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
+import 'package:revise_tes_maths/widgets/app_title.dart';
 import 'package:revise_tes_maths/widgets/chapter_list.dart';
 import 'package:revise_tes_maths/widgets/daily_revision_card.dart';
 import 'package:revise_tes_maths/widgets/grade.dart';
 import 'package:revise_tes_maths/widgets/hint_text.dart';
 import 'package:revise_tes_maths/widgets/link_button.dart';
-import 'package:revise_tes_maths/widgets/score_badge.dart';
+import 'package:revise_tes_maths/widgets/progress_sheet.dart';
 import 'package:revise_tes_maths/widgets/tiles.dart';
 import 'package:revise_tes_maths_questions/question.dart';
 
@@ -70,7 +70,13 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
   @override
   Widget build(BuildContext context) => AppScaffold(
     spacing: kSeparatorSize * 2,
-    header: const _Header(),
+    header: const FHeader(
+      title: Padding(
+        padding: EdgeInsetsDirectional.only(end: kSeparatorSize),
+        child: AppTitle(compact: true),
+      ),
+      suffixes: [ScoreBadges(compact: true)],
+    ),
     scrollableWidgetBuilder: scrollableWidgetWithRefreshIndicator(
       onRefresh: refreshGrade,
     ),
@@ -248,43 +254,6 @@ class _HomePageState extends ConsumerState<HomePage> with SeriesLoader<HomePage>
   }
 }
 
-/// The header widget.
-class _Header extends ConsumerWidget {
-  /// Creates a new header instance.
-  const _Header();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    bool enableScores = ref.watch(enableScoresSettingsEntryProvider).value == true;
-    ScoreData? flames = ref.watch(flameScoreProvider).value;
-    ScoreData? claps = ref.watch(clapScoreProvider).value;
-    return FHeader(
-      // Leave room for both scores without cutting the title on narrow phones.
-      title: const Padding(
-        padding: EdgeInsetsDirectional.only(end: kSeparatorSize),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Text('Révise tes maths !', maxLines: 1),
-        ),
-      ),
-      suffixes: [
-        if (enableScores && flames != null)
-          ScoreBadgeWidget(
-            score: flames,
-          ),
-        if (enableScores && claps != null)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 6),
-            child: ScoreBadgeWidget(
-              score: claps,
-            ),
-          ),
-      ],
-    );
-  }
-}
-
 /// Allows to display the current grade.
 class _CurrentGrade extends ConsumerWidget {
   @override
@@ -309,7 +278,6 @@ class _CurrentGrade extends ConsumerWidget {
               padding: const EdgeInsets.only(top: kSeparatorSize),
               child: LinkButton(
                 url: grade.mesCoursDeMathsLink,
-                variant: .outline,
                 icon: FLucideIcons.book,
                 child: const Flexible(
                   child: LayoutBuilder(builder: _courseLabel),

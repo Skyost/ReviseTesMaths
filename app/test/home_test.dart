@@ -12,6 +12,11 @@ import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/pages/home.dart';
 import 'package:revise_tes_maths/pages/intro.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/widgets/app_sheet.dart';
+import 'package:revise_tes_maths/widgets/app_title.dart';
+import 'package:revise_tes_maths/widgets/light_bulb.dart';
+import 'package:revise_tes_maths/widgets/memorization_chip.dart';
+import 'package:revise_tes_maths/widgets/score_badge.dart';
 
 /// Checks the home page layout and the initial navigation.
 void main() {
@@ -78,14 +83,64 @@ void main() {
   testWidgets('The title and both polynomial chapters remain readable with scores on a narrow phone', (tester) async {
     await showGrade(tester, 340);
     // The title shares its row with the two score badges.
-    final header = tester.renderObject<RenderParagraph>(find.text('Révise tes maths !'));
-    expect(header.didExceedMaxLines, isFalse);
+    final title = find.byType(AppTitle);
+    expect(find.bySemanticsLabel('Révise tes maths !'), findsOneWidget);
+    expect(tester.getTopRight(title).dx, lessThan(tester.getTopLeft(find.byType(ScoreBadgeWidget).first).dx));
+    for (final part in ['Révise tes', 'maths', '!']) {
+      final text = tester.renderObject<RenderParagraph>(find.descendant(of: title, matching: find.text(part)));
+      expect(text.didExceedMaxLines, isFalse);
+    }
     for (final chapter in chapters) {
       // Finding the Text widget alone would also match an ellipsized title.
       final title = tester.renderObject<RenderParagraph>(find.text(chapter.name));
       expect(title.didExceedMaxLines, isFalse, reason: chapter.name);
     }
   });
+
+  testWidgets('Both scores explain the streak, correct answers and chapter reminders', (tester) async {
+    await showGrade(tester, 340);
+    for (int i = 0; i < 2; i++) {
+      await tester.tap(find.byType(ScoreBadgeWidget).at(i));
+      await tester.pumpAndSettle();
+      expect(find.text('Ta progression'), findsOneWidget);
+      expect(find.text('Jours de suite'), findsOneWidget);
+      expect(find.text('Bonnes réponses'), findsOneWidget);
+      expect(find.text('Révisé récemment'), findsOneWidget);
+      expect(find.text('Révision conseillée'), findsOneWidget);
+      expect(find.descendant(of: find.byType(AppSheet), matching: find.byType(MemorizationChipWidget)), findsNWidgets(2));
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Ta progression'), findsNothing);
+    }
+  });
+
+  for (final reducedMotion in [false, true]) {
+    testWidgets('The intro lights up once and respects reduced motion ($reducedMotion)', (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            gradeListProvider.overrideWithBuild((_, _) => [grade]),
+          ],
+          child: MaterialApp(
+            home: const IntroPage(),
+            localizationsDelegates: FLocalizations.localizationsDelegates,
+            supportedLocales: FLocalizations.supportedLocales,
+            theme: appThemes.light.toApproximateMaterialTheme(),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(disableAnimations: reducedMotion),
+              child: FTheme(data: appThemes.light, child: child!),
+            ),
+          ),
+        ),
+      );
+      final light = tester.widget<LightBulb>(find.byType(LightBulb)).light!;
+      expect(light.value, reducedMotion ? 1 : 0);
+      await tester.pump(const Duration(seconds: 1));
+      expect(light.value, 1);
+      await tester.pumpAndSettle();
+      expect(find.text('Choisis ta classe'), findsOneWidget);
+    });
+  }
 
   for (final firstLaunch in [true, false]) {
     testWidgets('Only one page opens when no grade is saved (first launch: $firstLaunch)', (tester) async {

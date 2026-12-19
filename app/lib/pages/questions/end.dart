@@ -1,23 +1,20 @@
 import 'dart:math' as math;
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/model/pedagogy/questions/context.dart';
 import 'package:revise_tes_maths/model/score_tier.dart';
-import 'package:revise_tes_maths/model/scores/score.dart';
-import 'package:revise_tes_maths/model/settings/settings.dart';
 import 'package:revise_tes_maths/pages/questions/answers_review.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/utils.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/image_with_halftone_background.dart';
+import 'package:revise_tes_maths/widgets/progress_sheet.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
-import 'package:revise_tes_maths/widgets/score_badge.dart';
 
 /// Displayed when there is no more question to show.
-class EndOfQuestions extends ConsumerWidget {
+class EndOfQuestions extends StatelessWidget {
   /// The questions.
   final List<QuestionContext> questions;
 
@@ -40,10 +37,7 @@ class EndOfQuestions extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    bool enableScores = ref.watch(enableScoresSettingsEntryProvider).value == true;
-    ScoreData? flames = ref.watch(flameScoreProvider).value;
-    ScoreData? claps = ref.watch(clapScoreProvider).value;
+  Widget build(BuildContext context) {
     final byGrade = context.palette.byGrade;
     final errors = answers.length - _correctAnswers;
     return AppScaffold(
@@ -83,22 +77,7 @@ class EndOfQuestions extends ConsumerWidget {
                   ),
                 ),
               ),
-            if (enableScores)
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: kSeparatorSize,
-                runSpacing: kSeparatorSize,
-                children: [
-                  if (flames != null)
-                    ScoreBadgeWidget(
-                      score: flames,
-                    ),
-                  if (claps != null)
-                    ScoreBadgeWidget(
-                      score: claps,
-                    ),
-                ],
-              ),
+            const ScoreBadges(),
           ],
         ),
         // The correction comes first when there is something to review.
