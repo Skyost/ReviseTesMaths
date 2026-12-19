@@ -12,6 +12,7 @@ import 'package:revise_tes_maths/pages/questions/answers_review.dart';
 import 'package:revise_tes_maths/pages/questions/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
+import 'package:revise_tes_maths/widgets/questions/math_keyboard.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
 import 'campaign.dart';
@@ -124,8 +125,7 @@ Future<void> _openScene(WidgetTester tester, Shot shot, Demo demo) async {
     case Scene.figure:
       expect(find.byType(QuestionFigureWidget), findsOneWidget);
       expect(find.text(demo.figure.question.figure!.description), findsNothing);
-      await tester.enterText(find.byType(EditableText), demo.figure.parsedAnswer);
-      FocusManager.instance.primaryFocus?.unfocus();
+      tester.widget<MathField>(find.byType(MathField)).controller.insert(demo.figure.parsedAnswer.split(''));
       await tester.pumpAndSettle();
     case Scene.pairs:
       String first = demo.pairs.parsedAnswers[demo.pairs.targetAssociations[0]!];

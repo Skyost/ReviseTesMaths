@@ -7,7 +7,7 @@ import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/question.dart';
 import 'package:revise_tes_maths/widgets/questions/text.dart';
 
-/// A widget to display a question answered by typing a text or a number.
+/// A widget to display a question answered by typing words, in a question written by a student.
 class TextFieldQuestionWidget extends StatefulWidget {
   /// The question context.
   final TypedAnswerContext questionContext;
@@ -39,9 +39,6 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
   /// The answer controller.
   late TextEditingController controller = TextEditingController(text: widget.answer.object);
 
-  /// Whether a numerical result is required.
-  bool get isNumeric => widget.questionContext.decimalOnly;
-
   /// Whether to display the feedback.
   bool get displayFeedback => widget.displayFeedback;
 
@@ -58,18 +55,7 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
           controller: controller,
           onChange: (value) => widget.onAnswerUpdated?.call(value.text),
         ),
-        hint: isNumeric ? 'Résultat' : 'Réponse',
-        keyboardType: isNumeric ? const TextInputType.numberWithOptions(signed: true, decimal: true) : TextInputType.text,
-        suffixBuilder: isNumeric && !displayFeedback
-            ? (_, _, _) => TextFieldTapRegion(
-                child: FButton.icon(
-                  variant: .ghost,
-                  onPress: toggleSign,
-                  semanticsLabel: 'Changer le signe',
-                  child: Text('±', style: context.theme.typography.body.lg),
-                ),
-              )
-            : null,
+        hint: 'Réponse',
         enabled: !displayFeedback,
         style: displayFeedback
             ? .delta(
@@ -78,11 +64,7 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
                 ]),
               )
             : const .context(),
-        description: displayFeedback && widget.answer.isCorrect
-            ? AnswerDescriptionWidget(answer: widget.answer)
-            : !displayFeedback && isNumeric
-            ? const Text('Écris uniquement le nombre, sans unité.')
-            : null,
+        description: displayFeedback && widget.answer.isCorrect ? AnswerDescriptionWidget(answer: widget.answer) : null,
         error: displayFeedback && !widget.answer.isCorrect
             ? Text.rich(
                 TextSpan(
@@ -111,19 +93,5 @@ class _TextFieldQuestionWidgetState extends State<TextFieldQuestionWidget> {
   void dispose() {
     controller.dispose();
     super.dispose();
-  }
-
-  /// Allows to enter a negative number even on keyboards without a minus key.
-  void toggleSign() {
-    String text = controller.text.trim();
-    if (text.startsWith('-') || text.startsWith('−')) {
-      text = text.substring(1);
-    } else {
-      text = '-${text.replaceFirst(RegExp(r'^\+'), '')}';
-    }
-    controller.value = TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
-    );
   }
 }

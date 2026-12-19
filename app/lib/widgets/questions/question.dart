@@ -7,7 +7,7 @@ import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/questions/answer.dart';
 import 'package:revise_tes_maths/widgets/questions/association.dart';
 import 'package:revise_tes_maths/widgets/questions/choice.dart';
-import 'package:revise_tes_maths/widgets/questions/expression.dart';
+import 'package:revise_tes_maths/widgets/questions/math_answer.dart';
 import 'package:revise_tes_maths/widgets/questions/fields.dart';
 import 'package:revise_tes_maths/widgets/questions/figure.dart';
 import 'package:revise_tes_maths/widgets/questions/order.dart';
@@ -68,6 +68,15 @@ class QuestionWidget<T> extends StatelessWidget {
       answer: answer as Answer<Map<int, int>>,
       displayFeedback: displayFeedback,
     ),
+    TypedAnswerContext(isNumeric: true, :final decimalOnly, :final expectedAnswer) => MathAnswerWidget(
+      questionContext: questionContext as TypedAnswerContext,
+      layout: decimalOnly ? .decimal : .number,
+      expectedAnswer: expectedAnswer,
+      instructions: decimalOnly ? 'Écris uniquement le nombre, sans unité.' : 'Écris un nombre ou une fraction, sans unité.',
+      onAnswerUpdated: onAnswerUpdated as Function(String)?,
+      answer: answer as Answer<String>,
+      displayFeedback: displayFeedback,
+    ),
     TypedAnswerContext() => TextFieldQuestionWidget(
       questionContext: questionContext as TypedAnswerContext,
       onAnswerUpdated: onAnswerUpdated as Function(String)?,
@@ -80,8 +89,11 @@ class QuestionWidget<T> extends StatelessWidget {
       answer: answer as Answer<bool?>,
       displayFeedback: displayFeedback,
     ),
-    ExpressionQuestionContext() => ExpressionQuestionWidget(
+    ExpressionQuestionContext(:final variables, :final expected) => MathAnswerWidget(
       questionContext: questionContext as ExpressionQuestionContext,
+      variables: variables,
+      expectedAnswer: '\$${expected.toTex()}\$',
+      hint: displayFeedback ? (questionContext as ExpressionQuestionContext).hint((answer as Answer<String>).object) : null,
       onAnswerUpdated: onAnswerUpdated as Function(String)?,
       answer: answer as Answer<String>,
       displayFeedback: displayFeedback,

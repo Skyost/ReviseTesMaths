@@ -137,7 +137,7 @@ void main() {
     final question = ChapterQuestionContext(graph);
     await tester.pumpWidget(_app(QuestionDisplay(questions: [question], answers: const [])));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(EditableText), '3');
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit3, character: '3');
     await tester.pumpAndSettle();
     await tester.tap(find.byType(QuestionFigureWidget));
     await tester.pumpAndSettle();
@@ -145,7 +145,7 @@ void main() {
     await tester.tap(find.byIcon(FLucideIcons.x));
     await tester.pumpAndSettle();
     expect(find.byType(InteractiveViewer), findsNothing);
-    expect(tester.widget<EditableText>(find.byType(EditableText)).controller.text, '3');
+    expect(tester.widget<MathField>(find.byType(MathField)).controller.text, '3');
   }, skip: !file.existsSync());
 
   testWidgets('Punctuation stays with the formula at the end of a line', (tester) async {
@@ -375,7 +375,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(Math), findsWidgets);
-    await tester.enterText(find.byType(EditableText), '20');
+    for (final key in ['2', '0']) {
+      await tester.tap(find.bySemanticsLabel(key).last);
+    }
     await tester.pump();
     await tester.tap(find.text('Terminer'));
     await tester.pumpAndSettle();

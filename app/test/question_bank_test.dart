@@ -144,8 +144,10 @@ void _checkQuestion(ChapterQuestionContext context, String id) {
       expect(context.verify(''), isFalse, reason: id);
       if (context.question.decimalOnly) {
         expect(expected, matches(RegExp(r'^[+-]?\d+([.,]\d+)?$')), reason: id);
-        expect(context.canSubmit(expected), isTrue, reason: id);
       }
+      // The whole bank is answered on the math keyboard.
+      expect(context.isNumeric, isTrue, reason: id);
+      expect(context.canSubmit(expected), isTrue, reason: id);
       texts.add(expected);
     case YesNoQuestionContext():
       final expected = context.targetAnswer;

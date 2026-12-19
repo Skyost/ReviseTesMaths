@@ -79,6 +79,18 @@ class MathFieldController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Adds or removes the minus sign in front of the field, wherever the caret is.
+  void toggleSign() {
+    if (_tokens.firstOrNull == '-') {
+      _tokens.removeAt(0);
+      _caret = _caret == 0 ? 0 : _caret - 1;
+    } else {
+      _tokens.insert(0, '-');
+      _caret++;
+    }
+    notifyListeners();
+  }
+
   /// Moves the caret by one token. Returns whether it moved.
   bool move(int offset) {
     int caret = _caret + offset;
@@ -172,10 +184,25 @@ class MathField extends StatelessWidget {
   );
 }
 
-/// A keyboard to type numbers, fractions, powers, square roots and letters.
-class MathKeyboard extends StatelessWidget {
+/// The keys offered by a [MathKeyboard].
+enum MathKeyboardLayout {
+  /// A decimal number.
+  decimal,
+
+  /// A decimal number or a fraction.
+  number,
+
+  /// An expression, with powers, square roots and letters.
+  expression,
+}
+
+/// A keyboard to type an answer. The keys of a physical keyboard work too.
+class MathKeyboard extends StatefulWidget {
   /// The field being edited.
   final MathFieldController controller;
+
+  /// The available keys.
+  final MathKeyboardLayout layout;
 
   /// The letters of the expected answer, such as `x`. The keyboard shows none for numbers.
   final List<String> variables;
@@ -190,10 +217,105 @@ class MathKeyboard extends StatelessWidget {
   const MathKeyboard({
     super.key,
     required this.controller,
+    this.layout = MathKeyboardLayout.expression,
     this.variables = const [],
     this.onNext,
     this.onPrevious,
   });
+
+  @override
+  State<MathKeyboard> createState() => _MathKeyboardState();
+}
+
+/// Sends the pressed keys to the field.
+class _MathKeyboardState extends State<MathKeyboard> {
+  /// Receives the keys of a physical keyboard.
+  final FocusNode focusNode = FocusNode(debugLabel: 'MathKeyboard', skipTraversal: true);
+
+  /// The field being edited.
+  MathFieldController get controller => widget.controller;
+
+  /// The letters of the expected answer.
+  List<String> get variables => widget.variables;
+
+  /// Whether the answer is an expression, and not a single number.
+  bool get isExpression => widget.layout == MathKeyboardLayout.expression;
+
+  @override
+  void initState() {
+    super.initState();
+    // The previous question may still hold the focus, in which case autofocus would be ignored.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        focusNode.requestFocus();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    focusNode.dispose();
+    super.dispose();
+  }
+
+  /// Types a minus sign. A single number only needs one, in front of it.
+  void minus() => isExpression ? controller.insert(['-']) : controller.toggleSign();
+
+  /// Types an empty square root.
+  void squareRoot() => controller.insert(['√(', ')'], caretOffset: 1);
+
+  /// Types an empty exponent.
+  void power() => controller.insert(['^(', ')'], caretOffset: 1);
+
+  /// Types a square.
+  void square() => controller.insert(['^(', '2', ')']);
+
+  /// Moves the caret to the left, or to the previous field.
+  void moveLeft() {
+    if (!controller.move(-1)) {
+      widget.onPrevious?.call();
+    }
+  }
+
+  /// Moves the caret to the right, or to the next field.
+  void moveRight() {
+    if (!controller.move(1)) {
+      widget.onNext?.call();
+    }
+  }
+
+  /// Types the key of a physical keyboard, if the layout has it.
+  KeyEventResult onKeyEvent(FocusNode node, KeyEvent event) {
+    if (event is KeyUpEvent || HardwareKeyboard.instance.isControlPressed || HardwareKeyboard.instance.isMetaPressed) {
+      return KeyEventResult.ignored;
+    }
+    VoidCallback? action = switch (event.logicalKey) {
+      LogicalKeyboardKey.backspace => controller.backspace,
+      LogicalKeyboardKey.arrowLeft => moveLeft,
+      LogicalKeyboardKey.arrowRight => moveRight,
+      _ => _typedAction(event.character),
+    };
+    if (action == null) {
+      return KeyEventResult.ignored;
+    }
+    action();
+    return KeyEventResult.handled;
+  }
+
+  /// The action of a typed [character], if any.
+  VoidCallback? _typedAction(String? character) => switch (character) {
+    null || '' => null,
+    ',' || '.' => () => controller.insert([',']),
+    '-' || '−' => minus,
+    '/' when widget.layout != MathKeyboardLayout.decimal => controller.insertFraction,
+    '*' || '×' when isExpression => () => controller.insert(['×']),
+    '+' || '(' || ')' when isExpression => () => controller.insert([character]),
+    '^' when isExpression => power,
+    '²' when isExpression => square,
+    '√' when isExpression => squareRoot,
+    _ when RegExp(r'^[0-9]$').hasMatch(character) || variables.contains(character) => () => controller.insert([character]),
+    _ => null,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -234,71 +356,89 @@ class MathKeyboard extends StatelessWidget {
         ),
       ),
     );
-    Widget digit(String value) => key(text(value, digit: true), () => controller.insert([value]), semantics: value, variant: .outline, flex: value == '0' && variables.isEmpty ? 2 : 1);
+    Widget digit(String value) => key(text(value, digit: true), () => controller.insert([value]), semantics: value, variant: .outline, flex: value == '0' && isExpression && variables.isEmpty ? 2 : 1);
+    Widget comma() => key(text(',', digit: true), () => controller.insert([',']), semantics: 'Virgule', variant: .outline);
+    Widget delete() => key(const Icon(FLucideIcons.delete), controller.backspace, semantics: 'Effacer', variant: .ghost);
+    Widget minusKey() => key(text('−'), minus, semantics: 'Moins');
+    Widget fraction() => key(formula(r'\frac{\square}{\square}'), controller.insertFraction, semantics: 'Fraction');
+    Widget left() => key(const Icon(FLucideIcons.chevronLeft), moveLeft, semantics: 'Vers la gauche', variant: .ghost);
+    Widget right() => key(const Icon(FLucideIcons.chevronRight), moveRight, semantics: 'Vers la droite', variant: .ghost);
     Widget variable(String name) => key(formula(name), () => controller.insert([name]), semantics: name);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: byGrade ? null : context.theme.colors.muted,
-        borderRadius: context.theme.style.borderRadius.lg,
-      ),
-      child: Padding(
-        padding: byGrade ? EdgeInsets.zero : const EdgeInsets.all(5),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                for (String value in ['7', '8', '9']) digit(value),
-                key(text('('), () => controller.insert(['(']), semantics: 'Parenthèse ouvrante'),
-                key(text(')'), () => controller.insert([')']), semantics: 'Parenthèse fermante'),
-                key(const Icon(FLucideIcons.delete), controller.backspace, semantics: 'Effacer', variant: .ghost),
-              ],
-            ),
-            Row(
-              children: [
-                for (String value in ['4', '5', '6']) digit(value),
-                key(text('×'), () => controller.insert(['×']), semantics: 'Multiplier'),
-                key(formula(r'\frac{\square}{\square}'), controller.insertFraction, semantics: 'Fraction'),
-                if (variables.length > 1) variable(variables[1]) else key(formula(r'\square^2'), () => controller.insert(['^(', '2', ')']), semantics: 'Au carré'),
-              ],
-            ),
-            Row(
-              children: [
-                for (String value in ['1', '2', '3']) digit(value),
-                key(text('−'), () => controller.insert(['-']), semantics: 'Moins'),
-                key(formula(r'\sqrt{\square}'), () => controller.insert(['√(', ')'], caretOffset: 1), semantics: 'Racine carrée'),
-                key(formula(r'\square^{\square}'), () => controller.insert(['^(', ')'], caretOffset: 1), semantics: 'Puissance'),
-              ],
-            ),
-            Row(
-              children: [
-                digit('0'),
-                key(text(',', digit: true), () => controller.insert([',']), semantics: 'Virgule', variant: .outline),
-                if (variables.isNotEmpty) variable(variables.first),
-                key(text('+'), () => controller.insert(['+']), semantics: 'Plus'),
-                key(
-                  const Icon(FLucideIcons.chevronLeft),
-                  () {
-                    if (!controller.move(-1)) {
-                      onPrevious?.call();
-                    }
-                  },
-                  semantics: 'Vers la gauche',
-                  variant: .ghost,
-                ),
-                key(
-                  const Icon(FLucideIcons.chevronRight),
-                  () {
-                    if (!controller.move(1)) {
-                      onNext?.call();
-                    }
-                  },
-                  semantics: 'Vers la droite',
-                  variant: .ghost,
-                ),
-              ],
-            ),
-          ],
+    List<List<Widget>> rows = switch (widget.layout) {
+      MathKeyboardLayout.decimal => [
+        [
+          for (String value in ['7', '8', '9']) digit(value),
+          delete(),
+        ],
+        [
+          for (String value in ['4', '5', '6']) digit(value),
+          minusKey(),
+        ],
+        [
+          for (String value in ['1', '2', '3']) digit(value),
+          comma(),
+        ],
+        [digit('0')],
+      ],
+      MathKeyboardLayout.number => [
+        [
+          for (String value in ['7', '8', '9']) digit(value),
+          delete(),
+        ],
+        [
+          for (String value in ['4', '5', '6']) digit(value),
+          minusKey(),
+        ],
+        [
+          for (String value in ['1', '2', '3']) digit(value),
+          fraction(),
+        ],
+        [digit('0'), comma(), left(), right()],
+      ],
+      MathKeyboardLayout.expression => [
+        [
+          for (String value in ['7', '8', '9']) digit(value),
+          key(text('('), () => controller.insert(['(']), semantics: 'Parenthèse ouvrante'),
+          key(text(')'), () => controller.insert([')']), semantics: 'Parenthèse fermante'),
+          delete(),
+        ],
+        [
+          for (String value in ['4', '5', '6']) digit(value),
+          key(text('×'), () => controller.insert(['×']), semantics: 'Multiplier'),
+          fraction(),
+          if (variables.length > 1) variable(variables[1]) else key(formula(r'\square^2'), square, semantics: 'Au carré'),
+        ],
+        [
+          for (String value in ['1', '2', '3']) digit(value),
+          minusKey(),
+          key(formula(r'\sqrt{\square}'), squareRoot, semantics: 'Racine carrée'),
+          key(formula(r'\square^{\square}'), power, semantics: 'Puissance'),
+        ],
+        [
+          digit('0'),
+          comma(),
+          if (variables.isNotEmpty) variable(variables.first),
+          key(text('+'), () => controller.insert(['+']), semantics: 'Plus'),
+          left(),
+          right(),
+        ],
+      ],
+    };
+    return Focus(
+      focusNode: focusNode,
+      includeSemantics: false,
+      onKeyEvent: onKeyEvent,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: byGrade ? null : context.theme.colors.muted,
+          borderRadius: context.theme.style.borderRadius.lg,
+        ),
+        child: Padding(
+          padding: byGrade ? EdgeInsets.zero : const EdgeInsets.all(5),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [for (List<Widget> row in rows) Row(children: row)],
+          ),
         ),
       ),
     );
