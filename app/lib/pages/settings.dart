@@ -36,10 +36,15 @@ class SettingsPage extends ConsumerWidget {
             title: 'Style de l’interface',
             options: InterfaceStyle.values,
             label: (style) => switch (style) {
-              InterfaceStyle.notebook => 'Néo-brutalisme',
-              InterfaceStyle.grade => 'Moderne',
+              InterfaceStyle.neoBrutalism => 'Néo-brutalisme',
+              InterfaceStyle.modern => 'Moderne',
+              InterfaceStyle.original => 'Original',
             },
-            icon: (style) => style == InterfaceStyle.notebook ? FLucideIcons.notebookPen : FLucideIcons.palette,
+            icon: (style) => switch (style) {
+              InterfaceStyle.neoBrutalism => FLucideIcons.notebookPen,
+              InterfaceStyle.modern => FLucideIcons.palette,
+              InterfaceStyle.original => FLucideIcons.history,
+            },
           ),
           _SettingsSelectTile(
             provider: themeSettingsEntryProvider,

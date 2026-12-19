@@ -29,7 +29,7 @@ class QuestionTextWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = _prompt && context.palette.byGrade
+    final style = _prompt && context.palette.modern
         ? context.theme.typography.body.lg.copyWith(fontSize: MediaQuery.sizeOf(context).width < 360 ? 18 : 20, fontWeight: .w700, height: 1.35, letterSpacing: -0.5)
         : textColor == null
         ? null

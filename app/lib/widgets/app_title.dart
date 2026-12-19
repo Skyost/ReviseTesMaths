@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:revise_tes_maths/constants.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
+import 'package:revise_tes_maths/widgets/animations/rainbow_text.dart';
 
 /// The welcome screen wordmark, with a single-line version for the home header.
 class AppTitle extends StatelessWidget {
@@ -14,12 +15,16 @@ class AppTitle extends StatelessWidget {
     final palette = context.palette;
     final style = compact
         ? DefaultTextStyle.of(context).style
-        : palette.byGrade
-        ? context.theme.typography.display.xl2.copyWith(fontWeight: .w800)
-        : TextStyle(fontFamily: kDisplayFontFamily, fontSize: 44, letterSpacing: 0.5, color: context.theme.colors.foreground);
+        : switch (palette.style) {
+            .neoBrutalism => TextStyle(fontFamily: kDisplayFontFamily, fontSize: 44, letterSpacing: 0.5, color: context.theme.colors.foreground),
+            .modern => context.theme.typography.display.xl2.copyWith(fontWeight: .w800),
+            .original => context.theme.typography.display.xl4.copyWith(fontWeight: .w700),
+          };
     const name = 'Révise tes maths !';
     Widget title = const Text(name);
-    if (!palette.byGrade) {
+    if (palette.original && !compact) {
+      title = const Row(mainAxisSize: MainAxisSize.min, children: [Text('Révise tes '), RainbowText('maths'), Text(' !')]);
+    } else if (palette.neoBrutalism) {
       const first = Text('Révise tes');
       final last = Row(
         mainAxisSize: MainAxisSize.min,
@@ -54,7 +59,7 @@ class AppTitle extends StatelessWidget {
         fit: BoxFit.scaleDown,
         alignment: compact ? AlignmentDirectional.centerStart : Alignment.center,
         child: DefaultTextStyle(
-          style: style.copyWith(height: palette.byGrade ? null : 1),
+          style: style.copyWith(height: palette.neoBrutalism ? 1 : null),
           child: title,
         ),
       ),

@@ -17,15 +17,17 @@ class SheetTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text,
-    style: context.palette.byGrade
-        ? context.theme.typography.display.xl.copyWith(fontWeight: .w800)
-        : TextStyle(
-            fontFamily: kDisplayFontFamily,
-            fontSize: 28,
-            height: 1.3,
-            letterSpacing: 0.5,
-            color: context.theme.colors.foreground,
-          ),
+    style: switch (context.palette.style) {
+      .neoBrutalism => TextStyle(
+        fontFamily: kDisplayFontFamily,
+        fontSize: 28,
+        height: 1.3,
+        letterSpacing: 0.5,
+        color: context.theme.colors.foreground,
+      ),
+      .modern => context.theme.typography.display.xl.copyWith(fontWeight: .w800),
+      .original => context.theme.typography.display.xl2.copyWith(fontWeight: .w700),
+    },
   );
 }
 
@@ -51,15 +53,7 @@ class SheetSection extends StatelessWidget {
     children: [
       Text(
         title,
-        style: context.palette.byGrade
-            ? context.theme.typography.display.lg.copyWith(fontWeight: .w700)
-            : TextStyle(
-                fontFamily: kDisplayFontFamily,
-                fontSize: kSectionTitleFontSize,
-                height: 1.3,
-                letterSpacing: 0.5,
-                color: context.theme.colors.foreground,
-              ),
+        style: context.theme.tileGroupStyle.labelTextStyle.base,
       ),
       child,
     ],

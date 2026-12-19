@@ -86,7 +86,7 @@ class ChoiceQuestionWidget extends StatelessWidget {
                 )
               else
                 FTile(
-                  prefix: context.palette.byGrade ? _ChoiceLetter(index: i, selected: answer.object.contains(i)) : null,
+                  prefix: context.palette.modern ? _ChoiceLetter(index: i, selected: answer.object.contains(i)) : null,
                   suffix: _single
                       ? FRadio(value: answer.object.contains(i), onChange: (_) => _updateAnswer(i))
                       : FCheckbox(

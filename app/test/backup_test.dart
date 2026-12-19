@@ -31,7 +31,7 @@ void main() {
     await database.memorizationLevelDao.updateMemorizationLevels([MemorizationLevel(gradeId: 'seconde', chapterId: 'calcul', newRevisionDueDate: DateTime(2026, 12, 8))]);
     await preferences.setJson('scores.claps', {'value': 42});
     await preferences.setString('theme', 'dark');
-    await preferences.setString('interfaceStyle', 'grade');
+    await preferences.setString('interfaceStyle', 'modern');
   });
   tearDown(() => database.close());
 
@@ -51,7 +51,7 @@ void main() {
     expect((await database.memorizationLevelDao.listMemorizationLevels('seconde')).single.newRevisionDueDate, DateTime(2026, 12, 8));
     expect(preferences.getJson('scores.claps')?['value'], 42);
     expect(preferences.getString('theme'), 'dark');
-    expect(preferences.getString('interfaceStyle'), 'grade');
+    expect(preferences.getString('interfaceStyle'), 'modern');
     expect(preferences.getBool('enableRevisionReminders'), isTrue);
     expect(preferences.getJson('stats')?['lastSynchronizationDate'], 345);
     expect((await AppBackup.create(database, preferences)).encode(), backup.encode());
@@ -61,7 +61,7 @@ void main() {
     final data = jsonDecode(utf8.decode((await AppBackup.create(database, preferences)).encode()));
     data['preferences'].remove('interfaceStyle');
     await AppBackup.decode(utf8.encode(jsonEncode(data))).restore(database, preferences);
-    expect(preferences.getString('interfaceStyle'), 'grade');
+    expect(preferences.getString('interfaceStyle'), 'modern');
   });
 
   test('Sharing a deck does not disclose or overwrite progress or existing decks', () async {

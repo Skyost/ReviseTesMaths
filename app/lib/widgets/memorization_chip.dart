@@ -30,13 +30,21 @@ class MemorizationChipWidget extends StatelessWidget {
     final dueText = palette.dark ? const Color(0xFFFFC67C) : const Color(0xFF904300);
     return switch (needsRevision) {
       null => const SizedBox.shrink(),
+      final due when palette.original => Semantics(
+        label: due ? 'À revoir' : 'Révisé récemment',
+        child: Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: due ? palette.wrong : palette.right, shape: BoxShape.circle),
+        ),
+      ),
       false => Icon(
-        palette.byGrade ? FLucideIcons.circleCheck : FLucideIcons.check,
+        palette.modern ? FLucideIcons.circleCheck : FLucideIcons.check,
         size: 18,
         color: palette.right,
         semanticLabel: 'Révisé récemment',
       ),
-      true when palette.byGrade => Container(
+      true when palette.modern => Container(
         decoration: ShapeDecoration(color: palette.dark ? const Color(0xFF422F20) : const Color(0xFFFFF1DF), shape: const StadiumBorder()),
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
         child: Row(

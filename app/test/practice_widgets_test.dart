@@ -102,7 +102,7 @@ void main() {
     await loader.load();
   });
 
-  testWidgets('The grade style follows the same series flow as the notebook style', (tester) async {
+  testWidgets('The modern style follows the same series flow as the neo-brutalism style', (tester) async {
     final database = AppDatabase(executor: NativeDatabase.memory());
     addTearDown(database.close);
     await tester.runAsync(
@@ -113,7 +113,7 @@ void main() {
         ],
       ),
     );
-    final theme = buildAppTheme(Brightness.light, gradeColor: GradeColors.second.background);
+    final theme = buildAppTheme(Brightness.light, style: .modern, gradeColor: GradeColors.second.background);
     await tester.pumpWidget(
       _app(
         const QuestionCategoryPickerPage(chapterId: 'maths'),
@@ -139,8 +139,8 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('The grade style shows the same results and correction as the notebook style', (tester) async {
-    final theme = buildAppTheme(Brightness.dark, gradeColor: GradeColors.second.background);
+  testWidgets('The modern style shows the same results and correction as the neo-brutalism style', (tester) async {
+    final theme = buildAppTheme(Brightness.dark, style: .modern, gradeColor: GradeColors.second.background);
     final questions = [
       for (int i = 1; i <= 2; i++) ChapterQuestionContext(InputQuestion(chapterId: 'maths', text: 'Combien font $i + 1 ?', answer: '${i + 1}')),
     ];

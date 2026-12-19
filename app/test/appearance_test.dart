@@ -5,10 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/model/pedagogy/grade.dart';
 import 'package:revise_tes_maths/model/preferences.dart';
 import 'package:revise_tes_maths/model/settings/settings.dart';
+import 'package:revise_tes_maths/pages/intro.dart';
+import 'package:revise_tes_maths/pages/questions/end.dart';
 import 'package:revise_tes_maths/pages/settings.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/utils/appearance.dart';
 import 'package:revise_tes_maths/utils/grade_colors.dart';
+import 'package:revise_tes_maths/widgets/animations/rainbow_text.dart';
+import 'package:revise_tes_maths/widgets/memorization_chip.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -31,8 +35,10 @@ void main() {
 
   for (final brightness in Brightness.values) {
     test('Primary buttons keep a contrasting fill on hover and press in ${brightness.name} mode', () {
-      for (final color in [null, ...GradeColors.values.map((grade) => grade.background)]) {
-        final theme = buildAppTheme(brightness, gradeColor: color);
+      for (final theme in [
+        buildAppTheme(brightness),
+        for (final grade in GradeColors.values) buildAppTheme(brightness, style: .modern, gradeColor: grade.background),
+      ]) {
         final button = theme.buttonStyles.primary.md;
         for (final state in [FTappableVariant.hovered, FTappableVariant.pressed]) {
           final decoration = button.decoration.resolve({state}) as ShapeDecoration;
@@ -43,11 +49,12 @@ void main() {
     });
 
     test('Action labels, links and selections retain text contrast in ${brightness.name} mode', () {
-      for (final grade in GradeColors.values) {
-        final theme = buildAppTheme(brightness, gradeColor: grade.background);
+      for (final (name, theme) in [
+        ('original', buildAppTheme(brightness, style: .original)),
+        for (final grade in GradeColors.values) (grade.name, buildAppTheme(brightness, style: .modern, gradeColor: grade.background)),
+      ]) {
         final palette = theme.extension<AppPalette>();
         final colors = theme.colors;
-        expect(palette.gradeColor, grade.background);
         for (final (text, surface) in [
           (palette.onAction, palette.action),
           (colors.primary, colors.background),
@@ -56,7 +63,7 @@ void main() {
           (palette.right, palette.rightBackground),
           (palette.wrong, palette.wrongBackground),
         ]) {
-          expect(_contrast(text, surface), greaterThanOrEqualTo(4.5), reason: '${grade.name} $text on $surface');
+          expect(_contrast(text, surface), greaterThanOrEqualTo(4.5), reason: '$name $text on $surface');
         }
       }
     });
@@ -85,7 +92,7 @@ void main() {
     await tester.pumpAndSettle();
     final preferences = container.read(sharedPreferencesProvider).requireValue;
     AppPalette palette() => tester.element(find.byType(SettingsPage)).palette;
-    expect(palette().byGrade, isFalse);
+    expect(palette().modern, isFalse);
     Future<void> select(String label) async {
       await tester.tap(find.text('Style de l’interface'));
       await tester.pumpAndSettle();
@@ -95,7 +102,7 @@ void main() {
 
     await select('Moderne');
     expect(palette().gradeColor, AppPalette.sun);
-    expect(preferences.getString(interfaceStyleSetting.key), 'grade');
+    expect(preferences.getString(interfaceStyleSetting.key), 'modern');
     for (final label in ['6ème', '3ème', '1ère STMG']) {
       current = _grade(label);
       container.invalidate(currentGradeProvider);
@@ -105,10 +112,14 @@ void main() {
     }
     container.invalidate(interfaceStyleProvider);
     await tester.pumpAndSettle();
-    expect(palette().byGrade, isTrue);
+    expect(palette().modern, isTrue);
+    await select('Original');
+    expect(palette().original, isTrue);
+    expect(palette().dark, isTrue);
+    expect(preferences.getString(interfaceStyleSetting.key), 'original');
     await select('Néo-brutalisme');
-    expect(palette().byGrade, isFalse);
-    expect(preferences.getString(interfaceStyleSetting.key), 'notebook');
+    expect(palette().modern, isFalse);
+    expect(preferences.getString(interfaceStyleSetting.key), 'neoBrutalism');
     expect(preferences.getString('theme'), isNull);
     await tester.tap(find.text("Thème de l'application"));
     await tester.pumpAndSettle();
@@ -116,6 +127,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(preferences.getString('theme'), 'light');
     expect(palette().dark, isFalse);
-    expect(preferences.getString(interfaceStyleSetting.key), 'notebook');
+    expect(preferences.getString(interfaceStyleSetting.key), 'neoBrutalism');
+  });
+
+  testWidgets('The original style keeps its rainbow title, chips and results', (tester) async {
+    final theme = buildAppTheme(Brightness.light, style: .original);
+    Future<void> show(Widget page) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [gradeListProvider.overrideWithBuild((_, _) => [])],
+          child: MaterialApp(
+            localizationsDelegates: FLocalizations.localizationsDelegates,
+            supportedLocales: FLocalizations.supportedLocales,
+            theme: theme.toApproximateMaterialTheme(),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(disableAnimations: true),
+              child: FTheme(data: theme, child: child!),
+            ),
+            home: page,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    // The endless rainbow stops when the animations are disabled.
+    await show(const IntroPage());
+    expect(find.byType(RainbowText), findsOneWidget);
+    expect(find.bySemanticsLabel('Révise tes maths !'), findsOneWidget);
+    await show(const Center(child: MemorizationChipWidget(needsRevision: true)));
+    expect(find.bySemanticsLabel('À revoir'), findsOneWidget);
+    await show(EndOfQuestions(questions: const [], answers: const [], duration: const Duration(seconds: 75), onDone: () {}));
+    expect(find.text('Tu as obtenu 0 sur 0 en 01:15.'), findsOneWidget);
   });
 }

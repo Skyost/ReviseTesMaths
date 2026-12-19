@@ -15,9 +15,10 @@ final appearanceProvider = Provider.autoDispose.family<FThemeData, Brightness>((
     ThemeMode.light => Brightness.light,
     _ => systemBrightness,
   };
-  if (ref.watch(interfaceStyleProvider).value != InterfaceStyle.grade) {
-    return brightness == Brightness.dark ? appThemes.dark : appThemes.light;
+  final style = ref.watch(interfaceStyleProvider).value ?? interfaceStyleSetting.defaultValue;
+  if (style != InterfaceStyle.modern) {
+    return buildAppTheme(brightness, style: style);
   }
   final color = ref.watch(currentGradeProvider.select((state) => state.value?.colors.background));
-  return buildAppTheme(brightness, gradeColor: color ?? AppPalette.sun);
+  return buildAppTheme(brightness, style: style, gradeColor: color ?? AppPalette.sun);
 });
