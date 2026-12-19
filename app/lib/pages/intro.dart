@@ -10,8 +10,8 @@ import 'package:revise_tes_maths/pages/grades.dart';
 import 'package:revise_tes_maths/utils/app_theme.dart';
 import 'package:revise_tes_maths/widgets/app_scaffold.dart';
 import 'package:revise_tes_maths/widgets/app_title.dart';
+import 'package:revise_tes_maths/widgets/halftone.dart';
 import 'package:revise_tes_maths/widgets/light_bulb.dart';
-import 'package:vector_graphics/vector_graphics.dart';
 
 /// The intro page.
 class IntroPage extends ConsumerWidget {
@@ -144,12 +144,10 @@ class _LightBulbState extends State<_LightBulb> with SingleTickerProviderStateMi
 
     final circle = size * 0.78;
     final dotsSize = circle * 1.3;
-    final dots = VectorGraphic(
-      loader: const AssetBytesLoader('assets/images/halftone-background.svg'),
-      width: dotsSize,
-      height: dotsSize,
-      fit: BoxFit.cover,
-      colorFilter: ColorFilter.mode(palette.original ? AppPalette.sun : AppPalette.aqua, BlendMode.srcATop),
+    final dots = CustomPaint(
+      size: Size.square(dotsSize),
+      painter: HalftonePainter(palette.original ? AppPalette.sun : AppPalette.aqua, original: palette.original),
+      isComplex: true,
     );
     if (palette.original) return FadeTransition(opacity: light, child: dots);
 
