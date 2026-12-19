@@ -63,7 +63,7 @@ class _FieldsQuestionWidgetState extends State<FieldsQuestionWidget> {
               runSpacing: 6,
               children: [
                 for (FieldSegment segment in cell)
-                  if (segment.answer == null) QuestionTextWidget(text: segment.text, textAlign: TextAlign.center) else buildGap(context, gap++),
+                  if (segment.answer == null) QuestionTextWidget(text: segment.text, textAlign: TextAlign.center, tableCell: widget.questionContext.question.isTable) else buildGap(context, gap++),
               ],
             ),
         ],
