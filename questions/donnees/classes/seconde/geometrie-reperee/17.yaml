@@ -6,4 +6,4 @@ variables:
   b: 'randint(-9, 9, [0])'
 text: 'On a $\overrightarrow{v}({{a}};{{b}})$. Donner les coordonnées de ${{k}}\overrightarrow{v}$.'
 fields: '${{k}}\overrightarrow{v}([[{{k * a}}]];[[{{k * b}}]])$'
-explanation: 'On multiplie chaque coordonnée par ${{k}}$ : ${{k}} \times ({{a}}) = {{k * a}}$ et ${{k}} \times ({{b}}) = {{k * b}}$.'
+explanation: 'On multiplie chaque coordonnée par ${{k}}$ : ${{k}} \times {{paren(a)}} = {{k * a}}$ et ${{k}} \times {{paren(b)}} = {{k * b}}$.'

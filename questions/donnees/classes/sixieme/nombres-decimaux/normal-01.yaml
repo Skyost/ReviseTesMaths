@@ -4,6 +4,6 @@ variables:
   a: 'randint(1, 9)'
   b: 'randint(1, 9)'
   c: 'randint(1, 9)'
-text: 'Je suis un nombre décimal compris entre ${{a}}$ et ${{a + 1}}$. Ma partie décimale vaut $\frac{ {{b}} }{10}+\frac{ {{c}} }{1000}$. Qui suis-je ?'
+text: 'Je suis un nombre décimal compris entre ${{a}}$ et ${{a + 1}}$. Ma partie décimale vaut $\frac{ {{b}} }{10}+\frac{ {{c}} }{1\,000}$. Qui suis-je ?'
 answer: '{{a + b / 10 + c / 1000}}'
-explanation: 'On a $\frac{ {{b}} }{10} = {{b / 10}}$ et $\frac{ {{c}} }{1000} = {{c / 1000}}$, donc la partie décimale vaut ${{b / 10 + c / 1000}}$. Comme le nombre est compris entre ${{a}}$ et ${{a + 1}}$, sa partie entière vaut ${{a}}$. Il s''agit donc de ${{a + b / 10 + c / 1000}}$.'
+explanation: 'On a $\frac{ {{b}} }{10} = {{b / 10}}$ et $\frac{ {{c}} }{1\,000} = {{c / 1000}}$, donc la partie décimale vaut ${{b / 10 + c / 1000}}$. Comme le nombre est compris entre ${{a}}$ et ${{a + 1}}$, sa partie entière vaut ${{a}}$. Il s''agit donc de ${{a + b / 10 + c / 1000}}$.'

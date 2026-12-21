@@ -3,6 +3,6 @@ type: input
 variables:
   c: 'randint(4, 8)'
   d: 'choice([150, 250, 350, 450])'
-text: 'Une voiture consomme ${{c}}$ L pour $100$ km. À consommation constante, combien de litres consomme-t-elle pour ${{d}}$ km ?'
+text: 'Une voiture consomme $\qty{ {{c}} }{L}$ pour $\qty{100}{km}$. À consommation constante, combien de litres consomme-t-elle pour $\qty{ {{d}} }{km}$ ?'
 answer: '{{c * d / 100}}'
-explanation: 'La distance est multipliée par ${{d}} \div 100 = {{d / 100}}$. La voiture consomme donc ${{c}} \times {{d / 100}} = {{c * d / 100}}$ L.'
+explanation: 'La distance est multipliée par ${{d}} \div 100 = {{d / 100}}$. La voiture consomme donc ${{c}} \times {{d / 100}} = \qty{ {{c * d / 100}} }{L}$.'

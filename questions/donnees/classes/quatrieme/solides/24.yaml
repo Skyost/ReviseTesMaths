@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Donner le volume en cm³ d'un cône de rayon $3$ cm et de hauteur $4$ cm.
+text: Donner le volume en cm³ d'un cône de rayon $\qty{3}{cm}$ et de hauteur $\qty{4}{cm}$.
 choices:
   - $12\pi$
   - $36\pi$
   - $4\pi$
 answers:
   - 1
-explanation: 'L''aire de la base vaut $\pi \times 3^2 = 9\pi$ cm². Alors : $\mathcal{V} = \frac{9\pi \times 4}{3} = 12\pi$ cm³.'
+explanation: 'L''aire de la base vaut $\pi \times 3^2 = 9\pi\,\unit{cm^2}$. Alors : $\mathcal{V} = \frac{9\pi \times 4}{3} = 12\pi\,\unit{cm^3}$.'

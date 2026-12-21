@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 9)'
   b: 'randint(3, 12)'
-text: 'On coupe un pavé droit par un plan parallèle à une face de dimensions ${{a}}$ cm et ${{b}}$ cm. Donner l''aire de la section, en cm².'
+text: 'On coupe un pavé droit par un plan parallèle à une face de dimensions $\qty{ {{a}} }{cm}$ et $\qty{ {{b}} }{cm}$. Donner l''aire de la section, en cm².'
 answer: '{{a * b}}'
-explanation: 'La section est un rectangle de mêmes dimensions que cette face. Son aire vaut donc ${{a}} \times {{b}} = {{a * b}}$ cm².'
+explanation: 'La section est un rectangle de mêmes dimensions que cette face. Son aire vaut donc ${{a}} \times {{b}} = \qty{ {{a * b}} }{cm^2}$.'

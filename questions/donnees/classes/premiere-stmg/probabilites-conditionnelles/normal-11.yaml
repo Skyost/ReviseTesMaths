@@ -1,6 +1,6 @@
 category: normal
 type: fields
-text: 'Dans un magasin, $30$ % des clients sont des habitués ($H$), les autres sont de nouveaux clients ($N$). Un habitué achète ($A$) avec une probabilité de $0{,}6$, un nouveau client avec une probabilité de $0{,}2$ ; sinon, il repart sans acheter ($S$). Compléter les probabilités des chemins de l''arbre.'
+text: 'Dans un magasin, $\qty{30}{\percent}$ des clients sont des habitués ($H$), les autres sont de nouveaux clients ($N$). Un habitué achète ($A$) avec une probabilité de $0{,}6$, un nouveau client avec une probabilité de $0{,}2$ ; sinon, il repart sans acheter ($S$). Compléter les probabilités des chemins de l''arbre.'
 fields:
   - ['Chemin', '$H \cap A$', '$H \cap S$', '$N \cap A$', '$N \cap S$']
   - ['Probabilité', '[[0,18]]', '[[0,12]]', '[[0,14]]', '[[0,56]]']

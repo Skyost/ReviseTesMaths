@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque carré à la longueur de son côté.
 associations:
-  $36$ cm²: $6$ cm
-  $100$ cm²: $10$ cm
-  $121$ cm²: $11$ cm
+  $\qty{36}{cm^2}$: $\qty{6}{cm}$
+  $\qty{100}{cm^2}$: $\qty{10}{cm}$
+  $\qty{121}{cm^2}$: $\qty{11}{cm}$
 explanation: 'On prend la racine carrée de chaque aire : $\sqrt{36} = 6$, $\sqrt{100} = 10$ et $\sqrt{121} = 11$.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(4, 8)'
   b: 'randint(3, 7)'
-text: 'Un rectangle de ${{2 * a}}$ cm sur ${{b}}$ cm est agrandi. Sa nouvelle longueur est ${{3 * a}}$ cm. Donner son nouveau périmètre en cm.'
+text: 'Un rectangle de $\qty{ {{2 * a}} }{cm}$ sur $\qty{ {{b}} }{cm}$ est agrandi. Sa nouvelle longueur est $\qty{ {{3 * a}} }{cm}$. Donner son nouveau périmètre en cm.'
 answer: '{{6 * a + 3 * b}}'
-explanation: 'Le coefficient d''agrandissement vaut ${{3 * a}} \div {{2 * a}} = 1{,}5$. La nouvelle largeur vaut donc ${{b}} \times 1{,}5 = {{b * 1.5}}$ cm, et le nouveau périmètre $2 \times ({{3 * a}} + {{b * 1.5}}) = {{6 * a + 3 * b}}$ cm.'
+explanation: 'Le coefficient d''agrandissement vaut ${{3 * a}} \div {{2 * a}} = 1{,}5$. La nouvelle largeur vaut donc ${{b}} \times 1{,}5 = \qty{ {{b * 1.5}} }{cm}$, et le nouveau périmètre $2 \times ({{3 * a}} + {{b * 1.5}}) = \qty{ {{6 * a + 3 * b}} }{cm}$.'

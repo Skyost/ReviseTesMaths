@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(15, 35)'
-text: 'À vitesse constante, une voiture parcourt ${{3 * a}}$ km en une heure. Combien de km parcourt-elle en $20$ min ?'
+text: 'À vitesse constante, une voiture parcourt $\qty{ {{3 * a}} }{km}$ en une heure. Combien de km parcourt-elle en $\qty{20}{min}$ ?'
 answer: '{{a}}'
-explanation: 'Vingt minutes représentent le tiers d''une heure. La voiture parcourt donc le tiers de ${{3 * a}}$ km : ${{3 * a}} \div 3 = {{a}}$ km.'
+explanation: 'Vingt minutes représentent le tiers d''une heure. La voiture parcourt donc le tiers de $\qty{ {{3 * a}} }{km}$ : ${{3 * a}} \div 3 = \qty{ {{a}} }{km}$.'

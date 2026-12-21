@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: 'randint(6, 12)'
   b: 'randint(2, 5)'
-text: 'Quelle est l''aire, en cm², d''un rectangle de ${{a}}$ cm sur ${{b}}$ cm ?'
+text: 'Quelle est l''aire, en cm², d''un rectangle de $\qty{ {{a}} }{cm}$ sur $\qty{ {{b}} }{cm}$ ?'
 answer: '{{a * b}}'
-explanation: 'L''aire d''un rectangle est le produit de sa longueur par sa largeur : ${{a}} \times {{b}} = {{a * b}}$. Le rectangle a donc une aire de ${{a * b}}$ cm².'
+explanation: 'L''aire d''un rectangle est le produit de sa longueur par sa largeur : ${{a}} \times {{b}} = {{a * b}}$. Le rectangle a donc une aire de $\qty{ {{a * b}} }{cm^2}$.'

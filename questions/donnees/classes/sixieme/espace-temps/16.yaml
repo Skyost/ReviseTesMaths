@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 8)
-text: Combien de minutes y a-t-il dans ${{a}}$ h ?
+text: Combien de minutes y a-t-il dans $\qty{ {{a}} }{h}$ ?
 answer: '{{a*60}}'
-explanation: 'Une heure dure $60$ minutes. Donc ${{a}}$ h $= {{a}} \times 60 = {{a*60}}$ min.'
+explanation: 'Une heure dure $60$ minutes. Donc $\qty{ {{a}} }{h} = {{a}} \times 60 = \qty{ {{a*60}} }{min}$.'

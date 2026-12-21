@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(4, 32)'
-text: 'Quel est le coefficient multiplicateur global associé à deux hausses successives de ${{a}}$ % ?'
+text: 'Quel est le coefficient multiplicateur global associé à deux hausses successives de $\qty{ {{a}} }{\percent}$ ?'
 answer: '{{(1 + a / 100) ^ 2}}'
 explanation: 'On multiplie les coefficients multiplicateurs : ${{1 + a / 100}} \times {{1 + a / 100}} = {{(1 + a / 100) ^ 2}}$.'

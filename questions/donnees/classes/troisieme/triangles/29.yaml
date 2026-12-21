@@ -3,6 +3,6 @@ type: input
 variables:
   p: '2 * randint(5, 20)'
   r: 'choice([1.5, 2, 2.5, 3])'
-text: 'On agrandit un triangle de périmètre ${{p}}$ cm dans le rapport ${{r}}$. Donner le nouveau périmètre, en cm.'
+text: 'On agrandit un triangle de périmètre $\qty{ {{p}} }{cm}$ dans le rapport ${{r}}$. Donner le nouveau périmètre, en cm.'
 answer: '{{p * r}}'
-explanation: 'Le périmètre est multiplié par le rapport, comme toutes les longueurs : ${{p}} \times {{r}} = {{p * r}}$ cm.'
+explanation: 'Le périmètre est multiplié par le rapport, comme toutes les longueurs : ${{p}} \times {{r}} = \qty{ {{p * r}} }{cm}$.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 5)'
   b: 'randint(6, 19)'
-text: 'On retire un carré d''aire ${{a * a}}$ cm² d''une figure d''aire ${{a * a + b}}$ cm². Donner l''aire restante en cm².'
+text: 'On retire un carré d''aire $\qty{ {{a * a}} }{cm^2}$ d''une figure d''aire $\qty{ {{a * a + b}} }{cm^2}$. Donner l''aire restante en cm².'
 answer: '{{b}}'
-explanation: 'On soustrait l''aire du carré à celle de la figure initiale : ${{a * a + b}} - {{a * a}} = {{b}}$. L''aire restante vaut donc ${{b}}$ cm².'
+explanation: 'On soustrait l''aire du carré à celle de la figure initiale : ${{a * a + b}} - {{a * a}} = {{b}}$. L''aire restante vaut donc $\qty{ {{b}} }{cm^2}$.'

@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(11, 17)'
-text: 'Une table rectangulaire mesure ${{10 * a}}$ cm sur $80$ cm. Une nappe dépasse de $10$ cm de chaque côté. Donner l''aire de la nappe en m².'
+text: 'Une table rectangulaire mesure $\qty{ {{10 * a}} }{cm}$ sur $\qty{80}{cm}$. Une nappe dépasse de $\qty{10}{cm}$ de chaque côté. Donner l''aire de la nappe en m².'
 answer: '{{(a + 2) / 10}}'
-explanation: 'La nappe dépasse de $10$ cm de chaque côté : on ajoute donc $20$ cm à chaque dimension. Elle mesure ${{10 * a + 20}}$ cm sur $100$ cm, soit ${{(a + 2) / 10}}$ m sur $1$ m. Son aire vaut donc ${{(a + 2) / 10}} \times 1 = {{(a + 2) / 10}}$ m².'
+explanation: 'La nappe dépasse de $\qty{10}{cm}$ de chaque côté : on ajoute donc $\qty{20}{cm}$ à chaque dimension. Elle mesure $\qty{ {{10 * a + 20}} }{cm}$ sur $\qty{100}{cm}$, soit $\qty{ {{(a + 2) / 10}} }{m}$ sur $\qty{1}{m}$. Son aire vaut donc ${{(a + 2) / 10}} \times 1 = \qty{ {{(a + 2) / 10}} }{m^2}$.'

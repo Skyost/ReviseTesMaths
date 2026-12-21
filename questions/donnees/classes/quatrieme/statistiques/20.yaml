@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: La médiane des tailles des élèves d'une classe est $158$ cm. Que peut-on affirmer ?
+text: La médiane des tailles des élèves d'une classe est $\qty{158}{cm}$. Que peut-on affirmer ?
 choices:
-  - Au moins la moitié des élèves mesurent $158$ cm ou moins.
-  - Tous les élèves mesurent $158$ cm.
-  - La moyenne est $158$ cm.
+  - Au moins la moitié des élèves mesurent $\qty{158}{cm}$ ou moins.
+  - Tous les élèves mesurent $\qty{158}{cm}$.
+  - La moyenne est $\qty{158}{cm}$.
 answers:
   - 1
-explanation: 'La médiane partage la série ordonnée en deux groupes de même effectif : au moins la moitié des élèves mesurent donc $158$ cm ou moins.'
+explanation: 'La médiane partage la série ordonnée en deux groupes de même effectif : au moins la moitié des élèves mesurent donc $\qty{158}{cm}$ ou moins.'

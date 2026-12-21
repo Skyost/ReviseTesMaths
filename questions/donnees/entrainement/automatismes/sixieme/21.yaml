@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   c: 'randint(3, 25)'
-text: 'Sur un plan à l''échelle $\frac{1}{100}$, combien de mètres représentent ${{c}}$ cm ?'
+text: 'Sur un plan à l''échelle $\frac{1}{100}$, combien de mètres représentent $\qty{ {{c}} }{cm}$ ?'
 answer: '{{c}}'
-explanation: 'À cette échelle, $1$ cm sur le plan représente $100$ cm, soit $1$ m, en réalité. Donc ${{c}}$ cm représentent ${{c}}$ m.'
+explanation: 'À cette échelle, $\qty{1}{cm}$ sur le plan représente $\qty{100}{cm}$, soit $\qty{1}{m}$, en réalité. Donc $\qty{ {{c}} }{cm}$ représentent $\qty{ {{c}} }{m}$.'

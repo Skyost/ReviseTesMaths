@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(7, 15)'
-text: 'Le prix de $4$ kg de pommes est ${{a}}$ €. Quel est le prix d''un kg en euros ?'
+text: 'Le prix de $\qty{4}{kg}$ de pommes est $\qty{ {{a}} }{\euro}$. Quel est le prix d''un kg en euros ?'
 answer: '{{a / 4}}'
-explanation: 'On revient à l''unité : ${{a}} \div 4 = {{a / 4}}$. Un kilogramme de pommes coûte donc ${{a / 4}}$ €.'
+explanation: 'On revient à l''unité : ${{a}} \div 4 = {{a / 4}}$. Un kilogramme de pommes coûte donc $\qty{ {{a / 4}} }{\euro}$.'

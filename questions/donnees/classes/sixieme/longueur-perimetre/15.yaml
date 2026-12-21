@@ -1,13 +1,13 @@
 category: quick
 type: choice
-text: Quelles longueurs sont égales à $5$ m ?
+text: Quelles longueurs sont égales à $\qty{5}{m}$ ?
 choices:
-  - $500$ cm
-  - $50$ dm
-  - $50$ cm
-  - $5\,000$ mm
+  - $\qty{500}{cm}$
+  - $\qty{50}{dm}$
+  - $\qty{50}{cm}$
+  - $\qty{5\,000}{mm}$
 answers:
   - 1
   - 2
   - 4
-explanation: 'On a $1$ m $= 10$ dm $= 100$ cm $= 1\,000$ mm. En multipliant par $5$ : $5$ m $= 50$ dm $= 500$ cm $= 5\,000$ mm. En revanche, $50$ cm $= 0{,}5$ m.'
+explanation: 'On a $\qty{1}{m} = \qty{10}{dm} = \qty{100}{cm} = \qty{1\,000}{mm}$. En multipliant par $5$ : $\qty{5}{m} = \qty{50}{dm} = \qty{500}{cm} = \qty{5\,000}{mm}$. En revanche, $\qty{50}{cm} = \qty{0{,}5}{m}$.'

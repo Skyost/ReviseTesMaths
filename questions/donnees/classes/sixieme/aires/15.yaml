@@ -3,6 +3,6 @@ type: input
 variables:
   a: randint(6, 12)
   b: randint(2, 5)
-text: Un rectangle a pour dimensions ${{a}}$ m et ${{b}}$ m. Calculer son aire en m².
+text: Un rectangle a pour dimensions $\qty{ {{a}} }{m}$ et $\qty{ {{b}} }{m}$. Calculer son aire en m².
 answer: '{{a*b}}'
-explanation: 'Les deux dimensions sont exprimées en mètres. L''aire vaut donc ${{a}} \times {{b}} = {{a*b}}$ m².'
+explanation: 'Les deux dimensions sont exprimées en mètres. L''aire vaut donc ${{a}} \times {{b}} = \qty{ {{a*b}} }{m^2}$.'

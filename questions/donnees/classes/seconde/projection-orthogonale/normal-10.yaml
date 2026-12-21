@@ -1,8 +1,8 @@
 category: normal
 type: input
-text: Soit $ABC$ un triangle tel que $BC = 18$ cm, $\widehat{ABC} = 42^\circ$ et $\widehat{ACB} = 58^\circ$. Le projeté orthogonal $H$ de $A$ sur $(BC)$ appartient à $[BC]$. Calculer $AH$ en cm. Arrondir au dixième.
+text: Soit $ABC$ un triangle tel que $BC = \qty{18}{cm}$, $\widehat{ABC} = 42^\circ$ et $\widehat{ACB} = 58^\circ$. Le projeté orthogonal $H$ de $A$ sur $(BC)$ appartient à $[BC]$. Calculer $AH$ en cm. Arrondir au dixième.
 figure:
   file: hauteur-angles.svg
   description: 'Le triangle ABC a pour base BC = 18 cm, avec un angle ABC de 42° et un angle ACB de 58°. Le point H, projeté orthogonal de A sur (BC), est sur le segment [BC].'
 answer: 10,4
-explanation: 'Dans les triangles $ABH$ et $ACH$, rectangles en $H$ : $BH = \frac{AH}{\tan(42^\circ)}$ et $HC = \frac{AH}{\tan(58^\circ)}$. Or, $BH + HC = 18$ : donc $AH = \frac{18}{\frac{1}{\tan(42^\circ)} + \frac{1}{\tan(58^\circ)}} \approx 10{,}4$ cm.'
+explanation: 'Dans les triangles $ABH$ et $ACH$, rectangles en $H$ : $BH = \frac{AH}{\tan(42^\circ)}$ et $HC = \frac{AH}{\tan(58^\circ)}$. Or, $BH + HC = 18$ : donc $AH = \frac{18}{\frac{1}{\tan(42^\circ)} + \frac{1}{\tan(58^\circ)}} \approx \qty{10{,}4}{cm}$.'

@@ -5,4 +5,4 @@ variables:
   b: 'randint(96, 144)'
 text: 'Un simulateur donne ${{a}}$ succès lors de $600$ essais, puis ${{b}}$ succès lors de $400$ nouveaux essais. Quelle est la fréquence des succès sur l''ensemble des essais, en % ?'
 answer: '{{(a + b) / 10}}'
-explanation: 'Il y a eu ${{a}} + {{b}} = {{a + b}}$ succès en $600 + 400 = 1\,000$ essais. La fréquence vaut donc $\frac{ {{a + b}} }{1\,000} = {{(a + b) / 1000}}$, soit ${{(a + b) / 10}}$ %.'
+explanation: 'Il y a eu ${{a}} + {{b}} = {{a + b}}$ succès en $600 + 400 = 1\,000$ essais. La fréquence vaut donc $\frac{ {{a + b}} }{1\,000} = {{(a + b) / 1000}}$, soit $\qty{ {{(a + b) / 10}} }{\percent}$.'

@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(16, 29)'
-text: 'La recette d''un spectacle est modélisée en euros par $R(x) = -5x^2+{{10 * a}}x$ pour un prix du billet $x$ compris entre $0$ et ${{2 * a}}$ €. Calculer la recette maximale en euros.'
+text: 'La recette d''un spectacle est modélisée en euros par $R(x) = -5x^2+{{10 * a}}x$ pour un prix du billet $x$ compris entre $0$ et $\qty{ {{2 * a}} }{\euro}$. Calculer la recette maximale en euros.'
 answer: '{{5 * a * a}}'
-explanation: 'On a $R''(x) = -10x + {{10 * a}}$ : positive avant ${{a}}$, négative après. La recette maximale vaut donc $R({{a}}) = -{{5 * a * a}} + {{10 * a * a}} = {{5 * a * a}}$ €.'
+explanation: 'On a $R''(x) = -10x + {{10 * a}}$ : positive avant ${{a}}$, négative après. La recette maximale vaut donc $R({{a}}) = -{{5 * a * a}} + {{10 * a * a}} = \qty{ {{5 * a * a}} }{\euro}$.'

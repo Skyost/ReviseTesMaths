@@ -9,9 +9,9 @@ text: |-
 
   Pour quelle masse le prix n'est-il pas proportionnel aux deux autres ?
 choices:
-  - $8$ kg
-  - $5$ kg
-  - $2$ kg
+  - $\qty{8}{kg}$
+  - $\qty{5}{kg}$
+  - $\qty{2}{kg}$
 answers:
   - 1
-explanation: 'On calcule le prix au kilogramme : $4{,}80 \div 2 = 2{,}40$ € et $12 \div 5 = 2{,}40$ €. Pour $8$ kg, on devrait donc payer $8 \times 2{,}40 = 19{,}20$ €, et non $19{,}60$ €. C''est donc le prix de $8$ kg qui n''est pas proportionnel.'
+explanation: 'On calcule le prix au kilogramme : $4{,}80 \div 2 = \qty{2{,}40}{\euro}$ et $12 \div 5 = \qty{2{,}40}{\euro}$. Pour $\qty{8}{kg}$, on devrait donc payer $8 \times 2{,}40 = \qty{19{,}20}{\euro}$, et non $\qty{19{,}60}{\euro}$. C''est donc le prix de $\qty{8}{kg}$ qui n''est pas proportionnel.'

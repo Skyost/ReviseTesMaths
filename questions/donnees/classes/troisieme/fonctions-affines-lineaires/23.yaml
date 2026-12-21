@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Un kilogramme de fruits coûte $2{,}80$ €. Quelle fonction associe à la masse $x$ en kg le prix à payer en euros, au même tarif ?
+text: Un kilogramme de fruits coûte $\qty{2{,}80}{\euro}$. Quelle fonction associe à la masse $x$ en kg le prix à payer en euros, au même tarif ?
 choices:
   - $x\mapsto 2{,}8x$
   - $x\mapsto x+2{,}8$

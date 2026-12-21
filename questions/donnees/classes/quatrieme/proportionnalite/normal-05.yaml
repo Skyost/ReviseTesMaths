@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(4, 12)'
   b: 'randint(2, 8)'
-text: 'Une paire de chaussures est soldée à ${{a * (10 - b)}}$ € au lieu de ${{10 * a}}$ €. Quel est le pourcentage de réduction ?'
+text: 'Une paire de chaussures est soldée à $\qty{ {{a * (10 - b)}} }{\euro}$ au lieu de $\qty{ {{10 * a}} }{\euro}$. Quel est le pourcentage de réduction ?'
 answer: '{{b * 10}}'
-explanation: 'La réduction vaut ${{10 * a}} - {{a * (10 - b)}} = {{a * b}}$ €. Le pourcentage de réduction vaut donc $\frac{ {{a * b}} }{ {{10 * a}} } \times 100 = {{b * 10}}$ %.'
+explanation: 'La réduction vaut ${{10 * a}} - {{a * (10 - b)}} = \qty{ {{a * b}} }{\euro}$. Le pourcentage de réduction vaut donc $\frac{ {{a * b}} }{ {{10 * a}} } \times 100 = \qty{ {{b * 10}} }{\percent}$.'

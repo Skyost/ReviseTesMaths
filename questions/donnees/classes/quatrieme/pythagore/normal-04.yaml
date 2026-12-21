@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(9, 30)'
-text: 'Un terrain rectangulaire mesure ${{3 * a}}$ m sur ${{4 * a}}$ m. De combien de mètres raccourcit-on le trajet entre deux sommets opposés en suivant la diagonale plutôt que deux côtés ?'
+text: 'Un terrain rectangulaire mesure $\qty{ {{3 * a}} }{m}$ sur $\qty{ {{4 * a}} }{m}$. De combien de mètres raccourcit-on le trajet entre deux sommets opposés en suivant la diagonale plutôt que deux côtés ?'
 answer: '{{2 * a}}'
-explanation: 'D''après le théorème de Pythagore, la diagonale mesure $\sqrt{ {{3 * a}}^2 + {{4 * a}}^2} = \sqrt{ {{25 * a * a}} } = {{5 * a}}$ m. En suivant les côtés, on parcourt ${{3 * a}} + {{4 * a}} = {{7 * a}}$ m. On gagne donc ${{7 * a}} - {{5 * a}} = {{2 * a}}$ m.'
+explanation: 'D''après le théorème de Pythagore, la diagonale mesure $\sqrt{ {{3 * a}}^2 + {{4 * a}}^2} = \sqrt{ {{25 * a * a}} } = \qty{ {{5 * a}} }{m}$. En suivant les côtés, on parcourt ${{3 * a}} + {{4 * a}} = \qty{ {{7 * a}} }{m}$. On gagne donc ${{7 * a}} - {{5 * a}} = \qty{ {{2 * a}} }{m}$.'

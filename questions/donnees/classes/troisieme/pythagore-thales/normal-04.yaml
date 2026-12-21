@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(4, 15)'
-text: 'Un carré a une diagonale de ${{2 * a}}$ cm. Calculer son aire en cm².'
+text: 'Un carré a une diagonale de $\qty{ {{2 * a}} }{cm}$. Calculer son aire en cm².'
 answer: '{{2 * a * a}}'
-explanation: 'On note $c$ le côté, en cm. D''après le théorème de Pythagore : $c^2 + c^2 = {{2 * a}}^2$, donc $2c^2 = {{4 * a * a}}$ et $c^2 = {{2 * a * a}}$. L''aire du carré vaut donc $c^2 = {{2 * a * a}}$ cm².'
+explanation: 'On note $c$ le côté, en cm. D''après le théorème de Pythagore : $c^2 + c^2 = {{2 * a}}^2$, donc $2c^2 = {{4 * a * a}}$ et $c^2 = {{2 * a * a}}$. L''aire du carré vaut donc $c^2 = \qty{ {{2 * a * a}} }{cm^2}$.'

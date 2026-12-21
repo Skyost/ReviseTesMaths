@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Léa saute $3{,}08$ m et Tom saute $3$ m et $9$ cm. Qui a sauté le plus loin ?
+text: Léa saute $\qty{3{,}08}{m}$ et Tom saute $\qty{3}{m}$ et $\qty{9}{cm}$. Qui a sauté le plus loin ?
 choices:
   - Tom
   - Léa
   - Les deux ont sauté la même distance.
 answers:
   - 1
-explanation: 'On convertit : $3$ m et $9$ cm $= 3{,}09$ m. Or, $3{,}09 > 3{,}08$ : c''est donc Tom qui a sauté le plus loin.'
+explanation: 'On convertit : $\qty{3}{m}$ et $\qty{9}{cm} = \qty{3{,}09}{m}$. Or, $3{,}09 > 3{,}08$ : c''est donc Tom qui a sauté le plus loin.'

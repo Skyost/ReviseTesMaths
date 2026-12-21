@@ -1,15 +1,15 @@
 category: quick
 type: choice
 text: |-
-  Quelle température a-t-on relevée à $14$ h ?
+  Quelle température a-t-on relevée à $\qty{14}{h}$ ?
 
   | Heure | 8 h | 14 h | 20 h |
   | :---: | :---: | :---: | :---: |
   | Température | 9 °C | 16 °C | 11 °C |
 choices:
-  - $16$ °C
-  - $14$ °C
-  - $11$ °C
+  - $\qty{16}{\degreeCelsius}$
+  - $\qty{14}{\degreeCelsius}$
+  - $\qty{11}{\degreeCelsius}$
 answers:
   - 1
-explanation: 'On lit la case située à l''intersection de la colonne « 14 h » et de la ligne « Température ». On a donc relevé $16$ °C à $14$ h.'
+explanation: 'On lit la case située à l''intersection de la colonne « 14 h » et de la ligne « Température ». On a donc relevé $\qty{16}{\degreeCelsius}$ à $\qty{14}{h}$.'

@@ -7,4 +7,4 @@ conditions:
   - 'abs(i - 100) > 1'
 text: 'L''indice d''un prix, base $100$ en $2020$, vaut ${{i}}$ en $2025$. Quel est le taux d''évolution du prix entre $2020$ et $2025$, en pourcentage ?'
 answer: '{{i - 100}}'
-explanation: 'Le prix a été multiplié par $\frac{ {{i}} }{100} = {{i / 100}}$. Le taux d''évolution vaut donc ${{i / 100}} - 1 = {{(i - 100) / 100}}$, soit ${{i - 100}}$ %.'
+explanation: 'Le prix a été multiplié par $\frac{ {{i}} }{100} = {{i / 100}}$. Le taux d''évolution vaut donc ${{i / 100}} - 1 = {{(i - 100) / 100}}$, soit $\qty{ {{i - 100}} }{\percent}$.'

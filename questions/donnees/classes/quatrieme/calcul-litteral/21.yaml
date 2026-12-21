@@ -7,6 +7,7 @@ variables:
   d: 'randint(2, 9)'
 conditions:
   - 'c != d'
+  - 'a - b > 1'
 text: 'Réduire ${{a}}a + {{c}} - {{b}}a - {{d}}$.'
 answer: '{{a - b}}a {{c > d ? "+" : "-"}} {{abs(c - d)}}'
 explanation: 'On regroupe les termes en $a$, puis les termes constants : ${{a}}a + {{c}} - {{b}}a - {{d}} = ({{a}} - {{b}})a + {{c}} - {{d}} = {{a - b}}a {{c > d ? "+" : "-"}} {{abs(c - d)}}$.'

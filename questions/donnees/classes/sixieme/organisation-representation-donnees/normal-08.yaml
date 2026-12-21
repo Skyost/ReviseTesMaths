@@ -11,4 +11,4 @@ text: |-
 
   Quelle distance, en m, a été parcourue entre la cinquième et la quinzième minute ?
 answer: '{{2100 - 100 * a}}'
-explanation: 'Au bout de $5$ min, on a parcouru ${{100 * a}}$ m ; au bout de $15$ min, $2\,100$ m. Entre les deux, on a donc parcouru $2\,100 - {{100 * a}} = {{2100 - 100 * a}}$ m.'
+explanation: 'Au bout de $\qty{5}{min}$, on a parcouru $\qty{ {{100 * a}} }{m}$ ; au bout de $\qty{15}{min}$, $\qty{2\,100}{m}$. Entre les deux, on a donc parcouru $2\,100 - {{100 * a}} = \qty{ {{2100 - 100 * a}} }{m}$.'

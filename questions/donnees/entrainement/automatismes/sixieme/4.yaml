@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: 'randint(6, 15)'
   b: 'randint(2, 5)'
-text: 'Quel est le périmètre, en cm, d''un rectangle de ${{a}}$ cm sur ${{b}}$ cm ?'
+text: 'Quel est le périmètre, en cm, d''un rectangle de $\qty{ {{a}} }{cm}$ sur $\qty{ {{b}} }{cm}$ ?'
 answer: '{{2 * (a + b)}}'
-explanation: 'Le périmètre est la somme des longueurs des quatre côtés : $2 \times ({{a}} + {{b}}) = 2 \times {{a + b}} = {{2 * (a + b)}}$. Le rectangle a donc un périmètre de ${{2 * (a + b)}}$ cm.'
+explanation: 'Le périmètre est la somme des longueurs des quatre côtés : $2 \times ({{a}} + {{b}}) = 2 \times {{a + b}} = {{2 * (a + b)}}$. Le rectangle a donc un périmètre de $\qty{ {{2 * (a + b)}} }{cm}$.'

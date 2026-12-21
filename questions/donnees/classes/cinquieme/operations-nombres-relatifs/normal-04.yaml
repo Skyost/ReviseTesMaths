@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(4, 7)'
-text: 'À $7$ h, il fait $-{{a + 0.5}}$ °C. La température augmente de $8$ °C, puis baisse de $4{,}2$ °C. Donner la température finale en °C.'
+text: 'À $\qty{7}{h}$, il fait $\qty{ -{{a + 0.5}} }{\degreeCelsius}$. La température augmente de $\qty{8}{\degreeCelsius}$, puis baisse de $\qty{4{,}2}{\degreeCelsius}$. Donner la température finale en °C.'
 answer: '-{{a - 3.3}}'
-explanation: 'Après la hausse, il fait $-{{a + 0.5}} + 8 = {{7.5 - a}}$ °C. Après la baisse, il fait ${{7.5 - a}} - 4{,}2 = -{{a - 3.3}}$ °C. La température finale vaut donc $-{{a - 3.3}}$ °C.'
+explanation: 'Après la hausse, il fait $-{{a + 0.5}} + 8 = \qty{ {{7.5 - a}} }{\degreeCelsius}$. Après la baisse, il fait ${{7.5 - a}} - 4{,}2 = \qty{ -{{a - 3.3}} }{\degreeCelsius}$. La température finale vaut donc $\qty{ -{{a - 3.3}} }{\degreeCelsius}$.'

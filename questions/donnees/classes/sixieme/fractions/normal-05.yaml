@@ -6,4 +6,4 @@ conditions:
   - 'a != 4'
 text: 'Une recette nécessite $\frac{ {{a}} }{4}$ de litre de lait. Combien de litres de lait faut-il pour réaliser quatre fois cette recette ?'
 answer: '{{a}}'
-explanation: 'On calcule $4 \times \frac{ {{a}} }{4} = \frac{4 \times {{a}} }{4} = \frac{ {{4 * a}} }{4} = {{a}}$. Il faut donc ${{a}}$ L de lait.'
+explanation: 'On calcule $4 \times \frac{ {{a}} }{4} = \frac{4 \times {{a}} }{4} = \frac{ {{4 * a}} }{4} = {{a}}$. Il faut donc $\qty{ {{a}} }{L}$ de lait.'

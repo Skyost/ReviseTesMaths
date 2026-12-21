@@ -7,4 +7,4 @@ variables:
   d: 'b + 2 * randint(-5, 5)'
 text: 'On a $A({{a}};{{b}})$ et $B({{c}};{{d}})$. Donner les coordonnées du milieu $I$ du segment $[AB]$.'
 fields: '$I([[{{(a + c) / 2}}]];[[{{(b + d) / 2}}]])$'
-explanation: 'Les coordonnées du milieu sont les moyennes des coordonnées : $x_I = \frac{ {{a}} + ({{c}}) }{2} = {{(a + c) / 2}}$ et $y_I = \frac{ {{b}} + ({{d}}) }{2} = {{(b + d) / 2}}$. Donc $I({{(a + c) / 2}};{{(b + d) / 2}})$.'
+explanation: 'Les coordonnées du milieu sont les moyennes des coordonnées : $x_I = \frac{ {{a}} + {{paren(c)}} }{2} = {{(a + c) / 2}}$ et $y_I = \frac{ {{b}} + {{paren(d)}} }{2} = {{(b + d) / 2}}$. Donc $I({{(a + c) / 2}};{{(b + d) / 2}})$.'

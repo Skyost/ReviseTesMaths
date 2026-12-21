@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   l: '100 * randint(4, 9)'
   p: 'choice([2, 3, 4, 5])'
-text: 'Un loyer de ${{l}}$ € augmente de ${{p}}$ %. Quel est le nouveau loyer, en euros ?'
+text: 'Un loyer de $\qty{ {{l}} }{\euro}$ augmente de $\qty{ {{p}} }{\percent}$. Quel est le nouveau loyer, en euros ?'
 answer: '{{l * (100 + p) / 100}}'
-explanation: 'On multiplie par le coefficient multiplicateur ${{1 + p / 100}}$ : ${{l}} \times {{1 + p / 100}} = {{l * (100 + p) / 100}}$. Le nouveau loyer vaut donc ${{l * (100 + p) / 100}}$ €.'
+explanation: 'On multiplie par le coefficient multiplicateur ${{1 + p / 100}}$ : ${{l}} \times {{1 + p / 100}} = {{l * (100 + p) / 100}}$. Le nouveau loyer vaut donc $\qty{ {{l * (100 + p) / 100}} }{\euro}$.'

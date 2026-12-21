@@ -3,10 +3,10 @@ type: choice
 text: Quelles écritures désignent une même probabilité que $0{,}4$ ?
 choices:
   - $\frac{2}{5}$
-  - $40$ %
+  - $\qty{40}{\percent}$
   - $\frac{4}{100}$
   - $\frac{1}{4}$
 answers:
   - 1
   - 2
-explanation: 'On a $0{,}4 = \frac{4}{10} = \frac{2}{5} = \frac{40}{100} = 40$ %. En revanche, $\frac{4}{100} = 0{,}04$ et $\frac{1}{4} = 0{,}25$.'
+explanation: 'On a $0{,}4 = \frac{4}{10} = \frac{2}{5} = \frac{40}{100} = \qty{40}{\percent}$. En revanche, $\frac{4}{100} = 0{,}04$ et $\frac{1}{4} = 0{,}25$.'

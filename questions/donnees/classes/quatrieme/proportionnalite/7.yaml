@@ -7,4 +7,4 @@ text: 'Compléter le tableau de proportionnalité suivant.'
 fields:
   - ['Masse (g)', '$100$', '${{100 * r}}$', '$50$']
   - ['Prix (€)', '${{p}}$', '[[{{p * r}}]]', '[[{{p / 2}}]]']
-explanation: 'La masse est multipliée par ${{100 * r}} \div 100 = {{r}}$ : le prix vaut donc ${{p}} \times {{r}} = {{p * r}}$ €. Pour $50$ g, on divise par $2$ : ${{p}} \div 2 = {{p / 2}}$ €.'
+explanation: 'La masse est multipliée par ${{100 * r}} \div 100 = {{r}}$ : le prix vaut donc ${{p}} \times {{r}} = \qty{ {{p * r}} }{\euro}$. Pour $\qty{50}{g}$, on divise par $2$ : ${{p}} \div 2 = \qty{ {{p / 2}} }{\euro}$.'

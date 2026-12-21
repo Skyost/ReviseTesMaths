@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Un triangle de côtés $5$ cm, $12$ cm et $13$ cm est rectangle.
+text: Un triangle de côtés $\qty{5}{cm}$, $\qty{12}{cm}$ et $\qty{13}{cm}$ est rectangle.
 answer: true
-explanation: 'Le plus grand côté mesure $13$ cm. D''une part, $13^2 = 169$. D''autre part, $5^2 + 12^2 = 25 + 144 = 169$. D''après la réciproque du théorème de Pythagore, le triangle est rectangle : l''affirmation est vraie.'
+explanation: 'Le plus grand côté mesure $\qty{13}{cm}$. D''une part, $13^2 = 169$. D''autre part, $5^2 + 12^2 = 25 + 144 = 169$. D''après la réciproque du théorème de Pythagore, le triangle est rectangle : l''affirmation est vraie.'

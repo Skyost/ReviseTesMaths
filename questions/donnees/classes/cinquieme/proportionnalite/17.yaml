@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Quel calcul permet de prendre $18$ % de $250$ ?
+text: Quel calcul permet de prendre $\qty{18}{\percent}$ de $250$ ?
 choices:
   - $\frac{18}{100}\times 250$
   - $0{,}18\times 250$
@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: 'Prendre $18$ % d''une quantité revient à la multiplier par $\frac{18}{100} = 0{,}18$. Les calculs $\frac{18}{100} \times 250$ et $0{,}18 \times 250$ conviennent donc.'
+explanation: 'Prendre $\qty{18}{\percent}$ d''une quantité revient à la multiplier par $\frac{18}{100} = 0{,}18$. Les calculs $\frac{18}{100} \times 250$ et $0{,}18 \times 250$ conviennent donc.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(4, 8)'
   b: 'randint(2, 4)'
-text: 'On pave une terrasse rectangulaire de ${{a}}$ m sur ${{b}}$ m avec des dalles carrées de $50$ cm de côté, sans les découper. Combien faut-il de dalles ?'
+text: 'On pave une terrasse rectangulaire de $\qty{ {{a}} }{m}$ sur $\qty{ {{b}} }{m}$ avec des dalles carrées de $\qty{50}{cm}$ de côté, sans les découper. Combien faut-il de dalles ?'
 answer: '{{4 * a * b}}'
-explanation: 'On a ${{a}}$ m $= {{100 * a}}$ cm et ${{b}}$ m $= {{100 * b}}$ cm. On place donc ${{100 * a}} \div 50 = {{2 * a}}$ dalles dans la longueur et ${{100 * b}} \div 50 = {{2 * b}}$ dalles dans la largeur. Il faut donc ${{2 * a}} \times {{2 * b}} = {{4 * a * b}}$ dalles.'
+explanation: 'On a $\qty{ {{a}} }{m} = \qty{ {{100 * a}} }{cm}$ et $\qty{ {{b}} }{m} = \qty{ {{100 * b}} }{cm}$. On place donc ${{100 * a}} \div 50 = {{2 * a}}$ dalles dans la longueur et ${{100 * b}} \div 50 = {{2 * b}}$ dalles dans la largeur. Il faut donc ${{2 * a}} \times {{2 * b}} = {{4 * a * b}}$ dalles.'

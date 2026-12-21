@@ -2,7 +2,7 @@ category: quick
 type: input
 variables:
   a: 'randint(1, 9) + randint(1, 9) / 10'
-text: 'Donner l''écriture décimale de ${{a}}$ %.'
+text: 'Donner l''écriture décimale de $\qty{ {{a}} }{\percent}$.'
 decimalOnly: true
 answer: '{{a / 100}}'
-explanation: 'On a ${{a}}$ % $= \frac{ {{a}} }{100} = {{a / 100}}$.'
+explanation: 'On a $\qty{ {{a}} }{\percent} = \frac{ {{a}} }{100} = {{a / 100}}$.'

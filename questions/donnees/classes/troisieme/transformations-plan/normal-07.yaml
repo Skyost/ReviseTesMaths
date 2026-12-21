@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Soit $ABC$ un triangle de périmètre $28$ cm et d'aire $24$ cm². Son image par une homothétie a pour périmètre $42$ cm. Calculer l'aire de cette image en cm².
+text: Soit $ABC$ un triangle de périmètre $\qty{28}{cm}$ et d'aire $\qty{24}{cm^2}$. Son image par une homothétie a pour périmètre $\qty{42}{cm}$. Calculer l'aire de cette image en cm².
 answer: '54'
-explanation: 'Les longueurs sont multipliées par $\frac{42}{28} = 1{,}5$, et les aires par $1{,}5^2 = 2{,}25$. L''aire de l''image vaut donc $24 \times 2{,}25 = 54$ cm².'
+explanation: 'Les longueurs sont multipliées par $\frac{42}{28} = 1{,}5$, et les aires par $1{,}5^2 = 2{,}25$. L''aire de l''image vaut donc $24 \times 2{,}25 = \qty{54}{cm^2}$.'

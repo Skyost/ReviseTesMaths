@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(4, 10)'
-text: 'On construit les symétriques $D$, $E$ et $F$ des points $A$, $B$ et $C$ par rapport à un point $O$. On a $AB = {{a}}$ cm, $BC = {{a + 1}}$ cm et $DF = {{a + 2}}$ cm. Calculer le périmètre de $ABC$ en cm.'
+text: 'On construit les symétriques $D$, $E$ et $F$ des points $A$, $B$ et $C$ par rapport à un point $O$. On a $AB = \qty{ {{a}} }{cm}$, $BC = \qty{ {{a + 1}} }{cm}$ et $DF = \qty{ {{a + 2}} }{cm}$. Calculer le périmètre de $ABC$ en cm.'
 answer: '{{3 * a + 3}}'
-explanation: 'La symétrie centrale conserve les longueurs, donc $AC = DF = {{a + 2}}$ cm. Le périmètre de $ABC$ vaut donc ${{a}} + {{a + 1}} + {{a + 2}} = {{3 * a + 3}}$ cm.'
+explanation: 'La symétrie centrale conserve les longueurs, donc $AC = DF = \qty{ {{a + 2}} }{cm}$. Le périmètre de $ABC$ vaut donc ${{a}} + {{a + 1}} + {{a + 2}} = \qty{ {{3 * a + 3}} }{cm}$.'

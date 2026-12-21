@@ -4,6 +4,6 @@ variables:
   a: 'randint(5, 12)'
   b: 'randint(11, 18)'
   c: 'randint(10, 16)'
-text: 'Une entreprise facture $100$ € pour le déplacement et le matériel, puis ${{a}}$ € par m² peint. On lui confie deux murs de ${{b}}$ m² et de ${{c}}$ m² en une seule intervention. Calculer le prix à payer en euros.'
+text: 'Une entreprise facture $\qty{100}{\euro}$ pour le déplacement et le matériel, puis $\qty{ {{a}} }{\euro}$ par m² peint. On lui confie deux murs de $\qty{ {{b}} }{m^2}$ et de $\qty{ {{c}} }{m^2}$ en une seule intervention. Calculer le prix à payer en euros.'
 answer: '{{100 + a * (b + c)}}'
-explanation: 'Pour $x$ m², le prix vaut $100 + {{a}}x$ €. On peint ${{b}} + {{c}} = {{b + c}}$ m² : le prix vaut donc $100 + {{a}} \times {{b + c}} = 100 + {{a * (b + c)}} = {{100 + a * (b + c)}}$ €.'
+explanation: 'Pour $x\,\unit{m^2}$, le prix vaut $100 + {{a}}x\,\unit{\euro}$. On peint ${{b}} + {{c}} = \qty{ {{b + c}} }{m^2}$ : le prix vaut donc $100 + {{a}} \times {{b + c}} = 100 + {{a * (b + c)}} = \qty{ {{100 + a * (b + c)}} }{\euro}$.'

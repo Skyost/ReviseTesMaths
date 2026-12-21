@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: On a $MA = MB = 5$ cm. À quelle droite le point $M$ appartient-il nécessairement ?
+text: On a $MA = MB = \qty{5}{cm}$. À quelle droite le point $M$ appartient-il nécessairement ?
 choices:
   - La médiatrice de $[AB]$
   - La droite $(AB)$

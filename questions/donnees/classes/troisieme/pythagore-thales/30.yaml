@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: '2 * randint(2, 14) + 1'
-text: 'Dans un triangle $ABC$, $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$. On a $AM = MB$ et $AC = {{a}}$ cm. Donner $AN$ en cm.'
+text: 'Dans un triangle $ABC$, $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$. On a $AM = MB$ et $AC = \qty{ {{a}} }{cm}$. Donner $AN$ en cm.'
 answer: '{{a / 2}}'
-explanation: 'Le point $M$ est le milieu de $[AB]$. D''après le théorème de Thalès : $\frac{AN}{AC} = \frac{AM}{AB} = \frac{1}{2}$. Donc $AN = {{a}} \div 2 = {{a / 2}}$ cm.'
+explanation: 'Le point $M$ est le milieu de $[AB]$. D''après le théorème de Thalès : $\frac{AN}{AC} = \frac{AM}{AB} = \frac{1}{2}$. Donc $AN = {{a}} \div 2 = \qty{ {{a / 2}} }{cm}$.'

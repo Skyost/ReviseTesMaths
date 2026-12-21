@@ -3,6 +3,6 @@ type: input
 variables:
   a: randint(4, 10)
   b: randint(2, 5)
-text: Calculer l'aire, en cm², d'un parallélogramme de base ${{a}}$ cm et de hauteur correspondante ${{b}}$ cm.
+text: Calculer l'aire, en cm², d'un parallélogramme de base $\qty{ {{a}} }{cm}$ et de hauteur correspondante $\qty{ {{b}} }{cm}$.
 answer: '{{a*b}}'
-explanation: 'L''aire d''un parallélogramme vaut $\text{base} \times \text{hauteur}$ : ${{a}} \times {{b}} = {{a*b}}$. L''aire vaut donc ${{a*b}}$ cm².'
+explanation: 'L''aire d''un parallélogramme vaut $\text{base} \times \text{hauteur}$ : ${{a}} \times {{b}} = {{a*b}}$. L''aire vaut donc $\qty{ {{a*b}} }{cm^2}$.'

@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 9)'
-text: 'Un carré de côté $x$ cm et un triangle équilatéral de côté ${{4 * a}}$ cm ont le même périmètre. Déterminer $x$.'
+text: 'Un carré de côté $x\,\unit{cm}$ et un triangle équilatéral de côté $\qty{ {{4 * a}} }{cm}$ ont le même périmètre. Déterminer $x$.'
 answer: '{{3 * a}}'
-explanation: 'Le périmètre du triangle vaut $3 \times {{4 * a}} = {{12 * a}}$ cm, et celui du carré vaut $4x$ cm. On doit donc avoir $4x = {{12 * a}}$, d''où $x = {{12 * a}} \div 4 = {{3 * a}}$.'
+explanation: 'Le périmètre du triangle vaut $3 \times {{4 * a}} = \qty{ {{12 * a}} }{cm}$, et celui du carré vaut $4x\,\unit{cm}$. On doit donc avoir $4x = {{12 * a}}$, d''où $x = {{12 * a}} \div 4 = {{3 * a}}$.'

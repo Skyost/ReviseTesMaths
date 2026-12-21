@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(5, 16)'
   b: 'randint(2, 8) / 10'
-text: 'La distance d''un point $M$ à une droite $(d)$ est de ${{a * b}}$ cm. On choisit $A$ sur $(d)$ tel que $AM = {{a}}$ cm. Soit $H$ le projeté orthogonal de $M$ sur $(d)$. Calculer la mesure en degrés de $\widehat{MAH}$. Arrondir au dixième.'
+text: 'La distance d''un point $M$ à une droite $(d)$ est de $\qty{ {{a * b}} }{cm}$. On choisit $A$ sur $(d)$ tel que $AM = \qty{ {{a}} }{cm}$. Soit $H$ le projeté orthogonal de $M$ sur $(d)$. Calculer la mesure en degrés de $\widehat{MAH}$. Arrondir au dixième.'
 answer: '{{round(asin(b) * 1800 / pi) / 10}}'
-explanation: 'On a $MH = {{a * b}}$ cm. Dans le triangle $MHA$ rectangle en $H$ : $\sin(\widehat{MAH}) = \frac{ {{a * b}} }{ {{a}} } = {{b}}$. Donc $\widehat{MAH} = \arcsin({{b}}) \approx {{round(asin(b) * 1800 / pi) / 10}}^\circ$.'
+explanation: 'On a $MH = \qty{ {{a * b}} }{cm}$. Dans le triangle $MHA$ rectangle en $H$ : $\sin(\widehat{MAH}) = \frac{ {{a * b}} }{ {{a}} } = {{b}}$. Donc $\widehat{MAH} = \arcsin({{b}}) \approx {{round(asin(b) * 1800 / pi) / 10}}^\circ$.'

@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer les aires égales.
 associations:
-  $1$ cm²: $100$ mm²
-  $1$ dm²: $100$ cm²
-  $1$ m²: $100$ dm²
-explanation: 'Quand on passe d''une unité de longueur à l''unité dix fois plus grande, l''unité d''aire correspondante est $10 \times 10 = 100$ fois plus grande. Ainsi : $1$ cm² $= 100$ mm², $1$ dm² $= 100$ cm² et $1$ m² $= 100$ dm².'
+  $\qty{1}{cm^2}$: $\qty{100}{mm^2}$
+  $\qty{1}{dm^2}$: $\qty{100}{cm^2}$
+  $\qty{1}{m^2}$: $\qty{100}{dm^2}$
+explanation: 'Quand on passe d''une unité de longueur à l''unité dix fois plus grande, l''unité d''aire correspondante est $10 \times 10 = 100$ fois plus grande. Ainsi : $\qty{1}{cm^2} = \qty{100}{mm^2}$, $\qty{1}{dm^2} = \qty{100}{cm^2}$ et $\qty{1}{m^2} = \qty{100}{dm^2}$.'

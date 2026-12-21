@@ -5,4 +5,4 @@ variables:
   t: 'choice([5, 10, 15, 20, 25, 30, 40, 50])'
 text: 'Une quantité passe de ${{v}}$ à ${{v - v * t / 100}}$. Donner le taux d''évolution en %, avec son signe.'
 answer: '-{{t}}'
-explanation: 'Le taux d''évolution vaut $\frac{ {{v - v * t / 100}} - {{v}} }{ {{v}} } = \frac{-{{v * t / 100}}}{ {{v}} } = -{{t / 100}}$, soit $-{{t}}$ %.'
+explanation: 'Le taux d''évolution vaut $\frac{ {{v - v * t / 100}} - {{v}} }{ {{v}} } = \frac{-{{v * t / 100}}}{ {{v}} } = -{{t / 100}}$, soit $\qty{ -{{t}} }{\percent}$.'

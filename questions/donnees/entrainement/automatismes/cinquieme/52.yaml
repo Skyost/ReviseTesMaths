@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   m: '5 * randint(5, 20)'
-text: 'Pour $4$ personnes, une recette demande ${{4 * m}}$ g de farine. Combien de grammes faut-il pour $6$ personnes ?'
+text: 'Pour $4$ personnes, une recette demande $\qty{ {{4 * m}} }{g}$ de farine. Combien de grammes faut-il pour $6$ personnes ?'
 answer: '{{6 * m}}'
-explanation: 'Pour $2$ personnes, il faut ${{4 * m}} \div 2 = {{2 * m}}$ g. Comme $6 = 4 + 2$, il faut ${{4 * m}} + {{2 * m}} = {{6 * m}}$ g pour $6$ personnes.'
+explanation: 'Pour $2$ personnes, il faut ${{4 * m}} \div 2 = \qty{ {{2 * m}} }{g}$. Comme $6 = 4 + 2$, il faut ${{4 * m}} + {{2 * m}} = \qty{ {{6 * m}} }{g}$ pour $6$ personnes.'

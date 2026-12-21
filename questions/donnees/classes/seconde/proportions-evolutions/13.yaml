@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Multiplier une quantité par $1{,}04$ revient à lui appliquer quelle évolution ?
 choices:
-  - Une hausse de $4$ %
-  - Une hausse de $104$ %
-  - Une baisse de $4$ %
+  - Une hausse de $\qty{4}{\percent}$
+  - Une hausse de $\qty{104}{\percent}$
+  - Une baisse de $\qty{4}{\percent}$
 answers:
   - 1
-explanation: 'On a $1{,}04 = 1 + 0{,}04$ : c''est une hausse de $4$ %.'
+explanation: 'On a $1{,}04 = 1 + 0{,}04$ : c''est une hausse de $\qty{4}{\percent}$.'

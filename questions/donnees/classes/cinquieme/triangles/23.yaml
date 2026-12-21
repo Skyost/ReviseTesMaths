@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Pour construire un triangle non aplati de côtés $3$ cm, $3$ cm et $7$ cm, il suffit de tracer le côté de $7$ cm en premier.
+text: Pour construire un triangle non aplati de côtés $\qty{3}{cm}$, $\qty{3}{cm}$ et $\qty{7}{cm}$, il suffit de tracer le côté de $\qty{7}{cm}$ en premier.
 answer: false
 explanation: 'On a $3 + 3 = 6 < 7$ : l''inégalité triangulaire n''est pas vérifiée. Ce triangle n''est pas constructible, quel que soit l''ordre de construction. L''affirmation est donc fausse.'

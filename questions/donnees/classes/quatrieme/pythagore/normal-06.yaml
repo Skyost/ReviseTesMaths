@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Trois points $M$, $N$ et $P$ vérifient $MN = 9$ cm, $MP = 12$ cm et $NP = 16$ cm. Les droites $(MN)$ et $(MP)$ sont-elles perpendiculaires ?
+text: Trois points $M$, $N$ et $P$ vérifient $MN = \qty{9}{cm}$, $MP = \qty{12}{cm}$ et $NP = \qty{16}{cm}$. Les droites $(MN)$ et $(MP)$ sont-elles perpendiculaires ?
 choices:
   - Non
   - Oui

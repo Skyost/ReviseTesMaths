@@ -13,4 +13,4 @@ variables:
   b: '(negatives && randint(0, 3) == 0 ? -1 : 1) * randint(2, 10)'
 text: '${{paren(a)}} \times {{paren(b)}}$'
 answer: '{{a * b}}'
-explanation: 'Vérifie par la division. ${{a * b}} \div {{paren(b)}} = {{a}}$.'
+explanation: 'On vérifie avec une division : ${{a * b}} \div {{paren(b)}} = {{a}}$.'

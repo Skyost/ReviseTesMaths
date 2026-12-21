@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(4, 23)'
-text: 'Un taxi facture $4{,}50$ € de prise en charge puis $1{,}80$ € par kilomètre. La course a coûté ${{4.5 + 1.8 * a}}$ €. Combien de kilomètres a-t-on parcourus ?'
+text: 'Un taxi facture $\qty{4{,}50}{\euro}$ de prise en charge puis $\qty{1{,}80}{\euro}$ par kilomètre. La course a coûté $\qty{ {{4.5 + 1.8 * a}} }{\euro}$. Combien de kilomètres a-t-on parcourus ?'
 answer: '{{a}}'
-explanation: 'Le prix vaut $f(x) = 1{,}8x + 4{,}5$. On cherche l''antécédent de ${{4.5 + 1.8 * a}}$ : $1{,}8x + 4{,}5 = {{4.5 + 1.8 * a}}$, donc $1{,}8x = {{1.8 * a}}$ et $x = {{a}}$. On a donc parcouru ${{a}}$ km.'
+explanation: 'Le prix vaut $f(x) = 1{,}8x + 4{,}5$. On cherche l''antécédent de ${{4.5 + 1.8 * a}}$ : $1{,}8x + 4{,}5 = {{4.5 + 1.8 * a}}$, donc $1{,}8x = {{1.8 * a}}$ et $x = {{a}}$. On a donc parcouru $\qty{ {{a}} }{km}$.'

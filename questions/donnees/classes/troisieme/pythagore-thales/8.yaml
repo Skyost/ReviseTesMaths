@@ -2,11 +2,11 @@ category: quick
 type: choice
 variables:
   a: randint(17, 35)
-text: Un carré a pour aire ${{a}}$ cm². Quelle est la longueur exacte de son côté en cm ?
+text: Un carré a pour aire $\qty{ {{a}} }{cm^2}$. Quelle est la longueur exacte de son côté en cm ?
 choices:
   - $\sqrt{ {{a}} }$
   - ${{a}}^2$
   - ${{a}}\div 4$
 answers:
   - 1
-explanation: 'Le carré du côté vaut ${{a}}$, et une longueur est positive : le côté mesure donc $\sqrt{ {{a}} }$ cm.'
+explanation: 'Le carré du côté vaut ${{a}}$, et une longueur est positive : le côté mesure donc $\sqrt{ {{a}} }\,\unit{cm}$.'

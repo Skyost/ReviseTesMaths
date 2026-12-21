@@ -8,4 +8,4 @@ figure:
   file: histogramme.svg
   description: 'Histogramme de la durée du trajet de 25 élèves. De 0 à 10 minutes : 4 élèves. De 10 à 20 : 9. De 20 à 30 : 7. De 30 à 40 : 3. De 40 à 50 : 2.'
 answer: '{{4 * c[1]}}'
-explanation: 'On lit les effectifs : {{c[2]}}. La fréquence vaut $\frac{ {{c[1]}} }{25} = \frac{ {{4 * c[1]}} }{100}$, soit ${{4 * c[1]}}$ %.'
+explanation: 'On lit les effectifs : {{c[2]}}. La fréquence vaut $\frac{ {{c[1]}} }{25} = \frac{ {{4 * c[1]}} }{100}$, soit $\qty{ {{4 * c[1]}} }{\percent}$.'

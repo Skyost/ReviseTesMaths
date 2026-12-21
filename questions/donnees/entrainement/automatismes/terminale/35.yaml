@@ -9,4 +9,4 @@ figure:
   file: indices.svg
   description: 'Courbe d''un indice de base 100 en 2020. En 2020 : 100. En 2021 : 105. En 2022 : 110. En 2023 : 104. En 2024 : 120. En 2025 : 130.'
 answer: '{{p[1] - 100}}'
-explanation: 'On lit l''indice ${{p[1]}}$ en ${{p[0]}}$. Le prix a donc été multiplié par ${{p[1] / 100}}$, ce qui correspond à une hausse de ${{p[1] - 100}}$ %.'
+explanation: 'On lit l''indice ${{p[1]}}$ en ${{p[0]}}$. Le prix a donc été multiplié par ${{p[1] / 100}}$, ce qui correspond à une hausse de $\qty{ {{p[1] - 100}} }{\percent}$.'

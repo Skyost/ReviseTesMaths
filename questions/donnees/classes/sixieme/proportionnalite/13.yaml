@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(12, 24)'
   b: 'randint(2, 5)'
-text: 'Un cycliste parcourt ${{a}}$ km par heure. Quelle distance parcourt-il en ${{b}}$ h à cette allure, en km ?'
+text: 'Un cycliste parcourt $\qty{ {{a}} }{km}$ par heure. Quelle distance parcourt-il en $\qty{ {{b}} }{h}$ à cette allure, en km ?'
 answer: '{{a * b}}'
-explanation: 'En ${{b}}$ heures, le cycliste parcourt ${{b}}$ fois la distance parcourue en une heure : ${{b}} \times {{a}} = {{a * b}}$ km.'
+explanation: 'En ${{b}}$ heures, le cycliste parcourt ${{b}}$ fois la distance parcourue en une heure : ${{b}} \times {{a}} = \qty{ {{a * b}} }{km}$.'

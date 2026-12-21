@@ -5,4 +5,4 @@ variables:
   b: 10-a
 text: Une urne contient ${{a}}$ jetons blancs et ${{b}}$ jetons noirs. On tire un jeton au hasard. Donner la probabilité de tirer un jeton blanc en %.
 answer: '{{10*a}}'
-explanation: 'Il y a ${{a}} + {{b}} = 10$ jetons, dont ${{a}}$ blancs. La probabilité vaut donc $\frac{ {{a}} }{10} = \frac{ {{10*a}} }{100}$, soit ${{10*a}}$ %.'
+explanation: 'Il y a ${{a}} + {{b}} = 10$ jetons, dont ${{a}}$ blancs. La probabilité vaut donc $\frac{ {{a}} }{10} = \frac{ {{10*a}} }{100}$, soit $\qty{ {{10*a}} }{\percent}$.'

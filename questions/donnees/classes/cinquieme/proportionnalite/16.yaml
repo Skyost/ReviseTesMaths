@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque pourcentage à une écriture fractionnaire.
 associations:
-  $20$ %: $\frac{1}{5}$
-  $40$ %: $\frac{2}{5}$
-  $60$ %: $\frac{3}{5}$
+  $\qty{20}{\percent}$: $\frac{1}{5}$
+  $\qty{40}{\percent}$: $\frac{2}{5}$
+  $\qty{60}{\percent}$: $\frac{3}{5}$
 explanation: 'On écrit chaque pourcentage comme une fraction de dénominateur $100$, puis on simplifie par $20$ : $\frac{20}{100} = \frac{1}{5}$, $\frac{40}{100} = \frac{2}{5}$ et $\frac{60}{100} = \frac{3}{5}$.'

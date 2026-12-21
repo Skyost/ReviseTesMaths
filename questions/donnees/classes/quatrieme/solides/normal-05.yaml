@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Un cône de révolution a pour rayon $2$ m et pour hauteur $15$ dm. Calculer la valeur exacte de son volume en m³.
+text: Un cône de révolution a pour rayon $\qty{2}{m}$ et pour hauteur $\qty{15}{dm}$. Calculer la valeur exacte de son volume en m³.
 choices:
   - $2\pi$
   - $20\pi$
   - $6\pi$
 answers:
   - 1
-explanation: 'On convertit : $15$ dm $= 1{,}5$ m. Alors : $\mathcal{V} = \frac{\pi \times 2^2 \times 1{,}5}{3} = \frac{6\pi}{3} = 2\pi$ m³.'
+explanation: 'On convertit : $\qty{15}{dm} = \qty{1{,}5}{m}$. Alors : $\mathcal{V} = \frac{\pi \times 2^2 \times 1{,}5}{3} = \frac{6\pi}{3} = 2\pi\,\unit{m^3}$.'

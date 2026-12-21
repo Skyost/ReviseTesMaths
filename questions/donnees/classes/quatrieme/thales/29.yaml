@@ -4,6 +4,6 @@ variables:
   m: 'randint(15, 69)'
 conditions:
   - 'm % 5 == 0'
-text: 'Dans un triangle $ABC$, $M$ et $N$ sont les milieux de $[AB]$ et de $[AC]$. On a $MN = {{m / 10}}$ cm. Calculer $BC$, en cm.'
+text: 'Dans un triangle $ABC$, $M$ et $N$ sont les milieux de $[AB]$ et de $[AC]$. On a $MN = \qty{ {{m / 10}} }{cm}$. Calculer $BC$, en cm.'
 answer: '{{m / 5}}'
-explanation: 'D''après le théorème de Thalès, $\frac{MN}{BC} = \frac{AM}{AB} = \frac{1}{2}$. Donc $BC = 2 \times MN = 2 \times {{m / 10}} = {{m / 5}}$ cm.'
+explanation: 'D''après le théorème de Thalès, $\frac{MN}{BC} = \frac{AM}{AB} = \frac{1}{2}$. Donc $BC = 2 \times MN = 2 \times {{m / 10}} = \qty{ {{m / 5}} }{cm}$.'

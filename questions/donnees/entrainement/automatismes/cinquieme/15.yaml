@@ -5,4 +5,4 @@ variables:
   n: 'randint(2, 9)'
 text: 'Convertir ${{n}}$ jours en heures.'
 answer: '{{24 * n}}'
-explanation: 'Une journée dure $24$ h. Donc ${{n}}$ jours durent ${{n}} \times 24 = {{24 * n}}$ h.'
+explanation: 'Une journée dure $\qty{24}{h}$. Donc ${{n}}$ jours durent ${{n}} \times 24 = \qty{ {{24 * n}} }{h}$.'

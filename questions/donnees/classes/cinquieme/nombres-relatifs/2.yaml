@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(12, 95)'
-text: 'Une profondeur de ${{a}}$ m sous le niveau de la mer correspond à quelle altitude en m ?'
+text: 'Une profondeur de $\qty{ {{a}} }{m}$ sous le niveau de la mer correspond à quelle altitude en m ?'
 answer: '-{{a}}'
-explanation: 'Le niveau de la mer correspond à l''altitude $0$ m, et les altitudes en dessous sont négatives. Une profondeur de ${{a}}$ m correspond donc à l''altitude $-{{a}}$ m.'
+explanation: 'Le niveau de la mer correspond à l''altitude $\qty{0}{m}$, et les altitudes en dessous sont négatives. Une profondeur de $\qty{ {{a}} }{m}$ correspond donc à l''altitude $\qty{ -{{a}} }{m}$.'

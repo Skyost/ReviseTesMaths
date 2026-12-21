@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 12)
-text: Calculer l'aire, en cm², d'un carré de côté ${{a}}$ cm.
+text: Calculer l'aire, en cm², d'un carré de côté $\qty{ {{a}} }{cm}$.
 answer: '{{a*a}}'
-explanation: 'L''aire d''un carré est égale à $\text{côté} \times \text{côté}$ : ${{a}} \times {{a}} = {{a*a}}$. Le carré a donc une aire de ${{a*a}}$ cm².'
+explanation: 'L''aire d''un carré est égale à $\text{côté} \times \text{côté}$ : ${{a}} \times {{a}} = {{a*a}}$. Le carré a donc une aire de $\qty{ {{a*a}} }{cm^2}$.'

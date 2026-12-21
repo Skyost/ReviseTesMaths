@@ -1,9 +1,9 @@
 category: normal
 type: choice
-text: Dans le triangle $ABC$, $M\in[AB]$ et $N\in[AC]$. On a $AM = 4$ cm, $MB = 6$ cm, $AN = 5$ cm et $NC = 7$ cm. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?
+text: Dans le triangle $ABC$, $M\in[AB]$ et $N\in[AC]$. On a $AM = \qty{4}{cm}$, $MB = \qty{6}{cm}$, $AN = \qty{5}{cm}$ et $NC = \qty{7}{cm}$. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?
 choices:
   - Non
   - Oui
 answers:
   - 1
-explanation: 'On a $AB = 4 + 6 = 10$ cm et $AC = 5 + 7 = 12$ cm. D''une part, $\frac{AM}{AB} = \frac{4}{10}$. D''autre part, $\frac{AN}{AC} = \frac{5}{12}$. Or, $4 \times 12 = 48 \neq 50 = 5 \times 10$. D''après la contraposée du théorème de Thalès, les droites ne sont pas parallèles.'
+explanation: 'On a $AB = 4 + 6 = \qty{10}{cm}$ et $AC = 5 + 7 = \qty{12}{cm}$. D''une part, $\frac{AM}{AB} = \frac{4}{10}$. D''autre part, $\frac{AN}{AC} = \frac{5}{12}$. Or, $4 \times 12 = 48 \neq 50 = 5 \times 10$. D''après la contraposée du théorème de Thalès, les droites ne sont pas parallèles.'

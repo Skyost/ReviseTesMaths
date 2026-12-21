@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(5, 17)'
   b: 'randint(2, 7)'
-text: 'Un ordinateur coûte ${{a * (100 - 5 * b)}}$ € après une remise de ${{5 * b}}$ %. Calculer son prix initial en euros.'
+text: 'Un ordinateur coûte $\qty{ {{a * (100 - 5 * b)}} }{\euro}$ après une remise de $\qty{ {{5 * b}} }{\percent}$. Calculer son prix initial en euros.'
 answer: '{{100 * a}}'
-explanation: 'On note $p$ le prix initial. Alors : $p \times {{1 - b / 20}} = {{a * (100 - 5 * b)}}$, donc $p = \frac{ {{a * (100 - 5 * b)}} }{ {{1 - b / 20}} } = {{100 * a}}$ €.'
+explanation: 'On note $p$ le prix initial. Alors : $p \times {{1 - b / 20}} = {{a * (100 - 5 * b)}}$, donc $p = \frac{ {{a * (100 - 5 * b)}} }{ {{1 - b / 20}} } = \qty{ {{100 * a}} }{\euro}$.'

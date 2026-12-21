@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Donner le volume exact, en cm³, d'un cylindre de rayon $2$ cm et de hauteur $5$ cm.
+text: Donner le volume exact, en cm³, d'un cylindre de rayon $\qty{2}{cm}$ et de hauteur $\qty{5}{cm}$.
 choices:
   - $20\pi$
   - $10\pi$
   - $25\pi$
 answers:
   - 1
-explanation: 'L''aire de la base vaut $\pi \times 2^2 = 4\pi$ cm². Le volume vaut donc $4\pi \times 5 = 20\pi$ cm³.'
+explanation: 'L''aire de la base vaut $\pi \times 2^2 = 4\pi\,\unit{cm^2}$. Le volume vaut donc $4\pi \times 5 = 20\pi\,\unit{cm^3}$.'

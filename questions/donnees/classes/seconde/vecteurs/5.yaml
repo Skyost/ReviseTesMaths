@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 15)
-text: On a $AB={{a}}$ cm. Donner $\Vert \overrightarrow{BA}\Vert$ en cm.
+text: On a $AB=\qty{ {{a}} }{cm}$. Donner $\Vert \overrightarrow{BA}\Vert$ en cm.
 answer: '{{a}}'
-explanation: 'On a $\Vert \overrightarrow{BA} \Vert = BA = AB = {{a}}$ cm.'
+explanation: 'On a $\Vert \overrightarrow{BA} \Vert = BA = AB = \qty{ {{a}} }{cm}$.'

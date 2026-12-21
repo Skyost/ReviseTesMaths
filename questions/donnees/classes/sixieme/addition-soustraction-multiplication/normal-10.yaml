@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(9, 17)'
   b: 'randint(2, 6)'
-text: 'Un rouleau contient ${{a}}$ m de ruban. On découpe ${{b}}$ morceaux de $0{,}75$ m et $3$ morceaux de $1{,}20$ m. Quelle longueur de ruban reste-t-il, en m ?'
+text: 'Un rouleau contient $\qty{ {{a}} }{m}$ de ruban. On découpe ${{b}}$ morceaux de $\qty{0{,}75}{m}$ et $3$ morceaux de $\qty{1{,}20}{m}$. Quelle longueur de ruban reste-t-il, en m ?'
 answer: '{{a - 0.75 * b - 3.6}}'
-explanation: 'La longueur utilisée vaut ${{b}} \times 0{,}75 + 3 \times 1{,}20 = {{0.75 * b}} + 3{,}60 = {{0.75 * b + 3.6}}$ m. Il reste donc ${{a}} - {{0.75 * b + 3.6}} = {{a - 0.75 * b - 3.6}}$ m de ruban.'
+explanation: 'La longueur utilisée vaut ${{b}} \times 0{,}75 + 3 \times 1{,}20 = {{0.75 * b}} + 3{,}60 = \qty{ {{0.75 * b + 3.6}} }{m}$. Il reste donc ${{a}} - {{0.75 * b + 3.6}} = \qty{ {{a - 0.75 * b - 3.6}} }{m}$ de ruban.'

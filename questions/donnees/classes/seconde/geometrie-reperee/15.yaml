@@ -7,4 +7,4 @@ variables:
   d: 'randint(-9, 9)'
 text: 'Soient $\overrightarrow{u}({{a}};{{b}})$ et $\overrightarrow{v}({{c}};{{d}})$. Calculer les coordonnées de $\overrightarrow{u} + \overrightarrow{v}$.'
 fields: '$\overrightarrow{u} + \overrightarrow{v}([[{{a + c}}]];[[{{b + d}}]])$'
-explanation: 'On additionne les coordonnées : ${{a}} + ({{c}}) = {{a + c}}$ et ${{b}} + ({{d}}) = {{b + d}}$. Donc $\overrightarrow{u} + \overrightarrow{v}({{a + c}};{{b + d}})$.'
+explanation: 'On additionne les coordonnées : ${{a}} + {{paren(c)}} = {{a + c}}$ et ${{b}} + {{paren(d)}} = {{b + d}}$. Donc $\overrightarrow{u} + \overrightarrow{v}({{a + c}};{{b + d}})$.'

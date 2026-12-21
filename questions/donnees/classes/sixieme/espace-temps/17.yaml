@@ -3,6 +3,6 @@ type: input
 variables:
   h: 'randint(1, 4)'
   m: '5 * randint(1, 11)'
-text: 'Convertir ${{h}}$ h ${{m}}$ min en minutes.'
+text: 'Convertir $\qty{ {{h}} }{h}\ \qty{ {{m}} }{min}$ en minutes.'
 answer: '{{60 * h + m}}'
-explanation: 'Une heure dure $60$ min, donc ${{h}}$ h $= {{h}} \times 60 = {{60 * h}}$ min. Alors ${{h}}$ h ${{m}}$ min $= {{60 * h}} + {{m}} = {{60 * h + m}}$ min.'
+explanation: 'Une heure dure $\qty{60}{min}$, donc $\qty{ {{h}} }{h} = {{h}} \times 60 = \qty{ {{60 * h}} }{min}$. Alors $\qty{ {{h}} }{h}\ \qty{ {{m}} }{min} = {{60 * h}} + {{m}} = \qty{ {{60 * h + m}} }{min}$.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 6)'
   b: 'randint(2, 8)'
-text: 'Dans une entreprise, ${{10 * a}}$ % des salariés se déplacent à vélo et ${{a * b}}$ % des salariés sont à la fois cyclistes et abonnés au restaurant d''entreprise. Quel pourcentage des cyclistes est abonné au restaurant d''entreprise ?'
+text: 'Dans une entreprise, $\qty{ {{10 * a}} }{\percent}$ des salariés se déplacent à vélo et $\qty{ {{a * b}} }{\percent}$ des salariés sont à la fois cyclistes et abonnés au restaurant d''entreprise. Quel pourcentage des cyclistes est abonné au restaurant d''entreprise ?'
 answer: '{{10 * b}}'
-explanation: 'On divise la fréquence du couple par la fréquence marginale des cyclistes : $\frac{ {{a * b / 100}} }{ {{a / 10}} } = {{b / 10}}$, soit ${{10 * b}}$ %.'
+explanation: 'On divise la fréquence du couple par la fréquence marginale des cyclistes : $\frac{ {{a * b / 100}} }{ {{a / 10}} } = {{b / 10}}$, soit $\qty{ {{10 * b}} }{\percent}$.'

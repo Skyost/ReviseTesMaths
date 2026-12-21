@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(2, 15)'
-text: 'La translation qui transforme $A$ en $B$ transforme $C$ en $D$. Sachant que $AB = {{a}}$ cm, donner $CD$, en cm.'
+text: 'La translation qui transforme $A$ en $B$ transforme $C$ en $D$. Sachant que $AB = \qty{ {{a}} }{cm}$, donner $CD$, en cm.'
 answer: '{{a}}'
-explanation: 'Une translation déplace tous les points de la même longueur : $CD = AB = {{a}}$ cm.'
+explanation: 'Une translation déplace tous les points de la même longueur : $CD = AB = \qty{ {{a}} }{cm}$.'

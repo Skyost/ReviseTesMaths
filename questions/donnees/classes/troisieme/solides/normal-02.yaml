@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(4, 11)'
   b: 'randint(1, 3) + 0.5'
-text: 'Une sphère de centre $O$ et de rayon ${{a}}$ cm est coupée par un plan situé à ${{b}}$ cm de $O$. Calculer le rayon de la section en cm. Arrondir au dixième.'
+text: 'Une sphère de centre $O$ et de rayon $\qty{ {{a}} }{cm}$ est coupée par un plan situé à $\qty{ {{b}} }{cm}$ de $O$. Calculer le rayon de la section en cm. Arrondir au dixième.'
 answer: '{{round(10 * sqrt(a * a - b * b)) / 10}}'
-explanation: 'On note $A$ le centre de la section et $B$ un point du cercle. Le triangle $OAB$ est rectangle en $A$. D''après le théorème de Pythagore : $AB^2 = {{a}}^2 - {{b}}^2 = {{a * a}} - {{b * b}} = {{a * a - b * b}}$. Donc $AB = \sqrt{ {{a * a - b * b}} } \approx {{round(10 * sqrt(a * a - b * b)) / 10}}$ cm.'
+explanation: 'On note $A$ le centre de la section et $B$ un point du cercle. Le triangle $OAB$ est rectangle en $A$. D''après le théorème de Pythagore : $AB^2 = {{a}}^2 - {{b}}^2 = {{a * a}} - {{b * b}} = {{a * a - b * b}}$. Donc $AB = \sqrt{ {{a * a - b * b}} } \approx \qty{ {{round(10 * sqrt(a * a - b * b)) / 10}} }{cm}$.'

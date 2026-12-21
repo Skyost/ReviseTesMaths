@@ -1,8 +1,8 @@
 category: normal
 type: input
-text: Les diagonales du trapèze $ABCD$ de bases $[AB]$ et $[CD]$ se coupent en $O$. On donne $AO = 4{,}2$ cm. Calculer $AC$ en cm.
+text: Les diagonales du trapèze $ABCD$ de bases $[AB]$ et $[CD]$ se coupent en $O$. On donne $AO = \qty{4{,}2}{cm}$. Calculer $AC$ en cm.
 figure:
   file: trapeze.svg
   description: Un trapèze ABCD a pour bases parallèles AB et CD, de longueurs respectives 6 cm et 10 cm. Les diagonales se coupent en O. Le segment AO mesure 4,2 cm.
 answer: 11,2
-explanation: 'Les bases sont parallèles. D''après le théorème de Thalès : $\frac{OA}{OC} = \frac{AB}{CD} = \frac{6}{10}$. Donc $OC = \frac{4{,}2 \times 10}{6} = 7$ cm, et $AC = 4{,}2 + 7 = 11{,}2$ cm.'
+explanation: 'Les bases sont parallèles. D''après le théorème de Thalès : $\frac{OA}{OC} = \frac{AB}{CD} = \frac{6}{10}$. Donc $OC = \frac{4{,}2 \times 10}{6} = \qty{7}{cm}$, et $AC = 4{,}2 + 7 = \qty{11{,}2}{cm}$.'

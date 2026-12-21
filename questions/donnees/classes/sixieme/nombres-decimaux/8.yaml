@@ -3,10 +3,10 @@ type: choice
 text: Quelles sont les fractions décimales ?
 choices:
   - $\frac{7}{10}$
-  - $\frac{23}{1000}$
+  - $\frac{23}{1\,000}$
   - $\frac{5}{8}$
   - $\frac{3}{7}$
 answers:
   - 1
   - 2
-explanation: 'Une fraction décimale a pour dénominateur $10$, $100$, $1\,000$… C''est le cas de $\frac{7}{10}$ et de $\frac{23}{1000}$. En revanche, les dénominateurs $8$ et $7$ ne conviennent pas (même si $\frac{5}{8}$ est égale à la fraction décimale $\frac{625}{1000}$).'
+explanation: 'Une fraction décimale a pour dénominateur $10$, $100$, $1\,000$… C''est le cas de $\frac{7}{10}$ et de $\frac{23}{1\,000}$. En revanche, les dénominateurs $8$ et $7$ ne conviennent pas (même si $\frac{5}{8}$ est égale à la fraction décimale $\frac{625}{1\,000}$).'

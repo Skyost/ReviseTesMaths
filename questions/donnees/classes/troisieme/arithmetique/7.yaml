@@ -5,4 +5,4 @@ variables:
   b: 'randint(1, 8 - a)'
 text: 'Quel chiffre faut-il placer à la place du point pour que ${{a}}\mathord{.}{{b}}$ soit divisible par $9$ ?'
 answer: '{{9 - a - b}}'
-explanation: 'La somme des chiffres connus vaut ${{a}} + {{b}} = {{a + b}}$. En ajoutant le chiffre manquant, le seul multiple de $9$ que l’on peut atteindre est $9$. Il faut donc placer le chiffre $9 - {{a + b}} = {{9 - a - b}}$.'
+explanation: 'La somme des chiffres connus vaut ${{a}} + {{b}} = {{a + b}}$. En ajoutant le chiffre manquant, le seul multiple de $9$ que l''on peut atteindre est $9$. Il faut donc placer le chiffre $9 - {{a + b}} = {{9 - a - b}}$.'

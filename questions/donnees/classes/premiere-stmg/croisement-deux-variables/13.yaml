@@ -4,4 +4,4 @@ variables:
   a: randint(10, 45)
 text: Sur $200$ personnes interrogées, ${{a}}$ sont à la fois étudiantes et salariées. Donner la fréquence correspondante en %.
 answer: '{{a/2}}'
-explanation: 'La fréquence vaut $\frac{ {{a}} }{200} = {{a/200}}$, soit ${{a/2}}$ %.'
+explanation: 'La fréquence vaut $\frac{ {{a}} }{200} = {{a/200}}$, soit $\qty{ {{a/2}} }{\percent}$.'

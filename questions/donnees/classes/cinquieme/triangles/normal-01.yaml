@@ -1,9 +1,9 @@
 category: normal
 type: choice
-text: On donne $AB = 7{,}2$ cm, $AC = 3{,}8$ cm et $BC = 3{,}5$ cm. Peut-on construire le triangle $ABC$ non aplati ?
+text: On donne $AB = \qty{7{,}2}{cm}$, $AC = \qty{3{,}8}{cm}$ et $BC = \qty{3{,}5}{cm}$. Peut-on construire le triangle $ABC$ non aplati ?
 choices:
   - Oui
   - Non
 answers:
   - 1
-explanation: 'Le plus grand côté est $[AB]$, de longueur $7{,}2$ cm. Or, $AC + BC = 3{,}8 + 3{,}5 = 7{,}3$ cm $> 7{,}2$ cm. L''inégalité triangulaire est vérifiée : on peut donc construire le triangle.'
+explanation: 'Le plus grand côté est $[AB]$, de longueur $\qty{7{,}2}{cm}$. Or, $AC + BC = 3{,}8 + 3{,}5 = \qty{7{,}3}{cm} > \qty{7{,}2}{cm}$. L''inégalité triangulaire est vérifiée : on peut donc construire le triangle.'

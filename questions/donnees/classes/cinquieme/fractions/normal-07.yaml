@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(6, 30)'
-text: 'Un réservoir contient ${{3 * a}}$ L d''eau, ce qui représente les $\frac{3}{5}$ de sa contenance. Combien de litres manque-t-il pour le remplir ?'
+text: 'Un réservoir contient $\qty{ {{3 * a}} }{L}$ d''eau, ce qui représente les $\frac{3}{5}$ de sa contenance. Combien de litres manque-t-il pour le remplir ?'
 answer: '{{2 * a}}'
-explanation: 'Les $\frac{3}{5}$ de la contenance valent ${{3 * a}}$ L : un cinquième vaut donc ${{3 * a}} \div 3 = {{a}}$ L. Il manque deux cinquièmes, soit $2 \times {{a}} = {{2 * a}}$ L.'
+explanation: 'Les $\frac{3}{5}$ de la contenance valent $\qty{ {{3 * a}} }{L}$ : un cinquième vaut donc ${{3 * a}} \div 3 = \qty{ {{a}} }{L}$. Il manque deux cinquièmes, soit $2 \times {{a}} = \qty{ {{2 * a}} }{L}$.'

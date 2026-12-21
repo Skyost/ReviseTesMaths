@@ -6,6 +6,6 @@ variables:
   p: '10 * randint(1, 4)'
   hausse: 'prix * (100 + p) / 100'
   reste: 'hausse * (100 - p) / 100'
-text: 'Un prix de ${{prix}}$ € augmente de ${{p}}$ %, puis baisse de ${{p}}$ %. Quel est le prix final, en euros ?'
+text: 'Un prix de $\qty{ {{prix}} }{\euro}$ augmente de $\qty{ {{p}} }{\percent}$, puis baisse de $\qty{ {{p}} }{\percent}$. Quel est le prix final, en euros ?'
 answer: '{{reste}}'
-explanation: 'On multiplie par ${{1 + p / 100}}$, puis par ${{1 - p / 100}}$ : ${{prix}} \times {{1 + p / 100}} = {{hausse}}$ et ${{hausse}} \times {{1 - p / 100}} = {{reste}}$. Le prix final vaut donc ${{reste}}$ €. Attention : il n''est pas revenu à sa valeur initiale.'
+explanation: 'On multiplie par ${{1 + p / 100}}$, puis par ${{1 - p / 100}}$ : ${{prix}} \times {{1 + p / 100}} = {{hausse}}$ et ${{hausse}} \times {{1 - p / 100}} = {{reste}}$. Le prix final vaut donc $\qty{ {{reste}} }{\euro}$. Attention : il n''est pas revenu à sa valeur initiale.'

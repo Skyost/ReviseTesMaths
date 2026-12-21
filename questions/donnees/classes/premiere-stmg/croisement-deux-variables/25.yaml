@@ -3,11 +3,11 @@ type: choice
 text: On s'intéresse aux $40$ salariés qui viennent en train. Parmi eux, $12$ travaillent à temps partiel. Quelles écritures donnent la fréquence conditionnelle correspondante ?
 choices:
   - $\frac{12}{40}$
-  - $30$ %
+  - $\qty{30}{\percent}$
   - $\frac{40}{12}$
   - $0{,}3$
 answers:
   - 1
   - 2
   - 4
-explanation: 'La fréquence vaut $\frac{12}{40} = 0{,}3 = 30$ %.'
+explanation: 'La fréquence vaut $\frac{12}{40} = 0{,}3 = \qty{30}{\percent}$.'

@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(14, 43)'
-text: 'Un véhicule acheté ${{a * 1000}}$ € perd $20$ % de sa valeur chaque année. Calculer sa valeur au bout de trois ans, en euros.'
+text: 'Un véhicule acheté $\qty{ {{a * 1000}} }{\euro}$ perd $\qty{20}{\percent}$ de sa valeur chaque année. Calculer sa valeur au bout de trois ans, en euros.'
 answer: '{{a * 512}}'
-explanation: 'La valeur est géométrique de raison $0{,}8$. Donc $u_3 = {{a * 1000}} \times 0{,}8^3 = {{a * 512}}$ €.'
+explanation: 'La valeur est géométrique de raison $0{,}8$. Donc $u_3 = {{a * 1000}} \times 0{,}8^3 = \qty{ {{a * 512}} }{\euro}$.'

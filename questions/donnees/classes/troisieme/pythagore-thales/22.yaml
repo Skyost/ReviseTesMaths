@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(1, 6)'
   c: 'randint(7, 15)'
-text: 'Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AB = {{a}}$ cm et $AC = {{c}}$ cm. Donner $BC$, en cm.'
+text: 'Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AB = \qty{ {{a}} }{cm}$ et $AC = \qty{ {{c}} }{cm}$. Donner $BC$, en cm.'
 answer: '{{c - a}}'
-explanation: 'Le point $B$ appartient à $[AC]$ : $BC = AC - AB = {{c}} - {{a}} = {{c - a}}$ cm.'
+explanation: 'Le point $B$ appartient à $[AC]$ : $BC = AC - AB = {{c}} - {{a}} = \qty{ {{c - a}} }{cm}$.'

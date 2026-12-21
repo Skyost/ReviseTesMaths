@@ -3,6 +3,6 @@ type: expression
 form: developed
 variables:
   a: 'randint(2, 12)'
-text: 'Un rectangle a pour largeur $x$ cm et pour longueur $(x + {{a}})$ cm. Exprimer son périmètre, en cm, en fonction de $x$, sous forme réduite.'
+text: 'Un rectangle a pour largeur $x\,\unit{cm}$ et pour longueur $(x + {{a}})\,\unit{cm}$. Exprimer son périmètre, en cm, en fonction de $x$, sous forme réduite.'
 answer: '4x+{{2 * a}}'
-explanation: 'On additionne les longueurs des quatre côtés : $x + x + (x + {{a}}) + (x + {{a}}) = 4x + {{2 * a}}$. Le périmètre vaut donc $4x + {{2 * a}}$ cm.'
+explanation: 'On additionne les longueurs des quatre côtés : $x + x + (x + {{a}}) + (x + {{a}}) = 4x + {{2 * a}}$. Le périmètre vaut donc $4x + \qty{ {{2 * a}} }{cm}$.'

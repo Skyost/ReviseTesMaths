@@ -1,9 +1,9 @@
 category: normal
 type: choice
-text: Dans le triangle $IJK$, $M\in[IJ]$ et $N\in[IK]$. On a $IM = 4{,}2$ cm, $MJ = 2{,}8$ cm, $IN = 5{,}4$ cm et $NK = 3{,}6$ cm. Les droites $(MN)$ et $(JK)$ sont-elles parallèles ?
+text: Dans le triangle $IJK$, $M\in[IJ]$ et $N\in[IK]$. On a $IM = \qty{4{,}2}{cm}$, $MJ = \qty{2{,}8}{cm}$, $IN = \qty{5{,}4}{cm}$ et $NK = \qty{3{,}6}{cm}$. Les droites $(MN)$ et $(JK)$ sont-elles parallèles ?
 choices:
   - Oui
   - Non
 answers:
   - 1
-explanation: 'On a $IJ = 4{,}2 + 2{,}8 = 7$ cm et $IK = 5{,}4 + 3{,}6 = 9$ cm. D''une part, $\frac{IM}{IJ} = \frac{4{,}2}{7} = 0{,}6$. D''autre part, $\frac{IN}{IK} = \frac{5{,}4}{9} = 0{,}6$. Les points sont alignés dans le même ordre : d''après la réciproque du théorème de Thalès, $(MN) \parallel (JK)$.'
+explanation: 'On a $IJ = 4{,}2 + 2{,}8 = \qty{7}{cm}$ et $IK = 5{,}4 + 3{,}6 = \qty{9}{cm}$. D''une part, $\frac{IM}{IJ} = \frac{4{,}2}{7} = 0{,}6$. D''autre part, $\frac{IN}{IK} = \frac{5{,}4}{9} = 0{,}6$. Les points sont alignés dans le même ordre : d''après la réciproque du théorème de Thalès, $(MN) \parallel (JK)$.'

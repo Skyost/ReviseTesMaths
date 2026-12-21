@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Les triangles de côtés $4$ cm, $5$ cm, $6$ cm et $8$ cm, $10$ cm, $13$ cm sont semblables.
+text: Les triangles de côtés $\qty{4}{cm}$, $\qty{5}{cm}$, $\qty{6}{cm}$ et $\qty{8}{cm}$, $\qty{10}{cm}$, $\qty{13}{cm}$ sont semblables.
 answer: false
 explanation: 'On a $8 \div 4 = 10 \div 5 = 2$, mais $13 \div 6 \neq 2$. Les longueurs ne sont pas proportionnelles : l''affirmation est donc fausse.'

@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(12, 98)'
-text: 'Convertir ${{n / 10}}$ m en cm.'
+text: 'Convertir $\qty{ {{n / 10}} }{m}$ en cm.'
 answer: '{{n * 10}}'
-explanation: 'Comme $1$ m $= 100$ cm, on multiplie par $100$ : ${{n / 10}} \times 100 = {{n * 10}}$. Donc ${{n / 10}}$ m $= {{n * 10}}$ cm.'
+explanation: 'Comme $\qty{1}{m} = \qty{100}{cm}$, on multiplie par $100$ : ${{n / 10}} \times 100 = {{n * 10}}$. Donc $\qty{ {{n / 10}} }{m} = \qty{ {{n * 10}} }{cm}$.'

@@ -1,7 +1,7 @@
 category: quick
 type: input
 variables:
-  t: 'choice([[24, 36, 12, "2^3 \times 3", "2^2 \times 3^2", "2^2 \times 3"], [18, 30, 6, "2 \times 3^2", "2 \times 3 \times 5", "2 \times 3"], [20, 50, 10, "2^2 \times 5", "2 \times 5^2", "2 \times 5"], [28, 42, 14, "2^2 \times 7", "2 \times 3 \times 7", "2 \times 7"], [45, 60, 15, "3^2 \times 5", "2^2 \times 3 \times 5", "3 \times 5"]])'
+  t: 'choice([[24, 36, 12, "2^3 \\times 3", "2^2 \\times 3^2", "2^2 \\times 3"], [18, 30, 6, "2 \\times 3^2", "2 \\times 3 \\times 5", "2 \\times 3"], [20, 50, 10, "2^2 \\times 5", "2 \\times 5^2", "2 \\times 5"], [28, 42, 14, "2^2 \\times 7", "2 \\times 3 \\times 7", "2 \\times 7"], [45, 60, 15, "3^2 \\times 5", "2^2 \\times 3 \\times 5", "3 \\times 5"]])'
 text: 'Donner le plus grand diviseur commun à ${{t[0]}}$ et à ${{t[1]}}$.'
 answer: '{{t[2]}}'
 explanation: 'On décompose : ${{t[0]}} = {{t[3]}}$ et ${{t[1]}} = {{t[4]}}$. Le plus grand diviseur commun est le produit des facteurs communs : ${{t[5]}} = {{t[2]}}$.'

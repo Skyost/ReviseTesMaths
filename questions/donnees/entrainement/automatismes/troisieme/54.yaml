@@ -7,6 +7,6 @@ variables:
   k: 'randint(5, 20)'
 conditions:
   - 'gcd(a, b) == 1'
-text: 'Deux personnes se partagent ${{(a + b) * k}}$ € dans le ratio ${{a}}:{{b}}$. Combien la première reçoit-elle, en euros ?'
+text: 'Deux personnes se partagent $\qty{ {{(a + b) * k}} }{\euro}$ dans le ratio ${{a}}:{{b}}$. Combien la première reçoit-elle, en euros ?'
 answer: '{{a * k}}'
-explanation: 'On partage la somme en ${{a}} + {{b}} = {{a + b}}$ parts égales de ${{(a + b) * k}} \div {{a + b}} = {{k}}$ €. La première personne reçoit ${{a}}$ parts : ${{a}} \times {{k}} = {{a * k}}$ €.'
+explanation: 'On partage la somme en ${{a}} + {{b}} = {{a + b}}$ parts égales de ${{(a + b) * k}} \div {{a + b}} = \qty{ {{k}} }{\euro}$. La première personne reçoit ${{a}}$ parts : ${{a}} \times {{k}} = \qty{ {{a * k}} }{\euro}$.'

@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(3, 12)'
-text: 'La distance parcourue par un mobile en $t$ secondes est donnée en mètres par $d(t) = 2t^2$. Calculer sa vitesse moyenne entre les instants $2$ s et ${{a}}$ s, en m/s.'
+text: 'La distance parcourue par un mobile en $t$ secondes est donnée en mètres par $d(t) = 2t^2$. Calculer sa vitesse moyenne entre les instants $\qty{2}{s}$ et $\qty{ {{a}} }{s}$, en m/s.'
 answer: '{{2 * (a + 2)}}'
-explanation: 'On a $d(2) = 8$ et $d({{a}}) = {{2 * a * a}}$. La vitesse moyenne vaut donc $\frac{ {{2 * a * a}} - 8}{ {{a}} - 2} = {{2 * (a + 2)}}$ m/s.'
+explanation: 'On a $d(2) = 8$ et $d({{a}}) = {{2 * a * a}}$. La vitesse moyenne vaut donc $\frac{ {{2 * a * a}} - 8}{ {{a}} - 2} = \qty{ {{2 * (a + 2)}} }{m/s}$.'

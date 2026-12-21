@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Le quart de $40$ % est égal à $15$ %.
+text: Le quart de $\qty{40}{\percent}$ est égal à $\qty{15}{\percent}$.
 answer: false
-explanation: 'On a $\frac{1}{4} \times 0{,}4 = 0{,}1$, soit $10$ % et non $15$ %. L''affirmation est donc fausse.'
+explanation: 'On a $\frac{1}{4} \times 0{,}4 = 0{,}1$, soit $\qty{10}{\percent}$ et non $\qty{15}{\percent}$. L''affirmation est donc fausse.'

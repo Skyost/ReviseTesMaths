@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   t: 'choice([[3, 12], [2, 5], [3, 4], [1, 8], [6, 15], [9, 12], [7, 20]])'
-text: 'Sachant que $AM = {{t[0]}}$ cm et $AB = {{t[1]}}$ cm, donner l''écriture décimale du rapport $\frac{AM}{AB}$.'
+text: 'Sachant que $AM = \qty{ {{t[0]}} }{cm}$ et $AB = \qty{ {{t[1]}} }{cm}$, donner l''écriture décimale du rapport $\frac{AM}{AB}$.'
 answer: '{{t[0] / t[1]}}'
 explanation: 'On a $\frac{AM}{AB} = \frac{ {{t[0]}} }{ {{t[1]}} } = {{t[0] / t[1]}}$.'

@@ -2,9 +2,9 @@ category: quick
 type: choice
 text: Si $Q_3 = 42$, que peut-on affirmer ?
 choices:
-  - Au moins $75$ % des valeurs sont inférieures ou égales à $42$.
-  - Exactement $75$ % des valeurs valent $42$.
+  - Au moins $\qty{75}{\percent}$ des valeurs sont inférieures ou égales à $42$.
+  - Exactement $\qty{75}{\percent}$ des valeurs valent $42$.
   - La moyenne vaut $42$.
 answers:
   - 1
-explanation: 'Par définition du troisième quartile, au moins $75$ % des valeurs sont inférieures ou égales à $Q_3 = 42$.'
+explanation: 'Par définition du troisième quartile, au moins $\qty{75}{\percent}$ des valeurs sont inférieures ou égales à $Q_3 = 42$.'

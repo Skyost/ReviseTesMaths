@@ -3,6 +3,6 @@ type: expression
 variables:
   k: 'randint(2, 5)'
   t: 'choice([["sin", 4, 5], ["cos", 3, 5], ["tan", 4, 3]])'
-text: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = {{3 * k}}$ cm, $AC = {{4 * k}}$ cm et $BC = {{5 * k}}$ cm. Calculer $\{{t[0]}}(\widehat{ABC})$. Donner le résultat sous forme de fraction irréductible.'
+text: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = \qty{ {{3 * k}} }{cm}$, $AC = \qty{ {{4 * k}} }{cm}$ et $BC = \qty{ {{5 * k}} }{cm}$. Calculer $\{{t[0]}}(\widehat{ABC})$. Donner le résultat sous forme de fraction irréductible.'
 answer: '{{t[1]}}/{{t[2]}}'
 explanation: 'L''hypoténuse est $[BC]$, le côté adjacent $[AB]$ et le côté opposé $[AC]$. On obtient $\{{t[0]}}(\widehat{ABC}) = \frac{ {{t[1] * k}} }{ {{t[2] * k}} } = \frac{ {{t[1]}} }{ {{t[2]}} }$.'

@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer les durées égales.
 associations:
-  Un quart d'heure: $15$ min
-  Une demi-heure: $30$ min
-  Trois quarts d'heure: $45$ min
-explanation: 'On partage les $60$ minutes d''une heure en quatre : un quart d''heure dure $60 \div 4 = 15$ min. Une demi-heure dure donc $2 \times 15 = 30$ min, et trois quarts d''heure $3 \times 15 = 45$ min.'
+  Un quart d'heure: $\qty{15}{min}$
+  Une demi-heure: $\qty{30}{min}$
+  Trois quarts d'heure: $\qty{45}{min}$
+explanation: 'On partage les $60$ minutes d''une heure en quatre : un quart d''heure dure $60 \div 4 = \qty{15}{min}$. Une demi-heure dure donc $2 \times 15 = \qty{30}{min}$, et trois quarts d''heure $3 \times 15 = \qty{45}{min}$.'

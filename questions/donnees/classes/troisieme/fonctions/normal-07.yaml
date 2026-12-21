@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(4, 20)'
-text: 'La température en °C au bout de $t$ minutes est donnée par $T(t) = 80-3t$ pendant les vingt premières minutes. Au bout de combien de minutes atteint-elle ${{80 - 3 * a}}$ °C ?'
+text: 'La température en °C au bout de $t$ minutes est donnée par $T(t) = 80-3t$ pendant les vingt premières minutes. Au bout de combien de minutes atteint-elle $\qty{ {{80 - 3 * a}} }{\degreeCelsius}$ ?'
 answer: '{{a}}'
-explanation: 'On cherche l''antécédent de ${{80 - 3 * a}}$ par $T$ : $80 - 3t = {{80 - 3 * a}}$, donc $-3t = -{{3 * a}}$ et $t = {{a}}$. La température atteint donc ${{80 - 3 * a}}$ °C au bout de ${{a}}$ minutes.'
+explanation: 'On cherche l''antécédent de ${{80 - 3 * a}}$ par $T$ : $80 - 3t = {{80 - 3 * a}}$, donc $-3t = -{{3 * a}}$ et $t = {{a}}$. La température atteint donc $\qty{ {{80 - 3 * a}} }{\degreeCelsius}$ au bout de ${{a}}$ minutes.'

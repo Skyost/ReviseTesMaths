@@ -5,6 +5,6 @@ variables:
   n: '5 * randint(3, 24)'
   p: 'choice([10, 20, 30, 50])'
   s: 'choice([["augmente", 1], ["diminue", -1]])'
-text: 'Un objet coûte ${{n}}$ €. Son prix {{s[0]}} de ${{p}}$ %. Quel est son nouveau prix, en euros ?'
+text: 'Un objet coûte $\qty{ {{n}} }{\euro}$. Son prix {{s[0]}} de $\qty{ {{p}} }{\percent}$. Quel est son nouveau prix, en euros ?'
 answer: '{{n * (100 + s[1] * p) / 100}}'
-explanation: 'On multiplie par le coefficient $1 {{s[1] > 0 ? "+" : "-"}} \frac{ {{p}} }{100} = {{1 + s[1] * p / 100}}$ : ${{n}} \times {{1 + s[1] * p / 100}} = {{n * (100 + s[1] * p) / 100}}$ €.'
+explanation: 'On multiplie par le coefficient $1 {{s[1] > 0 ? "+" : "-"}} \frac{ {{p}} }{100} = {{1 + s[1] * p / 100}}$ : ${{n}} \times {{1 + s[1] * p / 100}} = \qty{ {{n * (100 + s[1] * p) / 100}} }{\euro}$.'

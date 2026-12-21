@@ -4,6 +4,6 @@ variables:
   n: 'randint(11, 99)'
 conditions:
   - 'n % 10 != 0'
-text: 'Convertir ${{n / 10}}$ m³ en litres.'
+text: 'Convertir $\qty{ {{n / 10}} }{m^3}$ en litres.'
 answer: '{{100 * n}}'
-explanation: 'On a $1$ m³ $= 1\,000$ dm³ $= 1\,000$ L. Donc ${{n / 10}}$ m³ $= {{n / 10}} \times 1\,000 = {{100 * n}}$ L.'
+explanation: 'On a $\qty{1}{m^3} = \qty{1\,000}{dm^3} = \qty{1\,000}{L}$. Donc $\qty{ {{n / 10}} }{m^3} = {{n / 10}} \times 1\,000 = \qty{ {{100 * n}} }{L}$.'

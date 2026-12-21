@@ -3,6 +3,6 @@ type: input
 variables:
   m: 'randint(5, 20)'
   w: 'randint(15, 30)'
-text: 'L''étendue des températures relevées vaut ${{w}}$ °C et la température maximale ${{m}}$ °C. Quelle est la température minimale, en °C ?'
+text: 'L''étendue des températures relevées vaut $\qty{ {{w}} }{\degreeCelsius}$ et la température maximale $\qty{ {{m}} }{\degreeCelsius}$. Quelle est la température minimale, en °C ?'
 answer: '{{m - w}}'
-explanation: 'L''étendue vaut maximum moins minimum. Le minimum vaut donc ${{m}} - {{w}} = {{m - w}}$ °C.'
+explanation: 'L''étendue vaut maximum moins minimum. Le minimum vaut donc ${{m}} - {{w}} = \qty{ {{m - w}} }{\degreeCelsius}$.'

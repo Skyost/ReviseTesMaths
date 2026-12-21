@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   t: 'choice([[25, 20], [100, 50], [150, 60], [300, 75], [400, 80]])'
-text: 'Un prix augmente de ${{t[0]}}$ %. De quel pourcentage doit-il baisser pour revenir à sa valeur initiale ?'
+text: 'Un prix augmente de $\qty{ {{t[0]}} }{\percent}$. De quel pourcentage doit-il baisser pour revenir à sa valeur initiale ?'
 answer: '{{t[1]}}'
-explanation: 'Le coefficient de la hausse vaut ${{1 + t[0] / 100}}$. Pour revenir au prix initial, on multiplie par $\frac{1}{ {{1 + t[0] / 100}} } = {{1 - t[1] / 100}}$, ce qui correspond à une baisse de ${{t[1]}}$ %.'
+explanation: 'Le coefficient de la hausse vaut ${{1 + t[0] / 100}}$. Pour revenir au prix initial, on multiplie par $\frac{1}{ {{1 + t[0] / 100}} } = {{1 - t[1] / 100}}$, ce qui correspond à une baisse de $\qty{ {{t[1]}} }{\percent}$.'

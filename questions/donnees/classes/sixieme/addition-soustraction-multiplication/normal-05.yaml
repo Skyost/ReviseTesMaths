@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Un maraîcher vend $2{,}5$ kg de tomates à $3{,}20$ € le kg et $1{,}5$ kg de carottes à $2{,}40$ € le kg. Calculer le montant de la vente en euros.
+text: Un maraîcher vend $\qty{2{,}5}{kg}$ de tomates à $\qty{3{,}20}{\euro}$ le kg et $\qty{1{,}5}{kg}$ de carottes à $\qty{2{,}40}{\euro}$ le kg. Calculer le montant de la vente en euros.
 answer: 11,6
-explanation: 'Les tomates coûtent $2{,}5 \times 3{,}20 = 8$ € et les carottes $1{,}5 \times 2{,}40 = 3{,}60$ €. Le montant de la vente est donc $8 + 3{,}60 = 11{,}60$ €.'
+explanation: 'Les tomates coûtent $2{,}5 \times 3{,}20 = \qty{8}{\euro}$ et les carottes $1{,}5 \times 2{,}40 = \qty{3{,}60}{\euro}$. Le montant de la vente est donc $8 + 3{,}60 = \qty{11{,}60}{\euro}$.'

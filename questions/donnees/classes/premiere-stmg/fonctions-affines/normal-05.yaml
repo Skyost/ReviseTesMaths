@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(22, 75)'
-text: 'Une entreprise vend ses produits $25$ € l''unité. Ses coûts de production en euros sont donnés par $C(x) = 15x+{{10 * a}}$. À partir de combien d''articles vendus le bénéfice est-il strictement positif si tous les articles produits sont vendus ?'
+text: 'Une entreprise vend ses produits $\qty{25}{\euro}$ l''unité. Ses coûts de production en euros sont donnés par $C(x) = 15x+{{10 * a}}$. À partir de combien d''articles vendus le bénéfice est-il strictement positif si tous les articles produits sont vendus ?'
 answer: '{{a + 1}}'
 explanation: 'Le bénéfice vaut $B(x) = 25x - (15x + {{10 * a}}) = 10x - {{10 * a}}$. Or, $B(x) > 0$ si et seulement si $x > {{a}}$ : il faut donc vendre au moins ${{a + 1}}$ articles.'

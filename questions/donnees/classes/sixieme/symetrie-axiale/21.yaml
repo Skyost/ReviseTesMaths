@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   n: 'randint(5, 40)'
-text: 'Un disque a pour aire ${{n}}$ cm². Donner l''aire de son symétrique, en cm².'
+text: 'Un disque a pour aire $\qty{ {{n}} }{cm^2}$. Donner l''aire de son symétrique, en cm².'
 answer: '{{n}}'
-explanation: 'Le disque et son symétrique sont superposables : la symétrie conserve les aires. L''aire du symétrique vaut donc ${{n}}$ cm².'
+explanation: 'Le disque et son symétrique sont superposables : la symétrie conserve les aires. L''aire du symétrique vaut donc $\qty{ {{n}} }{cm^2}$.'

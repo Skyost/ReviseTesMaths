@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Une boule de rayon $6$ cm est placée dans un cube d'arête $12$ cm. Donner la valeur exacte du volume laissé libre dans le cube, en cm³.
+text: Une boule de rayon $\qty{6}{cm}$ est placée dans un cube d'arête $\qty{12}{cm}$. Donner la valeur exacte du volume laissé libre dans le cube, en cm³.
 choices:
   - $1\,728-288\pi$
   - $1\,728-144\pi$
   - $1\,728-36\pi$
 answers:
   - 1
-explanation: 'Le cube a pour volume $12^3 = 1\,728$ cm³, et la boule $\frac{4}{3} \times \pi \times 6^3 = 288\pi$ cm³. Le volume libre vaut donc $(1\,728 - 288\pi)$ cm³.'
+explanation: 'Le cube a pour volume $12^3 = \qty{1\,728}{cm^3}$, et la boule $\frac{4}{3} \times \pi \times 6^3 = 288\pi\,\unit{cm^3}$. Le volume libre vaut donc $(1\,728 - 288\pi)\,\unit{cm^3}$.'

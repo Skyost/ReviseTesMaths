@@ -3,6 +3,6 @@ type: input
 variables:
   p: 'choice([10, 20, 25, 40, 50])'
   x: '4 * randint(5, 50)'
-text: 'Une réduction de ${{p * x / 100}}$ € représente ${{p}}$ % du prix initial d''un article. Calculer le prix initial en euros.'
+text: 'Une réduction de $\qty{ {{p * x / 100}} }{\euro}$ représente $\qty{ {{p}} }{\percent}$ du prix initial d''un article. Calculer le prix initial en euros.'
 answer: '{{x}}'
-explanation: 'On note $x$ le prix initial : ${{p / 100}}x = {{p * x / 100}}$. Donc $x = \frac{ {{p * x / 100}} }{ {{p / 100}} } = {{x}}$ €.'
+explanation: 'On note $x$ le prix initial : ${{p / 100}}x = {{p * x / 100}}$. Donc $x = \frac{ {{p * x / 100}} }{ {{p / 100}} } = \qty{ {{x}} }{\euro}$.'

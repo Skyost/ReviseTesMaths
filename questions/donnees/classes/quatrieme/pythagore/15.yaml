@@ -3,6 +3,6 @@ type: input
 variables:
   a: randint(2, 9)
   b: randint(2, 9)
-text: Un triangle rectangle a pour côtés de l'angle droit ${{a}}$ cm et ${{b}}$ cm. Calculer le carré de la longueur de l'hypoténuse en cm².
+text: Un triangle rectangle a pour côtés de l'angle droit $\qty{ {{a}} }{cm}$ et $\qty{ {{b}} }{cm}$. Calculer le carré de la longueur de l'hypoténuse en cm².
 answer: '{{a*a+b*b}}'
 explanation: 'D''après le théorème de Pythagore, le carré de l''hypoténuse vaut ${{a}}^2 + {{b}}^2 = {{a*a}} + {{b*b}} = {{a*a+b*b}}$.'

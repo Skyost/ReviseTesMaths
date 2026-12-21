@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(4, 9)'
   b: 'randint(10, 14)'
-text: 'Soit $ABC$ un triangle tel que $AB = {{a}}$ cm et $AC = {{b}}$ cm. Son périmètre vaut ${{2 * (a + b) - 2}}$ cm. Quelle est la longueur de son plus grand côté en cm ?'
+text: 'Soit $ABC$ un triangle tel que $AB = \qty{ {{a}} }{cm}$ et $AC = \qty{ {{b}} }{cm}$. Son périmètre vaut $\qty{ {{2 * (a + b) - 2}} }{cm}$. Quelle est la longueur de son plus grand côté en cm ?'
 answer: '{{a + b - 2}}'
-explanation: 'On a $BC = {{2 * (a + b) - 2}} - {{a}} - {{b}} = {{a + b - 2}}$ cm. C''est le plus grand côté, et ${{a + b - 2}} < {{a}} + {{b}}$ : le triangle existe bien. Le plus grand côté mesure donc ${{a + b - 2}}$ cm.'
+explanation: 'On a $BC = {{2 * (a + b) - 2}} - {{a}} - {{b}} = \qty{ {{a + b - 2}} }{cm}$. C''est le plus grand côté, et ${{a + b - 2}} < {{a}} + {{b}}$ : le triangle existe bien. Le plus grand côté mesure donc $\qty{ {{a + b - 2}} }{cm}$.'

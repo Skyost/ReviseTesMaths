@@ -1,8 +1,8 @@
 category: normal
 type: input
-text: Les segments $[AE]$ et $[BD]$ se coupent en $C$. Les droites $(AB)$ et $(DE)$ sont parallèles. On donne $CE = 6$ cm, $CD = 3$ cm et $CB = 5$ cm. Calculer $AE$ en cm.
+text: Les segments $[AE]$ et $[BD]$ se coupent en $C$. Les droites $(AB)$ et $(DE)$ sont parallèles. On donne $CE = \qty{6}{cm}$, $CD = \qty{3}{cm}$ et $CB = \qty{5}{cm}$. Calculer $AE$ en cm.
 figure:
   file: papillon.svg
   description: A, C et E sont alignés dans cet ordre. B, C et D sont alignés dans cet ordre. Les droites AB et DE sont parallèles.
 answer: '16'
-explanation: 'Les points $A$, $C$, $E$ et $B$, $C$, $D$ sont alignés, et $(AB) \parallel (DE)$. D''après le théorème de Thalès : $\frac{CE}{CA} = \frac{CD}{CB} = \frac{DE}{AB}$. Donc $\frac{6}{CA} = \frac{3}{5}$, et $CA = \frac{6 \times 5}{3} = 10$ cm. Comme $C \in [AE]$, $AE = 10 + 6 = 16$ cm.'
+explanation: 'Les points $A$, $C$, $E$ et $B$, $C$, $D$ sont alignés, et $(AB) \parallel (DE)$. D''après le théorème de Thalès : $\frac{CE}{CA} = \frac{CD}{CB} = \frac{DE}{AB}$. Donc $\frac{6}{CA} = \frac{3}{5}$, et $CA = \frac{6 \times 5}{3} = \qty{10}{cm}$. Comme $C \in [AE]$, $AE = 10 + 6 = \qty{16}{cm}$.'

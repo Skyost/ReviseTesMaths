@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(11, 19)'
-text: 'Une boîte cubique a pour arête ${{a / 10}}$ dm. Calculer son volume en cm³.'
+text: 'Une boîte cubique a pour arête $\qty{ {{a / 10}} }{dm}$. Calculer son volume en cm³.'
 answer: '{{a * a * a}}'
-explanation: 'On convertit : ${{a / 10}}$ dm $= {{a}}$ cm. Le volume vaut donc ${{a}}^3 = {{a}} \times {{a}} \times {{a}} = {{a * a * a}}$ cm³.'
+explanation: 'On convertit : $\qty{ {{a / 10}} }{dm} = \qty{ {{a}} }{cm}$. Le volume vaut donc ${{a}}^3 = {{a}} \times {{a}} \times {{a}} = \qty{ {{a * a * a}} }{cm^3}$.'

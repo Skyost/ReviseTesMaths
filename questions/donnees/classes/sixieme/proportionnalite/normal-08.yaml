@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(5, 18)'
-text: 'La longueur d''une pièce est de ${{a / 2}}$ m. On souhaite la représenter sur un plan à l''échelle $\frac{1}{50}$. Quelle longueur doit-on tracer, en cm ?'
+text: 'La longueur d''une pièce est de $\qty{ {{a / 2}} }{m}$. On souhaite la représenter sur un plan à l''échelle $\frac{1}{50}$. Quelle longueur doit-on tracer, en cm ?'
 answer: '{{a}}'
-explanation: 'On convertit : ${{a / 2}}$ m $= {{a * 50}}$ cm. À l''échelle $\frac{1}{50}$, la longueur sur le plan est $50$ fois plus petite : ${{a * 50}} \div 50 = {{a}}$ cm.'
+explanation: 'On convertit : $\qty{ {{a / 2}} }{m} = \qty{ {{a * 50}} }{cm}$. À l''échelle $\frac{1}{50}$, la longueur sur le plan est $50$ fois plus petite : ${{a * 50}} \div 50 = \qty{ {{a}} }{cm}$.'

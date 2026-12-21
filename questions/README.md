@@ -57,6 +57,7 @@ explanation: On peut regrouper quatre des facteurs négatifs deux par deux. Il r
 
 - **Catégorie.** Une question `quick` vérifie le cours ou une application immédiate. Une question `normal` demande davantage de raisonnement. Un chapitre contient généralement une trentaine de questions rapides et une dizaine de questions normales. Une série mixte de dix questions en tire cinq de chaque catégorie.
 - **Énoncé.** Écrivez les formules en LaTeX entre deux signes `$`. En YAML, les guillemets simples préservent les barres obliques inverses de `\frac` ou `\times`. Pour un [tableau de valeurs](donnees/classes/premiere-stmg/fonctions-affines/normal-03.yaml), utilisez un bloc multiligne `|-`.
+- **Unités.** Écrivez une grandeur avec `\qty`, comme `$\qty{11}{cm}$`, `$\qty{5{,}5}{m^2}$`, `$\qty{20}{\percent}$` ou `$\qty{ {{a}} }{\euro}$`, et une unité après une expression avec `\unit`, comme `$9\pi\,\unit{cm}$`. L’unité reste ainsi collée à son nombre, et l’application écrit le nombre à la française, avec une virgule et des espaces entre les milliers. Une égalité entre grandeurs s’écrit d’un seul tenant : `$\qty{1}{km} = \qty{1\,000}{m}$`.
 - **Correction.** Dans `explanation`, donnez le raisonnement qui permet de retrouver la réponse. Les propositions sont mélangées à l’écran. Nommez donc la réponse (« négatif ») plutôt que sa position (« le premier choix »).
 
 ### Choisir le type de réponse

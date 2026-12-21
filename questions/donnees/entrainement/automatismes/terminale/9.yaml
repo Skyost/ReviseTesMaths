@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   s: 'choice([["augmente", 1], ["diminue", -1]])'
   p: 'randint(1, 30)'
-text: 'Une population {{s[0]}} de ${{p}}$ % par an. On la modélise par une suite géométrique. Quelle est sa raison ?'
+text: 'Une population {{s[0]}} de $\qty{ {{p}} }{\percent}$ par an. On la modélise par une suite géométrique. Quelle est sa raison ?'
 answer: '{{1 + s[1] * p / 100}}'
 explanation: 'Chaque année, la population est multipliée par $1 {{s[1] > 0 ? "+" : "-"}} {{p / 100}} = {{1 + s[1] * p / 100}}$. C''est la raison de la suite.'

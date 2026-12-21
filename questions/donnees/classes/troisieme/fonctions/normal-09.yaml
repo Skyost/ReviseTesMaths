@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(13, 25)'
   b: 'randint(3, 11)'
-text: 'Un rectangle a pour périmètre ${{2 * a}}$ cm. On note $x$ la longueur d''un de ses côtés en cm et $A(x)$ son aire en cm². Calculer $A({{b}})$.'
+text: 'Un rectangle a pour périmètre $\qty{ {{2 * a}} }{cm}$. On note $x$ la longueur d''un de ses côtés en cm et $A(x)$ son aire en cm². Calculer $A({{b}})$.'
 answer: '{{b * (a - b)}}'
-explanation: 'Le demi-périmètre vaut ${{a}}$ cm : l''autre côté mesure donc ${{a}} - x$ cm. Alors : $A(x) = x({{a}} - x)$, et $A({{b}}) = {{b}} \times {{a - b}} = {{b * (a - b)}}$ cm².'
+explanation: 'Le demi-périmètre vaut $\qty{ {{a}} }{cm}$ : l''autre côté mesure donc ${{a}} - x\,\unit{cm}$. Alors : $A(x) = x({{a}} - x)$, et $A({{b}}) = {{b}} \times {{a - b}} = \qty{ {{b * (a - b)}} }{cm^2}$.'

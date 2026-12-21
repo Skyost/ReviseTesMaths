@@ -4,6 +4,6 @@ variables:
   n: 'randint(11, 79)'
 conditions:
   - 'n % 10 != 0'
-text: '$O$ est le centre du cercle circonscrit à $ABC$. On a $OA = {{n / 10}}$ cm. Donner $OB$, en cm.'
+text: '$O$ est le centre du cercle circonscrit à $ABC$. On a $OA = \qty{ {{n / 10}} }{cm}$. Donner $OB$, en cm.'
 answer: '{{n / 10}}'
-explanation: 'Les segments $[OA]$ et $[OB]$ sont deux rayons du cercle circonscrit. Donc $OB = OA = {{n / 10}}$ cm.'
+explanation: 'Les segments $[OA]$ et $[OB]$ sont deux rayons du cercle circonscrit. Donc $OB = OA = \qty{ {{n / 10}} }{cm}$.'

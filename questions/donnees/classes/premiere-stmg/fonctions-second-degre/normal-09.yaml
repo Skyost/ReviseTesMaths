@@ -2,4 +2,4 @@ category: normal
 type: input
 text: La hauteur en mètres d'une balle est donnée par $h(t) = -5t^2+20$ pour $0\le t\le 2$, où $t$ est exprimé en secondes. Au bout de combien de secondes la balle atteint-elle le sol ?
 answer: '2'
-explanation: 'On résout $-5t^2 + 20 = 0$ : $t^2 = 4$, donc $t = -2$ ou $t = 2$. Or, $t \in [0;2]$ : la balle atteint le sol au bout de $2$ s.'
+explanation: 'On résout $-5t^2 + 20 = 0$ : $t^2 = 4$, donc $t = -2$ ou $t = 2$. Or, $t \in [0;2]$ : la balle atteint le sol au bout de $\qty{2}{s}$.'

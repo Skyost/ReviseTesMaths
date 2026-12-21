@@ -4,4 +4,4 @@ variables:
   a: 'randint(26, 68)'
 text: 'Une urne contient des boules blanches et des boules noires. On effectue $2\,500$ tirages avec remise. On obtient ${{25 * a}}$ boules blanches. Donner une estimation de la proportion de boules noires dans l''urne, en %.'
 answer: '{{100 - a}}'
-explanation: 'On a obtenu $2\,500 - {{25 * a}} = {{25 * (100 - a)}}$ boules noires, soit une fréquence de $\frac{ {{25 * (100 - a)}} }{2\,500} = {{(100 - a) / 100}}$. On estime donc la proportion de boules noires à ${{100 - a}}$ %.'
+explanation: 'On a obtenu $2\,500 - {{25 * a}} = {{25 * (100 - a)}}$ boules noires, soit une fréquence de $\frac{ {{25 * (100 - a)}} }{2\,500} = {{(100 - a) / 100}}$. On estime donc la proportion de boules noires à $\qty{ {{100 - a}} }{\percent}$.'

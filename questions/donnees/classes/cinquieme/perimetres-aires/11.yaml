@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Quel calcul donne le périmètre d'un cercle de diamètre $12$ cm, en cm ?
+text: Quel calcul donne le périmètre d'un cercle de diamètre $\qty{12}{cm}$, en cm ?
 choices:
   - $12\pi$
   - $2\times \pi \times 6$
@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: 'Le périmètre d''un cercle vaut $\pi \times d$ ou $2 \times \pi \times r$. Ici, $d = 12$ cm et $r = 6$ cm : on peut donc calculer $12\pi$ ou $2 \times \pi \times 6$.'
+explanation: 'Le périmètre d''un cercle vaut $\pi \times d$ ou $2 \times \pi \times r$. Ici, $d = \qty{12}{cm}$ et $r = \qty{6}{cm}$ : on peut donc calculer $12\pi$ ou $2 \times \pi \times 6$.'

@@ -5,6 +5,6 @@ variables:
   b: 'randint(2, 9)'
 conditions:
   - 'a != b'
-text: 'Un parallélogramme a deux côtés consécutifs de longueurs ${{a}}$ cm et ${{b}}$ cm. Donner son périmètre, en cm.'
+text: 'Un parallélogramme a deux côtés consécutifs de longueurs $\qty{ {{a}} }{cm}$ et $\qty{ {{b}} }{cm}$. Donner son périmètre, en cm.'
 answer: '{{2 * (a + b)}}'
-explanation: 'Les côtés opposés ont la même longueur. Le périmètre vaut donc $2 \times ({{a}} + {{b}}) = {{2 * (a + b)}}$ cm.'
+explanation: 'Les côtés opposés ont la même longueur. Le périmètre vaut donc $2 \times ({{a}} + {{b}}) = \qty{ {{2 * (a + b)}} }{cm}$.'

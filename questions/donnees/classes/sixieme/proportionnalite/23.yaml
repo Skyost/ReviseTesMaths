@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   n: '2 * randint(8, 60)'
-text: 'Calculer $50$ % de ${{n}}$.'
+text: 'Calculer $\qty{50}{\percent}$ de ${{n}}$.'
 answer: '{{n / 2}}'
-explanation: 'Prendre $50$ % revient à prendre la moitié : ${{n}} \div 2 = {{n / 2}}$.'
+explanation: 'Prendre $\qty{50}{\percent}$ revient à prendre la moitié : ${{n}} \div 2 = {{n / 2}}$.'

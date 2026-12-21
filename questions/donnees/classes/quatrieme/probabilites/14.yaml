@@ -4,4 +4,4 @@ variables:
   a: randint(10, 70)
 text: Parmi $100$ tickets, ${{a}}$ sont gagnants. On en tire un au hasard. Donner la probabilité de perdre, en %.
 answer: '{{100-a}}'
-explanation: 'Il y a $100 - {{a}} = {{100-a}}$ tickets perdants sur $100$. La probabilité de perdre vaut donc $\frac{ {{100-a}} }{100}$, soit ${{100-a}}$ %.'
+explanation: 'Il y a $100 - {{a}} = {{100-a}}$ tickets perdants sur $100$. La probabilité de perdre vaut donc $\frac{ {{100-a}} }{100}$, soit $\qty{ {{100-a}} }{\percent}$.'

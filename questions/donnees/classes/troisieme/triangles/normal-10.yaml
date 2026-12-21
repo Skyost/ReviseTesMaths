@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(3, 14) + 0.5'
-text: 'On considère deux triangles $ABC$ et $DEF$ tels que $AB = DE$, $AC = DF$ et $\widehat{BAC} = \widehat{EDF}$. On sait que $EF = {{a}}$ cm. Donner $BC$ en cm.'
+text: 'On considère deux triangles $ABC$ et $DEF$ tels que $AB = DE$, $AC = DF$ et $\widehat{BAC} = \widehat{EDF}$. On sait que $EF = \qty{ {{a}} }{cm}$. Donner $BC$ en cm.'
 answer: '{{a}}'
-explanation: 'Les triangles ont deux côtés égaux deux à deux et l''angle compris entre eux de même mesure : ils sont égaux. Donc $BC = EF = {{a}}$ cm.'
+explanation: 'Les triangles ont deux côtés égaux deux à deux et l''angle compris entre eux de même mesure : ils sont égaux. Donc $BC = EF = \qty{ {{a}} }{cm}$.'

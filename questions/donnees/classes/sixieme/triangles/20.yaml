@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: 'On calcule chaque somme : $40^\circ + 60^\circ + 80^\circ = 180^\circ$ et $25^\circ + 45^\circ + 110^\circ = 180^\circ$. En revanche, $30^\circ + 60^\circ + 80^\circ = 170^\circ$. Seules les deux premières propositions conviennent donc.'
+explanation: 'On calcule chaque somme : $40^\circ + 60^\circ + 80^\circ = 180^\circ$ et $25^\circ + 45^\circ + 110^\circ = 180^\circ$. En revanche, $30^\circ + 60^\circ + 80^\circ = 170^\circ$. Seules les deux premières sommes valent $180^\circ$ : ces deux propositions conviennent donc.'

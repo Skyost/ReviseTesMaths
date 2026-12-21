@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(7, 10) + 0.5'
   b: 'randint(3, 7)'
-text: 'Une famille achète trois entrées adultes à ${{a}}$ € et deux entrées enfants à ${{b}}$ €. Elle paie avec un billet de $50$ €. Calculer la somme rendue en euros.'
+text: 'Une famille achète trois entrées adultes à $\qty{ {{a}} }{\euro}$ et deux entrées enfants à $\qty{ {{b}} }{\euro}$. Elle paie avec un billet de $\qty{50}{\euro}$. Calculer la somme rendue en euros.'
 answer: '{{50 - 3 * a - 2 * b}}'
-explanation: 'Les entrées coûtent $3 \times {{a}} + 2 \times {{b}} = {{3 * a}} + {{2 * b}} = {{3 * a + 2 * b}}$ €. On rend donc $50 - {{3 * a + 2 * b}} = {{50 - 3 * a - 2 * b}}$ €.'
+explanation: 'Les entrées coûtent $3 \times {{a}} + 2 \times {{b}} = {{3 * a}} + {{2 * b}} = \qty{ {{3 * a + 2 * b}} }{\euro}$. On rend donc $50 - {{3 * a + 2 * b}} = \qty{ {{50 - 3 * a - 2 * b}} }{\euro}$.'

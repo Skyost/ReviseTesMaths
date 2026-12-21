@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   n: 'randint(3, 15)'
-text: 'Un carré a pour périmètre ${{4 * n}}$ cm. Donner la longueur d''un côté, en cm.'
+text: 'Un carré a pour périmètre $\qty{ {{4 * n}} }{cm}$. Donner la longueur d''un côté, en cm.'
 answer: '{{n}}'
-explanation: 'Les quatre côtés d''un carré ont la même longueur. On partage donc le périmètre en quatre : ${{4 * n}} \div 4 = {{n}}$. Un côté mesure ${{n}}$ cm.'
+explanation: 'Les quatre côtés d''un carré ont la même longueur. On partage donc le périmètre en quatre : ${{4 * n}} \div 4 = {{n}}$. Un côté mesure $\qty{ {{n}} }{cm}$.'

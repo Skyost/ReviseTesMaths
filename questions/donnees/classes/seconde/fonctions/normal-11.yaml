@@ -3,8 +3,10 @@ type: fields
 variables:
   a: 'randint(1, 4)'
   b: 'randint(-5, 5)'
-text: 'Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2 - {{a}}x + {{b}}$. Compléter le tableau de valeurs.'
+conditions:
+  - 'b != 0'
+text: 'Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2 - {{a == 1 ? "" : a}}x {{b < 0 ? "-" : "+"}} {{abs(b)}}$. Compléter le tableau de valeurs.'
 fields:
   - ['$x$', '$-2$', '$-1$', '$0$', '$1$', '$2$']
   - ['$f(x)$', '[[{{4 + 2 * a + b}}]]', '[[{{1 + a + b}}]]', '[[{{b}}]]', '[[{{1 - a + b}}]]', '[[{{4 - 2 * a + b}}]]']
-explanation: 'On remplace $x$ par chaque valeur. Par exemple, $f(-2) = (-2)^2 - {{a}} \times (-2) + ({{b}}) = 4 + {{2 * a}} + ({{b}}) = {{4 + 2 * a + b}}$. De même, $f(-1) = {{1 + a + b}}$, $f(0) = {{b}}$, $f(1) = {{1 - a + b}}$ et $f(2) = {{4 - 2 * a + b}}$.'
+explanation: 'On remplace $x$ par chaque valeur. Par exemple, $f(-2) = (-2)^2 - {{a}} \times (-2) {{b < 0 ? "-" : "+"}} {{abs(b)}} = 4 + {{2 * a}} {{b < 0 ? "-" : "+"}} {{abs(b)}} = {{4 + 2 * a + b}}$. De même, $f(-1) = {{1 + a + b}}$, $f(0) = {{b}}$, $f(1) = {{1 - a + b}}$ et $f(2) = {{4 - 2 * a + b}}$.'

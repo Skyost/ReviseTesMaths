@@ -3,7 +3,7 @@ type: input
 variables:
   a: 'randint(3, 8)'
 text: |-
-  Compléter le tableau suivant sachant que $40$ % des élèves ont choisi le tennis.
+  Compléter le tableau suivant sachant que $\qty{40}{\percent}$ des élèves ont choisi le tennis.
 
   | Sport | Tennis | Judo | Danse |
   | :---: | :---: | :---: | :---: |
@@ -11,4 +11,4 @@ text: |-
 
   Combien d'élèves ont choisi le tennis ?
 answer: '{{2 * a}}'
-explanation: 'Le judo et la danse représentent $100 - 40 = 60$ % des élèves, soit ${{3 * a - 6}} + 6 = {{3 * a}}$ élèves. L''effectif total vaut donc ${{3 * a}} \div 0{,}6 = {{5 * a}}$. Il y a donc ${{5 * a}} - {{3 * a}} = {{2 * a}}$ élèves au tennis.'
+explanation: 'Le judo et la danse représentent $100 - 40 = \qty{60}{\percent}$ des élèves, soit ${{3 * a - 6}} + 6 = {{3 * a}}$ élèves. L''effectif total vaut donc ${{3 * a}} \div 0{,}6 = {{5 * a}}$. Il y a donc ${{5 * a}} - {{3 * a}} = {{2 * a}}$ élèves au tennis.'

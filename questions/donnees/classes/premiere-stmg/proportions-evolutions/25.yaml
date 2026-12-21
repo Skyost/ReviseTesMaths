@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(5, 43)'
-text: 'Une quantité double puis diminue de ${{a}}$ %. Quel est le taux d''évolution global en % ?'
+text: 'Une quantité double puis diminue de $\qty{ {{a}} }{\percent}$. Quel est le taux d''évolution global en % ?'
 answer: '{{100 - 2 * a}}'
-explanation: 'Le coefficient global vaut $2 \times {{1 - a / 100}} = {{2 - a / 50}} = 1 + {{1 - a / 50}}$ : c''est donc une hausse de ${{100 - 2 * a}}$ %.'
+explanation: 'Le coefficient global vaut $2 \times {{1 - a / 100}} = {{2 - a / 50}} = 1 + {{1 - a / 50}}$ : c''est donc une hausse de $\qty{ {{100 - 2 * a}} }{\percent}$.'

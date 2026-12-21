@@ -7,4 +7,4 @@ conditions:
   - 'k < n'
 text: 'Dans un groupe de ${{n}}$ personnes, ${{k}}$ portent des lunettes. Quel pourcentage du groupe cela représente-t-il ?'
 answer: '{{100 * k / n}}'
-explanation: 'On écrit la proportion avec le dénominateur $100$ : $\frac{ {{k}} }{ {{n}} } = \frac{ {{100 * k / n}} }{100}$. Cela représente donc ${{100 * k / n}}$ % du groupe.'
+explanation: 'On écrit la proportion avec le dénominateur $100$ : $\frac{ {{k}} }{ {{n}} } = \frac{ {{100 * k / n}} }{100}$. Cela représente donc $\qty{ {{100 * k / n}} }{\percent}$ du groupe.'

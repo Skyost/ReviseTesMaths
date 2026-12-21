@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(4, 9)'
   b: 'randint(2, 7)'
-text: 'Un triangle isocèle a pour périmètre ${{4 * a + 2 * b}}$ cm et l''un de ses côtés mesure ${{a}}$ cm. Calculer, en cm, la longueur de chacun des deux côtés égaux.'
+text: 'Un triangle isocèle a pour périmètre $\qty{ {{4 * a + 2 * b}} }{cm}$ et l''un de ses côtés mesure $\qty{ {{a}} }{cm}$. Calculer, en cm, la longueur de chacun des deux côtés égaux.'
 answer: '{{1.5 * a + b}}'
-explanation: 'Si les deux côtés égaux mesuraient ${{a}}$ cm, le troisième mesurerait ${{4 * a + 2 * b}} - {{2 * a}} = {{2 * a + 2 * b}}$ cm. Or, ${{a}} + {{a}} < {{2 * a + 2 * b}}$ : c''est impossible. La base mesure donc ${{a}}$ cm, et chacun des côtés égaux mesure $({{4 * a + 2 * b}} - {{a}}) \div 2 = {{1.5 * a + b}}$ cm.'
+explanation: 'Si les deux côtés égaux mesuraient $\qty{ {{a}} }{cm}$, le troisième mesurerait ${{4 * a + 2 * b}} - {{2 * a}} = \qty{ {{2 * a + 2 * b}} }{cm}$. Or, ${{a}} + {{a}} < {{2 * a + 2 * b}}$ : c''est impossible. La base mesure donc $\qty{ {{a}} }{cm}$, et chacun des côtés égaux mesure $({{4 * a + 2 * b}} - {{a}}) \div 2 = \qty{ {{1.5 * a + b}} }{cm}$.'

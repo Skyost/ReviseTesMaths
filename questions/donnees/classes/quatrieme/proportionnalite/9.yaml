@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   v: '3 * randint(4, 10)'
-text: 'À vitesse constante, un cycliste parcourt ${{v}}$ km en $1$ h. Combien de kilomètres parcourt-il en $20$ min ?'
+text: 'À vitesse constante, un cycliste parcourt $\qty{ {{v}} }{km}$ en $\qty{1}{h}$. Combien de kilomètres parcourt-il en $\qty{20}{min}$ ?'
 answer: '{{v / 3}}'
-explanation: 'On a $20$ min $= \frac{1}{3}$ h. Le cycliste parcourt donc ${{v}} \div 3 = {{v / 3}}$ km.'
+explanation: 'On a $\qty{20}{min} = \frac{1}{3}\,\unit{h}$. Le cycliste parcourt donc ${{v}} \div 3 = \qty{ {{v / 3}} }{km}$.'

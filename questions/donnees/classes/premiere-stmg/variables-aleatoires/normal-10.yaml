@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: On propose deux jeux. Au jeu A, on gagne $5$ € ou on perd $3$ € avec la même probabilité. Au jeu B, on gagne $8$ € avec une probabilité de $0{,}3$ et on perd $2$ € sinon. Quel jeu a la plus grande espérance de gain ?
+text: On propose deux jeux. Au jeu A, on gagne $\qty{5}{\euro}$ ou on perd $\qty{3}{\euro}$ avec la même probabilité. Au jeu B, on gagne $\qty{8}{\euro}$ avec une probabilité de $0{,}3$ et on perd $\qty{2}{\euro}$ sinon. Quel jeu a la plus grande espérance de gain ?
 choices:
   - Les deux espérances sont égales.
   - Le jeu A
   - Le jeu B
 answers:
   - 1
-explanation: 'Jeu A : $5 \times 0{,}5 - 3 \times 0{,}5 = 1$ €. Jeu B : $8 \times 0{,}3 - 2 \times 0{,}7 = 1$ €. Les deux espérances sont donc égales.'
+explanation: 'Jeu A : $5 \times 0{,}5 - 3 \times 0{,}5 = \qty{1}{\euro}$. Jeu B : $8 \times 0{,}3 - 2 \times 0{,}7 = \qty{1}{\euro}$. Les deux espérances sont donc égales.'

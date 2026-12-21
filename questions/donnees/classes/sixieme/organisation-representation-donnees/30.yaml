@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque fraction d'un disque au pourcentage correspondant.
 associations:
-  $\frac{1}{2}$: $50$ %
-  $\frac{1}{4}$: $25$ %
-  $\frac{3}{4}$: $75$ %
-explanation: 'Le disque entier représente $100$ %. Un demi-disque en représente donc $50$ %, un quart $100 \div 4 = 25$ %, et trois quarts $3 \times 25 = 75$ %.'
+  $\frac{1}{2}$: $\qty{50}{\percent}$
+  $\frac{1}{4}$: $\qty{25}{\percent}$
+  $\frac{3}{4}$: $\qty{75}{\percent}$
+explanation: 'Le disque entier représente $\qty{100}{\percent}$. Un demi-disque en représente donc $\qty{50}{\percent}$, un quart $100 \div 4 = \qty{25}{\percent}$, et trois quarts $3 \times 25 = \qty{75}{\percent}$.'

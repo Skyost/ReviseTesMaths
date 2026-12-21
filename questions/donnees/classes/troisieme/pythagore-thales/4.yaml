@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   t: 'choice([[8, 15, 17], [5, 12, 13], [9, 12, 15], [7, 24, 25], [12, 16, 20], [20, 21, 29]])'
-text: 'Un triangle rectangle a une hypoténuse de ${{t[2]}}$ cm et un côté de l''angle droit de ${{t[0]}}$ cm. Calculer le troisième côté, en cm.'
+text: 'Un triangle rectangle a une hypoténuse de $\qty{ {{t[2]}} }{cm}$ et un côté de l''angle droit de $\qty{ {{t[0]}} }{cm}$. Calculer le troisième côté, en cm.'
 answer: '{{t[1]}}'
-explanation: 'D''après le théorème de Pythagore, le carré du troisième côté vaut ${{t[2]}}^2 - {{t[0]}}^2 = {{t[2] * t[2]}} - {{t[0] * t[0]}} = {{t[1] * t[1]}}$. Il mesure donc $\sqrt{ {{t[1] * t[1]}} } = {{t[1]}}$ cm.'
+explanation: 'D''après le théorème de Pythagore, le carré du troisième côté vaut ${{t[2]}}^2 - {{t[0]}}^2 = {{t[2] * t[2]}} - {{t[0] * t[0]}} = {{t[1] * t[1]}}$. Il mesure donc $\sqrt{ {{t[1] * t[1]}} } = \qty{ {{t[1]}} }{cm}$.'

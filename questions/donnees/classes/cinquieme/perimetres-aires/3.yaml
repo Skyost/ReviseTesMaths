@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(1, 9)'
   b: 'randint(1, 9)'
-text: 'Convertir ${{a + b / 100}}$ m en cm.'
+text: 'Convertir $\qty{ {{a + b / 100}} }{m}$ en cm.'
 answer: '{{100 * a + b}}'
-explanation: 'On a $1$ m $= 100$ cm. Donc ${{a + b / 100}}$ m $= {{a + b / 100}} \times 100 = {{100 * a + b}}$ cm.'
+explanation: 'On a $\qty{1}{m} = \qty{100}{cm}$. Donc $\qty{ {{a + b / 100}} }{m} = {{a + b / 100}} \times 100 = \qty{ {{100 * a + b}} }{cm}$.'

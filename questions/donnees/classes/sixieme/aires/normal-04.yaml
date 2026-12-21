@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(10, 18)'
   b: 'randint(4, 9)'
-text: 'Un rectangle a pour aire ${{a * b}}$ cm² et pour longueur ${{a}}$ cm. Calculer son périmètre en cm.'
+text: 'Un rectangle a pour aire $\qty{ {{a * b}} }{cm^2}$ et pour longueur $\qty{ {{a}} }{cm}$. Calculer son périmètre en cm.'
 answer: '{{2 * (a + b)}}'
-explanation: 'La largeur du rectangle vaut ${{a * b}} \div {{a}} = {{b}}$ cm. Son périmètre est donc $2 \times ({{a}} + {{b}}) = 2 \times {{a + b}} = {{2 * (a + b)}}$ cm.'
+explanation: 'La largeur du rectangle vaut ${{a * b}} \div {{a}} = \qty{ {{b}} }{cm}$. Son périmètre est donc $2 \times ({{a}} + {{b}}) = 2 \times {{a + b}} = \qty{ {{2 * (a + b)}} }{cm}$.'

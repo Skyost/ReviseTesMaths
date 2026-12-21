@@ -3,6 +3,6 @@ type: input
 variables:
   a: randint(2, 5)
   b: randint(3, 9)
-text: Dans un agrandissement de rapport ${{a}}$, que devient une longueur de ${{b}}$ cm, en cm ?
+text: Dans un agrandissement de rapport ${{a}}$, que devient une longueur de $\qty{ {{b}} }{cm}$, en cm ?
 answer: '{{a*b}}'
-explanation: 'Dans un agrandissement, chaque longueur est multipliée par le rapport : ${{a}} \times {{b}} = {{a*b}}$ cm.'
+explanation: 'Dans un agrandissement, chaque longueur est multipliée par le rapport : ${{a}} \times {{b}} = \qty{ {{a*b}} }{cm}$.'

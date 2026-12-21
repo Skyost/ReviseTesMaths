@@ -5,4 +5,4 @@ associations:
   $A(2;-5)$: $5$
   $B(-4;1)$: $1$
   $C(7;0)$: $0$
-explanation: 'La distance d''un point à l''axe des abscisses est la valeur absolue de son ordonnée : $|-5| = 5$, $|1| = 1$ et $|0| = 0$.'
+explanation: 'La distance d''un point à l''axe des abscisses est la valeur absolue de son ordonnée : $\lvert -5 \rvert = 5$, $|1| = 1$ et $|0| = 0$.'

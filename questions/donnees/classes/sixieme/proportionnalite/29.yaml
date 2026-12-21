@@ -3,6 +3,6 @@ type: input
 variables:
   k: 'randint(2, 5)'
   n: 'randint(3, 9)'
-text: 'Sur un plan, $1$ cm représente ${{k}}$ m. Quelle longueur sur le plan correspond à ${{n * k}}$ m, en cm ?'
+text: 'Sur un plan, $\qty{1}{cm}$ représente $\qty{ {{k}} }{m}$. Quelle longueur sur le plan correspond à $\qty{ {{n * k}} }{m}$, en cm ?'
 answer: '{{n}}'
-explanation: 'On cherche combien de fois ${{k}}$ m sont contenus dans ${{n * k}}$ m : ${{n * k}} \div {{k}} = {{n}}$. Il faut donc tracer un segment de ${{n}}$ cm.'
+explanation: 'On cherche combien de fois $\qty{ {{k}} }{m}$ sont contenus dans $\qty{ {{n * k}} }{m}$ : ${{n * k}} \div {{k}} = {{n}}$. Il faut donc tracer un segment de $\qty{ {{n}} }{cm}$.'

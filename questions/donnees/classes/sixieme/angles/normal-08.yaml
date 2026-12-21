@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 5)'
-text: 'Une horloge indique ${{a}}$ h exactement. Quelle est, en degrés, la mesure du plus petit angle formé par les deux aiguilles ?'
+text: 'Une horloge indique $\qty{ {{a}} }{h}$ exactement. Quelle est, en degrés, la mesure du plus petit angle formé par les deux aiguilles ?'
 answer: '{{30 * a}}'
-explanation: 'Le cadran est partagé en $12$ intervalles égaux de $360^\circ \div 12 = 30^\circ$. À ${{a}}$ h, il y a ${{a}}$ intervalles entre les aiguilles : l''angle mesure donc ${{a}} \times 30^\circ = {{30 * a}}^\circ$.'
+explanation: 'Le cadran est partagé en $12$ intervalles égaux de $360^\circ \div 12 = 30^\circ$. À $\qty{ {{a}} }{h}$, il y a ${{a}}$ intervalles entre les aiguilles : l''angle mesure donc ${{a}} \times 30^\circ = {{30 * a}}^\circ$.'

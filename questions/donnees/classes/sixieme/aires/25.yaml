@@ -3,6 +3,6 @@ type: input
 variables:
   a: 2*randint(2, 7)
   b: randint(3, 9)
-text: Quelle est l'aire d'un triangle de base ${{a}}$ cm et de hauteur correspondante ${{b}}$ cm, en cm² ?
+text: Quelle est l'aire d'un triangle de base $\qty{ {{a}} }{cm}$ et de hauteur correspondante $\qty{ {{b}} }{cm}$, en cm² ?
 answer: '{{a*b/2}}'
-explanation: 'L''aire d''un triangle est égale à $\frac{\text{base} \times \text{hauteur}}{2}$ : $\frac{ {{a}} \times {{b}} }{2} = \frac{ {{a*b}} }{2} = {{a*b/2}}$. Le triangle a donc une aire de ${{a*b/2}}$ cm².'
+explanation: 'L''aire d''un triangle est égale à $\frac{\text{base} \times \text{hauteur}}{2}$ : $\frac{ {{a}} \times {{b}} }{2} = \frac{ {{a*b}} }{2} = {{a*b/2}}$. Le triangle a donc une aire de $\qty{ {{a*b/2}} }{cm^2}$.'

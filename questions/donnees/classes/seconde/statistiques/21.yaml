@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque indicateur au seuil de fréquence cumulée correspondant.
 associations:
-  $Q_1$: $25$ %
-  $Q_2$: $50$ %
-  $Q_3$: $75$ %
-explanation: 'On a $Q_1$ : $25$ %, $Q_2$ (médiane) : $50$ % et $Q_3$ : $75$ %.'
+  $Q_1$: $\qty{25}{\percent}$
+  $Q_2$: $\qty{50}{\percent}$
+  $Q_3$: $\qty{75}{\percent}$
+explanation: 'On a $Q_1$ : $\qty{25}{\percent}$, $Q_2$ (médiane) : $\qty{50}{\percent}$ et $Q_3$ : $\qty{75}{\percent}$.'

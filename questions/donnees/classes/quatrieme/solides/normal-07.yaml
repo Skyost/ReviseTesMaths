@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(4, 12)'
-text: 'Un aquarium a la forme d''un pavé droit de dimensions intérieures ${{10 * a}}$ cm, $30$ cm et $40$ cm. On le remplit aux trois quarts. Combien de litres d''eau contient-il ?'
+text: 'Un aquarium a la forme d''un pavé droit de dimensions intérieures $\qty{ {{10 * a}} }{cm}$, $\qty{30}{cm}$ et $\qty{40}{cm}$. On le remplit aux trois quarts. Combien de litres d''eau contient-il ?'
 answer: '{{9 * a}}'
-explanation: 'Le volume vaut ${{10 * a}} \times 30 \times 40 = {{12000 * a}}$ cm³, soit ${{12 * a}}$ L. Les trois quarts représentent donc $\frac{3}{4} \times {{12 * a}} = {{9 * a}}$ L.'
+explanation: 'Le volume vaut ${{10 * a}} \times 30 \times 40 = \qty{ {{12000 * a}} }{cm^3}$, soit $\qty{ {{12 * a}} }{L}$. Les trois quarts représentent donc $\frac{3}{4} \times {{12 * a}} = \qty{ {{9 * a}} }{L}$.'

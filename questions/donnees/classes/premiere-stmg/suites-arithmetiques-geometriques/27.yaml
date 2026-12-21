@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(2, 16)'
-text: 'Une population augmente de ${{a}}$ % par an. Donner la raison de la suite géométrique qui modélise cette évolution.'
+text: 'Une population augmente de $\qty{ {{a}} }{\percent}$ par an. Donner la raison de la suite géométrique qui modélise cette évolution.'
 answer: '{{1 + a / 100}}'
-explanation: 'Une hausse de ${{a}}$ % correspond au coefficient $1 + {{a / 100}} = {{1 + a / 100}}$ : c''est la raison.'
+explanation: 'Une hausse de $\qty{ {{a}} }{\percent}$ correspond au coefficient $1 + {{a / 100}} = {{1 + a / 100}}$ : c''est la raison.'

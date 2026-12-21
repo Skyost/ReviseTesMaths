@@ -4,4 +4,4 @@ variables:
   a: 'randint(5, 18)'
 text: 'Le volume d''eau en litres restant dans une cuve après $t$ minutes est donné par $V(t) = {{45 * a}}-15t$ jusqu''à ce qu''elle soit vide. Au bout de combien de minutes restera-t-il un tiers du volume initial ?'
 answer: '{{2 * a}}'
-explanation: 'Le volume initial vaut $V(0) = {{45 * a}}$ L, dont le tiers vaut ${{15 * a}}$ L. On résout ${{45 * a}} - 15t = {{15 * a}}$ : $15t = {{30 * a}}$, donc $t = {{2 * a}}$. Il restera un tiers du volume au bout de ${{2 * a}}$ minutes.'
+explanation: 'Le volume initial vaut $V(0) = \qty{ {{45 * a}} }{L}$, dont le tiers vaut $\qty{ {{15 * a}} }{L}$. On résout ${{45 * a}} - 15t = {{15 * a}}$ : $15t = {{30 * a}}$, donc $t = {{2 * a}}$. Il restera un tiers du volume au bout de ${{2 * a}}$ minutes.'

@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   k: '1.5 + 0.5 * randint(0, 5)'
-text: 'Les côtés d''un triangle mesurent $4$ cm, $6$ cm et $7$ cm. Un triangle semblable a pour plus grand côté ${{7 * k}}$ cm. Calculer son plus petit côté en cm.'
+text: 'Les côtés d''un triangle mesurent $\qty{4}{cm}$, $\qty{6}{cm}$ et $\qty{7}{cm}$. Un triangle semblable a pour plus grand côté $\qty{ {{7 * k}} }{cm}$. Calculer son plus petit côté en cm.'
 answer: '{{4 * k}}'
-explanation: 'Le rapport vaut ${{7 * k}} \div 7 = {{k}}$. Le plus petit côté mesure donc $4 \times {{k}} = {{4 * k}}$ cm.'
+explanation: 'Le rapport vaut ${{7 * k}} \div 7 = {{k}}$. Le plus petit côté mesure donc $4 \times {{k}} = \qty{ {{4 * k}} }{cm}$.'

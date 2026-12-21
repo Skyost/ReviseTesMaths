@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   a: 'randint(11, 99)'
-text: 'Quel est le périmètre, en cm, d''un carré de ${{a / 10}}$ cm de côté ?'
+text: 'Quel est le périmètre, en cm, d''un carré de $\qty{ {{a / 10}} }{cm}$ de côté ?'
 answer: '{{4 * a / 10}}'
-explanation: 'Les quatre côtés ont la même longueur : $4 \times {{a / 10}} = {{4 * a / 10}}$. Le périmètre vaut donc ${{4 * a / 10}}$ cm.'
+explanation: 'Les quatre côtés ont la même longueur : $4 \times {{a / 10}} = {{4 * a / 10}}$. Le périmètre vaut donc $\qty{ {{4 * a / 10}} }{cm}$.'

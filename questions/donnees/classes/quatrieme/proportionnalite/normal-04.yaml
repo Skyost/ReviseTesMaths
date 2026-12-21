@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(20, 45)'
   b: 'randint(4, 13)'
-text: 'Un collège compte ${{20 * a}}$ élèves. ${{5 * b}}$ % des élèves sont externes. Tous les autres sont demi-pensionnaires. Combien y a-t-il de demi-pensionnaires ?'
+text: 'Un collège compte ${{20 * a}}$ élèves. $\qty{ {{5 * b}} }{\percent}$ des élèves sont externes. Tous les autres sont demi-pensionnaires. Combien y a-t-il de demi-pensionnaires ?'
 answer: '{{a * (20 - b)}}'
-explanation: 'Les demi-pensionnaires représentent $100 - {{5 * b}} = {{100 - 5 * b}}$ % des élèves. Il y en a donc $\frac{ {{100 - 5 * b}} }{100} \times {{20 * a}} = {{a * (20 - b)}}$.'
+explanation: 'Les demi-pensionnaires représentent $100 - {{5 * b}} = \qty{ {{100 - 5 * b}} }{\percent}$ des élèves. Il y en a donc $\frac{ {{100 - 5 * b}} }{100} \times {{20 * a}} = {{a * (20 - b)}}$.'

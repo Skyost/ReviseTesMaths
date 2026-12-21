@@ -5,4 +5,4 @@ variables:
   b: 'randint(25, 96)'
 text: 'On note $C(x) = {{a}}x+350$ le coût de fabrication de $x$ objets en euros. Calculer le coût de fabrication de ${{b}}$ objets en euros.'
 answer: '{{a * b + 350}}'
-explanation: 'On calcule $C({{b}}) = {{a}} \times {{b}} + 350 = {{a * b}} + 350 = {{a * b + 350}}$ €.'
+explanation: 'On calcule $C({{b}}) = {{a}} \times {{b}} + 350 = {{a * b}} + 350 = \qty{ {{a * b + 350}} }{\euro}$.'

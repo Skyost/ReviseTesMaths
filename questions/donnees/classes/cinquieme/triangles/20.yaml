@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: On peut construire un triangle non aplati de côtés $4$ cm, $5$ cm et $8$ cm.
+text: On peut construire un triangle non aplati de côtés $\qty{4}{cm}$, $\qty{5}{cm}$ et $\qty{8}{cm}$.
 answer: true
-explanation: 'Le plus grand côté mesure $8$ cm. Or, $4 + 5 = 9 > 8$. L''inégalité triangulaire est vérifiée : l''affirmation est donc vraie.'
+explanation: 'Le plus grand côté mesure $\qty{8}{cm}$. Or, $4 + 5 = 9 > 8$. L''inégalité triangulaire est vérifiée : l''affirmation est donc vraie.'

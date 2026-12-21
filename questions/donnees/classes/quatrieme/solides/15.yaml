@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 6)
-text: Un cube a pour arête ${{a}}$ dm. Calculer sa contenance en litres.
+text: Un cube a pour arête $\qty{ {{a}} }{dm}$. Calculer sa contenance en litres.
 answer: '{{a*a*a}}'
-explanation: 'Le volume du cube vaut ${{a}}^3 = {{a*a*a}}$ dm³. Or, $1$ dm³ $= 1$ L : sa contenance vaut donc ${{a*a*a}}$ L.'
+explanation: 'Le volume du cube vaut ${{a}}^3 = \qty{ {{a*a*a}} }{dm^3}$. Or, $\qty{1}{dm^3} = \qty{1}{L}$ : sa contenance vaut donc $\qty{ {{a*a*a}} }{L}$.'

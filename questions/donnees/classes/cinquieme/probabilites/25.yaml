@@ -7,4 +7,4 @@ conditions:
   - 'k < n'
 text: 'Sur ${{n}}$ tirs, une joueuse marque ${{k}}$ fois. Donner la fréquence de réussite, en %.'
 answer: '{{100 * k / n}}'
-explanation: 'La fréquence de réussite est le quotient du nombre de tirs réussis par le nombre de tirs : $\frac{ {{k}} }{ {{n}} } = \frac{ {{100 * k / n}} }{100}$, soit ${{100 * k / n}}$ %.'
+explanation: 'La fréquence de réussite est le quotient du nombre de tirs réussis par le nombre de tirs : $\frac{ {{k}} }{ {{n}} } = \frac{ {{100 * k / n}} }{100}$, soit $\qty{ {{100 * k / n}} }{\percent}$.'

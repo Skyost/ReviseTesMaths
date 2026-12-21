@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Deux bus partent ensemble à $8$ h. Le premier passe ensuite toutes les $18$ min et le second toutes les $24$ min. À quelle heure passeront-ils de nouveau ensemble pour la première fois ?
+text: Deux bus partent ensemble à $\qty{8}{h}$. Le premier passe ensuite toutes les $\qty{18}{min}$ et le second toutes les $\qty{24}{min}$. À quelle heure passeront-ils de nouveau ensemble pour la première fois ?
 choices:
-  - $9$ h $12$
-  - $8$ h $42$
-  - $9$ h $24$
+  - $\qty{9}{h}\ 12$
+  - $\qty{8}{h}\ 42$
+  - $\qty{9}{h}\ 24$
 answers:
   - 1
-explanation: 'On cherche le plus petit multiple commun non nul à $18$ et $24$ : $72 = 18 \times 4 = 24 \times 3$. Les bus repasseront ensemble $72$ min $= 1$ h $12$ min plus tard, c''est-à-dire à $9$ h $12$.'
+explanation: 'On cherche le plus petit multiple commun non nul à $18$ et $24$ : $72 = 18 \times 4 = 24 \times 3$. Les bus repasseront ensemble $\qty{72}{min} = \qty{1}{h}\ \qty{12}{min}$ plus tard, c''est-à-dire à $\qty{9}{h}\ 12$.'

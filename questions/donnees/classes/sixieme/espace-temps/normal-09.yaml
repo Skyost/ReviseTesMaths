@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(9, 16) / 4'
   b: 'randint(11, 45)'
-text: 'Un artisan travaille ${{a}}$ h le matin et $3$ h ${{b}}$ min l''après-midi. Donner sa durée de travail en minutes.'
+text: 'Un artisan travaille $\qty{ {{a}} }{h}$ le matin et $\qty{3}{h}\ \qty{ {{b}} }{min}$ l''après-midi. Donner sa durée de travail en minutes.'
 answer: '{{60 * a + 180 + b}}'
-explanation: 'Le matin, il travaille ${{a}} \times 60 = {{60 * a}}$ min. L''après-midi, il travaille $3 \times 60 + {{b}} = {{180 + b}}$ min. Sa durée de travail vaut donc ${{60 * a}} + {{180 + b}} = {{60 * a + 180 + b}}$ min.'
+explanation: 'Le matin, il travaille ${{a}} \times 60 = \qty{ {{60 * a}} }{min}$. L''après-midi, il travaille $3 \times 60 + {{b}} = \qty{ {{180 + b}} }{min}$. Sa durée de travail vaut donc ${{60 * a}} + {{180 + b}} = \qty{ {{60 * a + 180 + b}} }{min}$.'

@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Quelles figures ont une aire de $36$ cm² ?
+text: Quelles figures ont une aire de $\qty{36}{cm^2}$ ?
 choices:
-  - Un carré de côté $6$ cm
-  - Un triangle de base $12$ cm et de hauteur correspondante $6$ cm
-  - Un disque de rayon $6$ cm
+  - Un carré de côté $\qty{6}{cm}$
+  - Un triangle de base $\qty{12}{cm}$ et de hauteur correspondante $\qty{6}{cm}$
+  - Un disque de rayon $\qty{6}{cm}$
 answers:
   - 1
   - 2
-explanation: 'Le carré a pour aire $6^2 = 36$ cm² et le triangle $\frac{12 \times 6}{2} = 36$ cm². En revanche, le disque a pour aire $\pi \times 6^2 = 36\pi$ cm².'
+explanation: 'Le carré a pour aire $6^2 = \qty{36}{cm^2}$ et le triangle $\frac{12 \times 6}{2} = \qty{36}{cm^2}$. En revanche, le disque a pour aire $\pi \times 6^2 = 36\pi\,\unit{cm^2}$.'

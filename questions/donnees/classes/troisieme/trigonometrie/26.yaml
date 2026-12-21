@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(3, 15)'
-text: 'Dans un triangle rectangle, l''hypoténuse mesure ${{2 * a}}$ cm. Quelle est la longueur en cm du côté opposé à un angle de $30^\circ$ ?'
+text: 'Dans un triangle rectangle, l''hypoténuse mesure $\qty{ {{2 * a}} }{cm}$. Quelle est la longueur en cm du côté opposé à un angle de $30^\circ$ ?'
 answer: '{{a}}'
-explanation: 'Le sinus vaut $\frac{\text{opposé}}{\text{hypoténuse}}$ : le côté opposé mesure donc ${{2 * a}} \times \sin(30^\circ) = {{2 * a}} \times 0{,}5 = {{a}}$ cm.'
+explanation: 'Le sinus vaut $\frac{\text{opposé}}{\text{hypoténuse}}$ : le côté opposé mesure donc ${{2 * a}} \times \sin(30^\circ) = {{2 * a}} \times 0{,}5 = \qty{ {{a}} }{cm}$.'

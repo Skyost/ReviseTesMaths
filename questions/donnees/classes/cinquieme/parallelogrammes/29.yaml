@@ -3,6 +3,6 @@ type: input
 variables:
   b: 'randint(4, 12)'
   h: 'randint(2, 9)'
-text: 'Un parallélogramme d''aire ${{b * h}}$ m² a pour base ${{b}}$ m. Donner la hauteur correspondante, en m.'
+text: 'Un parallélogramme d''aire $\qty{ {{b * h}} }{m^2}$ a pour base $\qty{ {{b}} }{m}$. Donner la hauteur correspondante, en m.'
 answer: '{{h}}'
-explanation: 'On a $\text{aire} = \text{base} \times \text{hauteur}$. La hauteur vaut donc ${{b * h}} \div {{b}} = {{h}}$ m.'
+explanation: 'On a $\text{aire} = \text{base} \times \text{hauteur}$. La hauteur vaut donc ${{b * h}} \div {{b}} = \qty{ {{h}} }{m}$.'

@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Il est $16$ h $50$. Quelle heure sera-t-il dans $25$ minutes ?
+text: Il est $\qty{16}{h}\ 50$. Quelle heure sera-t-il dans $25$ minutes ?
 choices:
-  - $17$ h $15$
-  - $17$ h $25$
-  - $17$ h $05$
+  - $\qty{17}{h}\ 15$
+  - $\qty{17}{h}\ 25$
+  - $\qty{17}{h}\ 05$
 answers:
   - 1
-explanation: 'Dans $10$ minutes, il sera $17$ h. Il restera alors $25 - 10 = 15$ min à ajouter : il sera donc $17$ h $15$.'
+explanation: 'Dans $10$ minutes, il sera $\qty{17}{h}$. Il restera alors $25 - 10 = \qty{15}{min}$ à ajouter : il sera donc $\qty{17}{h}\ 15$.'

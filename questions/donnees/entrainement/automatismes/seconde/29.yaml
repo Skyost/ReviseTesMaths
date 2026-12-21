@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   k: 'randint(1, 8)'
-text: 'Convertir ${{5 * k}}$ m/s en km/h.'
+text: 'Convertir $\qty{ {{5 * k}} }{m/s}$ en km/h.'
 answer: '{{18 * k}}'
-explanation: 'En une heure, soit $3\,600$ s, on parcourt ${{5 * k}} \times 3\,600 = {{18000 * k}}$ m, c''est-à-dire ${{18 * k}}$ km. La vitesse est donc de ${{18 * k}}$ km/h. On peut aussi multiplier directement par $3{,}6$.'
+explanation: 'En une heure, soit $\qty{3\,600}{s}$, on parcourt ${{5 * k}} \times 3\,600 = \qty{ {{18000 * k}} }{m}$, c''est-à-dire $\qty{ {{18 * k}} }{km}$. La vitesse est donc de $\qty{ {{18 * k}} }{km/h}$. On peut aussi multiplier directement par $3{,}6$.'

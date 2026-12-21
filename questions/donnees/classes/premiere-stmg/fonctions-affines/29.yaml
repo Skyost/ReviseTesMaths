@@ -3,6 +3,6 @@ type: input
 variables:
   a: randint(12, 45)
   b: a*randint(10, 30)
-text: Une recette est donnée par $R(x) = {{a}}x$. Pour quelle quantité $x$ la recette vaut-elle ${{b}}$ € ?
+text: Une recette est donnée par $R(x) = {{a}}x$. Pour quelle quantité $x$ la recette vaut-elle $\qty{ {{b}} }{\euro}$ ?
 answer: '{{b/a}}'
 explanation: 'On résout ${{a}}x = {{b}}$ : $x = \frac{ {{b}} }{ {{a}} } = {{b/a}}$.'

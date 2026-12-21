@@ -4,4 +4,4 @@ variables:
   p: 'randint(20, 30)'
 text: 'On lance $50$ fois une pièce. On obtient ${{p}}$ fois pile. Donner la fréquence de l''issue « face », en %.'
 answer: '{{2 * (50 - p)}}'
-explanation: 'On a obtenu $50 - {{p}} = {{50 - p}}$ fois face. La fréquence vaut donc $\frac{ {{50 - p}} }{50} = \frac{ {{2 * (50 - p)}} }{100}$, soit ${{2 * (50 - p)}}$ %.'
+explanation: 'On a obtenu $50 - {{p}} = {{50 - p}}$ fois face. La fréquence vaut donc $\frac{ {{50 - p}} }{50} = \frac{ {{2 * (50 - p)}} }{100}$, soit $\qty{ {{2 * (50 - p)}} }{\percent}$.'

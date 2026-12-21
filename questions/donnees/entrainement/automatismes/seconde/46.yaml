@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   r: 'randint(2, 6)'
   h: 'randint(1, 6)'
-text: 'Un cône a un rayon de ${{r}}$ cm et une hauteur de ${{3 * h}}$ cm. Son volume, en cm³, s''écrit $k\pi$. Quelle est la valeur de $k$ ?'
+text: 'Un cône a un rayon de $\qty{ {{r}} }{cm}$ et une hauteur de $\qty{ {{3 * h}} }{cm}$. Son volume, en cm³, s''écrit $k\pi$. Quelle est la valeur de $k$ ?'
 answer: '{{r * r * h}}'
 explanation: 'Le volume d''un cône est $\frac{1}{3}\pi r^2h = \frac{1}{3} \times \pi \times {{r}}^2 \times {{3 * h}} = {{r * r * h}}\pi$. Donc $k = {{r * r * h}}$.'

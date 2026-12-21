@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(7, 18)'
   b: 'randint(2, 5)'
-text: 'Un carré et un rectangle ont le même périmètre. Le rectangle mesure ${{a + b}}$ cm sur ${{a - b}}$ cm. Combien mesure un côté du carré, en cm ?'
+text: 'Un carré et un rectangle ont le même périmètre. Le rectangle mesure $\qty{ {{a + b}} }{cm}$ sur $\qty{ {{a - b}} }{cm}$. Combien mesure un côté du carré, en cm ?'
 answer: '{{a}}'
-explanation: 'Le périmètre du rectangle vaut $2 \times ({{a + b}} + {{a - b}}) = {{4 * a}}$ cm. Le carré a le même périmètre : un côté mesure donc ${{4 * a}} \div 4 = {{a}}$ cm.'
+explanation: 'Le périmètre du rectangle vaut $2 \times ({{a + b}} + {{a - b}}) = \qty{ {{4 * a}} }{cm}$. Le carré a le même périmètre : un côté mesure donc ${{4 * a}} \div 4 = \qty{ {{a}} }{cm}$.'

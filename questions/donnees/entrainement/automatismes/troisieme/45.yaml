@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   t: 'choice([[3, 4, 5], [4, 3, 5], [6, 8, 10], [5, 12, 13]])'
   k: 'choice([1, 2])'
-text: 'Dans un triangle rectangle, l''hypoténuse mesure ${{k * t[2]}}$ cm et un autre côté ${{k * t[0]}}$ cm. Quelle est la longueur du troisième côté, en cm ?'
+text: 'Dans un triangle rectangle, l''hypoténuse mesure $\qty{ {{k * t[2]}} }{cm}$ et un autre côté $\qty{ {{k * t[0]}} }{cm}$. Quelle est la longueur du troisième côté, en cm ?'
 answer: '{{k * t[1]}}'
-explanation: 'D''après le théorème de Pythagore, le carré du troisième côté vaut ${{k * t[2]}}^2 - {{k * t[0]}}^2 = {{(k * t[2])^2}} - {{(k * t[0])^2}} = {{(k * t[1])^2}}$. Or, ${{k * t[1]}}^2 = {{(k * t[1])^2}}$. Le côté mesure donc ${{k * t[1]}}$ cm.'
+explanation: 'D''après le théorème de Pythagore, le carré du troisième côté vaut ${{k * t[2]}}^2 - {{k * t[0]}}^2 = {{(k * t[2])^2}} - {{(k * t[0])^2}} = {{(k * t[1])^2}}$. Or, ${{k * t[1]}}^2 = {{(k * t[1])^2}}$. Le côté mesure donc $\qty{ {{k * t[1]}} }{cm}$.'

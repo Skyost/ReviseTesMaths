@@ -9,4 +9,4 @@ conditions:
   - 'abs(p) > 1'
 text: 'Une population passe de ${{n}}$ à ${{n * (100 + p) / 100}}$ habitants. Quel est le taux d''évolution, en pourcentage ?'
 answer: '{{p}}'
-explanation: 'Le taux vaut $\frac{ {{n * (100 + p) / 100}} - {{n}} }{ {{n}} } = {{p / 100}}$, soit ${{p}}$ %.'
+explanation: 'Le taux vaut $\frac{ {{n * (100 + p) / 100}} - {{n}} }{ {{n}} } = {{p / 100}}$, soit $\qty{ {{p}} }{\percent}$.'

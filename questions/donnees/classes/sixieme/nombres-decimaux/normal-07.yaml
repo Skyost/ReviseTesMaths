@@ -5,4 +5,4 @@ variables:
   b: 'randint(2, 9)'
 text: 'Un carré est partagé en $100$ petits carrés identiques. On colorie ${{a}}$ rangées de $10$ carrés, puis ${{b}}$ autres carrés. Quelle proportion du grand carré est coloriée ? Donner le résultat en %.'
 answer: '{{10 * a + b}}'
-explanation: 'On a colorié ${{a}} \times 10 + {{b}} = {{10 * a + b}}$ petits carrés sur $100$. La proportion coloriée vaut donc $\frac{ {{10 * a + b}} }{100}$, soit ${{10 * a + b}}$ %.'
+explanation: 'On a colorié ${{a}} \times 10 + {{b}} = {{10 * a + b}}$ petits carrés sur $100$. La proportion coloriée vaut donc $\frac{ {{10 * a + b}} }{100}$, soit $\qty{ {{10 * a + b}} }{\percent}$.'

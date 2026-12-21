@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(4, 24)'
-text: 'On partage ${{7 * a}}$ € entre deux personnes dans le ratio $3:4$. Quelle somme, en euros, reçoit la personne qui a la plus grande part ?'
+text: 'On partage $\qty{ {{7 * a}} }{\euro}$ entre deux personnes dans le ratio $3:4$. Quelle somme, en euros, reçoit la personne qui a la plus grande part ?'
 answer: '{{4 * a}}'
-explanation: 'On partage ${{7 * a}}$ € en $3 + 4 = 7$ parts égales, de ${{7 * a}} \div 7 = {{a}}$ € chacune. La plus grande part vaut donc $4 \times {{a}} = {{4 * a}}$ €.'
+explanation: 'On partage $\qty{ {{7 * a}} }{\euro}$ en $3 + 4 = 7$ parts égales, de ${{7 * a}} \div 7 = \qty{ {{a}} }{\euro}$ chacune. La plus grande part vaut donc $4 \times {{a}} = \qty{ {{4 * a}} }{\euro}$.'

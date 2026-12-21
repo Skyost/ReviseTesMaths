@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Le symétrique d'un cercle de rayon $3$ cm est un cercle de …
+text: Le symétrique d'un cercle de rayon $\qty{3}{cm}$ est un cercle de …
 fillBlank: true
 choices:
-  - rayon $3$ cm
-  - diamètre $3$ cm
-  - rayon $6$ cm
+  - rayon $\qty{3}{cm}$
+  - diamètre $\qty{3}{cm}$
+  - rayon $\qty{6}{cm}$
 answers:
   - 1
-explanation: 'La symétrie conserve les longueurs, donc la distance entre le centre et chaque point du cercle. Le symétrique est donc un cercle de rayon $3$ cm.'
+explanation: 'La symétrie conserve les longueurs, donc la distance entre le centre et chaque point du cercle. Le symétrique est donc un cercle de rayon $\qty{3}{cm}$.'

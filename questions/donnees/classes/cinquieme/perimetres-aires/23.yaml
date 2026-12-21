@@ -5,6 +5,6 @@ variables:
   n: 'randint(11, 49)'
 conditions:
   - 'n % 10 != 0'
-text: 'Un rectangle a pour longueur ${{l}}$ m et pour aire ${{l * n / 10}}$ m². Calculer sa largeur, en m.'
+text: 'Un rectangle a pour longueur $\qty{ {{l}} }{m}$ et pour aire $\qty{ {{l * n / 10}} }{m^2}$. Calculer sa largeur, en m.'
 answer: '{{n / 10}}'
-explanation: 'On a $\text{aire} = \text{longueur} \times \text{largeur}$. La largeur vaut donc ${{l * n / 10}} \div {{l}} = {{n / 10}}$ m.'
+explanation: 'On a $\text{aire} = \text{longueur} \times \text{largeur}$. La largeur vaut donc ${{l * n / 10}} \div {{l}} = \qty{ {{n / 10}} }{m}$.'

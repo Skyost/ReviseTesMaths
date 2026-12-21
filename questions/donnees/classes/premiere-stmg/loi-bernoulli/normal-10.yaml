@@ -14,4 +14,4 @@ text: |-
 
   Quel pourcentage des fréquences est en dehors de $[0{,}4;0{,}6]$ ?
 answer: '{{(a + b) / 2}}'
-explanation: 'Il y a ${{a}} + {{b}} = {{a + b}}$ fréquences en dehors de l''intervalle, soit $\frac{ {{a + b}} }{200} = {{(a + b) / 2}}$ %.'
+explanation: 'Il y a ${{a}} + {{b}} = {{a + b}}$ fréquences en dehors de l''intervalle, soit $\frac{ {{a + b}} }{200} = \qty{ {{(a + b) / 2}} }{\percent}$.'

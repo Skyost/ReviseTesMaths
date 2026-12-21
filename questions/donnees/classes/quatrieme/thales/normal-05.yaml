@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Dans le triangle $EFG$, $I\in[EF]$ et $J\in[EG]$. On a $EI = 3{,}6$ cm, $EF = 6$ cm, $EJ = 4{,}5$ cm et $EG = 7{,}5$ cm. Les droites $(IJ)$ et $(FG)$ sont-elles parallèles ?
+text: Dans le triangle $EFG$, $I\in[EF]$ et $J\in[EG]$. On a $EI = \qty{3{,}6}{cm}$, $EF = \qty{6}{cm}$, $EJ = \qty{4{,}5}{cm}$ et $EG = \qty{7{,}5}{cm}$. Les droites $(IJ)$ et $(FG)$ sont-elles parallèles ?
 choices:
   - Oui
   - Non

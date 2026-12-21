@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 10) + 0.5'
   b: 'randint(2, 9)'
-text: 'On assemble sans les superposer deux figures d''aires ${{a}}$ m² et ${{b}}$ m². Donner l''aire obtenue en m².'
+text: 'On assemble sans les superposer deux figures d''aires $\qty{ {{a}} }{m^2}$ et $\qty{ {{b}} }{m^2}$. Donner l''aire obtenue en m².'
 answer: '{{a + b}}'
-explanation: 'Les deux figures ne se superposent pas : l''aire de la figure obtenue est donc la somme de leurs aires, ${{a}} + {{b}} = {{a + b}}$ m².'
+explanation: 'Les deux figures ne se superposent pas : l''aire de la figure obtenue est donc la somme de leurs aires, ${{a}} + {{b}} = \qty{ {{a + b}} }{m^2}$.'

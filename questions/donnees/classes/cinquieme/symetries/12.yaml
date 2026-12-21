@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   n: 'randint(5, 25)'
-text: '$P$ et $P''$ sont symétriques par rapport à $O$. On a $PP'' = {{n}}$ cm. Donner $OP$, en cm.'
+text: '$P$ et $P''$ sont symétriques par rapport à $O$. On a $PP'' = \qty{ {{n}} }{cm}$. Donner $OP$, en cm.'
 answer: '{{n / 2}}'
-explanation: 'Le point $O$ est le milieu de $[PP'']$. Donc $OP = {{n}} \div 2 = {{n / 2}}$ cm.'
+explanation: 'Le point $O$ est le milieu de $[PP'']$. Donc $OP = {{n}} \div 2 = \qty{ {{n / 2}} }{cm}$.'

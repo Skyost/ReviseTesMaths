@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Un coureur met $1$ min $48$ s pour faire un tour de piste. Il effectue cinq tours à la même allure. Donner la durée totale en minutes.
+text: Un coureur met $\qty{1}{min}\ \qty{48}{s}$ pour faire un tour de piste. Il effectue cinq tours à la même allure. Donner la durée totale en minutes.
 answer: '9'
-explanation: 'Un tour dure $60 + 48 = 108$ s. Cinq tours durent donc $5 \times 108 = 540$ s. Or, $540 \div 60 = 9$ : la durée totale est de $9$ min.'
+explanation: 'Un tour dure $60 + 48 = \qty{108}{s}$. Cinq tours durent donc $5 \times 108 = \qty{540}{s}$. Or, $540 \div 60 = 9$ : la durée totale est de $\qty{9}{min}$.'

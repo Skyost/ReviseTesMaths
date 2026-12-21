@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Quelle est l'aire, en cm², d'un carré de côté $1$ cm ?
+text: Quelle est l'aire, en cm², d'un carré de côté $\qty{1}{cm}$ ?
 answer: '1'
-explanation: 'Par définition, $1$ cm² est l''aire d''un carré de $1$ cm de côté. L''aire vaut donc $1$ cm².'
+explanation: 'Par définition, $\qty{1}{cm^2}$ est l''aire d''un carré de $\qty{1}{cm}$ de côté. L''aire vaut donc $\qty{1}{cm^2}$.'

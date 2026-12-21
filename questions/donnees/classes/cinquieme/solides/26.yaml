@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Convertir $1$ dm³ en cm³.
+text: Convertir $\qty{1}{dm^3}$ en cm³.
 answer: '1000'
-explanation: 'Un cube de $1$ dm d''arête mesure $10$ cm dans chacune des trois directions. Son volume vaut donc $10 \times 10 \times 10 = 1\,000$ cm³. Ainsi, $1$ dm³ $= 1\,000$ cm³.'
+explanation: 'Un cube de $\qty{1}{dm}$ d''arête mesure $\qty{10}{cm}$ dans chacune des trois directions. Son volume vaut donc $10 \times 10 \times 10 = \qty{1\,000}{cm^3}$. Ainsi, $\qty{1}{dm^3} = \qty{1\,000}{cm^3}$.'

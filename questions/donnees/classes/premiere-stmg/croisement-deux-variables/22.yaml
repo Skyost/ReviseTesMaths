@@ -4,4 +4,4 @@ variables:
   a: 'randint(3, 16)'
 text: 'Parmi $60$ élèves de STMG, ${{3 * a}}$ font du théâtre. Donner la fréquence du théâtre parmi ces élèves en %.'
 answer: '{{5 * a}}'
-explanation: 'La population de référence est celle des $60$ élèves de STMG : $\frac{ {{3 * a}} }{60} = {{a / 20}}$, soit ${{5 * a}}$ %.'
+explanation: 'La population de référence est celle des $60$ élèves de STMG : $\frac{ {{3 * a}} }{60} = {{a / 20}}$, soit $\qty{ {{5 * a}} }{\percent}$.'

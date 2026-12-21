@@ -5,6 +5,6 @@ variables:
   b: 'randint(2, 10)'
 conditions:
   - '(a * b) % 2 == 0'
-text: 'Un triangle rectangle a pour côtés de l''angle droit ${{a}}$ cm et ${{b}}$ cm. Calculer son aire, en cm².'
+text: 'Un triangle rectangle a pour côtés de l''angle droit $\qty{ {{a}} }{cm}$ et $\qty{ {{b}} }{cm}$. Calculer son aire, en cm².'
 answer: '{{a * b / 2}}'
-explanation: 'Les côtés de l''angle droit sont perpendiculaires : l''un est la hauteur relative à l''autre. L''aire vaut donc $\frac{ {{a}} \times {{b}} }{2} = \frac{ {{a * b}} }{2} = {{a * b / 2}}$ cm².'
+explanation: 'Les côtés de l''angle droit sont perpendiculaires : l''un est la hauteur relative à l''autre. L''aire vaut donc $\frac{ {{a}} \times {{b}} }{2} = \frac{ {{a * b}} }{2} = \qty{ {{a * b / 2}} }{cm^2}$.'

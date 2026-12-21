@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer les différentes écritures d'une même probabilité.
 associations:
-  $\frac{1}{2}$: $50$ %
-  $\frac{1}{4}$: $25$ %
-  $\frac{1}{10}$: $10$ %
-explanation: 'On écrit chaque fraction avec le dénominateur $100$ : $\frac{1}{2} = \frac{50}{100} = 50$ %, $\frac{1}{4} = \frac{25}{100} = 25$ % et $\frac{1}{10} = \frac{10}{100} = 10$ %.'
+  $\frac{1}{2}$: $\qty{50}{\percent}$
+  $\frac{1}{4}$: $\qty{25}{\percent}$
+  $\frac{1}{10}$: $\qty{10}{\percent}$
+explanation: 'On écrit chaque fraction avec le dénominateur $100$ : $\frac{1}{2} = \frac{50}{100} = \qty{50}{\percent}$, $\frac{1}{4} = \frac{25}{100} = \qty{25}{\percent}$ et $\frac{1}{10} = \frac{10}{100} = \qty{10}{\percent}$.'

@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(4, 9)'
-text: 'Une recette pour $4$ personnes nécessite ${{50 * a}}$ g de farine. Quelle masse de farine faut-il pour $8$ personnes, en g ?'
+text: 'Une recette pour $4$ personnes nécessite $\qty{ {{50 * a}} }{g}$ de farine. Quelle masse de farine faut-il pour $8$ personnes, en g ?'
 answer: '{{100 * a}}'
-explanation: 'On passe de $4$ à $8$ personnes en multipliant par $2$. Il faut donc $2 \times {{50 * a}} = {{100 * a}}$ g de farine.'
+explanation: 'On passe de $4$ à $8$ personnes en multipliant par $2$. Il faut donc $2 \times {{50 * a}} = \qty{ {{100 * a}} }{g}$ de farine.'

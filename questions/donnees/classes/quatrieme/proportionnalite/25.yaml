@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque pourcentage à une fraction.
 associations:
-  $12{,}5\%$: $\frac{1}{8}$
-  $40\%$: $\frac{2}{5}$
-  $75\%$: $\frac{3}{4}$
-explanation: 'On a $12{,}5$ % $= 0{,}125 = \frac{1}{8}$, $40$ % $= \frac{40}{100} = \frac{2}{5}$ et $75$ % $= \frac{75}{100} = \frac{3}{4}$.'
+  $\qty{12{,}5}{\percent}$: $\frac{1}{8}$
+  $\qty{40}{\percent}$: $\frac{2}{5}$
+  $\qty{75}{\percent}$: $\frac{3}{4}$
+explanation: 'On a $\qty{12{,}5}{\percent} = 0{,}125 = \frac{1}{8}$, $\qty{40}{\percent} = \frac{40}{100} = \frac{2}{5}$ et $\qty{75}{\percent} = \frac{75}{100} = \frac{3}{4}$.'

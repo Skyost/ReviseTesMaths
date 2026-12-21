@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Un commerçant vend $1{,}2$ kg de pommes $3{,}30$ € et $2$ kg de ces mêmes pommes $5{,}50$ €. Ces prix sont-ils proportionnels aux masses achetées ?
+text: Un commerçant vend $\qty{1{,}2}{kg}$ de pommes $\qty{3{,}30}{\euro}$ et $\qty{2}{kg}$ de ces mêmes pommes $\qty{5{,}50}{\euro}$. Ces prix sont-ils proportionnels aux masses achetées ?
 choices:
   - Oui
   - Non

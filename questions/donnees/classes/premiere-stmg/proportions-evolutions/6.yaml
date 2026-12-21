@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(10, 45)
-text: Calculer ${{a}}$ % de $400$.
+text: Calculer $\qty{ {{a}} }{\percent}$ de $400$.
 answer: '{{4*a}}'
 explanation: 'On a $\frac{ {{a}} }{100} \times 400 = {{a}} \times 4 = {{4*a}}$.'

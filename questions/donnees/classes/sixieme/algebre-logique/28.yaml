@@ -8,4 +8,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: 'On remplace le nombre manquant par $6$ dans chaque égalité : $6 + 4 = 10$ et $3 \times 6 = 18$ sont vraies, mais $6 - 2 = 4$ et non $5$. Seules les deux premières égalités conviennent donc.'
+explanation: 'On remplace le nombre manquant par $6$ dans chaque égalité : $6 + 4 = 10$ et $3 \times 6 = 18$ sont vraies, mais $6 - 2 = 4$ et non $5$. Seules les égalités $\dots + 4 = 10$ et $3 \times \dots = 18$ conviennent donc.'

@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   m: 'randint(2, 9)'
   p: 'choice([5, 10, 15, 20, 25, 30, 50])'
-text: 'Un prix passe de ${{20 * m}}$ € à ${{20 * m * (100 + p) / 100}}$ €. Quel est le taux d''évolution, en pourcentage ?'
+text: 'Un prix passe de $\qty{ {{20 * m}} }{\euro}$ à $\qty{ {{20 * m * (100 + p) / 100}} }{\euro}$. Quel est le taux d''évolution, en pourcentage ?'
 answer: '{{p}}'
-explanation: 'Le taux d''évolution vaut $\frac{\text{valeur finale} - \text{valeur initiale}}{\text{valeur initiale}} = \frac{ {{20 * m * p / 100}} }{ {{20 * m}} } = {{p / 100}}$, soit ${{p}}$ %.'
+explanation: 'Le taux d''évolution vaut $\frac{\text{valeur finale} - \text{valeur initiale}}{\text{valeur initiale}} = \frac{ {{20 * m * p / 100}} }{ {{20 * m}} } = {{p / 100}}$, soit $\qty{ {{p}} }{\percent}$.'

@@ -13,4 +13,4 @@ variables:
   b: '(negatives && randint(0, 3) == 0 ? -1 : 1) * randint(lo, hi)'
 text: '${{paren(a)}} + {{paren(b)}}$'
 answer: '{{a + b}}'
-explanation: 'Vérifie par la soustraction. ${{a + b}} - {{paren(b)}} = {{a}}$.'
+explanation: 'On vérifie avec une soustraction : ${{a + b}} - {{paren(b)}} = {{a}}$.'

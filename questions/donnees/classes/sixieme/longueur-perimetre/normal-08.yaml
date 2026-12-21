@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(10, 20)'
   b: 'randint(21, 88)'
-text: 'Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AC = {{a}}$ cm et $AB = {{b}}$ mm. Calculer $BC$ en cm.'
+text: 'Les points $A$, $B$ et $C$ sont alignés dans cet ordre. On a $AC = \qty{ {{a}} }{cm}$ et $AB = \qty{ {{b}} }{mm}$. Calculer $BC$ en cm.'
 answer: '{{a - b / 10}}'
-explanation: 'On convertit : $AB = {{b}}$ mm $= {{b / 10}}$ cm. Comme $B$ appartient à $[AC]$, on a $BC = AC - AB = {{a}} - {{b / 10}} = {{a - b / 10}}$ cm.'
+explanation: 'On convertit : $AB = \qty{ {{b}} }{mm} = \qty{ {{b / 10}} }{cm}$. Comme $B$ appartient à $[AC]$, on a $BC = AC - AB = {{a}} - {{b / 10}} = \qty{ {{a - b / 10}} }{cm}$.'

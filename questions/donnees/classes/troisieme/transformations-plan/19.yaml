@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 9)
-text: L'homothétie de centre $O$ et de rapport $3$ transforme $A$ en $A'$. Si $OA={{a}}$ cm, donner $OA'$ en cm.
+text: L'homothétie de centre $O$ et de rapport $3$ transforme $A$ en $A'$. Si $OA=\qty{ {{a}} }{cm}$, donner $OA'$ en cm.
 answer: '{{3*a}}'
-explanation: 'Le rapport vaut $3$ : $OA'' = 3 \times OA = 3 \times {{a}} = {{3*a}}$ cm.'
+explanation: 'Le rapport vaut $3$ : $OA'' = 3 \times OA = 3 \times {{a}} = \qty{ {{3*a}} }{cm}$.'

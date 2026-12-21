@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Dans un diagramme circulaire, quelle est la mesure de l'angle correspondant à une fréquence de $50$ %, en degrés ?
+text: Dans un diagramme circulaire, quelle est la mesure de l'angle correspondant à une fréquence de $\qty{50}{\percent}$, en degrés ?
 answer: '180'
-explanation: 'Le disque entier correspond à $360^\circ$. Une fréquence de $50$ % correspond à la moitié du disque : $360^\circ \div 2 = 180^\circ$.'
+explanation: 'Le disque entier correspond à $360^\circ$. Une fréquence de $\qty{50}{\percent}$ correspond à la moitié du disque : $360^\circ \div 2 = 180^\circ$.'

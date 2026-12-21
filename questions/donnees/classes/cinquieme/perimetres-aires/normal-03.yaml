@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Une figure est formée d'un rectangle de $10$ cm sur $6$ cm et d'un demi-disque extérieur dont le diamètre est un côté de $6$ cm. Donner le périmètre exact de la figure en cm.
+text: Une figure est formée d'un rectangle de $\qty{10}{cm}$ sur $\qty{6}{cm}$ et d'un demi-disque extérieur dont le diamètre est un côté de $\qty{6}{cm}$. Donner le périmètre exact de la figure en cm.
 figure:
   file: rectangle-demi-disque.svg
   description: 'La figure est formée d''un rectangle de 10 cm sur 6 cm. Sur le côté droit, de 6 cm, est accolé un demi-disque extérieur dont ce côté est le diamètre. Ce côté, en pointillés, ne fait pas partie du contour.'
@@ -10,4 +10,4 @@ choices:
   - $26+6\pi$
 answers:
   - 1
-explanation: 'Le côté de $6$ cm qui sert de diamètre est à l''intérieur de la figure : il ne compte pas. Le contour est formé de $10 + 6 + 10 = 26$ cm de côtés et d''un demi-cercle de longueur $\frac{\pi \times 6}{2} = 3\pi$ cm. Le périmètre vaut donc $26 + 3\pi$ cm.'
+explanation: 'Le côté de $\qty{6}{cm}$ qui sert de diamètre est à l''intérieur de la figure : il ne compte pas. Le contour est formé de $10 + 6 + 10 = \qty{26}{cm}$ de côtés et d''un demi-cercle de longueur $\frac{\pi \times 6}{2} = 3\pi\,\unit{cm}$. Le périmètre vaut donc $26 + 3\pi\,\unit{cm}$.'

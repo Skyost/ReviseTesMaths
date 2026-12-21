@@ -7,4 +7,4 @@ conditions:
   - '(q - p) % 2 == 0'
 text: 'Soit $f : x \mapsto (x + {{p}})(x - {{q}})$. Déterminer les coordonnées du sommet $S$ de la parabole représentant $f$.'
 fields: '$S([[{{(q - p) / 2}}]];[[{{0 - ((q + p) / 2) * ((q + p) / 2)}}]])$'
-explanation: 'Les racines sont $-{{p}}$ et ${{q}}$ : l''abscisse du sommet vaut $\frac{-{{p}} + {{q}}}{2} = {{(q - p) / 2}}$. Son ordonnée vaut $f({{(q - p) / 2}}) = {{(q + p) / 2}} \times ({{0 - (q + p) / 2}}) = {{0 - ((q + p) / 2) * ((q + p) / 2)}}$.'
+explanation: 'Les racines sont $-{{p}}$ et ${{q}}$ : l''abscisse du sommet vaut $\frac{-{{p}} + {{q}}}{2} = {{(q - p) / 2}}$. Son ordonnée vaut $f({{(q - p) / 2}}) = {{(q + p) / 2}} \times {{paren(0 - (q + p) / 2)}} = {{0 - ((q + p) / 2) * ((q + p) / 2)}}$.'

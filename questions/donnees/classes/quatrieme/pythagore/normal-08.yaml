@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(1, 5)'
-text: 'Un losange a pour diagonales ${{10 * a}}$ cm et ${{24 * a}}$ cm. Calculer son périmètre en cm.'
+text: 'Un losange a pour diagonales $\qty{ {{10 * a}} }{cm}$ et $\qty{ {{24 * a}} }{cm}$. Calculer son périmètre en cm.'
 answer: '{{52 * a}}'
-explanation: 'Les diagonales d''un losange se coupent perpendiculairement en leur milieu. Un côté est donc l''hypoténuse d''un triangle rectangle de côtés ${{5 * a}}$ cm et ${{12 * a}}$ cm : il mesure $\sqrt{ {{5 * a}}^2 + {{12 * a}}^2} = \sqrt{ {{169 * a * a}} } = {{13 * a}}$ cm. Le périmètre vaut donc $4 \times {{13 * a}} = {{52 * a}}$ cm.'
+explanation: 'Les diagonales d''un losange se coupent perpendiculairement en leur milieu. Un côté est donc l''hypoténuse d''un triangle rectangle de côtés $\qty{ {{5 * a}} }{cm}$ et $\qty{ {{12 * a}} }{cm}$ : il mesure $\sqrt{ {{5 * a}}^2 + {{12 * a}}^2} = \sqrt{ {{169 * a * a}} } = \qty{ {{13 * a}} }{cm}$. Le périmètre vaut donc $4 \times {{13 * a}} = \qty{ {{52 * a}} }{cm}$.'

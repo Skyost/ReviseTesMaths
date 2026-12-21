@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(1, 4)'
-text: 'Une homothétie de rapport positif transforme une figure d''aire $75$ cm² en une figure d''aire ${{3 * a * a}}$ cm². Déterminer son rapport.'
+text: 'Une homothétie de rapport positif transforme une figure d''aire $\qty{75}{cm^2}$ en une figure d''aire $\qty{ {{3 * a * a}} }{cm^2}$. Déterminer son rapport.'
 answer: '{{a / 5}}'
 explanation: 'Le carré du rapport vaut $\frac{ {{3 * a * a}} }{75} = {{a * a / 25}}$. Le rapport étant positif, il vaut $\sqrt{ {{a * a / 25}} } = {{a / 5}}$.'

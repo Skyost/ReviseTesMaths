@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(3, 18)'
-text: 'Un cercle de périmètre ${{2 * a}}\pi$ cm a pour rayon combien de cm ?'
+text: 'Un cercle de périmètre ${{2 * a}}\pi\,\unit{cm}$ a pour rayon combien de cm ?'
 answer: '{{a}}'
-explanation: 'Le périmètre vaut $\pi \times d$. Comme il vaut ${{2 * a}}\pi$ cm, le diamètre vaut ${{2 * a}}$ cm. Le rayon vaut donc ${{2 * a}} \div 2 = {{a}}$ cm.'
+explanation: 'Le périmètre vaut $\pi \times d$. Comme il vaut ${{2 * a}}\pi\,\unit{cm}$, le diamètre vaut $\qty{ {{2 * a}} }{cm}$. Le rayon vaut donc ${{2 * a}} \div 2 = \qty{ {{a}} }{cm}$.'

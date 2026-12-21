@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Une hausse de $25$ % est compensée par une baisse de combien de pour cent ?
+text: Une hausse de $\qty{25}{\percent}$ est compensée par une baisse de combien de pour cent ?
 answer: '20'
-explanation: 'Le coefficient réciproque vaut $\frac{1}{1{,}25} = 0{,}8 = 1 - 0{,}2$ : c''est une baisse de $20$ %.'
+explanation: 'Le coefficient réciproque vaut $\frac{1}{1{,}25} = 0{,}8 = 1 - 0{,}2$ : c''est une baisse de $\qty{20}{\percent}$.'

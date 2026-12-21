@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 9)'
-text: 'Une veste coûte ${{17 * a}}$ € après une réduction de $15$ %. Quel était son prix en euros avant la réduction ?'
+text: 'Une veste coûte $\qty{ {{17 * a}} }{\euro}$ après une réduction de $\qty{15}{\percent}$. Quel était son prix en euros avant la réduction ?'
 answer: '{{20 * a}}'
-explanation: 'Une réduction de $15$ % correspond à la fonction $x \mapsto 0{,}85x$. On résout $0{,}85x = {{17 * a}}$ : $x = {{17 * a}} \div 0{,}85 = {{20 * a}}$. La veste coûtait donc ${{20 * a}}$ €.'
+explanation: 'Une réduction de $\qty{15}{\percent}$ correspond à la fonction $x \mapsto 0{,}85x$. On résout $0{,}85x = {{17 * a}}$ : $x = {{17 * a}} \div 0{,}85 = {{20 * a}}$. La veste coûtait donc $\qty{ {{20 * a}} }{\euro}$.'

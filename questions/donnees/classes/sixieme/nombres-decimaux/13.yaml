@@ -5,7 +5,7 @@ fillBlank: true
 choices:
   - $\frac{3}{100}$
   - $\frac{3}{10}$
-  - $\frac{3}{1000}$
+  - $\frac{3}{1\,000}$
 answers:
   - 1
 explanation: 'On lit $4$ unités, $0$ dixième et $3$ centièmes. Donc $4{,}03 = 4 + \frac{3}{100}$.'

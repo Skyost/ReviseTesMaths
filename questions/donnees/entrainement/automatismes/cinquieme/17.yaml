@@ -6,4 +6,4 @@ variables:
   a: 'randint(1, b - 1)'
 text: 'Exprimer la probabilité $\frac{ {{a}} }{ {{b}} }$ en pourcentage.'
 answer: '{{100 * a / b}}'
-explanation: 'On écrit la fraction avec le dénominateur $100$ : $\frac{ {{a}} }{ {{b}} } = \frac{ {{100 * a / b}} }{100} = {{100 * a / b}}$ %.'
+explanation: 'On écrit la fraction avec le dénominateur $100$ : $\frac{ {{a}} }{ {{b}} } = \frac{ {{100 * a / b}} }{100} = \qty{ {{100 * a / b}} }{\percent}$.'

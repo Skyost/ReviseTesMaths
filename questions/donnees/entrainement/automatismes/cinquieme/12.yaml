@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(5, 95)'
-text: 'Compléter : ${{n / 100}} = \dots$ %.'
+text: 'Compléter : ${{n / 100}} = \dots\,\unit{\percent}$.'
 answer: '{{n}}'
-explanation: 'Un pourcentage est une fraction de dénominateur $100$ : ${{n / 100}} = \frac{ {{n}} }{100} = {{n}}$ %.'
+explanation: 'Un pourcentage est une fraction de dénominateur $100$ : ${{n / 100}} = \frac{ {{n}} }{100} = \qty{ {{n}} }{\percent}$.'

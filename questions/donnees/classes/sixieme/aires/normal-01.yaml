@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(5, 10)'
   b: 'randint(2, 4) + 0.5'
-text: 'Une pièce mesure ${{a}}$ m de long et ${{b * 100}}$ cm de large. Calculer son aire en m².'
+text: 'Une pièce mesure $\qty{ {{a}} }{m}$ de long et $\qty{ {{b * 100}} }{cm}$ de large. Calculer son aire en m².'
 answer: '{{a * b}}'
-explanation: 'Il faut exprimer les deux dimensions dans la même unité : ${{b * 100}}$ cm $= {{b}}$ m. L''aire de la pièce vaut alors ${{a}} \times {{b}} = {{a * b}}$ m².'
+explanation: 'Il faut exprimer les deux dimensions dans la même unité : $\qty{ {{b * 100}} }{cm} = \qty{ {{b}} }{m}$. L''aire de la pièce vaut alors ${{a}} \times {{b}} = \qty{ {{a * b}} }{m^2}$.'

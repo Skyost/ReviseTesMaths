@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   k: 'randint(2, 7)'
   a: 'randint(3, 12)'
-text: 'On agrandit un carré de côté ${{a}}$ cm en multipliant les longueurs par ${{k}}$. Quel est le périmètre du nouveau carré, en cm ?'
+text: 'On agrandit un carré de côté $\qty{ {{a}} }{cm}$ en multipliant les longueurs par ${{k}}$. Quel est le périmètre du nouveau carré, en cm ?'
 answer: '{{4 * a * k}}'
-explanation: 'Le nouveau côté mesure ${{a}} \times {{k}} = {{a * k}}$ cm. Le périmètre vaut donc $4 \times {{a * k}} = {{4 * a * k}}$ cm.'
+explanation: 'Le nouveau côté mesure ${{a}} \times {{k}} = \qty{ {{a * k}} }{cm}$. Le périmètre vaut donc $4 \times {{a * k}} = \qty{ {{4 * a * k}} }{cm}$.'

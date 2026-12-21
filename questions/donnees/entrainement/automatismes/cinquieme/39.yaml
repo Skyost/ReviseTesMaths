@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   p: 'choice([1, 10, 50])'
   n: '20 * randint(2, 45)'
-text: 'Calculer ${{p}}$ % de ${{n}}$.'
+text: 'Calculer $\qty{ {{p}} }{\percent}$ de ${{n}}$.'
 answer: '{{p * n / 100}}'
-explanation: 'Prendre $50$ % revient à diviser par $2$, $10$ % à diviser par $10$ et $1$ % à diviser par $100$. Donc ${{p}}$ % de ${{n}}$ vaut ${{n}} \div {{100 / p}} = {{p * n / 100}}$.'
+explanation: 'Prendre $\qty{50}{\percent}$ revient à diviser par $2$, $\qty{10}{\percent}$ à diviser par $10$ et $\qty{1}{\percent}$ à diviser par $100$. Donc $\qty{ {{p}} }{\percent}$ de ${{n}}$ vaut ${{n}} \div {{100 / p}} = {{p * n / 100}}$.'

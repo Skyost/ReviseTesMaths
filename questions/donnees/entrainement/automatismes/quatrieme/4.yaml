@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   k: 'randint(1, 10)'
   t: 'choice([[3, 4, 5], [5, 12, 13], [8, 15, 17]])'
-text: 'Dans un triangle rectangle, les côtés de l''angle droit mesurent ${{k * t[0]}}$ cm et ${{k * t[1]}}$ cm. Quelle est la longueur de l''hypoténuse, en cm ?'
+text: 'Dans un triangle rectangle, les côtés de l''angle droit mesurent $\qty{ {{k * t[0]}} }{cm}$ et $\qty{ {{k * t[1]}} }{cm}$. Quelle est la longueur de l''hypoténuse, en cm ?'
 answer: '{{k * t[2]}}'
-explanation: 'D''après le théorème de Pythagore, le carré de l''hypoténuse vaut ${{k * t[0]}}^2 + {{k * t[1]}}^2 = {{(k * t[0])^2}} + {{(k * t[1])^2}} = {{(k * t[2])^2}}$. Or, ${{k * t[2]}}^2 = {{(k * t[2])^2}}$. L''hypoténuse mesure donc ${{k * t[2]}}$ cm.'
+explanation: 'D''après le théorème de Pythagore, le carré de l''hypoténuse vaut ${{k * t[0]}}^2 + {{k * t[1]}}^2 = {{(k * t[0])^2}} + {{(k * t[1])^2}} = {{(k * t[2])^2}}$. Or, ${{k * t[2]}}^2 = {{(k * t[2])^2}}$. L''hypoténuse mesure donc $\qty{ {{k * t[2]}} }{cm}$.'

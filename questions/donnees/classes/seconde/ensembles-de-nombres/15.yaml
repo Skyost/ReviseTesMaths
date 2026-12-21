@@ -5,4 +5,4 @@ variables:
   b: 'randint(1, 9)'
 text: 'Combien d''entiers relatifs appartiennent à l''intervalle $]{{a}};{{b}}]$ ?'
 answer: '{{b - a}}'
-explanation: 'La borne ${{a}}$ est exclue et la borne ${{b}}$ est incluse : on compte les entiers de ${{a + 1}}$ à ${{b}}$. Il y en a donc ${{b}} - ({{a}}) = {{b - a}}$.'
+explanation: 'La borne ${{a}}$ est exclue et la borne ${{b}}$ est incluse : on compte les entiers de ${{a + 1}}$ à ${{b}}$. Il y en a donc ${{b}} - {{paren(a)}} = {{b - a}}$.'

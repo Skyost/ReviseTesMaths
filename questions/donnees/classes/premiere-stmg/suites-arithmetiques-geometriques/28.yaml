@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(5, 29)'
-text: 'Une machine perd ${{a}}$ % de sa valeur chaque année. Par quel nombre sa valeur est-elle multipliée chaque année ?'
+text: 'Une machine perd $\qty{ {{a}} }{\percent}$ de sa valeur chaque année. Par quel nombre sa valeur est-elle multipliée chaque année ?'
 answer: '{{1 - a / 100}}'
-explanation: 'Une baisse de ${{a}}$ % correspond au coefficient $1 - {{a / 100}} = {{1 - a / 100}}$.'
+explanation: 'Une baisse de $\qty{ {{a}} }{\percent}$ correspond au coefficient $1 - {{a / 100}} = {{1 - a / 100}}$.'

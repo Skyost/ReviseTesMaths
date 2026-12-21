@@ -7,4 +7,4 @@ conditions:
   - 'p % 10 + q % 10 >= 10'
 text: 'Calculer ${{p / 10}} + {{q / 10}}$.'
 answer: '{{(p + q) / 10}}'
-explanation: 'On additionne les unités, puis les dixièmes : ${{floor(p / 10)}} + {{floor(q / 10)}} = {{floor(p / 10) + floor(q / 10)}}$ et ${{p % 10}}$ dixièmes $+ {{q % 10}}$ dixièmes $= {{p % 10 + q % 10}}$ dixièmes, soit ${{(p % 10 + q % 10) / 10}}$. Donc ${{p / 10}} + {{q / 10}} = {{(p + q) / 10}}$.'
+explanation: 'On additionne les unités, puis les dixièmes : ${{floor(p / 10)}} + {{floor(q / 10)}} = {{floor(p / 10) + floor(q / 10)}}$ et ${{p % 10}}\text{ dixièmes} + {{q % 10}}\text{ dixièmes} = {{p % 10 + q % 10}}\text{ dixièmes}$, soit ${{(p % 10 + q % 10) / 10}}$. Donc ${{p / 10}} + {{q / 10}} = {{(p + q) / 10}}$.'

@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Combien de mL représente $1$ cm³ ?
+text: Combien de mL représente $\qty{1}{cm^3}$ ?
 answer: '1'
-explanation: 'On sait que $1$ dm³ $= 1$ L. En divisant par $1\,000$, on obtient $1$ cm³ $= 1$ mL.'
+explanation: 'On sait que $\qty{1}{dm^3} = \qty{1}{L}$. En divisant par $1\,000$, on obtient $\qty{1}{cm^3} = \qty{1}{mL}$.'

@@ -5,6 +5,6 @@ variables:
   h: 'randint(2, 10)'
 conditions:
   - '(b * h) % 2 == 0'
-text: 'L''aire d''un triangle vaut ${{b * h / 2}}$ cm². Sa base mesure ${{b}}$ cm. Calculer la hauteur correspondante, en cm.'
+text: 'L''aire d''un triangle vaut $\qty{ {{b * h / 2}} }{cm^2}$. Sa base mesure $\qty{ {{b}} }{cm}$. Calculer la hauteur correspondante, en cm.'
 answer: '{{h}}'
-explanation: 'On a $\frac{ {{b}} \times h}{2} = {{b * h / 2}}$, donc ${{b}} \times h = {{b * h}}$ et $h = {{b * h}} \div {{b}} = {{h}}$ cm.'
+explanation: 'On a $\frac{ {{b}} \times h}{2} = {{b * h / 2}}$, donc ${{b}} \times h = {{b * h}}$ et $h = {{b * h}} \div {{b}} = \qty{ {{h}} }{cm}$.'

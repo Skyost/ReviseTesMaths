@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 9)'
   b: 'randint(4, 14)'
-text: 'Une ficelle de ${{a * b / 10}}$ m est découpée en ${{a}}$ morceaux de même longueur. Combien mesure chaque morceau, en cm ?'
+text: 'Une ficelle de $\qty{ {{a * b / 10}} }{m}$ est découpée en ${{a}}$ morceaux de même longueur. Combien mesure chaque morceau, en cm ?'
 answer: '{{10 * b}}'
-explanation: 'On convertit : ${{a * b / 10}}$ m $= {{10 * a * b}}$ cm. Chaque morceau mesure donc ${{10 * a * b}} \div {{a}} = {{10 * b}}$ cm.'
+explanation: 'On convertit : $\qty{ {{a * b / 10}} }{m} = \qty{ {{10 * a * b}} }{cm}$. Chaque morceau mesure donc ${{10 * a * b}} \div {{a}} = \qty{ {{10 * b}} }{cm}$.'

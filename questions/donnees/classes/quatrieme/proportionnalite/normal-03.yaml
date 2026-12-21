@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(12, 21)'
-text: 'Une voiture roule à vitesse constante et parcourt ${{6 * a}}$ km en $1$ h $12$ min. Quelle distance parcourt-elle en $45$ min, en km ?'
+text: 'Une voiture roule à vitesse constante et parcourt $\qty{ {{6 * a}} }{km}$ en $\qty{1}{h}\ \qty{12}{min}$. Quelle distance parcourt-elle en $\qty{45}{min}$, en km ?'
 answer: '{{6 * a * 45 / 72}}'
-explanation: 'On convertit : $1$ h $12$ min $= 72$ min. Par proportionnalité, la distance vaut $\frac{ {{6 * a}} \times 45}{72} = {{6 * a * 45 / 72}}$ km.'
+explanation: 'On convertit : $\qty{1}{h}\ \qty{12}{min} = \qty{72}{min}$. Par proportionnalité, la distance vaut $\frac{ {{6 * a}} \times 45}{72} = \qty{ {{6 * a * 45 / 72}} }{km}$.'

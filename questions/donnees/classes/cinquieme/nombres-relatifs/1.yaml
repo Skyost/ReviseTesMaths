@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Quel nombre traduit une température de $7$ °C en dessous de zéro ?
+text: Quel nombre traduit une température de $\qty{7}{\degreeCelsius}$ en dessous de zéro ?
 choices:
   - $-7$
   - $7$
   - $0$
 answers:
   - 1
-explanation: 'Une température en dessous de zéro est négative : $7$ °C en dessous de zéro correspond donc à $-7$ °C.'
+explanation: 'Une température en dessous de zéro est négative : $\qty{7}{\degreeCelsius}$ en dessous de zéro correspond donc à $\qty{-7}{\degreeCelsius}$.'

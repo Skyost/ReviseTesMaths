@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(4, 18)'
   b: 'randint(2, 7)'
-text: 'Le périmètre d''un triangle isocèle est de ${{3 * a + 2 * b}}$ cm. Sa base mesure ${{b}}$ cm de moins que chacun de ses deux côtés égaux. Calculer la longueur de sa base en cm.'
+text: 'Le périmètre d''un triangle isocèle est de $\qty{ {{3 * a + 2 * b}} }{cm}$. Sa base mesure $\qty{ {{b}} }{cm}$ de moins que chacun de ses deux côtés égaux. Calculer la longueur de sa base en cm.'
 answer: '{{a}}'
-explanation: 'On note $x$ la base, en cm : les côtés égaux mesurent $x + {{b}}$. Alors : $x + 2(x + {{b}}) = {{3 * a + 2 * b}}$, soit $3x + {{2 * b}} = {{3 * a + 2 * b}}$, donc $x = {{a}}$. La base mesure donc ${{a}}$ cm.'
+explanation: 'On note $x$ la base, en cm : les côtés égaux mesurent $x + {{b}}$. Alors : $x + 2(x + {{b}}) = {{3 * a + 2 * b}}$, soit $3x + {{2 * b}} = {{3 * a + 2 * b}}$, donc $x = {{a}}$. La base mesure donc $\qty{ {{a}} }{cm}$.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 9)'
   b: 'randint(2, 9)'
-text: 'On a $M \in [AB]$, $AM = {{a}}$ cm et $MB = {{b}}$ cm. Calculer $AB$, en cm.'
+text: 'On a $M \in [AB]$, $AM = \qty{ {{a}} }{cm}$ et $MB = \qty{ {{b}} }{cm}$. Calculer $AB$, en cm.'
 answer: '{{a + b}}'
-explanation: 'Comme $M \in [AB]$, $AB = AM + MB = {{a}} + {{b}} = {{a + b}}$ cm.'
+explanation: 'Comme $M \in [AB]$, $AB = AM + MB = {{a}} + {{b}} = \qty{ {{a + b}} }{cm}$.'

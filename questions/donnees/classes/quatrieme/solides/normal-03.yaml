@@ -4,6 +4,6 @@ variables:
   a: 'randint(5, 12)'
   b: 'randint(2, 4)'
   c: 'randint(2, 6)'
-text: 'Une pyramide a un volume de ${{a * b * c}}$ cm³. Sa base est un rectangle de longueur ${{a}}$ cm et de largeur ${{b}}$ cm. Calculer sa hauteur en cm.'
+text: 'Une pyramide a un volume de $\qty{ {{a * b * c}} }{cm^3}$. Sa base est un rectangle de longueur $\qty{ {{a}} }{cm}$ et de largeur $\qty{ {{b}} }{cm}$. Calculer sa hauteur en cm.'
 answer: '{{3 * c}}'
-explanation: 'La base a pour aire ${{a}} \times {{b}} = {{a * b}}$ cm². Alors : $\frac{ {{a * b}} \times h}{3} = {{a * b * c}}$, donc $h = \frac{ {{a * b * c}} \times 3}{ {{a * b}} } = {{3 * c}}$ cm.'
+explanation: 'La base a pour aire ${{a}} \times {{b}} = \qty{ {{a * b}} }{cm^2}$. Alors : $\frac{ {{a * b}} \times h}{3} = {{a * b * c}}$, donc $h = \frac{ {{a * b * c}} \times 3}{ {{a * b}} } = \qty{ {{3 * c}} }{cm}$.'

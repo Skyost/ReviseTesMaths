@@ -3,9 +3,9 @@ type: choice
 text: Multiplier un prix par $0{,}97$ revient à lui appliquer …
 fillBlank: true
 choices:
-  - une réduction de $3$ %
-  - une réduction de $97$ %
-  - une augmentation de $3$ %
+  - une réduction de $\qty{3}{\percent}$
+  - une réduction de $\qty{97}{\percent}$
+  - une augmentation de $\qty{3}{\percent}$
 answers:
   - 1
-explanation: 'On a $0{,}97 = 1 - 0{,}03$ : c''est une réduction de $3$ %.'
+explanation: 'On a $0{,}97 = 1 - 0{,}03$ : c''est une réduction de $\qty{3}{\percent}$.'

@@ -4,4 +4,4 @@ variables:
   a: 'randint(12, 68)'
 text: 'Dans un lycée de $1\,200$ élèves, ${{12 * a}}$ suivent une spécialité donnée. Quel pourcentage des élèves cela représente-t-il ?'
 answer: '{{a}}'
-explanation: 'On a $\frac{ {{12 * a}} }{1\,200} = {{a / 100}}$ : cela représente donc ${{a}}$ % des élèves.'
+explanation: 'On a $\frac{ {{12 * a}} }{1\,200} = {{a / 100}}$ : cela représente donc $\qty{ {{a}} }{\percent}$ des élèves.'

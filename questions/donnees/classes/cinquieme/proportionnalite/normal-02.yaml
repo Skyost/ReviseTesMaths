@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(5, 17)'
-text: 'Pour $8$ personnes, il faut $300$ g de riz. On dispose de ${{75 * a}}$ g de riz. Pour combien de personnes peut-on préparer ce plat ?'
+text: 'Pour $8$ personnes, il faut $\qty{300}{g}$ de riz. On dispose de $\qty{ {{75 * a}} }{g}$ de riz. Pour combien de personnes peut-on préparer ce plat ?'
 answer: '{{2 * a}}'
-explanation: 'Pour une personne, il faut $300 \div 8 = 37{,}5$ g de riz. Avec ${{75 * a}}$ g, on peut donc préparer le plat pour ${{75 * a}} \div 37{,}5 = {{2 * a}}$ personnes.'
+explanation: 'Pour une personne, il faut $300 \div 8 = \qty{37{,}5}{g}$ de riz. Avec $\qty{ {{75 * a}} }{g}$, on peut donc préparer le plat pour ${{75 * a}} \div 37{,}5 = {{2 * a}}$ personnes.'

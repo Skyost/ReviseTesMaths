@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 6)'
   b: 'randint(7, 18)'
-text: 'On paie ${{a}}$ € pour participer à un jeu et on reçoit un lot de ${{b}}$ €. Quel est le gain algébrique en euros ?'
+text: 'On paie $\qty{ {{a}} }{\euro}$ pour participer à un jeu et on reçoit un lot de $\qty{ {{b}} }{\euro}$. Quel est le gain algébrique en euros ?'
 answer: '{{b - a}}'
-explanation: 'Le gain algébrique vaut ${{b}} - {{a}} = {{b - a}}$ €.'
+explanation: 'Le gain algébrique vaut ${{b}} - {{a}} = \qty{ {{b - a}} }{\euro}$.'

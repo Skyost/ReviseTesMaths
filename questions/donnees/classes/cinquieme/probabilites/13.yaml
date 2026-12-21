@@ -4,10 +4,10 @@ text: Quels nombres peuvent être la probabilité d'un événement ?
 choices:
   - $0$
   - $\frac{7}{8}$
-  - $100$ %
+  - $\qty{100}{\percent}$
   - $\frac{7}{5}$
 answers:
   - 1
   - 2
   - 3
-explanation: 'Une probabilité est comprise entre $0$ et $1$ (bornes comprises) : $0$, $\frac{7}{8}$ et $100$ % $= 1$ conviennent. En revanche, $\frac{7}{5} > 1$.'
+explanation: 'Une probabilité est comprise entre $0$ et $1$ (bornes comprises) : $0$, $\frac{7}{8}$ et $\qty{100}{\percent} = 1$ conviennent. En revanche, $\frac{7}{5} > 1$.'

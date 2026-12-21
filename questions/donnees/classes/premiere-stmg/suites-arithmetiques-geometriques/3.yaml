@@ -5,4 +5,4 @@ variables:
   r: 'randint(2, 9)'
 text: 'Les premiers termes d''une suite arithmétique sont ${{a}}$, ${{a + r}}$ et ${{a + 2 * r}}$. Donner le terme suivant.'
 answer: '{{a + 3 * r}}'
-explanation: 'On a ${{a + r}} - ({{a}}) = {{r}}$ : la raison vaut ${{r}}$. Le terme suivant est donc ${{a + 2 * r}} + {{r}} = {{a + 3 * r}}$.'
+explanation: 'On a ${{a + r}} - {{paren(a)}} = {{r}}$ : la raison vaut ${{r}}$. Le terme suivant est donc ${{a + 2 * r}} + {{r}} = {{a + 3 * r}}$.'

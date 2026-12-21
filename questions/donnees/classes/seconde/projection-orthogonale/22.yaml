@@ -5,6 +5,6 @@ variables:
   m: 'choice([2, 4, 5, 10])'
 conditions:
   - 'a < m'
-text: 'Dans le triangle $MHA$ rectangle en $H$, on a $AH = {{a}}$ cm et $AM = {{m}}$ cm. Calculer $\cos(\widehat{MAH})$.'
+text: 'Dans le triangle $MHA$ rectangle en $H$, on a $AH = \qty{ {{a}} }{cm}$ et $AM = \qty{ {{m}} }{cm}$. Calculer $\cos(\widehat{MAH})$.'
 answer: '{{a / m}}'
 explanation: 'Le côté adjacent à l''angle en $A$ est $[AH]$ : $\cos(\widehat{MAH}) = \frac{AH}{AM} = \frac{ {{a}} }{ {{m}} } = {{a / m}}$.'

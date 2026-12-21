@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   v: '5 * randint(3, 6)'
   t: 'randint(2, 5)'
-text: 'Un cycliste roule à ${{v}}$ km/h pendant ${{t}}$ h. Quelle distance parcourt-il, en km ?'
+text: 'Un cycliste roule à $\qty{ {{v}} }{km/h}$ pendant $\qty{ {{t}} }{h}$. Quelle distance parcourt-il, en km ?'
 answer: '{{v * t}}'
-explanation: 'La distance est égale au produit de la vitesse par la durée : ${{v}} \times {{t}} = {{v * t}}$. Le cycliste parcourt donc ${{v * t}}$ km.'
+explanation: 'La distance est égale au produit de la vitesse par la durée : ${{v}} \times {{t}} = {{v * t}}$. Le cycliste parcourt donc $\qty{ {{v * t}} }{km}$.'

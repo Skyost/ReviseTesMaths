@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Un rectangle a pour largeur $x$ cm. Sa longueur mesure $5$ cm de plus que sa largeur. Exprimer son périmètre en cm en fonction de $x$.
+text: Un rectangle a pour largeur $x\,\unit{cm}$. Sa longueur mesure $\qty{5}{cm}$ de plus que sa largeur. Exprimer son périmètre en cm en fonction de $x$.
 choices:
   - $4x+10$
   - $2x+10$
   - $x(x+5)$
 answers:
   - 1
-explanation: 'La longueur mesure $(x + 5)$ cm. Le périmètre vaut donc $2x + 2(x + 5) = 2x + 2x + 10 = 4x + 10$ cm.'
+explanation: 'La longueur mesure $(x + 5)\,\unit{cm}$. Le périmètre vaut donc $2x + 2(x + 5) = 2x + 2x + 10 = 4x + \qty{10}{cm}$.'

@@ -11,4 +11,4 @@ text: |-
 
   Donner la distance médiane en km.
 answer: '{{a}}'
-explanation: 'L''effectif vaut $35$ : la médiane est la $18^\text{e}$ valeur. Or, $4 + 13 = 17$ distances valent au plus $5$ km. La $18^\text{e}$ vaut donc ${{a}}$ km : c''est la médiane.'
+explanation: 'L''effectif vaut $35$ : la médiane est la $18^\text{e}$ valeur. Or, $4 + 13 = 17$ distances valent au plus $\qty{5}{km}$. La $18^\text{e}$ vaut donc $\qty{ {{a}} }{km}$ : c''est la médiane.'

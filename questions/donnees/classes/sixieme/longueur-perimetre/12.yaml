@@ -4,6 +4,6 @@ variables:
   n: 'randint(11, 99)'
 conditions:
   - 'n % 10 != 0'
-text: 'Convertir ${{10 * n}}$ mm en cm.'
+text: 'Convertir $\qty{ {{10 * n}} }{mm}$ en cm.'
 answer: '{{n}}'
-explanation: 'On a $1$ cm $= 10$ mm. On divise donc par $10$ : ${{10 * n}} \div 10 = {{n}}$. Donc ${{10 * n}}$ mm $= {{n}}$ cm.'
+explanation: 'On a $\qty{1}{cm} = \qty{10}{mm}$. On divise donc par $10$ : ${{10 * n}} \div 10 = {{n}}$. Donc $\qty{ {{10 * n}} }{mm} = \qty{ {{n}} }{cm}$.'

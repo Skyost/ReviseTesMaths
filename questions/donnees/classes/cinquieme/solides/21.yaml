@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 9)
-text: L'aire de base d'un prisme droit est $12$ cm² et sa hauteur est ${{a}}$ cm. Calculer son volume en cm³.
+text: L'aire de base d'un prisme droit est $\qty{12}{cm^2}$ et sa hauteur est $\qty{ {{a}} }{cm}$. Calculer son volume en cm³.
 answer: '{{12*a}}'
-explanation: 'Le volume d''un prisme droit vaut $\text{aire de la base} \times \text{hauteur}$ : $\mathcal{V} = 12 \times {{a}} = {{12*a}}$ cm³.'
+explanation: 'Le volume d''un prisme droit vaut $\text{aire de la base} \times \text{hauteur}$ : $\mathcal{V} = 12 \times {{a}} = \qty{ {{12*a}} }{cm^3}$.'

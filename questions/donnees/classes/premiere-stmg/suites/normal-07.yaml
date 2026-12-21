@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(5, 21)'
-text: 'Un réservoir contient ${{100 * a}}$ L d''eau. Chaque jour, on prélève un quart du contenu. On note $u_n$ le volume restant après $n$ jours. Calculer $u_3$ en litres.'
+text: 'Un réservoir contient $\qty{ {{100 * a}} }{L}$ d''eau. Chaque jour, on prélève un quart du contenu. On note $u_n$ le volume restant après $n$ jours. Calculer $u_3$ en litres.'
 answer: '{{42.1875 * a}}'
-explanation: 'Chaque jour, il reste les trois quarts : $u_{n + 1} = 0{,}75u_n$. Alors : $u_1 = {{75 * a}}$, $u_2 = {{56.25 * a}}$ et $u_3 = {{42.1875 * a}}$ L.'
+explanation: 'Chaque jour, il reste les trois quarts : $u_{n + 1} = 0{,}75u_n$. Alors : $u_1 = {{75 * a}}$, $u_2 = {{56.25 * a}}$ et $u_3 = \qty{ {{42.1875 * a}} }{L}$.'

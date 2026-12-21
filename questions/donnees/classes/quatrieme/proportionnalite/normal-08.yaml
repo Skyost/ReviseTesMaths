@@ -11,4 +11,4 @@ text: |-
 
   Déterminer le volume manquant en L.
 answer: '{{a}}'
-explanation: 'Le coefficient vaut $3{,}2 \div 4 = 0{,}8$. Pour retrouver le volume, on divise la masse par $0{,}8$ : ${{0.8 * a}} \div 0{,}8 = {{a}}$ L.'
+explanation: 'Le coefficient vaut $3{,}2 \div 4 = 0{,}8$. Pour retrouver le volume, on divise la masse par $0{,}8$ : ${{0.8 * a}} \div 0{,}8 = \qty{ {{a}} }{L}$.'

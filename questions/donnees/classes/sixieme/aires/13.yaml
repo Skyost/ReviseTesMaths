@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(4, 12)'
-text: 'Un carré a pour aire ${{a * a}}$ cm². Donner la longueur de son côté, en cm.'
+text: 'Un carré a pour aire $\qty{ {{a * a}} }{cm^2}$. Donner la longueur de son côté, en cm.'
 answer: '{{a}}'
-explanation: 'On cherche le nombre qui, multiplié par lui-même, donne ${{a * a}}$. Or, ${{a}} \times {{a}} = {{a * a}}$. Le côté mesure donc ${{a}}$ cm.'
+explanation: 'On cherche le nombre qui, multiplié par lui-même, donne ${{a * a}}$. Or, ${{a}} \times {{a}} = {{a * a}}$. Le côté mesure donc $\qty{ {{a}} }{cm}$.'

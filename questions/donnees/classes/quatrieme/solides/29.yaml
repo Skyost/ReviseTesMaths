@@ -5,6 +5,6 @@ variables:
 conditions:
   - 'n % 5 == 0'
   - 'n % 10 != 0'
-text: 'Combien de litres contient un réservoir de ${{n / 100}}$ m³ ?'
+text: 'Combien de litres contient un réservoir de $\qty{ {{n / 100}} }{m^3}$ ?'
 answer: '{{10 * n}}'
-explanation: 'On a $1$ m³ $= 1\,000$ dm³ $= 1\,000$ L. Le réservoir contient donc ${{n / 100}} \times 1\,000 = {{10 * n}}$ L.'
+explanation: 'On a $\qty{1}{m^3} = \qty{1\,000}{dm^3} = \qty{1\,000}{L}$. Le réservoir contient donc ${{n / 100}} \times 1\,000 = \qty{ {{10 * n}} }{L}$.'

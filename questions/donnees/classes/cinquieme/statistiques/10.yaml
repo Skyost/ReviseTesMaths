@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque effectif à sa fréquence pour un effectif total de $20$.
 associations:
-  $2$: $10$ %
-  $5$: $25$ %
-  $12$: $60$ %
-explanation: 'Pour passer de $20$ à $100$, on multiplie par $5$. On multiplie donc chaque effectif par $5$ : $2 \to 10$ %, $5 \to 25$ % et $12 \to 60$ %.'
+  $2$: $\qty{10}{\percent}$
+  $5$: $\qty{25}{\percent}$
+  $12$: $\qty{60}{\percent}$
+explanation: 'Pour passer de $20$ à $100$, on multiplie par $5$. On multiplie donc chaque effectif par $5$ : $2 \to \qty{10}{\percent}$, $5 \to \qty{25}{\percent}$ et $12 \to \qty{60}{\percent}$.'

@@ -5,6 +5,6 @@ variables:
   a: 'randint(2, 5)'
   u: 'randint(2, 9)'
   b: 'randint(6, 12)'
-text: '${{a}}$ cahiers identiques coûtent ${{a * u}}$ €. Combien coûtent ${{b}}$ cahiers, en euros ?'
+text: '${{a}}$ cahiers identiques coûtent $\qty{ {{a * u}} }{\euro}$. Combien coûtent ${{b}}$ cahiers, en euros ?'
 answer: '{{b * u}}'
-explanation: 'Un cahier coûte ${{a * u}} \div {{a}} = {{u}}$ €. Alors ${{b}}$ cahiers coûtent ${{b}} \times {{u}} = {{b * u}}$ €.'
+explanation: 'Un cahier coûte ${{a * u}} \div {{a}} = \qty{ {{u}} }{\euro}$. Alors ${{b}}$ cahiers coûtent ${{b}} \times {{u}} = \qty{ {{b * u}} }{\euro}$.'

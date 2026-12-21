@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(3, 10)'
-text: 'On a $AB = {{a + 2}}$ cm. Combien y a-t-il de points situés à la fois à ${{a}}$ cm de $A$ et à ${{a + 1}}$ cm de $B$ ?'
+text: 'On a $AB = \qty{ {{a + 2}} }{cm}$. Combien y a-t-il de points situés à la fois à $\qty{ {{a}} }{cm}$ de $A$ et à $\qty{ {{a + 1}} }{cm}$ de $B$ ?'
 answer: '2'
-explanation: 'Les points cherchés sont sur le cercle de centre $A$ et de rayon ${{a}}$ cm, et sur celui de centre $B$ et de rayon ${{a + 1}}$ cm. Comme ${{a + 1}} - {{a}} < {{a + 2}} < {{a}} + {{a + 1}}$, ces deux cercles se coupent en $2$ points.'
+explanation: 'Les points cherchés sont sur le cercle de centre $A$ et de rayon $\qty{ {{a}} }{cm}$, et sur celui de centre $B$ et de rayon $\qty{ {{a + 1}} }{cm}$. Comme ${{a + 1}} - {{a}} < {{a + 2}} < {{a}} + {{a + 1}}$, ces deux cercles se coupent en $2$ points.'

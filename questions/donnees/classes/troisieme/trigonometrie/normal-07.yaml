@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(15, 45) / 100'
-text: 'Une échelle de $4$ m est posée contre un mur vertical. Son pied est à ${{4 * a}}$ m du mur. Quel angle en degrés fait-elle avec le sol horizontal ? Arrondir au degré près.'
+text: 'Une échelle de $\qty{4}{m}$ est posée contre un mur vertical. Son pied est à $\qty{ {{4 * a}} }{m}$ du mur. Quel angle en degrés fait-elle avec le sol horizontal ? Arrondir au degré près.'
 answer: '{{round(acos(a) * 180 / pi)}}'
 explanation: 'On note $\alpha$ l''angle cherché. L''échelle est l''hypoténuse, et la distance au mur le côté adjacent : $\cos(\alpha) = \frac{ {{4 * a}} }{4} = {{a}}$. Donc $\alpha = \arccos({{a}}) \approx {{round(acos(a) * 180 / pi)}}^\circ$.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 9)'
   b: 'randint(4, 12)'
-text: 'Une diagonale d''un parallélogramme délimite un triangle d''aire ${{a * b}}$ cm². La base du parallélogramme mesure ${{2 * a}}$ cm. Déterminer la hauteur correspondante en cm.'
+text: 'Une diagonale d''un parallélogramme délimite un triangle d''aire $\qty{ {{a * b}} }{cm^2}$. La base du parallélogramme mesure $\qty{ {{2 * a}} }{cm}$. Déterminer la hauteur correspondante en cm.'
 answer: '{{b}}'
-explanation: 'La diagonale partage le parallélogramme en deux triangles de même aire : il a donc pour aire $2 \times {{a * b}} = {{2 * a * b}}$ cm². La hauteur cherchée vaut donc ${{2 * a * b}} \div {{2 * a}} = {{b}}$ cm.'
+explanation: 'La diagonale partage le parallélogramme en deux triangles de même aire : il a donc pour aire $2 \times {{a * b}} = \qty{ {{2 * a * b}} }{cm^2}$. La hauteur cherchée vaut donc ${{2 * a * b}} \div {{2 * a}} = \qty{ {{b}} }{cm}$.'

@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   n: 'randint(11, 59)'
-text: 'Le point $A$ est à ${{n / 10}}$ cm de l''axe. On note $A''$ son symétrique. Calculer $AA''$, en cm.'
+text: 'Le point $A$ est à $\qty{ {{n / 10}} }{cm}$ de l''axe. On note $A''$ son symétrique. Calculer $AA''$, en cm.'
 answer: '{{n / 5}}'
-explanation: 'L''axe coupe le segment $[AA'']$ en son milieu. Donc $AA'' = 2 \times {{n / 10}} = {{n / 5}}$ cm.'
+explanation: 'L''axe coupe le segment $[AA'']$ en son milieu. Donc $AA'' = 2 \times {{n / 10}} = \qty{ {{n / 5}} }{cm}$.'

@@ -4,6 +4,6 @@ variables:
   a: randint(2, 9)
   b: randint(2, 5)
   c: b*randint(2, 4)
-text: On donne $\frac{AB}{CD} = \frac{OA}{OC}$. Si $AB = {{a}}$ cm, $OA = {{b}}$ cm et $OC = {{c}}$ cm, calculer $CD$ en cm.
+text: On donne $\frac{AB}{CD} = \frac{OA}{OC}$. Si $AB = \qty{ {{a}} }{cm}$, $OA = \qty{ {{b}} }{cm}$ et $OC = \qty{ {{c}} }{cm}$, calculer $CD$ en cm.
 answer: '{{a*c/b}}'
-explanation: 'On a $\frac{ {{a}} }{CD} = \frac{ {{b}} }{ {{c}} }$. L''égalité des produits en croix donne ${{b}} \times CD = {{a}} \times {{c}}$. Donc $CD = \frac{ {{a*c}} }{ {{b}} } = {{a*c/b}}$ cm.'
+explanation: 'On a $\frac{ {{a}} }{CD} = \frac{ {{b}} }{ {{c}} }$. L''égalité des produits en croix donne ${{b}} \times CD = {{a}} \times {{c}}$. Donc $CD = \frac{ {{a*c}} }{ {{b}} } = \qty{ {{a*c/b}} }{cm}$.'

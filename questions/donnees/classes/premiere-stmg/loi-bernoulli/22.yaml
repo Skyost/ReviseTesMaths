@@ -1,6 +1,6 @@
 category: quick
 type: input
-text: On répète deux fois une même épreuve de Bernoulli de manière indépendante. On note $S_i$ le succès à la $i$-ième épreuve. Calculer $P(S_1\cap S_2)$.
+text: On répète deux fois une même épreuve de Bernoulli de manière indépendante. On note $S_i$ le succès à la $i\text{-ième}$ épreuve. Calculer $P(S_1\cap S_2)$.
 figure:
   file: succes.svg
   description: À la première épreuve, les branches S indice 1 et E indice 1 portent respectivement 0,4 et 0,6. À partir de chaque sommet, les branches S indice 2 et E indice 2 portent respectivement 0,4 et 0,6.

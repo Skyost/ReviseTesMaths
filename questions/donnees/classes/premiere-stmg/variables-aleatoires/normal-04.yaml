@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(3, 12)'
-text: 'À une tombola, $100$ billets sont vendus $2$ € chacun. Un billet rapporte ${{10 * a}}$ €, quatre billets rapportent chacun $10$ € et les autres ne rapportent rien. Calculer l''espérance du gain algébrique en euros pour un billet pris au hasard.'
+text: 'À une tombola, $100$ billets sont vendus $\qty{2}{\euro}$ chacun. Un billet rapporte $\qty{ {{10 * a}} }{\euro}$, quatre billets rapportent chacun $\qty{10}{\euro}$ et les autres ne rapportent rien. Calculer l''espérance du gain algébrique en euros pour un billet pris au hasard.'
 answer: '-{{2 - (a + 4) / 10}}'
-explanation: 'La somme moyenne reçue vaut $\frac{ {{10 * a}} + 4 \times 10}{100} = {{(a + 4) / 10}}$ €. Donc l''espérance du gain algébrique vaut ${{(a + 4) / 10}} - 2 = -{{2 - (a + 4) / 10}}$ €.'
+explanation: 'La somme moyenne reçue vaut $\frac{ {{10 * a}} + 4 \times 10}{100} = \qty{ {{(a + 4) / 10}} }{\euro}$. Donc l''espérance du gain algébrique vaut ${{(a + 4) / 10}} - 2 = \qty{ -{{2 - (a + 4) / 10}} }{\euro}$.'

@@ -13,4 +13,4 @@ text: |-
 
   De combien de kg la masse totale collectée par la $6$e B dépasse-t-elle celle de la $6$e A ?
 answer: '{{b + 8 - a}}'
-explanation: 'La $6$e A a collecté ${{a}} + 18 = {{a + 18}}$ kg et la $6$e B $26 + {{b}} = {{b + 26}}$ kg. La $6$e B a donc collecté ${{b + 26}} - {{a + 18}} = {{b + 8 - a}}$ kg de plus.'
+explanation: 'La $6$e A a collecté ${{a}} + 18 = \qty{ {{a + 18}} }{kg}$ et la $6$e B $26 + {{b}} = \qty{ {{b + 26}} }{kg}$. La $6$e B a donc collecté ${{b + 26}} - {{a + 18}} = \qty{ {{b + 8 - a}} }{kg}$ de plus.'

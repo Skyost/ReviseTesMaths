@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(6, 18)'
   b: 'randint(4, 11)'
-text: 'Un triangle isocèle a pour périmètre ${{2 * a + b}}$ cm. Sa base mesure ${{b}}$ cm. Calculer la longueur, en cm, de chacun des deux autres côtés.'
+text: 'Un triangle isocèle a pour périmètre $\qty{ {{2 * a + b}} }{cm}$. Sa base mesure $\qty{ {{b}} }{cm}$. Calculer la longueur, en cm, de chacun des deux autres côtés.'
 answer: '{{a}}'
-explanation: 'Les deux côtés de même longueur mesurent à eux deux ${{2 * a + b}} - {{b}} = {{2 * a}}$ cm. Chacun mesure donc ${{2 * a}} \div 2 = {{a}}$ cm.'
+explanation: 'Les deux côtés de même longueur mesurent à eux deux ${{2 * a + b}} - {{b}} = \qty{ {{2 * a}} }{cm}$. Chacun mesure donc ${{2 * a}} \div 2 = \qty{ {{a}} }{cm}$.'

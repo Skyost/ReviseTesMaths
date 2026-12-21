@@ -16,4 +16,4 @@ variables:
   y: 'negatives ? b : min(a, b)'
 text: '${{paren(x)}} - {{paren(y)}}$'
 answer: '{{x - y}}'
-explanation: 'Vérifie par l’addition. ${{x - y}} + {{paren(y)}} = {{x}}$.'
+explanation: 'On vérifie avec une addition : ${{x - y}} + {{paren(y)}} = {{x}}$.'

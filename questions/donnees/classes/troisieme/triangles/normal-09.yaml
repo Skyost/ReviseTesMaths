@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 9)'
   b: 'randint(3, 8)'
-text: 'Un triangle de base ${{2 * a}}$ cm et de hauteur correspondante ${{b}}$ cm est réduit dans le rapport $0{,}6$. Calculer l''aire du triangle obtenu en cm².'
+text: 'Un triangle de base $\qty{ {{2 * a}} }{cm}$ et de hauteur correspondante $\qty{ {{b}} }{cm}$ est réduit dans le rapport $0{,}6$. Calculer l''aire du triangle obtenu en cm².'
 answer: '{{a * b * 0.36}}'
-explanation: 'L''aire initiale vaut $\frac{ {{2 * a}} \times {{b}} }{2} = {{a * b}}$ cm². Les aires sont multipliées par $0{,}6^2 = 0{,}36$ : ${{a * b}} \times 0{,}36 = {{a * b * 0.36}}$ cm².'
+explanation: 'L''aire initiale vaut $\frac{ {{2 * a}} \times {{b}} }{2} = \qty{ {{a * b}} }{cm^2}$. Les aires sont multipliées par $0{,}6^2 = 0{,}36$ : ${{a * b}} \times 0{,}36 = \qty{ {{a * b * 0.36}} }{cm^2}$.'

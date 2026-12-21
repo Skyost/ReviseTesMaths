@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque probabilité à son écriture en pourcentage.
 associations:
-  $\frac{1}{5}$: $20$ %
-  $\frac{3}{4}$: $75$ %
-  $\frac{7}{10}$: $70$ %
+  $\frac{1}{5}$: $\qty{20}{\percent}$
+  $\frac{3}{4}$: $\qty{75}{\percent}$
+  $\frac{7}{10}$: $\qty{70}{\percent}$
 explanation: 'On écrit chaque fraction avec le dénominateur $100$ : $\frac{1}{5} = \frac{20}{100}$, $\frac{3}{4} = \frac{75}{100}$ et $\frac{7}{10} = \frac{70}{100}$.'

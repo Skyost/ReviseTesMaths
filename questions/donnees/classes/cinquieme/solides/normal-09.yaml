@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(5, 12)'
-text: 'Combien de cubes de $2$ cm d''arête peut-on ranger dans une boîte de dimensions intérieures ${{2 * a}}$ cm, $8$ cm et $6$ cm, sans laisser d''espace vide ?'
+text: 'Combien de cubes de $\qty{2}{cm}$ d''arête peut-on ranger dans une boîte de dimensions intérieures $\qty{ {{2 * a}} }{cm}$, $\qty{8}{cm}$ et $\qty{6}{cm}$, sans laisser d''espace vide ?'
 answer: '{{12 * a}}'
 explanation: 'On place ${{2 * a}} \div 2 = {{a}}$ cubes dans la longueur, $8 \div 2 = 4$ dans la largeur et $6 \div 2 = 3$ dans la hauteur. On peut donc ranger ${{a}} \times 4 \times 3 = {{12 * a}}$ cubes.'

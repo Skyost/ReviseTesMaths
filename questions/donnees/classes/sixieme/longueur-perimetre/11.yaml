@@ -4,6 +4,6 @@ variables:
   n: 'randint(11, 99)'
 conditions:
   - 'n % 10 != 0'
-text: 'Convertir ${{n / 10}}$ m en cm.'
+text: 'Convertir $\qty{ {{n / 10}} }{m}$ en cm.'
 answer: '{{10 * n}}'
-explanation: 'On a $1$ m $= 100$ cm. On multiplie donc par $100$ : ${{n / 10}} \times 100 = {{10 * n}}$. Donc ${{n / 10}}$ m $= {{10 * n}}$ cm.'
+explanation: 'On a $\qty{1}{m} = \qty{100}{cm}$. On multiplie donc par $100$ : ${{n / 10}} \times 100 = {{10 * n}}$. Donc $\qty{ {{n / 10}} }{m} = \qty{ {{10 * n}} }{cm}$.'

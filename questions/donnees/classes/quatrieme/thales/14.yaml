@@ -2,7 +2,7 @@ category: quick
 type: choice
 variables:
   a: randint(4, 12)
-text: On a $\frac{MN}{BC} = \frac{1}{2}$ et $BC={{a}}$ cm. Quelle expression donne $MN$ en cm ?
+text: On a $\frac{MN}{BC} = \frac{1}{2}$ et $BC=\qty{ {{a}} }{cm}$. Quelle expression donne $MN$ en cm ?
 choices:
   - ${{a}}\div 2$
   - ${{a}}\times 2$

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(5, 25)'
   b: 'randint(3, 12) + 0.5'
-text: 'Deux surfaces sans partie commune ont pour aires ${{a}}$ cm² et ${{b}}$ cm². Donner l''aire totale en cm².'
+text: 'Deux surfaces sans partie commune ont pour aires $\qty{ {{a}} }{cm^2}$ et $\qty{ {{b}} }{cm^2}$. Donner l''aire totale en cm².'
 answer: '{{a + b}}'
-explanation: 'Les deux surfaces n''ont pas de partie commune : on peut additionner leurs aires. L''aire totale vaut donc ${{a}} + {{b}} = {{a + b}}$ cm².'
+explanation: 'Les deux surfaces n''ont pas de partie commune : on peut additionner leurs aires. L''aire totale vaut donc ${{a}} + {{b}} = \qty{ {{a + b}} }{cm^2}$.'

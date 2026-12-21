@@ -3,6 +3,6 @@ type: input
 variables:
   k: 'randint(2, 6)'
   h: 'randint(3, 9)'
-text: 'Un bâton de $1$ cm représente ${{k}}$ élèves. Combien d''élèves représente un bâton de ${{h}}$ cm ?'
+text: 'Un bâton de $\qty{1}{cm}$ représente ${{k}}$ élèves. Combien d''élèves représente un bâton de $\qty{ {{h}} }{cm}$ ?'
 answer: '{{k * h}}'
 explanation: 'La hauteur est multipliée par ${{h}}$, donc le nombre d''élèves aussi : ${{h}} \times {{k}} = {{k * h}}$. Le bâton représente donc ${{k * h}}$ élèves.'

@@ -2,7 +2,7 @@ category: quick
 type: input
 decimalOnly: true
 variables:
-  q: 'choice([["A", "comprise entre $8$ et $13$", 50, "Ces deux valeurs sont les quartiles, qui délimitent la boîte. Elle contient environ la moitié des valeurs, soit $50$ %."], ["B", "inférieure ou égale à $9$", 25, "La boîte commence à $9$ : c''est le premier quartile. Environ un quart des valeurs lui est inférieur ou égal, soit $25$ %."], ["B", "inférieure ou égale à $10$", 50, "Le trait à l''intérieur de la boîte indique la médiane, $10$. Environ la moitié des valeurs lui est inférieure ou égale, soit $50$ %."], ["A", "inférieure ou égale à $13$", 75, "La boîte se termine à $13$ : c''est le troisième quartile. Environ les trois quarts des valeurs lui sont inférieurs ou égaux, soit $75$ %."]])'
+  q: 'choice([["A", "comprise entre $8$ et $13$", 50, "Ces deux valeurs sont les quartiles, qui délimitent la boîte. Elle contient environ la moitié des valeurs, soit $\qty{50}{\percent}$."], ["B", "inférieure ou égale à $9$", 25, "La boîte commence à $9$ : c''est le premier quartile. Environ un quart des valeurs lui est inférieur ou égal, soit $\qty{25}{\percent}$."], ["B", "inférieure ou égale à $10$", 50, "Le trait à l''intérieur de la boîte indique la médiane, $10$. Environ la moitié des valeurs lui est inférieure ou égale, soit $\qty{50}{\percent}$."], ["A", "inférieure ou égale à $13$", 75, "La boîte se termine à $13$ : c''est le troisième quartile. Environ les trois quarts des valeurs lui sont inférieurs ou égaux, soit $\qty{75}{\percent}$."]])'
 text: 'Dans la série {{q[0]}}, environ quelle proportion des valeurs est {{q[1]}} ? Répondre en pourcentage.'
 figure:
   file: boites.svg

@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: À l'échelle $\frac{1}{500}$, $1$ cm sur le plan représente … en réalité.
+text: À l'échelle $\frac{1}{500}$, $\qty{1}{cm}$ sur le plan représente … en réalité.
 fillBlank: true
 choices:
-  - $5$ m
-  - $50$ m
-  - $500$ m
+  - $\qty{5}{m}$
+  - $\qty{50}{m}$
+  - $\qty{500}{m}$
 answers:
   - 1
-explanation: 'À l''échelle $\frac{1}{500}$, $1$ cm sur le plan représente $500$ cm en réalité, soit $5$ m.'
+explanation: 'À l''échelle $\frac{1}{500}$, $\qty{1}{cm}$ sur le plan représente $\qty{500}{cm}$ en réalité, soit $\qty{5}{m}$.'

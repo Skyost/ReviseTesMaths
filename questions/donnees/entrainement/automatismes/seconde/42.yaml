@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   p: 'choice([10, 20, 25, 40, 50])'
   n: '20 * randint(2, 25)'
-text: 'Dans un club, ${{p}}$ % des membres sont mineurs, ce qui représente ${{p * n / 100}}$ personnes. Combien le club compte-t-il de membres ?'
+text: 'Dans un club, $\qty{ {{p}} }{\percent}$ des membres sont mineurs, ce qui représente ${{p * n / 100}}$ personnes. Combien le club compte-t-il de membres ?'
 answer: '{{n}}'
 explanation: 'L''effectif total $N$ vérifie ${{p / 100}} \times N = {{p * n / 100}}$. Donc $N = \frac{ {{p * n / 100}} }{ {{p / 100}} } = {{n}}$.'

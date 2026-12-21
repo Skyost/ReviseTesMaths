@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(6, 21)'
-text: 'Un pull coûte ${{4 * a}}$ €. Le commerçant effectue une remise de $25$ %. Quel est le nouveau prix du pull en euros ?'
+text: 'Un pull coûte $\qty{ {{4 * a}} }{\euro}$. Le commerçant effectue une remise de $\qty{25}{\percent}$. Quel est le nouveau prix du pull en euros ?'
 answer: '{{3 * a}}'
-explanation: 'Une remise de $25$ %, c''est une remise d''un quart du prix : ${{4 * a}} \div 4 = {{a}}$ €. Le pull coûte donc ${{4 * a}} - {{a}} = {{3 * a}}$ €.'
+explanation: 'Une remise de $\qty{25}{\percent}$, c''est une remise d''un quart du prix : ${{4 * a}} \div 4 = \qty{ {{a}} }{\euro}$. Le pull coûte donc ${{4 * a}} - {{a}} = \qty{ {{3 * a}} }{\euro}$.'

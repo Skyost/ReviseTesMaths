@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(24, 55)'
   b: 'randint(58, 83)'
-text: 'Dans un magasin, ${{a}}$ % des clients possèdent une carte de fidélité. Ils sont ${{b}}$ % à en posséder une dans un second magasin. Le premier reçoit $300$ clients et le second $200$ clients distincts des précédents. Quel pourcentage des $500$ clients possède une carte de fidélité ?'
+text: 'Dans un magasin, $\qty{ {{a}} }{\percent}$ des clients possèdent une carte de fidélité. Ils sont $\qty{ {{b}} }{\percent}$ à en posséder une dans un second magasin. Le premier reçoit $300$ clients et le second $200$ clients distincts des précédents. Quel pourcentage des $500$ clients possède une carte de fidélité ?'
 answer: '{{(3 * a + 2 * b) / 5}}'
-explanation: 'On a $300 \times {{a / 100}} = {{3 * a}}$ et $200 \times {{b / 100}} = {{2 * b}}$ clients. Donc la proportion vaut $\frac{ {{3 * a}} + {{2 * b}} }{500} = {{(3 * a + 2 * b) / 500}}$, soit ${{(3 * a + 2 * b) / 5}}$ %.'
+explanation: 'On a $300 \times {{a / 100}} = {{3 * a}}$ et $200 \times {{b / 100}} = {{2 * b}}$ clients. Donc la proportion vaut $\frac{ {{3 * a}} + {{2 * b}} }{500} = {{(3 * a + 2 * b) / 500}}$, soit $\qty{ {{(3 * a + 2 * b) / 5}} }{\percent}$.'

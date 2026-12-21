@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: À $8$ h, il fait $-4{,}5$ °C à Pau, $-5{,}2$ °C à Tarbes et $-4{,}05$ °C à Lourdes. Dans quelle ville fait-il le plus chaud ?
+text: À $\qty{8}{h}$, il fait $\qty{-4{,}5}{\degreeCelsius}$ à Pau, $\qty{-5{,}2}{\degreeCelsius}$ à Tarbes et $\qty{-4{,}05}{\degreeCelsius}$ à Lourdes. Dans quelle ville fait-il le plus chaud ?
 choices:
   - Lourdes
   - Pau
   - Tarbes
 answers:
   - 1
-explanation: 'On compare les températures : $-5{,}2 < -4{,}5 < -4{,}05$. La température la plus élevée est $-4{,}05$ °C : c''est donc à Lourdes qu''il fait le plus chaud.'
+explanation: 'On compare les températures : $-5{,}2 < -4{,}5 < -4{,}05$. La température la plus élevée est $\qty{-4{,}05}{\degreeCelsius}$ : c''est donc à Lourdes qu''il fait le plus chaud.'

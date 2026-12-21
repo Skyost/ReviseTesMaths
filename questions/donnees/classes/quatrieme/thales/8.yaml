@@ -6,6 +6,6 @@ variables:
 conditions:
   - 'n < 10 * c'
   - 'n % 10 != 0'
-text: '$N$ est un point de $[AC]$. On a $AC = {{c}}$ cm et $AN = {{n / 10}}$ cm. Calculer $NC$, en cm.'
+text: '$N$ est un point de $[AC]$. On a $AC = \qty{ {{c}} }{cm}$ et $AN = \qty{ {{n / 10}} }{cm}$. Calculer $NC$, en cm.'
 answer: '{{c - n / 10}}'
-explanation: 'Comme $N \in [AC]$, $AC = AN + NC$. Donc $NC = AC - AN = {{c}} - {{n / 10}} = {{c - n / 10}}$ cm.'
+explanation: 'Comme $N \in [AC]$, $AC = AN + NC$. Donc $NC = AC - AN = {{c}} - {{n / 10}} = \qty{ {{c - n / 10}} }{cm}$.'

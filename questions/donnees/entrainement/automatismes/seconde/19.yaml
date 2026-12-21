@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   p: 'choice([10, 20, 50])'
-text: 'Quel est le coefficient multiplicateur global de deux hausses successives de ${{p}}$ % ?'
+text: 'Quel est le coefficient multiplicateur global de deux hausses successives de $\qty{ {{p}} }{\percent}$ ?'
 answer: '{{(1 + p / 100)^2}}'
-explanation: 'Chaque hausse correspond à une multiplication par ${{1 + p / 100}}$. Le coefficient global vaut donc ${{1 + p / 100}}^2 = {{(1 + p / 100)^2}}$. Attention : ce n''est pas une hausse de ${{2 * p}}$ %.'
+explanation: 'Chaque hausse correspond à une multiplication par ${{1 + p / 100}}$. Le coefficient global vaut donc ${{1 + p / 100}}^2 = {{(1 + p / 100)^2}}$. Attention : ce n''est pas une hausse de $\qty{ {{2 * p}} }{\percent}$.'

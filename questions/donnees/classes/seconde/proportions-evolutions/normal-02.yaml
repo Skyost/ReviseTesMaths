@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 9)'
-text: 'Les ${{28 * a}}$ licenciés mineurs d''un club représentent $35$ % de ses licenciés. Parmi les licenciés majeurs, $25$ % participent aux compétitions. Combien de licenciés majeurs participent aux compétitions ?'
+text: 'Les ${{28 * a}}$ licenciés mineurs d''un club représentent $\qty{35}{\percent}$ de ses licenciés. Parmi les licenciés majeurs, $\qty{25}{\percent}$ participent aux compétitions. Combien de licenciés majeurs participent aux compétitions ?'
 answer: '{{13 * a}}'
 explanation: 'Le club compte $\frac{ {{28 * a}} }{0{,}35} = {{80 * a}}$ licenciés, dont ${{80 * a}} - {{28 * a}} = {{52 * a}}$ majeurs. Donc ${{52 * a}} \times 0{,}25 = {{13 * a}}$ majeurs participent aux compétitions.'

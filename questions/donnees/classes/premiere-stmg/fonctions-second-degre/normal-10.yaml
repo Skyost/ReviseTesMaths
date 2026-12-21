@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(8, 25)'
-text: 'On clôture un terrain rectangulaire de périmètre ${{4 * a}}$ m. On note $x$ la longueur d''un de ses côtés en mètres. Quelle est l''aire maximale possible en m² ?'
+text: 'On clôture un terrain rectangulaire de périmètre $\qty{ {{4 * a}} }{m}$. On note $x$ la longueur d''un de ses côtés en mètres. Quelle est l''aire maximale possible en m² ?'
 answer: '{{a * a}}'
-explanation: 'L''autre côté mesure ${{2 * a}} - x$ m, donc $A(x) = x({{2 * a}} - x)$, de racines $0$ et ${{2 * a}}$. La parabole est tournée vers le bas : le maximum est atteint en $x = {{a}}$ et vaut ${{a}} \times {{a}} = {{a * a}}$ m².'
+explanation: 'L''autre côté mesure ${{2 * a}} - x\,\unit{m}$, donc $A(x) = x({{2 * a}} - x)$, de racines $0$ et ${{2 * a}}$. La parabole est tournée vers le bas : le maximum est atteint en $x = {{a}}$ et vaut ${{a}} \times {{a}} = \qty{ {{a * a}} }{m^2}$.'

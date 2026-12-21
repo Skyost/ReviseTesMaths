@@ -7,4 +7,4 @@ variables:
   d: 'randint(-5, 5)'
 text: 'Calculer $\det(\overrightarrow{u};\overrightarrow{v})$, avec $\overrightarrow{u}({{a}};{{b}})$ et $\overrightarrow{v}({{c}};{{d}})$.'
 answer: '{{a * d - c * b}}'
-explanation: 'On a $\det(\overrightarrow{u};\overrightarrow{v}) = {{a}} \times ({{d}}) - ({{c}}) \times ({{b}}) = {{a * d - c * b}}$.'
+explanation: 'On a $\det(\overrightarrow{u};\overrightarrow{v}) = {{a}} \times {{paren(d)}} - {{paren(c)}} \times {{paren(b)}} = {{a * d - c * b}}$.'

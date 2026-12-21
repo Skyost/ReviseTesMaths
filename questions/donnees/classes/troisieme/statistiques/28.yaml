@@ -4,4 +4,4 @@ variables:
   p: 'choice([10, 20, 25, 40, 50, 60, 75])'
 text: 'Un secteur d''un diagramme semi-circulaire mesure ${{180 * p / 100}}^\circ$. Donner la fréquence correspondante, en %.'
 answer: '{{p}}'
-explanation: 'Un diagramme semi-circulaire correspond à $180^\circ$. La fréquence vaut donc $\frac{ {{180 * p / 100}} }{180} = {{p / 100}}$, soit ${{p}}$ %.'
+explanation: 'Un diagramme semi-circulaire correspond à $180^\circ$. La fréquence vaut donc $\frac{ {{180 * p / 100}} }{180} = {{p / 100}}$, soit $\qty{ {{p}} }{\percent}$.'

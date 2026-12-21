@@ -5,4 +5,4 @@ figure:
   file: hauteur.svg
   description: Dans le parallélogramme, le côté horizontal mesure 7 cm. Le segment en pointillés qui lui est perpendiculaire mesure 4,5 cm.
 answer: 31,5
-explanation: 'La hauteur relative à la base de $7$ cm mesure $4{,}5$ cm. L''aire du parallélogramme vaut donc $7 \times 4{,}5 = 31{,}5$ cm².'
+explanation: 'La hauteur relative à la base de $\qty{7}{cm}$ mesure $\qty{4{,}5}{cm}$. L''aire du parallélogramme vaut donc $7 \times 4{,}5 = \qty{31{,}5}{cm^2}$.'

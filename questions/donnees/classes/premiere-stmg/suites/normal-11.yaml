@@ -8,4 +8,4 @@ text: 'Soit $(u_n)$ définie par $u_0 = {{a}}$ et $u_{n + 1} = {{q}}u_n - {{b}}$
 fields:
   - ['$n$', '$0$', '$1$', '$2$', '$3$']
   - ['$u_n$', '${{a}}$', '[[{{q * a - b}}]]', '[[{{q * (q * a - b) - b}}]]', '[[{{q * (q * (q * a - b) - b) - b}}]]']
-explanation: 'On applique la relation de récurrence : $u_1 = {{q}} \times {{a}} - {{b}} = {{q * a - b}}$, $u_2 = {{q}} \times {{q * a - b}} - {{b}} = {{q * (q * a - b) - b}}$ et $u_3 = {{q}} \times {{q * (q * a - b) - b}} - {{b}} = {{q * (q * (q * a - b) - b) - b}}$.'
+explanation: 'On applique la relation de récurrence : $u_1 = {{q}} \times {{a}} - {{b}} = {{q * a - b}}$, $u_2 = {{q}} \times {{paren(q * a - b)}} - {{b}} = {{q * (q * a - b) - b}}$ et $u_3 = {{q}} \times {{paren(q * (q * a - b) - b)}} - {{b}} = {{q * (q * (q * a - b) - b) - b}}$.'

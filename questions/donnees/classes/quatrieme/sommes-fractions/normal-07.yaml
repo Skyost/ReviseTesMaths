@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 6)'
-text: 'Un randonneur parcourt les $\frac{2}{5}$ de son itinéraire le matin et le tiers l''après-midi. L''itinéraire mesure ${{15 * a}}$ km. Combien de kilomètres lui reste-t-il à parcourir ?'
+text: 'Un randonneur parcourt les $\frac{2}{5}$ de son itinéraire le matin et le tiers l''après-midi. L''itinéraire mesure $\qty{ {{15 * a}} }{km}$. Combien de kilomètres lui reste-t-il à parcourir ?'
 answer: '{{4 * a}}'
-explanation: 'Il a parcouru $\frac{2}{5} + \frac{1}{3} = \frac{6}{15} + \frac{5}{15} = \frac{11}{15}$ de l''itinéraire. Il lui reste donc $\frac{4}{15}$ de ${{15 * a}}$ km : $\frac{4}{15} \times {{15 * a}} = {{4 * a}}$ km.'
+explanation: 'Il a parcouru $\frac{2}{5} + \frac{1}{3} = \frac{6}{15} + \frac{5}{15} = \frac{11}{15}$ de l''itinéraire. Il lui reste donc $\frac{4}{15}$ de $\qty{ {{15 * a}} }{km}$ : $\frac{4}{15} \times {{15 * a}} = \qty{ {{4 * a}} }{km}$.'

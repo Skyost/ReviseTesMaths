@@ -3,6 +3,6 @@ type: input
 variables:
   p: 'choice([10, 20, 30, 40, 50])'
   n: '10 * randint(3, 15)'
-text: 'Un article de ${{n}}$ € est soldé à $-{{p}}$ %. Donner le montant de la réduction, en euros.'
+text: 'Un article de $\qty{ {{n}} }{\euro}$ est soldé à $\qty{ -{{p}} }{\percent}$. Donner le montant de la réduction, en euros.'
 answer: '{{p * n / 100}}'
-explanation: 'La réduction vaut ${{p}}$ % de ${{n}}$ € : ${{p / 100}} \times {{n}} = {{p * n / 100}}$ €. (Le prix soldé vaut alors ${{n - p * n / 100}}$ €.)'
+explanation: 'La réduction vaut $\qty{ {{p}} }{\percent}$ de $\qty{ {{n}} }{\euro}$ : ${{p / 100}} \times {{n}} = \qty{ {{p * n / 100}} }{\euro}$. (Le prix soldé vaut alors $\qty{ {{n - p * n / 100}} }{\euro}$.)'

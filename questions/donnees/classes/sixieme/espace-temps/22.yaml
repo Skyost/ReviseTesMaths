@@ -2,7 +2,7 @@ category: quick
 type: input
 variables:
   a: 'randint(1, 8)'
-text: 'Exprimer ${{a}}$ h $30$ min en heures, en écriture décimale.'
+text: 'Exprimer $\qty{ {{a}} }{h}\ \qty{30}{min}$ en heures, en écriture décimale.'
 decimalOnly: true
 answer: '{{a + 0.5}}'
-explanation: 'Une demi-heure correspond à $0{,}5$ h : donc $30$ min $= 0{,}5$ h. Alors ${{a}}$ h $30$ min $= {{a}} + 0{,}5 = {{a + 0.5}}$ h.'
+explanation: 'Une demi-heure correspond à $\qty{0{,}5}{h}$ : donc $\qty{30}{min} = \qty{0{,}5}{h}$. Alors $\qty{ {{a}} }{h}\ \qty{30}{min} = {{a}} + 0{,}5 = \qty{ {{a + 0.5}} }{h}$.'

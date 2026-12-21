@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   s: 'choice([["l''augmenter", 1], ["la diminuer", -1]])'
   p: 'randint(5, 300)'
-text: 'Par quel nombre faut-il multiplier une quantité pour {{s[0]}} de ${{p / 10}}$ % ?'
+text: 'Par quel nombre faut-il multiplier une quantité pour {{s[0]}} de $\qty{ {{p / 10}} }{\percent}$ ?'
 answer: '{{1 + s[1] * p / 1000}}'
 explanation: 'Le coefficient multiplicateur est $1 + t$, où $t = {{s[1] * p / 1000}}$ est le taux d''évolution. Il vaut donc ${{1 + s[1] * p / 1000}}$.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(28, 52)'
   b: 'randint(12, 25)'
-text: 'Un terrain rectangulaire mesure ${{a}}$ m sur ${{b}}$ m. On laisse une ouverture de $4$ m et on pose trois rangées de fil sur le reste du contour. Quelle longueur de fil faut-il en m ?'
+text: 'Un terrain rectangulaire mesure $\qty{ {{a}} }{m}$ sur $\qty{ {{b}} }{m}$. On laisse une ouverture de $\qty{4}{m}$ et on pose trois rangées de fil sur le reste du contour. Quelle longueur de fil faut-il en m ?'
 answer: '{{3 * (2 * (a + b) - 4)}}'
-explanation: 'Le périmètre du terrain vaut $2 \times ({{a}} + {{b}}) = {{2 * (a + b)}}$ m. Une rangée de fil mesure donc ${{2 * (a + b)}} - 4 = {{2 * (a + b) - 4}}$ m. Pour trois rangées, il faut $3 \times {{2 * (a + b) - 4}} = {{3 * (2 * (a + b) - 4)}}$ m de fil.'
+explanation: 'Le périmètre du terrain vaut $2 \times ({{a}} + {{b}}) = \qty{ {{2 * (a + b)}} }{m}$. Une rangée de fil mesure donc ${{2 * (a + b)}} - 4 = \qty{ {{2 * (a + b) - 4}} }{m}$. Pour trois rangées, il faut $3 \times {{2 * (a + b) - 4}} = \qty{ {{3 * (2 * (a + b) - 4)}} }{m}$ de fil.'

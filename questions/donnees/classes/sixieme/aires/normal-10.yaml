@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 8)'
   b: 'randint(3, 8)'
-text: 'Une figure est composée d''un rectangle de ${{2 * a}}$ cm sur ${{b}}$ cm et d''un triangle de base ${{2 * a}}$ cm et de hauteur $3$ cm, sans superposition. Déterminer son aire en cm².'
+text: 'Une figure est composée d''un rectangle de $\qty{ {{2 * a}} }{cm}$ sur $\qty{ {{b}} }{cm}$ et d''un triangle de base $\qty{ {{2 * a}} }{cm}$ et de hauteur $\qty{3}{cm}$, sans superposition. Déterminer son aire en cm².'
 answer: '{{2 * a * b + 3 * a}}'
-explanation: 'Le rectangle a pour aire ${{2 * a}} \times {{b}} = {{2 * a * b}}$ cm² et le triangle $\frac{ {{2 * a}} \times 3}{2} = {{3 * a}}$ cm². Les deux figures ne se superposent pas, donc l''aire totale vaut ${{2 * a * b}} + {{3 * a}} = {{2 * a * b + 3 * a}}$ cm².'
+explanation: 'Le rectangle a pour aire ${{2 * a}} \times {{b}} = \qty{ {{2 * a * b}} }{cm^2}$ et le triangle $\frac{ {{2 * a}} \times 3}{2} = \qty{ {{3 * a}} }{cm^2}$. Les deux figures ne se superposent pas, donc l''aire totale vaut ${{2 * a * b}} + {{3 * a}} = \qty{ {{2 * a * b + 3 * a}} }{cm^2}$.'

@@ -10,12 +10,12 @@ text: |-
 
   Quelles affirmations sont vraies ?
 choices:
-  - $80$ % des clients du matin paient par carte.
-  - $40$ % des clients viennent le matin.
-  - $64$ % des clients paient par carte le matin.
-  - $80$ % de l'ensemble des clients paient par carte.
+  - $\qty{80}{\percent}$ des clients du matin paient par carte.
+  - $\qty{40}{\percent}$ des clients viennent le matin.
+  - $\qty{64}{\percent}$ des clients paient par carte le matin.
+  - $\qty{80}{\percent}$ de l'ensemble des clients paient par carte.
 answers:
   - 1
   - 2
   - 4
-explanation: 'Le matin, $\frac{64}{80} = 0{,}8$ : $80$ % paient par carte. Sur les $200$ clients, $\frac{80}{200} = 40$ % viennent le matin, et $\frac{160}{200} = 80$ % paient par carte. En revanche, $\frac{64}{200} = 32$ % paient par carte le matin.'
+explanation: 'Le matin, $\frac{64}{80} = 0{,}8$ : $\qty{80}{\percent}$ paient par carte. Sur les $200$ clients, $\frac{80}{200} = \qty{40}{\percent}$ viennent le matin, et $\frac{160}{200} = \qty{80}{\percent}$ paient par carte. En revanche, $\frac{64}{200} = \qty{32}{\percent}$ paient par carte le matin.'

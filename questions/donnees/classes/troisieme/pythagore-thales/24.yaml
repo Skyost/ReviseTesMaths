@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   t: 'choice([[15, 6], [20, 5], [10, 4], [25, 15], [8, 6], [12, 3], [20, 16]])'
-text: 'Un segment de ${{t[0]}}$ cm devient un segment de ${{t[1]}}$ cm après réduction. Donner le rapport de cette réduction.'
+text: 'Un segment de $\qty{ {{t[0]}} }{cm}$ devient un segment de $\qty{ {{t[1]}} }{cm}$ après réduction. Donner le rapport de cette réduction.'
 answer: '{{t[1] / t[0]}}'
 explanation: 'Le rapport est le quotient de la longueur obtenue par la longueur initiale : ${{t[1]}} \div {{t[0]}} = {{t[1] / t[0]}}$.'

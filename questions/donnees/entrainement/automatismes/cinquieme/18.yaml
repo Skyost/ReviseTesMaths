@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   b: 'randint(4, 12)'
   h: 'randint(3, 9)'
-text: 'Un parallélogramme a un côté de ${{b}}$ cm et une hauteur associée de ${{h}}$ cm. Quelle est son aire, en cm² ?'
+text: 'Un parallélogramme a un côté de $\qty{ {{b}} }{cm}$ et une hauteur associée de $\qty{ {{h}} }{cm}$. Quelle est son aire, en cm² ?'
 answer: '{{b * h}}'
-explanation: 'L''aire d''un parallélogramme est égale à $\text{côté} \times \text{hauteur associée}$ : ${{b}} \times {{h}} = {{b * h}}$. L''aire vaut donc ${{b * h}}$ cm².'
+explanation: 'L''aire d''un parallélogramme est égale à $\text{côté} \times \text{hauteur associée}$ : ${{b}} \times {{h}} = {{b * h}}$. L''aire vaut donc $\qty{ {{b * h}} }{cm^2}$.'

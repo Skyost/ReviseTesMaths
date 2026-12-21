@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(1, 8)'
   b: 'randint(1, 8)'
-text: 'Un magasin réalise ${{10 * a}}$ % de ses ventes en ligne. Parmi ces ventes, ${{10 * b}}$ % sont livrées en point relais. Quel pourcentage de l''ensemble des ventes est réalisé en ligne avec livraison en point relais ?'
+text: 'Un magasin réalise $\qty{ {{10 * a}} }{\percent}$ de ses ventes en ligne. Parmi ces ventes, $\qty{ {{10 * b}} }{\percent}$ sont livrées en point relais. Quel pourcentage de l''ensemble des ventes est réalisé en ligne avec livraison en point relais ?'
 answer: '{{a * b}}'
-explanation: 'On a ${{b / 10}} \times {{a / 10}} = {{a * b / 100}}$ : cela représente donc ${{a * b}}$ % des ventes.'
+explanation: 'On a ${{b / 10}} \times {{a / 10}} = {{a * b / 100}}$ : cela représente donc $\qty{ {{a * b}} }{\percent}$ des ventes.'

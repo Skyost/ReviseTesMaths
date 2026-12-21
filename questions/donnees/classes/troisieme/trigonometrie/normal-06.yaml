@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(5, 13)'
   b: 'randint(3, 8) / 10'
-text: 'Le triangle $PQR$ est rectangle en $Q$. On a $PQ = {{a * b}}$ cm et $PR = {{a}}$ cm. Calculer la mesure en degrés de $\widehat{RPQ}$. Arrondir au dixième.'
+text: 'Le triangle $PQR$ est rectangle en $Q$. On a $PQ = \qty{ {{a * b}} }{cm}$ et $PR = \qty{ {{a}} }{cm}$. Calculer la mesure en degrés de $\widehat{RPQ}$. Arrondir au dixième.'
 answer: '{{round(acos(b) * 1800 / pi) / 10}}'
 explanation: 'Dans le triangle $PQR$ rectangle en $Q$ : $\cos(\widehat{RPQ}) = \frac{PQ}{PR} = \frac{ {{a * b}} }{ {{a}} } = {{b}}$. Donc $\widehat{RPQ} = \arccos({{b}}) \approx {{round(acos(b) * 1800 / pi) / 10}}^\circ$.'

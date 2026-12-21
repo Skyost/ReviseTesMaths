@@ -10,4 +10,4 @@ text: |-
 
   Quelle est la différence, en points de pourcentage, entre la fréquence du télétravail parmi les cadres et celle des cadres parmi les salariés en télétravail ?
 answer: '20'
-explanation: 'Parmi les cadres : $\frac{48}{60} = 0{,}8 = 80$ %. Parmi les télétravailleurs : $\frac{48}{80} = 0{,}6 = 60$ %. L''écart vaut donc $80 - 60 = 20$ points.'
+explanation: 'Parmi les cadres : $\frac{48}{60} = 0{,}8 = \qty{80}{\percent}$. Parmi les télétravailleurs : $\frac{48}{80} = 0{,}6 = \qty{60}{\percent}$. L''écart vaut donc $80 - 60 = 20$ points.'

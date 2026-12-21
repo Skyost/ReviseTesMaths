@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(11, 48)'
-text: 'La fréquentation d''un site Internet a baissé de ${{a}}$ %. De quel pourcentage doit-elle augmenter pour retrouver son niveau initial ? Arrondir au dixième.'
+text: 'La fréquentation d''un site Internet a baissé de $\qty{ {{a}} }{\percent}$. De quel pourcentage doit-elle augmenter pour retrouver son niveau initial ? Arrondir au dixième.'
 answer: '{{round(1000 * a / (100 - a)) / 10}}'
-explanation: 'Le taux réciproque vaut $\frac{1}{ {{1 - a / 100}} } - 1 \approx {{round(1000 * a / (100 - a)) / 1000}}$, soit environ ${{round(1000 * a / (100 - a)) / 10}}$ %.'
+explanation: 'Le taux réciproque vaut $\frac{1}{ {{1 - a / 100}} } - 1 \approx {{round(1000 * a / (100 - a)) / 1000}}$, soit environ $\qty{ {{round(1000 * a / (100 - a)) / 10}} }{\percent}$.'

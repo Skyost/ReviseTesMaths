@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Un cylindre de révolution a pour diamètre $3$ cm et pour hauteur $8$ cm. Donner la valeur exacte de son volume en cm³.
+text: Un cylindre de révolution a pour diamètre $\qty{3}{cm}$ et pour hauteur $\qty{8}{cm}$. Donner la valeur exacte de son volume en cm³.
 choices:
   - $18\pi$
   - $72\pi$
@@ -8,4 +8,4 @@ choices:
   - $6\pi$
 answers:
   - 1
-explanation: 'Le rayon vaut $3 \div 2 = 1{,}5$ cm. Alors : $\mathcal{V} = \pi \times 1{,}5^2 \times 8 = \pi \times 2{,}25 \times 8 = 18\pi$ cm³.'
+explanation: 'Le rayon vaut $3 \div 2 = \qty{1{,}5}{cm}$. Alors : $\mathcal{V} = \pi \times 1{,}5^2 \times 8 = \pi \times 2{,}25 \times 8 = 18\pi\,\unit{cm^3}$.'

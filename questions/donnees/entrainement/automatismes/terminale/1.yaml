@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   p: '10 * randint(1, 6)'
   q: '5 * randint(2, 16)'
-text: 'Dans une entreprise, ${{p}}$ % des salariés sont des cadres, et ${{q}}$ % des cadres travaillent à Lyon. Quel pourcentage des salariés sont des cadres travaillant à Lyon ?'
+text: 'Dans une entreprise, $\qty{ {{p}} }{\percent}$ des salariés sont des cadres, et $\qty{ {{q}} }{\percent}$ des cadres travaillent à Lyon. Quel pourcentage des salariés sont des cadres travaillant à Lyon ?'
 answer: '{{p * q / 100}}'
-explanation: 'On calcule une proportion de proportion : ${{p / 100}} \times {{q / 100}} = {{p * q / 10000}}$, soit ${{p * q / 100}}$ %.'
+explanation: 'On calcule une proportion de proportion : ${{p / 100}} \times {{q / 100}} = {{p * q / 10000}}$, soit $\qty{ {{p * q / 100}} }{\percent}$.'

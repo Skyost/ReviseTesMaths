@@ -4,6 +4,8 @@ decimalOnly: true
 variables:
   a: 'randint(11, 98) * 10 + 5'
   k: 'choice([3, 4, 5, 6, -1, -2, -3])'
-text: 'La notation scientifique de ${{a / 100 * 10^k}}$ est ${{a / 100}} \times 10^n$. Déterminer l''entier $n$.'
+  # Multiplier ou diviser par une puissance de 10 exacte évite les erreurs d'arrondi.
+  x: 'k >= 2 ? a * 10^(k - 2) : a / 10^(2 - k)'
+text: 'La notation scientifique de ${{x}}$ est ${{a / 100}} \times 10^n$. Déterminer l''entier $n$.'
 answer: '{{k}}'
-explanation: 'On compare les deux nombres : on passe de ${{a / 100}}$ à ${{a / 100 * 10^k}}$ en {{k > 0 ? "multipliant" : "divisant"}} par $10^{ {{abs(k)}} }$. Donc $n = {{k}}$.'
+explanation: 'On compare les deux nombres : on passe de ${{a / 100}}$ à ${{x}}$ en {{k > 0 ? "multipliant" : "divisant"}} par $10^{ {{abs(k)}} }$. Donc $n = {{k}}$.'

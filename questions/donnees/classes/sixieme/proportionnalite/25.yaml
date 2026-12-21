@@ -4,4 +4,4 @@ variables:
   t: 'choice([[20, 5], [20, 4], [25, 5], [50, 10], [40, 10], [20, 7], [50, 17]])'
 text: 'Dans une classe de ${{t[0]}}$ élèves, ${{t[1]}}$ sont externes. Quel pourcentage des élèves sont externes ?'
 answer: '{{100 * t[1] / t[0]}}'
-explanation: 'On écrit la proportion avec le dénominateur $100$ : $\frac{ {{t[1]}} }{ {{t[0]}} } = \frac{ {{100 * t[1] / t[0]}} }{100}$. Il y a donc ${{100 * t[1] / t[0]}}$ % d''externes.'
+explanation: 'On écrit la proportion avec le dénominateur $100$ : $\frac{ {{t[1]}} }{ {{t[0]}} } = \frac{ {{100 * t[1] / t[0]}} }{100}$. Il y a donc $\qty{ {{100 * t[1] / t[0]}} }{\percent}$ d''externes.'

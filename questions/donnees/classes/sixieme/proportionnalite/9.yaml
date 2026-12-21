@@ -8,4 +8,4 @@ text: 'Le prix des poires est proportionnel à leur masse. Compléter le tableau
 fields:
   - ['Masse (kg)', '$1$', '${{a}}$', '${{a * b}}$']
   - ['Prix (€)', '${{p}}$', '[[{{a * p}}]]', '[[{{a * b * p}}]]']
-explanation: 'On multiplie chaque masse par le prix d''un kilogramme, ${{p}}$ € : ${{a}} \times {{p}} = {{a * p}}$ et ${{a * b}} \times {{p}} = {{a * b * p}}$. Les prix sont donc ${{a * p}}$ € et ${{a * b * p}}$ €.'
+explanation: 'On multiplie chaque masse par le prix d''un kilogramme, $\qty{ {{p}} }{\euro}$ : ${{a}} \times {{p}} = {{a * p}}$ et ${{a * b}} \times {{p}} = {{a * b * p}}$. Les prix sont donc $\qty{ {{a * p}} }{\euro}$ et $\qty{ {{a * b * p}} }{\euro}$.'

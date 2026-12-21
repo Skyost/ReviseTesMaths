@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(34, 56)'
   b: 'randint(10, 28)'
-text: 'Un train part de Bordeaux à $8$ h ${{a}}$ et arrive à Toulouse à $11$ h ${{b}}$. Quelle est la durée du trajet en minutes ?'
+text: 'Un train part de Bordeaux à $\qty{8}{h}\ {{a}}$ et arrive à Toulouse à $\qty{11}{h}\ {{b}}$. Quelle est la durée du trajet en minutes ?'
 answer: '{{180 - a + b}}'
-explanation: 'On décompose le trajet : de $8$ h ${{a}}$ à $9$ h, il s''écoule ${{60 - a}}$ min ; de $9$ h à $11$ h, $2$ h $= 120$ min ; de $11$ h à $11$ h ${{b}}$, ${{b}}$ min. Le trajet dure donc ${{60 - a}} + 120 + {{b}} = {{180 - a + b}}$ min.'
+explanation: 'On décompose le trajet : de $\qty{8}{h}\ {{a}}$ à $\qty{9}{h}$, il s''écoule $\qty{ {{60 - a}} }{min}$ ; de $\qty{9}{h}$ à $\qty{11}{h}$, $\qty{2}{h} = \qty{120}{min}$ ; de $\qty{11}{h}$ à $\qty{11}{h}\ {{b}}$, $\qty{ {{b}} }{min}$. Le trajet dure donc ${{60 - a}} + 120 + {{b}} = \qty{ {{180 - a + b}} }{min}$.'

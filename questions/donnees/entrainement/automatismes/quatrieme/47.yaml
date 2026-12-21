@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   r: 'randint(2, 12)'
-text: 'L''aire d''un disque de rayon ${{r}}$ cm, en cm², s''écrit $k\pi$. Quelle est la valeur de $k$ ?'
+text: 'L''aire d''un disque de rayon $\qty{ {{r}} }{cm}$, en cm², s''écrit $k\pi$. Quelle est la valeur de $k$ ?'
 answer: '{{r * r}}'
 explanation: 'L''aire d''un disque est $\pi \times r^2 = \pi \times {{r}}^2 = {{r * r}}\pi$. Donc $k = {{r * r}}$.'

@@ -4,6 +4,6 @@ variables:
   n: 'randint(11, 59)'
 conditions:
   - 'n % 10 != 0'
-text: 'Un pentagone régulier a pour côté ${{n / 10}}$ cm. Donner son périmètre, en cm.'
+text: 'Un pentagone régulier a pour côté $\qty{ {{n / 10}} }{cm}$. Donner son périmètre, en cm.'
 answer: '{{n / 2}}'
-explanation: 'Un pentagone régulier a cinq côtés de même longueur. Son périmètre vaut donc $5 \times {{n / 10}} = {{n / 2}}$ cm.'
+explanation: 'Un pentagone régulier a cinq côtés de même longueur. Son périmètre vaut donc $5 \times {{n / 10}} = \qty{ {{n / 2}} }{cm}$.'

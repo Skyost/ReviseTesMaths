@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(5, 80)'
-text: 'Une quantité augmente de ${{a}}$ %. Quel pourcentage de la quantité initiale obtient-on ?'
+text: 'Une quantité augmente de $\qty{ {{a}} }{\percent}$. Quel pourcentage de la quantité initiale obtient-on ?'
 answer: '{{100 + a}}'
-explanation: 'La quantité initiale représente $100$ %. On y ajoute ${{a}}$ % : on obtient $100 + {{a}} = {{100 + a}}$ % de la quantité initiale.'
+explanation: 'La quantité initiale représente $\qty{100}{\percent}$. On y ajoute $\qty{ {{a}} }{\percent}$ : on obtient $100 + {{a}} = \qty{ {{100 + a}} }{\percent}$ de la quantité initiale.'

@@ -5,4 +5,4 @@ variables:
   b: 'randint(10, 45)'
 text: 'Une entreprise fabrique $x$ objets. Son coût de production est donné en euros par une fonction affine $C$. On sait que $C(20) = {{20 * a + 10 * b}}$ et $C(50) = {{50 * a + 10 * b}}$. Quel est le montant des frais fixes en euros ?'
 answer: '{{10 * b}}'
-explanation: 'Le coefficient directeur vaut $\frac{ {{50 * a + 10 * b}} - {{20 * a + 10 * b}} }{50 - 20} = {{a}}$. Les frais fixes valent $C(0) = {{20 * a + 10 * b}} - {{a}} \times 20 = {{10 * b}}$ €.'
+explanation: 'Le coefficient directeur vaut $\frac{ {{50 * a + 10 * b}} - {{20 * a + 10 * b}} }{50 - 20} = {{a}}$. Les frais fixes valent $C(0) = {{20 * a + 10 * b}} - {{a}} \times 20 = \qty{ {{10 * b}} }{\euro}$.'

@@ -7,4 +7,4 @@ conditions:
   - '(n * p) % 100 == 0'
 text: 'Dans un lycée de ${{n}}$ élèves, ${{n * p / 100}}$ étudient l''espagnol. Donner la proportion d''élèves étudiant l''espagnol, en %.'
 answer: '{{p}}'
-explanation: 'La proportion vaut $\frac{ {{n * p / 100}} }{ {{n}} } = {{p / 100}}$, soit ${{p}}$ %.'
+explanation: 'La proportion vaut $\frac{ {{n * p / 100}} }{ {{n}} } = {{p / 100}}$, soit $\qty{ {{p}} }{\percent}$.'

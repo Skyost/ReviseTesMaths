@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(1, 9)'
   b: 'randint(2, 12)'
-text: 'Il fait $-{{a}}$ °C. La température baisse de ${{b}}$ °C. Quelle est la nouvelle température, en °C ?'
+text: 'Il fait $\qty{ -{{a}} }{\degreeCelsius}$. La température baisse de $\qty{ {{b}} }{\degreeCelsius}$. Quelle est la nouvelle température, en °C ?'
 answer: '{{-a - b}}'
-explanation: 'Une baisse se traduit par une soustraction : $-{{a}} - {{b}} = {{-a - b}}$. Il fait donc ${{-a - b}}$ °C.'
+explanation: 'Une baisse se traduit par une soustraction : $-{{a}} - {{b}} = {{-a - b}}$. Il fait donc $\qty{ {{-a - b}} }{\degreeCelsius}$.'

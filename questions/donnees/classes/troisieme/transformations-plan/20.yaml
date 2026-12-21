@@ -3,6 +3,6 @@ type: input
 variables:
   k: 'randint(2, 4)'
   l: 'randint(2, 9)'
-text: 'Une homothétie de rapport $-{{k}}$ transforme un segment de ${{l}}$ cm en un segment de quelle longueur, en cm ?'
+text: 'Une homothétie de rapport $-{{k}}$ transforme un segment de $\qty{ {{l}} }{cm}$ en un segment de quelle longueur, en cm ?'
 answer: '{{k * l}}'
-explanation: 'Les longueurs sont multipliées par la valeur absolue du rapport, ${{k}}$ : ${{k}} \times {{l}} = {{k * l}}$ cm. (Le signe indique seulement la position de l''image par rapport au centre.)'
+explanation: 'Les longueurs sont multipliées par la valeur absolue du rapport, ${{k}}$ : ${{k}} \times {{l}} = \qty{ {{k * l}} }{cm}$. (Le signe indique seulement la position de l''image par rapport au centre.)'

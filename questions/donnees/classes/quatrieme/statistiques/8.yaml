@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(10, 40)'
   b: 'randint(10, 40)'
-text: 'Une série est répartie en trois catégories de fréquences respectives ${{a}}$ %, ${{b}}$ % et $x$ %. Déterminer $x$.'
+text: 'Une série est répartie en trois catégories de fréquences respectives $\qty{ {{a}} }{\percent}$, $\qty{ {{b}} }{\percent}$ et $x\,\unit{\percent}$. Déterminer $x$.'
 answer: '{{100 - a - b}}'
-explanation: 'La somme des fréquences vaut $100$ %. Donc $x = 100 - {{a}} - {{b}} = {{100 - a - b}}$.'
+explanation: 'La somme des fréquences vaut $\qty{100}{\percent}$. Donc $x = 100 - {{a}} - {{b}} = {{100 - a - b}}$.'

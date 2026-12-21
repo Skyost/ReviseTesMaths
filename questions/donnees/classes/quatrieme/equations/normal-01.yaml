@@ -6,6 +6,7 @@ variables:
   b: 'randint(1, 9)'
   s: 'randint(2, 9)'
 conditions:
+  - 'a - c > 1'
   - '(a - c) * s - b > 0'
 text: 'Résoudre l''équation ${{a}}x - {{b}} = {{c}}x + {{(a - c) * s - b}}$.'
 answer: '{{s}}'

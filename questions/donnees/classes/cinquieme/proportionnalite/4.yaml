@@ -10,4 +10,4 @@ text: 'À vitesse constante, la distance parcourue est proportionnelle à la dur
 fields:
   - ['Temps (h)', '${{a}}$', '${{b}}$', '${{a + b}}$']
   - ['Distance (km)', '${{v * a}}$', '[[{{v * b}}]]', '[[{{v * (a + b)}}]]']
-explanation: 'Le coefficient vaut ${{v * a}} \div {{a}} = {{v}}$ : on parcourt ${{v}}$ km par heure. Alors ${{b}} \times {{v}} = {{v * b}}$ km, et ${{a + b}} \times {{v}} = {{v * (a + b)}}$ km (on peut aussi additionner les deux premières colonnes).'
+explanation: 'Le coefficient vaut ${{v * a}} \div {{a}} = {{v}}$ : on parcourt $\qty{ {{v}} }{km}$ par heure. Alors ${{b}} \times {{v}} = \qty{ {{v * b}} }{km}$, et ${{a + b}} \times {{v}} = \qty{ {{v * (a + b)}} }{km}$ (on peut aussi additionner les deux premières colonnes).'

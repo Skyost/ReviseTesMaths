@@ -3,6 +3,6 @@ type: input
 variables:
   a: randint(2, 6)
   b: randint(4, 10)
-text: On empile ${{a}}$ couches de ${{b}}$ petits cubes de $1$ cm³ chacun. Donner le volume obtenu en cm³.
+text: On empile ${{a}}$ couches de ${{b}}$ petits cubes de $\qty{1}{cm^3}$ chacun. Donner le volume obtenu en cm³.
 answer: '{{a*b}}'
-explanation: 'Chaque couche contient ${{b}}$ cubes de $1$ cm³, soit ${{b}}$ cm³. Le volume total vaut donc ${{a}} \times {{b}} = {{a*b}}$ cm³.'
+explanation: 'Chaque couche contient ${{b}}$ cubes de $\qty{1}{cm^3}$, soit $\qty{ {{b}} }{cm^3}$. Le volume total vaut donc ${{a}} \times {{b}} = \qty{ {{a*b}} }{cm^3}$.'

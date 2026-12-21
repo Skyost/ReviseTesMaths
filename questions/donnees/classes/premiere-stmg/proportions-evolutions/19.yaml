@@ -4,4 +4,4 @@ variables:
   a: 'randint(1, 20) / 10'
 text: 'Une quantité est multipliée par ${{1 + a}}$. Quel est le pourcentage d''augmentation ?'
 answer: '{{100 * a}}'
-explanation: 'On a ${{1 + a}} = 1 + {{a}}$ : c''est donc une hausse de ${{100 * a}}$ %.'
+explanation: 'On a ${{1 + a}} = 1 + {{a}}$ : c''est donc une hausse de $\qty{ {{100 * a}} }{\percent}$.'

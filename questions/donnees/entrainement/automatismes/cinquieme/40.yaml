@@ -2,9 +2,9 @@ category: quick
 type: association
 text: 'Associer chaque fraction au pourcentage égal.'
 associations:
-  '$\frac{1}{2}$': '$50$ %'
-  '$\frac{1}{4}$': '$25$ %'
-  '$\frac{3}{4}$': '$75$ %'
-  '$\frac{1}{5}$': '$20$ %'
-  '$\frac{1}{10}$': '$10$ %'
+  '$\frac{1}{2}$': '$\qty{50}{\percent}$'
+  '$\frac{1}{4}$': '$\qty{25}{\percent}$'
+  '$\frac{3}{4}$': '$\qty{75}{\percent}$'
+  '$\frac{1}{5}$': '$\qty{20}{\percent}$'
+  '$\frac{1}{10}$': '$\qty{10}{\percent}$'
 explanation: 'On écrit chaque fraction avec le dénominateur $100$ : $\frac{1}{2} = \frac{50}{100}$, $\frac{1}{4} = \frac{25}{100}$, $\frac{3}{4} = \frac{75}{100}$, $\frac{1}{5} = \frac{20}{100}$ et $\frac{1}{10} = \frac{10}{100}$.'

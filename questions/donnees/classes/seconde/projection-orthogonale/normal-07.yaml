@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(43, 95) / 10'
   b: 'randint(22, 62)'
-text: 'Un segment $[AB]$ de longueur ${{a}}$ cm fait un angle de ${{b}}^\circ$ avec une droite $(d)$ passant par $A$. On note $H$ le projeté orthogonal de $B$ sur $(d)$. Calculer $AH$ en cm. Arrondir au centième.'
+text: 'Un segment $[AB]$ de longueur $\qty{ {{a}} }{cm}$ fait un angle de ${{b}}^\circ$ avec une droite $(d)$ passant par $A$. On note $H$ le projeté orthogonal de $B$ sur $(d)$. Calculer $AH$ en cm. Arrondir au centième.'
 answer: '{{round(100 * a * cos(b * pi / 180)) / 100}}'
-explanation: 'Dans le triangle $AHB$ rectangle en $H$ : $\cos({{b}}^\circ) = \frac{AH}{AB}$. Donc $AH = {{a}} \times \cos({{b}}^\circ) \approx {{round(100 * a * cos(b * pi / 180)) / 100}}$ cm.'
+explanation: 'Dans le triangle $AHB$ rectangle en $H$ : $\cos({{b}}^\circ) = \frac{AH}{AB}$. Donc $AH = {{a}} \times \cos({{b}}^\circ) \approx \qty{ {{round(100 * a * cos(b * pi / 180)) / 100}} }{cm}$.'

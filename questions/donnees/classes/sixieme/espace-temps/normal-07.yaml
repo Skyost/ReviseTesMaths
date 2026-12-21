@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(32, 57)'
   b: 'randint(10, 35)'
-text: 'Un bateau quitte le port à $23$ h ${{a}}$ et revient le lendemain à $1$ h ${{b}}$. Combien de minutes a duré la sortie ?'
+text: 'Un bateau quitte le port à $\qty{23}{h}\ {{a}}$ et revient le lendemain à $\qty{1}{h}\ {{b}}$. Combien de minutes a duré la sortie ?'
 answer: '{{120 - a + b}}'
-explanation: 'De $23$ h ${{a}}$ à minuit, il s''écoule ${{60 - a}}$ min ; de minuit à $1$ h ${{b}}$, il s''écoule $60 + {{b}} = {{60 + b}}$ min. La sortie a donc duré ${{60 - a}} + {{60 + b}} = {{120 - a + b}}$ min.'
+explanation: 'De $\qty{23}{h}\ {{a}}$ à minuit, il s''écoule $\qty{ {{60 - a}} }{min}$ ; de minuit à $\qty{1}{h}\ {{b}}$, il s''écoule $60 + {{b}} = \qty{ {{60 + b}} }{min}$. La sortie a donc duré ${{60 - a}} + {{60 + b}} = \qty{ {{120 - a + b}} }{min}$.'

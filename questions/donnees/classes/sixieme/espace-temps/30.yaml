@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Une durée de $3\,600$ s est égale à une durée de $60$ min.
+text: Une durée de $\qty{3\,600}{s}$ est égale à une durée de $\qty{60}{min}$.
 answer: true
-explanation: 'Pour passer des secondes aux minutes, on divise par $60$ : $3\,600 \div 60 = 60$. Donc $3\,600$ s $= 60$ min : l''affirmation est vraie.'
+explanation: 'Pour passer des secondes aux minutes, on divise par $60$ : $3\,600 \div 60 = 60$. Donc $\qty{3\,600}{s} = \qty{60}{min}$ : l''affirmation est vraie.'

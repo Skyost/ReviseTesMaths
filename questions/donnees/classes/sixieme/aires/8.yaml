@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Combien de cm² y a-t-il dans $1$ m² ?
+text: Combien de cm² y a-t-il dans $\qty{1}{m^2}$ ?
 answer: '10000'
-explanation: 'Comme $1$ m $= 100$ cm, un carré de $1$ m de côté a pour aire $100 \times 100 = 10\,000$ cm². Il y a donc $10\,000$ cm² dans $1$ m².'
+explanation: 'Comme $\qty{1}{m} = \qty{100}{cm}$, un carré de $\qty{1}{m}$ de côté a pour aire $100 \times 100 = \qty{10\,000}{cm^2}$. Il y a donc $\qty{10\,000}{cm^2}$ dans $\qty{1}{m^2}$.'

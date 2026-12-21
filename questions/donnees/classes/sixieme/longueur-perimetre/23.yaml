@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Un triangle équilatéral de côté $4{,}5$ cm a pour périmètre …
+text: Un triangle équilatéral de côté $\qty{4{,}5}{cm}$ a pour périmètre …
 fillBlank: true
 choices:
-  - $13{,}5$ cm
-  - $18$ cm
-  - $9$ cm
+  - $\qty{13{,}5}{cm}$
+  - $\qty{18}{cm}$
+  - $\qty{9}{cm}$
 answers:
   - 1
-explanation: 'Les trois côtés d''un triangle équilatéral ont la même longueur. Son périmètre vaut donc $3 \times 4{,}5 = 13{,}5$ cm.'
+explanation: 'Les trois côtés d''un triangle équilatéral ont la même longueur. Son périmètre vaut donc $3 \times 4{,}5 = \qty{13{,}5}{cm}$.'

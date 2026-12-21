@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 12)'
-text: 'Deux cercles de centres distincts $O$ et $O''$ sont symétriques par rapport à $(d)$. On a $OO'' = {{2 * a}}$ cm. Le premier cercle a pour rayon ${{a}}$ cm. Combien de points de ce cercle appartiennent à $(d)$ ?'
+text: 'Deux cercles de centres distincts $O$ et $O''$ sont symétriques par rapport à $(d)$. On a $OO'' = \qty{ {{2 * a}} }{cm}$. Le premier cercle a pour rayon $\qty{ {{a}} }{cm}$. Combien de points de ce cercle appartiennent à $(d)$ ?'
 answer: '1'
-explanation: 'La droite $(d)$ est la médiatrice de $[OO'']$ : le centre $O$ est donc à ${{2 * a}} \div 2 = {{a}}$ cm de $(d)$, c''est-à-dire exactement un rayon. Le cercle touche donc $(d)$ en un seul point, le milieu de $[OO'']$. Il y a donc $1$ point commun.'
+explanation: 'La droite $(d)$ est la médiatrice de $[OO'']$ : le centre $O$ est donc à ${{2 * a}} \div 2 = \qty{ {{a}} }{cm}$ de $(d)$, c''est-à-dire exactement un rayon. Le cercle touche donc $(d)$ en un seul point, le milieu de $[OO'']$. Il y a donc $1$ point commun.'

@@ -10,7 +10,7 @@ parameters:
   size: [1, 2, 3]
   negatives: [false, true]
 variables:
-  ops: '["+", "-", "\times", "\div"]'
+  ops: '["+", "-", "\\times", "\\div"]'
   lo: '[1, 10, 100][size - 1]'
   hi: '[10, 100, 1000][size - 1]'
   a: '(negatives && randint(0, 3) == 0 ? -1 : 1) * (inner >= 2 && size > 1 ? randint(1, 10) * lo : randint(lo, hi))'
@@ -28,8 +28,8 @@ variables:
   pc: 'c < 0 ? "(" + c + ")" : "" + c'
   pv: 'i < 0 ? "(" + i + ")" : "" + i'
   inside: 'px + " " + ops[inner] + " " + pb'
-  calc: 'outer == 3 ? (i * k) + " \div (" + inside + ")" : (first ? "(" + inside + ") " + ops[outer] + " " + pc : pc + " " + ops[outer] + " (" + inside + ")")'
-  step: 'outer == 3 ? (i * k) + " \div " + pv : (first ? pv + " " + ops[outer] + " " + pc : pc + " " + ops[outer] + " " + pv)'
+  calc: 'outer == 3 ? (i * k) + " \\div (" + inside + ")" : (first ? "(" + inside + ") " + ops[outer] + " " + pc : pc + " " + ops[outer] + " (" + inside + ")")'
+  step: 'outer == 3 ? (i * k) + " \\div " + pv : (first ? pv + " " + ops[outer] + " " + pc : pc + " " + ops[outer] + " " + pv)'
   r: 'outer == 3 ? k : (first ? [i + c, i - c, i * c][outer] : [c + i, c - i, c * i][outer])'
 conditions:
   # On ne divise pas par zéro.
@@ -38,4 +38,4 @@ conditions:
   - 'negatives || (i >= 0 && r >= 0)'
 text: '${{calc}}$'
 answer: '{{r}}'
-explanation: 'On commence par les parenthèses. ${{inside}} = {{i}}$. Puis ${{step}} = {{r}}$.'
+explanation: 'On commence par les parenthèses : ${{inside}} = {{i}}$. Puis ${{step}} = {{r}}$.'

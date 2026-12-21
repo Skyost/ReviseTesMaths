@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 7)'
   b: 'randint(4, 9)'
-text: 'Un solide est formé de ${{a}}$ couches identiques et a pour volume ${{a * 3 * b}}$ cm³. Chaque couche est constituée de $3$ rangées identiques de cubes de $1$ cm³. Combien de cubes contient une rangée ?'
+text: 'Un solide est formé de ${{a}}$ couches identiques et a pour volume $\qty{ {{a * 3 * b}} }{cm^3}$. Chaque couche est constituée de $3$ rangées identiques de cubes de $\qty{1}{cm^3}$. Combien de cubes contient une rangée ?'
 answer: '{{b}}'
 explanation: 'Chaque couche contient ${{a * 3 * b}} \div {{a}} = {{3 * b}}$ cubes, répartis en $3$ rangées. Une rangée contient donc ${{3 * b}} \div 3 = {{b}}$ cubes.'

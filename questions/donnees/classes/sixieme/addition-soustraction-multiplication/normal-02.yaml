@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(180, 235) / 100'
-text: 'Un cahier coûte ${{a}}$ € et un stylo coûte $1{,}20$ €. Tom achète trois cahiers et deux stylos. Combien lui rend-on sur un billet de $10$ €, en euros ?'
+text: 'Un cahier coûte $\qty{ {{a}} }{\euro}$ et un stylo coûte $\qty{1{,}20}{\euro}$. Tom achète trois cahiers et deux stylos. Combien lui rend-on sur un billet de $\qty{10}{\euro}$, en euros ?'
 answer: '{{7.6 - 3 * a}}'
-explanation: 'Tom dépense $3 \times {{a}} + 2 \times 1{,}20 = {{3 * a}} + 2{,}40 = {{3 * a + 2.4}}$ €. On lui rend donc $10 - {{3 * a + 2.4}} = {{7.6 - 3 * a}}$ €.'
+explanation: 'Tom dépense $3 \times {{a}} + 2 \times 1{,}20 = {{3 * a}} + 2{,}40 = \qty{ {{3 * a + 2.4}} }{\euro}$. On lui rend donc $10 - {{3 * a + 2.4}} = \qty{ {{7.6 - 3 * a}} }{\euro}$.'

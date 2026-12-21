@@ -4,4 +4,4 @@ variables:
   p: 'choice([10, 20, 25, 30, 40, 60, 75])'
 text: 'Dans un diagramme circulaire, un secteur a pour angle ${{360 * p / 100}}^\circ$. Donner la fréquence correspondante, en %.'
 answer: '{{p}}'
-explanation: 'La fréquence vaut $\frac{ {{360 * p / 100}} }{360} = {{p / 100}}$, soit ${{p}}$ %.'
+explanation: 'La fréquence vaut $\frac{ {{360 * p / 100}} }{360} = {{p / 100}}$, soit $\qty{ {{p}} }{\percent}$.'

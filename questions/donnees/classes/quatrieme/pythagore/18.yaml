@@ -4,4 +4,4 @@ variables:
   a: 'randint(3, 15)'
 text: 'On a $AB^2 = {{a * a}}$. Donner $AB$, en cm.'
 answer: '{{a}}'
-explanation: 'Une longueur est positive : $AB = \sqrt{ {{a * a}} } = {{a}}$ cm.'
+explanation: 'Une longueur est positive : $AB = \sqrt{ {{a * a}} } = \qty{ {{a}} }{cm}$.'

@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 15)
-text: Convertir ${{a}}$ dm² en cm².
+text: Convertir $\qty{ {{a}} }{dm^2}$ en cm².
 answer: '{{100*a}}'
-explanation: 'Comme $1$ dm² $= 100$ cm², on multiplie par $100$ : ${{a}} \times 100 = {{100*a}}$. Donc ${{a}}$ dm² $= {{100*a}}$ cm².'
+explanation: 'Comme $\qty{1}{dm^2} = \qty{100}{cm^2}$, on multiplie par $100$ : ${{a}} \times 100 = {{100*a}}$. Donc $\qty{ {{a}} }{dm^2} = \qty{ {{100*a}} }{cm^2}$.'

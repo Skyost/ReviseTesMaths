@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Pour vérifier si un triangle de côtés $7$ cm, $9$ cm et $12$ cm est rectangle, quelles expressions compare-t-on ?
+text: Pour vérifier si un triangle de côtés $\qty{7}{cm}$, $\qty{9}{cm}$ et $\qty{12}{cm}$ est rectangle, quelles expressions compare-t-on ?
 choices:
   - $12^2$
   - $7^2+9^2$
@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: 'Le plus grand côté mesure $12$ cm : on compare donc $12^2$ et $7^2 + 9^2$. Ici, $12^2 = 144$ et $7^2 + 9^2 = 130$ : le triangle n''est pas rectangle.'
+explanation: 'Le plus grand côté mesure $\qty{12}{cm}$ : on compare donc $12^2$ et $7^2 + 9^2$. Ici, $12^2 = 144$ et $7^2 + 9^2 = 130$ : le triangle n''est pas rectangle.'

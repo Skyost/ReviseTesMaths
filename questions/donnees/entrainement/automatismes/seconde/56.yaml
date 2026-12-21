@@ -3,6 +3,10 @@ type: input
 variables:
   n: 'choice([6, 8, 10, 12, 20])'
   d: 'randint(2, 5)'
-text: 'On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. Quelle est la probabilité d''obtenir un multiple de ${{d}}$ ? Donner une fraction.'
-answer: '{{floor(n / d)}}/{{n}}'
-explanation: 'Les ${{n}}$ issues ont la même probabilité. Les multiples de ${{d}}$ sont au nombre de ${{floor(n / d)}}$. La probabilité vaut donc $\frac{ {{floor(n / d)}} }{ {{n}} }$.'
+  k: 'floor(n / d)'
+  g: 'gcd(k, n)'
+conditions:
+  - 'g > 1'
+text: 'On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. Quelle est la probabilité d''obtenir un multiple de ${{d}}$ ? Donner une fraction irréductible.'
+answer: '{{k / g}}/{{n / g}}'
+explanation: 'Les ${{n}}$ issues ont la même probabilité. Les multiples de ${{d}}$ sont au nombre de ${{k}}$. La probabilité vaut donc $\frac{ {{k}} }{ {{n}} } = \frac{ {{k / g}} }{ {{n / g}} }$.'

@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: En janvier, un commerce vend $500$ articles. Il compare deux modèles pour les mois suivants. Le premier prévoit $40$ ventes supplémentaires par mois et le second une hausse de $8$ % par mois. Quel modèle prévoit le plus de ventes en mars ?
+text: En janvier, un commerce vend $500$ articles. Il compare deux modèles pour les mois suivants. Le premier prévoit $40$ ventes supplémentaires par mois et le second une hausse de $\qty{8}{\percent}$ par mois. Quel modèle prévoit le plus de ventes en mars ?
 choices:
   - Le second
   - Le premier

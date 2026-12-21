@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(15, 85)
-text: Soit $A$ un événement de probabilité ${{a}}$ %. Calculer la probabilité de son contraire en %.
+text: Soit $A$ un événement de probabilité $\qty{ {{a}} }{\percent}$. Calculer la probabilité de son contraire en %.
 answer: '{{100-a}}'
-explanation: 'On a $P(\overline{A}) = 1 - P(A)$, soit $100 - {{a}} = {{100-a}}$ %.'
+explanation: 'On a $P(\overline{A}) = 1 - P(A)$, soit $100 - {{a}} = \qty{ {{100-a}} }{\percent}$.'

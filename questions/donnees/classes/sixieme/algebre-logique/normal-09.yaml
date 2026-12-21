@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(6, 25)'
   b: 'randint(2, 9)'
-text: 'Un rectangle a pour périmètre ${{4 * a + 2 * b}}$ cm. Sa longueur dépasse sa largeur de ${{b}}$ cm. Calculer sa largeur en cm.'
+text: 'Un rectangle a pour périmètre $\qty{ {{4 * a + 2 * b}} }{cm}$. Sa longueur dépasse sa largeur de $\qty{ {{b}} }{cm}$. Calculer sa largeur en cm.'
 answer: '{{a}}'
-explanation: 'Le demi-périmètre vaut ${{4 * a + 2 * b}} \div 2 = {{2 * a + b}}$ cm : c''est la somme de la longueur et de la largeur. On retire les ${{b}}$ cm d''écart et on partage le reste en deux : $({{2 * a + b}} - {{b}}) \div 2 = {{a}}$. La largeur vaut donc ${{a}}$ cm.'
+explanation: 'Le demi-périmètre vaut ${{4 * a + 2 * b}} \div 2 = \qty{ {{2 * a + b}} }{cm}$ : c''est la somme de la longueur et de la largeur. On retire les $\qty{ {{b}} }{cm}$ d''écart et on partage le reste en deux : $({{2 * a + b}} - {{b}}) \div 2 = {{a}}$. La largeur vaut donc $\qty{ {{a}} }{cm}$.'

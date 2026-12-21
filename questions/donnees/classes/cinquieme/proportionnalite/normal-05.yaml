@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(5, 29)'
-text: 'Après une réduction de $25$ %, un jeu coûte ${{3 * a}}$ €. Quel était son prix initial en euros ?'
+text: 'Après une réduction de $\qty{25}{\percent}$, un jeu coûte $\qty{ {{3 * a}} }{\euro}$. Quel était son prix initial en euros ?'
 answer: '{{4 * a}}'
-explanation: 'Après une réduction de $25$ %, on paie les trois quarts du prix initial. Un quart vaut donc ${{3 * a}} \div 3 = {{a}}$ €, et le prix initial vaut $4 \times {{a}} = {{4 * a}}$ €.'
+explanation: 'Après une réduction de $\qty{25}{\percent}$, on paie les trois quarts du prix initial. Un quart vaut donc ${{3 * a}} \div 3 = \qty{ {{a}} }{\euro}$, et le prix initial vaut $4 \times {{a}} = \qty{ {{4 * a}} }{\euro}$.'

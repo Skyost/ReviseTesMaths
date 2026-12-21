@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Un schéma en barres représente une somme de $24$ € partagée en trois parts égales. Chaque part vaut …
+text: Un schéma en barres représente une somme de $\qty{24}{\euro}$ partagée en trois parts égales. Chaque part vaut …
 fillBlank: true
 choices:
-  - $8$ €
-  - $21$ €
-  - $72$ €
+  - $\qty{8}{\euro}$
+  - $\qty{21}{\euro}$
+  - $\qty{72}{\euro}$
 answers:
   - 1
-explanation: 'Les trois barres identiques représentent $24$ € en tout. Une barre représente donc $24 \div 3 = 8$ € : chaque part vaut $8$ €.'
+explanation: 'Les trois barres identiques représentent $\qty{24}{\euro}$ en tout. Une barre représente donc $24 \div 3 = \qty{8}{\euro}$ : chaque part vaut $\qty{8}{\euro}$.'

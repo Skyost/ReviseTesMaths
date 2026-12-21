@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 12)'
-text: 'Un commerçant augmente le prix d''un article de $15$ % puis accorde une remise de $20$ %. L''article coûte finalement ${{23 * a}}$ €. Retrouver son prix initial en euros.'
+text: 'Un commerçant augmente le prix d''un article de $\qty{15}{\percent}$ puis accorde une remise de $\qty{20}{\percent}$. L''article coûte finalement $\qty{ {{23 * a}} }{\euro}$. Retrouver son prix initial en euros.'
 answer: '{{25 * a}}'
-explanation: 'Le coefficient global vaut $1{,}15 \times 0{,}8 = 0{,}92$. Donc le prix initial vaut $\frac{ {{23 * a}} }{0{,}92} = {{25 * a}}$ €.'
+explanation: 'Le coefficient global vaut $1{,}15 \times 0{,}8 = 0{,}92$. Donc le prix initial vaut $\frac{ {{23 * a}} }{0{,}92} = \qty{ {{25 * a}} }{\euro}$.'

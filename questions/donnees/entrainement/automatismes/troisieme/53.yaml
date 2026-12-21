@@ -8,4 +8,4 @@ figure:
   file: transports.svg
   description: 'Diagramme en barres. L''axe vertical donne le nombre d''élèves. À pied : 8. Vélo : 4. Bus : 6. Voiture : 2.'
 answer: '{{5 * s[1]}}'
-explanation: 'On lit un effectif de ${{s[1]}}$ élèves sur $20$. La fréquence vaut $\frac{ {{s[1]}} }{20} = \frac{ {{5 * s[1]}} }{100}$, soit ${{5 * s[1]}}$ %.'
+explanation: 'On lit un effectif de ${{s[1]}}$ élèves sur $20$. La fréquence vaut $\frac{ {{s[1]}} }{20} = \frac{ {{5 * s[1]}} }{100}$, soit $\qty{ {{5 * s[1]}} }{\percent}$.'

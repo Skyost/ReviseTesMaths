@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(3, 14)'
-text: 'Une proportion passe de ${{5 * a}}$ % à ${{6 * a}}$ %. De combien de points de pourcentage a-t-elle augmenté ?'
+text: 'Une proportion passe de $\qty{ {{5 * a}} }{\percent}$ à $\qty{ {{6 * a}} }{\percent}$. De combien de points de pourcentage a-t-elle augmenté ?'
 answer: '{{a}}'
-explanation: 'La hausse vaut ${{6 * a}} - {{5 * a}} = {{a}}$ points de pourcentage. (Le taux d''évolution, lui, vaut $\frac{ {{a}} }{ {{5 * a}} } = 20$ %.)'
+explanation: 'La hausse vaut ${{6 * a}} - {{5 * a}} = {{a}}$ points de pourcentage. (Le taux d''évolution, lui, vaut $\frac{ {{a}} }{ {{5 * a}} } = \qty{20}{\percent}$.)'

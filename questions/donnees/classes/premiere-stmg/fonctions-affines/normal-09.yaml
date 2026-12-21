@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(35, 120)'
-text: 'Une même réduction est appliquée à tous les produits d''un rayon. Un article à $45$ € coûte maintenant $36$ €. En supposant que le prix soldé est une fonction linéaire du prix initial, combien coûte à présent un article affiché initialement à ${{a}}$ €, en euros ?'
+text: 'Une même réduction est appliquée à tous les produits d''un rayon. Un article à $\qty{45}{\euro}$ coûte maintenant $\qty{36}{\euro}$. En supposant que le prix soldé est une fonction linéaire du prix initial, combien coûte à présent un article affiché initialement à $\qty{ {{a}} }{\euro}$, en euros ?'
 answer: '{{a * 0.8}}'
-explanation: 'Le coefficient vaut $\frac{36}{45} = 0{,}8$. Le second article coûte donc ${{a}} \times 0{,}8 = {{a * 0.8}}$ €.'
+explanation: 'Le coefficient vaut $\frac{36}{45} = 0{,}8$. Le second article coûte donc ${{a}} \times 0{,}8 = \qty{ {{a * 0.8}} }{\euro}$.'

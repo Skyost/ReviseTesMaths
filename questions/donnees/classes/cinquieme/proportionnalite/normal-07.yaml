@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Deux villes distantes de $24$ km sont représentées sur une carte par deux points distants de $6$ cm. Déterminer l'échelle de la carte.
+text: Deux villes distantes de $\qty{24}{km}$ sont représentées sur une carte par deux points distants de $\qty{6}{cm}$. Déterminer l'échelle de la carte.
 choices:
-  - $\frac{1}{400000}$
-  - $\frac{1}{4000}$
-  - $\frac{1}{40000}$
+  - $\frac{1}{400\,000}$
+  - $\frac{1}{4\,000}$
+  - $\frac{1}{40\,000}$
 answers:
   - 1
-explanation: 'On convertit : $24$ km $= 2\,400\,000$ cm. Donc $1$ cm sur la carte représente $2\,400\,000 \div 6 = 400\,000$ cm. L''échelle vaut donc $\frac{1}{400000}$.'
+explanation: 'On convertit : $\qty{24}{km} = \qty{2\,400\,000}{cm}$. Donc $\qty{1}{cm}$ sur la carte représente $2\,400\,000 \div 6 = \qty{400\,000}{cm}$. L''échelle vaut donc $\frac{1}{400\,000}$.'

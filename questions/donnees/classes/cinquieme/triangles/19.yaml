@@ -1,9 +1,9 @@
 category: quick
 type: choice
-text: Peut-on construire un triangle de côtés $3$ cm, $5$ cm et $9$ cm ?
+text: Peut-on construire un triangle de côtés $\qty{3}{cm}$, $\qty{5}{cm}$ et $\qty{9}{cm}$ ?
 choices:
   - Non
   - Oui
 answers:
   - 1
-explanation: 'Le plus grand côté mesure $9$ cm. Or, $3 + 5 = 8 < 9$. L''inégalité triangulaire n''est pas vérifiée : on ne peut donc pas construire ce triangle.'
+explanation: 'Le plus grand côté mesure $\qty{9}{cm}$. Or, $3 + 5 = 8 < 9$. L''inégalité triangulaire n''est pas vérifiée : on ne peut donc pas construire ce triangle.'

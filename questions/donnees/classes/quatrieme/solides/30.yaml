@@ -1,12 +1,12 @@
 category: quick
 type: choice
-text: Quelles mesures représentent le même volume que $25$ cL ?
+text: Quelles mesures représentent le même volume que $\qty{25}{cL}$ ?
 choices:
-  - $250$ cm³
-  - $0{,}25$ dm³
-  - $25$ cm³
-  - $2{,}5$ L
+  - $\qty{250}{cm^3}$
+  - $\qty{0{,}25}{dm^3}$
+  - $\qty{25}{cm^3}$
+  - $\qty{2{,}5}{L}$
 answers:
   - 1
   - 2
-explanation: 'On a $25$ cL $= 0{,}25$ L $= 0{,}25$ dm³, et $25$ cL $= 250$ mL $= 250$ cm³. En revanche, $25$ cm³ $= 2{,}5$ cL et $2{,}5$ L $= 250$ cL.'
+explanation: 'On a $\qty{25}{cL} = \qty{0{,}25}{L} = \qty{0{,}25}{dm^3}$, et $\qty{25}{cL} = \qty{250}{mL} = \qty{250}{cm^3}$. En revanche, $\qty{25}{cm^3} = \qty{2{,}5}{cL}$ et $\qty{2{,}5}{L} = \qty{250}{cL}$.'

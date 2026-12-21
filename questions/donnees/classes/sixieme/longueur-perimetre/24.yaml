@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux rectangles de même périmètre ont forcément les mêmes dimensions.
 answer: false
-explanation: 'Voici un contre-exemple : un rectangle de $2$ cm sur $5$ cm et un rectangle de $3$ cm sur $4$ cm ont tous deux un périmètre de $14$ cm, mais leurs dimensions sont différentes. L''affirmation est donc fausse.'
+explanation: 'Voici un contre-exemple : un rectangle de $\qty{2}{cm}$ sur $\qty{5}{cm}$ et un rectangle de $\qty{3}{cm}$ sur $\qty{4}{cm}$ ont tous deux un périmètre de $\qty{14}{cm}$, mais leurs dimensions sont différentes. L''affirmation est donc fausse.'

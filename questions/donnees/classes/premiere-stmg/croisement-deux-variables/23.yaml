@@ -10,4 +10,4 @@ text: |-
   | Satisfaits | {{5 * a}} | {{50 - 5 * a}} |
   | Déçus | 10 | 40 |
 answer: '{{10 * a}}'
-explanation: 'Il y a ${{5 * a}} + {{50 - 5 * a}} = 50$ clients satisfaits, dont ${{5 * a}}$ du magasin A : $\frac{ {{5 * a}} }{50} = {{a / 10}}$, soit ${{10 * a}}$ %.'
+explanation: 'Il y a ${{5 * a}} + {{50 - 5 * a}} = 50$ clients satisfaits, dont ${{5 * a}}$ du magasin A : $\frac{ {{5 * a}} }{50} = {{a / 10}}$, soit $\qty{ {{10 * a}} }{\percent}$.'

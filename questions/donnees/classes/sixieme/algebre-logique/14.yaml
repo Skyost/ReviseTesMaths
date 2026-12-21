@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Sur une balance en équilibre, on retire $10$ g à gauche. Que doit-on faire à droite pour rétablir l'équilibre ?
+text: Sur une balance en équilibre, on retire $\qty{10}{g}$ à gauche. Que doit-on faire à droite pour rétablir l'équilibre ?
 choices:
-  - Retirer $10$ g
-  - Ajouter $10$ g
+  - Retirer $\qty{10}{g}$
+  - Ajouter $\qty{10}{g}$
   - Ne rien faire
 answers:
   - 1
-explanation: 'Pour que les deux plateaux portent encore la même masse, il faut effectuer la même opération de chaque côté. Il faut donc aussi retirer $10$ g à droite.'
+explanation: 'Pour que les deux plateaux portent encore la même masse, il faut effectuer la même opération de chaque côté. Il faut donc aussi retirer $\qty{10}{g}$ à droite.'

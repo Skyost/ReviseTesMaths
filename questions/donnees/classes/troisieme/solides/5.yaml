@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(2, 10)'
-text: 'Un cube a pour volume ${{a * a * a}}$ cm³. Calculer la longueur de son arête, en cm.'
+text: 'Un cube a pour volume $\qty{ {{a * a * a}} }{cm^3}$. Calculer la longueur de son arête, en cm.'
 answer: '{{a}}'
-explanation: 'On note $a$ l''arête, en cm : $a^3 = {{a * a * a}}$. Or, ${{a}} \times {{a}} \times {{a}} = {{a * a * a}}$. L''arête mesure donc ${{a}}$ cm.'
+explanation: 'On note $a$ l''arête, en cm : $a^3 = {{a * a * a}}$. Or, ${{a}} \times {{a}} \times {{a}} = {{a * a * a}}$. L''arête mesure donc $\qty{ {{a}} }{cm}$.'

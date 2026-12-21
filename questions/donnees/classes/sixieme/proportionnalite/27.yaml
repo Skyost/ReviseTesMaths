@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(2, 12)'
-text: 'Sur un plan à l''échelle $\frac{1}{ {{100 * a}} }$, à combien de cm dans la réalité correspond $1$ cm sur le plan ?'
+text: 'Sur un plan à l''échelle $\frac{1}{ {{100 * a}} }$, à combien de cm dans la réalité correspond $\qty{1}{cm}$ sur le plan ?'
 answer: '{{100 * a}}'
-explanation: 'À l''échelle $\frac{1}{ {{100 * a}} }$, les longueurs réelles sont ${{100 * a}}$ fois plus grandes que sur le plan. Donc $1$ cm sur le plan correspond à ${{100 * a}}$ cm dans la réalité.'
+explanation: 'À l''échelle $\frac{1}{ {{100 * a}} }$, les longueurs réelles sont ${{100 * a}}$ fois plus grandes que sur le plan. Donc $\qty{1}{cm}$ sur le plan correspond à $\qty{ {{100 * a}} }{cm}$ dans la réalité.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(4, 12) + 0.5'
   b: 'randint(2, 8)'
-text: 'Un parallélogramme a pour base ${{a}}$ cm et pour hauteur correspondante ${{10 * b}}$ mm. Calculer son aire en cm².'
+text: 'Un parallélogramme a pour base $\qty{ {{a}} }{cm}$ et pour hauteur correspondante $\qty{ {{10 * b}} }{mm}$. Calculer son aire en cm².'
 answer: '{{a * b}}'
-explanation: 'On convertit : ${{10 * b}}$ mm $= {{b}}$ cm. L''aire du parallélogramme vaut donc ${{a}} \times {{b}} = {{a * b}}$ cm².'
+explanation: 'On convertit : $\qty{ {{10 * b}} }{mm} = \qty{ {{b}} }{cm}$. L''aire du parallélogramme vaut donc ${{a}} \times {{b}} = \qty{ {{a * b}} }{cm^2}$.'

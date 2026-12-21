@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Si une entreprise emploie $60$ % de cadres et que la moitié d'entre eux télétravaillent, alors $30$ % des salariés sont des cadres qui télétravaillent.
+text: Si une entreprise emploie $\qty{60}{\percent}$ de cadres et que la moitié d'entre eux télétravaillent, alors $\qty{30}{\percent}$ des salariés sont des cadres qui télétravaillent.
 answer: true
-explanation: 'On a $0{,}6 \times \frac{1}{2} = 0{,}3$, soit $30$ %. L''affirmation est donc vraie.'
+explanation: 'On a $0{,}6 \times \frac{1}{2} = 0{,}3$, soit $\qty{30}{\percent}$. L''affirmation est donc vraie.'

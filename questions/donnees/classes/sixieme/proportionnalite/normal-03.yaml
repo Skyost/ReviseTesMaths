@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(9, 18)'
-text: 'Une voiture roule à vitesse constante. Elle parcourt ${{2 * a}}$ km en $20$ minutes. Combien de km parcourt-elle en $50$ minutes ?'
+text: 'Une voiture roule à vitesse constante. Elle parcourt $\qty{ {{2 * a}} }{km}$ en $20$ minutes. Combien de km parcourt-elle en $50$ minutes ?'
 answer: '{{5 * a}}'
-explanation: 'En $10$ minutes (la moitié de $20$), la voiture parcourt ${{2 * a}} \div 2 = {{a}}$ km. En $50$ minutes, elle parcourt donc $5 \times {{a}} = {{5 * a}}$ km.'
+explanation: 'En $10$ minutes (la moitié de $20$), la voiture parcourt ${{2 * a}} \div 2 = \qty{ {{a}} }{km}$. En $50$ minutes, elle parcourt donc $5 \times {{a}} = \qty{ {{5 * a}} }{km}$.'

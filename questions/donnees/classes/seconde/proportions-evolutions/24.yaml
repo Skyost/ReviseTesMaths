@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Une hausse de $20$ % suivie d'une baisse de $20$ % ramène une valeur strictement positive à sa valeur initiale.
+text: Une hausse de $\qty{20}{\percent}$ suivie d'une baisse de $\qty{20}{\percent}$ ramène une valeur strictement positive à sa valeur initiale.
 answer: false
-explanation: 'Le coefficient multiplicateur global vaut $1{,}2 \times 0{,}8 = 0{,}96 \neq 1$ : c''est une baisse de $4$ %. L''affirmation est donc fausse.'
+explanation: 'Le coefficient multiplicateur global vaut $1{,}2 \times 0{,}8 = 0{,}96 \neq 1$ : c''est une baisse de $\qty{4}{\percent}$. L''affirmation est donc fausse.'

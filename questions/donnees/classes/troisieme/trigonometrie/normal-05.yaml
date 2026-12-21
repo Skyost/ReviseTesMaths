@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(40, 87) / 10'
   b: 'randint(18, 38) / 10'
-text: 'Le triangle $ABC$ est rectangle en $C$. On donne $BC = {{a}}$ cm et $AC = {{b}}$ cm. Calculer la mesure en degrés de $\widehat{ABC}$. Arrondir au degré près.'
+text: 'Le triangle $ABC$ est rectangle en $C$. On donne $BC = \qty{ {{a}} }{cm}$ et $AC = \qty{ {{b}} }{cm}$. Calculer la mesure en degrés de $\widehat{ABC}$. Arrondir au degré près.'
 answer: '{{round(atan(b / a) * 180 / pi)}}'
 explanation: 'Dans le triangle $ABC$ rectangle en $C$ : $\tan(\widehat{ABC}) = \frac{AC}{BC} = \frac{ {{b}} }{ {{a}} }$. Donc $\widehat{ABC} = \arctan\left(\frac{ {{b}} }{ {{a}} }\right) \approx {{round(atan(b / a) * 180 / pi)}}^\circ$.'

@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   r: 'randint(2, 15)'
-text: 'Le périmètre d''un disque de rayon ${{r}}$ cm, en cm, s''écrit $k\pi$. Quelle est la valeur de $k$ ?'
+text: 'Le périmètre d''un disque de rayon $\qty{ {{r}} }{cm}$, en cm, s''écrit $k\pi$. Quelle est la valeur de $k$ ?'
 answer: '{{2 * r}}'
 explanation: 'Le périmètre d''un disque est $2 \times \pi \times r = 2 \times \pi \times {{r}} = {{2 * r}}\pi$. Donc $k = {{2 * r}}$.'

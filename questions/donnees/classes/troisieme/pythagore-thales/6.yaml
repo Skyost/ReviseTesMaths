@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(1, 8) + 0.5'
-text: 'Que vaut la longueur d''un segment $[AB]$ en cm si $AB^2 = {{a * a}}$ cm² ?'
+text: 'Que vaut la longueur d''un segment $[AB]$ en cm si $AB^2 = \qty{ {{a * a}} }{cm^2}$ ?'
 answer: '{{a}}'
-explanation: 'On a $AB = \sqrt{ {{a * a}} } = {{a}}$ cm car ${{a}}^2 = {{a * a}}$ et une longueur est positive.'
+explanation: 'On a $AB = \sqrt{ {{a * a}} } = \qty{ {{a}} }{cm}$ car ${{a}}^2 = {{a * a}}$ et une longueur est positive.'

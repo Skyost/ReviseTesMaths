@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 13)'
-text: 'Le cercle de centre $A$ et de rayon ${{a}}$ cm passe par $O$. On construit son symétrique par rapport à $O$, de centre $A''$. Calculer $AA''$ en cm.'
+text: 'Le cercle de centre $A$ et de rayon $\qty{ {{a}} }{cm}$ passe par $O$. On construit son symétrique par rapport à $O$, de centre $A''$. Calculer $AA''$ en cm.'
 answer: '{{2 * a}}'
-explanation: 'On a $AO = {{a}}$ cm (rayon), et $O$ est le milieu de $[AA'']$. Donc $AA'' = 2 \times {{a}} = {{2 * a}}$ cm.'
+explanation: 'On a $AO = \qty{ {{a}} }{cm}$ (rayon), et $O$ est le milieu de $[AA'']$. Donc $AA'' = 2 \times {{a}} = \qty{ {{2 * a}} }{cm}$.'

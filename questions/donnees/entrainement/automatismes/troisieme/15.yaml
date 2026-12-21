@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   b: '3 * randint(2, 9)'
   h: 'randint(2, 9)'
-text: 'Quel est le volume, en cm³, d''une pyramide de base ${{b}}$ cm² et de hauteur ${{h}}$ cm ?'
+text: 'Quel est le volume, en cm³, d''une pyramide de base $\qty{ {{b}} }{cm^2}$ et de hauteur $\qty{ {{h}} }{cm}$ ?'
 answer: '{{b * h / 3}}'
-explanation: 'Le volume d''une pyramide vaut $\frac{\text{aire de la base} \times \text{hauteur}}{3}$ : $\frac{ {{b}} \times {{h}} }{3} = \frac{ {{b * h}} }{3} = {{b * h / 3}}$ cm³.'
+explanation: 'Le volume d''une pyramide vaut $\frac{\text{aire de la base} \times \text{hauteur}}{3}$ : $\frac{ {{b}} \times {{h}} }{3} = \frac{ {{b * h}} }{3} = \qty{ {{b * h / 3}} }{cm^3}$.'

@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(3, 40)'
-text: 'Une figure a pour aire ${{a}}$ cm². Quelle est l''aire de son image par une translation, en cm² ?'
+text: 'Une figure a pour aire $\qty{ {{a}} }{cm^2}$. Quelle est l''aire de son image par une translation, en cm² ?'
 answer: '{{a}}'
-explanation: 'Une translation fait glisser la figure sans la déformer : les deux figures sont superposables. L''aire de l''image vaut donc ${{a}}$ cm².'
+explanation: 'Une translation fait glisser la figure sans la déformer : les deux figures sont superposables. L''aire de l''image vaut donc $\qty{ {{a}} }{cm^2}$.'

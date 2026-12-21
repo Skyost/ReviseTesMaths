@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(6, 13)'
   b: 'randint(2, 5)'
-text: 'Un rectangle de ${{a}}$ cm sur ${{b}}$ cm est accolé à son symétrique par rapport à l''un de ses côtés de longueur ${{a}}$ cm. Calculer le périmètre du grand rectangle obtenu en cm.'
+text: 'Un rectangle de $\qty{ {{a}} }{cm}$ sur $\qty{ {{b}} }{cm}$ est accolé à son symétrique par rapport à l''un de ses côtés de longueur $\qty{ {{a}} }{cm}$. Calculer le périmètre du grand rectangle obtenu en cm.'
 answer: '{{2 * (a + 2 * b)}}'
-explanation: 'Le côté de ${{a}}$ cm est commun aux deux rectangles : le grand rectangle mesure donc ${{a}}$ cm sur ${{b}} + {{b}} = {{2 * b}}$ cm. Son périmètre vaut $2 \times ({{a}} + {{2 * b}}) = {{2 * (a + 2 * b)}}$ cm.'
+explanation: 'Le côté de $\qty{ {{a}} }{cm}$ est commun aux deux rectangles : le grand rectangle mesure donc $\qty{ {{a}} }{cm}$ sur ${{b}} + {{b}} = \qty{ {{2 * b}} }{cm}$. Son périmètre vaut $2 \times ({{a}} + {{2 * b}}) = \qty{ {{2 * (a + 2 * b)}} }{cm}$.'

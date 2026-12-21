@@ -1,8 +1,8 @@
 category: normal
 type: input
-text: Dans un triangle $ABC$, $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$. On donne $AM = 3$ cm, $MB = 5$ cm et $BC = 12$ cm. Calculer $MN$ en cm.
+text: Dans un triangle $ABC$, $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$. On donne $AM = \qty{3}{cm}$, $MB = \qty{5}{cm}$ et $BC = \qty{12}{cm}$. Calculer $MN$ en cm.
 figure:
   file: thales-mn.svg
   description: 'Dans le triangle ABC, le point M est sur [AB] et le point N sur [AC], avec (MN) parallèle à (BC). On a AM = 3 cm, MB = 5 cm et BC = 12 cm.'
 answer: 4,5
-explanation: 'On a $AB = 3 + 5 = 8$ cm. On a $M \in [AB]$, $N \in [AC]$ et $(MN) \parallel (BC)$. D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$. Donc $\frac{3}{8} = \frac{MN}{12}$, et $MN = \frac{3 \times 12}{8} = 4{,}5$ cm.'
+explanation: 'On a $AB = 3 + 5 = \qty{8}{cm}$. On a $M \in [AB]$, $N \in [AC]$ et $(MN) \parallel (BC)$. D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$. Donc $\frac{3}{8} = \frac{MN}{12}$, et $MN = \frac{3 \times 12}{8} = \qty{4{,}5}{cm}$.'

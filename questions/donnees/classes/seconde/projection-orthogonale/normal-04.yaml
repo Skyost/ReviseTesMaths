@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 9)'
   b: 'randint(3, 10) + 0.5'
-text: 'L''aire du triangle $ABC$ vaut ${{a * b}}$ cm² et $BC = {{2 * a}}$ cm. Calculer la distance de $A$ à la droite $(BC)$ en cm.'
+text: 'L''aire du triangle $ABC$ vaut $\qty{ {{a * b}} }{cm^2}$ et $BC = \qty{ {{2 * a}} }{cm}$. Calculer la distance de $A$ à la droite $(BC)$ en cm.'
 answer: '{{b}}'
-explanation: 'Soit $H$ le projeté orthogonal de $A$ sur $(BC)$. On a $\frac{BC \times AH}{2} = {{a * b}}$, soit ${{2 * a}} \times AH = {{2 * a * b}}$. Donc $AH = {{b}}$ cm.'
+explanation: 'Soit $H$ le projeté orthogonal de $A$ sur $(BC)$. On a $\frac{BC \times AH}{2} = {{a * b}}$, soit ${{2 * a}} \times AH = {{2 * a * b}}$. Donc $AH = \qty{ {{b}} }{cm}$.'

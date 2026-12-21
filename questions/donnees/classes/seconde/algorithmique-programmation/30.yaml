@@ -14,4 +14,4 @@ text: |-
   print(f({{x}}))
   ```
 answer: '{{a * x + b}}'
-explanation: 'L''appel `f({{x}})` exécute la fonction avec `x = {{x}}` : elle renvoie ${{a}} \times ({{x}}) + {{b}} = {{a * x + b}}$.'
+explanation: 'L''appel `f({{x}})` exécute la fonction avec `x = {{x}}` : elle renvoie ${{a}} \times {{paren(x)}} + {{b}} = {{a * x + b}}$.'

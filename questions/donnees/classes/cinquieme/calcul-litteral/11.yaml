@@ -3,6 +3,8 @@ type: expression
 variables:
   a: 'randint(6, 15)'
   b: 'randint(2, 5)'
+conditions:
+  - 'a - b > 1'
 text: 'Réduire ${{a}}a - {{b}}a$.'
 answer: '{{a - b}}a'
 explanation: 'On regroupe les termes en $a$ : ${{a}}a - {{b}}a = ({{a}} - {{b}})a = {{a - b}}a$.'

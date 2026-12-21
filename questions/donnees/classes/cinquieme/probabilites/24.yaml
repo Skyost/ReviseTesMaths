@@ -2,11 +2,11 @@ category: quick
 type: choice
 text: Quelle probabilité correspond à une chance sur quatre ?
 choices:
-  - $25$ %
+  - $\qty{25}{\percent}$
   - $0{,}25$
-  - $4$ %
-  - $40$ %
+  - $\qty{4}{\percent}$
+  - $\qty{40}{\percent}$
 answers:
   - 1
   - 2
-explanation: 'Une chance sur quatre correspond à $\frac{1}{4} = \frac{25}{100} = 0{,}25$, soit $25$ %.'
+explanation: 'Une chance sur quatre correspond à $\frac{1}{4} = \frac{25}{100} = 0{,}25$, soit $\qty{25}{\percent}$.'

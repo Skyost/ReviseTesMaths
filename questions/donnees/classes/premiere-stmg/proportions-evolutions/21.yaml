@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(24, 92)'
-text: 'Un article coûte ${{a}}$ € hors taxe. On applique une taxe de $20$ % du prix hors taxe. Donner le prix toutes taxes comprises en euros.'
+text: 'Un article coûte $\qty{ {{a}} }{\euro}$ hors taxe. On applique une taxe de $\qty{20}{\percent}$ du prix hors taxe. Donner le prix toutes taxes comprises en euros.'
 answer: '{{1.2 * a}}'
-explanation: 'On multiplie par $1 + 0{,}2 = 1{,}2$ : ${{a}} \times 1{,}2 = {{1.2 * a}}$ €.'
+explanation: 'On multiplie par $1 + 0{,}2 = 1{,}2$ : ${{a}} \times 1{,}2 = \qty{ {{1.2 * a}} }{\euro}$.'

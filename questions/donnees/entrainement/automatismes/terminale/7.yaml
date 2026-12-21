@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   t: 'choice([[20, -10], [10, 10], [50, -20], [-10, -10], [30, 10], [-20, 10], [-50, 20], [40, -50]])'
-text: 'Un prix évolue de ${{t[0]}}$ %, puis de ${{t[1]}}$ %. Quel est le taux d''évolution global, en pourcentage ?'
+text: 'Un prix évolue de $\qty{ {{t[0]}} }{\percent}$, puis de $\qty{ {{t[1]}} }{\percent}$. Quel est le taux d''évolution global, en pourcentage ?'
 answer: '{{t[0] + t[1] + t[0] * t[1] / 100}}'
-explanation: 'Le coefficient global est le produit des coefficients : ${{1 + t[0] / 100}} \times {{1 + t[1] / 100}} = {{(1 + t[0] / 100) * (1 + t[1] / 100)}}$. Le taux global vaut donc ${{t[0] + t[1] + t[0] * t[1] / 100}}$ %.'
+explanation: 'Le coefficient global est le produit des coefficients : ${{1 + t[0] / 100}} \times {{1 + t[1] / 100}} = {{(1 + t[0] / 100) * (1 + t[1] / 100)}}$. Le taux global vaut donc $\qty{ {{t[0] + t[1] + t[0] * t[1] / 100}} }{\percent}$.'

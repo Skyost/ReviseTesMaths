@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   n: '4 * randint(5, 30)'
-text: 'Calculer $25$ % de ${{n}}$.'
+text: 'Calculer $\qty{25}{\percent}$ de ${{n}}$.'
 answer: '{{n / 4}}'
-explanation: 'On a $25$ % $= \frac{25}{100} = \frac{1}{4}$. Prendre $25$ % revient donc à prendre le quart : ${{n}} \div 4 = {{n / 4}}$.'
+explanation: 'On a $\qty{25}{\percent} = \frac{25}{100} = \frac{1}{4}$. Prendre $\qty{25}{\percent}$ revient donc à prendre le quart : ${{n}} \div 4 = {{n / 4}}$.'

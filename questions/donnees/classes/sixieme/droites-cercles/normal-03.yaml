@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: '2 * randint(2, 9) + 1'
-text: 'Soit $[AB]$ un diamètre d''un cercle de centre $O$. On a $AB = {{a}}$ cm. On place un point $M$ sur ce cercle. Calculer $OM$ en mm.'
+text: 'Soit $[AB]$ un diamètre d''un cercle de centre $O$. On a $AB = \qty{ {{a}} }{cm}$. On place un point $M$ sur ce cercle. Calculer $OM$ en mm.'
 answer: '{{a * 5}}'
-explanation: 'Le segment $[OM]$ est un rayon, qui vaut la moitié du diamètre : $OM = {{a}} \div 2 = {{a / 2}}$ cm. Or, ${{a / 2}}$ cm $= {{a * 5}}$ mm. Donc $OM = {{a * 5}}$ mm.'
+explanation: 'Le segment $[OM]$ est un rayon, qui vaut la moitié du diamètre : $OM = {{a}} \div 2 = \qty{ {{a / 2}} }{cm}$. Or, $\qty{ {{a / 2}} }{cm} = \qty{ {{a * 5}} }{mm}$. Donc $OM = \qty{ {{a * 5}} }{mm}$.'

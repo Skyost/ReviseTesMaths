@@ -1,8 +1,8 @@
 category: quick
 type: input
-text: Chaque carreau a une aire de $2$ cm². Calculer l'aire de la figure coloriée en cm².
+text: Chaque carreau a une aire de $\qty{2}{cm^2}$. Calculer l'aire de la figure coloriée en cm².
 figure:
   file: carreaux.svg
   description: La partie coloriée forme un L. Les deux premières rangées coloriées ont chacune cinq carreaux et la dernière en a deux.
 answer: '24'
-explanation: 'La figure recouvre $5 + 5 + 2 = 12$ carreaux, et chaque carreau a une aire de $2$ cm². Son aire vaut donc $12 \times 2 = 24$ cm².'
+explanation: 'La figure recouvre $5 + 5 + 2 = 12$ carreaux, et chaque carreau a une aire de $\qty{2}{cm^2}$. Son aire vaut donc $12 \times 2 = \qty{24}{cm^2}$.'

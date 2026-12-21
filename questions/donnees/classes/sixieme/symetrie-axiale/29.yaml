@@ -5,4 +5,4 @@ associations:
   Carré: $4$
   Triangle équilatéral: $3$
   Triangle isocèle non équilatéral: $1$
-explanation: 'Le carré a $4$ axes (ses deux diagonales et les deux droites passant par les milieux des côtés opposés). Le triangle équilatéral en a $3$ (un par sommet). Le triangle isocèle non équilatéral n''en a qu''$1$, qui passe par son sommet principal.'
+explanation: 'Le carré a $4$ axes (ses deux diagonales et les deux droites passant par les milieux des côtés opposés). Le triangle équilatéral en a $3$ (un par sommet). Le triangle isocèle non équilatéral n''en a qu''un, qui passe par son sommet principal.'

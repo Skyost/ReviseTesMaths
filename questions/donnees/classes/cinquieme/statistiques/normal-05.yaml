@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 12)'
   b: 'randint(3, 16)'
-text: 'Dans un club de ${{20 * a}}$ adhérents, ${{5 * b}}$ % font du tennis. Combien d''adhérents ne font pas de tennis ?'
+text: 'Dans un club de ${{20 * a}}$ adhérents, $\qty{ {{5 * b}} }{\percent}$ font du tennis. Combien d''adhérents ne font pas de tennis ?'
 answer: '{{a * (20 - b)}}'
-explanation: 'Les adhérents qui ne font pas de tennis représentent $100 - {{5 * b}} = {{100 - 5 * b}}$ %. Il y en a donc $\frac{ {{100 - 5 * b}} }{100} \times {{20 * a}} = {{a * (20 - b)}}$.'
+explanation: 'Les adhérents qui ne font pas de tennis représentent $100 - {{5 * b}} = \qty{ {{100 - 5 * b}} }{\percent}$. Il y en a donc $\frac{ {{100 - 5 * b}} }{100} \times {{20 * a}} = {{a * (20 - b)}}$.'

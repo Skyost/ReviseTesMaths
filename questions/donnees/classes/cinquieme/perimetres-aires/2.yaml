@@ -4,6 +4,6 @@ variables:
   n: 'randint(11, 99)'
 conditions:
   - 'n % 10 != 0'
-text: 'Convertir ${{n / 100}}$ km en m.'
+text: 'Convertir $\qty{ {{n / 100}} }{km}$ en m.'
 answer: '{{10 * n}}'
-explanation: 'On a $1$ km $= 1\,000$ m. Donc ${{n / 100}}$ km $= {{n / 100}} \times 1\,000 = {{10 * n}}$ m.'
+explanation: 'On a $\qty{1}{km} = \qty{1\,000}{m}$. Donc $\qty{ {{n / 100}} }{km} = {{n / 100}} \times 1\,000 = \qty{ {{10 * n}} }{m}$.'

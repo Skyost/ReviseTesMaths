@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 9)'
   b: 'randint(3, 9)'
-text: 'Calculer ${{5 * a}}$ % de ${{10 * b}}$ %. Donner le résultat en %.'
+text: 'Calculer $\qty{ {{5 * a}} }{\percent}$ de $\qty{ {{10 * b}} }{\percent}$. Donner le résultat en %.'
 answer: '{{a * b / 2}}'
-explanation: 'On a ${{a / 20}} \times {{b / 10}} = {{a * b / 200}}$, soit ${{a * b / 2}}$ %.'
+explanation: 'On a ${{a / 20}} \times {{b / 10}} = {{a * b / 200}}$, soit $\qty{ {{a * b / 2}} }{\percent}$.'

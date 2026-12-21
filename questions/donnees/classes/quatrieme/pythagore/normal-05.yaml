@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: On a $AB = 8{,}5$ cm, $AC = 7{,}5$ cm et $BC = 4$ cm. Quelle est la nature du triangle $ABC$ ?
+text: On a $AB = \qty{8{,}5}{cm}$, $AC = \qty{7{,}5}{cm}$ et $BC = \qty{4}{cm}$. Quelle est la nature du triangle $ABC$ ?
 choices:
   - Rectangle en $C$
   - Rectangle en $B$

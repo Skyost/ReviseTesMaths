@@ -7,4 +7,4 @@ choices:
   - Seulement si sa probabilité est négative.
 answers:
   - 1
-explanation: 'Par exemple, une perte de $3$ € correspond à un gain algébrique de $-3$ €.'
+explanation: 'Par exemple, une perte de $\qty{3}{\euro}$ correspond à un gain algébrique de $\qty{-3}{\euro}$.'

@@ -5,6 +5,6 @@ variables:
   p: 'randint(5, 60)'
 conditions:
   - '(n * p) % 100 == 0'
-text: 'Une association compte ${{n}}$ adhérents, dont ${{p}}$ % de mineurs. Combien d''adhérents sont mineurs ?'
+text: 'Une association compte ${{n}}$ adhérents, dont $\qty{ {{p}} }{\percent}$ de mineurs. Combien d''adhérents sont mineurs ?'
 answer: '{{n * p / 100}}'
-explanation: 'On calcule ${{p}}$ % de ${{n}}$ : ${{p / 100}} \times {{n}} = {{n * p / 100}}$. Il y a donc ${{n * p / 100}}$ adhérents mineurs.'
+explanation: 'On calcule $\qty{ {{p}} }{\percent}$ de ${{n}}$ : ${{p / 100}} \times {{n}} = {{n * p / 100}}$. Il y a donc ${{n * p / 100}}$ adhérents mineurs.'

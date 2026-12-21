@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(5, 29)'
-text: 'Pour fabriquer une peinture, on mélange du bleu et du jaune dans le ratio $5:3$. On a déjà versé ${{3 * a}}$ cL de jaune. Quel volume total de peinture obtiendra-t-on, en cL ?'
+text: 'Pour fabriquer une peinture, on mélange du bleu et du jaune dans le ratio $5:3$. On a déjà versé $\qty{ {{3 * a}} }{cL}$ de jaune. Quel volume total de peinture obtiendra-t-on, en cL ?'
 answer: '{{8 * a}}'
-explanation: 'Le jaune correspond à $3$ parts, qui valent ${{3 * a}}$ cL : une part vaut donc ${{a}}$ cL. Le mélange contient $5 + 3 = 8$ parts, soit $8 \times {{a}} = {{8 * a}}$ cL de peinture.'
+explanation: 'Le jaune correspond à $3$ parts, qui valent $\qty{ {{3 * a}} }{cL}$ : une part vaut donc $\qty{ {{a}} }{cL}$. Le mélange contient $5 + 3 = 8$ parts, soit $8 \times {{a}} = \qty{ {{8 * a}} }{cL}$ de peinture.'

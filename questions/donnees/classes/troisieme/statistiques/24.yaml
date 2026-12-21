@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Dans quelle classe se trouve une durée de $15$ min ?
+text: Dans quelle classe se trouve une durée de $\qty{15}{min}$ ?
 choices:
   - $[15;20[$
   - $[10;15[$
   - $[20;25[$
 answers:
   - 1
-explanation: 'Dans $[15;20[$, la borne $15$ est incluse. Une durée de $15$ min appartient donc à la classe $[15;20[$.'
+explanation: 'Dans $[15;20[$, la borne $15$ est incluse. Une durée de $\qty{15}{min}$ appartient donc à la classe $[15;20[$.'

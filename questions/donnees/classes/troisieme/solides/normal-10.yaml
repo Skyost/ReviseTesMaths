@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: On assimile l'équateur à un cercle de longueur $40\,000$ km. Deux villes de l'équateur ont pour longitudes $15^\circ$ O et $30^\circ$ E. Quelle est la longueur du plus petit arc de l'équateur qui les sépare, en km ?
+text: On assimile l'équateur à un cercle de longueur $\qty{40\,000}{km}$. Deux villes de l'équateur ont pour longitudes $15^\circ$ O et $30^\circ$ E. Quelle est la longueur du plus petit arc de l'équateur qui les sépare, en km ?
 answer: '5000'
-explanation: 'L''écart de longitude vaut $15^\circ + 30^\circ = 45^\circ$, soit $\frac{45}{360} = \frac{1}{8}$ de tour. La distance vaut donc $40\,000 \div 8 = 5\,000$ km.'
+explanation: 'L''écart de longitude vaut $15^\circ + 30^\circ = 45^\circ$, soit $\frac{45}{360} = \frac{1}{8}$ de tour. La distance vaut donc $40\,000 \div 8 = \qty{5\,000}{km}$.'

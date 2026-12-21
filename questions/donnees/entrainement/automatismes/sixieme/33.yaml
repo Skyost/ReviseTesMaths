@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(12, 98)'
-text: 'Convertir ${{n / 10}}$ km en m.'
+text: 'Convertir $\qty{ {{n / 10}} }{km}$ en m.'
 answer: '{{100 * n}}'
-explanation: 'Le préfixe « kilo » signifie mille : $1$ km $= 1\,000$ m. Donc ${{n / 10}}$ km $= {{n / 10}} \times 1\,000$ m $= {{100 * n}}$ m.'
+explanation: 'Le préfixe « kilo » signifie mille : $\qty{1}{km} = \qty{1\,000}{m}$. Donc $\qty{ {{n / 10}} }{km} = {{n / 10}} \times \qty{1\,000}{m} = \qty{ {{100 * n}} }{m}$.'

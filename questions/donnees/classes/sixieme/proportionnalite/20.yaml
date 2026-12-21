@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Quels nombres sont égaux à $75$ % ?
+text: Quels nombres sont égaux à $\qty{75}{\percent}$ ?
 choices:
   - $0{,}75$
   - $\frac{3}{4}$
@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: 'On a $75$ % $= \frac{75}{100} = 0{,}75$. En divisant le numérateur et le dénominateur par $25$, on obtient aussi $\frac{3}{4}$. En revanche, $7{,}5$ et $\frac{1}{4}$ ne conviennent pas.'
+explanation: 'On a $\qty{75}{\percent} = \frac{75}{100} = 0{,}75$. En divisant le numérateur et le dénominateur par $25$, on obtient aussi $\frac{3}{4}$. En revanche, $7{,}5$ et $\frac{1}{4}$ ne conviennent pas.'

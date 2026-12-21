@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(6, 20)'
   b: 'randint(2, 7)'
-text: 'Un rectangle a pour périmètre ${{4 * a + 2 * b}}$ cm. Sa longueur mesure ${{b}}$ cm de plus que sa largeur. Calculer sa largeur en cm.'
+text: 'Un rectangle a pour périmètre $\qty{ {{4 * a + 2 * b}} }{cm}$. Sa longueur mesure $\qty{ {{b}} }{cm}$ de plus que sa largeur. Calculer sa largeur en cm.'
 answer: '{{a}}'
-explanation: 'On note $x$ la largeur, en cm. Alors : $2x + 2(x + {{b}}) = {{4 * a + 2 * b}}$, soit $4x + {{2 * b}} = {{4 * a + 2 * b}}$. Donc $4x = {{4 * a}}$ et $x = {{a}}$. La largeur mesure donc ${{a}}$ cm.'
+explanation: 'On note $x$ la largeur, en cm. Alors : $2x + 2(x + {{b}}) = {{4 * a + 2 * b}}$, soit $4x + {{2 * b}} = {{4 * a + 2 * b}}$. Donc $4x = {{4 * a}}$ et $x = {{a}}$. La largeur mesure donc $\qty{ {{a}} }{cm}$.'

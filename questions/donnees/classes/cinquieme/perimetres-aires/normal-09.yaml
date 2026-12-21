@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(21, 39) / 10'
-text: 'Un champ de ${{a}}$ ha est partagé en trois parcelles. Les deux premières ont pour aires $8\,000$ m² et $9\,500$ m². Donner l''aire de la troisième en m².'
+text: 'Un champ de $\qty{ {{a}} }{ha}$ est partagé en trois parcelles. Les deux premières ont pour aires $\qty{8\,000}{m^2}$ et $\qty{9\,500}{m^2}$. Donner l''aire de la troisième en m².'
 answer: '{{10000 * a - 17500}}'
-explanation: 'On convertit : ${{a}}$ ha $= {{10000 * a}}$ m². L''aire de la troisième parcelle vaut donc ${{10000 * a}} - 8\,000 - 9\,500 = {{10000 * a - 17500}}$ m².'
+explanation: 'On convertit : $\qty{ {{a}} }{ha} = \qty{ {{10000 * a}} }{m^2}$. L''aire de la troisième parcelle vaut donc ${{10000 * a}} - 8\,000 - 9\,500 = \qty{ {{10000 * a - 17500}} }{m^2}$.'

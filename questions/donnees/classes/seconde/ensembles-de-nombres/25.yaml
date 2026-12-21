@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 18)
-text: Calculer $\vert-{{a}}\vert$.
+text: Calculer $\lvert -{{a}} \rvert$.
 answer: '{{a}}'
-explanation: 'Le nombre $-{{a}}$ est négatif : sa valeur absolue est son opposé. Donc $|-{{a}}| = {{a}}$.'
+explanation: 'Le nombre $-{{a}}$ est négatif : sa valeur absolue est son opposé. Donc $\lvert -{{a}} \rvert = {{a}}$.'

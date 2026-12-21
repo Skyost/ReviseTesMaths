@@ -8,4 +8,4 @@ text: 'Compléter ce tableau de proportionnalité.'
 fields:
   - ['Nombre', '${{a}}$', '${{m * a}}$', '${{a + m * a}}$']
   - ['Prix (€)', '${{p}}$', '[[{{m * p}}]]', '[[{{p + m * p}}]]']
-explanation: 'On passe de ${{a}}$ à ${{m * a}}$ en multipliant par ${{m}}$ : le prix est donc ${{m}} \times {{p}} = {{m * p}}$ €. Ensuite, ${{a + m * a}} = {{a}} + {{m * a}}$ : on additionne les deux premières colonnes, ${{p}} + {{m * p}} = {{p + m * p}}$ €.'
+explanation: 'On passe de ${{a}}$ à ${{m * a}}$ en multipliant par ${{m}}$ : le prix est donc ${{m}} \times {{p}} = \qty{ {{m * p}} }{\euro}$. Ensuite, ${{a + m * a}} = {{a}} + {{m * a}}$ : on additionne les deux premières colonnes, ${{p}} + {{m * p}} = \qty{ {{p + m * p}} }{\euro}$.'

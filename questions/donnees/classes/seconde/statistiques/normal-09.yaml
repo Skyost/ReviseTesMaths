@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Deux coureurs réalisent chacun dix courses. Le premier a une moyenne de $55$ s et un écart type de $1{,}8$ s. Le second a une moyenne de $54$ s et un écart type de $2{,}3$ s. Quelles affirmations sont vraies ?
+text: Deux coureurs réalisent chacun dix courses. Le premier a une moyenne de $\qty{55}{s}$ et un écart type de $\qty{1{,}8}{s}$. Le second a une moyenne de $\qty{54}{s}$ et un écart type de $\qty{2{,}3}{s}$. Quelles affirmations sont vraies ?
 choices:
   - Le second est plus rapide en moyenne.
   - Les temps du premier sont plus réguliers au sens de l'écart type.

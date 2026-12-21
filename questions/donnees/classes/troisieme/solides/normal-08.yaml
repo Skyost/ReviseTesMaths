@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Un solide est constitué d'un cylindre de rayon $4$ cm et de hauteur $9$ cm surmonté d'un cône de même base et de hauteur $6$ cm. Donner son volume exact en cm³.
+text: Un solide est constitué d'un cylindre de rayon $\qty{4}{cm}$ et de hauteur $\qty{9}{cm}$ surmonté d'un cône de même base et de hauteur $\qty{6}{cm}$. Donner son volume exact en cm³.
 figure:
   file: cylindre-cone.svg
   description: 'Le solide est formé d''un cylindre de rayon 4 cm et de hauteur 9 cm, surmonté d''un cône de même base et de hauteur 6 cm.'
@@ -10,4 +10,4 @@ choices:
   - $160\pi$
 answers:
   - 1
-explanation: 'Le cylindre a pour volume $\pi \times 4^2 \times 9 = 144\pi$ cm³, et le cône $\frac{\pi \times 4^2 \times 6}{3} = 32\pi$ cm³. Le volume total vaut donc $144\pi + 32\pi = 176\pi$ cm³.'
+explanation: 'Le cylindre a pour volume $\pi \times 4^2 \times 9 = 144\pi\,\unit{cm^3}$, et le cône $\frac{\pi \times 4^2 \times 6}{3} = 32\pi\,\unit{cm^3}$. Le volume total vaut donc $144\pi + 32\pi = 176\pi\,\unit{cm^3}$.'

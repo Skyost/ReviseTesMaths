@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(9, 30)'
   b: 'randint(5, 9)'
-text: 'Une association a vendu ${{a * b}}$ billets, ce qui représente ${{b * 10}}$ % des billets mis en vente. Combien de billets reste-t-il à vendre ?'
+text: 'Une association a vendu ${{a * b}}$ billets, ce qui représente $\qty{ {{b * 10}} }{\percent}$ des billets mis en vente. Combien de billets reste-t-il à vendre ?'
 answer: '{{a * (10 - b)}}'
 explanation: 'On note $x$ le nombre de billets mis en vente : $\frac{ {{a * b}} }{x} = \frac{ {{b * 10}} }{100}$. Donc $x = \frac{ {{a * b}} \times 100}{ {{b * 10}} } = {{a * 10}}$. Il reste donc ${{a * 10}} - {{a * b}} = {{a * (10 - b)}}$ billets à vendre.'

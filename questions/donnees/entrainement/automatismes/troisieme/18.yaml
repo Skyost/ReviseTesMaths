@@ -5,6 +5,6 @@ variables:
   a: 'randint(2, 6)'
   k: 'randint(2, 4)'
   b: 'randint(2, 7)'
-text: 'Dans un triangle $ABC$, $M \in [AB]$ et $N \in [AC]$, avec $(MN) \parallel (BC)$. On a $AM = {{a}}$ cm, $AB = {{a * k}}$ cm et $AN = {{b}}$ cm. Calculer $AC$, en cm.'
+text: 'Dans un triangle $ABC$, $M \in [AB]$ et $N \in [AC]$, avec $(MN) \parallel (BC)$. On a $AM = \qty{ {{a}} }{cm}$, $AB = \qty{ {{a * k}} }{cm}$ et $AN = \qty{ {{b}} }{cm}$. Calculer $AC$, en cm.'
 answer: '{{b * k}}'
-explanation: 'D''après le théorème de Thalès, $\frac{AM}{AB} = \frac{AN}{AC}$, soit $\frac{ {{a}} }{ {{a * k}} } = \frac{ {{b}} }{AC}$. Alors $AC = \frac{ {{a * k}} \times {{b}} }{ {{a}} } = {{b * k}}$ cm.'
+explanation: 'D''après le théorème de Thalès, $\frac{AM}{AB} = \frac{AN}{AC}$, soit $\frac{ {{a}} }{ {{a * k}} } = \frac{ {{b}} }{AC}$. Alors $AC = \frac{ {{a * k}} \times {{b}} }{ {{a}} } = \qty{ {{b * k}} }{cm}$.'

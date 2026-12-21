@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 10)'
   b: 'randint(7, 17)'
-text: 'Un cylindre de révolution de rayon ${{a}}$ cm et de hauteur ${{b}}$ cm est coupé par un plan contenant son axe. Calculer l''aire de la section en cm².'
+text: 'Un cylindre de révolution de rayon $\qty{ {{a}} }{cm}$ et de hauteur $\qty{ {{b}} }{cm}$ est coupé par un plan contenant son axe. Calculer l''aire de la section en cm².'
 answer: '{{2 * a * b}}'
-explanation: 'La section est un rectangle, de dimensions la hauteur ${{b}}$ cm et le diamètre $2 \times {{a}} = {{2 * a}}$ cm. Son aire vaut donc ${{b}} \times {{2 * a}} = {{2 * a * b}}$ cm².'
+explanation: 'La section est un rectangle, de dimensions la hauteur $\qty{ {{b}} }{cm}$ et le diamètre $2 \times {{a}} = \qty{ {{2 * a}} }{cm}$. Son aire vaut donc ${{b}} \times {{2 * a}} = \qty{ {{2 * a * b}} }{cm^2}$.'

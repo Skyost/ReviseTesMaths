@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(5, 49)'
-text: 'Quel est le coefficient directeur de la fonction qui associe à un prix son montant après une remise de ${{a}}$ % ?'
+text: 'Quel est le coefficient directeur de la fonction qui associe à un prix son montant après une remise de $\qty{ {{a}} }{\percent}$ ?'
 answer: '{{1 - a / 100}}'
-explanation: 'Une remise de ${{a}}$ % revient à multiplier par $1 - {{a / 100}} = {{1 - a / 100}}$ : le coefficient directeur vaut ${{1 - a / 100}}$.'
+explanation: 'Une remise de $\qty{ {{a}} }{\percent}$ revient à multiplier par $1 - {{a / 100}} = {{1 - a / 100}}$ : le coefficient directeur vaut ${{1 - a / 100}}$.'

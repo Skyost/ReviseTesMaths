@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Un triangle dont le plus grand côté mesure $13$ cm et un autre côté $5$ cm est nécessairement rectangle.
+text: Un triangle dont le plus grand côté mesure $\qty{13}{cm}$ et un autre côté $\qty{5}{cm}$ est nécessairement rectangle.
 answer: false
-explanation: 'Un contre-exemple suffit : le troisième côté peut mesurer $11$ cm, et $5^2 + 11^2 = 146 \neq 169 = 13^2$. L''affirmation est donc fausse.'
+explanation: 'Un contre-exemple suffit : le troisième côté peut mesurer $\qty{11}{cm}$, et $5^2 + 11^2 = 146 \neq 169 = 13^2$. L''affirmation est donc fausse.'

@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: $1{,}2$ h $= 1$ h $20$ min.
+text: $\qty{1{,}2}{h} = \qty{1}{h}\ \qty{20}{min}$.
 answer: false
-explanation: 'On convertit la partie décimale : $0{,}2$ h $= 0{,}2 \times 60 = 12$ min. Donc $1{,}2$ h $= 1$ h $12$ min, et non $1$ h $20$ min. L''affirmation est donc fausse.'
+explanation: 'On convertit la partie décimale : $\qty{0{,}2}{h} = 0{,}2 \times 60 = \qty{12}{min}$. Donc $\qty{1{,}2}{h} = \qty{1}{h}\ \qty{12}{min}$, et non $\qty{1}{h}\ \qty{20}{min}$. L''affirmation est donc fausse.'

@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(3, 12)'
-text: 'Quelle est la longueur du côté, en cm, d''un carré d''aire ${{n * n}}$ cm² ?'
+text: 'Quelle est la longueur du côté, en cm, d''un carré d''aire $\qty{ {{n * n}} }{cm^2}$ ?'
 answer: '{{n}}'
-explanation: 'Le côté est le nombre positif dont le carré vaut ${{n * n}}$ : $\sqrt{ {{n * n}} } = {{n}}$. Le côté mesure donc ${{n}}$ cm.'
+explanation: 'Le côté est le nombre positif dont le carré vaut ${{n * n}}$ : $\sqrt{ {{n * n}} } = {{n}}$. Le côté mesure donc $\qty{ {{n}} }{cm}$.'

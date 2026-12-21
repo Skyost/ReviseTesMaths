@@ -9,4 +9,4 @@ conditions:
   - 'a * c - b > 1'
 text: 'Développer et réduire $({{a}}x - {{b}})(x + {{c}})$.'
 answer: '{{a}}x^2 + {{a * c - b}}x - {{b * c}}'
-explanation: 'Par double distributivité : $({{a}}x - {{b}})(x + {{c}}) = {{a}}x^2 + {{a * c}}x - {{b}}x - {{b * c}} = {{a}}x^2 + {{a * c - b}}x - {{b * c}}$.'
+explanation: 'Par double distributivité : $({{a}}x - {{b}})(x + {{c}}) = {{a}}x^2 + {{a * c}}x - {{b == 1 ? "" : b}}x - {{b * c}} = {{a}}x^2 + {{a * c - b}}x - {{b * c}}$.'

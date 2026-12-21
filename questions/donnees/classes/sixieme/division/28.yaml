@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: On partage équitablement $35$ € entre $4$ personnes. Quelle somme reçoit chacune, en euros ?
+text: On partage équitablement $\qty{35}{\euro}$ entre $4$ personnes. Quelle somme reçoit chacune, en euros ?
 answer: 8,75
-explanation: 'On partage d''abord $32$ € : chacun reçoit $32 \div 4 = 8$ €. Il reste $3$ €, soit $300$ centimes, et $300 \div 4 = 75$. Chacun reçoit donc $8{,}75$ €.'
+explanation: 'On partage d''abord $\qty{32}{\euro}$ : chacun reçoit $32 \div 4 = \qty{8}{\euro}$. Il reste $\qty{3}{\euro}$, soit $300$ centimes, et $300 \div 4 = 75$. Chacun reçoit donc $\qty{8{,}75}{\euro}$.'

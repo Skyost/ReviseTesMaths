@@ -12,4 +12,4 @@ text: |-
       return n + somme(n - 1)
   ```
 answer: '{{n * (n + 1) / 2}}'
-explanation: 'La fonction s''appelle elle-même : `somme({{n}})` $= {{n}} + $ `somme({{n - 1}})`, et ainsi de suite jusqu''à `somme(0)` $= 0$. Elle renvoie donc $1 + 2 + \dots + {{n}} = \frac{ {{n}} \times {{n + 1}} }{2} = {{n * (n + 1) / 2}}$.'
+explanation: 'La fonction s''appelle elle-même : `somme({{n}})` renvoie ${{n}}$ plus `somme({{n - 1}})`, et ainsi de suite jusqu''à `somme(0)`, qui renvoie $0$. Elle renvoie donc $1 + 2 + \dots + {{n}} = \frac{ {{n}} \times {{n + 1}} }{2} = {{n * (n + 1) / 2}}$.'

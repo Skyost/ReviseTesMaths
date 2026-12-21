@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   n: 'randint(11, 99)'
-text: 'Le point $I$ est le milieu de $[EF]$. On a $EI = {{n / 10}}$ cm. Calculer $EF$, en cm.'
+text: 'Le point $I$ est le milieu de $[EF]$. On a $EI = \qty{ {{n / 10}} }{cm}$. Calculer $EF$, en cm.'
 answer: '{{n / 5}}'
-explanation: 'Comme $I$ est le milieu de $[EF]$, on a $EI = IF = {{n / 10}}$ cm. Donc $EF = 2 \times {{n / 10}} = {{n / 5}}$ cm.'
+explanation: 'Comme $I$ est le milieu de $[EF]$, on a $EI = IF = \qty{ {{n / 10}} }{cm}$. Donc $EF = 2 \times {{n / 10}} = \qty{ {{n / 5}} }{cm}$.'

@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Si $AB = 3$ cm, $BC = 4$ cm et $AC = 7$ cm, quel point appartient au segment joignant les deux autres ?
+text: Si $AB = \qty{3}{cm}$, $BC = \qty{4}{cm}$ et $AC = \qty{7}{cm}$, quel point appartient au segment joignant les deux autres ?
 choices:
   - $B$
   - $A$

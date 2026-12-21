@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(9, 32)'
   b: 'randint(7, 14)'
-text: 'Une fleuriste dispose de ${{8 * a + 1}}$ roses. Elle fait le plus possible de bouquets de $8$ roses et vend chaque bouquet ${{b}}$ €. Combien lui rapporte la vente de tous ses bouquets, en euros ?'
+text: 'Une fleuriste dispose de ${{8 * a + 1}}$ roses. Elle fait le plus possible de bouquets de $8$ roses et vend chaque bouquet $\qty{ {{b}} }{\euro}$. Combien lui rapporte la vente de tous ses bouquets, en euros ?'
 answer: '{{a * b}}'
-explanation: 'On a ${{8 * a + 1}} = 8 \times {{a}} + 1$ : la fleuriste peut faire ${{a}}$ bouquets (il reste une rose). La vente lui rapporte donc ${{a}} \times {{b}} = {{a * b}}$ €.'
+explanation: 'On a ${{8 * a + 1}} = 8 \times {{a}} + 1$ : la fleuriste peut faire ${{a}}$ bouquets (il reste une rose). La vente lui rapporte donc ${{a}} \times {{b}} = \qty{ {{a * b}} }{\euro}$.'

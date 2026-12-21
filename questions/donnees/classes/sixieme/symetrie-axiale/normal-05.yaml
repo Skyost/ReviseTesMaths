@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 11)'
   b: 'randint(3, 6)'
-text: 'Un triangle rectangle a pour côtés de l''angle droit ${{a}}$ cm et ${{2 * b}}$ cm. On construit son symétrique par rapport à l''un de ces côtés. Calculer l''aire de la figure obtenue en réunissant les deux triangles, en cm².'
+text: 'Un triangle rectangle a pour côtés de l''angle droit $\qty{ {{a}} }{cm}$ et $\qty{ {{2 * b}} }{cm}$. On construit son symétrique par rapport à l''un de ces côtés. Calculer l''aire de la figure obtenue en réunissant les deux triangles, en cm².'
 answer: '{{2 * a * b}}'
-explanation: 'Le triangle a pour aire $\frac{ {{a}} \times {{2 * b}} }{2} = {{a * b}}$ cm², et son symétrique a la même aire. La figure obtenue a donc une aire de ${{a * b}} + {{a * b}} = {{2 * a * b}}$ cm².'
+explanation: 'Le triangle a pour aire $\frac{ {{a}} \times {{2 * b}} }{2} = \qty{ {{a * b}} }{cm^2}$, et son symétrique a la même aire. La figure obtenue a donc une aire de ${{a * b}} + {{a * b}} = \qty{ {{2 * a * b}} }{cm^2}$.'

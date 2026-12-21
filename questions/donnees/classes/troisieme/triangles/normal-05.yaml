@@ -5,4 +5,4 @@ figure:
   file: hauteur.svg
   description: Le triangle ABC a pour côtés AB de longueur 8 cm, AC de longueur 6 cm et BC de longueur 10 cm. Le point H est le pied de la hauteur issue de A.
 answer: 4,8
-explanation: 'D''une part, $BC^2 = 100$. D''autre part, $AB^2 + AC^2 = 64 + 36 = 100$. D''après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $A$ : son aire vaut $\frac{6 \times 8}{2} = 24$ cm². Elle vaut aussi $\frac{10 \times AH}{2}$ : donc $5 \times AH = 24$ et $AH = 4{,}8$ cm.'
+explanation: 'D''une part, $BC^2 = 100$. D''autre part, $AB^2 + AC^2 = 64 + 36 = 100$. D''après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $A$ : son aire vaut $\frac{6 \times 8}{2} = \qty{24}{cm^2}$. Elle vaut aussi $\frac{10 \times AH}{2}$ : donc $5 \times AH = 24$ et $AH = \qty{4{,}8}{cm}$.'

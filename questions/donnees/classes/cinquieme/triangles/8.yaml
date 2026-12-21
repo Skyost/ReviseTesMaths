@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(5, 30)'
-text: 'L''aire d''un triangle vaut ${{2 * a}}$ cm². On le partage en deux à l''aide d''une médiane. Donner l''aire d''une partie, en cm².'
+text: 'L''aire d''un triangle vaut $\qty{ {{2 * a}} }{cm^2}$. On le partage en deux à l''aide d''une médiane. Donner l''aire d''une partie, en cm².'
 answer: '{{a}}'
-explanation: 'Une médiane partage un triangle en deux triangles de même aire. Chacun a donc pour aire ${{2 * a}} \div 2 = {{a}}$ cm².'
+explanation: 'Une médiane partage un triangle en deux triangles de même aire. Chacun a donc pour aire ${{2 * a}} \div 2 = \qty{ {{a}} }{cm^2}$.'

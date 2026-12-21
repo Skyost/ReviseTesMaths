@@ -9,4 +9,4 @@ conditions:
   - 'x != 0'
 text: 'Soit $f(x) = {{a}}x{{b < 0 ? "-" : "+"}}{{abs(b)}}$. Calculer $f({{x}})$.'
 answer: '{{a * x + b}}'
-explanation: 'On remplace $x$ par ${{x}}$ : $f({{x}}) = {{a}} \times {{paren(x)}} + {{paren(b)}} = {{a * x}} + {{paren(b)}} = {{a * x + b}}$.'
+explanation: 'On remplace $x$ par ${{x}}$ : $f({{x}}) = {{a}} \times {{paren(x)}} {{b < 0 ? "-" : "+"}} {{abs(b)}} = {{a * x}} {{b < 0 ? "-" : "+"}} {{abs(b)}} = {{a * x + b}}$.'

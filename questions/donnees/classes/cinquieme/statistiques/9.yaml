@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Une fréquence de $0{,}3$ correspond à $3$ %.
+text: Une fréquence de $0{,}3$ correspond à $\qty{3}{\percent}$.
 answer: false
-explanation: 'On a $0{,}3 = \frac{30}{100}$, ce qui correspond à $30$ %, et non à $3$ %. L''affirmation est donc fausse.'
+explanation: 'On a $0{,}3 = \frac{30}{100}$, ce qui correspond à $\qty{30}{\percent}$, et non à $\qty{3}{\percent}$. L''affirmation est donc fausse.'

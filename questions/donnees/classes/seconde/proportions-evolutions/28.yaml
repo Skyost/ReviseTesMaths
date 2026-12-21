@@ -1,5 +1,5 @@
 category: quick
 type: input
-text: Après une baisse de $50$ %, quel pourcentage de hausse permet de revenir à la valeur initiale strictement positive ?
+text: Après une baisse de $\qty{50}{\percent}$, quel pourcentage de hausse permet de revenir à la valeur initiale strictement positive ?
 answer: '100'
-explanation: 'Le coefficient multiplicateur vaut $0{,}5$, et son inverse $\frac{1}{0{,}5} = 2 = 1 + 1$ : il faut une hausse de $100$ %.'
+explanation: 'Le coefficient multiplicateur vaut $0{,}5$, et son inverse $\frac{1}{0{,}5} = 2 = 1 + 1$ : il faut une hausse de $\qty{100}{\percent}$.'

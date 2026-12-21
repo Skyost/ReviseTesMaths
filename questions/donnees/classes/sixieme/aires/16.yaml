@@ -3,6 +3,6 @@ type: input
 variables:
   a: randint(6, 12)
   b: a*randint(3, 5)
-text: Un rectangle a pour longueur ${{a}}$ m et pour aire ${{b}}$ m². Donner sa largeur en m.
+text: Un rectangle a pour longueur $\qty{ {{a}} }{m}$ et pour aire $\qty{ {{b}} }{m^2}$. Donner sa largeur en m.
 answer: '{{b/a}}'
-explanation: 'On a $\text{aire} = \text{longueur} \times \text{largeur}$, donc la largeur s''obtient par une division : ${{b}} \div {{a}} = {{b/a}}$. Le rectangle a donc une largeur de ${{b/a}}$ m.'
+explanation: 'On a $\text{aire} = \text{longueur} \times \text{largeur}$, donc la largeur s''obtient par une division : ${{b}} \div {{a}} = {{b/a}}$. Le rectangle a donc une largeur de $\qty{ {{b/a}} }{m}$.'

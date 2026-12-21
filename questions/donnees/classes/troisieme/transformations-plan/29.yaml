@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   r: '2 * randint(2, 8)'
-text: 'Un cercle a pour rayon ${{r}}$ cm. Quel est le rayon de son image par une homothétie de rapport $-1{,}5$, en cm ?'
+text: 'Un cercle a pour rayon $\qty{ {{r}} }{cm}$. Quel est le rayon de son image par une homothétie de rapport $-1{,}5$, en cm ?'
 answer: '{{r * 1.5}}'
-explanation: 'Les longueurs sont multipliées par $1{,}5$ : le rayon vaut ${{r}} \times 1{,}5 = {{r * 1.5}}$ cm.'
+explanation: 'Les longueurs sont multipliées par $1{,}5$ : le rayon vaut ${{r}} \times 1{,}5 = \qty{ {{r * 1.5}} }{cm}$.'

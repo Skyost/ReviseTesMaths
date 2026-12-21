@@ -1,13 +1,13 @@
 category: quick
 type: choice
-text: Quelles contenances correspondent à $3$ dm³ ?
+text: Quelles contenances correspondent à $\qty{3}{dm^3}$ ?
 choices:
-  - $3$ L
-  - $300$ cL
-  - $30$ mL
-  - $3\,000$ mL
+  - $\qty{3}{L}$
+  - $\qty{300}{cL}$
+  - $\qty{30}{mL}$
+  - $\qty{3\,000}{mL}$
 answers:
   - 1
   - 2
   - 4
-explanation: 'On a $3$ dm³ $= 3$ L. Or, $1$ L $= 100$ cL $= 1\,000$ mL. Donc $3$ dm³ $= 3$ L $= 300$ cL $= 3\,000$ mL. En revanche, $30$ mL ne convient pas.'
+explanation: 'On a $\qty{3}{dm^3} = \qty{3}{L}$. Or, $\qty{1}{L} = \qty{100}{cL} = \qty{1\,000}{mL}$. Donc $\qty{3}{dm^3} = \qty{3}{L} = \qty{300}{cL} = \qty{3\,000}{mL}$. En revanche, $\qty{30}{mL}$ ne convient pas.'

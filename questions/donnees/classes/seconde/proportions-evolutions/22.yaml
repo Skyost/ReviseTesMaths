@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Augmenter une quantité de $100$ % revient à la …
+text: Augmenter une quantité de $\qty{100}{\percent}$ revient à la …
 fillBlank: true
 choices:
   - doubler

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(12, 22)'
   b: 'randint(8, 24)'
-text: 'Un jardin de ${{a}}$ m sur $10$ m est partagé en deux parcelles de même aire. On réserve ${{b}}$ m² de la première aux fleurs. Quelle aire reste-t-il dans cette parcelle, en m² ?'
+text: 'Un jardin de $\qty{ {{a}} }{m}$ sur $\qty{10}{m}$ est partagé en deux parcelles de même aire. On réserve $\qty{ {{b}} }{m^2}$ de la première aux fleurs. Quelle aire reste-t-il dans cette parcelle, en m² ?'
 answer: '{{5 * a - b}}'
-explanation: 'Le jardin a pour aire ${{a}} \times 10 = {{a * 10}}$ m², donc chaque parcelle mesure ${{a * 10}} \div 2 = {{a * 5}}$ m². Il reste alors ${{a * 5}} - {{b}} = {{5 * a - b}}$ m² dans la première parcelle.'
+explanation: 'Le jardin a pour aire ${{a}} \times 10 = \qty{ {{a * 10}} }{m^2}$, donc chaque parcelle mesure ${{a * 10}} \div 2 = \qty{ {{a * 5}} }{m^2}$. Il reste alors ${{a * 5}} - {{b}} = \qty{ {{5 * a - b}} }{m^2}$ dans la première parcelle.'

@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(6, 15)'
-text: 'Soit $ABC$ un triangle. On place $M$ sur $[AB]$ à $2$ cm de $A$. On donne $AB = 5$ cm et $AC = {{a}}$ cm. À quelle distance de $A$, en cm, doit-on placer $N$ sur $[AC]$ pour que $(MN)$ et $(BC)$ soient parallèles ?'
+text: 'Soit $ABC$ un triangle. On place $M$ sur $[AB]$ à $\qty{2}{cm}$ de $A$. On donne $AB = \qty{5}{cm}$ et $AC = \qty{ {{a}} }{cm}$. À quelle distance de $A$, en cm, doit-on placer $N$ sur $[AC]$ pour que $(MN)$ et $(BC)$ soient parallèles ?'
 answer: '{{2 * a / 5}}'
-explanation: 'On veut $\frac{AN}{AC} = \frac{AM}{AB}$, soit $\frac{AN}{ {{a}} } = \frac{2}{5}$. Donc $AN = \frac{ {{a}} \times 2}{5} = {{2 * a / 5}}$ cm. Les points étant alignés dans le même ordre, la réciproque du théorème de Thalès assure alors que $(MN) \parallel (BC)$.'
+explanation: 'On veut $\frac{AN}{AC} = \frac{AM}{AB}$, soit $\frac{AN}{ {{a}} } = \frac{2}{5}$. Donc $AN = \frac{ {{a}} \times 2}{5} = \qty{ {{2 * a / 5}} }{cm}$. Les points étant alignés dans le même ordre, la réciproque du théorème de Thalès assure alors que $(MN) \parallel (BC)$.'

@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Quelles affirmations sont vraies si le gain algébrique d'un jeu a une espérance de $-0{,}5$ € ?
+text: Quelles affirmations sont vraies si le gain algébrique d'un jeu a une espérance de $\qty{-0{,}5}{\euro}$ ?
 choices:
   - Le jeu est défavorable au joueur.
-  - Sur un grand nombre de parties, le joueur peut s'attendre à perdre en moyenne $0{,}50$ € par partie.
-  - Le joueur perd exactement $0{,}50$ € à chaque partie.
+  - Sur un grand nombre de parties, le joueur peut s'attendre à perdre en moyenne $\qty{0{,}50}{\euro}$ par partie.
+  - Le joueur perd exactement $\qty{0{,}50}{\euro}$ à chaque partie.
 answers:
   - 1
   - 2
-explanation: 'On a $E(X) = -0{,}5 < 0$ : le jeu est défavorable, et le joueur perd en moyenne $0{,}50$ € par partie. En revanche, une partie donnée peut rapporter autre chose.'
+explanation: 'On a $E(X) = -0{,}5 < 0$ : le jeu est défavorable, et le joueur perd en moyenne $\qty{0{,}50}{\euro}$ par partie. En revanche, une partie donnée peut rapporter autre chose.'

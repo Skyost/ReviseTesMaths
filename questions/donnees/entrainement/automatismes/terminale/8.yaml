@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   t: 'choice([["augmente", 25, -20, 1.25], ["baisse", 20, 25, 0.8], ["baisse", 50, 100, 0.5], ["augmente", 100, -50, 2], ["baisse", 75, 300, 0.25], ["augmente", 300, -75, 4]])'
-text: 'Une quantité {{t[0]}} de ${{t[1]}}$ %. Quel taux d''évolution, en pourcentage, lui redonne sa valeur initiale ?'
+text: 'Une quantité {{t[0]}} de $\qty{ {{t[1]}} }{\percent}$. Quel taux d''évolution, en pourcentage, lui redonne sa valeur initiale ?'
 answer: '{{t[2]}}'
-explanation: 'Le coefficient réciproque est l''inverse du coefficient : $\frac{1}{ {{t[3]}} } = {{1 + t[2] / 100}}$. Le taux réciproque vaut donc ${{t[2]}}$ %.'
+explanation: 'Le coefficient réciproque est l''inverse du coefficient : $\frac{1}{ {{t[3]}} } = {{1 + t[2] / 100}}$. Le taux réciproque vaut donc $\qty{ {{t[2]}} }{\percent}$.'

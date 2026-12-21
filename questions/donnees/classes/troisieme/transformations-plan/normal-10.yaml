@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 7)'
   b: 'randint(8, 14)'
-text: 'Un rectangle a pour dimensions ${{a}}$ cm et ${{b}}$ cm. On effectue une rotation, puis une homothétie de rapport $-2$. Calculer le périmètre de la figure obtenue en cm.'
+text: 'Un rectangle a pour dimensions $\qty{ {{a}} }{cm}$ et $\qty{ {{b}} }{cm}$. On effectue une rotation, puis une homothétie de rapport $-2$. Calculer le périmètre de la figure obtenue en cm.'
 answer: '{{4 * (a + b)}}'
-explanation: 'Le périmètre initial vaut $2 \times ({{a}} + {{b}}) = {{2 * (a + b)}}$ cm. La rotation conserve les longueurs, et l''homothétie les multiplie par $2$ : le périmètre vaut donc $2 \times {{2 * (a + b)}} = {{4 * (a + b)}}$ cm.'
+explanation: 'Le périmètre initial vaut $2 \times ({{a}} + {{b}}) = \qty{ {{2 * (a + b)}} }{cm}$. La rotation conserve les longueurs, et l''homothétie les multiplie par $2$ : le périmètre vaut donc $2 \times {{2 * (a + b)}} = \qty{ {{4 * (a + b)}} }{cm}$.'

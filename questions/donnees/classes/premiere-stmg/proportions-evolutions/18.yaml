@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque évolution à son coefficient multiplicateur.
 associations:
-  Hausse de $8$ %: $1{,}08$
-  Baisse de $8$ %: $0{,}92$
-  Hausse de $80$ %: $1{,}8$
-explanation: 'Hausse de $8$ % : $1 + 0{,}08 = 1{,}08$. Baisse de $8$ % : $1 - 0{,}08 = 0{,}92$. Hausse de $80$ % : $1 + 0{,}8 = 1{,}8$.'
+  Hausse de $\qty{8}{\percent}$: $1{,}08$
+  Baisse de $\qty{8}{\percent}$: $0{,}92$
+  Hausse de $\qty{80}{\percent}$: $1{,}8$
+explanation: 'Hausse de $\qty{8}{\percent}$ : $1 + 0{,}08 = 1{,}08$. Baisse de $\qty{8}{\percent}$ : $1 - 0{,}08 = 0{,}92$. Hausse de $\qty{80}{\percent}$ : $1 + 0{,}8 = 1{,}8$.'

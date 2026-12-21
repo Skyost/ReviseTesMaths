@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(11, 65)'
-text: 'On note $M''$ le symétrique de $M$ par rapport à $(d)$ et $H$ le point d''intersection de $(MM'')$ avec $(d)$. On a $MH = {{a / 10}}$ cm. Calculer $MM''$ en mm.'
+text: 'On note $M''$ le symétrique de $M$ par rapport à $(d)$ et $H$ le point d''intersection de $(MM'')$ avec $(d)$. On a $MH = \qty{ {{a / 10}} }{cm}$. Calculer $MM''$ en mm.'
 answer: '{{2 * a}}'
-explanation: 'La droite $(d)$ est la médiatrice de $[MM'']$, donc $H$ est le milieu de $[MM'']$. Alors $MM'' = 2 \times {{a / 10}} = {{a / 5}}$ cm, soit ${{2 * a}}$ mm.'
+explanation: 'La droite $(d)$ est la médiatrice de $[MM'']$, donc $H$ est le milieu de $[MM'']$. Alors $MM'' = 2 \times {{a / 10}} = \qty{ {{a / 5}} }{cm}$, soit $\qty{ {{2 * a}} }{mm}$.'

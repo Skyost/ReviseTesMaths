@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(15, 95)
-text: Calculer $100$ % de ${{a}}$.
+text: Calculer $\qty{100}{\percent}$ de ${{a}}$.
 answer: '{{a}}'
-explanation: 'Prendre $100$ % d''une quantité, c''est la prendre en totalité. On obtient donc ${{a}}$.'
+explanation: 'Prendre $\qty{100}{\percent}$ d''une quantité, c''est la prendre en totalité. On obtient donc ${{a}}$.'

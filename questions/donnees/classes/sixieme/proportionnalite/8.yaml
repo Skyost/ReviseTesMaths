@@ -3,6 +3,6 @@ type: input
 variables:
   n: 'randint(2, 5)'
   p: 'randint(2, 6)'
-text: '${{n}}$ cahiers identiques coûtent ${{n * p}}$ €. Quel est le prix d''un cahier, en euros ?'
+text: '${{n}}$ cahiers identiques coûtent $\qty{ {{n * p}} }{\euro}$. Quel est le prix d''un cahier, en euros ?'
 answer: '{{p}}'
-explanation: 'On revient à l''unité en divisant le prix par le nombre de cahiers : ${{n * p}} \div {{n}} = {{p}}$. Un cahier coûte donc ${{p}}$ €.'
+explanation: 'On revient à l''unité en divisant le prix par le nombre de cahiers : ${{n * p}} \div {{n}} = {{p}}$. Un cahier coûte donc $\qty{ {{p}} }{\euro}$.'

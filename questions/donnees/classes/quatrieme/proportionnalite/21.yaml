@@ -4,6 +4,6 @@ variables:
   p: 'randint(1, 99)'
 conditions:
   - 'p % 10 != 0'
-text: 'Écrire ${{p}}$ % sous forme décimale.'
+text: 'Écrire $\qty{ {{p}} }{\percent}$ sous forme décimale.'
 answer: '{{p / 100}}'
-explanation: 'On a ${{p}}$ % $= \frac{ {{p}} }{100} = {{p / 100}}$.'
+explanation: 'On a $\qty{ {{p}} }{\percent} = \frac{ {{p}} }{100} = {{p / 100}}$.'

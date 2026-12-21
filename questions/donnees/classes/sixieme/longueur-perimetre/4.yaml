@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   n: 'randint(3, 15)'
-text: 'On a $AB = {{2 * n}}$ cm et $M$ est le milieu de $[AB]$. Donner $AM$, en cm.'
+text: 'On a $AB = \qty{ {{2 * n}} }{cm}$ et $M$ est le milieu de $[AB]$. Donner $AM$, en cm.'
 answer: '{{n}}'
-explanation: 'Le milieu partage le segment en deux segments de même longueur. Donc $AM = {{2 * n}} \div 2 = {{n}}$ cm.'
+explanation: 'Le milieu partage le segment en deux segments de même longueur. Donc $AM = {{2 * n}} \div 2 = \qty{ {{n}} }{cm}$.'

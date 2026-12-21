@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Quelles expressions permettent de calculer $30$ % de $50$ ?
+text: Quelles expressions permettent de calculer $\qty{30}{\percent}$ de $50$ ?
 choices:
   - $50\times 0{,}3$
   - $\frac{30\times 50}{100}$
@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: 'On a $30$ % $= \frac{30}{100} = 0{,}3$. On peut donc calculer $50 \times 0{,}3$ ou $\frac{30 \times 50}{100}$ : les deux donnent $15$.'
+explanation: 'On a $\qty{30}{\percent} = \frac{30}{100} = 0{,}3$. On peut donc calculer $50 \times 0{,}3$ ou $\frac{30 \times 50}{100}$ : les deux donnent $15$.'

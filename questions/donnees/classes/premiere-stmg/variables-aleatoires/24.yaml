@@ -3,6 +3,6 @@ type: input
 variables:
   g: 'randint(2, 20)'
   p: 'randint(1, 9)'
-text: 'Un jeu rapporte ${{g}}$ € avec une probabilité de ${{p / 10}}$ et $0$ € sinon. Calculer l''espérance du gain en euros.'
+text: 'Un jeu rapporte $\qty{ {{g}} }{\euro}$ avec une probabilité de ${{p / 10}}$ et $\qty{0}{\euro}$ sinon. Calculer l''espérance du gain en euros.'
 answer: '{{g * p / 10}}'
-explanation: 'On a $E(X) = {{g}} \times {{p / 10}} + 0 \times {{(10 - p) / 10}} = {{g * p / 10}}$ €.'
+explanation: 'On a $E(X) = {{g}} \times {{p / 10}} + 0 \times {{(10 - p) / 10}} = \qty{ {{g * p / 10}} }{\euro}$.'

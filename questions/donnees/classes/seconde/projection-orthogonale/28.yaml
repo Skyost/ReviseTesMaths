@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(3, 16)'
-text: 'Dans un triangle $MHA$ rectangle en $H$, on a $\widehat{MAH} = 45^\circ$ et $AH = {{a}}$ cm. Calculer $MH$ en cm.'
+text: 'Dans un triangle $MHA$ rectangle en $H$, on a $\widehat{MAH} = 45^\circ$ et $AH = \qty{ {{a}} }{cm}$. Calculer $MH$ en cm.'
 answer: '{{a}}'
-explanation: 'Dans le triangle $MHA$ rectangle en $H$ : $\tan(45^\circ) = \frac{MH}{AH}$. Or, $\tan(45^\circ) = 1$ : donc $MH = AH = {{a}}$ cm.'
+explanation: 'Dans le triangle $MHA$ rectangle en $H$ : $\tan(45^\circ) = \frac{MH}{AH}$. Or, $\tan(45^\circ) = 1$ : donc $MH = AH = \qty{ {{a}} }{cm}$.'

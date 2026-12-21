@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(11, 25) / 10'
   b: 'randint(5, 12)'
-text: 'Un lot de $4$ cahiers coûte ${{4 * a}}$ €. Combien coûtent ${{b}}$ cahiers au même tarif, en euros ?'
+text: 'Un lot de $4$ cahiers coûte $\qty{ {{4 * a}} }{\euro}$. Combien coûtent ${{b}}$ cahiers au même tarif, en euros ?'
 answer: '{{a * b}}'
-explanation: 'Un cahier coûte ${{4 * a}} \div 4 = {{a}}$ €. Les ${{b}}$ cahiers coûtent donc ${{b}} \times {{a}} = {{a * b}}$ €.'
+explanation: 'Un cahier coûte ${{4 * a}} \div 4 = \qty{ {{a}} }{\euro}$. Les ${{b}}$ cahiers coûtent donc ${{b}} \times {{a}} = \qty{ {{a * b}} }{\euro}$.'

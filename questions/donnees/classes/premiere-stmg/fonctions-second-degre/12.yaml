@@ -8,4 +8,4 @@ conditions:
   - 'q - p > 1'
 text: 'Donner la forme développée de $(x - {{p}})(x + {{q}})$.'
 answer: 'x^2 + {{q - p}}x - {{p * q}}'
-explanation: 'Par double distributivité : $(x - {{p}})(x + {{q}}) = x^2 + {{q}}x - {{p}}x - {{p * q}} = x^2 + {{q - p}}x - {{p * q}}$.'
+explanation: 'Par double distributivité : $(x - {{p}})(x + {{q}}) = x^2 + {{q}}x - {{p == 1 ? "" : p}}x - {{p * q}} = x^2 + {{q - p}}x - {{p * q}}$.'

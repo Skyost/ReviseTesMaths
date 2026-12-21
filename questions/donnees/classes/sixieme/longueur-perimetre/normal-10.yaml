@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Une piste est constituée de deux segments de $80$ m et de deux demi-cercles de diamètre $40$ m. Donner la longueur d'un tour, en m, arrondie à l'unité.
+text: Une piste est constituée de deux segments de $\qty{80}{m}$ et de deux demi-cercles de diamètre $\qty{40}{m}$. Donner la longueur d'un tour, en m, arrondie à l'unité.
 answer: '286'
-explanation: 'Les deux demi-cercles forment un cercle de diamètre $40$ m, de périmètre $40\pi$ m. Un tour mesure donc $2 \times 80 + 40\pi = 160 + 40\pi \approx 285{,}7$ m, soit environ $286$ m.'
+explanation: 'Les deux demi-cercles forment un cercle de diamètre $\qty{40}{m}$, de périmètre $40\pi\,\unit{m}$. Un tour mesure donc $2 \times 80 + 40\pi = 160 + 40\pi \approx \qty{285{,}7}{m}$, soit environ $\qty{286}{m}$.'

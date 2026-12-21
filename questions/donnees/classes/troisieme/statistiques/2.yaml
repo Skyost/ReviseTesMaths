@@ -10,6 +10,6 @@ text: |-
   | :---: | :---: | :---: | :---: | :---: |
   | Effectif | 4 | 8 | {{a}} | {{b}} |
 
-  Quel est l'effectif des durées strictement supérieures à $10$ min ?
+  Quel est l'effectif des durées strictement supérieures à $\qty{10}{min}$ ?
 answer: '{{a + b}}'
-explanation: 'On retient les durées de $15$ et de $20$ min ($10$ min est exclue) : ${{a}} + {{b}} = {{a + b}}$.'
+explanation: 'On retient les durées de $15$ et de $\qty{20}{min}$ ($\qty{10}{min}$ est exclue) : ${{a}} + {{b}} = {{a + b}}$.'

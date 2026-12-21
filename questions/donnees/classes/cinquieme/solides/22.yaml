@@ -3,6 +3,6 @@ type: input
 variables:
   h: 'randint(3, 12)'
   b: 'randint(4, 20)'
-text: 'Un prisme droit a pour volume ${{b * h}}$ cm³ et pour hauteur ${{h}}$ cm. Quelle est l''aire d''une base, en cm² ?'
+text: 'Un prisme droit a pour volume $\qty{ {{b * h}} }{cm^3}$ et pour hauteur $\qty{ {{h}} }{cm}$. Quelle est l''aire d''une base, en cm² ?'
 answer: '{{b}}'
-explanation: 'On a $\mathcal{V} = \text{aire de la base} \times \text{hauteur}$. L''aire d''une base vaut donc ${{b * h}} \div {{h}} = {{b}}$ cm².'
+explanation: 'On a $\mathcal{V} = \text{aire de la base} \times \text{hauteur}$. L''aire d''une base vaut donc ${{b * h}} \div {{h}} = \qty{ {{b}} }{cm^2}$.'

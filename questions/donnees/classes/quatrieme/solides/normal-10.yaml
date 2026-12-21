@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 7)'
   b: 'randint(2, 5)'
-text: 'Un grand cube d''arête ${{a * b}}$ cm est découpé en petits cubes d''arête ${{b}}$ cm. Combien de petits cubes obtient-on ?'
+text: 'Un grand cube d''arête $\qty{ {{a * b}} }{cm}$ est découpé en petits cubes d''arête $\qty{ {{b}} }{cm}$. Combien de petits cubes obtient-on ?'
 answer: '{{a * a * a}}'
 explanation: 'On place ${{a * b}} \div {{b}} = {{a}}$ petits cubes le long de chaque grande arête. On obtient donc ${{a}} \times {{a}} \times {{a}} = {{a * a * a}}$ petits cubes.'

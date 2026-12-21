@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Pour calculer la diagonale d'un carré de côté $4$ cm, quelle égalité utilise-t-on, en notant $d$ sa longueur en cm ?
+text: Pour calculer la diagonale d'un carré de côté $\qty{4}{cm}$, quelle égalité utilise-t-on, en notant $d$ sa longueur en cm ?
 choices:
   - $d^2 = 4^2+4^2$
   - $d^2 = 4+4$
   - $d = 4^2+4^2$
 answers:
   - 1
-explanation: 'La diagonale est l''hypoténuse d''un triangle rectangle dont les deux autres côtés mesurent $4$ cm. D''après le théorème de Pythagore : $d^2 = 4^2 + 4^2$.'
+explanation: 'La diagonale est l''hypoténuse d''un triangle rectangle dont les deux autres côtés mesurent $\qty{4}{cm}$. D''après le théorème de Pythagore : $d^2 = 4^2 + 4^2$.'

@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(3, 18)'
-text: 'Quel est, en cm, le diamètre d''un cercle de périmètre ${{a}}\pi$ cm ?'
+text: 'Quel est, en cm, le diamètre d''un cercle de périmètre ${{a}}\pi\,\unit{cm}$ ?'
 answer: '{{a}}'
-explanation: 'On a $P = \pi \times d$ et $P = {{a}}\pi = \pi \times {{a}}$. Donc $d = {{a}}$ cm.'
+explanation: 'On a $P = \pi \times d$ et $P = {{a}}\pi = \pi \times {{a}}$. Donc $d = \qty{ {{a}} }{cm}$.'

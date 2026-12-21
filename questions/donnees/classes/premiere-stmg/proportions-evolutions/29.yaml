@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(10, 29)'
   b: 'randint(2, 9)'
-text: 'Une part de marché passe de ${{a + b}}$ % à ${{a}}$ %. De combien de points de pourcentage a-t-elle diminué ?'
+text: 'Une part de marché passe de $\qty{ {{a + b}} }{\percent}$ à $\qty{ {{a}} }{\percent}$. De combien de points de pourcentage a-t-elle diminué ?'
 answer: '{{b}}'
 explanation: 'On a ${{a + b}} - {{a}} = {{b}}$ : la part de marché a diminué de ${{b}}$ points de pourcentage.'

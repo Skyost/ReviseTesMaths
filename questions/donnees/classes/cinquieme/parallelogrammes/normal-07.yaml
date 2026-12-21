@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Dans un quadrilatère non croisé $MATH$, on a $(MA)\parallel(TH)$ et $MA = TH = 5$ cm. De plus, $AT = 5$ cm. Quelle est la nature la plus précise de $MATH$ ?
+text: Dans un quadrilatère non croisé $MATH$, on a $(MA)\parallel(TH)$ et $MA = TH = \qty{5}{cm}$. De plus, $AT = \qty{5}{cm}$. Quelle est la nature la plus précise de $MATH$ ?
 choices:
   - Un losange
   - Un rectangle non carré

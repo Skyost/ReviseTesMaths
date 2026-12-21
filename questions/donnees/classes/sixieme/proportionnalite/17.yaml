@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Un marchand vend $2$ melons pour $5$ € et $4$ pour $9$ €. Le prix est-il proportionnel au nombre de melons ?
+text: Un marchand vend $2$ melons pour $\qty{5}{\euro}$ et $4$ pour $\qty{9}{\euro}$. Le prix est-il proportionnel au nombre de melons ?
 choices:
   - Non
   - Oui

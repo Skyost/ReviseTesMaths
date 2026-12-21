@@ -4,4 +4,4 @@ variables:
   a: 'randint(2, 8)'
 text: 'Une urne contient ${{a}}$ boules blanches et ${{10 - a}}$ boules noires. On tire au hasard deux boules successivement en remettant la première dans l''urne. Donner la probabilité d''obtenir deux boules blanches en %.'
 answer: '{{a * a}}'
-explanation: 'À chaque tirage, la probabilité de tirer une boule blanche vaut $\frac{ {{a}} }{ 10 }$. Alors : $\frac{ {{a}} }{ 10 } \times \frac{ {{a}} }{ 10 } = \frac{ {{a * a}} }{100}$, soit ${{a * a}}$ %.'
+explanation: 'À chaque tirage, la probabilité de tirer une boule blanche vaut $\frac{ {{a}} }{ 10 }$. Alors : $\frac{ {{a}} }{ 10 } \times \frac{ {{a}} }{ 10 } = \frac{ {{a * a}} }{100}$, soit $\qty{ {{a * a}} }{\percent}$.'

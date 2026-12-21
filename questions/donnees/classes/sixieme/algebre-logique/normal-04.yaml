@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(3, 18)'
-text: 'Une balance est en équilibre. À gauche, on place cinq cubes identiques. À droite, on place deux de ces cubes et une masse de ${{30 * a}}$ g. Quelle est la masse d''un cube en g ?'
+text: 'Une balance est en équilibre. À gauche, on place cinq cubes identiques. À droite, on place deux de ces cubes et une masse de $\qty{ {{30 * a}} }{g}$. Quelle est la masse d''un cube en g ?'
 answer: '{{10 * a}}'
-explanation: 'On retire deux cubes sur chaque plateau, ce qui conserve l''équilibre : trois cubes équilibrent alors ${{30 * a}}$ g. Un cube pèse donc ${{30 * a}} \div 3 = {{10 * a}}$ g.'
+explanation: 'On retire deux cubes sur chaque plateau, ce qui conserve l''équilibre : trois cubes équilibrent alors $\qty{ {{30 * a}} }{g}$. Un cube pèse donc ${{30 * a}} \div 3 = \qty{ {{10 * a}} }{g}$.'

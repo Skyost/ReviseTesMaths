@@ -11,4 +11,4 @@ text: |-
   | :---: | :---: | :---: | :---: |
   | Prix (€) | {{k * a}} | {{k * b}} | {{k * (a + b)}} |
 answer: '{{k}}'
-explanation: 'On divise chaque prix par la masse correspondante : ${{k * a}} \div {{a}} = {{k * b}} \div {{b}} = {{k}}$. Le coefficient vaut donc ${{k}}$ : chaque kilogramme coûte ${{k}}$ €.'
+explanation: 'On divise chaque prix par la masse correspondante : ${{k * a}} \div {{a}} = {{k * b}} \div {{b}} = {{k}}$. Le coefficient vaut donc ${{k}}$ : chaque kilogramme coûte $\qty{ {{k}} }{\euro}$.'

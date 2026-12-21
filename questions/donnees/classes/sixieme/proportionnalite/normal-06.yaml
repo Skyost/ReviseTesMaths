@@ -4,4 +4,4 @@ variables:
   a: 'randint(3, 17)'
 text: 'Sur les $80$ élèves de sixième, ${{4 * a}}$ viennent à pied. Quel pourcentage des élèves de sixième viennent à pied ?'
 answer: '{{5 * a}}'
-explanation: 'On écrit la proportion avec le dénominateur $100$ : $\frac{ {{4 * a}} }{80} = \frac{ {{a}} }{20} = \frac{ {{5 * a}} }{100}$. Il y a donc ${{5 * a}}$ % des élèves qui viennent à pied.'
+explanation: 'On écrit la proportion avec le dénominateur $100$ : $\frac{ {{4 * a}} }{80} = \frac{ {{a}} }{20} = \frac{ {{5 * a}} }{100}$. Il y a donc $\qty{ {{5 * a}} }{\percent}$ des élèves qui viennent à pied.'

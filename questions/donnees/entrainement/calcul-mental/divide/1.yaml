@@ -15,4 +15,4 @@ variables:
   d: 'a * b'
 text: '${{paren(d)}} \div {{paren(b)}}$'
 answer: '{{a}}'
-explanation: 'Vérifie par la multiplication. ${{a}} \times {{paren(b)}} = {{d}}$.'
+explanation: 'On vérifie avec une multiplication : ${{a}} \times {{paren(b)}} = {{d}}$.'

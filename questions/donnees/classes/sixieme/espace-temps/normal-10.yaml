@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Un match comporte deux périodes de $45$ min séparées par une pause de $15$ min. Il commence à $14$ h $50$ et se termine à $16$ h $42$. Combien de minutes de temps additionnel a-t-on jouées ?
+text: Un match comporte deux périodes de $\qty{45}{min}$ séparées par une pause de $\qty{15}{min}$. Il commence à $\qty{14}{h}\ 50$ et se termine à $\qty{16}{h}\ 42$. Combien de minutes de temps additionnel a-t-on jouées ?
 answer: '7'
-explanation: 'De $14$ h $50$ à $16$ h $42$, il s''écoule $10 + 60 + 42 = 112$ min. La durée prévue, pause comprise, est de $2 \times 45 + 15 = 105$ min. On a donc joué $112 - 105 = 7$ min de temps additionnel.'
+explanation: 'De $\qty{14}{h}\ 50$ à $\qty{16}{h}\ 42$, il s''écoule $10 + 60 + 42 = \qty{112}{min}$. La durée prévue, pause comprise, est de $2 \times 45 + 15 = \qty{105}{min}$. On a donc joué $112 - 105 = \qty{7}{min}$ de temps additionnel.'

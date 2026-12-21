@@ -3,6 +3,6 @@ type: input
 variables:
   p: 'choice([10, 20, 25, 30, 40])'
   n: '20 * randint(2, 6)'
-text: 'Un pull coûte ${{n}}$ €. Quel est le montant, en euros, d''une réduction de ${{p}}$ % sur ce pull ?'
+text: 'Un pull coûte $\qty{ {{n}} }{\euro}$. Quel est le montant, en euros, d''une réduction de $\qty{ {{p}} }{\percent}$ sur ce pull ?'
 answer: '{{p * n / 100}}'
-explanation: 'La réduction vaut $\frac{ {{p}} }{100} \times {{n}} = {{p * n / 100}}$ €. (Le nouveau prix vaut alors ${{n - p * n / 100}}$ €.)'
+explanation: 'La réduction vaut $\frac{ {{p}} }{100} \times {{n}} = \qty{ {{p * n / 100}} }{\euro}$. (Le nouveau prix vaut alors $\qty{ {{n - p * n / 100}} }{\euro}$.)'

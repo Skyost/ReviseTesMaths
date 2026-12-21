@@ -3,9 +3,9 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(2, 60)'
-  u: 'choice([["m³", "L", 1000, "$1$ m³ $= 1\,000$ L"], ["L", "m³", 0.001, "$1$ m³ $= 1\,000$ L"], ["mL", "L", 0.001, "$1$ L $= 1\,000$ mL"], ["cm²", "m²", 0.0001, "$1$ m² $= 10\,000$ cm²"], ["kg", "g", 1000, "$1$ kg $= 1\,000$ g"], ["cm³", "mL", 1, "$1$ cm³ $= 1$ mL"]])'
+  u: 'choice([["m³", "L", 1000, "$\qty{1}{m^3} = \qty{1\,000}{L}$"], ["L", "m³", 0.001, "$\qty{1}{m^3} = \qty{1\,000}{L}$"], ["mL", "L", 0.001, "$\qty{1}{L} = \qty{1\,000}{mL}$"], ["cm²", "m²", 0.0001, "$\qty{1}{m^2} = \qty{10\,000}{cm^2}$"], ["kg", "g", 1000, "$\qty{1}{kg} = \qty{1\,000}{g}$"], ["cm³", "mL", 1, "$\qty{1}{cm^3} = \qty{1}{mL}$"]])'
 conditions:
   - 'u[2] != 1'
-text: 'Convertir ${{n}}$ {{u[0]}} en {{u[1]}}.'
+text: 'Convertir $\qty{ {{n}} }{ {{u[0]}} }$ en {{u[1]}}.'
 answer: '{{n * u[2]}}'
-explanation: 'On a {{u[3]}}. On {{u[2] > 1 ? "multiplie" : "divise"}} donc par ${{u[2] > 1 ? u[2] : round(1 / u[2])}}$ et on obtient ${{n * u[2]}}$ {{u[1]}}.'
+explanation: 'On a {{u[3]}}. On {{u[2] > 1 ? "multiplie" : "divise"}} donc par ${{u[2] > 1 ? u[2] : round(1 / u[2])}}$ et on obtient $\qty{ {{n * u[2]}} }{ {{u[1]}} }$.'

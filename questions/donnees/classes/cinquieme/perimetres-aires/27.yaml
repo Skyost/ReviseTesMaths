@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Quelle est l'aire d'un demi-disque de rayon $4$ cm, en cm² ?
+text: Quelle est l'aire d'un demi-disque de rayon $\qty{4}{cm}$, en cm² ?
 choices:
   - $8\pi$
   - $4\pi$
   - $16\pi$
 answers:
   - 1
-explanation: 'Le disque entier a pour aire $\pi \times 4^2 = 16\pi$ cm². Le demi-disque a donc pour aire $16\pi \div 2 = 8\pi$ cm².'
+explanation: 'Le disque entier a pour aire $\pi \times 4^2 = 16\pi\,\unit{cm^2}$. Le demi-disque a donc pour aire $16\pi \div 2 = 8\pi\,\unit{cm^2}$.'

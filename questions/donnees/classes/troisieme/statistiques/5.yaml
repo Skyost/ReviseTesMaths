@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Une valeur qui a le plus grand effectif a nécessairement une fréquence supérieure à $50$ %.
+text: Une valeur qui a le plus grand effectif a nécessairement une fréquence supérieure à $\qty{50}{\percent}$.
 answer: false
-explanation: 'Un contre-exemple suffit : avec les effectifs $4$, $3$ et $3$, la fréquence la plus élevée vaut $\frac{4}{10} = 40$ %. L''affirmation est donc fausse.'
+explanation: 'Un contre-exemple suffit : avec les effectifs $4$, $3$ et $3$, la fréquence la plus élevée vaut $\frac{4}{10} = \qty{40}{\percent}$. L''affirmation est donc fausse.'

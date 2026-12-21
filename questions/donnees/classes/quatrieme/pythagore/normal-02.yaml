@@ -1,8 +1,8 @@
 category: normal
 type: input
-text: Un triangle $DEF$ est rectangle en $E$. On a $DF = 10{,}4$ cm et $DE = 9{,}6$ cm. Calculer $EF$ en cm.
+text: Un triangle $DEF$ est rectangle en $E$. On a $DF = \qty{10{,}4}{cm}$ et $DE = \qty{9{,}6}{cm}$. Calculer $EF$ en cm.
 figure:
   file: triangle-def.svg
   description: 'Le triangle DEF est rectangle en E. L''hypoténuse [DF] mesure 10,4 cm et le côté [DE] mesure 9,6 cm. La longueur EF n''est pas indiquée.'
 answer: '4'
-explanation: 'Le triangle $DEF$ est rectangle en $E$. D''après le théorème de Pythagore : $DF^2 = DE^2 + EF^2$. Donc $EF^2 = 10{,}4^2 - 9{,}6^2 = 108{,}16 - 92{,}16 = 16$, et $EF = \sqrt{16} = 4$ cm.'
+explanation: 'Le triangle $DEF$ est rectangle en $E$. D''après le théorème de Pythagore : $DF^2 = DE^2 + EF^2$. Donc $EF^2 = 10{,}4^2 - 9{,}6^2 = 108{,}16 - 92{,}16 = 16$, et $EF = \sqrt{16} = \qty{4}{cm}$.'

@@ -2,7 +2,7 @@ category: quick
 type: input
 variables:
   a: 'randint(2, 98)'
-text: 'Quelle est l''écriture décimale de ${{a}}$ % ?'
+text: 'Quelle est l''écriture décimale de $\qty{ {{a}} }{\percent}$ ?'
 decimalOnly: true
 answer: '{{a / 100}}'
-explanation: 'Un pourcentage est une proportion exprimée sur $100$. Donc ${{a}}$ % $= \frac{ {{a}} }{100} = {{a / 100}}$.'
+explanation: 'Un pourcentage est une proportion exprimée sur $100$. Donc $\qty{ {{a}} }{\percent} = \frac{ {{a}} }{100} = {{a / 100}}$.'

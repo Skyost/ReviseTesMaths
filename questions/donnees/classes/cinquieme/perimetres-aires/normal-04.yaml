@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 10)'
   b: 'randint(4, 12)'
-text: 'Un triangle a pour aire ${{a * b}}$ cm². Sa base mesure ${{2 * a}}$ cm. Calculer la hauteur correspondante en mm.'
+text: 'Un triangle a pour aire $\qty{ {{a * b}} }{cm^2}$. Sa base mesure $\qty{ {{2 * a}} }{cm}$. Calculer la hauteur correspondante en mm.'
 answer: '{{10 * b}}'
-explanation: 'On a $\frac{ {{2 * a}} \times h}{2} = {{a * b}}$, donc ${{2 * a}} \times h = {{2 * a * b}}$ et $h = {{2 * a * b}} \div {{2 * a}} = {{b}}$ cm. La hauteur mesure donc ${{10 * b}}$ mm.'
+explanation: 'On a $\frac{ {{2 * a}} \times h}{2} = {{a * b}}$, donc ${{2 * a}} \times h = {{2 * a * b}}$ et $h = {{2 * a * b}} \div {{2 * a}} = \qty{ {{b}} }{cm}$. La hauteur mesure donc $\qty{ {{10 * b}} }{mm}$.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 6)'
   b: 'randint(4, 8)'
-text: 'On a $AB = {{a + b}}$ cm. On trace le cercle de centre $A$ et de rayon ${{a}}$ cm, puis celui de centre $B$ et de rayon ${{b}}$ cm. Combien ont-ils de points communs ?'
+text: 'On a $AB = \qty{ {{a + b}} }{cm}$. On trace le cercle de centre $A$ et de rayon $\qty{ {{a}} }{cm}$, puis celui de centre $B$ et de rayon $\qty{ {{b}} }{cm}$. Combien ont-ils de points communs ?'
 answer: '1'
 explanation: 'On a ${{a}} + {{b}} = {{a + b}} = AB$ : les deux cercles se touchent en un seul point, situé sur le segment $[AB]$. Ils ont donc $1$ point commun.'

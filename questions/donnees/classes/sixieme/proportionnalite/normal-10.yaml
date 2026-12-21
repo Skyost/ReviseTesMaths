@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(10, 30)'
   b: 'randint(10, 24)'
-text: 'Un robinet remplit un seau de $9$ L en $3$ minutes. On souhaite remplir une cuve de ${{3 * a + b}}$ L contenant déjà ${{b}}$ L d''eau. Combien de minutes faut-il à débit constant ?'
+text: 'Un robinet remplit un seau de $\qty{9}{L}$ en $3$ minutes. On souhaite remplir une cuve de $\qty{ {{3 * a + b}} }{L}$ contenant déjà $\qty{ {{b}} }{L}$ d''eau. Combien de minutes faut-il à débit constant ?'
 answer: '{{a}}'
-explanation: 'Il manque ${{3 * a + b}} - {{b}} = {{3 * a}}$ L dans la cuve. Le robinet débite $9 \div 3 = 3$ L par minute. Il faut donc ${{3 * a}} \div 3 = {{a}}$ minutes.'
+explanation: 'Il manque ${{3 * a + b}} - {{b}} = \qty{ {{3 * a}} }{L}$ dans la cuve. Le robinet débite $9 \div 3 = \qty{3}{L}$ par minute. Il faut donc ${{3 * a}} \div 3 = {{a}}$ minutes.'

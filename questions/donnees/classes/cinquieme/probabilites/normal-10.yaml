@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(10, 42)'
   b: 'randint(10, 35)'
-text: 'Lors d''un jeu, la probabilité de gagner est de ${{a}}$ % et celle de faire match nul de ${{b}}$ %. Les seules autres issues sont des défaites. Donner la probabilité de ne pas perdre en %.'
+text: 'Lors d''un jeu, la probabilité de gagner est de $\qty{ {{a}} }{\percent}$ et celle de faire match nul de $\qty{ {{b}} }{\percent}$. Les seules autres issues sont des défaites. Donner la probabilité de ne pas perdre en %.'
 answer: '{{a + b}}'
-explanation: 'Ne pas perdre, c''est gagner ou faire match nul. Ces deux issues ne peuvent pas se produire en même temps : on additionne leurs probabilités, ${{a}} + {{b}} = {{a + b}}$. La probabilité de ne pas perdre vaut donc ${{a + b}}$ %.'
+explanation: 'Ne pas perdre, c''est gagner ou faire match nul. Ces deux issues ne peuvent pas se produire en même temps : on additionne leurs probabilités, ${{a}} + {{b}} = {{a + b}}$. La probabilité de ne pas perdre vaut donc $\qty{ {{a + b}} }{\percent}$.'

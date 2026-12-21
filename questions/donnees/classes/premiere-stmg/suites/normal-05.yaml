@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(6, 18)'
-text: 'Un club compte ${{50 * a}}$ adhérents en $2025$. Chaque année, $80$ % des adhérents renouvellent leur adhésion et $70$ nouveaux adhérents arrivent. Selon ce modèle, combien d''adhérents le club comptera-t-il en $2027$ ?'
+text: 'Un club compte ${{50 * a}}$ adhérents en $2025$. Chaque année, $\qty{80}{\percent}$ des adhérents renouvellent leur adhésion et $70$ nouveaux adhérents arrivent. Selon ce modèle, combien d''adhérents le club comptera-t-il en $2027$ ?'
 answer: '{{32 * a + 126}}'
 explanation: 'On pose $u_0 = {{50 * a}}$ et $u_{n + 1} = 0{,}8u_n + 70$. Alors : $u_1 = {{40 * a}} + 70 = {{40 * a + 70}}$, puis $u_2 = 0{,}8 \times {{40 * a + 70}} + 70 = {{32 * a + 126}}$. Le club comptera donc ${{32 * a + 126}}$ adhérents en $2027$.'

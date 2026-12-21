@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Un carré de côté $4$ cm a pour aire $16$ cm.
+text: Un carré de côté $\qty{4}{cm}$ a pour aire $\qty{16}{cm}$.
 answer: false
 explanation: 'L''aire vaut bien $4 \times 4 = 16$, mais elle s''exprime en cm², et non en cm (qui est une unité de longueur). L''affirmation est donc fausse.'

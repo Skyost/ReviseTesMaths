@@ -11,4 +11,4 @@ text: |-
 
   De quel pourcentage le prix a-t-il baissé entre le début et le moment où il est minimal ?
 answer: '{{a * 5}}'
-explanation: 'Le prix passe de $80$ € à ${{80 - 4 * a}}$ €. Le taux d''évolution vaut $\frac{ {{80 - 4 * a}} - 80}{80} = -{{a / 20}}$ : le prix a donc baissé de ${{a * 5}}$ %.'
+explanation: 'Le prix passe de $\qty{80}{\euro}$ à $\qty{ {{80 - 4 * a}} }{\euro}$. Le taux d''évolution vaut $\frac{ {{80 - 4 * a}} - 80}{80} = -{{a / 20}}$ : le prix a donc baissé de $\qty{ {{a * 5}} }{\percent}$.'

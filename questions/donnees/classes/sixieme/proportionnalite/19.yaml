@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Écrire $25$ % sous forme de fraction de dénominateur $100$.
+text: Écrire $\qty{25}{\percent}$ sous forme de fraction de dénominateur $100$.
 choices:
   - $\frac{25}{100}$
   - $\frac{100}{25}$
   - $\frac{25}{10}$
 answers:
   - 1
-explanation: '« Vingt-cinq pour cent » signifie que l''on prend $25$ parts sur $100$. Donc $25$ % $= \frac{25}{100}$.'
+explanation: '« Vingt-cinq pour cent » signifie que l''on prend $25$ parts sur $100$. Donc $\qty{25}{\percent} = \frac{25}{100}$.'

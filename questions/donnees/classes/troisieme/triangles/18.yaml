@@ -2,4 +2,4 @@ category: quick
 type: yesNo
 text: Deux triangles ayant leurs trois angles deux à deux de même mesure sont nécessairement égaux.
 answer: false
-explanation: 'Un contre-exemple suffit : deux triangles équilatéraux de côtés $3$ cm et $5$ cm ont les mêmes angles, mais ne sont pas égaux. L''affirmation est donc fausse.'
+explanation: 'Un contre-exemple suffit : deux triangles équilatéraux de côtés $\qty{3}{cm}$ et $\qty{5}{cm}$ ont les mêmes angles, mais ne sont pas égaux. L''affirmation est donc fausse.'

@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(3, 28)'
-text: 'Calculer $20$ % de ${{5 * n}}$.'
+text: 'Calculer $\qty{20}{\percent}$ de ${{5 * n}}$.'
 answer: '{{n}}'
-explanation: 'Prendre $20$ %, c''est prendre $\frac{20}{100} = \frac{1}{5}$ de la quantité : ${{5 * n}} \div 5 = {{n}}$.'
+explanation: 'Prendre $\qty{20}{\percent}$, c''est prendre $\frac{20}{100} = \frac{1}{5}$ de la quantité : ${{5 * n}} \div 5 = {{n}}$.'

@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(21, 96)'
-text: 'On replie une feuille suivant une droite $(d)$. Les points $A$ et $B$ se superposent, de même que les points $C$ et $D$. On a $AC = {{a}}$ mm. Calculer $BD$ en cm.'
+text: 'On replie une feuille suivant une droite $(d)$. Les points $A$ et $B$ se superposent, de même que les points $C$ et $D$. On a $AC = \qty{ {{a}} }{mm}$. Calculer $BD$ en cm.'
 answer: '{{a / 10}}'
-explanation: 'Le segment $[BD]$ est le symétrique de $[AC]$, et la symétrie conserve les longueurs. Donc $BD = AC = {{a}}$ mm, soit ${{a / 10}}$ cm.'
+explanation: 'Le segment $[BD]$ est le symétrique de $[AC]$, et la symétrie conserve les longueurs. Donc $BD = AC = \qty{ {{a}} }{mm}$, soit $\qty{ {{a / 10}} }{cm}$.'

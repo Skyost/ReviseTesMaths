@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 8)'
-text: 'Une bouteille contient ${{0.3 * a}}$ L d''eau. On en boit les deux tiers. Combien de cL d''eau reste-t-il ?'
+text: 'Une bouteille contient $\qty{ {{0.3 * a}} }{L}$ d''eau. On en boit les deux tiers. Combien de cL d''eau reste-t-il ?'
 answer: '{{10 * a}}'
-explanation: 'On convertit : ${{0.3 * a}}$ L $= {{30 * a}}$ cL. Si on en boit les deux tiers, il en reste un tiers : ${{30 * a}} \div 3 = {{10 * a}}$. Il reste donc ${{10 * a}}$ cL d''eau.'
+explanation: 'On convertit : $\qty{ {{0.3 * a}} }{L} = \qty{ {{30 * a}} }{cL}$. Si on en boit les deux tiers, il en reste un tiers : ${{30 * a}} \div 3 = {{10 * a}}$. Il reste donc $\qty{ {{10 * a}} }{cL}$ d''eau.'

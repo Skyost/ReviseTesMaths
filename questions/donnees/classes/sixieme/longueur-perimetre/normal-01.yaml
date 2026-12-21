@@ -4,6 +4,6 @@ variables:
   a: 'randint(30, 64)'
   b: 'randint(15, 29)'
   c: 'randint(2, 6)'
-text: 'Un terrain rectangulaire mesure ${{a}}$ m de long et ${{b}}$ m de large. On souhaite le clôturer en laissant une ouverture de ${{c}}$ m. Quelle longueur de grillage doit-on acheter, en m ?'
+text: 'Un terrain rectangulaire mesure $\qty{ {{a}} }{m}$ de long et $\qty{ {{b}} }{m}$ de large. On souhaite le clôturer en laissant une ouverture de $\qty{ {{c}} }{m}$. Quelle longueur de grillage doit-on acheter, en m ?'
 answer: '{{2 * (a + b) - c}}'
-explanation: 'Le périmètre du terrain vaut $2 \times ({{a}} + {{b}}) = 2 \times {{a + b}} = {{2 * (a + b)}}$ m. On retire l''ouverture : il faut donc acheter ${{2 * (a + b)}} - {{c}} = {{2 * (a + b) - c}}$ m de grillage.'
+explanation: 'Le périmètre du terrain vaut $2 \times ({{a}} + {{b}}) = 2 \times {{a + b}} = \qty{ {{2 * (a + b)}} }{m}$. On retire l''ouverture : il faut donc acheter ${{2 * (a + b)}} - {{c}} = \qty{ {{2 * (a + b) - c}} }{m}$ de grillage.'

@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Emma doit arriver à $8$ h $05$ au collège. Le trajet dure $22$ min et elle souhaite avoir $5$ min d'avance. À quelle heure doit-elle partir ?
+text: Emma doit arriver à $\qty{8}{h}\ 05$ au collège. Le trajet dure $\qty{22}{min}$ et elle souhaite avoir $\qty{5}{min}$ d'avance. À quelle heure doit-elle partir ?
 choices:
-  - $7$ h $38$
-  - $7$ h $43$
-  - $7$ h $48$
+  - $\qty{7}{h}\ 38$
+  - $\qty{7}{h}\ 43$
+  - $\qty{7}{h}\ 48$
 answers:
   - 1
-explanation: 'Avec $5$ min d''avance, Emma veut arriver à $8$ h. Elle doit donc partir $22$ min plus tôt : $8$ h $- 22$ min $= 7$ h $38$.'
+explanation: 'Avec $\qty{5}{min}$ d''avance, Emma veut arriver à $\qty{8}{h}$. Elle doit donc partir $\qty{22}{min}$ plus tôt : $\qty{8}{h} - \qty{22}{min} = \qty{7}{h}\ 38$.'

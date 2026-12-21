@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(3, 12)'
-text: 'Yanis a parcouru ${{3 * a}}$ km, soit les trois quarts de son trajet. Quelle est la longueur totale de son trajet, en km ?'
+text: 'Yanis a parcouru $\qty{ {{3 * a}} }{km}$, soit les trois quarts de son trajet. Quelle est la longueur totale de son trajet, en km ?'
 answer: '{{4 * a}}'
-explanation: 'Les trois quarts du trajet valent ${{3 * a}}$ km : un quart vaut donc ${{3 * a}} \div 3 = {{a}}$ km. Le trajet entier mesure $4 \times {{a}} = {{4 * a}}$ km.'
+explanation: 'Les trois quarts du trajet valent $\qty{ {{3 * a}} }{km}$ : un quart vaut donc ${{3 * a}} \div 3 = \qty{ {{a}} }{km}$. Le trajet entier mesure $4 \times {{a}} = \qty{ {{4 * a}} }{km}$.'

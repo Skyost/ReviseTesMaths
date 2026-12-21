@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(3, 12)'
-text: 'Une ville comptait ${{2500 * a}}$ habitants. Sa population a diminué de $4$ % puis a augmenté de $3$ %. Combien d''habitants compte-t-elle à présent ?'
+text: 'Une ville comptait ${{2500 * a}}$ habitants. Sa population a diminué de $\qty{4}{\percent}$ puis a augmenté de $\qty{3}{\percent}$. Combien d''habitants compte-t-elle à présent ?'
 answer: '{{2472 * a}}'
 explanation: 'On a ${{2500 * a}} \times 0{,}96 \times 1{,}03 = {{2472 * a}}$. La ville compte donc ${{2472 * a}}$ habitants.'

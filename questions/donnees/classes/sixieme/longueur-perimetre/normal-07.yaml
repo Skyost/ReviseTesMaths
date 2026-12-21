@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(24, 93)'
-text: 'Le point $M$ appartient aux médiatrices de $[AB]$ et $[BC]$. On a $MA = {{a / 10}}$ cm. Calculer $MC$ en mm.'
+text: 'Le point $M$ appartient aux médiatrices de $[AB]$ et $[BC]$. On a $MA = \qty{ {{a / 10}} }{cm}$. Calculer $MC$ en mm.'
 answer: '{{a}}'
-explanation: 'Le point $M$ est sur la médiatrice de $[AB]$, donc $MA = MB$. Il est aussi sur celle de $[BC]$, donc $MB = MC$. Alors $MC = MA = {{a / 10}}$ cm, soit ${{a}}$ mm.'
+explanation: 'Le point $M$ est sur la médiatrice de $[AB]$, donc $MA = MB$. Il est aussi sur celle de $[BC]$, donc $MB = MC$. Alors $MC = MA = \qty{ {{a / 10}} }{cm}$, soit $\qty{ {{a}} }{mm}$.'

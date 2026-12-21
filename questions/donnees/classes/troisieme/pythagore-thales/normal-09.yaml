@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Dans le triangle $ABC$, $M\in[AB]$ et $N\in[AC]$. On a $AM = 5$ cm, $AB = 8$ cm, $AN = 6$ cm et $AC = 10$ cm. Que peut-on dire des droites $(MN)$ et $(BC)$ ?
+text: Dans le triangle $ABC$, $M\in[AB]$ et $N\in[AC]$. On a $AM = \qty{5}{cm}$, $AB = \qty{8}{cm}$, $AN = \qty{6}{cm}$ et $AC = \qty{10}{cm}$. Que peut-on dire des droites $(MN)$ et $(BC)$ ?
 choices:
   - Elles sont sécantes.
   - Elles sont parallèles.

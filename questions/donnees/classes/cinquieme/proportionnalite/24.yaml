@@ -4,6 +4,6 @@ variables:
   a: 'randint(2, 4)'
   k: 'randint(2, 5)'
   n: 'randint(5, 12)'
-text: 'Sur une carte, ${{a}}$ cm représentent ${{a * k}}$ km. Combien de km représentent ${{n}}$ cm ?'
+text: 'Sur une carte, $\qty{ {{a}} }{cm}$ représentent $\qty{ {{a * k}} }{km}$. Combien de km représentent $\qty{ {{n}} }{cm}$ ?'
 answer: '{{n * k}}'
-explanation: 'Sur la carte, $1$ cm représente ${{a * k}} \div {{a}} = {{k}}$ km. Donc ${{n}}$ cm représentent ${{n}} \times {{k}} = {{n * k}}$ km.'
+explanation: 'Sur la carte, $\qty{1}{cm}$ représente ${{a * k}} \div {{a}} = \qty{ {{k}} }{km}$. Donc $\qty{ {{n}} }{cm}$ représentent ${{n}} \times {{k}} = \qty{ {{n * k}} }{km}$.'

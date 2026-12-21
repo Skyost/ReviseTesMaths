@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   t: 'randint(1, 60)'
-text: 'Quel est le coefficient multiplicateur associé à une hausse de ${{t}}$ % ?'
+text: 'Quel est le coefficient multiplicateur associé à une hausse de $\qty{ {{t}} }{\percent}$ ?'
 answer: '{{1 + t / 100}}'
 explanation: 'Le coefficient multiplicateur vaut $1 + \frac{ {{t}} }{100} = {{1 + t / 100}}$.'

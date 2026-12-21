@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(4, 12)'
-text: 'On a $M\in[CA]$, $N\in[CB]$ et $(MN)\parallel(AB)$ dans le triangle $CAB$. De plus, $CM = {{0.8 * a}}$ cm, $MN = 3{,}2$ cm et $AB = 4$ cm. Calculer $MA$ en cm.'
+text: 'On a $M\in[CA]$, $N\in[CB]$ et $(MN)\parallel(AB)$ dans le triangle $CAB$. De plus, $CM = \qty{ {{0.8 * a}} }{cm}$, $MN = \qty{3{,}2}{cm}$ et $AB = \qty{4}{cm}$. Calculer $MA$ en cm.'
 answer: '{{0.2 * a}}'
-explanation: 'On a $M \in [CA]$, $N \in [CB]$ et $(MN) \parallel (AB)$. D''après le théorème de Thalès : $\frac{CM}{CA} = \frac{CN}{CB} = \frac{MN}{AB}$. Donc $\frac{ {{0.8 * a}} }{CA} = \frac{3{,}2}{4}$, et $CA = \frac{ {{0.8 * a}} \times 4}{3{,}2} = {{a}}$ cm. Alors $MA = {{a}} - {{0.8 * a}} = {{0.2 * a}}$ cm.'
+explanation: 'On a $M \in [CA]$, $N \in [CB]$ et $(MN) \parallel (AB)$. D''après le théorème de Thalès : $\frac{CM}{CA} = \frac{CN}{CB} = \frac{MN}{AB}$. Donc $\frac{ {{0.8 * a}} }{CA} = \frac{3{,}2}{4}$, et $CA = \frac{ {{0.8 * a}} \times 4}{3{,}2} = \qty{ {{a}} }{cm}$. Alors $MA = {{a}} - {{0.8 * a}} = \qty{ {{0.2 * a}} }{cm}$.'

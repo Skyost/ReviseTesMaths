@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: 'randint(2, 9)'
   b: 'randint(2, 9)'
-text: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = {{a}}$ cm et $AC = {{b}}$ cm. Calculer $BC^2$.'
+text: 'Le triangle $ABC$ est rectangle en $A$, avec $AB = \qty{ {{a}} }{cm}$ et $AC = \qty{ {{b}} }{cm}$. Calculer $BC^2$.'
 answer: '{{a * a + b * b}}'
 explanation: 'D''après le théorème de Pythagore, $BC^2 = AB^2 + AC^2 = {{a}}^2 + {{b}}^2 = {{a * a}} + {{b * b}} = {{a * a + b * b}}$.'

@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(3, 20)'
-text: 'Un carré a pour côté ${{a}}$ cm. Calculer la longueur de sa diagonale en cm. Arrondir au dixième.'
+text: 'Un carré a pour côté $\qty{ {{a}} }{cm}$. Calculer la longueur de sa diagonale en cm. Arrondir au dixième.'
 answer: '{{round(10 * a * sqrt(2)) / 10}}'
-explanation: 'La diagonale est l''hypoténuse d''un triangle rectangle isocèle de côtés ${{a}}$ cm. D''après le théorème de Pythagore, elle mesure $\sqrt{ {{a}}^2 + {{a}}^2} = \sqrt{ {{2 * a * a}} } \approx {{round(10 * a * sqrt(2)) / 10}}$ cm.'
+explanation: 'La diagonale est l''hypoténuse d''un triangle rectangle isocèle de côtés $\qty{ {{a}} }{cm}$. D''après le théorème de Pythagore, elle mesure $\sqrt{ {{a}}^2 + {{a}}^2} = \sqrt{ {{2 * a * a}} } \approx \qty{ {{round(10 * a * sqrt(2)) / 10}} }{cm}$.'

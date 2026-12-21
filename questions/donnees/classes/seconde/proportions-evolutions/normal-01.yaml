@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 16)'
   b: 'randint(2, 9)'
-text: 'Dans un lycée, ${{5 * a}}$ % des élèves sont en seconde. Parmi ceux-ci, ${{10 * b}}$ % sont demi-pensionnaires. Quel pourcentage des élèves du lycée sont des élèves de seconde demi-pensionnaires ?'
+text: 'Dans un lycée, $\qty{ {{5 * a}} }{\percent}$ des élèves sont en seconde. Parmi ceux-ci, $\qty{ {{10 * b}} }{\percent}$ sont demi-pensionnaires. Quel pourcentage des élèves du lycée sont des élèves de seconde demi-pensionnaires ?'
 answer: '{{a * b / 2}}'
-explanation: 'C''est une proportion de proportion : ${{a / 20}} \times {{b / 10}} = {{a * b / 200}}$, soit ${{a * b / 2}}$ %.'
+explanation: 'C''est une proportion de proportion : ${{a / 20}} \times {{b / 10}} = {{a * b / 200}}$, soit $\qty{ {{a * b / 2}} }{\percent}$.'

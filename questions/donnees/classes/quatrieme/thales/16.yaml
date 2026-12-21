@@ -3,6 +3,6 @@ type: input
 variables:
   r: 'choice([0.2, 0.4, 0.5, 0.6, 0.8])'
   l: '5 * randint(2, 8)'
-text: 'Un triangle est une réduction d''un autre dans le rapport ${{r}}$. Quelle longueur, en cm, correspond à un côté de ${{l}}$ cm du grand triangle ?'
+text: 'Un triangle est une réduction d''un autre dans le rapport ${{r}}$. Quelle longueur, en cm, correspond à un côté de $\qty{ {{l}} }{cm}$ du grand triangle ?'
 answer: '{{r * l}}'
-explanation: 'On multiplie chaque longueur du grand triangle par ${{r}}$ : ${{l}} \times {{r}} = {{r * l}}$ cm.'
+explanation: 'On multiplie chaque longueur du grand triangle par ${{r}}$ : ${{l}} \times {{r}} = \qty{ {{r * l}} }{cm}$.'

@@ -6,6 +6,6 @@ variables:
   p: '5 * randint(-8, 10)'
 conditions:
   - 'p != 0'
-text: 'Un prix passe de ${{n}}$ € à ${{n * (100 + p) / 100}}$ €. Quel est le taux d''évolution, en pourcentage ?'
+text: 'Un prix passe de $\qty{ {{n}} }{\euro}$ à $\qty{ {{n * (100 + p) / 100}} }{\euro}$. Quel est le taux d''évolution, en pourcentage ?'
 answer: '{{p}}'
-explanation: 'Le taux vaut $\frac{\text{valeur finale} - \text{valeur initiale}}{\text{valeur initiale}} = \frac{ {{n * (100 + p) / 100}} - {{n}} }{ {{n}} } = {{p / 100}}$, soit ${{p}}$ %.'
+explanation: 'Le taux vaut $\frac{\text{valeur finale} - \text{valeur initiale}}{\text{valeur initiale}} = \frac{ {{n * (100 + p) / 100}} - {{n}} }{ {{n}} } = {{p / 100}}$, soit $\qty{ {{p}} }{\percent}$.'

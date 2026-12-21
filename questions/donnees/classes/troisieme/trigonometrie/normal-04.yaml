@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(35, 96) / 10'
   b: 'randint(24, 66)'
-text: 'Soit $RST$ un triangle rectangle en $T$. On a $ST = {{a}}$ cm et $\widehat{SRT} = {{b}}^\circ$. Calculer $RS$ en cm. Arrondir au dixième.'
+text: 'Soit $RST$ un triangle rectangle en $T$. On a $ST = \qty{ {{a}} }{cm}$ et $\widehat{SRT} = {{b}}^\circ$. Calculer $RS$ en cm. Arrondir au dixième.'
 answer: '{{round(10 * a / sin(b * pi / 180)) / 10}}'
-explanation: 'Dans le triangle $RST$ rectangle en $T$ : $\sin(\widehat{SRT}) = \frac{ST}{RS}$, soit $\sin({{b}}^\circ) = \frac{ {{a}} }{RS}$. Donc $RS = \frac{ {{a}} }{\sin({{b}}^\circ)} \approx {{round(10 * a / sin(b * pi / 180)) / 10}}$ cm.'
+explanation: 'Dans le triangle $RST$ rectangle en $T$ : $\sin(\widehat{SRT}) = \frac{ST}{RS}$, soit $\sin({{b}}^\circ) = \frac{ {{a}} }{RS}$. Donc $RS = \frac{ {{a}} }{\sin({{b}}^\circ)} \approx \qty{ {{round(10 * a / sin(b * pi / 180)) / 10}} }{cm}$.'

@@ -4,6 +4,6 @@ variables:
   n: '10 * randint(11, 99)'
 conditions:
   - 'n % 100 != 0'
-text: 'Convertir ${{n}}$ cm² en dm².'
+text: 'Convertir $\qty{ {{n}} }{cm^2}$ en dm².'
 answer: '{{n / 100}}'
-explanation: 'Il faut $100$ cm² pour former $1$ dm². On divise donc par $100$ : ${{n}} \div 100 = {{n / 100}}$. Donc ${{n}}$ cm² $= {{n / 100}}$ dm².'
+explanation: 'Il faut $\qty{100}{cm^2}$ pour former $\qty{1}{dm^2}$. On divise donc par $100$ : ${{n}} \div 100 = {{n / 100}}$. Donc $\qty{ {{n}} }{cm^2} = \qty{ {{n / 100}} }{dm^2}$.'

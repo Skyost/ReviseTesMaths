@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(8, 22) / 10'
-text: 'Six œufs coûtent ${{2 * a}}$ €. Combien coûtent trois œufs au même tarif, en euros ?'
+text: 'Six œufs coûtent $\qty{ {{2 * a}} }{\euro}$. Combien coûtent trois œufs au même tarif, en euros ?'
 answer: '{{a}}'
-explanation: 'Trois œufs, c''est la moitié de six œufs. On paie donc la moitié du prix : ${{2 * a}} \div 2 = {{a}}$. Trois œufs coûtent donc ${{a}}$ €.'
+explanation: 'Trois œufs, c''est la moitié de six œufs. On paie donc la moitié du prix : ${{2 * a}} \div 2 = {{a}}$. Trois œufs coûtent donc $\qty{ {{a}} }{\euro}$.'

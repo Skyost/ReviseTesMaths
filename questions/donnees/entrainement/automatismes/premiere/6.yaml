@@ -6,4 +6,4 @@ variables:
   b: 'randint(2, 9)'
 text: 'Une classe compte ${{a + 10}}$ élèves, dont $10$ internes. Parmi les internes, ${{b}}$ jouent du piano. On choisit un interne au hasard. Quelle est la probabilité, en pourcentage, qu''il joue du piano ?'
 answer: '{{10 * b}}'
-explanation: 'On se restreint aux $10$ internes. La probabilité vaut donc $\frac{ {{b}} }{10} = \frac{ {{10 * b}} }{100}$, soit ${{10 * b}}$ %.'
+explanation: 'On se restreint aux $10$ internes. La probabilité vaut donc $\frac{ {{b}} }{10} = \frac{ {{10 * b}} }{100}$, soit $\qty{ {{10 * b}} }{\percent}$.'

@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Si $AB = 7$ cm, $BC = 8$ cm et $AC = 10$ cm, alors $ABC$ est rectangle en $B$.
+text: Si $AB = \qty{7}{cm}$, $BC = \qty{8}{cm}$ et $AC = \qty{10}{cm}$, alors $ABC$ est rectangle en $B$.
 answer: false
 explanation: 'Le plus grand côté est $[AC]$. D''une part, $AC^2 = 10^2 = 100$. D''autre part, $AB^2 + BC^2 = 49 + 64 = 113$. Or, $100 \neq 113$ : le triangle n''est pas rectangle. L''affirmation est donc fausse.'

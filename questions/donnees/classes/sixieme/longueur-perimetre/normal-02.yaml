@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(13, 26)'
   b: 'randint(4, 12)'
-text: 'Un rectangle a pour périmètre ${{2 * (a + b)}}$ cm et pour longueur ${{a}}$ cm. Calculer sa largeur en cm.'
+text: 'Un rectangle a pour périmètre $\qty{ {{2 * (a + b)}} }{cm}$ et pour longueur $\qty{ {{a}} }{cm}$. Calculer sa largeur en cm.'
 answer: '{{b}}'
-explanation: 'Le demi-périmètre (longueur + largeur) vaut ${{2 * (a + b)}} \div 2 = {{a + b}}$ cm. La largeur vaut donc ${{a + b}} - {{a}} = {{b}}$ cm.'
+explanation: 'Le demi-périmètre (longueur + largeur) vaut ${{2 * (a + b)}} \div 2 = \qty{ {{a + b}} }{cm}$. La largeur vaut donc ${{a + b}} - {{a}} = \qty{ {{b}} }{cm}$.'

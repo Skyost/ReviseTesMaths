@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(1, 7)'
-text: 'Un triangle $ABC$ est rectangle en $A$ et $BC = {{10 * a}}$ cm. Les points $M$ et $N$ appartiennent respectivement à $[AB]$ et $[AC]$, avec $(MN)\parallel(BC)$. On a $AM = {{3 * a}}$ cm et $AN = {{4 * a}}$ cm. Calculer $AB$ en cm.'
+text: 'Un triangle $ABC$ est rectangle en $A$ et $BC = \qty{ {{10 * a}} }{cm}$. Les points $M$ et $N$ appartiennent respectivement à $[AB]$ et $[AC]$, avec $(MN)\parallel(BC)$. On a $AM = \qty{ {{3 * a}} }{cm}$ et $AN = \qty{ {{4 * a}} }{cm}$. Calculer $AB$ en cm.'
 answer: '{{6 * a}}'
-explanation: 'Le triangle $AMN$ est rectangle en $A$. D''après le théorème de Pythagore, $MN = \sqrt{ {{3 * a}}^2 + {{4 * a}}^2} = {{5 * a}}$ cm. D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{MN}{BC} = \frac{ {{5 * a}} }{ {{10 * a}} } = \frac{1}{2}$. Donc $AB = 2 \times {{3 * a}} = {{6 * a}}$ cm.'
+explanation: 'Le triangle $AMN$ est rectangle en $A$. D''après le théorème de Pythagore, $MN = \sqrt{ {{3 * a}}^2 + {{4 * a}}^2} = \qty{ {{5 * a}} }{cm}$. D''après le théorème de Thalès : $\frac{AM}{AB} = \frac{MN}{BC} = \frac{ {{5 * a}} }{ {{10 * a}} } = \frac{1}{2}$. Donc $AB = 2 \times {{3 * a}} = \qty{ {{6 * a}} }{cm}$.'

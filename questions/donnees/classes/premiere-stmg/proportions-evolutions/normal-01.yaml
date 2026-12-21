@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 13)'
   b: 'randint(2, 9)'
-text: 'Un article coûte ${{a * b}}$ € et représente ${{b}}$ % du budget mensuel de Léa. Quel est le budget mensuel de Léa en euros ?'
+text: 'Un article coûte $\qty{ {{a * b}} }{\euro}$ et représente $\qty{ {{b}} }{\percent}$ du budget mensuel de Léa. Quel est le budget mensuel de Léa en euros ?'
 answer: '{{100 * a}}'
-explanation: 'On note $B$ le budget : ${{b / 100}}B = {{a * b}}$. Donc $B = \frac{ {{a * b}} }{ {{b / 100}} } = {{100 * a}}$ €.'
+explanation: 'On note $B$ le budget : ${{b / 100}}B = {{a * b}}$. Donc $B = \frac{ {{a * b}} }{ {{b / 100}} } = \qty{ {{100 * a}} }{\euro}$.'

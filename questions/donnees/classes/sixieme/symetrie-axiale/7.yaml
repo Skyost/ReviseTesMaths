@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 8)
-text: Le point $M$ est à ${{a}}$ cm de l'axe. À quelle distance de cet axe se situe son symétrique, en cm ?
+text: Le point $M$ est à $\qty{ {{a}} }{cm}$ de l'axe. À quelle distance de cet axe se situe son symétrique, en cm ?
 answer: '{{a}}'
-explanation: 'Un point et son symétrique sont de part et d''autre de l''axe, à la même distance de celui-ci. Le symétrique de $M$ est donc à ${{a}}$ cm de l''axe.'
+explanation: 'Un point et son symétrique sont de part et d''autre de l''axe, à la même distance de celui-ci. Le symétrique de $M$ est donc à $\qty{ {{a}} }{cm}$ de l''axe.'

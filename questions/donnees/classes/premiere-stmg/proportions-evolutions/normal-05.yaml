@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(15, 88)'
-text: 'Le chiffre d''affaires d''une entreprise passe de $48\,000$ € à $53\,760$ €, puis à ${{48000 + 48 * a}}$ €. Calculer le taux d''évolution global en %.'
+text: 'Le chiffre d''affaires d''une entreprise passe de $\qty{48\,000}{\euro}$ à $\qty{53\,760}{\euro}$, puis à $\qty{ {{48000 + 48 * a}} }{\euro}$. Calculer le taux d''évolution global en %.'
 answer: '{{a / 10}}'
-explanation: 'Le taux global vaut $\frac{ {{48000 + 48 * a}} - 48\,000}{48\,000} = {{a / 1000}}$, soit ${{a / 10}}$ %.'
+explanation: 'Le taux global vaut $\frac{ {{48000 + 48 * a}} - 48\,000}{48\,000} = {{a / 1000}}$, soit $\qty{ {{a / 10}} }{\percent}$.'

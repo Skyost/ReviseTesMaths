@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Un cylindre a pour diamètre $6$ cm et pour hauteur $5$ cm. Donner la valeur exacte de son volume en cm³.
+text: Un cylindre a pour diamètre $\qty{6}{cm}$ et pour hauteur $\qty{5}{cm}$. Donner la valeur exacte de son volume en cm³.
 choices:
   - $45\pi$
   - $180\pi$
   - $30\pi$
 answers:
   - 1
-explanation: 'Le rayon vaut $6 \div 2 = 3$ cm. Alors : $\mathcal{V} = \pi \times 3^2 \times 5 = 45\pi$ cm³.'
+explanation: 'Le rayon vaut $6 \div 2 = \qty{3}{cm}$. Alors : $\mathcal{V} = \pi \times 3^2 \times 5 = 45\pi\,\unit{cm^3}$.'

@@ -2,7 +2,7 @@ category: quick
 type: choice
 variables:
   a: randint(15, 90)
-text: Appliquer un pourcentage de ${{a}}$ % à une quantité revient à la multiplier par …
+text: Appliquer un pourcentage de $\qty{ {{a}} }{\percent}$ à une quantité revient à la multiplier par …
 fillBlank: true
 choices:
   - $\frac{ {{a}} }{100}$
@@ -10,4 +10,4 @@ choices:
   - $\frac{100}{ {{a}} }$
 answers:
   - 1
-explanation: 'Appliquer $t$ % à une quantité revient à la multiplier par $\frac{t}{100}$. Ici, on multiplie donc par $\frac{ {{a}} }{100}$.'
+explanation: 'Appliquer $t\,\unit{\percent}$ à une quantité revient à la multiplier par $\frac{t}{100}$. Ici, on multiplie donc par $\frac{ {{a}} }{100}$.'

@@ -5,6 +5,6 @@ variables:
   a: 'randint(2, 4)'
   p: 'randint(2, 9) / 2'
   b: 'randint(5, 9)'
-text: '${{a}}$ stylos coûtent ${{a * p}}$ €. Combien coûtent ${{b}}$ stylos, en euros ?'
+text: '${{a}}$ stylos coûtent $\qty{ {{a * p}} }{\euro}$. Combien coûtent ${{b}}$ stylos, en euros ?'
 answer: '{{b * p}}'
-explanation: 'Un stylo coûte ${{a * p}} \div {{a}} = {{p}}$ €. Alors ${{b}}$ stylos coûtent ${{b}} \times {{p}} = {{b * p}}$ €.'
+explanation: 'Un stylo coûte ${{a * p}} \div {{a}} = \qty{ {{p}} }{\euro}$. Alors ${{b}}$ stylos coûtent ${{b}} \times {{p}} = \qty{ {{b * p}} }{\euro}$.'

@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   c: 'randint(4, 15)'
-text: 'Quel est le côté, en cm, d''un carré d''aire ${{c * c}}$ cm² ?'
+text: 'Quel est le côté, en cm, d''un carré d''aire $\qty{ {{c * c}} }{cm^2}$ ?'
 answer: '{{c}}'
-explanation: 'On cherche le nombre positif dont le carré vaut ${{c * c}}$. Or, ${{c}}^2 = {{c * c}}$. Le côté mesure donc ${{c}}$ cm.'
+explanation: 'On cherche le nombre positif dont le carré vaut ${{c * c}}$. Or, ${{c}}^2 = {{c * c}}$. Le côté mesure donc $\qty{ {{c}} }{cm}$.'

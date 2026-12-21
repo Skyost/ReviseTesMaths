@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer les longueurs égales.
 associations:
-  $1$ dm: $10$ cm
-  $1$ m: $100$ cm
-  $1$ cm: $10$ mm
-explanation: 'On a $1$ m $= 10$ dm $= 100$ cm $= 1\,000$ mm. Ainsi : $1$ dm $= 10$ cm, $1$ m $= 100$ cm et $1$ cm $= 10$ mm.'
+  $\qty{1}{dm}$: $\qty{10}{cm}$
+  $\qty{1}{m}$: $\qty{100}{cm}$
+  $\qty{1}{cm}$: $\qty{10}{mm}$
+explanation: 'On a $\qty{1}{m} = \qty{10}{dm} = \qty{100}{cm} = \qty{1\,000}{mm}$. Ainsi : $\qty{1}{dm} = \qty{10}{cm}$, $\qty{1}{m} = \qty{100}{cm}$ et $\qty{1}{cm} = \qty{10}{mm}$.'

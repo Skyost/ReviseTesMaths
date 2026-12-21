@@ -1,8 +1,8 @@
 category: normal
 type: input
-text: Dans un cercle de centre $O$ et de rayon $6{,}5$ cm, une corde $[AB]$ mesure $12$ cm. La droite passant par $O$ et par le milieu $H$ de $[AB]$ est perpendiculaire à $(AB)$. Calculer $OH$ en cm.
+text: Dans un cercle de centre $O$ et de rayon $\qty{6{,}5}{cm}$, une corde $[AB]$ mesure $\qty{12}{cm}$. La droite passant par $O$ et par le milieu $H$ de $[AB]$ est perpendiculaire à $(AB)$. Calculer $OH$ en cm.
 figure:
   file: corde.svg
   description: 'Le cercle a pour centre O et pour rayon 6,5 cm. La corde [AB] mesure 12 cm et H est son milieu, donc HB = 6 cm. Le segment [OH] est perpendiculaire à (AB).'
 answer: 2,5
-explanation: 'Comme $H$ est le milieu de $[AB]$, $AH = 6$ cm. Le triangle $OHA$ est rectangle en $H$. D''après le théorème de Pythagore : $OH^2 = 6{,}5^2 - 6^2 = 42{,}25 - 36 = 6{,}25$. Donc $OH = 2{,}5$ cm.'
+explanation: 'Comme $H$ est le milieu de $[AB]$, $AH = \qty{6}{cm}$. Le triangle $OHA$ est rectangle en $H$. D''après le théorème de Pythagore : $OH^2 = 6{,}5^2 - 6^2 = 42{,}25 - 36 = 6{,}25$. Donc $OH = \qty{2{,}5}{cm}$.'

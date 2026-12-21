@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: On a $AB = 6$ cm, $AC = 8$ cm et $BC = 10$ cm. Quel résultat permet d'affirmer que $(AB)$ et $(AC)$ sont perpendiculaires ?
+text: On a $AB = \qty{6}{cm}$, $AC = \qty{8}{cm}$ et $BC = \qty{10}{cm}$. Quel résultat permet d'affirmer que $(AB)$ et $(AC)$ sont perpendiculaires ?
 choices:
   - La réciproque du théorème de Pythagore
   - Le théorème de Thalès

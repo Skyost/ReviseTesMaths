@@ -3,7 +3,7 @@ type: input
 decimalOnly: true
 variables:
   n: '10 * randint(2, 30)'
-  u: 'choice([["m²", "cm²", 10000, "$1$ m² $= 10\,000$ cm²"], ["dm³", "m³", 0.001, "$1$ m³ $= 1\,000$ dm³"], ["cm³", "L", 0.001, "$1$ L $= 1\,000$ cm³"], ["min", "s", 60, "$1$ min $= 60$ s"], ["m/min", "km/h", 0.06, "$1$ m/min $= 60$ m/h $= 0{,}06$ km/h"]])'
-text: 'Convertir ${{n}}$ {{u[0]}} en {{u[1]}}.'
+  u: 'choice([["m²", "cm²", 10000, "$\qty{1}{m^2} = \qty{10\,000}{cm^2}$"], ["dm³", "m³", 0.001, "$\qty{1}{m^3} = \qty{1\,000}{dm^3}$"], ["cm³", "L", 0.001, "$\qty{1}{L} = \qty{1\,000}{cm^3}$"], ["min", "s", 60, "$\qty{1}{min} = \qty{60}{s}$"], ["m/min", "km/h", 0.06, "$\qty{1}{m/min} = \qty{60}{m/h} = \qty{0{,}06}{km/h}$"]])'
+text: 'Convertir $\qty{ {{n}} }{ {{u[0]}} }$ en {{u[1]}}.'
 answer: '{{n * u[2]}}'
-explanation: 'On a {{u[3]}}. Donc ${{n}}$ {{u[0]}} $= {{n * u[2]}}$ {{u[1]}}.'
+explanation: 'On a {{u[3]}}. Donc $\qty{ {{n}} }{ {{u[0]}} } = \qty{ {{n * u[2]}} }{ {{u[1]}} }$.'

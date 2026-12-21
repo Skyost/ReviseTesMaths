@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   d: 'randint(12, 95)'
-text: 'Combien de minutes faut-il pour parcourir ${{d}}$ km à $60$ km/h ?'
+text: 'Combien de minutes faut-il pour parcourir $\qty{ {{d}} }{km}$ à $\qty{60}{km/h}$ ?'
 answer: '{{d}}'
-explanation: 'À $60$ km/h, on parcourt $60$ km en $60$ minutes, soit $1$ km par minute. Il faut donc ${{d}}$ minutes.'
+explanation: 'À $\qty{60}{km/h}$, on parcourt $\qty{60}{km}$ en $60$ minutes, soit $\qty{1}{km}$ par minute. Il faut donc ${{d}}$ minutes.'

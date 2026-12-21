@@ -4,4 +4,4 @@ variables:
   a: 'randint(1, 4)'
 text: 'Dans une association, $\frac{ {{a}} }{5}$ des adhérents sont majeurs. Quel pourcentage des adhérents sont mineurs ?'
 answer: '{{20 * (5 - a)}}'
-explanation: 'Les mineurs représentent $1 - \frac{ {{a}} }{5} = \frac{ {{5 - a}} }{5} = {{(5 - a) / 5}}$ des adhérents, soit ${{20 * (5 - a)}}$ %.'
+explanation: 'Les mineurs représentent $1 - \frac{ {{a}} }{5} = \frac{ {{5 - a}} }{5} = {{(5 - a) / 5}}$ des adhérents, soit $\qty{ {{20 * (5 - a)}} }{\percent}$.'

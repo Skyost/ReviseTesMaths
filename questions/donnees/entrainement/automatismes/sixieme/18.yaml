@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(2, 9)'
-text: 'Combien de cm² y a-t-il dans ${{n}}$ dm² ?'
+text: 'Combien de cm² y a-t-il dans $\qty{ {{n}} }{dm^2}$ ?'
 answer: '{{100 * n}}'
-explanation: 'Un carré de $1$ dm de côté est un carré de $10$ cm de côté. Donc $1$ dm² $= 10 \times 10 = 100$ cm², et ${{n}}$ dm² $= {{100 * n}}$ cm².'
+explanation: 'Un carré de $\qty{1}{dm}$ de côté est un carré de $\qty{10}{cm}$ de côté. Donc $\qty{1}{dm^2} = 10 \times 10 = \qty{100}{cm^2}$, et $\qty{ {{n}} }{dm^2} = \qty{ {{100 * n}} }{cm^2}$.'

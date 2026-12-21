@@ -1,9 +1,9 @@
 category: normal
 type: choice
-text: Un cylindre de rayon $5$ cm et de hauteur $12$ cm peut-il contenir un litre d'eau ?
+text: Un cylindre de rayon $\qty{5}{cm}$ et de hauteur $\qty{12}{cm}$ peut-il contenir un litre d'eau ?
 choices:
   - Non
   - Oui
 answers:
   - 1
-explanation: 'Le volume du cylindre vaut $\pi \times 5^2 \times 12 = 300\pi \approx 942$ cm³. Or, $1$ L $= 1\,000$ cm³ $> 942$ cm³. Le cylindre ne peut donc pas contenir un litre d''eau.'
+explanation: 'Le volume du cylindre vaut $\pi \times 5^2 \times 12 = 300\pi \approx \qty{942}{cm^3}$. Or, $\qty{1}{L} = \qty{1\,000}{cm^3} > \qty{942}{cm^3}$. Le cylindre ne peut donc pas contenir un litre d''eau.'

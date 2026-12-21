@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 6) + randint(1, 9) / 10'
   b: 'randint(6, 12)'
-text: 'Un robinet laisse couler ${{5 * a}}$ L d''eau en $5$ minutes, à débit constant. Combien de litres d''eau s''écoulent en ${{b}}$ minutes ?'
+text: 'Un robinet laisse couler $\qty{ {{5 * a}} }{L}$ d''eau en $5$ minutes, à débit constant. Combien de litres d''eau s''écoulent en ${{b}}$ minutes ?'
 answer: '{{a * b}}'
-explanation: 'On calcule d''abord le volume écoulé en une minute : ${{5 * a}} \div 5 = {{a}}$ L. En ${{b}}$ minutes, il s''écoule donc ${{a}} \times {{b}} = {{a * b}}$ L.'
+explanation: 'On calcule d''abord le volume écoulé en une minute : ${{5 * a}} \div 5 = \qty{ {{a}} }{L}$. En ${{b}}$ minutes, il s''écoule donc ${{a}} \times {{b}} = \qty{ {{a * b}} }{L}$.'

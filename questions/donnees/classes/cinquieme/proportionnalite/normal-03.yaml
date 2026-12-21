@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(3, 7)'
-text: 'Un cycliste parcourt ${{3 * a}}$ km en $45$ min. Quelle distance parcourt-il en $1$ h $15$ min à la même vitesse, en km ?'
+text: 'Un cycliste parcourt $\qty{ {{3 * a}} }{km}$ en $\qty{45}{min}$. Quelle distance parcourt-il en $\qty{1}{h}\ \qty{15}{min}$ à la même vitesse, en km ?'
 answer: '{{5 * a}}'
-explanation: 'En $15$ min (le tiers de $45$ min), il parcourt ${{3 * a}} \div 3 = {{a}}$ km. Or, $1$ h $15$ min $= 75$ min $= 5 \times 15$ min. Il parcourt donc $5 \times {{a}} = {{5 * a}}$ km.'
+explanation: 'En $\qty{15}{min}$ (le tiers de $\qty{45}{min}$), il parcourt ${{3 * a}} \div 3 = \qty{ {{a}} }{km}$. Or, $\qty{1}{h}\ \qty{15}{min} = \qty{75}{min} = 5 \times \qty{15}{min}$. Il parcourt donc $5 \times {{a}} = \qty{ {{5 * a}} }{km}$.'

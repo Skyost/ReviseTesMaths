@@ -1,8 +1,8 @@
 category: quick
 type: association
-text: Un crayon coûte $0{,}50$ €. Associer chaque quantité au prix correspondant.
+text: Un crayon coûte $\qty{0{,}50}{\euro}$. Associer chaque quantité au prix correspondant.
 associations:
-  $2$ crayons: $1$ €
-  $6$ crayons: $3$ €
-  $10$ crayons: $5$ €
-explanation: 'Deux crayons coûtent $2 \times 0{,}50 = 1$ €. Six crayons coûtent trois fois plus, soit $3$ €, et dix crayons cinq fois plus, soit $5$ €.'
+  $2$ crayons: $\qty{1}{\euro}$
+  $6$ crayons: $\qty{3}{\euro}$
+  $10$ crayons: $\qty{5}{\euro}$
+explanation: 'Deux crayons coûtent $2 \times 0{,}50 = \qty{1}{\euro}$. Six crayons coûtent trois fois plus, soit $\qty{3}{\euro}$, et dix crayons cinq fois plus, soit $\qty{5}{\euro}$.'

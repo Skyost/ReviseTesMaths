@@ -1,6 +1,6 @@
 category: normal
 type: choice
-text: Une entreprise compte $250$ salariés. Parmi les $150$ salariés présents sur site le lundi, $90$ déjeunent au restaurant d'entreprise. Au total, $100$ salariés y déjeunent au cours de la semaine. On choisit un salarié au hasard. Les événements « être sur site le lundi » et « déjeuner au restaurant d'entreprise au cours de la semaine » sont-ils indépendants ?
+text: Une entreprise compte $250$ salariés. Parmi les $150$ salariés présents sur site le lundi, $90$ déjeunent au restaurant d'entreprise. Au total, $100$ salariés y déjeunent au cours de la semaine. On choisit un salarié au hasard. On note $L$ l'événement « être sur site le lundi » et $R$ l'événement « déjeuner au restaurant d'entreprise au cours de la semaine ». Les événements $L$ et $R$ sont-ils indépendants ?
 choices:
   - Non
   - Oui

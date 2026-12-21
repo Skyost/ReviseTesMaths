@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(4, 12)'
   b: 'randint(2, 5)'
-text: 'Un cinéma propose deux tarifs. Avec le premier, on paie ${{5 + b}}$ € la séance. Avec le deuxième, on achète une carte à ${{a * b}}$ € puis on paie $5$ € la séance. Pour combien de séances les deux tarifs sont-ils égaux ?'
+text: 'Un cinéma propose deux tarifs. Avec le premier, on paie $\qty{ {{5 + b}} }{\euro}$ la séance. Avec le deuxième, on achète une carte à $\qty{ {{a * b}} }{\euro}$ puis on paie $\qty{5}{\euro}$ la séance. Pour combien de séances les deux tarifs sont-ils égaux ?'
 answer: '{{a}}'
 explanation: 'On note $x$ le nombre de séances. Les tarifs sont égaux si ${{5 + b}}x = {{a * b}} + 5x$. Donc ${{b}}x = {{a * b}}$ et $x = {{a}}$. Les deux tarifs sont égaux pour ${{a}}$ séances.'

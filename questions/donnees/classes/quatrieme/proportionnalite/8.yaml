@@ -4,6 +4,6 @@ variables:
   a: randint(2, 5)
   b: a*3
   c: randint(6, 9)
-text: Pour ${{a}}$ cahiers identiques, on paie ${{b}}$ €. Combien coûtent ${{c}}$ cahiers au même tarif, en euros ?
+text: Pour ${{a}}$ cahiers identiques, on paie $\qty{ {{b}} }{\euro}$. Combien coûtent ${{c}}$ cahiers au même tarif, en euros ?
 answer: '{{c*3}}'
-explanation: 'Un cahier coûte ${{b}} \div {{a}} = 3$ €. Donc ${{c}}$ cahiers coûtent ${{c}} \times 3 = {{c*3}}$ €.'
+explanation: 'Un cahier coûte ${{b}} \div {{a}} = \qty{3}{\euro}$. Donc ${{c}}$ cahiers coûtent ${{c}} \times 3 = \qty{ {{c*3}} }{\euro}$.'

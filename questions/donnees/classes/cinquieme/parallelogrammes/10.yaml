@@ -4,6 +4,6 @@ variables:
   n: 'randint(11, 59)'
 conditions:
   - 'n % 10 != 0'
-text: 'Les diagonales du parallélogramme $ABCD$ se coupent en $O$. On a $AO = {{n / 10}}$ cm. Calculer $AC$, en cm.'
+text: 'Les diagonales du parallélogramme $ABCD$ se coupent en $O$. On a $AO = \qty{ {{n / 10}} }{cm}$. Calculer $AC$, en cm.'
 answer: '{{n / 5}}'
-explanation: 'Les diagonales d''un parallélogramme se coupent en leur milieu : $O$ est donc le milieu de $[AC]$. Alors $AC = 2 \times AO = 2 \times {{n / 10}} = {{n / 5}}$ cm.'
+explanation: 'Les diagonales d''un parallélogramme se coupent en leur milieu : $O$ est donc le milieu de $[AC]$. Alors $AC = 2 \times AO = 2 \times {{n / 10}} = \qty{ {{n / 5}} }{cm}$.'

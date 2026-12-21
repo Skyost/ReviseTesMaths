@@ -4,6 +4,6 @@ variables:
   h: 'randint(7, 20)'
   a: '5 * randint(7, 11)'
   b: '5 * randint(1, 6)'
-text: 'Quelle durée s''écoule entre ${{h}}$ h ${{a}}$ et ${{h + 1}}$ h {{b < 10 ? "0" : ""}}${{b}}$ ? Donner le résultat en minutes.'
+text: 'Quelle durée s''écoule entre $\qty{ {{h}} }{h}\ {{a}}$ et $\qty{ {{h + 1}} }{h}\ {{b < 10 ? "0" : ""}}{{b}}$ ? Donner le résultat en minutes.'
 answer: '{{60 - a + b}}'
-explanation: 'De ${{h}}$ h ${{a}}$ à ${{h + 1}}$ h, il s''écoule $60 - {{a}} = {{60 - a}}$ min. On ajoute encore ${{b}}$ min : la durée vaut donc ${{60 - a}} + {{b}} = {{60 - a + b}}$ min.'
+explanation: 'De $\qty{ {{h}} }{h}\ {{a}}$ à $\qty{ {{h + 1}} }{h}$, il s''écoule $60 - {{a}} = \qty{ {{60 - a}} }{min}$. On ajoute encore $\qty{ {{b}} }{min}$ : la durée vaut donc ${{60 - a}} + {{b}} = \qty{ {{60 - a + b}} }{min}$.'

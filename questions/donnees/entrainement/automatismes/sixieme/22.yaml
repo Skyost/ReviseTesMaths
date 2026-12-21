@@ -5,6 +5,6 @@ variables:
   h: 'randint(8, 17)'
   m: '5 * randint(2, 10)'
   n: '5 * randint(1, 9)'
-text: 'Combien de minutes s''écoulent entre ${{h}}$ h ${{m}}$ et ${{h + 1}}$ h ${{n}}$ ?'
+text: 'Combien de minutes s''écoulent entre $\qty{ {{h}} }{h}\ {{m}}$ et $\qty{ {{h + 1}} }{h}\ {{n}}$ ?'
 answer: '{{60 - m + n}}'
-explanation: 'De ${{h}}$ h ${{m}}$ à ${{h + 1}}$ h, il s''écoule ${{60 - m}}$ min. Il reste ${{n}}$ min jusqu''à ${{h + 1}}$ h ${{n}}$. Au total : ${{60 - m}} + {{n}} = {{60 - m + n}}$ min.'
+explanation: 'De $\qty{ {{h}} }{h}\ {{m}}$ à $\qty{ {{h + 1}} }{h}$, il s''écoule $\qty{ {{60 - m}} }{min}$. Il reste $\qty{ {{n}} }{min}$ jusqu''à $\qty{ {{h + 1}} }{h}\ {{n}}$. Au total : ${{60 - m}} + {{n}} = \qty{ {{60 - m + n}} }{min}$.'

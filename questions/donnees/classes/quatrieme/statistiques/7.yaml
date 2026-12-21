@@ -3,10 +3,10 @@ type: choice
 text: Quelles écritures peuvent représenter une fréquence ?
 choices:
   - $0{,}65$
-  - $100$ %
+  - $\qty{100}{\percent}$
   - $-0{,}3$
   - $1{,}2$
 answers:
   - 1
   - 2
-explanation: 'Une fréquence est comprise entre $0$ et $1$ (soit entre $0$ % et $100$ %) : $0{,}65$ et $100$ % conviennent. En revanche, $-0{,}3 < 0$ et $1{,}2 > 1$.'
+explanation: 'Une fréquence est comprise entre $0$ et $1$ (soit entre $\qty{0}{\percent}$ et $\qty{100}{\percent}$) : $0{,}65$ et $\qty{100}{\percent}$ conviennent. En revanche, $-0{,}3 < 0$ et $1{,}2 > 1$.'

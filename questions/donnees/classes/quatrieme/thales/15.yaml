@@ -6,6 +6,6 @@ variables:
   k: 'randint(2, 4)'
 conditions:
   - 'a < c'
-text: 'On a $\frac{AN}{AC} = \frac{MN}{BC}$. Sachant que $AN = {{a}}$ cm, $AC = {{c}}$ cm et $BC = {{c * k}}$ cm, calculer $MN$, en cm.'
+text: 'On a $\frac{AN}{AC} = \frac{MN}{BC}$. Sachant que $AN = \qty{ {{a}} }{cm}$, $AC = \qty{ {{c}} }{cm}$ et $BC = \qty{ {{c * k}} }{cm}$, calculer $MN$, en cm.'
 answer: '{{a * k}}'
-explanation: 'On a $\frac{ {{a}} }{ {{c}} } = \frac{MN}{ {{c * k}} }$. Donc $MN = \frac{ {{a}} \times {{c * k}} }{ {{c}} } = {{a * k}}$ cm.'
+explanation: 'On a $\frac{ {{a}} }{ {{c}} } = \frac{MN}{ {{c * k}} }$. Donc $MN = \frac{ {{a}} \times {{c * k}} }{ {{c}} } = \qty{ {{a * k}} }{cm}$.'

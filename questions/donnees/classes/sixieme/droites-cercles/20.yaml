@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 15)
-text: Donner, en cm, le diamètre d'un cercle de rayon ${{a}}$ cm.
+text: Donner, en cm, le diamètre d'un cercle de rayon $\qty{ {{a}} }{cm}$.
 answer: '{{2*a}}'
-explanation: 'Le diamètre est le double du rayon : $2 \times {{a}} = {{2*a}}$. Le diamètre vaut donc ${{2*a}}$ cm.'
+explanation: 'Le diamètre est le double du rayon : $2 \times {{a}} = {{2*a}}$. Le diamètre vaut donc $\qty{ {{2*a}} }{cm}$.'

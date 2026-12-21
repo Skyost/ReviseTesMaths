@@ -5,4 +5,4 @@ variables:
   b: 'randint(7, 35)'
 text: 'Une population passe de ${{200 * a}}$ à ${{(200 - b) * a}}$ habitants. Calculer le taux d''évolution en %, avec son signe.'
 answer: '-{{b / 2}}'
-explanation: 'Le taux d''évolution vaut $\frac{ {{(200 - b) * a}} - {{200 * a}} }{ {{200 * a}} } = \frac{-{{a * b}} }{ {{200 * a}} } = -{{b / 200}}$, soit $-{{b / 2}}$ %.'
+explanation: 'Le taux d''évolution vaut $\frac{ {{(200 - b) * a}} - {{200 * a}} }{ {{200 * a}} } = \frac{-{{a * b}} }{ {{200 * a}} } = -{{b / 200}}$, soit $\qty{ -{{b / 2}} }{\percent}$.'

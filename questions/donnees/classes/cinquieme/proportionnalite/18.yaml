@@ -3,6 +3,6 @@ type: input
 variables:
   p: 'choice([5, 15, 25, 35, 45])'
   n: '100 * randint(2, 6)'
-text: 'Calculer ${{p}}$ % de ${{n}}$.'
+text: 'Calculer $\qty{ {{p}} }{\percent}$ de ${{n}}$.'
 answer: '{{p * n / 100}}'
-explanation: 'On a ${{p}}$ % de ${{n}} = \frac{ {{p}} }{100} \times {{n}} = {{p}} \times {{n / 100}} = {{p * n / 100}}$.'
+explanation: 'On a $\qty{ {{p}} }{\percent}$ de ${{n}} = \frac{ {{p}} }{100} \times {{n}} = {{p}} \times {{n / 100}} = {{p * n / 100}}$.'

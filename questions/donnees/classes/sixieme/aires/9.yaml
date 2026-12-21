@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: 'randint(11, 97)'
-text: 'Convertir ${{a}}$ mm² en cm².'
+text: 'Convertir $\qty{ {{a}} }{mm^2}$ en cm².'
 answer: '{{a / 100}}'
-explanation: 'On a $1$ cm² $= 100$ mm². On divise donc par $100$ : ${{a}} \div 100 = {{a / 100}}$. Donc ${{a}}$ mm² $= {{a / 100}}$ cm² (soit un quart de cm²).'
+explanation: 'On a $\qty{1}{cm^2} = \qty{100}{mm^2}$. On divise donc par $100$ : ${{a}} \div 100 = {{a / 100}}$. Donc $\qty{ {{a}} }{mm^2} = \qty{ {{a / 100}} }{cm^2}$ (soit un quart de cm²).'

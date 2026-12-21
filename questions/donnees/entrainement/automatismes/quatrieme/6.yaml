@@ -3,6 +3,6 @@ type: input
 decimalOnly: true
 variables:
   n: 'randint(3, 30)'
-text: 'Le prix d''un article de ${{4 * n}}$ € baisse de $25$ %. Quel est son nouveau prix, en euros ?'
+text: 'Le prix d''un article de $\qty{ {{4 * n}} }{\euro}$ baisse de $\qty{25}{\percent}$. Quel est son nouveau prix, en euros ?'
 answer: '{{3 * n}}'
-explanation: 'Une baisse de $25$ % correspond à un quart du prix : ${{4 * n}} \div 4 = {{n}}$ €. Le nouveau prix vaut donc ${{4 * n}} - {{n}} = {{3 * n}}$ €.'
+explanation: 'Une baisse de $\qty{25}{\percent}$ correspond à un quart du prix : ${{4 * n}} \div 4 = \qty{ {{n}} }{\euro}$. Le nouveau prix vaut donc ${{4 * n}} - {{n}} = \qty{ {{3 * n}} }{\euro}$.'

@@ -3,6 +3,6 @@ type: input
 variables:
   n: 'randint(2, 5)'
   p: 'choice([1.5, 2.5, 1.2, 0.8, 3.5])'
-text: 'On sait que ${{n}}$ m de ruban coûtent ${{n * p}}$ €. Quel est le prix d''un mètre, en euros ?'
+text: 'On sait que $\qty{ {{n}} }{m}$ de ruban coûtent $\qty{ {{n * p}} }{\euro}$. Quel est le prix d''un mètre, en euros ?'
 answer: '{{p}}'
-explanation: 'On revient à l''unité : ${{n * p}} \div {{n}} = {{p}}$. Un mètre coûte donc ${{p}}$ €.'
+explanation: 'On revient à l''unité : ${{n * p}} \div {{n}} = {{p}}$. Un mètre coûte donc $\qty{ {{p}} }{\euro}$.'

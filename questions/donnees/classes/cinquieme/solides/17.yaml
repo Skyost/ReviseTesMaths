@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   a: randint(2, 7)
-text: Calculer le volume, en cm³, d'un cube d'arête ${{a}}$ cm.
+text: Calculer le volume, en cm³, d'un cube d'arête $\qty{ {{a}} }{cm}$.
 answer: '{{a*a*a}}'
-explanation: 'On multiplie les trois dimensions du cube : $\mathcal{V} = {{a}} \times {{a}} \times {{a}} = {{a*a*a}}$ cm³.'
+explanation: 'On multiplie les trois dimensions du cube : $\mathcal{V} = {{a}} \times {{a}} \times {{a}} = \qty{ {{a*a*a}} }{cm^3}$.'

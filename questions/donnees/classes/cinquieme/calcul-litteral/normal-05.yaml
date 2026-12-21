@@ -4,6 +4,6 @@ variables:
   a: 'randint(10, 25)'
   b: 'randint(3, 7)'
   c: 'randint(4, 12)'
-text: 'Un cinéma propose une carte à ${{a}}$ € puis un tarif de ${{b}}$ € par séance. Quelle somme, en euros, aura-t-on dépensée pour ${{c}}$ séances, carte comprise ?'
+text: 'Un cinéma propose une carte à $\qty{ {{a}} }{\euro}$ puis un tarif de $\qty{ {{b}} }{\euro}$ par séance. Quelle somme, en euros, aura-t-on dépensée pour ${{c}}$ séances, carte comprise ?'
 answer: '{{a + b * c}}'
-explanation: 'Pour $n$ séances, on dépense ${{a}} + {{b}}n$ euros. Pour $n = {{c}}$ : ${{a}} + {{b}} \times {{c}} = {{a}} + {{b * c}} = {{a + b * c}}$. On aura donc dépensé ${{a + b * c}}$ €.'
+explanation: 'Pour $n$ séances, on dépense ${{a}} + {{b}}n$ euros. Pour $n = {{c}}$ : ${{a}} + {{b}} \times {{c}} = {{a}} + {{b * c}} = {{a + b * c}}$. On aura donc dépensé $\qty{ {{a + b * c}} }{\euro}$.'

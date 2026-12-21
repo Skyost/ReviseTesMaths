@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Un triangle non aplati a deux côtés de longueurs $5$ cm et $9$ cm. Combien de valeurs entières, en cm, sont possibles pour la longueur de son troisième côté ?
+text: Un triangle non aplati a deux côtés de longueurs $\qty{5}{cm}$ et $\qty{9}{cm}$. Combien de valeurs entières, en cm, sont possibles pour la longueur de son troisième côté ?
 answer: '9'
 explanation: 'D''après l''inégalité triangulaire, $9 - 5 < x < 9 + 5$, soit $4 < x < 14$. Les entiers possibles vont de $5$ à $13$ : il y en a $9$.'

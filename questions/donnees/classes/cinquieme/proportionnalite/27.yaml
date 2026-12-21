@@ -3,6 +3,6 @@ type: input
 variables:
   c: 'randint(2, 8)'
   r: 'choice([1.5, 2.5, 3])'
-text: 'On agrandit un carré de côté ${{c}}$ cm dans le rapport ${{r}}$. Donner la longueur du nouveau côté, en cm.'
+text: 'On agrandit un carré de côté $\qty{ {{c}} }{cm}$ dans le rapport ${{r}}$. Donner la longueur du nouveau côté, en cm.'
 answer: '{{c * r}}'
-explanation: 'Lors d''un agrandissement, toutes les longueurs sont multipliées par le rapport. Le nouveau côté mesure donc ${{c}} \times {{r}} = {{c * r}}$ cm.'
+explanation: 'Lors d''un agrandissement, toutes les longueurs sont multipliées par le rapport. Le nouveau côté mesure donc ${{c}} \times {{r}} = \qty{ {{c * r}} }{cm}$.'

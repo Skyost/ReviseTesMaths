@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(12, 29)'
   b: 'randint(75, 160)'
-text: 'La recette d''un spectacle est donnée en euros par $R(x) = {{a}}x$ où $x$ désigne le nombre de billets vendus. Combien de billets ont été vendus si la recette est de ${{a * b}}$ € ?'
+text: 'La recette d''un spectacle est donnée en euros par $R(x) = {{a}}x$ où $x$ désigne le nombre de billets vendus. Combien de billets ont été vendus si la recette est de $\qty{ {{a * b}} }{\euro}$ ?'
 answer: '{{b}}'
 explanation: 'On cherche l''antécédent de ${{a * b}}$ : ${{a}}x = {{a * b}}$, donc $x = \frac{ {{a * b}} }{ {{a}} } = {{b}}$ billets.'

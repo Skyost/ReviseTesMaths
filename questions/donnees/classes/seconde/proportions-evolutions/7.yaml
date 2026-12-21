@@ -2,7 +2,7 @@ category: quick
 type: association
 text: Associer chaque proportion à son écriture en pourcentage.
 associations:
-  $\frac{1}{20}$: $5$ %
-  $\frac{3}{8}$: $37{,}5$ %
-  $0{,}625$: $62{,}5$ %
-explanation: 'On a $\frac{1}{20} = 0{,}05 = 5$ %, $\frac{3}{8} = 0{,}375 = 37{,}5$ % et $0{,}625 = 62{,}5$ %.'
+  $\frac{1}{20}$: $\qty{5}{\percent}$
+  $\frac{3}{8}$: $\qty{37{,}5}{\percent}$
+  $0{,}625$: $\qty{62{,}5}{\percent}$
+explanation: 'On a $\frac{1}{20} = 0{,}05 = \qty{5}{\percent}$, $\frac{3}{8} = 0{,}375 = \qty{37{,}5}{\percent}$ et $0{,}625 = \qty{62{,}5}{\percent}$.'

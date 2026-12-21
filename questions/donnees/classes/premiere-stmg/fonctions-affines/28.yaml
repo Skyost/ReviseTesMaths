@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Le coût d'un abonnement est de $15$ € par mois et $2$ € par film loué. Donner le coût mensuel en euros pour $x$ films.
+text: Le coût d'un abonnement est de $\qty{15}{\euro}$ par mois et $\qty{2}{\euro}$ par film loué. Donner le coût mensuel en euros pour $x$ films.
 choices:
   - $2x+15$
   - $15x+2$
   - $17x$
 answers:
   - 1
-explanation: 'Les $x$ films coûtent $2x$ €, auxquels on ajoute $15$ € : le coût vaut $2x + 15$ €.'
+explanation: 'Les $x$ films coûtent $2x\,\unit{\euro}$, auxquels on ajoute $\qty{15}{\euro}$ : le coût vaut $2x + \qty{15}{\euro}$.'

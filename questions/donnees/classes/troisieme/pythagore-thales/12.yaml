@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   t: 'choice([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 40, 41]])'
-text: 'Une diagonale d''un rectangle mesure ${{t[2]}}$ cm et sa largeur mesure ${{t[0]}}$ cm. Calculer sa longueur en cm.'
+text: 'Une diagonale d''un rectangle mesure $\qty{ {{t[2]}} }{cm}$ et sa largeur mesure $\qty{ {{t[0]}} }{cm}$. Calculer sa longueur en cm.'
 answer: '{{t[1]}}'
-explanation: 'La diagonale est l''hypoténuse d''un triangle rectangle. Le carré de la longueur du rectangle vaut ${{t[2]}}^2-{{t[0]}}^2 = {{t[1] * t[1]}}$. Sa longueur est donc $\sqrt{ {{t[1] * t[1]}} } = {{t[1]}}$ cm.'
+explanation: 'La diagonale est l''hypoténuse d''un triangle rectangle. Le carré de la longueur du rectangle vaut ${{t[2]}}^2-{{t[0]}}^2 = {{t[1] * t[1]}}$. Sa longueur est donc $\sqrt{ {{t[1] * t[1]}} } = \qty{ {{t[1]}} }{cm}$.'

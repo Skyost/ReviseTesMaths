@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Un rectangle a pour longueur $x$ cm et pour largeur $3$ cm. Exprimer son périmètre en cm en fonction de $x$.
+text: Un rectangle a pour longueur $x\,\unit{cm}$ et pour largeur $\qty{3}{cm}$. Exprimer son périmètre en cm en fonction de $x$.
 choices:
   - $2x+6$
   - $3x$
   - $x+3$
 answers:
   - 1
-explanation: 'Le périmètre vaut $\mathcal{P} = x + 3 + x + 3 = 2x + 6$ cm.'
+explanation: 'Le périmètre vaut $\mathcal{P} = x + 3 + x + 3 = 2x + \qty{6}{cm}$.'

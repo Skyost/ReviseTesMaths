@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(2, 11) + 0.5'
-text: 'Un point $O$ est à l''intersection des médiatrices de $[AB]$ et $[AC]$. On a $OB = {{a}}$ cm. Donner le diamètre du cercle circonscrit à $ABC$ en cm.'
+text: 'Un point $O$ est à l''intersection des médiatrices de $[AB]$ et $[AC]$. On a $OB = \qty{ {{a}} }{cm}$. Donner le diamètre du cercle circonscrit à $ABC$ en cm.'
 answer: '{{2 * a}}'
-explanation: 'Le point $O$ est sur les médiatrices de $[AB]$ et de $[AC]$, donc $OA = OB = OC = {{a}}$ cm : c''est le centre du cercle circonscrit, de rayon ${{a}}$ cm. Son diamètre vaut donc $2 \times {{a}} = {{2 * a}}$ cm.'
+explanation: 'Le point $O$ est sur les médiatrices de $[AB]$ et de $[AC]$, donc $OA = OB = OC = \qty{ {{a}} }{cm}$ : c''est le centre du cercle circonscrit, de rayon $\qty{ {{a}} }{cm}$. Son diamètre vaut donc $2 \times {{a}} = \qty{ {{2 * a}} }{cm}$.'

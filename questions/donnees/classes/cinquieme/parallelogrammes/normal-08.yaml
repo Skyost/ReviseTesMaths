@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 6)'
   b: 'randint(7, 12)'
-text: 'On construit les symétriques $C$ et $D$ de $A$ et $B$ par rapport à $O$. Les points $A$, $B$ et $O$ ne sont pas alignés. Si $AB = {{a}}$ cm et $BC = {{b}}$ cm, calculer $AD+DC$ en cm.'
+text: 'On construit les symétriques $C$ et $D$ de $A$ et $B$ par rapport à $O$. Les points $A$, $B$ et $O$ ne sont pas alignés. Si $AB = \qty{ {{a}} }{cm}$ et $BC = \qty{ {{b}} }{cm}$, calculer $AD+DC$ en cm.'
 answer: '{{a + b}}'
-explanation: 'Les diagonales $[AC]$ et $[BD]$ ont le même milieu $O$ : $ABCD$ est un parallélogramme. Ses côtés opposés sont égaux : $AD = BC = {{b}}$ cm et $DC = AB = {{a}}$ cm. Donc $AD + DC = {{a + b}}$ cm.'
+explanation: 'Les diagonales $[AC]$ et $[BD]$ ont le même milieu $O$ : $ABCD$ est un parallélogramme. Ses côtés opposés sont égaux : $AD = BC = \qty{ {{b}} }{cm}$ et $DC = AB = \qty{ {{a}} }{cm}$. Donc $AD + DC = \qty{ {{a + b}} }{cm}$.'

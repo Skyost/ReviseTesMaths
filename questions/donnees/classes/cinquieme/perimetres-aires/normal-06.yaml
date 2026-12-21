@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(15, 28)'
   b: 'randint(7, 13)'
-text: 'Un jardin de ${{a}}$ m sur ${{b}}$ m comporte une allée de $1$ m de large tout autour, à l''intérieur du jardin. Calculer l''aire de l''allée en m².'
+text: 'Un jardin de $\qty{ {{a}} }{m}$ sur $\qty{ {{b}} }{m}$ comporte une allée de $\qty{1}{m}$ de large tout autour, à l''intérieur du jardin. Calculer l''aire de l''allée en m².'
 answer: '{{2 * (a + b) - 4}}'
-explanation: 'Le rectangle intérieur à l''allée mesure ${{a}} - 2 = {{a - 2}}$ m sur ${{b}} - 2 = {{b - 2}}$ m. L''aire de l''allée vaut donc ${{a}} \times {{b}} - {{a - 2}} \times {{b - 2}} = {{a * b}} - {{(a - 2) * (b - 2)}} = {{2 * (a + b) - 4}}$ m².'
+explanation: 'Le rectangle intérieur à l''allée mesure ${{a}} - 2 = \qty{ {{a - 2}} }{m}$ sur ${{b}} - 2 = \qty{ {{b - 2}} }{m}$. L''aire de l''allée vaut donc ${{a}} \times {{b}} - {{a - 2}} \times {{b - 2}} = {{a * b}} - {{(a - 2) * (b - 2)}} = \qty{ {{2 * (a + b) - 4}} }{m^2}$.'

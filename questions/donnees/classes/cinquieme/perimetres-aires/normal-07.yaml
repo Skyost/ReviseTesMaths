@@ -1,5 +1,5 @@
 category: normal
 type: input
-text: Un carré de périmètre $28$ cm et un rectangle de longueur $10$ cm ont le même périmètre. De combien de cm² l'aire du carré dépasse-t-elle celle du rectangle ?
+text: Un carré de périmètre $\qty{28}{cm}$ et un rectangle de longueur $\qty{10}{cm}$ ont le même périmètre. De combien de cm² l'aire du carré dépasse-t-elle celle du rectangle ?
 answer: '9'
-explanation: 'Le carré a pour côté $28 \div 4 = 7$ cm, donc pour aire $49$ cm². Le rectangle a pour demi-périmètre $14$ cm, donc pour largeur $14 - 10 = 4$ cm et pour aire $40$ cm². L''écart vaut donc $49 - 40 = 9$ cm².'
+explanation: 'Le carré a pour côté $28 \div 4 = \qty{7}{cm}$, donc pour aire $\qty{49}{cm^2}$. Le rectangle a pour demi-périmètre $\qty{14}{cm}$, donc pour largeur $14 - 10 = \qty{4}{cm}$ et pour aire $\qty{40}{cm^2}$. L''écart vaut donc $49 - 40 = \qty{9}{cm^2}$.'

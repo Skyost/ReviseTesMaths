@@ -4,6 +4,6 @@ variables:
   n: 'randint(1, 99)'
 conditions:
   - 'n % 10 != 0'
-text: 'Convertir ${{n / 1000}}$ m³ en litres.'
+text: 'Convertir $\qty{ {{n / 1000}} }{m^3}$ en litres.'
 answer: '{{n}}'
-explanation: 'On a $1$ m³ $= 1\,000$ L. Donc ${{n / 1000}}$ m³ $= {{n / 1000}} \times 1\,000 = {{n}}$ L.'
+explanation: 'On a $\qty{1}{m^3} = \qty{1\,000}{L}$. Donc $\qty{ {{n / 1000}} }{m^3} = {{n / 1000}} \times 1\,000 = \qty{ {{n}} }{L}$.'

@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: On trace l'ensemble des points situés à $3$ cm de $O$. Quelle figure obtient-on ?
+text: On trace l'ensemble des points situés à $\qty{3}{cm}$ de $O$. Quelle figure obtient-on ?
 choices:
   - Un cercle
   - Un disque
   - Une droite
 answers:
   - 1
-explanation: 'Tous ces points sont à la même distance, $3$ cm, du point $O$ : ils forment le cercle de centre $O$ et de rayon $3$ cm.'
+explanation: 'Tous ces points sont à la même distance, $\qty{3}{cm}$, du point $O$ : ils forment le cercle de centre $O$ et de rayon $\qty{3}{cm}$.'

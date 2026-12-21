@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(10, 29)'
-text: 'Sur une carte, $3{,}6$ cm représentent $9$ km. Deux villes sont distantes de ${{a}}$ km à vol d''oiseau. Quelle distance les sépare sur la carte, en cm ?'
+text: 'Sur une carte, $\qty{3{,}6}{cm}$ représentent $\qty{9}{km}$. Deux villes sont distantes de $\qty{ {{a}} }{km}$ à vol d''oiseau. Quelle distance les sépare sur la carte, en cm ?'
 answer: '{{0.4 * a}}'
-explanation: 'Par proportionnalité, ${{a}}$ km correspondent à $\frac{3{,}6 \times {{a}} }{9} = {{0.4 * a}}$ cm.'
+explanation: 'Par proportionnalité, $\qty{ {{a}} }{km}$ correspondent à $\frac{3{,}6 \times {{a}} }{9} = \qty{ {{0.4 * a}} }{cm}$.'

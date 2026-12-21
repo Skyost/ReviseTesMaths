@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: On a $AB = 4$ cm, $BC = 7$ cm et $AC = 11$ cm. Que peut-on affirmer ?
+text: On a $AB = \qty{4}{cm}$, $BC = \qty{7}{cm}$ et $AC = \qty{11}{cm}$. Que peut-on affirmer ?
 choices:
   - $B\in[AC]$
   - $A\in[BC]$

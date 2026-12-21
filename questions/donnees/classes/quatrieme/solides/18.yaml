@@ -1,8 +1,8 @@
 category: quick
 type: association
-text: Associer chaque solide à son volume pour une base d'aire $9$ cm².
+text: Associer chaque solide à son volume pour une base d'aire $\qty{9}{cm^2}$.
 associations:
-  Prisme de hauteur $2$ cm: $18$ cm³
-  Cône de hauteur $3$ cm: $9$ cm³
-  Pyramide de hauteur $4$ cm: $12$ cm³
-explanation: 'Pour un prisme, $\mathcal{V} = \mathcal{B} \times h = 9 \times 2 = 18$ cm³. Pour un cône ou une pyramide, $\mathcal{V} = \frac{\mathcal{B} \times h}{3}$ : $\frac{9 \times 3}{3} = 9$ cm³ et $\frac{9 \times 4}{3} = 12$ cm³.'
+  Prisme de hauteur $\qty{2}{cm}$: $\qty{18}{cm^3}$
+  Cône de hauteur $\qty{3}{cm}$: $\qty{9}{cm^3}$
+  Pyramide de hauteur $\qty{4}{cm}$: $\qty{12}{cm^3}$
+explanation: 'Pour un prisme, $\mathcal{V} = \mathcal{B} \times h = 9 \times 2 = \qty{18}{cm^3}$. Pour un cône ou une pyramide, $\mathcal{V} = \frac{\mathcal{B} \times h}{3}$ : $\frac{9 \times 3}{3} = \qty{9}{cm^3}$ et $\frac{9 \times 4}{3} = \qty{12}{cm^3}$.'

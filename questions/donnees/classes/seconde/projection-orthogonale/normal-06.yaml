@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(7, 18)'
   b: 'randint(21, 64)'
-text: 'Le point $H$ est le projeté orthogonal de $M$ sur $(d)$ et $A\in(d)$. On a $AM = {{a}}$ cm et $\widehat{MAH} = {{b}}^\circ$. Calculer la distance de $M$ à $(d)$ en cm. Arrondir au dixième.'
+text: 'Le point $H$ est le projeté orthogonal de $M$ sur $(d)$ et $A\in(d)$. On a $AM = \qty{ {{a}} }{cm}$ et $\widehat{MAH} = {{b}}^\circ$. Calculer la distance de $M$ à $(d)$ en cm. Arrondir au dixième.'
 answer: '{{round(10 * a * sin(b * pi / 180)) / 10}}'
-explanation: 'Dans le triangle $MHA$ rectangle en $H$ : $\sin(\widehat{MAH}) = \frac{MH}{AM}$, soit $\sin({{b}}^\circ) = \frac{MH}{ {{a}} }$. Donc $MH = {{a}} \times \sin({{b}}^\circ) \approx {{round(10 * a * sin(b * pi / 180)) / 10}}$ cm.'
+explanation: 'Dans le triangle $MHA$ rectangle en $H$ : $\sin(\widehat{MAH}) = \frac{MH}{AM}$, soit $\sin({{b}}^\circ) = \frac{MH}{ {{a}} }$. Donc $MH = {{a}} \times \sin({{b}}^\circ) \approx \qty{ {{round(10 * a * sin(b * pi / 180)) / 10}} }{cm}$.'

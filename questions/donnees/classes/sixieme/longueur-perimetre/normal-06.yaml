@@ -1,10 +1,10 @@
 category: normal
 type: choice
-text: Un demi-disque a pour rayon $5$ cm. Donner la valeur exacte de son périmètre, en cm.
+text: Un demi-disque a pour rayon $\qty{5}{cm}$. Donner la valeur exacte de son périmètre, en cm.
 choices:
   - $5\pi +10$
   - $5\pi$
   - $10\pi +5$
 answers:
   - 1
-explanation: 'Le contour du demi-disque est formé d''un demi-cercle et d''un diamètre. Le demi-cercle mesure $\frac{\pi \times 10}{2} = 5\pi$ cm et le diamètre $10$ cm. Le périmètre vaut donc $5\pi + 10$ cm.'
+explanation: 'Le contour du demi-disque est formé d''un demi-cercle et d''un diamètre. Le demi-cercle mesure $\frac{\pi \times 10}{2} = 5\pi\,\unit{cm}$ et le diamètre $\qty{10}{cm}$. Le périmètre vaut donc $5\pi + \qty{10}{cm}$.'

@@ -4,6 +4,6 @@ variables:
   a: 'randint(9, 16)'
   b: 'randint(4, 8)'
   c: 'randint(3, 9)'
-text: 'Un pavé droit a pour volume ${{a * b * c}}$ cm³. Il mesure ${{a}}$ cm de long et ${{b}}$ cm de large. Calculer sa hauteur en cm.'
+text: 'Un pavé droit a pour volume $\qty{ {{a * b * c}} }{cm^3}$. Il mesure $\qty{ {{a}} }{cm}$ de long et $\qty{ {{b}} }{cm}$ de large. Calculer sa hauteur en cm.'
 answer: '{{c}}'
-explanation: 'L''aire de la base vaut ${{a}} \times {{b}} = {{a * b}}$ cm². Comme $\mathcal{V} = \text{aire de la base} \times \text{hauteur}$, la hauteur vaut ${{a * b * c}} \div {{a * b}} = {{c}}$ cm.'
+explanation: 'L''aire de la base vaut ${{a}} \times {{b}} = \qty{ {{a * b}} }{cm^2}$. Comme $\mathcal{V} = \text{aire de la base} \times \text{hauteur}$, la hauteur vaut ${{a * b * c}} \div {{a * b}} = \qty{ {{c}} }{cm}$.'

@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(2, 7)'
   b: 'randint(1, 4)'
-text: 'Dans une entreprise, la proportion de salariés venant à vélo passe de ${{10 * a}}$ % à ${{a * (10 + b)}}$ %. Calculer le taux d''évolution en % de cette proportion.'
+text: 'Dans une entreprise, la proportion de salariés venant à vélo passe de $\qty{ {{10 * a}} }{\percent}$ à $\qty{ {{a * (10 + b)}} }{\percent}$. Calculer le taux d''évolution en % de cette proportion.'
 answer: '{{10 * b}}'
-explanation: 'Le taux d''évolution vaut $\frac{ {{a * (10 + b)}} - {{10 * a}} }{ {{10 * a}} } = {{b / 10}}$, soit ${{10 * b}}$ %.'
+explanation: 'Le taux d''évolution vaut $\frac{ {{a * (10 + b)}} - {{10 * a}} }{ {{10 * a}} } = {{b / 10}}$, soit $\qty{ {{10 * b}} }{\percent}$.'

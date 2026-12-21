@@ -4,6 +4,6 @@ variables:
   a: 'randint(76, 110)'
   b: 'randint(12, 36)'
   c: 'randint(40, 65)'
-text: 'Un sous-marin se trouve à une altitude de $-{{a}}$ m. Il descend de ${{b}}$ m, puis remonte de ${{c}}$ m. À quelle altitude se trouve-t-il, en m ?'
+text: 'Un sous-marin se trouve à une altitude de $\qty{ -{{a}} }{m}$. Il descend de $\qty{ {{b}} }{m}$, puis remonte de $\qty{ {{c}} }{m}$. À quelle altitude se trouve-t-il, en m ?'
 answer: '-{{a + b - c}}'
-explanation: 'On calcule $-{{a}} - {{b}} + {{c}} = -{{a + b}} + {{c}} = -{{a + b - c}}$. Le sous-marin se trouve donc à l''altitude $-{{a + b - c}}$ m.'
+explanation: 'On calcule $-{{a}} - {{b}} + {{c}} = -{{a + b}} + {{c}} = -{{a + b - c}}$. Le sous-marin se trouve donc à l''altitude $\qty{ -{{a + b - c}} }{m}$.'

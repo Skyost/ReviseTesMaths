@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Quelle est l'aire en cm² de la base d'un cylindre de rayon $4$ cm ?
+text: Quelle est l'aire en cm² de la base d'un cylindre de rayon $\qty{4}{cm}$ ?
 choices:
   - $16\pi$
   - $8\pi$
   - $4\pi$
 answers:
   - 1
-explanation: 'La base est un disque de rayon $4$ cm : $\mathcal{B} = \pi \times 4^2 = 16\pi$ cm².'
+explanation: 'La base est un disque de rayon $\qty{4}{cm}$ : $\mathcal{B} = \pi \times 4^2 = 16\pi\,\unit{cm^2}$.'

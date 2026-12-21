@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(3, 9)'
   b: 'randint(4, 12)'
-text: 'Un triangle a deux côtés de longueurs ${{a}}$ cm et ${{b}}$ cm. Quel est le plus grand nombre entier de cm que peut mesurer le troisième côté, pour un triangle non aplati ?'
+text: 'Un triangle a deux côtés de longueurs $\qty{ {{a}} }{cm}$ et $\qty{ {{b}} }{cm}$. Quel est le plus grand nombre entier de cm que peut mesurer le troisième côté, pour un triangle non aplati ?'
 answer: '{{a + b - 1}}'
-explanation: 'D''après l''inégalité triangulaire, le troisième côté mesure strictement moins de ${{a}} + {{b}} = {{a + b}}$ cm. La plus grande longueur entière possible vaut donc ${{a + b - 1}}$ cm.'
+explanation: 'D''après l''inégalité triangulaire, le troisième côté mesure strictement moins de ${{a}} + {{b}} = \qty{ {{a + b}} }{cm}$. La plus grande longueur entière possible vaut donc $\qty{ {{a + b - 1}} }{cm}$.'

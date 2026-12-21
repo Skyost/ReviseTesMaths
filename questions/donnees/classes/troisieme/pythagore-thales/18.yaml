@@ -6,6 +6,6 @@ variables:
   k: 'randint(2, 4)'
 conditions:
   - 'p < q'
-text: 'Sachant que $\frac{RA}{RS} = \frac{ {{p}} }{ {{q}} }$ et $RS = {{q * k}}$ cm, donner $RA$, en cm.'
+text: 'Sachant que $\frac{RA}{RS} = \frac{ {{p}} }{ {{q}} }$ et $RS = \qty{ {{q * k}} }{cm}$, donner $RA$, en cm.'
 answer: '{{p * k}}'
-explanation: 'On a $RA = \frac{ {{p}} }{ {{q}} } \times RS = \frac{ {{p}} }{ {{q}} } \times {{q * k}} = {{p * k}}$ cm.'
+explanation: 'On a $RA = \frac{ {{p}} }{ {{q}} } \times RS = \frac{ {{p}} }{ {{q}} } \times {{q * k}} = \qty{ {{p * k}} }{cm}$.'

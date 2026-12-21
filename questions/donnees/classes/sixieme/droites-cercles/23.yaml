@@ -1,11 +1,11 @@
 category: quick
 type: choice
-text: Un disque est de centre $O$ et de rayon $5$ cm. Pour quelles valeurs de $OM$ le point $M$ appartient-il au disque ?
+text: Un disque est de centre $O$ et de rayon $\qty{5}{cm}$. Pour quelles valeurs de $OM$ le point $M$ appartient-il au disque ?
 choices:
-  - $3$ cm
-  - $5$ cm
-  - $6$ cm
+  - $\qty{3}{cm}$
+  - $\qty{5}{cm}$
+  - $\qty{6}{cm}$
 answers:
   - 1
   - 2
-explanation: 'Le disque contient le cercle et tous les points situés à l''intérieur : il faut donc $OM \leq 5$ cm. Les valeurs $3$ cm et $5$ cm conviennent, mais pas $6$ cm.'
+explanation: 'Le disque contient le cercle et tous les points situés à l''intérieur : il faut donc $OM \leq \qty{5}{cm}$. Les valeurs $\qty{3}{cm}$ et $\qty{5}{cm}$ conviennent, mais pas $\qty{6}{cm}$.'

@@ -1,10 +1,10 @@
 category: quick
 type: choice
-text: Quelle fonction linéaire modélise une augmentation de $10$ % ?
+text: Quelle fonction linéaire modélise une augmentation de $\qty{10}{\percent}$ ?
 choices:
   - $x\mapsto 1{,}1x$
   - $x\mapsto 0{,}1x$
   - $x\mapsto x+10$
 answers:
   - 1
-explanation: 'Augmenter de $10$ %, c''est multiplier par $1 + \frac{10}{100} = 1{,}1$. La fonction est donc $x \mapsto 1{,}1x$.'
+explanation: 'Augmenter de $\qty{10}{\percent}$, c''est multiplier par $1 + \frac{10}{100} = 1{,}1$. La fonction est donc $x \mapsto 1{,}1x$.'

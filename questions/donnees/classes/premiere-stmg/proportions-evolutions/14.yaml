@@ -3,6 +3,6 @@ type: input
 variables:
   v: '20 * randint(2, 10)'
   t: 'choice([5, 10, 15, 20, 25, 30, 40, 50])'
-text: 'Un prix passe de ${{v}}$ € à ${{v + v * t / 100}}$ €. Calculer le taux d''évolution en %.'
+text: 'Un prix passe de $\qty{ {{v}} }{\euro}$ à $\qty{ {{v + v * t / 100}} }{\euro}$. Calculer le taux d''évolution en %.'
 answer: '{{t}}'
-explanation: 'Le taux d''évolution vaut $\frac{ {{v + v * t / 100}} - {{v}} }{ {{v}} } = \frac{ {{v * t / 100}} }{ {{v}} } = {{t / 100}}$, soit $+{{t}}$ %.'
+explanation: 'Le taux d''évolution vaut $\frac{ {{v + v * t / 100}} - {{v}} }{ {{v}} } = \frac{ {{v * t / 100}} }{ {{v}} } = {{t / 100}}$, soit $\qty{ +{{t}} }{\percent}$.'

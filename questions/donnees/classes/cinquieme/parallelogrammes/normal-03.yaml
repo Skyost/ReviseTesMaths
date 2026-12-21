@@ -3,6 +3,6 @@ type: input
 variables:
   a: 'randint(18, 29)'
   b: 'randint(4, 9) + 0.5'
-text: 'Un parallélogramme a pour périmètre ${{2 * a}}$ cm. Un de ses côtés mesure ${{b}}$ cm. Quelle est la longueur, en cm, d''un côté consécutif ?'
+text: 'Un parallélogramme a pour périmètre $\qty{ {{2 * a}} }{cm}$. Un de ses côtés mesure $\qty{ {{b}} }{cm}$. Quelle est la longueur, en cm, d''un côté consécutif ?'
 answer: '{{a - b}}'
-explanation: 'Les côtés opposés ont la même longueur : deux côtés consécutifs mesurent donc à eux deux ${{2 * a}} \div 2 = {{a}}$ cm. Le côté consécutif mesure donc ${{a}} - {{b}} = {{a - b}}$ cm.'
+explanation: 'Les côtés opposés ont la même longueur : deux côtés consécutifs mesurent donc à eux deux ${{2 * a}} \div 2 = \qty{ {{a}} }{cm}$. Le côté consécutif mesure donc ${{a}} - {{b}} = \qty{ {{a - b}} }{cm}$.'

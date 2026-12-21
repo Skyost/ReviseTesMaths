@@ -6,6 +6,6 @@ variables:
   u: 'choice([["m²", "dm²", 100], ["dm²", "cm²", 100], ["dm³", "cm³", 1000], ["m³", "dm³", 1000], ["dm³", "L", 1], ["m³", "L", 1000]])'
 conditions:
   - 'n % 10 != 0'
-text: 'Convertir ${{n / 10}}$ {{u[0]}} en {{u[1]}}.'
+text: 'Convertir $\qty{ {{n / 10}} }{ {{u[0]}} }$ en {{u[1]}}.'
 answer: '{{n * u[2] / 10}}'
-explanation: 'On a $1$ {{u[0]}} $= {{u[2]}}$ {{u[1]}}. On multiplie donc par ${{u[2]}}$ : ${{n / 10}} \times {{u[2]}} = {{n * u[2] / 10}}$.'
+explanation: 'On a $\qty{1}{ {{u[0]}} } = \qty{ {{u[2]}} }{ {{u[1]}} }$. On multiplie donc par ${{u[2]}}$ : ${{n / 10}} \times {{u[2]}} = {{n * u[2] / 10}}$.'

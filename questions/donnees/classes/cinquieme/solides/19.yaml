@@ -4,6 +4,6 @@ variables:
   a: 'randint(2, 6)'
   b: 'randint(3, 8)'
   c: 'randint(4, 10)'
-text: 'Calculer le volume d''un pavé droit de dimensions ${{a}}$ cm, ${{b}}$ cm et ${{c}}$ cm, en cm³.'
+text: 'Calculer le volume d''un pavé droit de dimensions $\qty{ {{a}} }{cm}$, $\qty{ {{b}} }{cm}$ et $\qty{ {{c}} }{cm}$, en cm³.'
 answer: '{{a * b * c}}'
-explanation: 'On multiplie les trois dimensions : $\mathcal{V} = {{a}} \times {{b}} \times {{c}} = {{a * b * c}}$ cm³.'
+explanation: 'On multiplie les trois dimensions : $\mathcal{V} = {{a}} \times {{b}} \times {{c}} = \qty{ {{a * b * c}} }{cm^3}$.'

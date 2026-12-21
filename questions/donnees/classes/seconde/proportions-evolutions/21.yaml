@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: Un taux d'évolution ne peut pas dépasser $100$ %.
+text: Un taux d'évolution ne peut pas dépasser $\qty{100}{\percent}$.
 answer: false
-explanation: 'Un contre-exemple suffit : une quantité qui triple augmente de $200$ %. L''affirmation est donc fausse.'
+explanation: 'Un contre-exemple suffit : une quantité qui triple augmente de $\qty{200}{\percent}$. L''affirmation est donc fausse.'

@@ -1,5 +1,5 @@
 category: quick
 type: yesNo
-text: À prix constant, on peut additionner le prix de $2$ kg et celui de $3$ kg pour obtenir le prix de $5$ kg.
+text: À prix constant, on peut additionner le prix de $\qty{2}{kg}$ et celui de $\qty{3}{kg}$ pour obtenir le prix de $\qty{5}{kg}$.
 answer: true
-explanation: 'Le prix est proportionnel à la masse. Comme $2 + 3 = 5$, on peut additionner les prix de $2$ kg et de $3$ kg pour obtenir celui de $5$ kg. L''affirmation est donc vraie.'
+explanation: 'Le prix est proportionnel à la masse. Comme $2 + 3 = 5$, on peut additionner les prix de $\qty{2}{kg}$ et de $\qty{3}{kg}$ pour obtenir celui de $\qty{5}{kg}$. L''affirmation est donc vraie.'

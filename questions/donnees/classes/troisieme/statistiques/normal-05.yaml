@@ -3,10 +3,10 @@ type: input
 text: |-
   Les durées de $40$ trajets ont été regroupées en classes. Les durées sont données en minutes.
 
-  | Durée | [0 ; 10[ | [10 ; 20[ | [20 ; 30[ |
+  | Durée | $[0; 10[$ | $[10; 20[$ | $[20; 30[$ |
   | :---: | :---: | :---: | :---: |
   | Effectif | 8 | 22 | 10 |
 
-  Quel pourcentage des trajets durent au moins $10$ min ?
+  Quel pourcentage des trajets durent au moins $\qty{10}{min}$ ?
 answer: '80'
-explanation: 'Il y a $22 + 10 = 32$ trajets d''au moins $10$ min. La fréquence vaut donc $\frac{32}{40} = 0{,}8$, soit $80$ %.'
+explanation: 'Il y a $22 + 10 = 32$ trajets d''au moins $\qty{10}{min}$. La fréquence vaut donc $\frac{32}{40} = 0{,}8$, soit $\qty{80}{\percent}$.'

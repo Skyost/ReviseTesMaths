@@ -2,6 +2,6 @@ category: quick
 type: input
 variables:
   t: 'randint(1, 9)'
-text: 'Quel est le coefficient multiplicateur global associé à deux baisses successives de ${{10 * t}}$ % ?'
+text: 'Quel est le coefficient multiplicateur global associé à deux baisses successives de $\qty{ {{10 * t}} }{\percent}$ ?'
 answer: '{{(10 - t) * (10 - t) / 100}}'
 explanation: 'Chaque baisse a pour coefficient ${{(10 - t) / 10}}$. Le coefficient global vaut donc ${{(10 - t) / 10}} \times {{(10 - t) / 10}} = {{(10 - t) * (10 - t) / 100}}$.'

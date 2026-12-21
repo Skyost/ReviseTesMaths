@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   c: 'randint(5, 15)'
-text: 'Un carré a pour périmètre ${{4 * c}}$ cm. Calculer son aire, en cm².'
+text: 'Un carré a pour périmètre $\qty{ {{4 * c}} }{cm}$. Calculer son aire, en cm².'
 answer: '{{c * c}}'
-explanation: 'Les quatre côtés d''un carré ont la même longueur : le côté mesure donc ${{4 * c}} \div 4 = {{c}}$ cm. L''aire vaut alors ${{c}} \times {{c}} = {{c * c}}$ cm².'
+explanation: 'Les quatre côtés d''un carré ont la même longueur : le côté mesure donc ${{4 * c}} \div 4 = \qty{ {{c}} }{cm}$. L''aire vaut alors ${{c}} \times {{c}} = \qty{ {{c * c}} }{cm^2}$.'

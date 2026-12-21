@@ -4,6 +4,6 @@ variables:
   n: 'randint(2, 4)'
   p: 'randint(3, 8)'
   m: 'randint(5, 9)'
-text: 'À prix constant, ${{n}}$ m de tissu coûtent ${{n * p}}$ €. Combien coûtent ${{m}}$ m, en euros ?'
+text: 'À prix constant, $\qty{ {{n}} }{m}$ de tissu coûtent $\qty{ {{n * p}} }{\euro}$. Combien coûtent $\qty{ {{m}} }{m}$, en euros ?'
 answer: '{{m * p}}'
-explanation: 'Un mètre de tissu coûte ${{n * p}} \div {{n}} = {{p}}$ €. Donc ${{m}}$ m coûtent ${{m}} \times {{p}} = {{m * p}}$ €.'
+explanation: 'Un mètre de tissu coûte ${{n * p}} \div {{n}} = \qty{ {{p}} }{\euro}$. Donc $\qty{ {{m}} }{m}$ coûtent ${{m}} \times {{p}} = \qty{ {{m * p}} }{\euro}$.'

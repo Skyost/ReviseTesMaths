@@ -8,4 +8,4 @@ conditions:
   - 'y - a * x > 0'
 text: 'Une droite passe par le point $A({{x}};{{y}})$ et a pour coefficient directeur ${{a}}$. Compléter son équation réduite : $y = \dots$'
 answer: '{{a}}x + {{y - a * x}}'
-explanation: 'L''équation est de la forme $y = {{a}}x + b$. Or, $A$ appartient à la droite : ${{y}} = {{a}} \times ({{x}}) + b$, donc $b = {{y - a * x}}$. Ainsi, $y = {{a}}x + {{y - a * x}}$.'
+explanation: 'L''équation est de la forme $y = {{a}}x + b$. Or, $A$ appartient à la droite : ${{y}} = {{a}} \times {{paren(x)}} + b$, donc $b = {{y - a * x}}$. Ainsi, $y = {{a}}x + {{y - a * x}}$.'

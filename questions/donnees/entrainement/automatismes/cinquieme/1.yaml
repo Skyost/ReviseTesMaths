@@ -4,6 +4,6 @@ decimalOnly: true
 variables:
   a: 'randint(2, 14)'
   b: 'randint(3, 18)'
-text: 'Il fait $-{{a}}$ °C. La température augmente de ${{b}}$ °C. Quelle est la nouvelle température, en °C ?'
+text: 'Il fait $\qty{ -{{a}} }{\degreeCelsius}$. La température augmente de $\qty{ {{b}} }{\degreeCelsius}$. Quelle est la nouvelle température, en °C ?'
 answer: '{{b - a}}'
-explanation: 'Une hausse correspond à une addition : $-{{a}} + {{b}} = {{b - a}}$. La nouvelle température est donc de ${{b - a}}$ °C.'
+explanation: 'Une hausse correspond à une addition : $-{{a}} + {{b}} = {{b - a}}$. La nouvelle température est donc de $\qty{ {{b - a}} }{\degreeCelsius}$.'

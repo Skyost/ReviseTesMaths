@@ -1,6 +1,6 @@
 category: quick
 type: choice
-text: Quelles longueurs, en cm, peut avoir le troisième côté d'un triangle non aplati dont deux côtés mesurent $4$ cm et $7$ cm ?
+text: Quelles longueurs, en cm, peut avoir le troisième côté d'un triangle non aplati dont deux côtés mesurent $\qty{4}{cm}$ et $\qty{7}{cm}$ ?
 choices:
   - $5$
   - $10$
@@ -9,4 +9,4 @@ choices:
 answers:
   - 1
   - 2
-explanation: 'Le troisième côté doit mesurer strictement entre $7 - 4 = 3$ cm et $7 + 4 = 11$ cm. Les longueurs $5$ cm et $10$ cm conviennent. En revanche, $3$ cm et $11$ cm donneraient un triangle aplati.'
+explanation: 'Le troisième côté doit mesurer strictement entre $7 - 4 = \qty{3}{cm}$ et $7 + 4 = \qty{11}{cm}$. Les longueurs $\qty{5}{cm}$ et $\qty{10}{cm}$ conviennent. En revanche, $\qty{3}{cm}$ et $\qty{11}{cm}$ donneraient un triangle aplati.'

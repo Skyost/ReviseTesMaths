@@ -4,4 +4,4 @@ variables:
   c: 'randint(40, 98)'
 text: 'Une quantité est multipliée par ${{c / 100}}$. Donner le taux d''évolution, en %, avec son signe.'
 answer: '{{c - 100}}'
-explanation: 'Le taux vaut ${{c / 100}} - 1 = {{(c - 100) / 100}}$, soit ${{c - 100}}$ %.'
+explanation: 'Le taux vaut ${{c / 100}} - 1 = {{(c - 100) / 100}}$, soit $\qty{ {{c - 100}} }{\percent}$.'

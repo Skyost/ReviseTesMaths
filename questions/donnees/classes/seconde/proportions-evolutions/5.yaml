@@ -5,6 +5,6 @@ variables:
   p: 'randint(5, 30)'
 conditions:
   - '(n * p) % 100 == 0'
-text: 'Les ${{n * p / 100}}$ élèves d''une option représentent ${{p}}$ % des élèves du lycée. Quel est l''effectif du lycée ?'
+text: 'Les ${{n * p / 100}}$ élèves d''une option représentent $\qty{ {{p}} }{\percent}$ des élèves du lycée. Quel est l''effectif du lycée ?'
 answer: '{{n}}'
 explanation: 'On note $n$ l''effectif du lycée. Alors : ${{p / 100}} \times n = {{n * p / 100}}$, donc $n = \frac{ {{n * p / 100}} }{ {{p / 100}} } = {{n}}$.'

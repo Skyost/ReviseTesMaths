@@ -8,6 +8,6 @@ conditions:
   - 'c < a + b'
   - 'a < b'
   - 'b < c'
-text: 'Un triangle a pour côtés ${{a}}$ cm, ${{b}}$ cm et ${{c}}$ cm. Quel est son périmètre, en cm ?'
+text: 'Un triangle a pour côtés $\qty{ {{a}} }{cm}$, $\qty{ {{b}} }{cm}$ et $\qty{ {{c}} }{cm}$. Quel est son périmètre, en cm ?'
 answer: '{{a + b + c}}'
-explanation: 'On additionne les longueurs des trois côtés : ${{a}} + {{b}} + {{c}} = {{a + b + c}}$. Le périmètre vaut donc ${{a + b + c}}$ cm.'
+explanation: 'On additionne les longueurs des trois côtés : ${{a}} + {{b}} + {{c}} = {{a + b + c}}$. Le périmètre vaut donc $\qty{ {{a + b + c}} }{cm}$.'

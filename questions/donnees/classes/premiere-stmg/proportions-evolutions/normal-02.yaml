@@ -2,6 +2,6 @@ category: normal
 type: input
 variables:
   a: 'randint(4, 19)'
-text: 'Une association compte ${{18 * a}}$ adhérents. Les mineurs représentent les $\frac{2}{9}$ des adhérents et $75$ % des mineurs sont des filles. Combien de filles mineures l''association compte-t-elle ?'
+text: 'Une association compte ${{18 * a}}$ adhérents. Les mineurs représentent les $\frac{2}{9}$ des adhérents et $\qty{75}{\percent}$ des mineurs sont des filles. Combien de filles mineures l''association compte-t-elle ?'
 answer: '{{3 * a}}'
 explanation: 'Il y a ${{18 * a}} \times \frac{2}{9} = {{4 * a}}$ mineurs, dont ${{4 * a}} \times 0{,}75 = {{3 * a}}$ filles.'
