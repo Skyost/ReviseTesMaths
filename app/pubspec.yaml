@@ -2,7 +2,7 @@ name: revise_tes_maths
 description: "Et plus vite que ça !"
 repository: https://github.com/Skyost/ReviseTesMaths
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.14.0
