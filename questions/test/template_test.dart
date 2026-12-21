@@ -25,6 +25,7 @@ void main() {
     expect(draw['y'], 3);
     expect(draw.render('{{x}} et \${{x}}\$'), '0,3 et \$0{,}3\$');
     expect(draw.render('{{3 / 10^5}}'), '0,00003');
+    expect(draw.render('{{895 / 100 * 10^5}} {{895 / 100 * 10^-3}}'), '895000 0,00895');
     expect(draw.render(r'\$ {{x}} ${{x}}$'), r'\$ 0,3 $0{,}3$');
   });
 

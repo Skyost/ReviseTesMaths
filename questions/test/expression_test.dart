@@ -67,6 +67,9 @@ void main() {
     expect(tex('2×3'), r'2\times 3');
     expect(tex('2x'), '2x');
     expect(tex('(x+1)/(2)'), r'\frac{x+1}{2}');
+    // A group is an ordinary atom, without the spaces TeX puts around `\left(`…`\right)`.
+    expect(tex('x(x-3)(x+3)'), r'x{\left(x-3\right)}{\left(x+3\right)}');
+    expect(tex('(x+1)^(2)'), r'{\left(x+1\right)}^{2}');
     expect(tex('3$kCaret x'), '3|x');
     expect(tex('1${kCaret}1'), '1|1');
     expect(tex('${kCaret}11'), '|11');

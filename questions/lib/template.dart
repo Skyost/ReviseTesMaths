@@ -210,11 +210,12 @@ class QuestionDraw {
     }
   }
 
-  /// Rounds the binary representation error of decimals, so that `0.1 + 0.2` gives `0.3`,
+  /// Rounds the binary representation error of decimals, so that `0.1 + 0.2` gives `0.3` and `8.95 * 10^5` gives `895000`,
   /// and converts whole numbers to integers.
   static Object? normalize(Object? value) {
     if (value is double && value.isFinite) {
-      final double rounded = double.parse(value.toStringAsFixed(10));
+      // A double holds 15 significant digits: the error lies beyond, however large the number.
+      final double rounded = double.parse(double.parse(value.toStringAsPrecision(15)).toStringAsFixed(10));
       return rounded == rounded.truncateToDouble() && rounded.abs() < 1e15 ? rounded.toInt() : rounded;
     }
     if (value is List<Object?>) {

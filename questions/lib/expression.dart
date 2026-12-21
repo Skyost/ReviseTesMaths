@@ -250,7 +250,11 @@ class PowerExpression extends Expression {
   double evaluate(Map<String, double> values) => math.pow(base.evaluate(values), exponent.evaluate(values)).toDouble();
 
   @override
-  String toTex({String caret = ''}) => '{${base.toTex(caret: caret)}}^{${exponent._bare.toTex(caret: caret)}}';
+  String toTex({String caret = ''}) {
+    // A group is already braced.
+    final String base = this.base is GroupExpression ? this.base.toTex(caret: caret) : '{${this.base.toTex(caret: caret)}}';
+    return '$base^{${exponent._bare.toTex(caret: caret)}}';
+  }
 }
 
 /// A square root.
@@ -288,8 +292,9 @@ class GroupExpression extends Expression {
   @override
   double evaluate(Map<String, double> values) => content.evaluate(values);
 
+  /// The braces make the group an ordinary atom: TeX would otherwise set `x(x - 3)` as `x (x - 3)`.
   @override
-  String toTex({String caret = ''}) => '\\left(${content.toTex(caret: caret)}\\right)';
+  String toTex({String caret = ''}) => '{\\left(${content.toTex(caret: caret)}\\right)}';
 }
 
 /// A missing operand in a field being edited, or the caret where it will be typed.
