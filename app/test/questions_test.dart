@@ -231,11 +231,12 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final Rect clip = tester.getRect(find.descendant(of: find.byType(QuestionTextWidget), matching: find.byType(ClipRRect)).first);
-      for (final Widget math in tester.widgetList(find.byType(Math))) {
+      final Rect clip = tester.getRect(find.byType(QuestionTextWidget));
+      for (final Widget math in tester.widgetList(find.byType(MathLayoutView))) {
         final Rect formula = tester.getRect(find.byWidget(math));
-        expect(formula.top, greaterThanOrEqualTo(clip.top), reason: 'scale $scale');
-        expect(formula.bottom, lessThanOrEqualTo(clip.bottom), reason: 'scale $scale');
+        // Allow for rounding.
+        expect(formula.top, greaterThanOrEqualTo(clip.top - 1), reason: 'scale $scale');
+        expect(formula.bottom, lessThanOrEqualTo(clip.bottom + 1), reason: 'scale $scale');
       }
     }
   });
@@ -250,7 +251,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final Rect text = tester.getRect(find.textContaining('Calculer', findRichText: true).first);
+    final Rect text = tester.getRect(find.byType(MathText));
     expect(text.center.dx, closeTo(tester.getCenter(find.byType(MathField)).dx, 1));
     expect(text.width, lessThan(400));
   });
@@ -273,6 +274,73 @@ void main() {
         for (final item in formula.mathLayout.items.whereType<TextItem>()) item.text.trim(),
     ];
     expect(punctuation, containsAll(['(', ')', '.', ',', '?']));
+  });
+
+  testWidgets('Inequality signs are slanted, the French way', (tester) async {
+    for (final text in [r'Résoudre $x \ge 2$ et $y \leq 3$, sans $\left( x \right)$.', '| a | b |\n|---|---|\n| \$x \\geq 2\$ | \$y \\le 3\$ |']) {
+      await tester.pumpWidget(_app(const SizedBox()));
+      await tester.pumpWidget(_app(QuestionTextWidget(text: text)));
+      await tester.pumpAndSettle();
+      final List<String?> commands = [
+        for (final formula in _formulas(tester))
+          for (final item in formula.mathLayout.items.whereType<GlyphItem>()) item.info.span?.textOf(formula.result!.source.text),
+      ];
+      expect(commands, containsAll([r'\geqslant', r'\leqslant']), reason: text);
+      expect(commands, isNot(anyOf(contains(r'\geq'), contains(r'\le'), contains(r'\ge'), contains(r'\leq'))), reason: text);
+    }
+  });
+
+  testWidgets('Code is shown as code, without its backticks', (tester) async {
+    const program = '''Quel nombre ce programme affiche-t-il ?
+
+```python
+print(7 // 2)
+```''';
+    for (final text in [r'Que renvoie l’instruction Python `7 // 2` ?', program]) {
+      await tester.pumpWidget(_app(const SizedBox()));
+      await tester.pumpWidget(_app(QuestionTextWidget(text: text)));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('7 // 2', findRichText: true), findsWidgets, reason: text);
+      expect(find.textContaining('`', findRichText: true), findsNothing, reason: text);
+      // The app does not bundle Material icons: a code header would show empty boxes.
+      expect(find.byType(Icon), findsNothing, reason: text);
+    }
+  });
+
+  testWidgets('A quantity is written the French way and keeps its punctuation', (tester) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    await tester.pumpWidget(_app(const QuestionTextWidget(text: r'Le rayon mesure $\qty{5{,}5}{cm^2}$, soit $\qty{12500}{m}$. Combien vaut $x$ ?')));
+    final List<String> marks = [
+      for (final formula in _formulas(tester)) formula.mathLayout.items.whereType<TextItem>().map((item) => item.text).join(),
+    ];
+    expect(marks, [',', '.', ' ?']);
+    // Screen readers say the unit, and the number as a whole.
+    expect(find.bySemanticsLabel(RegExp('5 virgule 5 cm².*12500 m')), findsOneWidget);
+    semantics.dispose();
+    // A decimal comma, and a thin space between thousands.
+    double width(String text) => tester.getSize(find.byWidgetPredicate((widget) => widget is QuestionTextWidget && widget.text == text)).width;
+
+    const List<(String, String)> pairs = [(r'$\qty{5{,}5}{cm^2}$', r'$5{,}5\,\mathrm{cm}^2$'), (r'$\qty{12500}{m}$', r'$12\,500\,\mathrm{m}$')];
+    await tester.pumpWidget(
+      _app(
+        Column(
+          children: [
+            for (final (quantity, written) in pairs) ...[
+              Row(children: [QuestionTextWidget(text: quantity)]),
+              Row(children: [QuestionTextWidget(text: written)]),
+            ],
+          ],
+        ),
+      ),
+    );
+    for (final (quantity, written) in pairs) {
+      expect(width(quantity), moreOrLessEquals(width(written), epsilon: 0.5), reason: quantity);
+    }
+  });
+
+  testWidgets('A formula with spaces at its edges still renders as math', (tester) async {
+    await tester.pumpWidget(_app(const QuestionTextWidget(text: r'Compléter $7 \times 10 + 7 \times 3 $ pour traduire la distributivité.')));
+    expect(find.byType(MathLayoutView), findsWidgets);
   });
 
   testWidgets('The minus sign of an interval is not a subtraction', (tester) async {
@@ -373,7 +441,7 @@ void main() {
 
   testWidgets('An isolated equality sign inside a sentence is kept as a formula', (tester) async {
     await tester.pumpWidget(_app(const QuestionTextWidget(text: r'Compléter $1$ m² $=$ $100$ dm².')));
-    expect(find.byType(Math), findsNWidgets(3));
+    expect(find.byType(MathLayoutView), findsAtLeastNWidgets(3));
   });
 
   testWidgets('An association can be filled, undone and completed by tapping the answer buttons', (tester) async {

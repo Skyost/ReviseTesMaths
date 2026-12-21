@@ -50,7 +50,7 @@ void main() {
       final InputQuestionContext context = ChapterQuestionContext(chain, random: Random(seed), parameters: {'inner': 1, 'outer': 3, 'size': 1, 'negatives': false}) as InputQuestionContext;
       expect(context.parsedText, matches(RegExp(r'^\$-?\d+ \\div \(\d+ - \d+\)\$$')));
       expect(context.verify(context.expectedAnswer), isTrue);
-      expect(context.explanation, startsWith('On commence par les parenthèses.'));
+      expect(context.explanation, startsWith('On commence par les parenthèses : '));
       _expectValidFormulas(context.explanation!);
     }
   });

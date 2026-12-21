@@ -213,12 +213,33 @@ void _checkQuestion(ChapterQuestionContext<Object?> context, String id) {
   }
   for (final text in texts) {
     expect(text, isNot(matches(RegExp(r'{{|\bnull\b|\bNaN\b'))), reason: id);
+    // In a template string, `"\times"` gives a tab followed by `imes`: write `"\\times"`.
+    expect(text, isNot(matches(RegExp('[\t\r\b\f]'))), reason: id);
+    // Units go inside the formula, as in `$\qty{11}{cm}$`, so that they stay with their number.
+    expect(text, isNot(matches(_unitAfterFormula)), reason: id);
+    // Two formulas side by side, such as `$\qty{7}{h}$ $38$`, are one formula: a line could break between them.
+    expect(text, isNot(contains(r'$ $')), reason: id);
     for (final RegExpMatch match in RegExp(r'(?<!\\)\$([^$]+)\$').allMatches(text)) {
       final String tex = match.group(1)!;
       expect(parseLatex(tex).errors, isEmpty, reason: '$id — $tex');
+      // A coefficient of one is not written: `x`, not `1x`, except to explain it.
+      expect(tex.replaceAll('x = 1x', ''), isNot(matches(RegExp(r'(?<![\w.,{}^\\])1\s*[a-z](?![a-zA-Z])'))), reason: '$id — $tex');
+      // A negative number after an operator takes parentheses: `x + (-3)`, not `x + -3`.
+      expect(tex, isNot(matches(RegExp(r'(?:[+-]|\\times|\\div|\\cdot)\s*-'))), reason: '$id — $tex');
+      // A positive number takes no parentheses: `2 + 3`, not `2 + (3)`. Write `{{paren(b)}}`.
+      expect(tex, isNot(matches(RegExp(r'(?:[+=-]|\\times|\\div)\s*\((?:\d|\{,\}|\\,)+\)'))), reason: '$id — $tex');
+      // After `|`, a minus is spaced as an operator: write `\lvert -5 \rvert`, not `|-5|`.
+      expect(tex, isNot(matches(RegExp(r'(?<![\\l])(?:\||\\\||\\[vV]ert)\s*-'))), reason: '$id — $tex');
+      // Thousands are separated, as in `\frac{1}{1\,000}`. A year such as `2025` stays as it is.
+      expect(tex, isNot(matches(RegExp(r'\{\d{4,}\}|(?<![\d,{}.])\d{5,}'))), reason: '$id — $tex');
+      // A run of nines or zeros betrays a rounding error, such as `894\,999{,}9999999999`. `0{,}0000005` is fine.
+      expect(tex, isNot(matches(RegExp(r'\{,\}\d*(?:9{6,}|0{8,}[1-9])'))), reason: '$id — $tex');
     }
   }
 }
+
+/// A unit written after a formula, such as `$11$ cm`.
+final RegExp _unitAfterFormula = RegExp(r"(?<!\\)\$[ \u00A0](?:km/h|m/s|min|cm²|cm³|m²|m³|mm|cm|dm|km|mL|cL|L|kg|g|°C|ha|m|h|s|€|%)(?![\p{L}\p{N}’'²³/])", unicode: true);
 
 /// Writes an answer as the math keyboard does, with parentheses after powers, roots and fraction bars.
 String _typed(String answer) => answer

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revise_tes_maths/constants.dart';
@@ -84,13 +86,15 @@ class AssociationQuestionWidget extends StatelessWidget {
         ),
       );
     }
+    final int promptFlex = _promptFlex;
     return FTile(
       title: Row(
         spacing: kSeparatorSize,
         children: [
-          Expanded(child: prompt),
+          Expanded(flex: promptFlex, child: prompt),
           const Icon(FLucideIcons.arrowRight, size: 16),
           Expanded(
+            flex: 10 - promptFlex,
             child: !displayFeedback
                 ? QuestionTextWidget(text: questionContext.parsedAnswers[value])
                 : Column(
@@ -106,6 +110,14 @@ class AssociationQuestionWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// Shares the row between prompts and answers according to their longest text, the same way in every row so that the arrows line up.
+  int get _promptFlex {
+    int longest(List<String> texts) => texts.fold(0, (length, text) => max(length, text.replaceAll(RegExp(r'\\[a-zA-Z]+|[{}$]'), '').length));
+    final int prompts = longest(questionContext.parsedQuestions);
+    final int answers = longest(questionContext.parsedAnswers);
+    return (10 * prompts / max(prompts + answers, 1)).round().clamp(3, 7);
   }
 
   /// Shows an answer in the correction, with the marks of the choice questions.
