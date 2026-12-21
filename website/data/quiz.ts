@@ -24,7 +24,14 @@ interface ChoiceQuestion {
  * Only select examples whose LaTeX delimiters enclose plain numbers.
  */
 function plain(text: string) {
-  return text.replaceAll('$', '').replaceAll('\'', '’').replaceAll(' ?', '\u202f?')
+  return text
+    // Quantities, such as `\qty{17}{h}\ 15`, read as `17 h 15`.
+    .replaceAll(/\\qty\{\s*([^}]*?)\s*\}\{([^}]*)\}/g, '$1 $2')
+    .replaceAll(/\\unit\{([^}]*)\}/g, '$1')
+    .replaceAll('\\ ', ' ')
+    .replaceAll('$', '')
+    .replaceAll('\'', '’')
+    .replaceAll(' ?', '\u202f?')
 }
 
 /**
@@ -44,10 +51,16 @@ export const quiz = examples.map((id, index) => {
   const choices = question.choices.map(plain)
   const answer = choices[question.answers[0]! - 1]!
   const start = (index + 1) % choices.length
+  const text = plain(question.text)
+  const explanation = plain(question.explanation)
+  // The demo shows plain text: any LaTeX left over would appear as is.
+  if ([text, explanation, ...choices].some(value => /[\\{}]/.test(value))) {
+    throw new Error(`The website quiz cannot display the LaTeX left in ${id}`)
+  }
   return {
-    text: plain(question.text),
+    text,
     choices: [...choices.slice(start), ...choices.slice(0, start)],
     answer,
-    explanation: plain(question.explanation)
+    explanation
   }
 })
