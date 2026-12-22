@@ -65,7 +65,7 @@ summary {
   gap: 1.5rem;
   padding-block: 1.1rem;
   font-weight: var(--heavy);
-  font-size: 1.2rem;
+  font-size: var(--font-l);
   line-height: 1.3;
   list-style: none;
 

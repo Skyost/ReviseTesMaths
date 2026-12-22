@@ -304,7 +304,7 @@ function curls(note: Note, index: number) {
     border-radius: 50%;
     background: var(--marker);
     font-weight: var(--heavy);
-    font-size: 0.965rem;
+    font-size: var(--font-s);
     line-height: 1;
   }
 
@@ -355,7 +355,7 @@ function curls(note: Note, index: number) {
 
     p {
       max-width: none;
-      font-size: 1rem;
+      font-size: var(--font-s);
       margin-top: 0.5rem;
     }
   }

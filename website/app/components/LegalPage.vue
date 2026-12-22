@@ -39,7 +39,7 @@ h1 {
 
 :slotted(h2) {
   margin-block: 2.25rem 0.6rem;
-  font: var(--heavy) 1.5rem/1.2 var(--text);
+  font: var(--heavy) var(--font-xl) / 1.2 var(--text);
 }
 
 :slotted(p + p) {

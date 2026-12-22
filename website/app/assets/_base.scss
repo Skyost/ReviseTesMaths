@@ -14,7 +14,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--text);
-  font-size: 1.125rem;
+  font-size: var(--font-m);
   font-weight: 600;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -42,7 +42,7 @@ h2 {
 
 h3 {
   font-weight: var(--heavy);
-  font-size: 1.35rem;
+  font-size: var(--font-l);
   line-height: 1.2;
 }
 

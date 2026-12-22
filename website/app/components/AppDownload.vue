@@ -25,14 +25,9 @@ section {
   text-align: center;
 }
 
-h2 {
-  font-size: clamp(2rem, 4vw, 3.55rem);
-}
-
 p {
   margin: 1rem auto 1.65rem;
   max-width: 31rem;
-  font-size: clamp(1.04rem, 1.5vw, 1.13rem);
   line-height: 1.45;
   text-wrap: balance;
 }

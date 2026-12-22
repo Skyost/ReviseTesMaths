@@ -73,7 +73,6 @@ const links = [
 <style scoped lang="scss">
 footer {
   border-top: var(--line);
-  font-size: 1.08rem;
 
   a {
     text-decoration: none;
@@ -138,7 +137,7 @@ footer {
   align-items: center;
   gap: 2.5rem;
   padding-block: 1.45rem;
-  font-size: 0.965rem;
+  font-size: var(--font-s);
 
   span {
     margin-right: auto;
@@ -168,7 +167,7 @@ footer {
     grid-row: 1;
 
     p {
-      font-size: 1rem;
+      font-size: var(--font-s);
     }
   }
 
@@ -185,7 +184,7 @@ footer {
   .pages {
     grid-row: 2;
     grid-column: 1 / -1;
-    font-size: 0.98rem;
+    font-size: var(--font-s);
     gap: 0.82rem;
   }
 
@@ -197,7 +196,7 @@ footer {
   .bottom {
     display: grid;
     gap: 0.82rem;
-    font-size: 0.9rem;
+    font-size: var(--font-xs);
 
     span {
       order: 1;

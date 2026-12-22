@@ -119,7 +119,7 @@ a {
 
 .brand {
   gap: 0.8rem;
-  font-size: 1.42rem;
+  font-size: var(--font-xl);
   font-weight: var(--heavy);
   letter-spacing: -0.045em;
   line-height: 1;
@@ -132,7 +132,7 @@ a {
 
 nav {
   gap: clamp(1.1rem, 2.5vw, 2.5rem);
-  font-size: 1.025rem;
+  font-size: var(--font-s);
 
   a:not(.download):hover {
     text-decoration: underline wavy var(--coral) 2px;
@@ -145,7 +145,6 @@ nav {
 
   margin-left: clamp(0rem, 3vw, 3rem);
   min-height: 2.8rem;
-  font-size: 1rem;
   padding: 0.62rem 1.05rem;
   border-radius: var(--radius-s);
 }
@@ -156,11 +155,10 @@ nav {
 
 @media (width <= $large) {
   .brand {
-    font-size: 1.24rem;
+    font-size: var(--font-l);
   }
 
   nav {
-    font-size: 0.96rem;
     gap: 1.1rem;
   }
 

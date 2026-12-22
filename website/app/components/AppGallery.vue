@@ -142,7 +142,6 @@ h2 {
 }
 
 .pick p {
-  font-size: 1.17rem;
   margin-top: 0.35rem;
 }
 
@@ -158,7 +157,6 @@ h2 {
     gap: 1rem;
     padding: 0.76rem 1rem;
     font-weight: var(--bold);
-    font-size: 1.16rem;
     text-align: left;
     line-height: 1.4;
     border: 2px solid transparent;
@@ -191,10 +189,6 @@ h2 {
 }
 
 @media (width <= $large) {
-  .pick p {
-    font-size: 1.05rem;
-  }
-
   .choices {
     margin-top: 1rem;
     gap: 0.15rem;
@@ -203,7 +197,7 @@ h2 {
     button {
       padding-inline: 0.65rem;
       gap: 0.6rem;
-      font-size: 1rem;
+      font-size: var(--font-s);
     }
   }
 }
@@ -233,12 +227,12 @@ h2 {
       display: flex;
       align-items: center;
       gap: 0.7rem;
-      font-size: clamp(0.9rem, 4.7vw, 1rem);
+      font-size: var(--font-s);
     }
 
     :deep(small) {
       font-weight: var(--bold);
-      font-size: 0.88rem;
+      font-size: var(--font-xs);
       color: var(--muted);
       white-space: nowrap;
     }

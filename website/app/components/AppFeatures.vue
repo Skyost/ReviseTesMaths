@@ -62,12 +62,12 @@ section {
 
 h2 {
   margin-block: 1.25rem 0.45rem;
-  font: var(--heavy) 1.45rem/1.2 var(--text);
+  font: var(--heavy) var(--font-xl) / 1.2 var(--text);
   letter-spacing: -0.035em;
 }
 
 p {
-  font-size: 1.04rem;
+  font-size: var(--font-s);
 }
 
 @media (width <= $medium) {

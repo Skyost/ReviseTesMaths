@@ -156,7 +156,7 @@ section {
 .intro p {
   margin-top: 0.8rem;
   max-width: 22rem;
-  font-size: 1.24rem;
+  font-size: var(--font-l);
 }
 
 .sheet {
@@ -169,12 +169,12 @@ section {
   .action {
     margin-top: 1.3rem;
     min-height: 3rem;
-    font-size: 1rem;
+    font-size: var(--font-s);
   }
 
   p {
     margin-top: 1.4rem;
-    font-size: 1rem;
+    font-size: var(--font-s);
   }
 }
 
@@ -188,7 +188,7 @@ section {
 .progress {
   justify-content: space-between;
   margin-bottom: 1.2rem;
-  font-size: 0.98rem;
+  font-size: var(--font-s);
   font-weight: var(--bold);
 
   span {
@@ -266,7 +266,7 @@ section {
 
   .intro p {
     max-width: none;
-    font-size: 1.1rem;
+    font-size: var(--font-m);
   }
 }
 

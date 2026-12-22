@@ -168,7 +168,7 @@ strong {
   .links {
     gap: 1rem;
     margin-top: 0.85rem;
-    font-size: 0.98rem;
+    font-size: var(--font-s);
   }
 
   .art {
@@ -207,7 +207,7 @@ strong {
 @media (width <= $tiny) {
   .links {
     gap: 0.8rem;
-    font-size: 0.92rem;
+    font-size: var(--font-xs);
   }
 }
 </style>
