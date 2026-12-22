@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { anchors, site } from '~/site/meta'
 
-const year = computed(() => (new Date()).getFullYear())
+const year = new Date().getFullYear()
+
+const links = [
+  { href: site.lessons, icon: 'lucide:book-open', label: 'Mes cours de maths' },
+  { href: site.github, icon: 'bi:github', label: 'Code source sur GitHub' },
+  { href: site.contact, icon: 'lucide:mail', label: 'Me contacter' }
+]
 </script>
 
 <template>
@@ -28,34 +34,16 @@ const year = computed(() => (new Date()).getFullYear())
           </p>
         </div>
         <div class="pages">
-          <a :href="site.lessons">
+          <a
+            v-for="link of links"
+            :key="link.href"
+            :href="link.href"
+          >
             <Icon
-              name="lucide:book-open"
+              :name="link.icon"
               size="21"
             />
-            Mes cours de maths
-            <Icon
-              name="lucide:arrow-up-right"
-              size="17"
-            />
-          </a>
-          <a :href="site.github">
-            <Icon
-              name="bi:github"
-              size="21"
-            />
-            Code source sur GitHub
-            <Icon
-              name="lucide:arrow-up-right"
-              size="17"
-            />
-          </a>
-          <a :href="site.contact">
-            <Icon
-              name="lucide:mail"
-              size="21"
-            />
-            Me contacter
+            {{ link.label }}
             <Icon
               name="lucide:arrow-up-right"
               size="17"
