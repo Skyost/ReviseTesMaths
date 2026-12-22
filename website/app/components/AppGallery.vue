@@ -71,32 +71,13 @@ function onTouchEnd(event: TouchEvent) {
             />
           </button>
         </div>
-        <div class="arrows switcher">
-          <button
-            class="round"
-            aria-label="Capture précédente"
-            @click="change(-1)"
-          >
-            <Icon
-              name="lucide:arrow-left"
-              size="22"
-            />
-          </button>
-          <b aria-live="polite">
-            {{ screen.title }}
-            <small>{{ current + 1 }} / {{ screens.length }}</small>
-          </b>
-          <button
-            class="round"
-            aria-label="Capture suivante"
-            @click="change(1)"
-          >
-            <Icon
-              name="lucide:arrow-right"
-              size="22"
-            />
-          </button>
-        </div>
+        <GallerySwitcher
+          class="switcher"
+          :title="screen.title"
+          :position="current + 1"
+          :total="screens.length"
+          @change="change"
+        />
       </div>
       <GalleryScreen
         :screen="screen"
@@ -132,32 +113,12 @@ function onTouchEnd(event: TouchEvent) {
           :alt="screen.alt"
           v-bind="screenSize"
         >
-        <div class="arrows">
-          <button
-            aria-label="Capture précédente"
-            class="round"
-            @click="change(-1)"
-          >
-            <Icon
-              name="lucide:arrow-left"
-              size="22"
-            />
-          </button>
-          <p aria-live="polite">
-            {{ screen.title }}
-            <small>{{ current + 1 }} / {{ screens.length }}</small>
-          </p>
-          <button
-            aria-label="Capture suivante"
-            class="round"
-            @click="change(1)"
-          >
-            <Icon
-              name="lucide:arrow-right"
-              size="22"
-            />
-          </button>
-        </div>
+        <GallerySwitcher
+          :title="screen.title"
+          :position="current + 1"
+          :total="screens.length"
+          @change="change"
+        />
       </div>
     </dialog>
   </section>
@@ -225,18 +186,7 @@ h2 {
   }
 }
 
-.arrows {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.round {
-  background: var(--sun);
-}
-
-.switcher {
+.arrows.switcher {
   display: none;
 }
 
@@ -273,12 +223,12 @@ h2 {
     display: none;
   }
 
-  .switcher {
+  .arrows.switcher {
     display: flex;
     margin-block: 1.2rem 1.65rem;
     gap: 0.4rem;
 
-    b {
+    :deep(p) {
       font-weight: var(--heavy);
       display: flex;
       align-items: center;
@@ -286,7 +236,7 @@ h2 {
       font-size: clamp(0.9rem, 4.7vw, 1rem);
     }
 
-    small {
+    :deep(small) {
       font-weight: var(--bold);
       font-size: 0.88rem;
       color: var(--muted);
@@ -327,13 +277,13 @@ dialog {
     border-radius: 1.25rem;
   }
 
-  p {
+  :deep(p) {
     color: white;
     font-weight: var(--bold);
     line-height: 1.3;
   }
 
-  small {
+  :deep(small) {
     display: block;
     font-weight: 600;
   }
@@ -343,7 +293,6 @@ dialog {
   position: fixed;
   top: 1rem;
   right: 1rem;
-  background: white;
 }
 
 @media (width <= $mobile) {
