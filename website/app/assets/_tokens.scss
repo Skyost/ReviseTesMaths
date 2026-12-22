@@ -25,6 +25,11 @@
   --shadow: 4px 4px 0 var(--ink);
   --shadow-l: 6px 6px 0 var(--ink);
 
+  /* Rounded corners: small elements, buttons, then panels. */
+  --radius-s: 0.65rem;
+  --radius: 0.85rem;
+  --radius-l: 1.25rem;
+
   /* Typography. */
   --display: 'Luckiest Guy', sans-serif;
   --text: 'Nunito', sans-serif;

@@ -51,7 +51,7 @@ section {
   width: 3.55rem;
   aspect-ratio: 1;
   border: var(--line);
-  border-radius: 0.95rem;
+  border-radius: var(--radius);
   box-shadow: var(--shadow-s);
   rotate: -6deg;
 

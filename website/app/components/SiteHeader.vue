@@ -125,7 +125,7 @@ a {
   line-height: 1;
 
   img {
-    border-radius: 0.65rem;
+    border-radius: var(--radius-s);
     transform: rotate(-6deg);
   }
 }
@@ -147,7 +147,7 @@ nav {
   min-height: 2.8rem;
   font-size: 1rem;
   padding: 0.62rem 1.05rem;
-  border-radius: 0.7rem;
+  border-radius: var(--radius-s);
 }
 
 .toggle {

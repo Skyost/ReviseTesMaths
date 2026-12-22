@@ -164,7 +164,7 @@ section {
   border: var(--line);
   box-shadow: var(--shadow-l);
   background-color: white;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-l);
 
   .action {
     margin-top: 1.3rem;
@@ -219,7 +219,7 @@ section {
 
     /* The border follows the text, green or red once answered. */
     border: 2px solid;
-    border-radius: 0.65rem;
+    border-radius: var(--radius-s);
     padding: 0.65rem 0.8rem;
     font-weight: var(--bold);
 

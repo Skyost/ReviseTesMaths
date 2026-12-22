@@ -162,7 +162,7 @@ h2 {
     text-align: left;
     line-height: 1.4;
     border: 2px solid transparent;
-    border-radius: 0.8rem;
+    border-radius: var(--radius);
   }
 
   .vue-icon:last-child {
@@ -267,14 +267,14 @@ dialog {
     max-height: calc(100dvh - 8.5rem);
     width: auto;
     margin-inline: auto;
-    border-radius: 1.3rem;
+    border-radius: var(--radius-l);
   }
 
   .arrows {
     margin-top: 1rem;
     background: var(--ink);
     padding: 0.55rem;
-    border-radius: 1.25rem;
+    border-radius: var(--radius-l);
   }
 
   :deep(p) {

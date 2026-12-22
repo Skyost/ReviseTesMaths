@@ -103,7 +103,7 @@ footer {
 
   img {
     transform: rotate(-7deg);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-s);
   }
 }
 
