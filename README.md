@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://apps.apple.com/app/id6848731253"><img src=".github/images/app-store.png" width="176" alt="Télécharger sur l’App Store pour iPhone et iPad"></a>
-  <img src=".github/images/google-play.png" width="176" alt="Google Play — Bientôt dispo">
+  <a href="https://play.google.com/store/apps/details?id=fr.skyost.revisetesmaths"><img src=".github/images/google-play.png" width="176" alt="Télécharger sur Google Play pour Android"></a>
 </p>
 
 <p align="center">

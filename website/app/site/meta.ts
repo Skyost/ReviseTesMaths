@@ -7,6 +7,7 @@ export const site = {
   contact: 'https://skyost.eu/fr/#contact',
   lessons: 'https://mes-cours-de-maths.fr/',
   appStore: 'https://apps.apple.com/app/id6848731253',
+  googlePlay: 'https://play.google.com/store/apps/details?id=fr.skyost.revisetesmaths',
   github: 'https://github.com/Skyost/ReviseTesMaths'
 }
 

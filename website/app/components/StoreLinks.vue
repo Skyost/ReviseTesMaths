@@ -11,10 +11,13 @@ import { site } from '~/site/meta'
       <Icon name="bi:apple" />
       <span>App Store<small>iPhone et iPad</small></span>
     </a>
-    <span class="action play">
+    <a
+      class="action play"
+      :href="site.googlePlay"
+    >
       <Icon name="bi:google-play" />
-      <span>Google Play<small>Bientôt dispo</small></span>
-    </span>
+      <span>Google Play<small>Android</small></span>
+    </a>
   </div>
 </template>
 
@@ -41,10 +44,7 @@ import { site } from '~/site/meta'
 }
 
 .play {
-  color: var(--muted);
-  background: var(--paper);
-  border-style: dashed;
-  box-shadow: none;
+  background: var(--lime);
 }
 
 .vue-icon {

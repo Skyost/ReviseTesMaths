@@ -32,8 +32,7 @@ test('the generated page loads its fonts, icons and captures locally', async ({ 
   await expect(download.getByRole('heading')).toHaveText(/Télécharge l’appli/)
   for (const section of [page.locator('.hero'), download]) {
     await expect(section.getByRole('link', { name: /App Store/ })).toHaveAttribute('href', site.appStore)
-    await expect(section.getByText('Google Play')).toContainText('Bientôt dispo')
-    await expect(section.getByRole('link', { name: /Google Play/ })).toHaveCount(0)
+    await expect(section.getByRole('link', { name: /Google Play/ })).toHaveAttribute('href', site.googlePlay)
   }
   const footer = page.locator('footer')
   await expect(footer.getByRole('link', { name: /Code source sur GitHub/ })).toHaveAttribute('href', site.github)
