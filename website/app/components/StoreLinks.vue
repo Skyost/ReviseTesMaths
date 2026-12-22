@@ -53,7 +53,7 @@ import { site } from '~/site/meta'
 
 small {
   display: block;
-  margin-top: 0.2rem;
+  margin-top: var(--gap-2xs);
   font-size: max(0.75rem, 0.65em);
   font-weight: var(--bold);
   letter-spacing: normal;
@@ -68,7 +68,7 @@ small {
 @container (width < 20rem) {
   .action {
     flex-direction: column;
-    gap: 0.35rem;
+    gap: var(--gap-xs);
     text-align: center;
   }
 }

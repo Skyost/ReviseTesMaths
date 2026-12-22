@@ -154,7 +154,7 @@ section {
 }
 
 .intro p {
-  margin-top: 0.8rem;
+  margin-top: var(--gap-s);
   max-width: 22rem;
   font-size: var(--font-l);
 }
@@ -167,13 +167,13 @@ section {
   border-radius: var(--radius-l);
 
   .action {
-    margin-top: 1.3rem;
+    margin-top: var(--gap-l);
     min-height: 3rem;
     font-size: var(--font-s);
   }
 
   p {
-    margin-top: 1.4rem;
+    margin-top: var(--gap-l);
     font-size: var(--font-s);
   }
 }
@@ -182,12 +182,12 @@ section {
 .progress div {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--gap-xs);
 }
 
 .progress {
   justify-content: space-between;
-  margin-bottom: 1.2rem;
+  margin-bottom: var(--gap-m);
   font-size: var(--font-s);
   font-weight: var(--bold);
 
@@ -205,22 +205,22 @@ section {
 }
 
 .choices {
-  margin-top: 1.5rem;
+  margin-top: var(--gap-l);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
+  gap: var(--gap-s);
 
   button {
     display: flex;
     flex: 1 1 auto;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
+    gap: var(--gap-xs);
 
     /* The border follows the text, green or red once answered. */
     border: 2px solid;
     border-radius: var(--radius-s);
-    padding: 0.65rem 0.8rem;
+    padding: var(--gap-s);
     font-weight: var(--bold);
 
     &[aria-disabled='true'] {
@@ -248,7 +248,7 @@ section {
   text-align: center;
 
   span {
-    margin-top: 1rem;
+    margin-top: var(--gap-m);
     font: 400 4rem/1 var(--display);
     display: block;
   }
@@ -261,7 +261,7 @@ section {
 @media (width <= $small) {
   .wrap {
     grid-template-columns: 1fr;
-    gap: 1.8rem;
+    gap: var(--gap-xl);
   }
 
   .intro p {

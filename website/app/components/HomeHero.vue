@@ -72,7 +72,7 @@ h1 {
   line-height: 0.95;
   transform: rotate(-3deg);
   white-space: nowrap;
-  margin-bottom: 1.15rem;
+  margin-bottom: var(--gap-m);
 
   span {
     display: block;
@@ -87,7 +87,7 @@ h1 {
 
 p {
   max-width: 31rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: var(--gap-l);
   text-wrap: balance;
   font-size: clamp(1.13rem, 1.65vw, 1.38rem);
   line-height: 1.48;
@@ -98,13 +98,13 @@ strong {
 }
 
 .links {
-  margin-top: 1.2rem;
-  gap: 1.5rem;
+  margin-top: var(--gap-m);
+  gap: var(--gap-l);
 
   a {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: var(--gap-xs);
     min-height: var(--tap);
   }
 }
@@ -166,8 +166,8 @@ strong {
 
 @media (width <= $medium) {
   .links {
-    gap: 1rem;
-    margin-top: 0.85rem;
+    gap: var(--gap-m);
+    margin-top: var(--gap-s);
     font-size: var(--font-s);
   }
 
@@ -181,18 +181,17 @@ strong {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
-    padding-block: 4rem 1.5rem;
-    gap: 2rem;
+    padding-block: 4rem var(--gap-l);
+    gap: var(--gap-xl);
   }
 
   h1 {
-    margin: 0 auto 1.25rem;
+    margin-inline: auto;
     font-size: min(15vw, 6rem);
   }
 
   p {
     max-width: 28rem;
-    margin-bottom: 1.4rem;
   }
 
   .links {
@@ -206,7 +205,7 @@ strong {
 
 @media (width <= $tiny) {
   .links {
-    gap: 0.8rem;
+    gap: var(--gap-s);
     font-size: var(--font-xs);
   }
 }

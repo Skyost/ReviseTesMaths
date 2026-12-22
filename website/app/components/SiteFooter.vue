@@ -88,14 +88,14 @@ footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: var(--gap-xl);
   padding-block: clamp(2.2rem, 4vw, 2.9rem);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--gap-m);
   font-weight: var(--heavy);
   font-size: clamp(1.35rem, 2.1vw, 1.85rem);
   letter-spacing: -0.045em;
@@ -107,7 +107,7 @@ footer {
 }
 
 .sign p {
-  margin-top: 0.75rem;
+  margin-top: var(--gap-s);
 
   a {
     text-decoration: underline 3px var(--aqua-dark);
@@ -116,11 +116,11 @@ footer {
 
 .pages {
   display: grid;
-  gap: 1.1rem;
+  gap: var(--gap-m);
 
   a {
     display: flex;
-    gap: 0.67rem;
+    gap: var(--gap-s);
     align-items: center;
     font-weight: var(--heavy);
     white-space: nowrap;
@@ -136,7 +136,7 @@ footer {
   display: flex;
   align-items: center;
   gap: 2.5rem;
-  padding-block: 1.45rem;
+  padding-block: var(--gap-l);
   font-size: var(--font-s);
 
   span {
@@ -146,11 +146,11 @@ footer {
 
 @media (width <= $medium) {
   .upper {
-    gap: 1rem;
+    gap: var(--gap-m);
   }
 
   .bottom {
-    gap: 1.4rem;
+    gap: var(--gap-l);
   }
 }
 
@@ -159,7 +159,7 @@ footer {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: start;
-    gap: 1.75rem 0.8rem;
+    gap: var(--gap-l) var(--gap-s);
   }
 
   .sign {
@@ -174,7 +174,7 @@ footer {
   .logo {
     max-width: calc(100% - 3.5rem);
     font-size: clamp(1.14rem, 5.6vw, 1.55rem);
-    gap: 0.6rem;
+    gap: var(--gap-xs);
 
     img {
       width: 2em;
@@ -185,7 +185,7 @@ footer {
     grid-row: 2;
     grid-column: 1 / -1;
     font-size: var(--font-s);
-    gap: 0.82rem;
+    gap: var(--gap-s);
   }
 
   .up {
@@ -195,12 +195,12 @@ footer {
 
   .bottom {
     display: grid;
-    gap: 0.82rem;
+    gap: var(--gap-s);
     font-size: var(--font-xs);
 
     span {
       order: 1;
-      margin-top: 0.25rem;
+      margin-top: var(--gap-2xs);
     }
   }
 }

@@ -45,7 +45,7 @@ defineEmits<{ change: [direction: number] }>()
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--gap-m);
 }
 
 .round {

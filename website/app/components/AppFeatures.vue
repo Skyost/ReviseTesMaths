@@ -61,7 +61,7 @@ section {
 }
 
 h2 {
-  margin-block: 1.25rem 0.45rem;
+  margin-block: var(--gap-m) var(--gap-xs);
   font: var(--heavy) var(--font-xl) / 1.2 var(--text);
   letter-spacing: -0.035em;
 }
@@ -79,11 +79,11 @@ p {
 @media (width <= $mobile) {
   .wrap {
     grid-template-columns: 1fr;
-    gap: 1.65rem;
+    gap: var(--gap-l);
 
     > div {
       display: grid;
-      gap: 0.35rem 1.35rem;
+      gap: var(--gap-2xs) var(--gap-l);
       grid-template-columns: auto 1fr;
     }
   }
@@ -91,7 +91,7 @@ p {
   .stamp {
     grid-row: span 2;
     width: 3rem;
-    margin-top: 0.2rem;
+    margin-top: var(--gap-2xs);
   }
 
   h2 {

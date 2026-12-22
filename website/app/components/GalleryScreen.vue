@@ -260,7 +260,7 @@ function curls(note: Note, index: number) {
     max-width: 16.5rem;
     font-size: clamp(1rem, 1.42vw, 1.16rem);
     line-height: 1.45;
-    margin-top: 1rem;
+    margin-top: var(--gap-m);
     text-wrap: pretty;
   }
 }
@@ -345,8 +345,8 @@ function curls(note: Note, index: number) {
 
   .notes {
     grid-template-rows: auto;
-    margin-top: 2.1rem;
-    gap: 1.4rem;
+    margin-top: var(--gap-xl);
+    gap: var(--gap-l);
 
     h3 {
       font-size: min(1.9rem, 9vw);
@@ -356,7 +356,7 @@ function curls(note: Note, index: number) {
     p {
       max-width: none;
       font-size: var(--font-s);
-      margin-top: 0.5rem;
+      margin-top: var(--gap-xs);
     }
   }
 }

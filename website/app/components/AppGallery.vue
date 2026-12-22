@@ -142,20 +142,20 @@ h2 {
 }
 
 .pick p {
-  margin-top: 0.35rem;
+  margin-top: var(--gap-2xs);
 }
 
 .choices {
   display: grid;
-  gap: 0.45rem;
-  margin-top: 1.9rem;
+  gap: var(--gap-xs);
+  margin-top: var(--gap-xl);
   max-width: 19rem;
 
   button {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 0.76rem 1rem;
+    gap: var(--gap-m);
+    padding: var(--gap-s) var(--gap-m);
     font-weight: var(--bold);
     text-align: left;
     line-height: 1.4;
@@ -190,13 +190,13 @@ h2 {
 
 @media (width <= $large) {
   .choices {
-    margin-top: 1rem;
-    gap: 0.15rem;
+    margin-top: var(--gap-m);
+    gap: var(--gap-2xs);
     width: 78%;
 
     button {
-      padding-inline: 0.65rem;
-      gap: 0.6rem;
+      padding-inline: var(--gap-s);
+      gap: var(--gap-xs);
       font-size: var(--font-s);
     }
   }
@@ -219,14 +219,14 @@ h2 {
 
   .arrows.switcher {
     display: flex;
-    margin-block: 1.2rem 1.65rem;
-    gap: 0.4rem;
+    margin-block: var(--gap-m) var(--gap-l);
+    gap: var(--gap-xs);
 
     :deep(p) {
       font-weight: var(--heavy);
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: var(--gap-s);
       font-size: var(--font-s);
     }
 
@@ -265,9 +265,9 @@ dialog {
   }
 
   .arrows {
-    margin-top: 1rem;
+    margin-top: var(--gap-m);
     background: var(--ink);
-    padding: 0.55rem;
+    padding: var(--gap-xs);
     border-radius: var(--radius-l);
   }
 
@@ -297,7 +297,7 @@ dialog {
   .close {
     position: static;
     display: flex;
-    margin: 0 0 0.85rem auto;
+    margin: 0 0 var(--gap-s) auto;
   }
 }
 </style>

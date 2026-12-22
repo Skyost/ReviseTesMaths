@@ -41,7 +41,15 @@
   --bold: 850;
   --heavy: 950;
 
-  /* Spacing: side margins, then the vertical padding of large and small sections. */
+  /* Spacing between and inside elements. */
+  --gap-2xs: 0.25rem;
+  --gap-xs: 0.5rem;
+  --gap-s: 0.75rem;
+  --gap-m: 1rem;
+  --gap-l: 1.5rem;
+  --gap-xl: 2rem;
+
+  /* Page layout: side margins, then the vertical padding of large and small sections. */
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --space: clamp(3rem, 6vw, 5rem);
   --space-s: clamp(2.25rem, 4vw, 3.75rem);

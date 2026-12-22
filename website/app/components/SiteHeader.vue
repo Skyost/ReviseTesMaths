@@ -109,7 +109,7 @@ nav {
 .bar {
   justify-content: space-between;
   min-height: var(--bar);
-  gap: 1rem;
+  gap: var(--gap-m);
 }
 
 a {
@@ -118,7 +118,7 @@ a {
 }
 
 .brand {
-  gap: 0.8rem;
+  gap: var(--gap-s);
   font-size: var(--font-xl);
   font-weight: var(--heavy);
   letter-spacing: -0.045em;
@@ -144,8 +144,8 @@ nav {
   --lift: 3px;
 
   margin-left: clamp(0rem, 3vw, 3rem);
-  min-height: 2.8rem;
-  padding: 0.62rem 1.05rem;
+  min-height: var(--tap);
+  padding: var(--gap-xs) var(--gap-m);
   border-radius: var(--radius-s);
 }
 
@@ -159,7 +159,7 @@ nav {
   }
 
   nav {
-    gap: 1.1rem;
+    gap: var(--gap-m);
   }
 
   .download {
@@ -181,7 +181,7 @@ nav {
   }
 
   .download {
-    margin: 0.6rem 0 1rem;
+    margin: var(--gap-xs) 0 var(--gap-m);
     justify-self: start;
   }
 
@@ -196,11 +196,11 @@ nav {
       overflow-y: auto;
       background: var(--paper);
       border-block: var(--line);
-      padding: 0.75rem var(--gutter);
+      padding: var(--gap-s) var(--gutter);
       gap: 0;
 
       a {
-        padding-block: 0.8rem;
+        padding-block: var(--gap-s);
       }
     }
   }

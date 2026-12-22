@@ -26,7 +26,7 @@ section {
 }
 
 p {
-  margin: 1rem auto 1.65rem;
+  margin: var(--gap-m) auto var(--gap-l);
   max-width: 31rem;
   line-height: 1.45;
   text-wrap: balance;

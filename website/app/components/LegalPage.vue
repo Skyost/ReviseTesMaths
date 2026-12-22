@@ -34,16 +34,16 @@ article {
 }
 
 h1 {
-  margin-block: 2rem 0.8rem;
+  margin-block: var(--gap-xl) var(--gap-s);
 }
 
 :slotted(h2) {
-  margin-block: 2.25rem 0.6rem;
+  margin-block: var(--gap-xl) var(--gap-xs);
   font: var(--heavy) var(--font-xl) / 1.2 var(--text);
 }
 
 :slotted(p + p) {
-  margin-top: 0.8rem;
+  margin-top: var(--gap-s);
 }
 
 a,

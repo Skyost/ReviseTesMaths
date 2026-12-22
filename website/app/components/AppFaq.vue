@@ -46,7 +46,7 @@ section {
   padding-block: var(--space);
   display: grid;
   grid-template-columns: 2fr 3fr;
-  gap: 2rem;
+  gap: var(--gap-xl);
 }
 
 details {
@@ -62,8 +62,8 @@ summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding-block: 1.1rem;
+  gap: var(--gap-l);
+  padding-block: var(--gap-m);
   font-weight: var(--heavy);
   font-size: var(--font-l);
   line-height: 1.3;
@@ -89,7 +89,7 @@ summary {
 }
 
 p {
-  padding-bottom: 1.4rem;
+  padding-bottom: var(--gap-l);
 }
 
 @media (width <= $small) {
