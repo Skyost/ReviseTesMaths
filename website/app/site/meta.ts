@@ -6,6 +6,7 @@ export const site = {
   author: 'Hugo Delaunay',
   contact: 'https://skyost.eu/fr/#contact',
   lessons: 'https://mes-cours-de-maths.fr/',
+  appStore: 'https://apps.apple.com/app/id6848731253',
   github: 'https://github.com/Skyost/ReviseTesMaths'
 }
 

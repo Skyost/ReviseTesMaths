@@ -7,6 +7,11 @@
 Choisir sa classe, lancer une série, comprendre une erreur et savoir quand réviser à nouveau. Ce dossier contient les écrans de l’application, les générateurs d’exercices et le stockage local.
 
 <p align="center">
+  <a href="https://apps.apple.com/app/id6848731253"><img src="../.github/images/app-store.png" width="176" alt="Télécharger sur l’App Store pour iPhone et iPad"></a>
+  <img src="../.github/images/google-play.png" width="176" alt="Google Play — Bientôt dispo">
+</p>
+
+<p align="center">
   <a href="../website/public/images/screenshots/niveaux.webp"><img src="../website/public/images/screenshots/niveaux.webp" width="22%" alt="Sélection de la classe, de la sixième à la première STMG"></a>
   <a href="../website/public/images/screenshots/chapitres.webp"><img src="../website/public/images/screenshots/chapitres.webp" width="22%" alt="Révision du jour et chapitres de seconde avec leurs pastilles de mémorisation"></a>
   <a href="../website/public/images/screenshots/figure.webp"><img src="../website/public/images/screenshots/figure.webp" width="22%" alt="Lecture graphique des antécédents de zéro"></a>

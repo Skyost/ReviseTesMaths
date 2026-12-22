@@ -10,9 +10,15 @@
 </p>
 
 <p align="center">
+  <a href="https://apps.apple.com/app/id6848731253"><img src=".github/images/app-store.png" width="176" alt="Télécharger sur l’App Store pour iPhone et iPad"></a>
+  <img src=".github/images/google-play.png" width="176" alt="Google Play — Bientôt dispo">
+</p>
+
+<p align="center">
   <a href="https://revise.mes-cours-de-maths.fr/#quiz"><strong>Essayer le mini-quiz</strong></a>
   · <a href="https://revise.mes-cours-de-maths.fr/#captures">Voir les captures</a>
   · <a href="https://mes-cours-de-maths.fr/">Retrouver les cours</a>
+  · <a href="https://github.com/Skyost/ReviseTesMaths/releases">Versions</a>
   · <a href="#contribuer">Contribuer</a>
 </p>
 
@@ -36,10 +42,6 @@
 **Travaillez vos automatismes.** Revoyez les fractions de sixième ou les dérivées de terminale sans changer de classe. En calcul mental, choisissez vos opérations, ajoutez des décimaux ou des nombres négatifs et lancez le chrono si vous souhaitez gagner en vitesse.
 
 **Revenez sur vos erreurs.** À la fin de la série, comparez vos réponses au corrigé. Les pastilles indiquent les chapitres à revoir. Vous pouvez aussi programmer un rappel ou créer vos propres séries avec vos énoncés et vos corrections.
-
-## Téléchargement
-
-L’application arrive bientôt sur les stores. En attendant, vous pouvez [essayer trois questions dans votre navigateur](https://revise.mes-cours-de-maths.fr/#quiz), [suivre les versions sur GitHub](https://github.com/Skyost/ReviseTesMaths/releases) ou [lancer l’application avec Flutter](app/README.md).
 
 ## Dans ce dépôt
 

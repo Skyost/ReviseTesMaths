@@ -39,6 +39,17 @@ const year = computed(() => (new Date()).getFullYear())
               size="17"
             />
           </a>
+          <a :href="site.github">
+            <Icon
+              name="bi:github"
+              size="21"
+            />
+            Code source sur GitHub
+            <Icon
+              name="lucide:arrow-up-right"
+              size="17"
+            />
+          </a>
           <a :href="site.contact">
             <Icon
               name="lucide:mail"

@@ -17,24 +17,19 @@ import { screenSize } from '~/site/screens'
           Des quiz corrigés, du calcul mental et des automatismes pour t’entraîner du
           <strong>collège au lycée</strong>, même hors ligne.
         </p>
+        <StoreLinks />
         <div class="links">
-          <a
-            :href="`#${anchors.quiz}`"
-            class="action primary"
-          >
+          <a :href="`#${anchors.quiz}`">
             <Icon
               name="bi:play-fill"
-              size="26"
+              size="22"
             />
             Essayer le quiz
           </a>
-          <a
-            :href="`#${anchors.gallery}`"
-            class="action"
-          >
+          <a :href="`#${anchors.gallery}`">
             <Icon
               name="lucide:smartphone"
-              size="21"
+              size="18"
             />
             Voir l’appli
           </a>
@@ -92,6 +87,7 @@ h1 {
 
 p {
   max-width: 31rem;
+  margin-bottom: 1.75rem;
   text-wrap: balance;
   font-size: clamp(1.13rem, 1.65vw, 1.38rem);
   line-height: 1.48;
@@ -102,8 +98,15 @@ strong {
 }
 
 .links {
-  margin-top: 2rem;
-  gap: 1.2rem;
+  margin-top: 1.2rem;
+  gap: 1.5rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+  }
 }
 
 .art {
@@ -164,12 +167,8 @@ strong {
 @media (width <= $medium) {
   .links {
     gap: 1rem;
-    margin-top: 1.45rem;
-  }
-
-  .action {
+    margin-top: 0.85rem;
     font-size: 0.98rem;
-    padding-inline: 0.9rem;
   }
 
   .art {
@@ -193,6 +192,7 @@ strong {
 
   p {
     max-width: 28rem;
+    margin-bottom: 1.4rem;
   }
 
   .links {
@@ -204,16 +204,10 @@ strong {
   }
 }
 
-/* The buttons stack on narrow phones. */
 @media (width <= $tiny) {
   .links {
-    flex-direction: column;
     gap: 0.8rem;
-  }
-
-  .action {
-    min-height: 3rem;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 }
 </style>

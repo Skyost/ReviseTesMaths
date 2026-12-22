@@ -4,7 +4,6 @@ import { screenSize } from '../app/site/screens'
 import { bank } from '../data/bank'
 
 const domain = site.url
-const github = site.github
 
 test.use({ reducedMotion: 'reduce' })
 
@@ -30,10 +29,14 @@ test('the generated page loads its fonts, icons and captures locally', async ({ 
   await page.getByRole('link', { name: 'Téléchargement' }).click()
   const download = page.locator(`#${anchors.download}`)
   await expect(download).toBeInViewport()
-  await expect(download.getByRole('heading')).toHaveText(/Bientôt disponible/)
-  await expect(download.getByText('Versions GitHub')).toHaveAttribute('href', github + '/releases')
-  await expect(download.getByText('Code source', { exact: true })).toHaveAttribute('href', github)
+  await expect(download.getByRole('heading')).toHaveText(/Télécharge l’appli/)
+  for (const section of [page.locator('.hero'), download]) {
+    await expect(section.getByRole('link', { name: /App Store/ })).toHaveAttribute('href', site.appStore)
+    await expect(section.getByText('Google Play')).toContainText('Bientôt dispo')
+    await expect(section.getByRole('link', { name: /Google Play/ })).toHaveCount(0)
+  }
   const footer = page.locator('footer')
+  await expect(footer.getByRole('link', { name: /Code source sur GitHub/ })).toHaveAttribute('href', site.github)
   await expect(footer.getByText('Mes cours de maths')).toHaveAttribute('href', 'https://mes-cours-de-maths.fr/')
   await expect(footer.getByText('Me contacter')).toHaveAttribute('href', 'https://skyost.eu/fr/#contact')
   await footer.getByRole('link', { name: 'Haut de page' }).click()

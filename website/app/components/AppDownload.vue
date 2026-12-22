@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { anchors, site } from '~/site/meta'
+import { anchors } from '~/site/meta'
 </script>
 
 <template>
@@ -9,31 +9,10 @@ import { anchors, site } from '~/site/meta'
   >
     <div class="wrap">
       <h2 id="sortie">
-        Bientôt disponible&#8239;!
+        Télécharge l’appli&#8239;!
       </h2>
-      <p>En attendant la sortie sur les stores, tu peux suivre les versions de l’appli sur GitHub ou explorer son code.</p>
-      <div class="links">
-        <a
-          :href="`${site.github}/releases`"
-          class="action"
-        >
-          <Icon
-            name="bi:github"
-            size="21"
-          />
-          Versions GitHub
-        </a>
-        <a
-          :href="site.github"
-          class="code"
-        >
-          <Icon
-            name="lucide:code-xml"
-            size="22"
-          />
-          Code source
-        </a>
-      </div>
+      <p>Choisis ta classe et lance ta première série, sans compte ni publicité.</p>
+      <StoreLinks />
     </div>
   </section>
 </template>
@@ -58,14 +37,7 @@ p {
   text-wrap: balance;
 }
 
-.links {
-  justify-content: center;
-  gap: clamp(1.45rem, 2.5vw, 1.8rem);
-}
-
-.code {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
+.stores {
+  margin-inline: auto;
 }
 </style>
