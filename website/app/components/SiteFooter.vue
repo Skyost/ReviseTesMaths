@@ -62,7 +62,7 @@ const links = [
         </a>
       </div>
       <div class="bottom">
-        <span>Copyright &copy; {{ year }}, tous droits réservés.</span>
+        <span>Copyright &copy; 2025 - {{ year }}, tous droits réservés.</span>
         <NuxtLink to="/confidentialite/">Politique de confidentialité</NuxtLink>
         <NuxtLink to="/conditions/">Conditions d’utilisation</NuxtLink>
       </div>
