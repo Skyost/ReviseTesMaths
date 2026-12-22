@@ -42,9 +42,6 @@ export const bank = {
   questions: number.format(grades.reduce((count, grade) => count + grade.questions, 0)),
   /** The number of chapters in the listed grades. */
   chapters: number.format(grades.reduce((count, grade) => count + grade.chapters, 0)),
-  /** The first and last grades, in lower case, such as « sixième » and « première STMG ». */
-  first: lower(grades[0]!.name),
-  last: lower(grades.at(-1)!.name),
   /** All the grades, such as « sixième, cinquième et première STMG ». */
   grades: list.format(grades.map(grade => lower(grade.name)))
 }

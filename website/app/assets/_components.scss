@@ -93,11 +93,6 @@
   height: var(--size);
   border-radius: 50%;
 
-  &:disabled {
-    box-shadow: none;
-    opacity: 0.4;
-  }
-
   @media (width <= $mobile) {
     --size: 2.75rem;
   }
