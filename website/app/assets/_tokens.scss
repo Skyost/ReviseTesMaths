@@ -35,4 +35,7 @@
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --space: clamp(3rem, 6vw, 5rem);
   --space-s: clamp(2.25rem, 4vw, 3.75rem);
+
+  /* The smallest comfortable touch target. */
+  --tap: 2.75rem;
 }

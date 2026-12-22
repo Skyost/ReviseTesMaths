@@ -94,6 +94,6 @@
   border-radius: 50%;
 
   @media (width <= $mobile) {
-    --size: 2.75rem;
+    --size: var(--tap);
   }
 }

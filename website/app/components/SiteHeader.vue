@@ -91,6 +91,8 @@ function dismiss() {
 
 <style scoped lang="scss">
 header {
+  --bar: 5.3rem;
+
   background-color: var(--paper);
   border-bottom: var(--line);
   position: relative;
@@ -106,7 +108,7 @@ nav {
 
 .bar {
   justify-content: space-between;
-  min-height: 5.3rem;
+  min-height: var(--bar);
   gap: 1rem;
 }
 
@@ -168,15 +170,15 @@ nav {
 }
 
 @media (width <= $medium) {
-  .bar {
-    min-height: 4.65rem;
+  header {
+    --bar: 4.65rem;
   }
 
   .toggle {
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--tap);
+    height: var(--tap);
     order: 1;
   }
 
@@ -192,7 +194,7 @@ nav {
       display: grid;
       position: absolute;
       inset: 100% 0 auto;
-      max-height: calc(100dvh - 4.65rem);
+      max-height: calc(100dvh - var(--bar));
       overflow-y: auto;
       background: var(--paper);
       border-block: var(--line);

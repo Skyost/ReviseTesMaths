@@ -105,7 +105,7 @@ strong {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    min-height: 2.75rem;
+    min-height: var(--tap);
   }
 }
 

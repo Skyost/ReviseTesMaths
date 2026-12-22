@@ -298,7 +298,7 @@ function curls(note: Note, index: number) {
     vertical-align: top;
     margin: 0.15rem 0.8rem 0 0;
     width: 1.55rem;
-    height: 1.55rem;
+    aspect-ratio: 1;
     box-shadow: var(--shadow-s);
     border: var(--line-thin);
     border-radius: 50%;
